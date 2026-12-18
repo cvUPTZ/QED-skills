@@ -1,6 +1,7 @@
 import primaryFourLayerRaw from '../data/primaryFourLayer.json';
 import primaryRemediationRaw from '../data/primaryRemediation.json';
 import { GRADE_LABELS_AR, NODE_BY_ID, StreamCode } from './curriculum';
+import { DEFAULT_DECORTIQUEUR_EXERCISES, stripHtml } from './decortiqueur';
 
 export const VALID_QA_STATES = [
   'draft',
@@ -1155,6 +1156,87 @@ function buildRemediationBankItems(): BankItem[] {
   return out;
 }
 
+function parseGradeAndStreamFromTrack(track?: string): { grade: string; stream: StreamCode } {
+  const t = (track || '4AM').toUpperCase();
+  const parts = t.split('-');
+  const grade = parts[0] || '4AM';
+  const suffix = parts[1];
+  if (
+    grade === '3AS' &&
+    (suffix === 'SE' || suffix === 'M' || suffix === 'TM' || suffix === 'GE' || suffix === 'LP')
+  ) {
+    return { grade, stream: suffix };
+  }
+  return { grade, stream: 'ALL' };
+}
+
+function buildK12CorpusBankItems(): BankItem[] {
+  return DEFAULT_DECORTIQUEUR_EXERCISES.map((ex) => {
+    const { grade, stream } = parseGradeAndStreamFromTrack(ex.gradeTrack);
+    const skillIds =
+      ex.skillIds && ex.skillIds.length > 0
+        ? ex.skillIds
+        : Array.from(
+            new Set(ex.steps.map((s) => s.skillId).filter((sid): sid is string => Boolean(sid)))
+          );
+    const primaryNode = skillIds[0] ? NODE_BY_ID.get(skillIds[0]) : undefined;
+    const derivedDomain: BankItem['domain'] =
+      primaryNode?.d === 'GEO'
+        ? 'DOM-GEO'
+        : primaryNode?.d === 'MEA'
+          ? 'DOM-MEA'
+          : primaryNode?.d === 'DAT'
+            ? 'DOM-DAT'
+            : 'DOM-NUM';
+
+    const gate: QAState =
+      ex.gate && (VALID_QA_STATES as readonly string[]).includes(ex.gate)
+        ? (ex.gate as QAState)
+        : 'draft';
+
+    const expected = ex.steps
+      .map((s) => (s.result ? `${s.num}) ${s.result}` : ''))
+      .filter(Boolean)
+      .join(' · ');
+
+    const traps = ex.steps
+      .map((s) => s.trap)
+      .filter(Boolean)
+      .slice(0, 2);
+    const notesParts = [ex.sourceNotesAr, ...traps].filter(Boolean);
+
+    return {
+      id: ex.id,
+      grade,
+      stream,
+      unit_code: [ex.gradeTrack, ex.term, ex.level].filter(Boolean).join(' · ') || ex.id,
+      unit_title: ex.docType ? `${ex.title} (${ex.docType})` : ex.title,
+      source_bank: 'k12-sympy-v2.9.1',
+      domain: derivedDomain,
+      diff:
+        ex.steps.length >= 3 || ex.itemType === 'وضعية إدماجية'
+          ? 'high'
+          : ex.steps.length === 2
+            ? 'medium'
+            : 'low',
+      gate,
+      prompt: stripHtml(ex.statement),
+      expected,
+      skills: skillIds,
+      steps: ex.steps.map((s, idx) => ({
+        step_id: s.id,
+        order: idx + 1,
+        depends_on_steps: s.deps,
+        step_skills: s.skillId ? [s.skillId] : [],
+        gate,
+      })),
+      distractor_note: notesParts.join(' · ') || undefined,
+      points_official: ex.points,
+      sympy_verified: Boolean(ex.sympyVerified),
+    };
+  });
+}
+
 export function loadQAOverrides(): Record<string, QAOverride> {
   try {
     const raw = localStorage.getItem(OVERRIDES_KEY);
@@ -1175,11 +1257,19 @@ export function loadQAAuditLog(): QAAuditLogEntry[] {
 
 export function getAllBankItems(): BankItem[] {
   const overrides = loadQAOverrides();
-  const base: BankItem[] = [
+  const combined: BankItem[] = [
     ...CURATED_PUBLISHED_BANK.map((x) => ({ ...x, steps: x.steps.map((s) => ({ ...s })) })),
+    ...buildK12CorpusBankItems(),
     ...buildFourLayerItems(),
     ...buildRemediationBankItems(),
   ];
+
+  const seenIds = new Set<string>();
+  const base = combined.filter((item) => {
+    if (seenIds.has(item.id)) return false;
+    seenIds.add(item.id);
+    return true;
+  });
 
   return base.map((it) => {
     const ov = overrides[it.id];

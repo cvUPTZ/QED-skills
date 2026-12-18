@@ -100,6 +100,28 @@ export const VerbGlyphSvg: React.FC<{
           <path d="M13.6 3.2l7 4.8-7 4.8ZM10.4 11.2l-7 4.8 7 4.8Z" fill={fg} />
         </>
       );
+    case 'قارن':
+      return (
+        <g stroke={fg} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" fill="none">
+          <path d="M4.5 6.5l5.5 5.5-5.5 5.5" />
+          <path d="M19.5 6.5L14 12l5.5 5.5" />
+        </g>
+      );
+    case 'رتّب':
+      return (
+        <g fill={fg}>
+          <rect x="4" y="14" width="4" height="6" rx="1" />
+          <rect x="10" y="9.5" width="4" height="10.5" rx="1" />
+          <rect x="16" y="4.5" width="4" height="15.5" rx="1" />
+        </g>
+      );
+    case 'أنشئ':
+      return (
+        <g stroke={fg} strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" fill="none">
+          <path d="M4.5 19.5L12 4.5l7.5 15Z" />
+          <circle cx="12" cy="14" r="1.6" fill={fg} stroke="none" />
+        </g>
+      );
     case 'احسب':
     default:
       return (

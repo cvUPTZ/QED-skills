@@ -105,7 +105,7 @@ interface DecorticationLogItem {
 const KIND_LABELS: Record<string, string> = {
   mastery: 'ملف إتقان',
   path: 'مسار تعلّمي',
-  exercises: 'تمارين 4AM',
+  exercises: 'مكتبة تمارين K–12',
   decorticated: 'تمارين dzexams مفكّكة',
   backup: 'نسخة شاملة',
 };

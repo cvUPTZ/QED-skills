@@ -1,10 +1,12 @@
-import rawExercises from '../data/decortiqueur4am.json';
+import rawK12Corpus from '../data/qedK12Exercises.json';
+import { DOMAIN_META, NODE_BY_ID } from './curriculum';
 
 export type ActionFamily = 'calc' | 'prove' | 'write';
 export type StepRawStatus = 'neutral' | 'mastered' | 'assisted' | 'failed';
 export type StepComputedStatus = StepRawStatus | 'blocked';
 export type ProbeVerdict = 'slip' | 'gap' | null;
 export type ScenarioPreset = 'cascade' | 'partial' | 'blank' | null;
+export type K12Cycle = 'primary' | 'middle' | 'secondary';
 
 export interface DecortiqueurStep {
   id: string;
@@ -17,6 +19,13 @@ export interface DecortiqueurStep {
   prereq: string;
   skillId?: string;
   prereqSkillId?: string | null;
+  prereqSkillIds?: string[];
+  subQuestion?: string;
+  cascadeRisk?: boolean;
+  cognitiveDemand?: string;
+  learningRoles?: string[];
+  errorCategory?: string;
+  probeAnswer?: string;
   deps: string[];
   iso: string | null;
   clue: string;
@@ -28,6 +37,19 @@ export interface DecortiqueurStep {
 
 export interface DecortiqueurExercise {
   id: string;
+  gradeTrack?: string;
+  term?: string;
+  docType?: string;
+  source?: string;
+  itemType?: string;
+  estimatedMinutes?: number;
+  skillIds?: string[];
+  prereqSkillIds?: string[];
+  hasFigure?: boolean;
+  parametricArchetypeId?: string;
+  sourceNotesAr?: string;
+  sympyVerified?: boolean;
+  gate?: string;
   level: string;
   chapter: string;
   indexLabel: string;
@@ -65,6 +87,80 @@ export interface NodeTypeMeta {
   fold?: string;
 }
 
+export const GRADE_TRACK_ORDER = [
+  '1AP',
+  '2AP',
+  '3AP',
+  '4AP',
+  '5AP',
+  '1AM',
+  '2AM',
+  '3AM',
+  '4AM',
+  '1AS-ST',
+  '2AS-SCI',
+  '3AS-LP',
+  '3AS-SE',
+  '3AS-M',
+  '3AS-TM',
+  '3AS-GE',
+] as const;
+
+export const GRADE_TRACK_LABELS_AR: Record<string, string> = {
+  '1AP': '1AP · الأولى ابتدائي',
+  '2AP': '2AP · الثانية ابتدائي',
+  '3AP': '3AP · الثالثة ابتدائي',
+  '4AP': '4AP · الرابعة ابتدائي',
+  '5AP': '5AP · الخامسة ابتدائي',
+  '1AM': '1AM · الأولى متوسط',
+  '2AM': '2AM · الثانية متوسط',
+  '3AM': '3AM · الثالثة متوسط',
+  '4AM': '4AM · الرابعة متوسط (BEM)',
+  '1AS-ST': '1AS-ST · أولى ثانوي ع.ت',
+  '2AS-SCI': '2AS-SCI · ثانية ثانوي علمي',
+  '3AS-LP': '3AS-LP · آداب وفلسفة (BAC)',
+  '3AS-SE': '3AS-SE · علوم تجريبية (BAC)',
+  '3AS-M': '3AS-M · رياضيات (BAC)',
+  '3AS-TM': '3AS-TM · تقني رياضي (BAC)',
+  '3AS-GE': '3AS-GE · تسيير واقتصاد (BAC)',
+};
+
+export const COGNITIVE_DEMAND_AR: Record<string, string> = {
+  recall: 'استرجاع وتذكّر',
+  conceptual: 'فهم مفاهيمي',
+  application: 'تطبيق إجرائي',
+  reasoning: 'استدلال وبرهان',
+  synthesis: 'تركيب وإدماج',
+};
+
+export const ERROR_CATEGORY_AR: Record<string, string> = {
+  prototyping: 'خطأ تمثيل أولي',
+  careless_slip: 'زلّة حسابية عابرة',
+  procedural: 'خلل إجرائي في الخوارزمية',
+  conceptual: 'عائق مفاهيمي عميق',
+  sign_error: 'خطأ في الإشارات',
+  unit_conversion: 'خلل في تحويل الوحدات',
+  formula_confusion: 'خلط بين القوانين',
+  order_of_operations: 'إخلال بأولوية العمليات',
+  misreading: 'قراءة ناقصة للمعطيات',
+  cascade: 'خطأ متتالٍ من خطوة سابقة',
+};
+
+export function getCycleForTrack(track?: string): K12Cycle {
+  const t = (track || '').toUpperCase();
+  if (t.includes('AP')) return 'primary';
+  if (t.includes('AS')) return 'secondary';
+  return 'middle';
+}
+
+export function isBacExercise(ex: Pick<DecortiqueurExercise, 'term' | 'docType' | 'gradeTrack'>): boolean {
+  return (
+    ex.docType === 'BAC رسمي' ||
+    ex.term === 'بكالوريا' ||
+    Boolean(ex.gradeTrack && ex.gradeTrack.startsWith('3AS'))
+  );
+}
+
 export const ACTION_FAMILIES: Record<ActionFamily, NodeTypeMeta> = {
   calc: {
     family: 'calc',
@@ -95,11 +191,14 @@ export const VERB_TO_FAMILY: Record<string, ActionFamily> = {
   أوجد: 'calc',
   عيّن: 'calc',
   'حلّ': 'calc',
+  'رتّب': 'calc',
   'بيّن': 'prove',
   برهن: 'prove',
   استنتج: 'prove',
+  قارن: 'prove',
   اكتب: 'write',
   اجعل: 'write',
+  أنشئ: 'write',
 };
 
 export const STATUS_LABELS: Record<StepComputedStatus, string> = {
@@ -124,14 +223,12 @@ export const HINT_STAGE_NAMES = [
   'دعم ملموس',
 ] as const;
 
-export const JSON_IMPORT_SAMPLE = `{ "exercises": [ {
-  "id": "M99-E01", "title": "عنوان التمرين", "points": 3, "level": "نموذج مخصص", "chapter": "الكسور",
-  "statement": "نص التمرين…",
-  "lanes": [["سؤال 1",["S1"]],["سؤال 2",["S2","S3"]]],
+export const JSON_IMPORT_SAMPLE = `{ "schemaVersion": "qed-studio-k12-v2.9.1", "exercises": [ {
+  "exerciseId": "DZ-4AM-T1-M99-E01", "gradeTrack": "4AM", "term": "الفصل 1", "docType": "فرض",
+  "titleAr": "عنوان التمرين", "points": 3, "statementAr": "نص التمرين…",
   "steps": [
-    {"id":"S1","verb":"احسب","pts":"1 ن","title":"…","result":"…","prereq":"…","deps":[]},
-    {"id":"S2","verb":"بيّن","pts":"1 ن","title":"…","deps":["S1"]},
-    {"id":"S3","verb":"استنتج","pts":"1 ن","title":"…","deps":["S2"]}
+    {"stepId":"S1","order":1,"actionVerb":"احسب","points":1,"title":"…","skillId":"4AM-001","expectedAnswer":"…","dependsOnSteps":[]},
+    {"stepId":"S2","order":2,"actionVerb":"بيّن","points":2,"title":"…","skillId":"4AM-004","dependsOnSteps":["S1"]}
   ] } ] }`;
 
 export function parseStepPoints(step: Pick<DecortiqueurStep, 'pts'>): number {
@@ -571,8 +668,60 @@ export function stripHtml(raw: string): string {
   return raw.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
 }
 
+function formatPointsLabel(rawPoints: unknown, fallbackPts: unknown): string {
+  if (typeof fallbackPts === 'string' && fallbackPts.trim()) return fallbackPts.trim();
+  if (typeof rawPoints === 'number' && Number.isFinite(rawPoints)) {
+    const clean = Number.isInteger(rawPoints) ? String(rawPoints) : String(Number(rawPoints.toFixed(2)));
+    return `${clean} ن`;
+  }
+  return '1 ن';
+}
+
+function resolvePrereqLabel(rawPrereq: unknown, prereqSkillIds: string[]): string {
+  if (typeof rawPrereq === 'string' && rawPrereq.trim()) return rawPrereq.trim();
+  if (prereqSkillIds.length === 0) return '';
+  return prereqSkillIds
+    .map((sid) => {
+      const node = NODE_BY_ID.get(sid);
+      return node ? `${sid} · ${node.name}` : sid;
+    })
+    .join(' ، ');
+}
+
+function normalizeHints(rawHints: unknown): string[] {
+  if (!Array.isArray(rawHints)) return [];
+  return rawHints
+    .map((h) => {
+      if (typeof h === 'string') return h.trim();
+      if (h && typeof h === 'object' && typeof (h as Record<string, unknown>).textAr === 'string') {
+        return String((h as Record<string, unknown>).textAr).trim();
+      }
+      return '';
+    })
+    .filter(Boolean);
+}
+
+function deriveLanesFromSubQuestions(steps: DecortiqueurStep[]): Array<[string, string[]]> | undefined {
+  const orderedLabels: string[] = [];
+  const groups = new Map<string, string[]>();
+  for (const s of steps) {
+    const sub = (s.subQuestion || '').trim();
+    const label = sub ? (sub.startsWith('سؤال') || sub.startsWith('الجزء') ? sub : `سؤال ${sub}`) : 'التمرين';
+    if (!groups.has(label)) {
+      groups.set(label, []);
+      orderedLabels.push(label);
+    }
+    groups.get(label)!.push(s.id);
+  }
+  if (orderedLabels.length <= 1) {
+    return [[orderedLabels[0] ?? 'التمرين', steps.map((s) => s.id)]];
+  }
+  return orderedLabels.map((lbl) => [lbl, groups.get(lbl)!]);
+}
+
 /**
  * Validates, normalizes, and checks for cycles in imported exercise JSON.
+ * Supports both QED Studio K-12 v2.9.1 schema and legacy decortiqueur JSON.
  */
 export function normalizeExercise(
   raw: unknown,
@@ -582,42 +731,122 @@ export function normalizeExercise(
     return { err: `#${index + 1}: ليس تمريناً صالحاً` };
   }
   const obj = raw as Record<string, unknown>;
-  const id = String(obj.id || `X${index + 1}`);
+  const id = String(obj.exerciseId || obj.id || `X${index + 1}`);
   if (!Array.isArray(obj.steps) || obj.steps.length === 0) {
     return { err: `${id}: لا توجد خطوات` };
   }
 
   const rawSteps = obj.steps as Array<Record<string, unknown>>;
-  const ids = rawSteps.map((s) => (s && typeof s.id === 'string' ? s.id : null));
+  const ids = rawSteps.map((s) => {
+    if (!s || typeof s !== 'object') return null;
+    if (typeof s.stepId === 'string' && s.stepId.trim()) return s.stepId.trim();
+    if (typeof s.id === 'string' && s.id.trim()) return s.id.trim();
+    return null;
+  });
   if (ids.some((x) => !x) || new Set(ids).size !== ids.length) {
     return { err: `${id}: معرّفات الخطوات ناقصة أو مكررة` };
   }
 
   const idSet = new Set(ids as string[]);
-  const steps: DecortiqueurStep[] = rawSteps.map((s, k) => ({
-    id: String(s.id),
-    num: typeof s.num === 'string' && s.num ? s.num : String(k + 1).padStart(2, '0'),
-    verb: typeof s.verb === 'string' && s.verb ? s.verb : 'احسب',
-    pts: typeof s.pts === 'string' && s.pts ? s.pts : '1 ن',
-    row: typeof s.row === 'number' ? s.row : 0,
-    title: typeof s.title === 'string' && s.title ? s.title : `خطوة ${k + 1}`,
-    result: typeof s.result === 'string' ? s.result : '',
-    prereq: typeof s.prereq === 'string' ? s.prereq : '',
-    skillId: typeof s.skillId === 'string' && s.skillId.trim() ? s.skillId.trim() : undefined,
-    prereqSkillId:
-      typeof s.prereqSkillId === 'string' && s.prereqSkillId.trim()
-        ? s.prereqSkillId.trim()
-        : null,
-    deps: Array.isArray(s.deps)
-      ? (s.deps.filter((d) => typeof d === 'string' && idSet.has(d) && d !== s.id) as string[])
-      : [],
-    iso: typeof s.iso === 'string' && s.iso.trim() ? s.iso : null,
-    clue: typeof s.clue === 'string' ? s.clue : '',
-    alternatives: typeof s.alternatives === 'string' ? s.alternatives : '',
-    trap: typeof s.trap === 'string' ? s.trap : '',
-    probe: typeof s.probe === 'string' ? s.probe : '',
-    hints: Array.isArray(s.hints) ? s.hints.map((h) => String(h)) : [],
-  }));
+  const steps: DecortiqueurStep[] = rawSteps.map((s, k) => {
+    const stepId = String(s.stepId || s.id);
+    const rawDeps = Array.isArray(s.dependsOnSteps)
+      ? s.dependsOnSteps
+      : Array.isArray(s.deps)
+        ? s.deps
+        : [];
+    const prereqSkillIds = Array.isArray(s.prereqSkillIds)
+      ? (s.prereqSkillIds.filter((x) => typeof x === 'string' && x.trim()) as string[])
+      : typeof s.prereqSkillId === 'string' && s.prereqSkillId.trim()
+        ? [s.prereqSkillId.trim()]
+        : [];
+
+    let probeText = typeof s.probe === 'string' ? s.probe : '';
+    let probeAnswer: string | undefined;
+    if (!probeText && s.discriminatingProbe && typeof s.discriminatingProbe === 'object') {
+      const dp = s.discriminatingProbe as Record<string, unknown>;
+      const promptAr = typeof dp.promptAr === 'string' ? dp.promptAr.trim() : '';
+      const answer = typeof dp.answer === 'string' ? dp.answer.trim() : '';
+      probeAnswer = answer || undefined;
+      probeText = promptAr && answer ? `${promptAr} — الجواب المتوقع: ${answer}` : promptAr;
+    }
+
+    const orderNum =
+      typeof s.order === 'number' && Number.isFinite(s.order)
+        ? String(s.order).padStart(2, '0')
+        : typeof s.num === 'string' && s.num
+          ? s.num
+          : String(k + 1).padStart(2, '0');
+
+    const rawIso =
+      typeof s.isolatedEntryGivensAr === 'string'
+        ? s.isolatedEntryGivensAr
+        : typeof s.iso === 'string'
+          ? s.iso
+          : '';
+
+    return {
+      id: stepId,
+      num: orderNum,
+      verb:
+        typeof s.actionVerb === 'string' && s.actionVerb.trim()
+          ? s.actionVerb.trim()
+          : typeof s.verb === 'string' && s.verb.trim()
+            ? s.verb.trim()
+            : 'احسب',
+      pts: formatPointsLabel(s.points, s.pts),
+      row: typeof s.row === 'number' ? s.row : k,
+      title: typeof s.title === 'string' && s.title ? s.title : `خطوة ${k + 1}`,
+      result:
+        typeof s.expectedAnswer === 'string'
+          ? s.expectedAnswer
+          : typeof s.result === 'string'
+            ? s.result
+            : '',
+      prereq: resolvePrereqLabel(s.prereq, prereqSkillIds),
+      skillId: typeof s.skillId === 'string' && s.skillId.trim() ? s.skillId.trim() : undefined,
+      prereqSkillId: prereqSkillIds[0] ?? null,
+      prereqSkillIds: prereqSkillIds.length > 0 ? prereqSkillIds : undefined,
+      subQuestion:
+        typeof s.subQuestion === 'string' && s.subQuestion.trim() ? s.subQuestion.trim() : undefined,
+      cascadeRisk: typeof s.cascadeRisk === 'boolean' ? s.cascadeRisk : undefined,
+      cognitiveDemand:
+        typeof s.cognitiveDemand === 'string' && s.cognitiveDemand.trim()
+          ? s.cognitiveDemand.trim()
+          : undefined,
+      learningRoles: Array.isArray(s.learningRoles)
+        ? (s.learningRoles.filter((r) => typeof r === 'string') as string[])
+        : undefined,
+      errorCategory:
+        typeof s.errorCategory === 'string' && s.errorCategory.trim()
+          ? s.errorCategory.trim()
+          : undefined,
+      probeAnswer,
+      deps: rawDeps.filter(
+        (d): d is string => typeof d === 'string' && idSet.has(d) && d !== stepId
+      ),
+      iso: rawIso.trim() ? rawIso.trim() : null,
+      clue:
+        typeof s.triggerClueAr === 'string'
+          ? s.triggerClueAr
+          : typeof s.clue === 'string'
+            ? s.clue
+            : '',
+      alternatives: typeof s.acceptedAlternatives === 'string'
+        ? s.acceptedAlternatives
+        : typeof s.alternatives === 'string'
+          ? s.alternatives
+          : '',
+      trap:
+        typeof s.commonTrapAr === 'string'
+          ? s.commonTrapAr
+          : typeof s.trap === 'string'
+            ? s.trap
+            : '',
+      probe: probeText,
+      hints: normalizeHints(s.hints),
+    };
+  });
 
   // Cycle detection via 3-color DFS
   const byId: Record<string, DecortiqueurStep> = {};
@@ -641,25 +870,91 @@ export function normalizeExercise(
     ? (obj.lanes.filter(
         (l) => Array.isArray(l) && l.length === 2 && typeof l[0] === 'string' && Array.isArray(l[1])
       ) as Array<[string, string[]]>)
-    : undefined;
+    : deriveLanesFromSubQuestions(steps);
 
   const totalPts = steps.reduce((acc, s) => acc + parseStepPoints(s), 0);
+  const title =
+    typeof obj.titleAr === 'string' && obj.titleAr.trim()
+      ? obj.titleAr.trim()
+      : typeof obj.title === 'string' && obj.title.trim()
+        ? obj.title.trim()
+        : id;
+
+  const gradeTrack =
+    typeof obj.gradeTrack === 'string' && obj.gradeTrack.trim()
+      ? obj.gradeTrack.trim()
+      : undefined;
+  const term = typeof obj.term === 'string' && obj.term.trim() ? obj.term.trim() : undefined;
+  const docType =
+    typeof obj.docType === 'string' && obj.docType.trim() ? obj.docType.trim() : undefined;
+  const modelOrLevel =
+    typeof obj.model === 'string' && obj.model.trim()
+      ? obj.model.trim()
+      : typeof obj.level === 'string'
+        ? obj.level.trim()
+        : '';
+
+  const skillIds = Array.isArray(obj.skillIds)
+    ? (obj.skillIds.filter((x) => typeof x === 'string' && x.trim()) as string[])
+    : Array.from(new Set(steps.map((s) => s.skillId).filter((x): x is string => Boolean(x))));
+  const prereqSkillIds = Array.isArray(obj.prereqSkillIds)
+    ? (obj.prereqSkillIds.filter((x) => typeof x === 'string' && x.trim()) as string[])
+    : undefined;
+
+  const primarySkillNode = skillIds[0] ? NODE_BY_ID.get(skillIds[0]) : undefined;
+  const derivedChapter =
+    typeof obj.chapter === 'string' && obj.chapter.trim()
+      ? obj.chapter.trim()
+      : primarySkillNode
+        ? DOMAIN_META[primarySkillNode.d]?.labelAr ?? ''
+        : [docType, term].filter(Boolean).join(' · ');
 
   return {
     ex: {
       id,
-      level: typeof obj.level === 'string' ? obj.level : '',
-      chapter: typeof obj.chapter === 'string' ? obj.chapter : '',
+      gradeTrack,
+      term,
+      docType,
+      source: typeof obj.source === 'string' && obj.source.trim() ? obj.source.trim() : undefined,
+      itemType:
+        typeof obj.itemType === 'string' && obj.itemType.trim() ? obj.itemType.trim() : undefined,
+      estimatedMinutes:
+        typeof obj.estimatedMinutes === 'number' && obj.estimatedMinutes > 0
+          ? obj.estimatedMinutes
+          : undefined,
+      skillIds: skillIds.length > 0 ? skillIds : undefined,
+      prereqSkillIds: prereqSkillIds && prereqSkillIds.length > 0 ? prereqSkillIds : undefined,
+      hasFigure: typeof obj.hasFigure === 'boolean' ? obj.hasFigure : undefined,
+      parametricArchetypeId:
+        typeof obj.parametricArchetypeId === 'string' && obj.parametricArchetypeId.trim()
+          ? obj.parametricArchetypeId.trim()
+          : undefined,
+      sourceNotesAr:
+        typeof obj.sourceNotesAr === 'string' && obj.sourceNotesAr.trim()
+          ? obj.sourceNotesAr.trim()
+          : undefined,
+      sympyVerified: typeof obj.sympyVerified === 'boolean' ? obj.sympyVerified : undefined,
+      gate: typeof obj.gate === 'string' && obj.gate.trim() ? obj.gate.trim() : undefined,
+      level: modelOrLevel,
+      chapter: derivedChapter,
       indexLabel:
-        typeof obj.indexLabel === 'string' && obj.indexLabel
-          ? obj.indexLabel
-          : typeof obj.title === 'string' && obj.title
-            ? obj.title
-            : id,
-      title: typeof obj.title === 'string' && obj.title ? obj.title : id,
+        typeof obj.indexLabel === 'string' && obj.indexLabel.trim()
+          ? obj.indexLabel.trim()
+          : title,
+      title,
       points: typeof obj.points === 'number' && obj.points > 0 ? obj.points : totalPts,
-      statement: typeof obj.statement === 'string' ? obj.statement : '',
-      transferVariant: typeof obj.transferVariant === 'string' ? obj.transferVariant : '',
+      statement:
+        typeof obj.statementAr === 'string'
+          ? obj.statementAr
+          : typeof obj.statement === 'string'
+            ? obj.statement
+            : '',
+      transferVariant:
+        typeof obj.transferVariantAr === 'string'
+          ? obj.transferVariantAr
+          : typeof obj.transferVariant === 'string'
+            ? obj.transferVariant
+            : '',
       sourceFile: typeof obj.sourceFile === 'string' && obj.sourceFile ? obj.sourceFile : undefined,
       sourceDriveId:
         typeof obj.sourceDriveId === 'string' && obj.sourceDriveId ? obj.sourceDriveId : undefined,
@@ -689,8 +984,25 @@ export function parseImportedLibrary(json: unknown): {
   return { ok, bad, total: arr.length };
 }
 
+const k12RawObject = rawK12Corpus as {
+  schemaVersion?: string;
+  catalogVersion?: string;
+  totalSkillsInCatalog?: number;
+  totalExercises?: number;
+  totalAtomicSteps?: number;
+  exercises?: unknown[];
+};
+
+export const K12_CORPUS_META = {
+  schemaVersion: k12RawObject.schemaVersion ?? 'qed-studio-k12-v2.9.1',
+  catalogVersion: k12RawObject.catalogVersion ?? 'QED_Knowledge_Base_Master-v5.1',
+  totalSkillsInCatalog: k12RawObject.totalSkillsInCatalog ?? 314,
+  totalExercises: k12RawObject.totalExercises ?? 374,
+  totalAtomicSteps: k12RawObject.totalAtomicSteps ?? 738,
+};
+
 export const DEFAULT_DECORTIQUEUR_EXERCISES: DecortiqueurExercise[] = (
-  rawExercises as unknown[]
+  k12RawObject.exercises ?? []
 )
   .map((item, idx) => normalizeExercise(item, idx).ex)
   .filter((ex): ex is DecortiqueurExercise => Boolean(ex));

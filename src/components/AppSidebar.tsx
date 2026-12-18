@@ -72,7 +72,7 @@ const UNIVERSE_SUBS: Array<{
 ];
 
 const DECOMPOSITION_SUBS: Array<{ id: DecompositionSubTab; label: string }> = [
-  { id: '4am', label: 'محلّل 4AM (65 تمريناً)' },
+  { id: '4am', label: 'محلّل K–12 (374 تمريناً)' },
   { id: 'primary', label: 'الطور الابتدائي (1AP–5AP)' },
 ];
 
@@ -409,7 +409,7 @@ export const AppSidebar: React.FC<AppSidebarProps> = ({
                     : 'text-[#64606E] hover:bg-[#EFEAE0] dark:text-[#94A3B8] dark:hover:bg-[#171D2E]'
                 }`}
               >
-                {i === 0 ? '4AM' : 'AP'}
+                {i === 0 ? 'K12' : 'AP'}
               </button>
             ))}
           </div>

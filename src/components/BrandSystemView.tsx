@@ -1378,7 +1378,7 @@ export const BrandSystemView: React.FC<BrandSystemViewProps> = ({ subTab }) => {
                   </div>
                   <div>
                     <div className="text-base font-bold leading-snug">
-                      284 مهارة وطنية · 65 تمريناً مفكّكاً · تشخيص عادل دون عقاب التتالي
+                      314 مهارة وطنية · 374 تمريناً مفكّكاً · تشخيص عادل دون عقاب التتالي
                     </div>
                     <div className="mt-2 flex items-center gap-3 text-[10.5px] text-[#94A3B8]">
                       <span>خريطة المنهاج</span>

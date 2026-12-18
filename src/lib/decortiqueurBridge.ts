@@ -29,6 +29,7 @@ export interface StepSkillLink {
   step: DecortiqueurStep;
   skillId: string;
   prereqSkillId: string | null;
+  prereqSkillIds: string[];
 }
 
 export interface LinkedExerciseSummary {
@@ -74,17 +75,24 @@ export interface ExerciseTraceOverlay {
   focusSkillId: string;
 }
 
-/** Deterministic Arabic pedagogical mapper: step text/chapter -> canonical QED skill_id + prereq_skill_id */
+const VALID_SKILL_ID_RE = /^[1-5]AP-|^[1-4]AM-|^[1-3]AS-/;
+
+/** Deterministic Arabic pedagogical mapper: honors verified K-12 skillId/prereqSkillIds first, then falls back to text inference */
 export function inferStepSkillMapping(
   step: DecortiqueurStep,
   exercise: DecortiqueurExercise
-): { skillId: string; prereqSkillId: string | null } {
-  if (step.skillId && /^[1-5]AP-|^[1-4]AM-|^[1-3]AS-/.test(step.skillId)) {
-    const explicitPrereq =
-      step.prereqSkillId && /^[1-5]AP-|^[1-4]AM-|^[1-3]AS-/.test(step.prereqSkillId)
-        ? step.prereqSkillId
-        : null;
-    return { skillId: step.skillId, prereqSkillId: explicitPrereq };
+): { skillId: string; prereqSkillId: string | null; prereqSkillIds: string[] } {
+  if (step.skillId && VALID_SKILL_ID_RE.test(step.skillId)) {
+    const rawPrereqs = [
+      ...(step.prereqSkillIds ?? []),
+      ...(step.prereqSkillId ? [step.prereqSkillId] : []),
+    ].filter((sid) => VALID_SKILL_ID_RE.test(sid) && sid !== step.skillId);
+    const uniquePrereqs = Array.from(new Set(rawPrereqs));
+    return {
+      skillId: step.skillId,
+      prereqSkillId: uniquePrereqs[0] ?? null,
+      prereqSkillIds: uniquePrereqs,
+    };
   }
 
   const txt = `${step.title} ${step.result} ${step.clue} ${step.prereq} ${exercise.chapter}`.toLowerCase();
@@ -146,7 +154,11 @@ export function inferStepSkillMapping(
     prereqSkillId = '4AM-015';
   }
 
-  return { skillId, prereqSkillId };
+  return {
+    skillId,
+    prereqSkillId,
+    prereqSkillIds: prereqSkillId ? [prereqSkillId] : [],
+  };
 }
 
 let cachedIndex: {
@@ -175,15 +187,15 @@ export function getDecortiqueurBridgeIndex() {
 
   allExercises.forEach((exercise, exerciseIndex) => {
     const steps: StepSkillLink[] = exercise.steps.map((step) => {
-      const { skillId, prereqSkillId } = inferStepSkillMapping(step, exercise);
-      return { step, skillId, prereqSkillId };
+      const { skillId, prereqSkillId, prereqSkillIds } = inferStepSkillMapping(step, exercise);
+      return { step, skillId, prereqSkillId, prereqSkillIds };
     });
 
     const touchedSet = new Set<string>();
     steps.forEach((st) => {
       touchedSet.add(st.skillId);
       coveredSkillIds.add(st.skillId);
-      if (st.prereqSkillId) coveredSkillIds.add(st.prereqSkillId);
+      st.prereqSkillIds.forEach((pid) => coveredSkillIds.add(pid));
     });
 
     const summary: LinkedExerciseSummary = {
@@ -297,14 +309,15 @@ export function buildExerciseTraceOverlay(exerciseId: string): ExerciseTraceOver
     badges.push({ stepId: link.step.id, num: link.step.num, status });
     stepBadgesBySkill.set(link.skillId, badges);
 
-    if (link.prereqSkillId && link.prereqSkillId !== link.skillId) {
-      litSkillIds.add(link.prereqSkillId);
-      prereqSkillIds.add(link.prereqSkillId);
-      const ak = `pre:${link.prereqSkillId}->${link.skillId}`;
+    for (const pid of link.prereqSkillIds) {
+      if (pid === link.skillId) continue;
+      litSkillIds.add(pid);
+      prereqSkillIds.add(pid);
+      const ak = `pre:${pid}->${link.skillId}`;
       if (!seenArcKeys.has(ak)) {
         seenArcKeys.add(ak);
         arcs.push({
-          fromSkillId: link.prereqSkillId,
+          fromSkillId: pid,
           toSkillId: link.skillId,
           kind: 'prereq',
           isGap: status === 'failed',

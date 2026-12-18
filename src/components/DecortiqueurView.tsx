@@ -19,8 +19,12 @@ import {
 import {
   ACTION_FAMILIES,
   ActionFamily,
+  COGNITIVE_DEMAND_AR,
   DEFAULT_DECORTIQUEUR_EXERCISES,
   DecortiqueurExercise,
+  ERROR_CATEGORY_AR,
+  GRADE_TRACK_LABELS_AR,
+  GRADE_TRACK_ORDER,
   HINT_STAGE_NAMES,
   JSON_IMPORT_SAMPLE,
   ProbeVerdict,
@@ -33,14 +37,17 @@ import {
   clearCustomImportedExercises,
   computeExerciseStats,
   computeStepStatuses,
+  getCycleForTrack,
   getFamilyForVerb,
   getStepsById,
+  isBacExercise,
   loadMergedLibrary,
   parseImportedLibrary,
   parseStatementSegments,
   saveCustomImportedExercises,
   stripHtml,
 } from '../lib/decortiqueur';
+import { NODE_BY_ID } from '../lib/curriculum';
 import {
   CascadeAnalyticsCanvas,
   PointsLedgerCanvas,
@@ -66,6 +73,7 @@ interface DecortiqueurViewProps {
 type ScreenMode = 'library' | 'analyzer';
 type VizTab = 'swim' | 'cascade' | 'points';
 type SortKey = 'orig' | 'pts' | 'steps' | 'depth';
+type CycleFilter = 'all' | 'primary' | 'middle' | 'secondary' | 'bac';
 
 const SCENARIO_PRESETS: Array<{ key: Exclude<ScenarioPreset, null>; label: string }> = [
   { key: 'cascade', label: 'تعثّر متتالٍ' },
@@ -132,8 +140,11 @@ export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
 
   // Library filter & sort state
   const [query, setQuery] = useState<string>('');
+  const [cycleFilter, setCycleFilter] = useState<CycleFilter>('all');
+  const [trackFilter, setTrackFilter] = useState<string | null>(null);
+  const [termFilter, setTermFilter] = useState<string | null>(null);
+  const [docTypeFilter, setDocTypeFilter] = useState<string | null>(null);
   const [familyFilter, setFamilyFilter] = useState<ActionFamily | null>(null);
-  const [levelFilter, setLevelFilter] = useState<string | null>(null);
   const [sortBy, setSortBy] = useState<SortKey>('orig');
   const [visibleCount, setVisibleCount] = useState<number>(24);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
@@ -165,8 +176,60 @@ export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
     [allStats]
   );
 
-  const levels = useMemo(
-    () => Array.from(new Set(library.map((e) => e.level).filter(Boolean))),
+  const coveredSkillsCount = useMemo(() => {
+    const s = new Set<string>();
+    for (const ex of library) {
+      ex.skillIds?.forEach((id) => s.add(id));
+      ex.steps.forEach((st) => {
+        if (st.skillId) s.add(st.skillId);
+      });
+    }
+    return s.size;
+  }, [library]);
+
+  const cycleCounts = useMemo(() => {
+    const counts: Record<CycleFilter, number> = {
+      all: library.length,
+      primary: 0,
+      middle: 0,
+      secondary: 0,
+      bac: 0,
+    };
+    for (const ex of library) {
+      const cyc = getCycleForTrack(ex.gradeTrack);
+      counts[cyc] += 1;
+      if (isBacExercise(ex)) counts.bac += 1;
+    }
+    return counts;
+  }, [library]);
+
+  const availableTracks = useMemo(() => {
+    const set = new Set<string>();
+    for (const ex of library) {
+      if (!ex.gradeTrack) continue;
+      if (cycleFilter === 'bac' && !isBacExercise(ex)) continue;
+      if (
+        cycleFilter !== 'all' &&
+        cycleFilter !== 'bac' &&
+        getCycleForTrack(ex.gradeTrack) !== cycleFilter
+      ) {
+        continue;
+      }
+      set.add(ex.gradeTrack);
+    }
+    const orderIndex = new Map<string, number>(GRADE_TRACK_ORDER.map((t, i) => [t, i]));
+    return Array.from(set).sort(
+      (a, b) => (orderIndex.get(a) ?? 999) - (orderIndex.get(b) ?? 999) || a.localeCompare(b)
+    );
+  }, [library, cycleFilter]);
+
+  const availableTerms = useMemo(
+    () => Array.from(new Set(library.map((e) => e.term).filter((x): x is string => Boolean(x)))),
+    [library]
+  );
+
+  const availableDocTypes = useMemo(
+    () => Array.from(new Set(library.map((e) => e.docType).filter((x): x is string => Boolean(x)))),
     [library]
   );
 
@@ -180,12 +243,17 @@ export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
     return counts;
   }, [allStats]);
 
-  const hasActiveFilters = Boolean(query.trim() || familyFilter || levelFilter);
+  const hasActiveFilters = Boolean(
+    query.trim() || cycleFilter !== 'all' || trackFilter || termFilter || docTypeFilter || familyFilter
+  );
 
   const resetFilters = () => {
     setQuery('');
+    setCycleFilter('all');
+    setTrackFilter(null);
+    setTermFilter(null);
+    setDocTypeFilter(null);
     setFamilyFilter(null);
-    setLevelFilter(null);
     setSortBy('orig');
     setVisibleCount(24);
   };
@@ -201,17 +269,32 @@ export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
         return { ex, idx, stats: allStats[idx], famBreakdown };
       })
       .filter(({ ex, stats }) => {
+        if (cycleFilter === 'bac' && !isBacExercise(ex)) return false;
+        if (
+          cycleFilter !== 'all' &&
+          cycleFilter !== 'bac' &&
+          getCycleForTrack(ex.gradeTrack) !== cycleFilter
+        ) {
+          return false;
+        }
+        if (trackFilter && ex.gradeTrack !== trackFilter) return false;
+        if (termFilter && ex.term !== termFilter) return false;
+        if (docTypeFilter && ex.docType !== docTypeFilter) return false;
         if (familyFilter && !stats.fams.has(familyFilter)) return false;
-        if (levelFilter && ex.level !== levelFilter) return false;
         if (!q) return true;
         const haystack = [
           ex.id,
+          ex.gradeTrack ?? '',
+          ex.term ?? '',
+          ex.docType ?? '',
+          ex.source ?? '',
           ex.title,
           ex.indexLabel,
           ex.chapter,
           ex.level,
+          (ex.skillIds ?? []).join(' '),
           stripHtml(ex.statement),
-          ex.steps.map((s) => `${s.title} ${s.prereq}`).join(' '),
+          ex.steps.map((s) => `${s.title} ${s.prereq} ${s.skillId ?? ''}`).join(' '),
         ]
           .join(' ')
           .toLowerCase();
@@ -222,7 +305,17 @@ export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
     else if (sortBy === 'steps') list.sort((a, b) => b.stats.n - a.stats.n);
     else if (sortBy === 'depth') list.sort((a, b) => b.stats.depth - a.stats.depth);
     return list;
-  }, [library, allStats, query, familyFilter, levelFilter, sortBy]);
+  }, [
+    library,
+    allStats,
+    query,
+    cycleFilter,
+    trackFilter,
+    termFilter,
+    docTypeFilter,
+    familyFilter,
+    sortBy,
+  ]);
 
   const loadExercise = (
     idx: number,
@@ -323,12 +416,12 @@ export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
   };
 
   const handleExportJson = () => {
-    const payload = { version: 1, exercises: library };
+    const payload = { schemaVersion: 'qed-studio-k12-v2.9.1', exercises: library };
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'qed-4am-decortiqueur-exercises.json';
+    a.download = 'qed-k12-decortiqueur-exercises.json';
     document.body.appendChild(a);
     a.click();
     a.remove();
@@ -339,7 +432,9 @@ export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
     clearCustomImportedExercises();
     setLibrary(DEFAULT_DECORTIQUEUR_EXERCISES);
     setCustomCount(0);
-    setImportNotice('تمت استعادة المكتبة الأصلية (65 تمريناً · 13 نموذجاً).');
+    setImportNotice(
+      `تمت استعادة المكتبة الوطنية الأصلية (${DEFAULT_DECORTIQUEUR_EXERCISES.length} تمريناً · 1AP–3AS).`
+    );
   };
 
   // Analyzer derived state
@@ -393,18 +488,27 @@ export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
           <div className="min-w-0">
             <div className="text-[11px] font-semibold text-[#64606E] dark:text-[#94A3B8]">
               {screen === 'library'
-                ? `السنة الرابعة متوسط — الفصل الأول · ${levels.length} نموذجاً · ${library.length} تمريناً · ${totalStepsCount} خطوة ذرية`
-                : `${activeEx.id} · ${activeEx.level || 'السنة الرابعة متوسط'}${activeEx.chapter ? ` · ${activeEx.chapter}` : ''} · ${activeEx.points} ن`}
+                ? `المنهاج الجزائري 1AP–3AS · ${library.length} تمريناً مفكّكاً · ${totalStepsCount} خطوة ذرية · ${coveredSkillsCount} مهارة مرتبطة`
+                : [
+                    activeEx.id,
+                    activeEx.gradeTrack,
+                    activeEx.term,
+                    activeEx.docType,
+                    activeEx.level,
+                    `${activeEx.points} ن`,
+                    activeEx.estimatedMinutes ? `${activeEx.estimatedMinutes} د` : '',
+                    activeEx.sympyVerified ? 'محقّق SymPy' : '',
+                  ]
+                    .filter(Boolean)
+                    .join(' · ')}
             </div>
             <h1 className="mt-1 text-xl font-bold tracking-tight text-[#17161B] sm:text-2xl dark:text-[#F3F4F6]">
-              {screen === 'library'
-                ? 'مكتبة تفكيك التمارين'
-                : activeEx.indexLabel}
+              {screen === 'library' ? 'مكتبة تفكيك التمارين (1AP – 3AS)' : activeEx.title}
             </h1>
             {screen === 'library' && (
-              <p className="mt-1 max-w-2xl text-xs leading-relaxed text-[#64606E] dark:text-[#94A3B8]">
-                استعرض التمارين المحلولة حسب نوع العملية الرياضية أو النموذج، ثم افتح أي تمرين لفحص
-                بنيته التفكيكية وتتالي الأخطاء والمسار العلاجي.
+              <p className="mt-1 max-w-3xl text-xs leading-relaxed text-[#64606E] dark:text-[#94A3B8]">
+                فروض واختبارات جزائرية وبكالوريا 2026 مفكّكة إلى خطوات ذرية محقّقة رمزياً ومربوطة
+                بمهارات الخريطة الوطنية، مع عزل تتالي الأخطاء والمسار العلاجي.
               </p>
             )}
           </div>
@@ -463,6 +567,48 @@ export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
       {/* SCREEN B: EXERCISE LIBRARY (3-TIER DISCOVERY ARCHITECTURE) */}
       {screen === 'library' ? (
         <section className="mt-5 space-y-4">
+          {/* Cycle Segmented Tabs (Primary / Middle / Secondary / BAC 2026) */}
+          <div
+            role="tablist"
+            aria-label="تصفية حسب الطور التعليمي"
+            className="flex flex-wrap items-center gap-1.5 border-b border-[#E2DDD2] pb-3 dark:border-[#242C40]"
+          >
+            {(
+              [
+                { key: 'all', label: 'جميع الأطوار', count: cycleCounts.all },
+                { key: 'primary', label: 'الابتدائي (1AP–5AP)', count: cycleCounts.primary },
+                { key: 'middle', label: 'المتوسط (1AM–4AM)', count: cycleCounts.middle },
+                { key: 'secondary', label: 'الثانوي (1AS–3AS)', count: cycleCounts.secondary },
+                { key: 'bac', label: 'بكالوريا 2026', count: cycleCounts.bac },
+              ] as Array<{ key: CycleFilter; label: string; count: number }>
+            ).map((tab) => {
+              const active = cycleFilter === tab.key;
+              return (
+                <button
+                  key={tab.key}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => {
+                    setCycleFilter(tab.key);
+                    setTrackFilter(null);
+                    setVisibleCount(24);
+                  }}
+                  className={`inline-flex h-9 shrink-0 items-center gap-1.5 rounded-md border px-3 text-xs font-semibold whitespace-nowrap transition-colors ${
+                    active
+                      ? 'border-[#17161B] bg-[#17161B] text-white dark:border-[#B779FF] dark:bg-[#B779FF] dark:text-[#0A0E1A]'
+                      : 'border-[#E2DDD2] bg-[#FFFFFF] text-[#64606E] hover:border-[#6C22A6] hover:text-[#17161B] dark:border-[#242C40] dark:bg-[#111624] dark:text-[#94A3B8] dark:hover:text-[#F3F4F6]'
+                  }`}
+                >
+                  <span>{tab.label}</span>
+                  <span className="font-mono-math text-[11px] tabular-nums opacity-80">
+                    {tab.count}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
           {/* Tier 1: Primary Discovery (Search + Action Family + Collapsible Management Toggle) */}
           <div className="flex flex-wrap items-center gap-2.5">
             <div className="relative min-w-[260px] flex-1">
@@ -647,29 +793,67 @@ export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
             </div>
           )}
 
-          {/* Tier 2: Secondary Refinement Bar (Model Select + Sort Select + Result Count) */}
+          {/* Tier 2: Secondary Refinement Bar (Track + Term + DocType + Sort + Result Count) */}
           <div className="flex flex-wrap items-center justify-between gap-3 border-y border-[#E2DDD2] py-2.5 text-xs dark:border-[#242C40]">
             <div className="flex flex-wrap items-center gap-3">
-              <label className="inline-flex items-center gap-2">
-                <span className="font-semibold text-[#64606E] dark:text-[#94A3B8]">النموذج:</span>
+              <label className="inline-flex items-center gap-1.5">
+                <span className="font-semibold text-[#64606E] dark:text-[#94A3B8]">المستوى:</span>
                 <select
-                  value={levelFilter ?? ''}
+                  value={trackFilter ?? ''}
                   onChange={(e) => {
-                    setLevelFilter(e.target.value || null);
+                    setTrackFilter(e.target.value || null);
                     setVisibleCount(24);
                   }}
                   className="h-8 rounded-md border border-[#E2DDD2] bg-[#FFFFFF] px-2.5 text-xs font-semibold text-[#17161B] focus:border-[#6C22A6] focus:outline-none dark:border-[#242C40] dark:bg-[#111624] dark:text-[#F3F4F6]"
                 >
-                  <option value="">جميع النماذج ({levels.length})</option>
-                  {levels.map((lvl) => (
-                    <option key={lvl} value={lvl}>
-                      {lvl}
+                  <option value="">الكل ({availableTracks.length})</option>
+                  {availableTracks.map((tr) => (
+                    <option key={tr} value={tr}>
+                      {GRADE_TRACK_LABELS_AR[tr] ?? tr}
                     </option>
                   ))}
                 </select>
               </label>
 
-              <label className="inline-flex items-center gap-2">
+              <label className="inline-flex items-center gap-1.5">
+                <span className="font-semibold text-[#64606E] dark:text-[#94A3B8]">الفصل:</span>
+                <select
+                  value={termFilter ?? ''}
+                  onChange={(e) => {
+                    setTermFilter(e.target.value || null);
+                    setVisibleCount(24);
+                  }}
+                  className="h-8 rounded-md border border-[#E2DDD2] bg-[#FFFFFF] px-2.5 text-xs font-semibold text-[#17161B] focus:border-[#6C22A6] focus:outline-none dark:border-[#242C40] dark:bg-[#111624] dark:text-[#F3F4F6]"
+                >
+                  <option value="">جميع الفصول</option>
+                  {availableTerms.map((tm) => (
+                    <option key={tm} value={tm}>
+                      {tm}
+                    </option>
+                  ))}
+                </select>
+              </label>
+
+              <label className="inline-flex items-center gap-1.5">
+                <span className="font-semibold text-[#64606E] dark:text-[#94A3B8]">الوثيقة:</span>
+                <select
+                  value={docTypeFilter ?? ''}
+                  onChange={(e) => {
+                    setDocTypeFilter(e.target.value || null);
+                    setVisibleCount(24);
+                  }}
+                  className="h-8 rounded-md border border-[#E2DDD2] bg-[#FFFFFF] px-2.5 text-xs font-semibold text-[#17161B] focus:border-[#6C22A6] focus:outline-none dark:border-[#242C40] dark:bg-[#111624] dark:text-[#F3F4F6]"
+                >
+                  <option value="">جميع الأنواع</option>
+                  {availableDocTypes.map((dt) => (
+                    <option key={dt} value={dt}>
+                      {dt}
+                    </option>
+                  ))}
+                </select>
+              </label>
+
+              <label className="inline-flex items-center gap-1.5">
                 <span className="font-semibold text-[#64606E] dark:text-[#94A3B8]">الفرز:</span>
                 <select
                   value={sortBy}
@@ -695,7 +879,7 @@ export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
                   مسح الفلاتر
                 </button>
               )}
-              <span className="font-mono-math font-semibold text-[#64606E] dark:text-[#94A3B8]">
+              <span className="font-mono-math font-semibold tabular-nums text-[#64606E] dark:text-[#94A3B8]">
                 عرض {filteredRows.length} من {library.length} تمرين
               </span>
             </div>
@@ -718,26 +902,34 @@ export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
                         {/* Unboxed Editorial Meta Row */}
                         <div className="flex items-center justify-between gap-2 text-[11px]">
                           <div className="flex min-w-0 items-center gap-1.5">
-                            <span className="font-mono-math font-bold text-[#6C22A6] dark:text-[#C084FC]">
-                              {ex.id}
+                            <span className="font-mono-math shrink-0 font-bold text-[#6C22A6] dark:text-[#C084FC]">
+                              {ex.gradeTrack || ex.id}
                             </span>
-                            {ex.level && (
+                            {ex.term && (
+                              <>
+                                <span className="text-[#CFC9BC] dark:text-[#334155]">·</span>
+                                <span className="shrink-0 font-medium text-[#64606E] dark:text-[#94A3B8]">
+                                  {ex.term}
+                                </span>
+                              </>
+                            )}
+                            {ex.docType && (
                               <>
                                 <span className="text-[#CFC9BC] dark:text-[#334155]">·</span>
                                 <span className="truncate font-medium text-[#64606E] dark:text-[#94A3B8]">
-                                  {ex.level}
+                                  {ex.docType}
                                 </span>
                               </>
                             )}
                           </div>
-                          <span className="font-mono-math shrink-0 font-bold text-[#17161B] dark:text-[#E6E9F0]">
+                          <span className="font-mono-math shrink-0 font-bold tabular-nums text-[#17161B] dark:text-[#E6E9F0]">
                             {ex.points} ن
                           </span>
                         </div>
 
                         {/* Readable Arabic Title */}
                         <h2 className="mt-2 text-[15px] font-bold leading-snug text-[#17161B] group-hover:text-[#6C22A6] dark:text-[#F3F4F6] dark:group-hover:text-[#C084FC]">
-                          {ex.indexLabel}
+                          <MathText text={ex.title} />
                         </h2>
 
                         {/* Clean Statement Excerpt with Isolated Math */}
@@ -760,27 +952,38 @@ export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
                                     style={{ backgroundColor: meta.accent }}
                                   />
                                   <span>{meta.label}</span>
-                                  <span className="font-mono-math font-semibold text-[#17161B] dark:text-[#E6E9F0]">
+                                  <span className="font-mono-math font-semibold tabular-nums text-[#17161B] dark:text-[#E6E9F0]">
                                     {famBreakdown[fam]}
                                   </span>
                                 </span>
                               );
                             })}
+                          {ex.sympyVerified && (
+                            <span className="mr-auto text-[10.5px] font-semibold text-[#146C43] dark:text-[#4ADE80]">
+                              SymPy ✓
+                            </span>
+                          )}
                         </div>
                       </div>
 
                       {/* Card Footer with Structural Metrics & Explicit Inspection CTA */}
                       <div className="mt-4 flex w-full items-center justify-between gap-2 border-t border-[#EFEAE0] pt-3 text-[11px] dark:border-[#1E2436]">
-                        <div className="flex items-center gap-2 text-[#64606E] dark:text-[#94A3B8]">
-                          <span className="font-semibold text-[#17161B] dark:text-[#E6E9F0]">
-                            {stats.n} خطوات
+                        <div className="flex min-w-0 items-center gap-2 text-[#64606E] dark:text-[#94A3B8]">
+                          <span className="shrink-0 font-semibold tabular-nums text-[#17161B] dark:text-[#E6E9F0]">
+                            {stats.n} {stats.n === 1 ? 'خطوة' : 'خطوات'}
                           </span>
                           <span>·</span>
-                          <span>عمق {stats.depth}</span>
+                          <span className="shrink-0 tabular-nums">عمق {stats.depth}</span>
+                          {ex.estimatedMinutes && (
+                            <>
+                              <span>·</span>
+                              <span className="shrink-0 tabular-nums">{ex.estimatedMinutes} د</span>
+                            </>
+                          )}
                           {ex.chapter && (
                             <>
                               <span>·</span>
-                              <span className="max-w-[110px] truncate">{ex.chapter}</span>
+                              <span className="truncate">{ex.chapter}</span>
                             </>
                           )}
                         </div>
@@ -826,12 +1029,29 @@ export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
         <section className="mt-5 space-y-4">
           {/* Region A: Original Exercise Statement Plate */}
           <div className="rounded-lg border border-[#E2DDD2] bg-[#FFFFFF] px-5 py-4 dark:border-[#242C40] dark:bg-[#111624]">
-            <div className="text-[11px] font-bold text-[#6C22A6] dark:text-[#C084FC]">
-              نص التمرين الأصلي
+            <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+              <span className="font-bold text-[#6C22A6] dark:text-[#C084FC]">
+                نص التمرين الأصلي
+                {activeEx.itemType ? ` · ${activeEx.itemType}` : ''}
+              </span>
+              {activeEx.source && (
+                <span className="text-[#64606E] dark:text-[#94A3B8]">
+                  المصدر: {activeEx.source}
+                </span>
+              )}
             </div>
             <p className="mt-1.5 text-[15px] leading-8 text-[#17161B] dark:text-[#E6E9F0]">
               <FormattedStatement html={activeEx.statement} />
             </p>
+            {activeEx.sourceNotesAr &&
+              activeEx.sourceNotesAr.trim() !== 'محلول ومحقّق بـ SymPy.' && (
+                <div className="mt-3 rounded-md border border-[#E2DDD2] bg-[#FAF8F3] px-3.5 py-2 text-xs leading-relaxed text-[#64606E] dark:border-[#242C40] dark:bg-[#0D1322] dark:text-[#94A3B8]">
+                  <span className="ml-1.5 font-bold text-[#146C43] dark:text-[#4ADE80]">
+                    ملاحظة التدقيق الرمزي (SymPy):
+                  </span>
+                  <MathText text={activeEx.sourceNotesAr} />
+                </div>
+              )}
           </div>
 
           {/* Region B: Compact Unified Analysis Controls */}
@@ -1019,12 +1239,52 @@ export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
                   <MathText text={activeStep.title} />
                 </h2>
 
+                {activeStep.skillId && (() => {
+                  const targetNode = NODE_BY_ID.get(activeStep.skillId);
+                  return (
+                    <p className="mt-1 text-xs text-[#64606E] dark:text-[#94A3B8]">
+                      <span className="ml-1.5 font-bold text-[#6C22A6] dark:text-[#C084FC]">
+                        المهارة المستهدفة:
+                      </span>
+                      <span className="font-mono-math ml-1 font-semibold text-[#17161B] dark:text-[#F3F4F6]">
+                        {activeStep.skillId}
+                      </span>
+                      {targetNode ? (
+                        <>
+                          <span>· </span>
+                          <MathText text={targetNode.name} />
+                        </>
+                      ) : null}
+                    </p>
+                  );
+                })()}
+
                 {activeStep.prereq && (
                   <p className="mt-1 text-xs text-[#64606E] dark:text-[#94A3B8]">
-                    <span className="ml-1.5 font-bold text-[#6C22A6] dark:text-[#C084FC]">
-                      المهارة المرتبطة:
+                    <span className="ml-1.5 font-bold text-[#17161B] dark:text-[#E6E9F0]">
+                      المتطلب القبلي:
                     </span>
                     <MathText text={activeStep.prereq} />
+                  </p>
+                )}
+
+                {(activeStep.cognitiveDemand || activeStep.errorCategory) && (
+                  <p className="mt-1 text-[11px] text-[#64606E] dark:text-[#94A3B8]">
+                    {[
+                      activeStep.cognitiveDemand
+                        ? `المستوى المعرفي: ${
+                            COGNITIVE_DEMAND_AR[activeStep.cognitiveDemand] ??
+                            activeStep.cognitiveDemand
+                          }`
+                        : '',
+                      activeStep.errorCategory
+                        ? `نمط الخطأ: ${
+                            ERROR_CATEGORY_AR[activeStep.errorCategory] ?? activeStep.errorCategory
+                          }`
+                        : '',
+                    ]
+                      .filter(Boolean)
+                      .join(' · ')}
                   </p>
                 )}
 

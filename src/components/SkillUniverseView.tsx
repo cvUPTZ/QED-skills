@@ -142,7 +142,11 @@ export const SkillUniverseView: React.FC<SkillUniverseViewProps> = ({
 }) => {
   const layout = useMemo(() => getOrbitalLayout(), []);
   const longestChain = useMemo(() => getLongestPrerequisiteChain(), []);
-  const bridgeIndex = useMemo(() => getDecortiqueurBridgeIndex(), []);
+  const [libraryRevision, setLibraryRevision] = useState<number>(0);
+  const bridgeIndex = useMemo(() => {
+    void libraryRevision;
+    return getDecortiqueurBridgeIndex();
+  }, [libraryRevision]);
 
   // Full-bleed Explorer state — start in Overview with NO drawer open so the radial universe breathes 100%
   const [atlasViewMode, setAtlasViewMode] = useState<AtlasViewMode>('overview');
@@ -205,8 +209,13 @@ export const SkillUniverseView: React.FC<SkillUniverseViewProps> = ({
     const onStorage = (e: StorageEvent) => {
       if (e.key === STEP_EVIDENCE_STORAGE_KEY) bump();
     };
+    const bumpLib = () => {
+      setLibraryRevision((v) => v + 1);
+      bump();
+    };
     window.addEventListener('storage', onStorage);
     window.addEventListener('qed-step-evidence-changed', bump);
+    window.addEventListener('qed-library-changed', bumpLib);
     let bc: BroadcastChannel | null = null;
     if (typeof BroadcastChannel !== 'undefined') {
       bc = new BroadcastChannel(QED_SYNC_CHANNEL);
@@ -217,6 +226,7 @@ export const SkillUniverseView: React.FC<SkillUniverseViewProps> = ({
     return () => {
       window.removeEventListener('storage', onStorage);
       window.removeEventListener('qed-step-evidence-changed', bump);
+      window.removeEventListener('qed-library-changed', bumpLib);
       bc?.close();
     };
   }, []);
@@ -1190,7 +1200,7 @@ export const SkillUniverseView: React.FC<SkillUniverseViewProps> = ({
                   <div className="rounded-md border border-[#E2DDD2] border-r-[3px] border-r-[#1D4E89] bg-[#FAF8F3] p-2.5 dark:border-[#242C40] dark:border-r-[#60A5FA] dark:bg-[#0D1322]">
                     <div className="mb-1.5 flex items-center justify-between gap-2">
                       <span className="font-bold text-[#17161B] dark:text-[#F3F4F6]">
-                        تمارين مفكّكة 4AM ({linkedDecExercises.length} تمارين)
+                        تمارين مفكّكة ({linkedDecExercises.length})
                       </span>
                       {onOpenExerciseInDecortiqueur && (
                         <button
@@ -1205,7 +1215,7 @@ export const SkillUniverseView: React.FC<SkillUniverseViewProps> = ({
                       )}
                     </div>
                     <div className="divide-y divide-[#E2DDD2]/70 dark:divide-[#242C40]">
-                      {linkedDecExercises.slice(0, 4).map((entry) => {
+                      {linkedDecExercises.slice(0, 5).map((entry) => {
                         const exEv = stepEvAll[entry.exercise.id]?.st ?? {};
                         const matchingSteps = entry.steps
                           .filter((s) => s.skillId === selectedNode.id)
@@ -1221,7 +1231,7 @@ export const SkillUniverseView: React.FC<SkillUniverseViewProps> = ({
                                 className="min-w-0 truncate text-right text-[11.5px] font-bold text-[#17161B] hover:text-[#1D4E89] dark:text-[#F3F4F6]"
                               >
                                 <span className="font-mono-math ml-1 text-[#B83B28]">
-                                  {entry.exercise.id}
+                                  {entry.exercise.gradeTrack || entry.exercise.id}
                                 </span>
                                 {entry.exercise.title}
                               </button>
