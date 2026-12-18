@@ -15,6 +15,8 @@ export interface DecortiqueurStep {
   title: string;
   result: string;
   prereq: string;
+  skillId?: string;
+  prereqSkillId?: string | null;
   deps: string[];
   iso: string | null;
   clue: string;
@@ -33,6 +35,8 @@ export interface DecortiqueurExercise {
   points: number;
   statement: string;
   transferVariant: string;
+  sourceFile?: string;
+  sourceDriveId?: string;
   lanes?: Array<[string, string[]]>;
   steps: DecortiqueurStep[];
 }
@@ -599,6 +603,11 @@ export function normalizeExercise(
     title: typeof s.title === 'string' && s.title ? s.title : `خطوة ${k + 1}`,
     result: typeof s.result === 'string' ? s.result : '',
     prereq: typeof s.prereq === 'string' ? s.prereq : '',
+    skillId: typeof s.skillId === 'string' && s.skillId.trim() ? s.skillId.trim() : undefined,
+    prereqSkillId:
+      typeof s.prereqSkillId === 'string' && s.prereqSkillId.trim()
+        ? s.prereqSkillId.trim()
+        : null,
     deps: Array.isArray(s.deps)
       ? (s.deps.filter((d) => typeof d === 'string' && idSet.has(d) && d !== s.id) as string[])
       : [],
@@ -651,6 +660,9 @@ export function normalizeExercise(
       points: typeof obj.points === 'number' && obj.points > 0 ? obj.points : totalPts,
       statement: typeof obj.statement === 'string' ? obj.statement : '',
       transferVariant: typeof obj.transferVariant === 'string' ? obj.transferVariant : '',
+      sourceFile: typeof obj.sourceFile === 'string' && obj.sourceFile ? obj.sourceFile : undefined,
+      sourceDriveId:
+        typeof obj.sourceDriveId === 'string' && obj.sourceDriveId ? obj.sourceDriveId : undefined,
       lanes: rawLanes,
       steps,
     },
@@ -718,6 +730,9 @@ export function saveCustomImportedExercises(imported: DecortiqueurExercise[]): v
       else merged.push(item);
     }
     localStorage.setItem(CUSTOM_LIBRARY_KEY, JSON.stringify(merged));
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new CustomEvent('qed-library-changed'));
+    }
   } catch {
     // ignore storage limits
   }
@@ -726,6 +741,9 @@ export function saveCustomImportedExercises(imported: DecortiqueurExercise[]): v
 export function clearCustomImportedExercises(): void {
   try {
     localStorage.removeItem(CUSTOM_LIBRARY_KEY);
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new CustomEvent('qed-library-changed'));
+    }
   } catch {
     // ignore
   }

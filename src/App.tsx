@@ -13,6 +13,7 @@ import { DecortiqueurView } from './components/DecortiqueurView';
 import { ExerciseDecompositionView } from './components/ExerciseDecompositionView';
 import { DiagnosticsAuditView } from './components/DiagnosticsAuditView';
 import { QAReviewView } from './components/QAReviewView';
+import { GoogleDriveView } from './components/GoogleDriveView';
 import { BrandSubTab, BrandSystemView } from './components/BrandSystemView';
 import { buildDefaultDemoMastery } from './lib/curriculum';
 
@@ -212,6 +213,17 @@ export default function App() {
           <DiagnosticsAuditView
             subTab={diagnosticsSubTab}
             onOpenLearningPath={handleOpenLearningPath}
+          />
+        )}
+
+        {activeTab === 'drive' && (
+          <GoogleDriveView
+            studentName={masteryState.student}
+            studentMastery={masteryState.mastery}
+            targetSkillId={targetSkillId}
+            onApplyMastery={handleUpdateMastery}
+            onSyncComplete={() => setQaRevision((r) => r + 1)}
+            onOpenExerciseInDecortiqueur={handleOpenExerciseInDecortiqueur}
           />
         )}
 

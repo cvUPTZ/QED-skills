@@ -9,11 +9,11 @@
 // ============================================================================
 
 import {
-  DEFAULT_DECORTIQUEUR_EXERCISES,
   DecortiqueurExercise,
   DecortiqueurStep,
   ProbeVerdict,
   StepRawStatus,
+  loadMergedLibrary,
 } from './decortiqueur';
 
 export const STEP_EVIDENCE_STORAGE_KEY = 'qed_step_evidence_v1';
@@ -79,6 +79,14 @@ export function inferStepSkillMapping(
   step: DecortiqueurStep,
   exercise: DecortiqueurExercise
 ): { skillId: string; prereqSkillId: string | null } {
+  if (step.skillId && /^[1-5]AP-|^[1-4]AM-|^[1-3]AS-/.test(step.skillId)) {
+    const explicitPrereq =
+      step.prereqSkillId && /^[1-5]AP-|^[1-4]AM-|^[1-3]AS-/.test(step.prereqSkillId)
+        ? step.prereqSkillId
+        : null;
+    return { skillId: step.skillId, prereqSkillId: explicitPrereq };
+  }
+
   const txt = `${step.title} ${step.result} ${step.clue} ${step.prereq} ${exercise.chapter}`.toLowerCase();
 
   // 1. Primary skill inference (ordered from most specific to broadest)
@@ -147,14 +155,25 @@ let cachedIndex: {
   coveredSkillIds: Set<string>;
 } | null = null;
 
+export function invalidateDecortiqueurBridgeCache(): void {
+  cachedIndex = null;
+}
+
+if (typeof window !== 'undefined') {
+  window.addEventListener('qed-library-changed', () => {
+    cachedIndex = null;
+  });
+}
+
 export function getDecortiqueurBridgeIndex() {
   if (cachedIndex) return cachedIndex;
 
   const byExId = new Map<string, LinkedExerciseSummary>();
   const bySkillId = new Map<string, LinkedExerciseSummary[]>();
   const coveredSkillIds = new Set<string>();
+  const allExercises = loadMergedLibrary().exercises;
 
-  DEFAULT_DECORTIQUEUR_EXERCISES.forEach((exercise, exerciseIndex) => {
+  allExercises.forEach((exercise, exerciseIndex) => {
     const steps: StepSkillLink[] = exercise.steps.map((step) => {
       const { skillId, prereqSkillId } = inferStepSkillMapping(step, exercise);
       return { step, skillId, prereqSkillId };

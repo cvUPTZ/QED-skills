@@ -120,6 +120,16 @@ export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
   const [importNotice, setImportNotice] = useState<string>('');
   const [showDataTools, setShowDataTools] = useState<boolean>(false);
 
+  useEffect(() => {
+    const syncLibrary = () => {
+      const refreshed = loadMergedLibrary();
+      setLibrary(refreshed.exercises);
+      setCustomCount(refreshed.customCount);
+    };
+    window.addEventListener('qed-library-changed', syncLibrary);
+    return () => window.removeEventListener('qed-library-changed', syncLibrary);
+  }, []);
+
   // Library filter & sort state
   const [query, setQuery] = useState<string>('');
   const [familyFilter, setFamilyFilter] = useState<ActionFamily | null>(null);

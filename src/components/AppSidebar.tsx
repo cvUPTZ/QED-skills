@@ -9,6 +9,7 @@ import {
   Filter,
   GitBranch,
   GraduationCap,
+  HardDrive,
   Layers,
   Map,
   Menu,
@@ -32,6 +33,7 @@ export type StudioTab =
   | 'exam'
   | 'decomposition'
   | 'diagnostics'
+  | 'drive'
   | 'qa'
   | 'brand';
 export type UniverseMode = 'explore' | 'teacher' | 'parent' | 'tour';
@@ -101,6 +103,7 @@ const MAIN_NAV: Array<{
   { id: 'decomposition', label: 'تفكيك التمارين', icon: GitBranch },
   { id: 'exam', label: 'مولّد الامتحانات', icon: FileText },
   { id: 'diagnostics', label: 'التشخيص والتحكيم', icon: ClipboardCheck },
+  { id: 'drive', label: 'Google Drive', icon: HardDrive },
   { id: 'qa', label: 'المراجعة والاعتماد', icon: CheckSquare },
   { id: 'brand', label: 'الهوية والنظام البصري', icon: Palette },
 ];
