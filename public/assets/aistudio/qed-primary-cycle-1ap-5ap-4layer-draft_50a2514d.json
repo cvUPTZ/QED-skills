@@ -1,0 +1,1206 @@
+{
+  "schema_version": "2.3.0-4layer-cycle-bundle",
+  "generated_at": "2026-12-06T19:35:00Z",
+  "cycle": "primary",
+  "grades": [
+    "1AP",
+    "2AP",
+    "3AP",
+    "4AP",
+    "5AP"
+  ],
+  "term": 1,
+  "publication_policy": "ALL_ITEMS_AND_STEPS_DRAFT_PENDING_QA",
+  "documents": [
+    {
+      "doc_id": "DOC-1AP-2025-OPINIATRE-T1-DEV",
+      "grade": "1AP",
+      "kind": "devoir",
+      "audit_score_35": 31.5,
+      "qa_flags": [
+        "NO_RUBRIC_POINTS"
+      ],
+      "items": [
+        {
+          "id": "DZ-1AP-T1D-E01",
+          "gate": "draft",
+          "skills": [
+            "DZ-1AP-SK-001"
+          ],
+          "expected": "0..10",
+          "steps": [
+            {
+              "step_id": "DZ-1AP-T1D-E01-S01",
+              "order": 1,
+              "depends_on_steps": [],
+              "step_skills": [
+                "DZ-1AP-SK-001"
+              ],
+              "gate": "draft"
+            }
+          ]
+        },
+        {
+          "id": "DZ-1AP-T1D-E02",
+          "gate": "draft",
+          "skills": [
+            "DZ-1AP-SK-001"
+          ],
+          "expected": "6, 7, 10, 0",
+          "steps": [
+            {
+              "step_id": "DZ-1AP-T1D-E02-S01",
+              "order": 1,
+              "depends_on_steps": [],
+              "step_skills": [
+                "DZ-1AP-SK-001"
+              ],
+              "gate": "draft"
+            }
+          ]
+        },
+        {
+          "id": "DZ-1AP-T1D-E03",
+          "gate": "draft",
+          "skills": [
+            "DZ-1AP-SK-002"
+          ],
+          "expected": "+3, +4, +3, +8",
+          "steps": [
+            {
+              "step_id": "DZ-1AP-T1D-E03-S01",
+              "order": 1,
+              "depends_on_steps": [],
+              "step_skills": [
+                "DZ-1AP-SK-002"
+              ],
+              "gate": "draft"
+            }
+          ]
+        },
+        {
+          "id": "DZ-1AP-T1D-E04",
+          "gate": "draft",
+          "skills": [
+            "DZ-1AP-SK-003"
+          ],
+          "expected": "أكثر من / أقل من",
+          "steps": [
+            {
+              "step_id": "DZ-1AP-T1D-E04-S01",
+              "order": 1,
+              "depends_on_steps": [],
+              "step_skills": [
+                "DZ-1AP-SK-003"
+              ],
+              "gate": "draft"
+            }
+          ]
+        },
+        {
+          "id": "DZ-1AP-T1D-E05",
+          "gate": "draft",
+          "skills": [
+            "DZ-1AP-SK-005"
+          ],
+          "expected": "فوق (أحمر) / تحت (أخضر)",
+          "steps": [
+            {
+              "step_id": "DZ-1AP-T1D-E05-S01",
+              "order": 1,
+              "depends_on_steps": [],
+              "step_skills": [
+                "DZ-1AP-SK-005"
+              ],
+              "gate": "draft"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "DOC-1AP-2025-OPINIATRE-T1-EXM",
+      "grade": "1AP",
+      "kind": "exam",
+      "audit_score_35": 31.0,
+      "qa_flags": [
+        "NO_RUBRIC_POINTS"
+      ],
+      "items": [
+        {
+          "id": "DZ-1AP-T1E-E01",
+          "gate": "draft",
+          "skills": [
+            "DZ-1AP-SK-001"
+          ],
+          "expected": "0..10؛ 6، 9، 10",
+          "steps": [
+            {
+              "step_id": "DZ-1AP-T1E-E01-S01",
+              "order": 1,
+              "depends_on_steps": [],
+              "step_skills": [
+                "DZ-1AP-SK-001"
+              ],
+              "gate": "draft"
+            },
+            {
+              "step_id": "DZ-1AP-T1E-E01-S02",
+              "order": 2,
+              "depends_on_steps": [],
+              "step_skills": [
+                "DZ-1AP-SK-001"
+              ],
+              "gate": "draft"
+            }
+          ]
+        },
+        {
+          "id": "DZ-1AP-T1E-E02",
+          "gate": "draft",
+          "skills": [
+            "DZ-1AP-SK-003",
+            "DZ-1AP-SK-004"
+          ],
+          "expected": "أقل من؛ 9، 6، 4، 10",
+          "steps": [
+            {
+              "step_id": "DZ-1AP-T1E-E02-S01",
+              "order": 1,
+              "depends_on_steps": [],
+              "step_skills": [
+                "DZ-1AP-SK-003"
+              ],
+              "gate": "draft"
+            },
+            {
+              "step_id": "DZ-1AP-T1E-E02-S02",
+              "order": 2,
+              "depends_on_steps": [],
+              "step_skills": [
+                "DZ-1AP-SK-004"
+              ],
+              "gate": "draft"
+            }
+          ]
+        },
+        {
+          "id": "DZ-1AP-T1E-E03",
+          "gate": "draft",
+          "skills": [
+            "DZ-1AP-SK-006"
+          ],
+          "expected": "ترتيب الأشرطة 1..4",
+          "steps": [
+            {
+              "step_id": "DZ-1AP-T1E-E03-S01",
+              "order": 1,
+              "depends_on_steps": [],
+              "step_skills": [
+                "DZ-1AP-SK-006"
+              ],
+              "gate": "draft"
+            }
+          ]
+        },
+        {
+          "id": "DZ-1AP-T1E-E04",
+          "gate": "draft",
+          "skills": [
+            "DZ-1AP-SK-005"
+          ],
+          "expected": "أمام/بين/وراء",
+          "steps": [
+            {
+              "step_id": "DZ-1AP-T1E-E04-S01",
+              "order": 1,
+              "depends_on_steps": [],
+              "step_skills": [
+                "DZ-1AP-SK-005"
+              ],
+              "gate": "draft"
+            }
+          ]
+        },
+        {
+          "id": "DZ-1AP-T1E-SIT",
+          "gate": "draft",
+          "skills": [
+            "DZ-1AP-SK-004"
+          ],
+          "expected": "5 + 3 = 8",
+          "steps": [
+            {
+              "step_id": "DZ-1AP-T1E-SIT-S01",
+              "order": 1,
+              "depends_on_steps": [],
+              "step_skills": [
+                "DZ-1AP-SK-004"
+              ],
+              "gate": "draft"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "DOC-2AP-2025-ZOUZOU-T1-DEV",
+      "grade": "2AP",
+      "kind": "devoir",
+      "audit_score_35": 29.0,
+      "qa_flags": [
+        "KEY_TYPO_27_INSTEAD_OF_26",
+        "DUPLICATE_ACT6_NUMBERING"
+      ],
+      "items": [
+        {
+          "id": "DZ-2AP-T1D-E01",
+          "gate": "draft",
+          "skills": [
+            "DZ-2AP-SK-001"
+          ],
+          "expected": "63..80؛ 18، 99، 69، 34",
+          "steps": [
+            {
+              "step_id": "DZ-2AP-T1D-E01-S01",
+              "order": 1,
+              "depends_on_steps": [],
+              "step_skills": [
+                "DZ-2AP-SK-001"
+              ],
+              "gate": "draft"
+            }
+          ]
+        },
+        {
+          "id": "DZ-2AP-T1D-E02",
+          "gate": "draft",
+          "skills": [
+            "DZ-2AP-SK-003"
+          ],
+          "expected": "13,17,20,19,14 / 7,13,11,13,11",
+          "steps": [
+            {
+              "step_id": "DZ-2AP-T1D-E02-S01",
+              "order": 1,
+              "depends_on_steps": [],
+              "step_skills": [
+                "DZ-2AP-SK-003"
+              ],
+              "gate": "draft"
+            }
+          ]
+        },
+        {
+          "id": "DZ-2AP-T1D-E03",
+          "gate": "draft",
+          "skills": [
+            "DZ-2AP-SK-002"
+          ],
+          "expected": "4<15<37<61<92؛ 24-25-26 (خطأ الحل: 27)",
+          "steps": [
+            {
+              "step_id": "DZ-2AP-T1D-E03-S01",
+              "order": 1,
+              "depends_on_steps": [],
+              "step_skills": [
+                "DZ-2AP-SK-002"
+              ],
+              "gate": "draft"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "DOC-2AP-2025-NASR-T1-EXM",
+      "grade": "2AP",
+      "kind": "exam",
+      "audit_score_35": 34.5,
+      "qa_flags": [],
+      "items": [
+        {
+          "id": "DZ-2AP-T1E-E01",
+          "gate": "draft",
+          "points_official": 2.0,
+          "skills": [
+            "DZ-2AP-SK-001"
+          ],
+          "expected": "73, 45, 90, 16؛ خمسة وثلاثون، ثمانون",
+          "steps": [
+            {
+              "step_id": "DZ-2AP-T1E-E01-S01",
+              "order": 1,
+              "depends_on_steps": [],
+              "step_skills": [
+                "DZ-2AP-SK-001"
+              ],
+              "gate": "draft"
+            }
+          ]
+        },
+        {
+          "id": "DZ-2AP-T1E-E02",
+          "gate": "draft",
+          "points_official": 2.0,
+          "skills": [
+            "DZ-2AP-SK-002"
+          ],
+          "expected": "12..52 / 97..57؛ > > = <",
+          "steps": [
+            {
+              "step_id": "DZ-2AP-T1E-E02-S01",
+              "order": 1,
+              "depends_on_steps": [],
+              "step_skills": [
+                "DZ-2AP-SK-002"
+              ],
+              "gate": "draft"
+            }
+          ]
+        },
+        {
+          "id": "DZ-2AP-T1E-E03",
+          "gate": "draft",
+          "points_official": 1.5,
+          "skills": [
+            "DZ-2AP-SK-003"
+          ],
+          "expected": "43, 87, 66",
+          "steps": [
+            {
+              "step_id": "DZ-2AP-T1E-E03-S01",
+              "order": 1,
+              "depends_on_steps": [],
+              "step_skills": [
+                "DZ-2AP-SK-003"
+              ],
+              "gate": "draft"
+            }
+          ]
+        },
+        {
+          "id": "DZ-2AP-T1E-E04",
+          "gate": "draft",
+          "points_official": 1.5,
+          "skills": [
+            "DZ-2AP-SK-006"
+          ],
+          "expected": "نقل الشجرة على المرصوفة",
+          "steps": [
+            {
+              "step_id": "DZ-2AP-T1E-E04-S01",
+              "order": 1,
+              "depends_on_steps": [],
+              "step_skills": [
+                "DZ-2AP-SK-006"
+              ],
+              "gate": "draft"
+            }
+          ]
+        },
+        {
+          "id": "DZ-2AP-T1E-SIT",
+          "gate": "draft",
+          "points_official": 3.0,
+          "skills": [
+            "DZ-2AP-SK-003"
+          ],
+          "expected": "47+32=79؛ 47-15=32",
+          "steps": [
+            {
+              "step_id": "DZ-2AP-T1E-SIT-S01",
+              "order": 1,
+              "depends_on_steps": [],
+              "step_skills": [
+                "DZ-2AP-SK-003"
+              ],
+              "gate": "draft"
+            },
+            {
+              "step_id": "DZ-2AP-T1E-SIT-S02",
+              "order": 2,
+              "depends_on_steps": [],
+              "step_skills": [
+                "DZ-2AP-SK-003"
+              ],
+              "gate": "draft"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "DOC-3AP-2026-OPINIATRE-T1-DEV",
+      "grade": "3AP",
+      "kind": "devoir",
+      "audit_score_35": 31.0,
+      "qa_flags": [
+        "NO_RUBRIC_POINTS"
+      ],
+      "items": [
+        {
+          "id": "DZ-3AP-T1D-E01",
+          "gate": "draft",
+          "skills": [
+            "DZ-3AP-SK-001"
+          ],
+          "expected": "205, 207, 476؛ 967 (9 مئات، 96 عشرة)؛ 534",
+          "steps": [
+            {
+              "step_id": "DZ-3AP-T1D-E01-S01",
+              "order": 1,
+              "depends_on_steps": [],
+              "step_skills": [
+                "DZ-3AP-SK-001"
+              ],
+              "gate": "draft"
+            }
+          ]
+        },
+        {
+          "id": "DZ-3AP-T1D-E02",
+          "gate": "draft",
+          "skills": [
+            "DZ-3AP-SK-003"
+          ],
+          "expected": "522, 834, 460؛ 325..385",
+          "steps": [
+            {
+              "step_id": "DZ-3AP-T1D-E02-S01",
+              "order": 1,
+              "depends_on_steps": [],
+              "step_skills": [
+                "DZ-3AP-SK-003"
+              ],
+              "gate": "draft"
+            }
+          ]
+        },
+        {
+          "id": "DZ-3AP-T1D-E03",
+          "gate": "draft",
+          "skills": [
+            "DZ-3AP-SK-006"
+          ],
+          "expected": "المرصوفة (ج،1) (ب،4) (أ،2) (هـ،4)",
+          "steps": [
+            {
+              "step_id": "DZ-3AP-T1D-E03-S01",
+              "order": 1,
+              "depends_on_steps": [],
+              "step_skills": [
+                "DZ-3AP-SK-006"
+              ],
+              "gate": "draft"
+            }
+          ]
+        },
+        {
+          "id": "DZ-3AP-T1D-E04",
+          "gate": "draft",
+          "skills": [
+            "DZ-3AP-SK-003"
+          ],
+          "expected": "62+15 = 70+7 = 77",
+          "steps": [
+            {
+              "step_id": "DZ-3AP-T1D-E04-S01",
+              "order": 1,
+              "depends_on_steps": [],
+              "step_skills": [
+                "DZ-3AP-SK-003"
+              ],
+              "gate": "draft"
+            }
+          ]
+        },
+        {
+          "id": "DZ-3AP-T1D-SIT",
+          "gate": "draft",
+          "skills": [
+            "DZ-3AP-SK-003"
+          ],
+          "expected": "155+345=500؛ 600-500=100 DA",
+          "steps": [
+            {
+              "step_id": "DZ-3AP-T1D-SIT-S01",
+              "order": 1,
+              "depends_on_steps": [],
+              "step_skills": [
+                "DZ-3AP-SK-003"
+              ],
+              "gate": "draft"
+            },
+            {
+              "step_id": "DZ-3AP-T1D-SIT-S02",
+              "order": 2,
+              "depends_on_steps": [
+                "DZ-3AP-T1D-SIT-S01"
+              ],
+              "step_skills": [
+                "DZ-3AP-SK-003"
+              ],
+              "gate": "draft"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "DOC-3AP-2026-ZOUZOU-T1-EXM",
+      "grade": "3AP",
+      "kind": "exam",
+      "audit_score_35": 30.0,
+      "qa_flags": [
+        "KEY_TYPO_416_INSTEAD_OF_419",
+        "NO_RUBRIC_POINTS"
+      ],
+      "items": [
+        {
+          "id": "DZ-3AP-T1E-E01",
+          "gate": "draft",
+          "skills": [
+            "DZ-3AP-SK-001"
+          ],
+          "expected": "76<253<419<491<532؛ 84 عشرة؛ 549، 758",
+          "steps": [
+            {
+              "step_id": "DZ-3AP-T1E-E01-S01",
+              "order": 1,
+              "depends_on_steps": [],
+              "step_skills": [
+                "DZ-3AP-SK-001"
+              ],
+              "gate": "draft"
+            }
+          ]
+        },
+        {
+          "id": "DZ-3AP-T1E-E02",
+          "gate": "draft",
+          "skills": [
+            "DZ-3AP-SK-005"
+          ],
+          "expected": "200cL < 3L < 5L < 6L < 700cL",
+          "steps": [
+            {
+              "step_id": "DZ-3AP-T1E-E02-S01",
+              "order": 1,
+              "depends_on_steps": [],
+              "step_skills": [
+                "DZ-3AP-SK-005"
+              ],
+              "gate": "draft"
+            }
+          ]
+        },
+        {
+          "id": "DZ-3AP-T1E-E03",
+          "gate": "draft",
+          "skills": [
+            "DZ-3AP-SK-008"
+          ],
+          "expected": "مخطط أعمدة (50, 30, 90, 70)",
+          "steps": [
+            {
+              "step_id": "DZ-3AP-T1E-E03-S01",
+              "order": 1,
+              "depends_on_steps": [],
+              "step_skills": [
+                "DZ-3AP-SK-008"
+              ],
+              "gate": "draft"
+            }
+          ]
+        },
+        {
+          "id": "DZ-3AP-T1E-E04",
+          "gate": "draft",
+          "skills": [
+            "DZ-3AP-SK-006"
+          ],
+          "expected": "تلوين المسلك على المرصوفة",
+          "steps": [
+            {
+              "step_id": "DZ-3AP-T1E-E04-S01",
+              "order": 1,
+              "depends_on_steps": [],
+              "step_skills": [
+                "DZ-3AP-SK-006"
+              ],
+              "gate": "draft"
+            }
+          ]
+        },
+        {
+          "id": "DZ-3AP-T1E-SIT",
+          "gate": "draft",
+          "skills": [
+            "DZ-3AP-SK-003"
+          ],
+          "expected": "286+379=665؛ 665-543=122 بيضة",
+          "steps": [
+            {
+              "step_id": "DZ-3AP-T1E-SIT-S01",
+              "order": 1,
+              "depends_on_steps": [],
+              "step_skills": [
+                "DZ-3AP-SK-003"
+              ],
+              "gate": "draft"
+            },
+            {
+              "step_id": "DZ-3AP-T1E-SIT-S02",
+              "order": 2,
+              "depends_on_steps": [
+                "DZ-3AP-T1E-SIT-S01"
+              ],
+              "step_skills": [
+                "DZ-3AP-SK-003"
+              ],
+              "gate": "draft"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "DOC-4AP-2025-OPINIATRE-T1-DEV",
+      "grade": "4AP",
+      "kind": "devoir",
+      "audit_score_35": 27.5,
+      "qa_flags": [
+        "PROMPT_AND_KEY_TRUNCATED_58629_TO_5862"
+      ],
+      "items": [
+        {
+          "id": "DZ-4AP-T1D-E01",
+          "gate": "draft",
+          "skills": [
+            "DZ-4AP-SK-008"
+          ],
+          "expected": "الرياضيات؛ 100؛ 200؛ 80<100<120<140",
+          "steps": [
+            {
+              "step_id": "DZ-4AP-T1D-E01-S01",
+              "order": 1,
+              "depends_on_steps": [],
+              "step_skills": [
+                "DZ-4AP-SK-008"
+              ],
+              "gate": "draft"
+            }
+          ]
+        },
+        {
+          "id": "DZ-4AP-T1D-E02",
+          "gate": "draft",
+          "skills": [
+            "DZ-4AP-SK-001"
+          ],
+          "expected": "58629: رقم 8، عدد 58؛ حصر 58620..58630 و 58600..58700",
+          "steps": [
+            {
+              "step_id": "DZ-4AP-T1D-E02-S01",
+              "order": 1,
+              "depends_on_steps": [],
+              "step_skills": [
+                "DZ-4AP-SK-001"
+              ],
+              "gate": "draft"
+            }
+          ]
+        },
+        {
+          "id": "DZ-4AP-T1D-E03",
+          "gate": "draft",
+          "skills": [
+            "DZ-4AP-SK-003"
+          ],
+          "expected": "48044, 47358, 54041",
+          "steps": [
+            {
+              "step_id": "DZ-4AP-T1D-E03-S01",
+              "order": 1,
+              "depends_on_steps": [],
+              "step_skills": [
+                "DZ-4AP-SK-003"
+              ],
+              "gate": "draft"
+            }
+          ]
+        },
+        {
+          "id": "DZ-4AP-T1D-E04",
+          "gate": "draft",
+          "skills": [
+            "DZ-4AP-SK-005"
+          ],
+          "expected": "2000mm, 450cm, 70000dm",
+          "steps": [
+            {
+              "step_id": "DZ-4AP-T1D-E04-S01",
+              "order": 1,
+              "depends_on_steps": [],
+              "step_skills": [
+                "DZ-4AP-SK-005"
+              ],
+              "gate": "draft"
+            }
+          ]
+        },
+        {
+          "id": "DZ-4AP-T1D-SIT",
+          "gate": "draft",
+          "skills": [
+            "DZ-4AP-SK-003",
+            "DZ-4AP-SK-004"
+          ],
+          "expected": "4800؛ 62455؛ 545 DA",
+          "steps": [
+            {
+              "step_id": "DZ-4AP-T1D-SIT-S01",
+              "order": 1,
+              "depends_on_steps": [],
+              "step_skills": [
+                "DZ-4AP-SK-004"
+              ],
+              "gate": "draft"
+            },
+            {
+              "step_id": "DZ-4AP-T1D-SIT-S02",
+              "order": 2,
+              "depends_on_steps": [
+                "DZ-4AP-T1D-SIT-S01"
+              ],
+              "step_skills": [
+                "DZ-4AP-SK-003"
+              ],
+              "gate": "draft"
+            },
+            {
+              "step_id": "DZ-4AP-T1D-SIT-S03",
+              "order": 3,
+              "depends_on_steps": [
+                "DZ-4AP-T1D-SIT-S02"
+              ],
+              "step_skills": [
+                "DZ-4AP-SK-003"
+              ],
+              "gate": "draft"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "DOC-4AP-2025-ERRADJA-T1-EXM",
+      "grade": "4AP",
+      "kind": "exam",
+      "audit_score_35": 26.5,
+      "qa_flags": [
+        "KEY_DOUBLE_ERROR_MASS_ORDERING_SIGN_AND_SWAP",
+        "HEADER_YEAR_TYPO_2015"
+      ],
+      "items": [
+        {
+          "id": "DZ-4AP-T1E-E01",
+          "gate": "draft",
+          "skills": [
+            "DZ-4AP-SK-003",
+            "DZ-4AP-SK-004"
+          ],
+          "expected": "16065, 7911, 38481",
+          "steps": [
+            {
+              "step_id": "DZ-4AP-T1E-E01-S01",
+              "order": 1,
+              "depends_on_steps": [],
+              "step_skills": [
+                "DZ-4AP-SK-004"
+              ],
+              "gate": "draft"
+            }
+          ]
+        },
+        {
+          "id": "DZ-4AP-T1E-E02",
+          "gate": "draft",
+          "skills": [
+            "DZ-4AP-SK-008",
+            "DZ-4AP-SK-001"
+          ],
+          "expected": "تلمسان؛ تمنراست؛ 737118 بالحروف",
+          "steps": [
+            {
+              "step_id": "DZ-4AP-T1E-E02-S01",
+              "order": 1,
+              "depends_on_steps": [],
+              "step_skills": [
+                "DZ-4AP-SK-008"
+              ],
+              "gate": "draft"
+            }
+          ]
+        },
+        {
+          "id": "DZ-4AP-T1E-E03",
+          "gate": "draft",
+          "skills": [
+            "DZ-4AP-SK-005"
+          ],
+          "expected": "25000g > 5000g > 4230g > 1500g",
+          "steps": [
+            {
+              "step_id": "DZ-4AP-T1E-E03-S01",
+              "order": 1,
+              "depends_on_steps": [],
+              "step_skills": [
+                "DZ-4AP-SK-005"
+              ],
+              "gate": "draft"
+            }
+          ]
+        },
+        {
+          "id": "DZ-4AP-T1E-E04",
+          "gate": "draft",
+          "skills": [
+            "DZ-4AP-SK-006"
+          ],
+          "expected": "[AB]=6cm، منتصف O، عمودي في O",
+          "steps": [
+            {
+              "step_id": "DZ-4AP-T1E-E04-S01",
+              "order": 1,
+              "depends_on_steps": [],
+              "step_skills": [
+                "DZ-4AP-SK-006"
+              ],
+              "gate": "draft"
+            }
+          ]
+        },
+        {
+          "id": "DZ-4AP-T1E-SIT",
+          "gate": "draft",
+          "skills": [
+            "DZ-4AP-SK-004",
+            "DZ-4AP-SK-003"
+          ],
+          "expected": "13050؛ 51050؛ 258950 DA",
+          "steps": [
+            {
+              "step_id": "DZ-4AP-T1E-SIT-S01",
+              "order": 1,
+              "depends_on_steps": [],
+              "step_skills": [
+                "DZ-4AP-SK-004"
+              ],
+              "gate": "draft"
+            },
+            {
+              "step_id": "DZ-4AP-T1E-SIT-S02",
+              "order": 2,
+              "depends_on_steps": [
+                "DZ-4AP-T1E-SIT-S01"
+              ],
+              "step_skills": [
+                "DZ-4AP-SK-003"
+              ],
+              "gate": "draft"
+            },
+            {
+              "step_id": "DZ-4AP-T1E-SIT-S03",
+              "order": 3,
+              "depends_on_steps": [
+                "DZ-4AP-T1E-SIT-S02"
+              ],
+              "step_skills": [
+                "DZ-4AP-SK-003"
+              ],
+              "gate": "draft"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "DOC-5AP-2026-OPINIATRE-T1-DEV",
+      "grade": "5AP",
+      "kind": "devoir",
+      "audit_score_35": 29.0,
+      "qa_flags": [
+        "DECIMAL_CONVERSION_IN_TERM1"
+      ],
+      "items": [
+        {
+          "id": "DZ-5AP-T1D-E01",
+          "gate": "draft",
+          "skills": [
+            "DZ-5AP-SK-001",
+            "DZ-5AP-SK-002"
+          ],
+          "expected": "245680: رقم 6، عدد 2، مضاعف 10",
+          "steps": [
+            {
+              "step_id": "DZ-5AP-T1D-E01-S01",
+              "order": 1,
+              "depends_on_steps": [],
+              "step_skills": [
+                "DZ-5AP-SK-001"
+              ],
+              "gate": "draft"
+            }
+          ]
+        },
+        {
+          "id": "DZ-5AP-T1D-E02",
+          "gate": "draft",
+          "skills": [
+            "DZ-5AP-SK-005"
+          ],
+          "expected": "190cm, 45.7dm, 3000m, 165000m, 709m",
+          "steps": [
+            {
+              "step_id": "DZ-5AP-T1D-E02-S01",
+              "order": 1,
+              "depends_on_steps": [],
+              "step_skills": [
+                "DZ-5AP-SK-005"
+              ],
+              "gate": "draft"
+            }
+          ]
+        },
+        {
+          "id": "DZ-5AP-T1D-E03",
+          "gate": "draft",
+          "skills": [
+            "DZ-5AP-SK-008"
+          ],
+          "expected": "اليوم 3؛ 6010 L؛ ي2>ي5>ي1>ي4>ي3",
+          "steps": [
+            {
+              "step_id": "DZ-5AP-T1D-E03-S01",
+              "order": 1,
+              "depends_on_steps": [],
+              "step_skills": [
+                "DZ-5AP-SK-008"
+              ],
+              "gate": "draft"
+            }
+          ]
+        },
+        {
+          "id": "DZ-5AP-T1D-E04",
+          "gate": "draft",
+          "skills": [
+            "DZ-5AP-SK-003"
+          ],
+          "expected": "105000-68000=37000 DA",
+          "steps": [
+            {
+              "step_id": "DZ-5AP-T1D-E04-S01",
+              "order": 1,
+              "depends_on_steps": [],
+              "step_skills": [
+                "DZ-5AP-SK-003"
+              ],
+              "gate": "draft"
+            }
+          ]
+        },
+        {
+          "id": "DZ-5AP-T1D-SIT",
+          "gate": "draft",
+          "skills": [
+            "DZ-5AP-SK-004",
+            "DZ-5AP-SK-003",
+            "DZ-5AP-SK-001"
+          ],
+          "expected": "55575؛ 278025؛ 311975 DA؛ 310000..320000",
+          "steps": [
+            {
+              "step_id": "DZ-5AP-T1D-SIT-S01",
+              "order": 1,
+              "depends_on_steps": [],
+              "step_skills": [
+                "DZ-5AP-SK-004"
+              ],
+              "gate": "draft"
+            },
+            {
+              "step_id": "DZ-5AP-T1D-SIT-S02",
+              "order": 2,
+              "depends_on_steps": [
+                "DZ-5AP-T1D-SIT-S01"
+              ],
+              "step_skills": [
+                "DZ-5AP-SK-003"
+              ],
+              "gate": "draft"
+            },
+            {
+              "step_id": "DZ-5AP-T1D-SIT-S03",
+              "order": 3,
+              "depends_on_steps": [
+                "DZ-5AP-T1D-SIT-S02"
+              ],
+              "step_skills": [
+                "DZ-5AP-SK-003"
+              ],
+              "gate": "draft"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "DOC-5AP-2026-MERIEM-T1-EXM",
+      "grade": "5AP",
+      "kind": "exam",
+      "audit_score_35": 28.0,
+      "qa_flags": [
+        "PROMPT_TYPO_5000_VS_65000",
+        "KEY_TYPO_5200_VS_59200",
+        "FRACTION_AND_DECIMAL_IN_T1"
+      ],
+      "items": [
+        {
+          "id": "DZ-5AP-T1E-E01",
+          "gate": "draft",
+          "points_official": 1.5,
+          "skills": [
+            "DZ-5AP-SK-003",
+            "DZ-5AP-SK-004"
+          ],
+          "expected": "76063, 35173, 60960",
+          "steps": [
+            {
+              "step_id": "DZ-5AP-T1E-E01-S01",
+              "order": 1,
+              "depends_on_steps": [],
+              "step_skills": [
+                "DZ-5AP-SK-004"
+              ],
+              "gate": "draft"
+            }
+          ]
+        },
+        {
+          "id": "DZ-5AP-T1E-E02",
+          "gate": "draft",
+          "points_official": 1.5,
+          "skills": [
+            "DZ-5AP-SK-001"
+          ],
+          "expected": "29600450؛ مئات الآلاف؛ 29600000..29601000",
+          "steps": [
+            {
+              "step_id": "DZ-5AP-T1E-E02-S01",
+              "order": 1,
+              "depends_on_steps": [],
+              "step_skills": [
+                "DZ-5AP-SK-001"
+              ],
+              "gate": "draft"
+            }
+          ]
+        },
+        {
+          "id": "DZ-5AP-T1E-E03",
+          "gate": "draft",
+          "points_official": 1.5,
+          "skills": [
+            "DZ-5AP-SK-005",
+            "DZ-5AP-SK-007"
+          ],
+          "expected": "8000g, 70m, 3.5km, 4+3/4",
+          "steps": [
+            {
+              "step_id": "DZ-5AP-T1E-E03-S01",
+              "order": 1,
+              "depends_on_steps": [],
+              "step_skills": [
+                "DZ-5AP-SK-005"
+              ],
+              "gate": "draft"
+            },
+            {
+              "step_id": "DZ-5AP-T1E-E03-S02",
+              "order": 2,
+              "depends_on_steps": [],
+              "step_skills": [
+                "DZ-5AP-SK-007"
+              ],
+              "gate": "draft"
+            }
+          ]
+        },
+        {
+          "id": "DZ-5AP-T1E-E04",
+          "gate": "draft",
+          "points_official": 1.5,
+          "skills": [
+            "DZ-5AP-SK-006"
+          ],
+          "expected": "زاوية قائمة؛ المسافة 3cm",
+          "steps": [
+            {
+              "step_id": "DZ-5AP-T1E-E04-S01",
+              "order": 1,
+              "depends_on_steps": [],
+              "step_skills": [
+                "DZ-5AP-SK-006"
+              ],
+              "gate": "draft"
+            }
+          ]
+        },
+        {
+          "id": "DZ-5AP-T1E-SIT",
+          "gate": "draft",
+          "points_official": 4.0,
+          "skills": [
+            "DZ-5AP-SK-004",
+            "DZ-5AP-SK-003"
+          ],
+          "expected": "210 كراس؛ 56700؛ 59200؛ الباقي 5800 DA",
+          "steps": [
+            {
+              "step_id": "DZ-5AP-T1E-SIT-S01",
+              "order": 1,
+              "depends_on_steps": [],
+              "step_skills": [
+                "DZ-5AP-SK-004"
+              ],
+              "gate": "draft"
+            },
+            {
+              "step_id": "DZ-5AP-T1E-SIT-S02",
+              "order": 2,
+              "depends_on_steps": [],
+              "step_skills": [
+                "DZ-5AP-SK-004"
+              ],
+              "gate": "draft"
+            },
+            {
+              "step_id": "DZ-5AP-T1E-SIT-S03",
+              "order": 3,
+              "depends_on_steps": [
+                "DZ-5AP-T1E-SIT-S02"
+              ],
+              "step_skills": [
+                "DZ-5AP-SK-003"
+              ],
+              "gate": "draft"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

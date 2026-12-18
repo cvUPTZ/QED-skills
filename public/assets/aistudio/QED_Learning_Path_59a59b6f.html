@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>المسار التعلّمي المخصّص — QED</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <script src="/visuals/math_render.js"></script>
+  <link rel="stylesheet" href="/visuals/qed_studio.css">
+  <style>
+    :root {
+      --bg: #FAF8F3;
+      --surface: #FFFFFF;
+      --subtle: #F3EFE6;
+      --ink: #16181D;
+      --mut: #5E6472;
+      --line: #E4DFD4;
+      --line-strong: #CFC8B8;
+      --accent: #6C22A6;
+      --accent-soft: rgba(108, 34, 166, 0.08);
+      --ok: #146C43;
+      --ok-soft: rgba(20, 108, 67, 0.09);
+      --err: #B42318;
+      --err-soft: rgba(180, 35, 24, 0.08);
+    }
+    [data-theme="dark"] {
+      --bg: #111318;
+      --surface: #181B22;
+      --subtle: #1F232C;
+      --ink: #F3F1EC;
+      --mut: #9AA1B2;
+      --line: #2A2F3A;
+      --line-strong: #3B4252;
+      --accent: #C084FC;
+      --accent-soft: rgba(192, 132, 252, 0.12);
+      --ok: #4ADE80;
+      --ok-soft: rgba(74, 222, 128, 0.12);
+      --err: #F87171;
+      --err-soft: rgba(248, 113, 113, 0.12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      font-size: 14px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Unified 52px Editorial Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      height: 52px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .brand-mark {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: 0.08em;
+      direction: ltr;
+    }
+    .brand-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      background: var(--err);
+      margin-inline-start: 2px;
+      vertical-align: middle;
+    }
+    .brand-sub { font-size: 13px; color: var(--mut); font-weight: 600; }
+    .nav { display: flex; align-items: center; gap: 4px; height: 100%; }
+    .nav a {
+      height: 100%;
+      display: inline-flex;
+      align-items: center;
+      padding: 0 12px;
+      text-decoration: none;
+      color: var(--mut);
+      font-size: 13.5px;
+      font-weight: 600;
+      border-bottom: 2px solid transparent;
+    }
+    .nav a:hover { color: var(--ink); }
+    .nav a.active { color: var(--ink); border-bottom-color: var(--accent); font-weight: 700; }
+    .top-right { display: flex; gap: 8px; align-items: center; }
+    .ghost-btn {
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--mut);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .ghost-btn:hover { color: var(--ink); border-color: var(--line-strong); }
+
+    /* Workspace */
+    .workspace {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 22px 24px 56px;
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+    @media (max-width: 920px) {
+      .workspace { grid-template-columns: 1fr; }
+      .nav { display: none; }
+    }
+
+    /* Controls Sidebar */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 18px;
+    }
+    .panel h2 {
+      margin: 0 0 14px;
+      font-size: 15px;
+      font-weight: 800;
+    }
+    .field { margin-bottom: 14px; }
+    .field label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--mut);
+      margin-bottom: 5px;
+    }
+    select, input[type="text"], textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 13.5px;
+      color: var(--ink);
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 8px 10px;
+      outline: none;
+    }
+    select:focus, input[type="text"]:focus, textarea:focus { border-color: var(--accent); }
+
+    .presets {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+    .preset-lbl { font-size: 12px; color: var(--mut); font-weight: 600; }
+    .preset-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .preset-btn {
+      background: var(--subtle);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .preset-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    .btn-build {
+      width: 100%;
+      background: var(--accent);
+      color: #fff;
+      border: 0;
+      border-radius: 6px;
+      padding: 10px 14px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-build:hover { opacity: 0.92; }
+
+    details.adv {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+    }
+    details.adv summary {
+      cursor: pointer;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--mut);
+    }
+    .adv-body { margin-top: 12px; }
+    .adv-body textarea { font-family: 'JetBrains Mono', monospace; font-size: 12px; direction: ltr; }
+
+    /* Main Learning Path Column */
+    .path-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+    .path-head h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+    }
+    .path-summary {
+      font-size: 13px;
+      color: var(--mut);
+      margin-top: 4px;
+    }
+    .path-summary b { color: var(--ink); }
+
+    .phase-tabs {
+      display: flex;
+      gap: 4px;
+      margin: 14px 0 18px;
+      border-bottom: 1px solid var(--line);
+    }
+    .phase-tab {
+      background: transparent;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--mut);
+      cursor: pointer;
+    }
+    .phase-tab:hover { color: var(--ink); }
+    .phase-tab.active {
+      color: var(--ink);
+      border-bottom-color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* Vertical Stepper (Zero Nested Box-in-Box) */
+    .timeline {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      padding-right: 36px;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      top: 14px;
+      bottom: 14px;
+      right: 12px;
+      width: 1px;
+      background: var(--line-strong);
+    }
+    .station {
+      position: relative;
+      background: transparent !important;
+      border: 0 !important;
+      border-bottom: 1px solid var(--line) !important;
+      border-radius: 0 !important;
+      padding: 18px 0 22px;
+    }
+    .station:last-child { border-bottom: 0 !important; }
+    .st-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .st-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .st-num {
+      position: absolute;
+      right: -36px;
+      top: 18px;
+      width: 25px;
+      height: 25px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 1.5px solid var(--line-strong);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .station:first-child .st-num {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .st-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    /* Flat Monochrome Editorial Tags (zero glowing tints) */
+    .st-tag {
+      font-family: var(--qed-font-ui);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 3px;
+      border: 1px solid var(--line-strong);
+      background: transparent;
+      color: var(--mut);
+    }
+    .t-probe { border-color: var(--line-strong); color: var(--ink); }
+    .t-rem { border-color: var(--accent); color: var(--accent); }
+    .t-ver { border-color: var(--ok); color: var(--ok); }
+
+    .st-reason {
+      font-size: 12.5px;
+      color: var(--mut);
+      margin-bottom: 10px;
+    }
+    .st-prompt {
+      background: transparent;
+      border: 0;
+      border-right: 2px solid var(--line-strong);
+      border-radius: 0;
+      padding: 4px 14px 4px 0;
+      font-size: 15px;
+      line-height: 1.9;
+      color: var(--ink);
+    }
+    .st-visuals {
+      margin-top: 10px;
+    }
+    .viz-toggle {
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--mut);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-left: 6px;
+    }
+    .viz-toggle:hover, .viz-toggle.on {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .viz-box {
+      margin-top: 10px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 10px;
+      display: none;
+    }
+    .viz-box.on { display: block; }
+    .viz-box img { max-height: 170px; width: 100%; object-fit: contain; display: block; }
+
+    .st-hints {
+      margin-top: 10px;
+      font-size: 13px;
+    }
+    .st-hints summary {
+      cursor: pointer;
+      color: var(--mut);
+      font-weight: 600;
+      font-size: 12.5px;
+    }
+    .st-hints ol {
+      margin: 8px 0 0;
+      padding-right: 18px;
+      color: var(--ink);
+    }
+    .st-hints li { margin-bottom: 4px; }
+
+    .err-box {
+      display: none;
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 6px;
+      background: var(--err-soft);
+      color: var(--err);
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .err-box.on { display: block; }
+
+    @media print {
+      .topbar, .panel, .phase-tabs, .viz-toggle { display: none !important; }
+      .workspace { display: block; padding: 0; }
+      .station { break-inside: avoid; border-color: #bbb; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">
+      <span class="brand-mark">QED<span class="brand-dot"></span></span>
+      <span class="brand-sub">المسار التعلّمي المخصّص</span>
+    </a>
+    <nav class="nav" aria-label="التنقل الرئيسي">
+      <a href="/">الخريطة الوطنية</a>
+      <a href="/path" class="active">المسار التعلّمي</a>
+      <a href="/exam">مولّد الامتحانات</a>
+      <a href="/cards">البطاقات</a>
+      <a href="/qa">المراجعة والاعتماد</a>
+    </nav>
+    <div class="top-right">
+      <button type="button" class="ghost-btn" id="printBtn">طباعة المسار</button>
+      <button type="button" class="ghost-btn" id="themeBtn">مظهر ليلي</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <aside class="panel">
+      <h2>إعداد هدف التلميذ</h2>
+
+      <div class="presets">
+        <span class="preset-lbl">أمثلة سريعة:</span>
+        <div class="preset-row">
+          <button type="button" class="preset-btn" data-grade="4AM" data-skill="4AM-007">متراجحات 4 متوسط</button>
+          <button type="button" class="preset-btn" data-grade="3AS" data-stream="SE" data-skill="3AS-SE-003">الدوال الأسية بكالوريا</button>
+          <button type="button" class="preset-btn" data-grade="1AP" data-skill="1AP-024">المرور للعشرة 1 ابتدائي</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="gradeSel">المستوى الدراسي</label>
+        <select id="gradeSel"></select>
+      </div>
+
+      <div class="field" id="streamField" style="display:none">
+        <label for="streamSel">الشعبة (البكالوريا)</label>
+        <select id="streamSel"></select>
+      </div>
+
+      <div class="field">
+        <label for="skillSel">المهارة المستهدفة</label>
+        <select id="skillSel"></select>
+      </div>
+
+      <button type="button" class="btn-build" id="buildBtn">تحديث المسار التعلّمي</button>
+      <div class="err-box" id="errBox"></div>
+
+      <details class="adv">
+        <summary>خيارات متقدمة للأستاذ</summary>
+        <div class="adv-body">
+          <div class="field">
+            <label for="masteryInp">بيانات إتقان التلميذ (اختياري)</label>
+            <textarea id="masteryInp" rows="4" placeholder='{"4AM-007": 0.25}'></textarea>
+          </div>
+          <div class="field">
+            <label for="ovReasonInp">ملاحظة الأستاذ البيداغوجية</label>
+            <input type="text" id="ovReasonInp" placeholder="مثال: التركيز على الإشارة السالبة">
+          </div>
+        </div>
+      </details>
+    </aside>
+
+    <section aria-live="polite">
+      <div class="path-head">
+        <div>
+          <h1 id="pathTitle">جارٍ إعداد المسار التعلّمي...</h1>
+          <div class="path-summary" id="pathSummary"></div>
+        </div>
+      </div>
+
+      <div class="phase-tabs" id="phaseTabs">
+        <button type="button" class="phase-tab active" data-ph="ALL">كل المراحل</button>
+        <button type="button" class="phase-tab" data-ph="phase-1-probe">1. التشخيص</button>
+        <button type="button" class="phase-tab" data-ph="phase-2-remediation">2. المعالجة والتدريب</button>
+        <button type="button" class="phase-tab" data-ph="phase-3-verify">3. التحقق والاستقلالية</button>
+      </div>
+
+      <div class="timeline" id="timeline"></div>
+    </section>
+  </main>
+
+  <script>
+    const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+    const mf = s => (window.QED_MATH ? window.QED_MATH.fmt(s) : esc(s));
+    const PHASE_LABEL = {
+      'phase-1-probe': ['تشخيص قبلي', 't-probe'],
+      'phase-2-remediation': ['معالجة وتدريب', 't-rem'],
+      'phase-3-verify': ['تحقق مستقل', 't-ver']
+    };
+
+    let CATALOG = null;
+    let PLAN = null;
+    let ACTIVE_PHASE = 'ALL';
+
+    function applyTheme(t) {
+      document.documentElement.setAttribute('data-theme', t);
+      localStorage.setItem('qed_uni_theme', t);
+      document.getElementById('themeBtn').textContent = t === 'dark' ? 'مظهر نهاري' : 'مظهر ليلي';
+    }
+
+    function populateSkills(preferredId) {
+      if (!CATALOG) return;
+      const grade = document.getElementById('gradeSel').value;
+      const stream = document.getElementById('streamSel').value;
+      document.getElementById('streamField').style.display = grade === '3AS' ? '' : 'none';
+
+      const list = (CATALOG.skills || []).filter(s =>
+        s.grade === grade && (grade !== '3AS' || !s.stream || s.stream === 'ALL' || s.stream === stream)
+      );
+      const sel = document.getElementById('skillSel');
+      sel.innerHTML = list.map(s => `<option value="${esc(s.id)}">${esc(s.name)}</option>`).join('');
+      if (preferredId && list.some(s => s.id === preferredId)) {
+        sel.value = preferredId;
+      } else if (list.length) {
+        sel.value = list[Math.min(6, list.length - 1)].id;
+      }
+    }
+
+    async function buildPath() {
+      const errBox = document.getElementById('errBox');
+      errBox.classList.remove('on');
+
+      const grade = document.getElementById('gradeSel').value;
+      const stream = grade === '3AS' ? document.getElementById('streamSel').value : 'ALL';
+      const target = document.getElementById('skillSel').value;
+
+      let student_mastery = {};
+      const rawM = (document.getElementById('masteryInp').value || '').trim();
+      if (rawM) {
+        try { student_mastery = JSON.parse(rawM); }
+        catch {
+          errBox.textContent = 'تنسيق بيانات الإتقان غير صالح.';
+          errBox.classList.add('on');
+          return;
+        }
+      }
+
+      const res = await fetch('/api/path/suggest', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          grade,
+          stream,
+          target_skills: target ? [target] : [],
+          student_mastery,
+          teacher_overrides: [],
+          allow_draft_preview: true
+        })
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        errBox.textContent = data.error || 'تعذّر بناء المسار التعلّمي.';
+        errBox.classList.add('on');
+        return;
+      }
+      PLAN = data;
+      renderPlan();
+    }
+
+    function renderPlan() {
+      if (!PLAN) return;
+      const selOpt = document.getElementById('skillSel').selectedOptions[0];
+      document.getElementById('pathTitle').innerHTML = mf(selOpt ? selOpt.textContent : 'المسار التعلّمي المقترح');
+      const st = PLAN.stats || {};
+      document.getElementById('pathSummary').innerHTML =
+        `<b>${st.total_steps || 0}</b> خطوات متدرّجة · الزمن التقديري <b>${st.estimated_total_minutes || 0}</b> دقيقة` +
+        (st.skipped_mastered_count ? ` · تم تجاوز <b>${st.skipped_mastered_count}</b> مهارات متقَنة` : '');
+
+      const allSteps = PLAN.path_steps || [];
+      const steps = ACTIVE_PHASE === 'ALL' ? allSteps : allSteps.filter(s => s.phase === ACTIVE_PHASE);
+      const host = document.getElementById('timeline');
+      if (!steps.length) {
+        host.innerHTML = '<div class="station">لا توجد خطوات ضمن هذه المرحلة.</div>';
+        return;
+      }
+
+      host.innerHTML = steps.map((s, idx) => {
+        const [pLbl, pCls] = PHASE_LABEL[s.phase] || ['خطوة تعلّم', 't-rem'];
+        const hints = Array.isArray(s.hint_ladder) ? s.hint_ladder : [];
+        const sid = s.skill_id || '';
+        return `
+          <article class="station">
+            <div class="st-head">
+              <div class="st-title-wrap">
+                <span class="st-num">${idx + 1}</span>
+                <span class="st-title">${mf(s.skill_name || '')}</span>
+              </div>
+              <div>
+                <span class="st-tag ${pCls}">${pLbl}</span>
+                <span style="font-size:12px;color:var(--mut);margin-right:6px">${s.estimated_minutes || 8} د</span>
+              </div>
+            </div>
+            ${s.reason ? `<div class="st-reason">${mf(s.reason)}</div>` : ''}
+            <div class="st-prompt">${mf(s.prompt_ar || '')}</div>
+            ${sid ? `
+              <div class="st-visuals">
+                <button type="button" class="viz-toggle" data-viz="act2" data-sid="${esc(sid)}">الخطأ الشائع وتصحيحه</button>
+                <button type="button" class="viz-toggle" data-viz="act1" data-sid="${esc(sid)}">المعنى البصري</button>
+                <div class="viz-box"></div>
+              </div>
+            ` : ''}
+            ${hints.length ? `
+              <details class="st-hints">
+                <summary>عرض التلميحات المتدرجة (${hints.length})</summary>
+                <ol>${hints.map(h => `<li>${mf(h)}</li>`).join('')}</ol>
+              </details>
+            ` : ''}
+          </article>
+        `;
+      }).join('');
+
+      host.querySelectorAll('.viz-toggle').forEach(btn => {
+        btn.onclick = () => {
+          const wrap = btn.closest('.st-visuals');
+          const box = wrap.querySelector('.viz-box');
+          const wasOn = btn.classList.contains('on');
+          wrap.querySelectorAll('.viz-toggle').forEach(b => b.classList.remove('on'));
+          if (wasOn) { box.classList.remove('on'); box.innerHTML = ''; return; }
+          btn.classList.add('on');
+          const sid = btn.dataset.sid;
+          const url = btn.dataset.viz === 'act2'
+            ? `/visuals/svg/${encodeURIComponent(sid)}-misconception.svg`
+            : `/visuals/svg/${encodeURIComponent(sid)}.svg`;
+          box.innerHTML = `<img src="${url}" alt="توضيح بصري للمهارة">`;
+          box.classList.add('on');
+        };
+      });
+    }
+
+    async function init() {
+      applyTheme(localStorage.getItem('qed_uni_theme') || 'light');
+      document.getElementById('themeBtn').onclick = () =>
+        applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+      document.getElementById('printBtn').onclick = () => window.print();
+
+      const res = await fetch('/api/path/skills');
+      CATALOG = await res.json();
+
+      const gSel = document.getElementById('gradeSel');
+      gSel.innerHTML = (CATALOG.grades || []).map(g => `<option value="${esc(g.code)}">${esc(g.label_ar)}</option>`).join('');
+      gSel.value = '4AM';
+
+      const sSel = document.getElementById('streamSel');
+      sSel.innerHTML = (CATALOG.streams_3as || []).map(s => `<option value="${esc(s.code)}">${esc(s.label_ar)}</option>`).join('');
+
+      gSel.onchange = () => { populateSkills(); buildPath(); };
+      sSel.onchange = () => { populateSkills(); buildPath(); };
+      document.getElementById('skillSel').onchange = buildPath;
+      document.getElementById('buildBtn').onclick = buildPath;
+
+      document.querySelectorAll('.preset-btn').forEach(b => {
+        b.onclick = () => {
+          gSel.value = b.dataset.grade;
+          if (b.dataset.stream) sSel.value = b.dataset.stream;
+          populateSkills(b.dataset.skill);
+          buildPath();
+        };
+      });
+
+      document.querySelectorAll('#phaseTabs .phase-tab').forEach(b => {
+        b.onclick = () => {
+          document.querySelectorAll('#phaseTabs .phase-tab').forEach(x => x.classList.remove('active'));
+          b.classList.add('active');
+          ACTIVE_PHASE = b.dataset.ph;
+          renderPlan();
+        };
+      });
+
+      const urlSkill = new URLSearchParams(location.search).get('skill');
+      const found = urlSkill && (CATALOG.skills || []).find(s => s.id === urlSkill);
+      if (found) {
+        gSel.value = found.grade;
+        if (found.grade === '3AS' && found.stream && found.stream !== 'ALL') sSel.value = found.stream;
+        populateSkills(found.id);
+      } else {
+        populateSkills('4AM-007');
+      }
+      await buildPath();
+    }
+
+    init();
+  </script>
+</body>
+</html>

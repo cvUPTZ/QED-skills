@@ -1,0 +1,520 @@
+{
+  "schema_version": "2.3.0-remediation-cycle-bundle",
+  "cycle": "primary",
+  "grades": [
+    "1AP",
+    "2AP",
+    "3AP",
+    "4AP",
+    "5AP"
+  ],
+  "remediation_entries": [
+    {
+      "entry_index": 1,
+      "grade": "1AP",
+      "misconception_id": "DZ-1AP-MISC-001",
+      "target_skills": [
+        "DZ-1AP-SK-002"
+      ],
+      "title_ar": "الخلط بين «إكمال القريصات إلى العدد» ورسم العدد كله من جديد",
+      "diagnostic_probe": {
+        "prompt_ar": "إذا كان لدينا \\(3\\) قريصات ونريد أن يصبح العدد \\(8\\)، كم قريصة نُضيف: \\(8\\) أم \\(5\\)؟",
+        "decision_rule_ar": "الإجابة بـ \\(8\\) تثبت عدم البدء بالعدّ التصاعدي انطلاقاً من الموجود.",
+        "gate": "draft"
+      },
+      "learning_plan": [
+        {
+          "phase": 1,
+          "label_ar": "تفكيك العائق",
+          "action_ar": "العدّ بصوت مرتفع بدءاً من القريصات المرسومة ثم التوقف فور بلوغ العدد المطلوب."
+        },
+        {
+          "phase": 2,
+          "label_ar": "تدريب موجّه",
+          "action_ar": "إكمال مجموعتين بصريتين مع عدّ المرسوم أولاً."
+        },
+        {
+          "phase": 3,
+          "label_ar": "تحقق مستقل",
+          "action_ar": "إنجاز إكمال جديد دون مساعدة."
+        }
+      ],
+      "suggested_exercises": [
+        {
+          "id": "EX-REM-1AP-01-G",
+          "activity_type": "guided-practice",
+          "prompt_ar": "أكمل رسم القريصات ليصبح العدد \\(8\\) (في الصندوق \\(3\\) قريصات).",
+          "expected_ar": "نعدّ من \\(3\\) إلى \\(8\\): نضيف \\(5\\) قريصات (\\(3+5=8\\)).",
+          "sympy_verified": true,
+          "gate": "draft",
+          "prompt_figure_svg": "<svg viewBox=\"0 0 280 148\" width=\"255\" height=\"135\" dir=\"ltr\" role=\"img\" aria-label=\"إكمال رسم القريصات\"><rect x=\"20\" y=\"14\" width=\"240\" height=\"98\" rx=\"6\" fill=\"rgba(31,58,138,0.04)\" stroke=\"var(--ink)\" stroke-width=\"1.8\"/><circle cx=\"52\" cy=\"44\" r=\"13\" fill=\"var(--ink)\" opacity=\"0.88\"/><circle cx=\"94\" cy=\"44\" r=\"13\" fill=\"var(--ink)\" opacity=\"0.88\"/><circle cx=\"136\" cy=\"44\" r=\"13\" fill=\"var(--ink)\" opacity=\"0.88\"/><text x=\"140\" y=\"138\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\" style=\"fill:var(--red)\">الهدف: 8 (موجود 3)</text></svg>",
+          "solution_figure_svg": "<svg viewBox=\"0 0 280 148\" width=\"255\" height=\"135\" dir=\"ltr\" role=\"img\" aria-label=\"إكمال رسم القريصات\"><rect x=\"20\" y=\"14\" width=\"240\" height=\"98\" rx=\"6\" fill=\"rgba(31,58,138,0.04)\" stroke=\"var(--ink)\" stroke-width=\"1.8\"/><circle cx=\"52\" cy=\"44\" r=\"13\" fill=\"var(--ink)\" opacity=\"0.88\"/><circle cx=\"94\" cy=\"44\" r=\"13\" fill=\"var(--ink)\" opacity=\"0.88\"/><circle cx=\"136\" cy=\"44\" r=\"13\" fill=\"var(--ink)\" opacity=\"0.88\"/><circle cx=\"178\" cy=\"44\" r=\"13\" fill=\"var(--green)\" stroke=\"var(--green)\" stroke-width=\"2\"/><circle cx=\"220\" cy=\"44\" r=\"13\" fill=\"var(--green)\" stroke=\"var(--green)\" stroke-width=\"2\"/><circle cx=\"52\" cy=\"84\" r=\"13\" fill=\"var(--green)\" stroke=\"var(--green)\" stroke-width=\"2\"/><circle cx=\"94\" cy=\"84\" r=\"13\" fill=\"var(--green)\" stroke=\"var(--green)\" stroke-width=\"2\"/><circle cx=\"136\" cy=\"84\" r=\"13\" fill=\"var(--green)\" stroke=\"var(--green)\" stroke-width=\"2\"/><text x=\"140\" y=\"138\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" style=\"fill:var(--green)\">أضفنا 5 قريصات ← المجموع 8 ✓</text></svg>"
+        },
+        {
+          "id": "EX-REM-1AP-01-T",
+          "activity_type": "transfer-task",
+          "prompt_ar": "أكمل رسم القريصات ليصبح العدد \\(9\\) (في الصندوق \\(4\\) قريصات).",
+          "expected_ar": "نضيف \\(5\\) قريصات (\\(4+5=9\\)).",
+          "sympy_verified": true,
+          "gate": "draft",
+          "prompt_figure_svg": "<svg viewBox=\"0 0 280 148\" width=\"255\" height=\"135\" dir=\"ltr\" role=\"img\" aria-label=\"إكمال رسم القريصات\"><rect x=\"20\" y=\"14\" width=\"240\" height=\"98\" rx=\"6\" fill=\"rgba(31,58,138,0.04)\" stroke=\"var(--ink)\" stroke-width=\"1.8\"/><circle cx=\"52\" cy=\"44\" r=\"13\" fill=\"var(--ink)\" opacity=\"0.88\"/><circle cx=\"94\" cy=\"44\" r=\"13\" fill=\"var(--ink)\" opacity=\"0.88\"/><circle cx=\"136\" cy=\"44\" r=\"13\" fill=\"var(--ink)\" opacity=\"0.88\"/><circle cx=\"178\" cy=\"44\" r=\"13\" fill=\"var(--ink)\" opacity=\"0.88\"/><text x=\"140\" y=\"138\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\" style=\"fill:var(--red)\">الهدف: 9 (موجود 4)</text></svg>",
+          "solution_figure_svg": "<svg viewBox=\"0 0 280 148\" width=\"255\" height=\"135\" dir=\"ltr\" role=\"img\" aria-label=\"إكمال رسم القريصات\"><rect x=\"20\" y=\"14\" width=\"240\" height=\"98\" rx=\"6\" fill=\"rgba(31,58,138,0.04)\" stroke=\"var(--ink)\" stroke-width=\"1.8\"/><circle cx=\"52\" cy=\"44\" r=\"13\" fill=\"var(--ink)\" opacity=\"0.88\"/><circle cx=\"94\" cy=\"44\" r=\"13\" fill=\"var(--ink)\" opacity=\"0.88\"/><circle cx=\"136\" cy=\"44\" r=\"13\" fill=\"var(--ink)\" opacity=\"0.88\"/><circle cx=\"178\" cy=\"44\" r=\"13\" fill=\"var(--ink)\" opacity=\"0.88\"/><circle cx=\"220\" cy=\"44\" r=\"13\" fill=\"var(--green)\" stroke=\"var(--green)\" stroke-width=\"2\"/><circle cx=\"52\" cy=\"84\" r=\"13\" fill=\"var(--green)\" stroke=\"var(--green)\" stroke-width=\"2\"/><circle cx=\"94\" cy=\"84\" r=\"13\" fill=\"var(--green)\" stroke=\"var(--green)\" stroke-width=\"2\"/><circle cx=\"136\" cy=\"84\" r=\"13\" fill=\"var(--green)\" stroke=\"var(--green)\" stroke-width=\"2\"/><circle cx=\"178\" cy=\"84\" r=\"13\" fill=\"var(--green)\" stroke=\"var(--green)\" stroke-width=\"2\"/><text x=\"140\" y=\"138\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" style=\"fill:var(--green)\">أضفنا 5 قريصات ← المجموع 9 ✓</text></svg>"
+        }
+      ]
+    },
+    {
+      "entry_index": 2,
+      "grade": "1AP",
+      "misconception_id": "DZ-1AP-MISC-002",
+      "target_skills": [
+        "DZ-1AP-SK-004"
+      ],
+      "title_ar": "تحديد العملية في وضعية الزيادة (+)",
+      "diagnostic_probe": {
+        "prompt_ar": "عند سلمى \\(4\\) أقلام، أعطاها أخوها \\(2\\)؛ هل نجمع أم نطرح؟",
+        "decision_rule_ar": "التردد في ربط «أعطاها / زادتها» بالزيادة يكشف الحاجة لتمثيل محسوس.",
+        "gate": "draft"
+      },
+      "learning_plan": [
+        {
+          "phase": 1,
+          "label_ar": "تفكيك العائق",
+          "action_ar": "تمثيل الحلوى بأصابع اليدين أو قريصات ودمج المجموعتين."
+        },
+        {
+          "phase": 2,
+          "label_ar": "تدريب موجّه",
+          "action_ar": "كتابة العملية الأفقية وجملة الجواب لمسألتين."
+        },
+        {
+          "phase": 3,
+          "label_ar": "تحقق مستقل",
+          "action_ar": "حل مسألة جمع جديدة شفهياً وكتابياً."
+        }
+      ],
+      "suggested_exercises": [
+        {
+          "id": "EX-REM-1AP-02-G",
+          "activity_type": "guided-practice",
+          "prompt_ar": "عند أمين \\(6\\) كريات، زاده صديقه \\(3\\) كريات. كم أصبح عنده؟",
+          "expected_ar": "\\(6+3=9\\) كريات.",
+          "sympy_verified": true,
+          "gate": "draft"
+        },
+        {
+          "id": "EX-REM-1AP-02-T",
+          "activity_type": "transfer-task",
+          "prompt_ar": "في السلة \\(4\\) تفاحات، أضافت الأم \\(4\\) تفاحات. كم تفاحة في السلة؟",
+          "expected_ar": "\\(4+4=8\\) تفاحات.",
+          "sympy_verified": true,
+          "gate": "draft"
+        }
+      ]
+    },
+    {
+      "entry_index": 3,
+      "grade": "2AP",
+      "misconception_id": "DZ-2AP-MISC-001",
+      "target_skills": [
+        "DZ-2AP-SK-001"
+      ],
+      "title_ar": "عكس خانتي العشرات والوحدات عند كتابة العدد (مثلاً 5 وحدات و4 عشرات)",
+      "diagnostic_probe": {
+        "prompt_ar": "ما العدد الذي يتكون من \\(3\\) وحدات و\\(7\\) عشرات: \\(37\\) أم \\(73\\)؟",
+        "decision_rule_ar": "كتابة \\(37\\) تثبت النسخ الخطي لترتيب النص دون استعمال جدول المراتب.",
+        "gate": "draft"
+      },
+      "learning_plan": [
+        {
+          "phase": 1,
+          "label_ar": "تفكيك العائق",
+          "action_ar": "تثبيت جدول (عشرات | وحدات) ووضع كل رقم في عموده بغض النظر عن الترتيب في الجملة."
+        },
+        {
+          "phase": 2,
+          "label_ar": "تدريب موجّه",
+          "action_ar": "تحويل 4 عبارات معكوسة الترتيب إلى أرقام."
+        },
+        {
+          "phase": 3,
+          "label_ar": "تحقق مستقل",
+          "action_ar": "كتابة عددين جديدين والمقارنة بينهما."
+        }
+      ],
+      "suggested_exercises": [
+        {
+          "id": "EX-REM-2AP-01-G",
+          "activity_type": "guided-practice",
+          "prompt_ar": "اكتب العدد: \\(5\\) وحدات و\\(3\\) عشرات، ثم أضف له \\(24\\).",
+          "expected_ar": "العدد هو \\(35\\)؛ والمجموع \\(35+24=59\\).",
+          "sympy_verified": true,
+          "gate": "draft"
+        },
+        {
+          "id": "EX-REM-2AP-01-T",
+          "activity_type": "transfer-task",
+          "prompt_ar": "اكتب العدد: \\(6\\) وحدات و\\(7\\) عشرات، ثم اطرح منه \\(23\\).",
+          "expected_ar": "العدد هو \\(76\\)؛ والفرق \\(76-23=53\\).",
+          "sympy_verified": true,
+          "gate": "draft"
+        }
+      ]
+    },
+    {
+      "entry_index": 4,
+      "grade": "2AP",
+      "misconception_id": "DZ-2AP-MISC-003",
+      "target_skills": [
+        "DZ-2AP-SK-003"
+      ],
+      "title_ar": "استعمال مجموع الكلي في سؤال يخصّ جزءاً واحداً فقط (فخ الوضعية الإدماجية)",
+      "diagnostic_probe": {
+        "prompt_ar": "في قسم \\(20\\) بنتاً و\\(15\\) ولداً، غاب \\(3\\) أولاد؛ لحساب الأولاد الحاضرين، من أي عدد نطرح \\(3\\)؟",
+        "decision_rule_ar": "الطرح من \\(35\\) بدل \\(15\\) يكشف عدم قراءة الشرط المقيد «من لاعبي كرة القدم».",
+        "gate": "draft"
+      },
+      "learning_plan": [
+        {
+          "phase": 1,
+          "label_ar": "تفكيك العائق",
+          "action_ar": "تسطير الفئة المقصودة في السؤال («كرة القدم») والرجوع إلى عددها فقط في النص."
+        },
+        {
+          "phase": 2,
+          "label_ar": "تدريب موجّه",
+          "action_ar": "حل مسألتين فيها معطى كلي وطرح جزئي."
+        },
+        {
+          "phase": 3,
+          "label_ar": "تحقق مستقل",
+          "action_ar": "حل وضعية النادي الجديدة بدقة."
+        }
+      ],
+      "suggested_exercises": [
+        {
+          "id": "EX-REM-2AP-02-G",
+          "activity_type": "guided-practice",
+          "prompt_ar": "في مدرسة \\(58\\) تلميذاً في الرسم و\\(31\\) في المسرح. 1) كم تلميذاً في النشاطين؟ 2) غاب \\(34\\) من تلاميذ الرسم، كم حضر للرسم؟",
+          "expected_ar": "1) \\(58+31=89\\). 2) حضر للرسم \\(58-34=24\\) تلميذاً.",
+          "sympy_verified": true,
+          "gate": "draft"
+        },
+        {
+          "id": "EX-REM-2AP-02-T",
+          "activity_type": "transfer-task",
+          "prompt_ar": "اشترى بائع \\(89\\) كتاباً وباع منها \\(34\\) كتاباً. كم كتاباً بقي؟",
+          "expected_ar": "\\(89-34=55\\) كتاباً.",
+          "sympy_verified": true,
+          "gate": "draft"
+        }
+      ]
+    },
+    {
+      "entry_index": 5,
+      "grade": "3AP",
+      "misconception_id": "DZ-3AP-MISC-001",
+      "target_skills": [
+        "DZ-3AP-SK-001"
+      ],
+      "title_ar": "الخلط بين «رقم العشرات» و«عدد العشرات» في الأعداد ذات 3 أرقام",
+      "diagnostic_probe": {
+        "prompt_ar": "كم عشرة توجد في العدد \\(738\\): \\(3\\) أم \\(73\\)؟",
+        "decision_rule_ar": "اختيار \\(3\\) يثبت إهمال المئات المكوّنة من \\(70\\) عشرة.",
+        "gate": "draft"
+      },
+      "learning_plan": [
+        {
+          "phase": 1,
+          "label_ar": "تفكيك العائق",
+          "action_ar": "تغطية رقم الوحدات بالإصبع: كل ما يبقى على اليسار هو «عدد العشرات»."
+        },
+        {
+          "phase": 2,
+          "label_ar": "تدريب موجّه",
+          "action_ar": "استخراج رقم وعدد العشرات لـ 3 أعداد."
+        },
+        {
+          "phase": 3,
+          "label_ar": "تحقق مستقل",
+          "action_ar": "التطبيق على عددين يتضمن أحدهما صفراً مثل \\(504\\)."
+        }
+      ],
+      "suggested_exercises": [
+        {
+          "id": "EX-REM-3AP-01-G",
+          "activity_type": "guided-practice",
+          "prompt_ar": "في العدد \\(738\\): ما رقم عشراته؟ وما عدد عشراته؟",
+          "expected_ar": "رقم العشرات \\(3\\)؛ عدد العشرات \\(73\\).",
+          "sympy_verified": true,
+          "gate": "draft"
+        },
+        {
+          "id": "EX-REM-3AP-01-T",
+          "activity_type": "transfer-task",
+          "prompt_ar": "في العدد \\(504\\): ما رقم عشراته؟ وما عدد عشراته؟",
+          "expected_ar": "رقم العشرات \\(0\\)؛ عدد العشرات \\(50\\).",
+          "sympy_verified": true,
+          "gate": "draft"
+        }
+      ]
+    },
+    {
+      "entry_index": 6,
+      "grade": "3AP",
+      "misconception_id": "DZ-3AP-MISC-006",
+      "target_skills": [
+        "DZ-3AP-SK-006"
+      ],
+      "title_ar": "عكس السطر والعمود عند تعيين خانات المرصوفة",
+      "diagnostic_probe": {
+        "prompt_ar": "في المرصوفة، كيف نجد الخانة \\((ب، 3)\\)؟",
+        "decision_rule_ar": "البدء بالعمود بدل تقاطع السطر (ب) مع العمود (3) يؤدي لوضع الشكل في خانة خاطئة.",
+        "gate": "draft"
+      },
+      "learning_plan": [
+        {
+          "phase": 1,
+          "label_ar": "تفكيك العائق",
+          "action_ar": "تتبع سطر الحرف أفقياً بإصبع، وعمود الرقم عمودياً بالإصبع الآخر حتى يلتقيا."
+        },
+        {
+          "phase": 2,
+          "label_ar": "تدريب موجّه",
+          "action_ar": "تعيين 3 رموز على مرصوفة 5×4."
+        },
+        {
+          "phase": 3,
+          "label_ar": "تحقق مستقل",
+          "action_ar": "تعيين 3 رموز جديدة دون مساعدة."
+        }
+      ],
+      "suggested_exercises": [
+        {
+          "id": "EX-REM-3AP-02-G",
+          "activity_type": "guided-practice",
+          "prompt_ar": "ارسم على المرصوفة: ★ في \\((ج، 2)\\)، و● في \\((أ، 4)\\).",
+          "expected_ar": "★ في تقاطع السطر ج والعمود 2؛ ● في تقاطع السطر أ والعمود 4.",
+          "sympy_verified": true,
+          "gate": "draft",
+          "prompt_figure_svg": "<svg viewBox=\"0 0 245 142\" width=\"230\" height=\"133\" dir=\"ltr\" role=\"img\" aria-label=\"مرصوفة إحداثيات\"><line x1=\"42\" y1=\"18\" x2=\"212\" y2=\"18\" stroke=\"var(--ink)\" stroke-width=\"1.3\"/><line x1=\"42\" y1=\"42\" x2=\"212\" y2=\"42\" stroke=\"var(--ink)\" stroke-width=\"1.3\"/><line x1=\"42\" y1=\"66\" x2=\"212\" y2=\"66\" stroke=\"var(--ink)\" stroke-width=\"1.3\"/><line x1=\"42\" y1=\"90\" x2=\"212\" y2=\"90\" stroke=\"var(--ink)\" stroke-width=\"1.3\"/><line x1=\"42\" y1=\"114\" x2=\"212\" y2=\"114\" stroke=\"var(--ink)\" stroke-width=\"1.3\"/><line x1=\"42\" y1=\"18\" x2=\"42\" y2=\"114\" stroke=\"var(--ink)\" stroke-width=\"1.3\"/><line x1=\"76\" y1=\"18\" x2=\"76\" y2=\"114\" stroke=\"var(--ink)\" stroke-width=\"1.3\"/><line x1=\"110\" y1=\"18\" x2=\"110\" y2=\"114\" stroke=\"var(--ink)\" stroke-width=\"1.3\"/><line x1=\"144\" y1=\"18\" x2=\"144\" y2=\"114\" stroke=\"var(--ink)\" stroke-width=\"1.3\"/><line x1=\"178\" y1=\"18\" x2=\"178\" y2=\"114\" stroke=\"var(--ink)\" stroke-width=\"1.3\"/><line x1=\"212\" y1=\"18\" x2=\"212\" y2=\"114\" stroke=\"var(--ink)\" stroke-width=\"1.3\"/><text x=\"26\" y=\"34\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\">د</text><text x=\"26\" y=\"58\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\">ج</text><text x=\"26\" y=\"82\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\">ب</text><text x=\"26\" y=\"106\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\">أ</text><text x=\"59\" y=\"131\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\">1</text><text x=\"93\" y=\"131\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\">2</text><text x=\"127\" y=\"131\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\">3</text><text x=\"161\" y=\"131\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\">4</text><text x=\"195\" y=\"131\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\">5</text></svg>",
+          "solution_figure_svg": "<svg viewBox=\"0 0 245 142\" width=\"230\" height=\"133\" dir=\"ltr\" role=\"img\" aria-label=\"مرصوفة إحداثيات\"><line x1=\"42\" y1=\"18\" x2=\"212\" y2=\"18\" stroke=\"var(--ink)\" stroke-width=\"1.3\"/><line x1=\"42\" y1=\"42\" x2=\"212\" y2=\"42\" stroke=\"var(--ink)\" stroke-width=\"1.3\"/><line x1=\"42\" y1=\"66\" x2=\"212\" y2=\"66\" stroke=\"var(--ink)\" stroke-width=\"1.3\"/><line x1=\"42\" y1=\"90\" x2=\"212\" y2=\"90\" stroke=\"var(--ink)\" stroke-width=\"1.3\"/><line x1=\"42\" y1=\"114\" x2=\"212\" y2=\"114\" stroke=\"var(--ink)\" stroke-width=\"1.3\"/><line x1=\"42\" y1=\"18\" x2=\"42\" y2=\"114\" stroke=\"var(--ink)\" stroke-width=\"1.3\"/><line x1=\"76\" y1=\"18\" x2=\"76\" y2=\"114\" stroke=\"var(--ink)\" stroke-width=\"1.3\"/><line x1=\"110\" y1=\"18\" x2=\"110\" y2=\"114\" stroke=\"var(--ink)\" stroke-width=\"1.3\"/><line x1=\"144\" y1=\"18\" x2=\"144\" y2=\"114\" stroke=\"var(--ink)\" stroke-width=\"1.3\"/><line x1=\"178\" y1=\"18\" x2=\"178\" y2=\"114\" stroke=\"var(--ink)\" stroke-width=\"1.3\"/><line x1=\"212\" y1=\"18\" x2=\"212\" y2=\"114\" stroke=\"var(--ink)\" stroke-width=\"1.3\"/><text x=\"26\" y=\"34\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\">د</text><text x=\"26\" y=\"58\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\">ج</text><text x=\"26\" y=\"82\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\">ب</text><text x=\"26\" y=\"106\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\">أ</text><text x=\"59\" y=\"131\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\">1</text><text x=\"93\" y=\"131\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\">2</text><text x=\"127\" y=\"131\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\">3</text><text x=\"161\" y=\"131\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\">4</text><text x=\"195\" y=\"131\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\">5</text><text x=\"93\" y=\"57\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" style=\"fill:var(--red)\">★</text><text x=\"161\" y=\"105\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" style=\"fill:var(--green)\">●</text></svg>"
+        },
+        {
+          "id": "EX-REM-3AP-02-T",
+          "activity_type": "transfer-task",
+          "prompt_ar": "ارسم على المرصوفة: ▲ في \\((د، 1)\\)، و◆ في \\((ب، 5)\\).",
+          "expected_ar": "▲ في (د، 1) و◆ في (ب، 5).",
+          "sympy_verified": true,
+          "gate": "draft",
+          "prompt_figure_svg": "<svg viewBox=\"0 0 245 142\" width=\"230\" height=\"133\" dir=\"ltr\" role=\"img\" aria-label=\"مرصوفة إحداثيات\"><line x1=\"42\" y1=\"18\" x2=\"212\" y2=\"18\" stroke=\"var(--ink)\" stroke-width=\"1.3\"/><line x1=\"42\" y1=\"42\" x2=\"212\" y2=\"42\" stroke=\"var(--ink)\" stroke-width=\"1.3\"/><line x1=\"42\" y1=\"66\" x2=\"212\" y2=\"66\" stroke=\"var(--ink)\" stroke-width=\"1.3\"/><line x1=\"42\" y1=\"90\" x2=\"212\" y2=\"90\" stroke=\"var(--ink)\" stroke-width=\"1.3\"/><line x1=\"42\" y1=\"114\" x2=\"212\" y2=\"114\" stroke=\"var(--ink)\" stroke-width=\"1.3\"/><line x1=\"42\" y1=\"18\" x2=\"42\" y2=\"114\" stroke=\"var(--ink)\" stroke-width=\"1.3\"/><line x1=\"76\" y1=\"18\" x2=\"76\" y2=\"114\" stroke=\"var(--ink)\" stroke-width=\"1.3\"/><line x1=\"110\" y1=\"18\" x2=\"110\" y2=\"114\" stroke=\"var(--ink)\" stroke-width=\"1.3\"/><line x1=\"144\" y1=\"18\" x2=\"144\" y2=\"114\" stroke=\"var(--ink)\" stroke-width=\"1.3\"/><line x1=\"178\" y1=\"18\" x2=\"178\" y2=\"114\" stroke=\"var(--ink)\" stroke-width=\"1.3\"/><line x1=\"212\" y1=\"18\" x2=\"212\" y2=\"114\" stroke=\"var(--ink)\" stroke-width=\"1.3\"/><text x=\"26\" y=\"34\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\">د</text><text x=\"26\" y=\"58\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\">ج</text><text x=\"26\" y=\"82\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\">ب</text><text x=\"26\" y=\"106\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\">أ</text><text x=\"59\" y=\"131\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\">1</text><text x=\"93\" y=\"131\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\">2</text><text x=\"127\" y=\"131\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\">3</text><text x=\"161\" y=\"131\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\">4</text><text x=\"195\" y=\"131\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\">5</text></svg>",
+          "solution_figure_svg": "<svg viewBox=\"0 0 245 142\" width=\"230\" height=\"133\" dir=\"ltr\" role=\"img\" aria-label=\"مرصوفة إحداثيات\"><line x1=\"42\" y1=\"18\" x2=\"212\" y2=\"18\" stroke=\"var(--ink)\" stroke-width=\"1.3\"/><line x1=\"42\" y1=\"42\" x2=\"212\" y2=\"42\" stroke=\"var(--ink)\" stroke-width=\"1.3\"/><line x1=\"42\" y1=\"66\" x2=\"212\" y2=\"66\" stroke=\"var(--ink)\" stroke-width=\"1.3\"/><line x1=\"42\" y1=\"90\" x2=\"212\" y2=\"90\" stroke=\"var(--ink)\" stroke-width=\"1.3\"/><line x1=\"42\" y1=\"114\" x2=\"212\" y2=\"114\" stroke=\"var(--ink)\" stroke-width=\"1.3\"/><line x1=\"42\" y1=\"18\" x2=\"42\" y2=\"114\" stroke=\"var(--ink)\" stroke-width=\"1.3\"/><line x1=\"76\" y1=\"18\" x2=\"76\" y2=\"114\" stroke=\"var(--ink)\" stroke-width=\"1.3\"/><line x1=\"110\" y1=\"18\" x2=\"110\" y2=\"114\" stroke=\"var(--ink)\" stroke-width=\"1.3\"/><line x1=\"144\" y1=\"18\" x2=\"144\" y2=\"114\" stroke=\"var(--ink)\" stroke-width=\"1.3\"/><line x1=\"178\" y1=\"18\" x2=\"178\" y2=\"114\" stroke=\"var(--ink)\" stroke-width=\"1.3\"/><line x1=\"212\" y1=\"18\" x2=\"212\" y2=\"114\" stroke=\"var(--ink)\" stroke-width=\"1.3\"/><text x=\"26\" y=\"34\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\">د</text><text x=\"26\" y=\"58\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\">ج</text><text x=\"26\" y=\"82\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\">ب</text><text x=\"26\" y=\"106\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\">أ</text><text x=\"59\" y=\"131\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\">1</text><text x=\"93\" y=\"131\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\">2</text><text x=\"127\" y=\"131\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\">3</text><text x=\"161\" y=\"131\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\">4</text><text x=\"195\" y=\"131\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\">5</text><text x=\"59\" y=\"33\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" style=\"fill:var(--ink)\">▲</text><text x=\"195\" y=\"81\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" style=\"fill:var(--red)\">◆</text></svg>"
+        }
+      ]
+    },
+    {
+      "entry_index": 7,
+      "grade": "4AP",
+      "misconception_id": "DZ-4AP-MISC-005",
+      "target_skills": [
+        "DZ-4AP-SK-005"
+      ],
+      "title_ar": "ترتيب الكتل بوحدات مختلفة مع عكس رمزي المقارنة (> و <)",
+      "diagnostic_probe": {
+        "prompt_ar": "أيهما أثقل: \\(5000\\ \\text{g}\\) أم \\(423\\ \\text{dag}\\)؟ وما الرمز المناسب للتنازلي (من الأكبر إلى الأصغر)؟",
+        "decision_rule_ar": "عكس الرمز أو تجاهل التحويل إلى الغرام يؤكد العائق.",
+        "gate": "draft"
+      },
+      "learning_plan": [
+        {
+          "phase": 1,
+          "label_ar": "تفكيك العائق",
+          "action_ar": "التحويل الإجباري إلى أصغر وحدة (g) في جدول الكتل، وتذكير أن فم الرمز (>) ينفتح نحو الأكبر."
+        },
+        {
+          "phase": 2,
+          "label_ar": "تدريب موجّه",
+          "action_ar": "تحويل وترتيب 4 كتل تنازلياً."
+        },
+        {
+          "phase": 3,
+          "label_ar": "تحقق مستقل",
+          "action_ar": "ترتيب 4 كتل جديدة تنازلياً بدقة 100%."
+        }
+      ],
+      "suggested_exercises": [
+        {
+          "id": "EX-REM-4AP-01-G",
+          "activity_type": "guided-practice",
+          "prompt_ar": "حوّل إلى الغرام ثم رتّب من الأثقل إلى الأخف: \\(12\\ \\text{kg}\\) · \\(3500\\ \\text{g}\\) · \\(480\\ \\text{dag}\\) · \\(9\\ \\text{hg}\\).",
+          "expected_ar": "\\(12\\,000\\ \\text{g} > 4\\,800\\ \\text{g} > 3\\,500\\ \\text{g} > 900\\ \\text{g}\\).",
+          "sympy_verified": true,
+          "gate": "draft"
+        },
+        {
+          "id": "EX-REM-4AP-01-T",
+          "activity_type": "transfer-task",
+          "prompt_ar": "رتّب تنازلياً بعد التحويل إلى الغرام: \\(8\\ \\text{kg}\\) · \\(2400\\ \\text{g}\\) · \\(310\\ \\text{dag}\\) · \\(650\\ \\text{g}\\).",
+          "expected_ar": "\\(8\\,000\\ \\text{g} > 3\\,100\\ \\text{g} > 2\\,400\\ \\text{g} > 650\\ \\text{g}\\).",
+          "sympy_verified": true,
+          "gate": "draft"
+        }
+      ]
+    },
+    {
+      "entry_index": 8,
+      "grade": "4AP",
+      "misconception_id": "DZ-4AP-MISC-006",
+      "target_skills": [
+        "DZ-4AP-SK-006"
+      ],
+      "title_ar": "إنشاء منتصف قطعة مستقيمة والمستقيم العمودي عليها بالكوس",
+      "diagnostic_probe": {
+        "prompt_ar": "إذا كان طول القطعة \\([AB]\\) هو \\(8\\ \\text{cm}\\) ومنتصفها \\(O\\)، فما طول \\([AO]\\)؟ وما الأداة اللازمة لرسم العمودي؟",
+        "decision_rule_ar": "عدم ذكر \\(4\\ \text{cm}\\) والكوس يكشف فجوة إجرائية في الإنشاء الهندسي.",
+        "gate": "draft"
+      },
+      "learning_plan": [
+        {
+          "phase": 1,
+          "label_ar": "تفكيك العائق",
+          "action_ar": "خطوتان ثابتتان: قِس بالمسطرة واقسم على 2 لتعيين المنتصف، ثم ضع ضلع الكوس على القطعة لإنشاء العمودي."
+        },
+        {
+          "phase": 2,
+          "label_ar": "تدريب موجّه",
+          "action_ar": "إنشاء قطعة \\(8\\ \text{cm}\\) ومنتصفها وعموديها مع التشفير."
+        },
+        {
+          "phase": 3,
+          "label_ar": "تحقق مستقل",
+          "action_ar": "إنشاء مماثل لقطعة \\(10\\ \text{cm}\\)."
+        }
+      ],
+      "suggested_exercises": [
+        {
+          "id": "EX-REM-4AP-02-G",
+          "activity_type": "guided-practice",
+          "prompt_ar": "ارسم قطعة \\([AB]\\) طولها \\(8\\ \\text{cm}\\)، عيّن منتصفها \\(O\\)، وارسم المستقيم العمودي على \\([AB]\\) في \\(O\\).",
+          "expected_ar": "\\(AO=OB=4\\ \\text{cm}\\) والزاوية قائمة في \\(O\\) (تُنشأ بالكوس).",
+          "sympy_verified": true,
+          "gate": "draft",
+          "prompt_figure_svg": "<svg viewBox=\"0 0 270 115\" width=\"250\" height=\"106\" dir=\"ltr\" role=\"img\" aria-label=\"رسم قطعة مستقيمة ومنتصفها\"><line x1=\"40\" y1=\"68\" x2=\"230\" y2=\"68\" stroke=\"var(--ink)\" stroke-width=\"2.2\"/><line x1=\"40\" y1=\"61\" x2=\"40\" y2=\"75\" stroke=\"var(--ink)\" stroke-width=\"2\"/><line x1=\"230\" y1=\"61\" x2=\"230\" y2=\"75\" stroke=\"var(--ink)\" stroke-width=\"2\"/><text x=\"36\" y=\"54\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\">A</text><text x=\"234\" y=\"54\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\">B</text><text x=\"135\" y=\"96\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\" style=\"fill:var(--red)\">AB = 8 cm (عيّن المنتصف O وارسم العمودي)</text></svg>",
+          "solution_figure_svg": "<svg viewBox=\"0 0 270 125\" width=\"250\" height=\"116\" dir=\"ltr\" role=\"img\" aria-label=\"الحل: المنتصف O والمستقيم العمودي\"><line x1=\"40\" y1=\"70\" x2=\"230\" y2=\"70\" stroke=\"var(--ink)\" stroke-width=\"2.2\"/><line x1=\"135\" y1=\"14\" x2=\"135\" y2=\"112\" stroke=\"var(--green)\" stroke-width=\"2.2\"/><rect x=\"135\" y=\"58\" width=\"12\" height=\"12\" fill=\"none\" stroke=\"var(--green)\" stroke-width=\"1.8\"/><line x1=\"85\" y1=\"65\" x2=\"90\" y2=\"75\" stroke=\"var(--red)\" stroke-width=\"1.8\"/><line x1=\"180\" y1=\"65\" x2=\"185\" y2=\"75\" stroke=\"var(--red)\" stroke-width=\"1.8\"/><circle cx=\"135\" cy=\"70\" r=\"3.5\" fill=\"var(--green)\"/><g font-size=\"12.5\" font-weight=\"700\"><text x=\"34\" y=\"62\">A</text><text x=\"234\" y=\"62\">B</text><text x=\"122\" y=\"88\" style=\"fill:var(--green)\">O</text></g><text x=\"88\" y=\"92\" text-anchor=\"middle\" font-size=\"11\" style=\"fill:var(--red)\">4 cm</text><text x=\"183\" y=\"92\" text-anchor=\"middle\" font-size=\"11\" style=\"fill:var(--red)\">4 cm</text></svg>"
+        },
+        {
+          "id": "EX-REM-4AP-02-T",
+          "activity_type": "transfer-task",
+          "prompt_ar": "ارسم قطعة \\([AB]\\) طولها \\(10\\ \\text{cm}\\)، عيّن منتصفها \\(O\\)، ثم ارسم المستقيم العمودي عليها في \\(O\\).",
+          "expected_ar": "\\(AO=OB=5\\ \\text{cm}\\) مع رمز الزاوية القائمة في \\(O\\).",
+          "sympy_verified": true,
+          "gate": "draft",
+          "prompt_figure_svg": "<svg viewBox=\"0 0 270 115\" width=\"250\" height=\"106\" dir=\"ltr\" role=\"img\" aria-label=\"رسم قطعة مستقيمة ومنتصفها\"><line x1=\"40\" y1=\"68\" x2=\"230\" y2=\"68\" stroke=\"var(--ink)\" stroke-width=\"2.2\"/><line x1=\"40\" y1=\"61\" x2=\"40\" y2=\"75\" stroke=\"var(--ink)\" stroke-width=\"2\"/><line x1=\"230\" y1=\"61\" x2=\"230\" y2=\"75\" stroke=\"var(--ink)\" stroke-width=\"2\"/><text x=\"36\" y=\"54\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\">A</text><text x=\"234\" y=\"54\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\">B</text><text x=\"135\" y=\"96\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\" style=\"fill:var(--red)\">AB = 10 cm (عيّن المنتصف O وارسم العمودي)</text></svg>",
+          "solution_figure_svg": "<svg viewBox=\"0 0 270 125\" width=\"250\" height=\"116\" dir=\"ltr\" role=\"img\" aria-label=\"الحل: المنتصف O والمستقيم العمودي\"><line x1=\"40\" y1=\"70\" x2=\"230\" y2=\"70\" stroke=\"var(--ink)\" stroke-width=\"2.2\"/><line x1=\"135\" y1=\"14\" x2=\"135\" y2=\"112\" stroke=\"var(--green)\" stroke-width=\"2.2\"/><rect x=\"135\" y=\"58\" width=\"12\" height=\"12\" fill=\"none\" stroke=\"var(--green)\" stroke-width=\"1.8\"/><line x1=\"85\" y1=\"65\" x2=\"90\" y2=\"75\" stroke=\"var(--red)\" stroke-width=\"1.8\"/><line x1=\"180\" y1=\"65\" x2=\"185\" y2=\"75\" stroke=\"var(--red)\" stroke-width=\"1.8\"/><circle cx=\"135\" cy=\"70\" r=\"3.5\" fill=\"var(--green)\"/><g font-size=\"12.5\" font-weight=\"700\"><text x=\"34\" y=\"62\">A</text><text x=\"234\" y=\"62\">B</text><text x=\"122\" y=\"88\" style=\"fill:var(--green)\">O</text></g><text x=\"88\" y=\"92\" text-anchor=\"middle\" font-size=\"11\" style=\"fill:var(--red)\">5 cm</text><text x=\"183\" y=\"92\" text-anchor=\"middle\" font-size=\"11\" style=\"fill:var(--red)\">5 cm</text></svg>"
+        }
+      ]
+    },
+    {
+      "entry_index": 9,
+      "grade": "5AP",
+      "misconception_id": "DZ-5AP-MISC-006",
+      "target_skills": [
+        "DZ-5AP-SK-006"
+      ],
+      "title_ar": "المسافة بين نقطة ومستقيم (طول القطعة العمودية) وإنشاء التعامد",
+      "diagnostic_probe": {
+        "prompt_ar": "إذا كان \\((MH)\\perp(D)\\) في \\(H\\) وكان \\(HM=4\\ \\text{cm}\\)، فما المسافة بين النقطة \\(M\\) والمستقيم \\((D)\\)؟",
+        "decision_rule_ar": "عدم التعرف الفوري على أن المسافة العمودية هي \\(4\\ \text{cm}\\) يثبت غياب مفهوم المسافة بين نقطة ومستقيم.",
+        "gate": "draft"
+      },
+      "learning_plan": [
+        {
+          "phase": 1,
+          "label_ar": "تفكيك العائق",
+          "action_ar": "ترسيخ أن المسافة من نقطة إلى مستقيم هي دائماً طول القطعة العمودية النازلة منها على المستقيم."
+        },
+        {
+          "phase": 2,
+          "label_ar": "تدريب موجّه",
+          "action_ar": "إنشاء \\((\\Delta)\\perp(D)\\) وتعيين \\(M\\) وتسمية الزاوية والمسافة."
+        },
+        {
+          "phase": 3,
+          "label_ar": "تحقق مستقل",
+          "action_ar": "إنشاء مماثل مع طول جديد \\(5\\ \text{cm}\\)."
+        }
+      ],
+      "suggested_exercises": [
+        {
+          "id": "EX-REM-5AP-01-G",
+          "activity_type": "guided-practice",
+          "prompt_ar": "ارسم مستقيماً \\((D)\\) وعيّن عليه \\(H\\)، ارسم \\((\\Delta)\\perp(D)\\) في \\(H\\) وعيّن \\(M\\) بحيث \\(HM=4\\ \\text{cm}\\). ما نوع الزاوية وما المسافة بين \\(M\\) و\\((D)\\)؟",
+          "expected_ar": "الزاوية قائمة (\\(90^{\\circ}\\)) والمسافة بين \\(M\\) و\\((D)\\) هي \\(4\\ \\text{cm}\\).",
+          "sympy_verified": true,
+          "gate": "draft",
+          "prompt_figure_svg": "<svg viewBox=\"0 0 270 118\" width=\"250\" height=\"109\" dir=\"ltr\" role=\"img\" aria-label=\"المستقيم D والنقطة H\"><line x1=\"35\" y1=\"86\" x2=\"235\" y2=\"86\" stroke=\"var(--ink)\" stroke-width=\"2.2\"/><circle cx=\"135\" cy=\"86\" r=\"3.5\" fill=\"var(--red)\"/><text x=\"22\" y=\"90\" font-size=\"13\" font-weight=\"700\">(D)</text><text x=\"135\" y=\"106\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" style=\"fill:var(--red)\">H</text><text x=\"135\" y=\"42\" text-anchor=\"middle\" font-size=\"12\" style=\"fill:var(--mute)\">ارسم (Δ) ⊥ (D) في H وعيّن M بحيث HM = 4 cm</text></svg>",
+          "solution_figure_svg": "<svg viewBox=\"0 0 270 125\" width=\"250\" height=\"116\" dir=\"ltr\" role=\"img\" aria-label=\"الحل: العمودي Δ والمسافة HM\"><line x1=\"35\" y1=\"92\" x2=\"235\" y2=\"92\" stroke=\"var(--ink)\" stroke-width=\"2.2\"/><line x1=\"135\" y1=\"16\" x2=\"135\" y2=\"112\" stroke=\"var(--green)\" stroke-width=\"2.2\"/><rect x=\"135\" y=\"80\" width=\"12\" height=\"12\" fill=\"none\" stroke=\"var(--green)\" stroke-width=\"1.8\"/><circle cx=\"135\" cy=\"92\" r=\"3.5\" fill=\"var(--ink)\"/><circle cx=\"135\" cy=\"34\" r=\"4\" fill=\"var(--red)\"/><g font-size=\"12.5\" font-weight=\"700\"><text x=\"18\" y=\"96\">(D)</text><text x=\"150\" y=\"24\" style=\"fill:var(--green)\">(Δ)</text><text x=\"122\" y=\"109\">H</text><text x=\"120\" y=\"38\" style=\"fill:var(--red)\">M</text></g><text x=\"192\" y=\"64\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" style=\"fill:var(--red)\">HM = 4 cm</text></svg>"
+        },
+        {
+          "id": "EX-REM-5AP-01-T",
+          "activity_type": "transfer-task",
+          "prompt_ar": "نفس الإنشاء بحيث \\(HM=5\\ \\text{cm}\\). ما نوع الزاوية وما المسافة بين \\(M\\) و\\((D)\\)؟",
+          "expected_ar": "الزاوية قائمة والمسافة \\(5\\ \\text{cm}\\).",
+          "sympy_verified": true,
+          "gate": "draft",
+          "prompt_figure_svg": "<svg viewBox=\"0 0 270 118\" width=\"250\" height=\"109\" dir=\"ltr\" role=\"img\" aria-label=\"المستقيم D والنقطة H\"><line x1=\"35\" y1=\"86\" x2=\"235\" y2=\"86\" stroke=\"var(--ink)\" stroke-width=\"2.2\"/><circle cx=\"135\" cy=\"86\" r=\"3.5\" fill=\"var(--red)\"/><text x=\"22\" y=\"90\" font-size=\"13\" font-weight=\"700\">(D)</text><text x=\"135\" y=\"106\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" style=\"fill:var(--red)\">H</text><text x=\"135\" y=\"42\" text-anchor=\"middle\" font-size=\"12\" style=\"fill:var(--mute)\">ارسم (Δ) ⊥ (D) في H وعيّن M بحيث HM = 5 cm</text></svg>",
+          "solution_figure_svg": "<svg viewBox=\"0 0 270 125\" width=\"250\" height=\"116\" dir=\"ltr\" role=\"img\" aria-label=\"الحل: العمودي Δ والمسافة HM\"><line x1=\"35\" y1=\"92\" x2=\"235\" y2=\"92\" stroke=\"var(--ink)\" stroke-width=\"2.2\"/><line x1=\"135\" y1=\"16\" x2=\"135\" y2=\"112\" stroke=\"var(--green)\" stroke-width=\"2.2\"/><rect x=\"135\" y=\"80\" width=\"12\" height=\"12\" fill=\"none\" stroke=\"var(--green)\" stroke-width=\"1.8\"/><circle cx=\"135\" cy=\"92\" r=\"3.5\" fill=\"var(--ink)\"/><circle cx=\"135\" cy=\"34\" r=\"4\" fill=\"var(--red)\"/><g font-size=\"12.5\" font-weight=\"700\"><text x=\"18\" y=\"96\">(D)</text><text x=\"150\" y=\"24\" style=\"fill:var(--green)\">(Δ)</text><text x=\"122\" y=\"109\">H</text><text x=\"120\" y=\"38\" style=\"fill:var(--red)\">M</text></g><text x=\"192\" y=\"64\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" style=\"fill:var(--red)\">HM = 5 cm</text></svg>"
+        }
+      ]
+    },
+    {
+      "entry_index": 10,
+      "grade": "5AP",
+      "misconception_id": "DZ-5AP-MISC-007",
+      "target_skills": [
+        "DZ-5AP-SK-004",
+        "DZ-5AP-SK-007"
+      ],
+      "title_ar": "الوضعية متعددة العمليات (قسمة + ضرب + جمع المصاريف + طرح الباقي)",
+      "diagnostic_probe": {
+        "prompt_ar": "إذا كان ثمن المشتريات \\(50\\,400\\ \\text{DA}\\) ومصاريف النقل \\(1600\\ \\text{DA}\\) والمبلغ المخصّص \\(60\\,000\\ \\text{DA}\\)، ما خطوة الحساب الوسيطة قبل الطرح؟",
+        "decision_rule_ar": "تجاوز حساب التكلفة الإجمالية (\\(52\\,000\\ \text{DA}\\)) يؤدي لنسيان مصاريف النقل.",
+        "gate": "draft"
+      },
+      "learning_plan": [
+        {
+          "phase": 1,
+          "label_ar": "تفكيك العائق",
+          "action_ar": "رسم مخطط 3 خطوات للوضعية المالية: (1) ثمن السلع، (2) التكلفة الإجمالية = السلع + النقل، (3) الباقي = المخصّص − الإجمالي."
+        },
+        {
+          "phase": 2,
+          "label_ar": "تدريب موجّه",
+          "action_ar": "حل وضعية مشابهة مع كتابة كل سؤال خفي صراحة."
+        },
+        {
+          "phase": 3,
+          "label_ar": "تحقق مستقل",
+          "action_ar": "حل وضعية جديدة من 4 عمليات بدقة 100%."
+        }
+      ],
+      "suggested_exercises": [
+        {
+          "id": "EX-REM-5AP-02-G",
+          "activity_type": "guided-practice",
+          "prompt_ar": "اشترت مدرسة \\(1440\\) كراساً لـ \\(8\\) أقسام بسعر \\(35\\ \\text{DA}\\) للكراس، ودفعت \\(1600\\ \\text{DA}\\) للنقل من مبلغ \\(60\\,000\\ \\text{DA}\\). احسب حصة كل قسم، ثمن الكراريس، والباقي.",
+          "expected_ar": "الحصة \\(1440\\div 8=180\\)؛ الكراريس \\(50\\,400\\ \\text{DA}\\)؛ الإجمالي \\(52\\,000\\ \\text{DA}\\)؛ الباقي \\(8\\,000\\ \\text{DA}\\).",
+          "sympy_verified": true,
+          "gate": "draft"
+        },
+        {
+          "id": "EX-REM-5AP-02-T",
+          "activity_type": "transfer-task",
+          "prompt_ar": "اشترت جمعية \\(1350\\) كتاباً لـ \\(9\\) أقسام بسعر \\(40\\ \\text{DA}\\) للكتاب، والنقل \\(3000\\ \\text{DA}\\) من مبلغ \\(70\\,000\\ \\text{DA}\\). احسب حصة القسم والباقي.",
+          "expected_ar": "الحصة \\(150\\)؛ الكتب \\(54\\,000\\ \\text{DA}\\)؛ الإجمالي \\(57\\,000\\ \\text{DA}\\)؛ الباقي \\(13\\,000\\ \\text{DA}\\).",
+          "sympy_verified": true,
+          "gate": "draft"
+        }
+      ]
+    }
+  ]
+}

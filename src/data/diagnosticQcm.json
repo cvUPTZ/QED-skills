@@ -1,0 +1,1058 @@
+[
+  {
+    "id": "1AM-Q1",
+    "grade": "1AM",
+    "gradeLabelAr": "السنة الأولى متوسط",
+    "number": 1,
+    "skill": "1AM-002",
+    "prereq": "5AP-011",
+    "promptHtml": "ما ناتج <span class='math-ltr'>48 × 0,1</span> ؟",
+    "svg": null,
+    "options": [
+      {
+        "id": "A",
+        "html": "<span class='math-ltr'>480</span>"
+      },
+      {
+        "id": "B",
+        "html": "<span class='math-ltr'>4,8</span>"
+      },
+      {
+        "id": "C",
+        "html": "<span class='math-ltr'>0,48</span>"
+      },
+      {
+        "id": "D",
+        "html": "<span class='math-ltr'>48,1</span>"
+      }
+    ],
+    "correct": "B",
+    "proofHtml": "48 × 0,1 = 4,8.",
+    "distractors": [
+      {
+        "id": "A",
+        "noteHtml": "<span class='math-ltr'>480</span> — الخلط مع × 10."
+      },
+      {
+        "id": "C",
+        "noteHtml": "<span class='math-ltr'>0,48</span> — الخلط مع × 0,01."
+      },
+      {
+        "id": "D",
+        "noteHtml": "<span class='math-ltr'>48,1</span> — ضمّ العشري دون ضرب."
+      }
+    ]
+  },
+  {
+    "id": "1AM-Q2",
+    "grade": "1AM",
+    "gradeLabelAr": "السنة الأولى متوسط",
+    "number": 2,
+    "skill": "1AM-006",
+    "prereq": "5AP-017",
+    "promptHtml": "دائرة نصف قطرها <span class='math-ltr'>r = 5 cm</span>. ما محيطها (<span class='math-ltr'>π ≈ 3,14</span>)؟",
+    "svg": "<svg viewBox=\"0 0 160 86\" width=\"144\" height=\"78\" style=\"direction:ltr\">\n                  <circle cx=\"80\" cy=\"43\" r=\"32\" fill=\"none\" stroke=\"#111111\" stroke-width=\"1.2\"/>\n                  <line x1=\"80\" y1=\"43\" x2=\"112\" y2=\"43\" stroke=\"#111111\" stroke-width=\"1.4\"/>\n                  <circle cx=\"80\" cy=\"43\" r=\"2.2\" fill=\"#111111\"/>\n                  <text x=\"96\" y=\"37\" text-anchor=\"middle\" font-family=\"'IBM Plex Mono',monospace\" font-size=\"10\" font-weight=\"600\" fill=\"#111111\">r = 5 cm</text>\n                </svg>",
+    "options": [
+      {
+        "id": "A",
+        "html": "<span class='math-ltr'>15,7 cm</span>"
+      },
+      {
+        "id": "B",
+        "html": "<span class='math-ltr'>31,4 cm</span>"
+      },
+      {
+        "id": "C",
+        "html": "<span class='math-ltr'>78,5 cm</span>"
+      },
+      {
+        "id": "D",
+        "html": "<span class='math-ltr'>10 cm</span>"
+      }
+    ],
+    "correct": "B",
+    "proofHtml": "D = 10 cm ⟹ P = 3,14 × 10 = 31,4 cm.",
+    "distractors": [
+      {
+        "id": "A",
+        "noteHtml": "<span class='math-ltr'>15,7 cm</span> — استعمال r بدل القطر D = 2r."
+      },
+      {
+        "id": "C",
+        "noteHtml": "<span class='math-ltr'>78,5 cm</span> — الخلط مع المساحة πr²."
+      },
+      {
+        "id": "D",
+        "noteHtml": "<span class='math-ltr'>10 cm</span> — القطر فقط دون π."
+      }
+    ]
+  },
+  {
+    "id": "1AM-Q3",
+    "grade": "1AM",
+    "gradeLabelAr": "السنة الأولى متوسط",
+    "number": 3,
+    "skill": "1AM-009",
+    "prereq": "1AM-001",
+    "promptHtml": "ما المدوّر إلى الوحدة للعدد <span class='math-ltr'>7,49</span>؟",
+    "svg": null,
+    "options": [
+      {
+        "id": "A",
+        "html": "<span class='math-ltr'>7</span>"
+      },
+      {
+        "id": "B",
+        "html": "<span class='math-ltr'>8</span>"
+      },
+      {
+        "id": "C",
+        "html": "<span class='math-ltr'>7,5</span>"
+      },
+      {
+        "id": "D",
+        "html": "<span class='math-ltr'>7,4</span>"
+      }
+    ],
+    "correct": "A",
+    "proofHtml": "رقم الأعشار 4 < 5 ⟹ المدور إلى الوحدة هو 7.",
+    "distractors": [
+      {
+        "id": "B",
+        "noteHtml": "<span class='math-ltr'>8</span> — تدوير متسلسل خاطئ."
+      },
+      {
+        "id": "C",
+        "noteHtml": "<span class='math-ltr'>7,5</span> — تدوير إلى 0,1 لا الوحدة."
+      },
+      {
+        "id": "D",
+        "noteHtml": "<span class='math-ltr'>7,4</span> — قيمة مقربة بالنقصان إلى 0,1."
+      }
+    ]
+  },
+  {
+    "id": "1AM-Q4",
+    "grade": "1AM",
+    "gradeLabelAr": "السنة الأولى متوسط",
+    "number": 4,
+    "skill": "1AM-010",
+    "prereq": "4AP-008",
+    "promptHtml": "زاوية حادة على المنقلة، ضلعها على <span class='math-ltr'>0°</span> يساراً، والآخر يشير إلى <span class='math-ltr'>55°</span> و<span class='math-ltr'>125°</span>. ما قيسها؟",
+    "svg": null,
+    "options": [
+      {
+        "id": "A",
+        "html": "<span class='math-ltr'>125°</span>"
+      },
+      {
+        "id": "B",
+        "html": "<span class='math-ltr'>55°</span>"
+      },
+      {
+        "id": "C",
+        "html": "<span class='math-ltr'>90°</span>"
+      },
+      {
+        "id": "D",
+        "html": "<span class='math-ltr'>70°</span>"
+      }
+    ],
+    "correct": "B",
+    "proofHtml": "حادة (< 90°) من الصفر ⟹ 55°.",
+    "distractors": [
+      {
+        "id": "A",
+        "noteHtml": "<span class='math-ltr'>125°</span> — قراءة التدريج المعاكس."
+      },
+      {
+        "id": "C",
+        "noteHtml": "<span class='math-ltr'>90°</span> — افتراض زاوية قائمة."
+      },
+      {
+        "id": "D",
+        "noteHtml": "<span class='math-ltr'>70°</span> — طرح 125 − 55."
+      }
+    ]
+  },
+  {
+    "id": "1AM-Q5",
+    "grade": "1AM",
+    "gradeLabelAr": "السنة الأولى متوسط",
+    "number": 5,
+    "skill": "1AM-015",
+    "prereq": "4AP-018",
+    "promptHtml": "ما قيمة <span class='math-ltr'>□</span> في: <span class='math-ltr'>14,5 + □ = 20</span>؟",
+    "svg": null,
+    "options": [
+      {
+        "id": "A",
+        "html": "<span class='math-ltr'>34,5</span>"
+      },
+      {
+        "id": "B",
+        "html": "<span class='math-ltr'>6,5</span>"
+      },
+      {
+        "id": "C",
+        "html": "<span class='math-ltr'>5,5</span>"
+      },
+      {
+        "id": "D",
+        "html": "<span class='math-ltr'>5,05</span>"
+      }
+    ],
+    "correct": "C",
+    "proofHtml": "□ = 20 − 14,5 = 5,5.",
+    "distractors": [
+      {
+        "id": "A",
+        "noteHtml": "<span class='math-ltr'>34,5</span> — جمع الطرفين بدل الطرح."
+      },
+      {
+        "id": "B",
+        "noteHtml": "<span class='math-ltr'>6,5</span> — خطأ استلاف في الطرح."
+      },
+      {
+        "id": "D",
+        "noteHtml": "<span class='math-ltr'>5,05</span> — خطأ محاذاة الأعشار."
+      }
+    ]
+  },
+  {
+    "id": "1AM-Q6",
+    "grade": "1AM",
+    "gradeLabelAr": "السنة الأولى متوسط",
+    "number": 6,
+    "skill": "1AM-019",
+    "prereq": "1AM-017",
+    "promptHtml": "متوازي مستطيلات أبعاده <span class='math-ltr'>1,5 m</span> و<span class='math-ltr'>8 dm</span> و<span class='math-ltr'>5 dm</span>. ما سعته باللتر؟",
+    "svg": null,
+    "options": [
+      {
+        "id": "A",
+        "html": "<span class='math-ltr'>60 L</span>"
+      },
+      {
+        "id": "B",
+        "html": "<span class='math-ltr'>600 L</span>"
+      },
+      {
+        "id": "C",
+        "html": "<span class='math-ltr'>6000 L</span>"
+      },
+      {
+        "id": "D",
+        "html": "<span class='math-ltr'>28 L</span>"
+      }
+    ],
+    "correct": "B",
+    "proofHtml": "1,5 m = 15 dm ⟹ 15 × 8 × 5 = 600 dm³ = 600 L.",
+    "distractors": [
+      {
+        "id": "A",
+        "noteHtml": "<span class='math-ltr'>60 L</span> — ضرب دون تحويل 1,5 m."
+      },
+      {
+        "id": "C",
+        "noteHtml": "<span class='math-ltr'>6000 L</span> — تحويل خاطئ × 100."
+      },
+      {
+        "id": "D",
+        "noteHtml": "<span class='math-ltr'>28 L</span> — جمع الأبعاد بدل ضربها."
+      }
+    ]
+  },
+  {
+    "id": "2AM-Q1",
+    "grade": "2AM",
+    "gradeLabelAr": "السنة الثانية متوسط",
+    "number": 1,
+    "skill": "2AM-001",
+    "prereq": "1AM-003",
+    "promptHtml": "ما قيمة <span class='math-ltr'>A = 12 + 3 × 7</span>؟",
+    "svg": null,
+    "options": [
+      {
+        "id": "A",
+        "html": "<span class='math-ltr'>105</span>"
+      },
+      {
+        "id": "B",
+        "html": "<span class='math-ltr'>33</span>"
+      },
+      {
+        "id": "C",
+        "html": "<span class='math-ltr'>22</span>"
+      },
+      {
+        "id": "D",
+        "html": "<span class='math-ltr'>87</span>"
+      }
+    ],
+    "correct": "B",
+    "proofHtml": "12 + (3 × 7) = 12 + 21 = 33.",
+    "distractors": [
+      {
+        "id": "A",
+        "noteHtml": "<span class='math-ltr'>105</span> — تجاهل أولوية الضرب."
+      },
+      {
+        "id": "C",
+        "noteHtml": "<span class='math-ltr'>22</span> — جمع الكل دون ضرب."
+      },
+      {
+        "id": "D",
+        "noteHtml": "<span class='math-ltr'>87</span> — خطأ حسابي."
+      }
+    ]
+  },
+  {
+    "id": "2AM-Q2",
+    "grade": "2AM",
+    "gradeLabelAr": "السنة الثانية متوسط",
+    "number": 2,
+    "skill": "2AM-003",
+    "prereq": "1AM-013",
+    "promptHtml": "ما ناتج <span class='math-ltr'>1/3 + 1/6</span>؟",
+    "svg": null,
+    "options": [
+      {
+        "id": "A",
+        "html": "<span class='math-ltr'>2/9</span>"
+      },
+      {
+        "id": "B",
+        "html": "<span class='math-ltr'>1/2</span>"
+      },
+      {
+        "id": "C",
+        "html": "<span class='math-ltr'>2/6</span>"
+      },
+      {
+        "id": "D",
+        "html": "<span class='math-ltr'>1/9</span>"
+      }
+    ],
+    "correct": "B",
+    "proofHtml": "2/6 + 1/6 = 3/6 = 1/2.",
+    "distractors": [
+      {
+        "id": "A",
+        "noteHtml": "<span class='math-ltr'>2/9</span> — جمع البسطين والمقامين."
+      },
+      {
+        "id": "C",
+        "noteHtml": "<span class='math-ltr'>2/6</span> — توحيد مقام دون ضرب البسط."
+      },
+      {
+        "id": "D",
+        "noteHtml": "<span class='math-ltr'>1/9</span> — إبقاء 1 وجمع المقامين."
+      }
+    ]
+  },
+  {
+    "id": "2AM-Q3",
+    "grade": "2AM",
+    "gradeLabelAr": "السنة الثانية متوسط",
+    "number": 3,
+    "skill": "2AM-008",
+    "prereq": "1AM-006",
+    "promptHtml": "ما مساحة قرص نصف قطره <span class='math-ltr'>r = 4 cm</span> (<span class='math-ltr'>π ≈ 3,14</span>)؟",
+    "svg": null,
+    "options": [
+      {
+        "id": "A",
+        "html": "<span class='math-ltr'>25,12 cm²</span>"
+      },
+      {
+        "id": "B",
+        "html": "<span class='math-ltr'>12,56 cm²</span>"
+      },
+      {
+        "id": "C",
+        "html": "<span class='math-ltr'>50,24 cm²</span>"
+      },
+      {
+        "id": "D",
+        "html": "<span class='math-ltr'>16 cm²</span>"
+      }
+    ],
+    "correct": "C",
+    "proofHtml": "3,14 × 4² = 3,14 × 16 = 50,24 cm².",
+    "distractors": [
+      {
+        "id": "A",
+        "noteHtml": "<span class='math-ltr'>25,12 cm²</span> — الخلط مع المحيط 2πr."
+      },
+      {
+        "id": "B",
+        "noteHtml": "<span class='math-ltr'>12,56 cm²</span> — نسيان تربيع r."
+      },
+      {
+        "id": "D",
+        "noteHtml": "<span class='math-ltr'>16 cm²</span> — r² فقط دون π."
+      }
+    ]
+  },
+  {
+    "id": "2AM-Q4",
+    "grade": "2AM",
+    "gradeLabelAr": "السنة الثانية متوسط",
+    "number": 4,
+    "skill": "2AM-009",
+    "prereq": "1AM-014",
+    "promptHtml": "ما ناتج <span class='math-ltr'>(-4) + (-5)</span>؟",
+    "svg": null,
+    "options": [
+      {
+        "id": "A",
+        "html": "<span class='math-ltr'>+9</span>"
+      },
+      {
+        "id": "B",
+        "html": "<span class='math-ltr'>-9</span>"
+      },
+      {
+        "id": "C",
+        "html": "<span class='math-ltr'>-1</span>"
+      },
+      {
+        "id": "D",
+        "html": "<span class='math-ltr'>+1</span>"
+      }
+    ],
+    "correct": "B",
+    "proofHtml": "(−4) + (−5) = −9.",
+    "distractors": [
+      {
+        "id": "A",
+        "noteHtml": "<span class='math-ltr'>+9</span> — قاعدة الجداء بدل الجمع."
+      },
+      {
+        "id": "C",
+        "noteHtml": "<span class='math-ltr'>-1</span> — طرح المسافتين."
+      },
+      {
+        "id": "D",
+        "noteHtml": "<span class='math-ltr'>+1</span> — عكس الإشارة."
+      }
+    ]
+  },
+  {
+    "id": "2AM-Q5",
+    "grade": "2AM",
+    "gradeLabelAr": "السنة الثانية متوسط",
+    "number": 5,
+    "skill": "2AM-013",
+    "prereq": "2AM-008",
+    "promptHtml": "متوازي أضلاع قاعدته <span class='math-ltr'>8 cm</span>، ضلعه <span class='math-ltr'>5 cm</span>، وارتفاعه <span class='math-ltr'>4 cm</span>. ما مساحته؟",
+    "svg": "<svg viewBox=\"0 0 185 88\" width=\"168\" height=\"80\" style=\"direction:ltr\">\n                  <polygon points=\"34,68 138,68 160,18 56,18\" fill=\"none\" stroke=\"#111111\" stroke-width=\"1.2\"/>\n                  <line x1=\"56\" y1=\"18\" x2=\"56\" y2=\"68\" stroke=\"#111111\" stroke-width=\"1.3\" stroke-dasharray=\"3 3\"/>\n                  <polyline points=\"56,60 64,60 64,68\" fill=\"none\" stroke=\"#111111\" stroke-width=\"1\"/>\n                  <text x=\"88\" y=\"81\" text-anchor=\"middle\" font-family=\"'IBM Plex Mono',monospace\" font-size=\"10\" font-weight=\"600\" fill=\"#111111\">8 cm</text>\n                  <text x=\"63\" y=\"46\" font-family=\"'IBM Plex Mono',monospace\" font-size=\"10\" font-weight=\"600\" fill=\"#111111\">4 cm</text>\n                  <text x=\"32\" y=\"45\" text-anchor=\"end\" font-family=\"'IBM Plex Mono',monospace\" font-size=\"10\" fill=\"#555555\">5 cm</text>\n                </svg>",
+    "options": [
+      {
+        "id": "A",
+        "html": "<span class='math-ltr'>40 cm²</span>"
+      },
+      {
+        "id": "B",
+        "html": "<span class='math-ltr'>32 cm²</span>"
+      },
+      {
+        "id": "C",
+        "html": "<span class='math-ltr'>26 cm²</span>"
+      },
+      {
+        "id": "D",
+        "html": "<span class='math-ltr'>16 cm²</span>"
+      }
+    ],
+    "correct": "B",
+    "proofHtml": "8 × 4 = 32 cm².",
+    "distractors": [
+      {
+        "id": "A",
+        "noteHtml": "<span class='math-ltr'>40 cm²</span> — ضرب في الضلع المائل 5."
+      },
+      {
+        "id": "C",
+        "noteHtml": "<span class='math-ltr'>26 cm²</span> — حساب المحيط."
+      },
+      {
+        "id": "D",
+        "noteHtml": "<span class='math-ltr'>16 cm²</span> — القسمة على 2."
+      }
+    ]
+  },
+  {
+    "id": "2AM-Q6",
+    "grade": "2AM",
+    "gradeLabelAr": "السنة الثانية متوسط",
+    "number": 6,
+    "skill": "2AM-015",
+    "prereq": "2AM-014",
+    "promptHtml": "في مخطط دائري (<span class='math-ltr'>360°</span>)، ما زاوية قطاع يمثّل <span class='math-ltr'>25%</span>؟",
+    "svg": null,
+    "options": [
+      {
+        "id": "A",
+        "html": "<span class='math-ltr'>25°</span>"
+      },
+      {
+        "id": "B",
+        "html": "<span class='math-ltr'>45°</span>"
+      },
+      {
+        "id": "C",
+        "html": "<span class='math-ltr'>90°</span>"
+      },
+      {
+        "id": "D",
+        "html": "<span class='math-ltr'>180°</span>"
+      }
+    ],
+    "correct": "C",
+    "proofHtml": "0,25 × 360° = 90°.",
+    "distractors": [
+      {
+        "id": "A",
+        "noteHtml": "<span class='math-ltr'>25°</span> — أخذ النسبة مباشرة."
+      },
+      {
+        "id": "B",
+        "noteHtml": "<span class='math-ltr'>45°</span> — استعمال 180°."
+      },
+      {
+        "id": "D",
+        "noteHtml": "<span class='math-ltr'>180°</span> — الخلط مع 50%."
+      }
+    ]
+  },
+  {
+    "id": "3AM-Q1",
+    "grade": "3AM",
+    "gradeLabelAr": "السنة الثالثة متوسط",
+    "number": 1,
+    "skill": "3AM-002",
+    "prereq": "2AM-009",
+    "promptHtml": "ما مقلوب العدد <span class='math-ltr'>-4</span>؟",
+    "svg": null,
+    "options": [
+      {
+        "id": "A",
+        "html": "<span class='math-ltr'>+4</span>"
+      },
+      {
+        "id": "B",
+        "html": "<span class='math-ltr'>-1/4</span>"
+      },
+      {
+        "id": "C",
+        "html": "<span class='math-ltr'>+1/4</span>"
+      },
+      {
+        "id": "D",
+        "html": "<span class='math-ltr'>0</span>"
+      }
+    ],
+    "correct": "B",
+    "proofHtml": "(−4) × (−1/4) = 1.",
+    "distractors": [
+      {
+        "id": "A",
+        "noteHtml": "<span class='math-ltr'>+4</span> — الخلط مع المعاكس."
+      },
+      {
+        "id": "C",
+        "noteHtml": "<span class='math-ltr'>+1/4</span> — عكس الإشارة خطأً."
+      },
+      {
+        "id": "D",
+        "noteHtml": "<span class='math-ltr'>0</span> — خلط المحايد."
+      }
+    ]
+  },
+  {
+    "id": "3AM-Q2",
+    "grade": "3AM",
+    "gradeLabelAr": "السنة الثالثة متوسط",
+    "number": 2,
+    "skill": "3AM-007",
+    "prereq": "2AM-001",
+    "promptHtml": "ما قيمة <span class='math-ltr'>B = -2 + 3 × 5²</span>؟",
+    "svg": null,
+    "options": [
+      {
+        "id": "A",
+        "html": "<span class='math-ltr'>223</span>"
+      },
+      {
+        "id": "B",
+        "html": "<span class='math-ltr'>73</span>"
+      },
+      {
+        "id": "C",
+        "html": "<span class='math-ltr'>28</span>"
+      },
+      {
+        "id": "D",
+        "html": "<span class='math-ltr'>25</span>"
+      }
+    ],
+    "correct": "B",
+    "proofHtml": "−2 + (3 × 25) = −2 + 75 = 73.",
+    "distractors": [
+      {
+        "id": "A",
+        "noteHtml": "<span class='math-ltr'>223</span> — (3 × 5)² − 2."
+      },
+      {
+        "id": "C",
+        "noteHtml": "<span class='math-ltr'>28</span> — 5² كـ 5 × 2."
+      },
+      {
+        "id": "D",
+        "noteHtml": "<span class='math-ltr'>25</span> — جمع −2 + 3 أولاً."
+      }
+    ]
+  },
+  {
+    "id": "3AM-Q3",
+    "grade": "3AM",
+    "gradeLabelAr": "السنة الثالثة متوسط",
+    "number": 3,
+    "skill": "3AM-009",
+    "prereq": "3AM-008",
+    "promptHtml": "مثلث <span class='math-ltr'>ABC</span> قائم في <span class='math-ltr'>A</span>، وتره <span class='math-ltr'>BC = 10 cm</span> و<span class='math-ltr'>AB = 6 cm</span>. ما طول <span class='math-ltr'>AC</span>؟",
+    "svg": "<svg viewBox=\"0 0 180 88\" width=\"164\" height=\"80\" style=\"direction:ltr\">\n                  <polygon points=\"32,70 136,70 32,18\" fill=\"none\" stroke=\"#111111\" stroke-width=\"1.3\"/>\n                  <polyline points=\"32,60 42,60 42,70\" fill=\"none\" stroke=\"#111111\" stroke-width=\"1\"/>\n                  <text x=\"20\" y=\"75\" font-family=\"'IBM Plex Mono',monospace\" font-size=\"10.5\" font-weight=\"600\">A</text>\n                  <text x=\"20\" y=\"20\" font-family=\"'IBM Plex Mono',monospace\" font-size=\"10.5\" font-weight=\"600\">B</text>\n                  <text x=\"142\" y=\"75\" font-family=\"'IBM Plex Mono',monospace\" font-size=\"10.5\" font-weight=\"600\">C</text>\n                  <text x=\"18\" y=\"46\" text-anchor=\"end\" font-family=\"'IBM Plex Mono',monospace\" font-size=\"10\" fill=\"#555555\">6</text>\n                  <text x=\"96\" y=\"38\" font-family=\"'IBM Plex Mono',monospace\" font-size=\"10\" font-weight=\"600\" fill=\"#111111\">10 cm</text>\n                  <text x=\"84\" y=\"83\" text-anchor=\"middle\" font-family=\"'IBM Plex Mono',monospace\" font-size=\"10\" font-weight=\"600\" fill=\"#111111\">AC = ?</text>\n                </svg>",
+    "options": [
+      {
+        "id": "A",
+        "html": "<span class='math-ltr'>≈ 11,66 cm</span>"
+      },
+      {
+        "id": "B",
+        "html": "<span class='math-ltr'>8 cm</span>"
+      },
+      {
+        "id": "C",
+        "html": "<span class='math-ltr'>4 cm</span>"
+      },
+      {
+        "id": "D",
+        "html": "<span class='math-ltr'>64 cm</span>"
+      }
+    ],
+    "correct": "B",
+    "proofHtml": "AC² = 10² − 6² = 64 ⟹ AC = 8 cm.",
+    "distractors": [
+      {
+        "id": "A",
+        "noteHtml": "<span class='math-ltr'>≈ 11,66 cm</span> — جمع المربعين بدل الطرح."
+      },
+      {
+        "id": "C",
+        "noteHtml": "<span class='math-ltr'>4 cm</span> — طرح 10 − 6 مباشرة."
+      },
+      {
+        "id": "D",
+        "noteHtml": "<span class='math-ltr'>64 cm</span> — نسيان الجذر التربيعي."
+      }
+    ]
+  },
+  {
+    "id": "3AM-Q4",
+    "grade": "3AM",
+    "gradeLabelAr": "السنة الثالثة متوسط",
+    "number": 4,
+    "skill": "3AM-011",
+    "prereq": "2AM-001",
+    "promptHtml": "بسّط العبارة: <span class='math-ltr'>E = 5x − (2x − 3)</span>.",
+    "svg": null,
+    "options": [
+      {
+        "id": "A",
+        "html": "<span class='math-ltr'>3x − 3</span>"
+      },
+      {
+        "id": "B",
+        "html": "<span class='math-ltr'>3x + 3</span>"
+      },
+      {
+        "id": "C",
+        "html": "<span class='math-ltr'>7x − 3</span>"
+      },
+      {
+        "id": "D",
+        "html": "<span class='math-ltr'>6x</span>"
+      }
+    ],
+    "correct": "B",
+    "proofHtml": "5x − 2x + 3 = 3x + 3.",
+    "distractors": [
+      {
+        "id": "A",
+        "noteHtml": "<span class='math-ltr'>3x − 3</span> — عدم عكس إشارة −3."
+      },
+      {
+        "id": "C",
+        "noteHtml": "<span class='math-ltr'>7x − 3</span> — إهمال إشارة الطرح."
+      },
+      {
+        "id": "D",
+        "noteHtml": "<span class='math-ltr'>6x</span> — دمج حدود غير متشابهة."
+      }
+    ]
+  },
+  {
+    "id": "3AM-Q5",
+    "grade": "3AM",
+    "gradeLabelAr": "السنة الثالثة متوسط",
+    "number": 5,
+    "skill": "3AM-014",
+    "prereq": "2AM-017",
+    "promptHtml": "هرم مساحة قاعدته <span class='math-ltr'>B = 30 cm²</span> وارتفاعه <span class='math-ltr'>h = 6 cm</span>. ما حجمه؟",
+    "svg": null,
+    "options": [
+      {
+        "id": "A",
+        "html": "<span class='math-ltr'>180 cm³</span>"
+      },
+      {
+        "id": "B",
+        "html": "<span class='math-ltr'>90 cm³</span>"
+      },
+      {
+        "id": "C",
+        "html": "<span class='math-ltr'>60 cm³</span>"
+      },
+      {
+        "id": "D",
+        "html": "<span class='math-ltr'>36 cm³</span>"
+      }
+    ],
+    "correct": "C",
+    "proofHtml": "V = (30 × 6) ÷ 3 = 60 cm³.",
+    "distractors": [
+      {
+        "id": "A",
+        "noteHtml": "<span class='math-ltr'>180 cm³</span> — نسيان القسمة على 3."
+      },
+      {
+        "id": "B",
+        "noteHtml": "<span class='math-ltr'>90 cm³</span> — القسمة على 2."
+      },
+      {
+        "id": "D",
+        "noteHtml": "<span class='math-ltr'>36 cm³</span> — جمع B و h."
+      }
+    ]
+  },
+  {
+    "id": "3AM-Q6",
+    "grade": "3AM",
+    "gradeLabelAr": "السنة الثالثة متوسط",
+    "number": 6,
+    "skill": "3AM-015",
+    "prereq": "2AM-014",
+    "promptHtml": "مسافة <span class='math-ltr'>120 km</span> في <span class='math-ltr'>1 h 30 min</span>. ما السرعة المتوسطة؟",
+    "svg": null,
+    "options": [
+      {
+        "id": "A",
+        "html": "<span class='math-ltr'>≈ 92,3 km/h</span>"
+      },
+      {
+        "id": "B",
+        "html": "<span class='math-ltr'>80 km/h</span>"
+      },
+      {
+        "id": "C",
+        "html": "<span class='math-ltr'>180 km/h</span>"
+      },
+      {
+        "id": "D",
+        "html": "<span class='math-ltr'>60 km/h</span>"
+      }
+    ],
+    "correct": "B",
+    "proofHtml": "1 h 30 min = 1,5 h ⟹ v = 120 ÷ 1,5 = 80 km/h.",
+    "distractors": [
+      {
+        "id": "A",
+        "noteHtml": "<span class='math-ltr'>≈ 92,3 km/h</span> — تحويل 1h 30min إلى 1,3h."
+      },
+      {
+        "id": "C",
+        "noteHtml": "<span class='math-ltr'>180 km/h</span> — ضرب d × t بدل القسمة."
+      },
+      {
+        "id": "D",
+        "noteHtml": "<span class='math-ltr'>60 km/h</span> — تقريب إلى ساعتين."
+      }
+    ]
+  },
+  {
+    "id": "4AM-Q1",
+    "grade": "4AM",
+    "gradeLabelAr": "السنة الرابعة متوسط (BEM)",
+    "number": 1,
+    "skill": "4AM-002",
+    "prereq": "3AM-007",
+    "promptHtml": "ما حلول المعادلة <span class='math-ltr'>x² = 49</span> في <span class='math-ltr'>ℝ</span>؟",
+    "svg": null,
+    "options": [
+      {
+        "id": "A",
+        "html": "<span class='math-ltr'>x = 7</span> فقط"
+      },
+      {
+        "id": "B",
+        "html": "<span class='math-ltr'>x = 7</span> أو <span class='math-ltr'>x = -7</span>"
+      },
+      {
+        "id": "C",
+        "html": "<span class='math-ltr'>x = 24,5</span>"
+      },
+      {
+        "id": "D",
+        "html": "لا حلول"
+      }
+    ],
+    "correct": "B",
+    "proofHtml": "x = √49 = 7 أو x = −√49 = −7.",
+    "distractors": [
+      {
+        "id": "A",
+        "noteHtml": "<span class='math-ltr'>x = 7</span> فقط — إغفال الحل السالب −7."
+      },
+      {
+        "id": "C",
+        "noteHtml": "<span class='math-ltr'>x = 24,5</span> — قسمة 49 على 2."
+      },
+      {
+        "id": "D",
+        "noteHtml": "لا حلول — الخلط مع x² = −49."
+      }
+    ]
+  },
+  {
+    "id": "4AM-Q2",
+    "grade": "4AM",
+    "gradeLabelAr": "السنة الرابعة متوسط (BEM)",
+    "number": 2,
+    "skill": "4AM-003",
+    "prereq": "4AM-002",
+    "promptHtml": "بسّط (<span class='math-ltr'>a√3</span>): <span class='math-ltr'>C = √75 − 2√12 + √27</span>.",
+    "svg": null,
+    "options": [
+      {
+        "id": "A",
+        "html": "<span class='math-ltr'>4√3</span>"
+      },
+      {
+        "id": "B",
+        "html": "<span class='math-ltr'>0</span>"
+      },
+      {
+        "id": "C",
+        "html": "<span class='math-ltr'>√90</span>"
+      },
+      {
+        "id": "D",
+        "html": "<span class='math-ltr'>6√3</span>"
+      }
+    ],
+    "correct": "A",
+    "proofHtml": "5√3 − 4√3 + 3√3 = 4√3.",
+    "distractors": [
+      {
+        "id": "B",
+        "noteHtml": "<span class='math-ltr'>0</span> — 2√12 كـ 8√3."
+      },
+      {
+        "id": "C",
+        "noteHtml": "<span class='math-ltr'>√90</span> — جمع وطرح ما تحت الجذور."
+      },
+      {
+        "id": "D",
+        "noteHtml": "<span class='math-ltr'>6√3</span> — نسيان × 2 في 2√12."
+      }
+    ]
+  },
+  {
+    "id": "4AM-Q3",
+    "grade": "4AM",
+    "gradeLabelAr": "السنة الرابعة متوسط (BEM)",
+    "number": 3,
+    "skill": "4AM-005",
+    "prereq": "3AM-010",
+    "promptHtml": "إذا كان <span class='math-ltr'>cos α = 0,6</span> لزاوية حادة <span class='math-ltr'>α</span>، فما <span class='math-ltr'>sin α</span>؟",
+    "svg": null,
+    "options": [
+      {
+        "id": "A",
+        "html": "<span class='math-ltr'>0,4</span>"
+      },
+      {
+        "id": "B",
+        "html": "<span class='math-ltr'>0,64</span>"
+      },
+      {
+        "id": "C",
+        "html": "<span class='math-ltr'>0,8</span>"
+      },
+      {
+        "id": "D",
+        "html": "<span class='math-ltr'>0,36</span>"
+      }
+    ],
+    "correct": "C",
+    "proofHtml": "sin²α = 1 − 0,36 = 0,64 ⟹ sin α = 0,8.",
+    "distractors": [
+      {
+        "id": "A",
+        "noteHtml": "<span class='math-ltr'>0,4</span> — sin α + cos α = 1."
+      },
+      {
+        "id": "B",
+        "noteHtml": "<span class='math-ltr'>0,64</span> — نسيان الجذر التربيعي."
+      },
+      {
+        "id": "D",
+        "noteHtml": "<span class='math-ltr'>0,36</span> — إعطاء cos²α."
+      }
+    ]
+  },
+  {
+    "id": "4AM-Q4",
+    "grade": "4AM",
+    "gradeLabelAr": "السنة الرابعة متوسط (BEM)",
+    "number": 4,
+    "skill": "4AM-007",
+    "prereq": "3AM-012",
+    "promptHtml": "ما حلول المتراجحة: <span class='math-ltr'>-3x + 5 ≤ 11</span>؟",
+    "svg": "<svg viewBox=\"0 0 180 42\" width=\"164\" height=\"38\" style=\"direction:ltr\">\n                  <line x1=\"14\" y1=\"20\" x2=\"166\" y2=\"20\" stroke=\"#111111\" stroke-width=\"1.2\"/>\n                  <line x1=\"68\" y1=\"15\" x2=\"68\" y2=\"25\" stroke=\"#111111\" stroke-width=\"1.2\"/>\n                  <line x1=\"108\" y1=\"15\" x2=\"108\" y2=\"25\" stroke=\"#111111\" stroke-width=\"1.2\"/>\n                  <text x=\"68\" y=\"37\" text-anchor=\"middle\" font-family=\"'IBM Plex Mono',monospace\" font-size=\"9.5\" font-weight=\"600\">-2</text>\n                  <text x=\"108\" y=\"37\" text-anchor=\"middle\" font-family=\"'IBM Plex Mono',monospace\" font-size=\"9.5\">0</text>\n                </svg>",
+    "options": [
+      {
+        "id": "A",
+        "html": "<span class='math-ltr'>x ≤ -2</span>"
+      },
+      {
+        "id": "B",
+        "html": "<span class='math-ltr'>x ≥ -2</span>"
+      },
+      {
+        "id": "C",
+        "html": "<span class='math-ltr'>x ≥ 2</span>"
+      },
+      {
+        "id": "D",
+        "html": "<span class='math-ltr'>x ≤ -16/3</span>"
+      }
+    ],
+    "correct": "B",
+    "proofHtml": "−3x ≤ 6 ⟹ x ≥ −2.",
+    "distractors": [
+      {
+        "id": "A",
+        "noteHtml": "<span class='math-ltr'>x ≤ -2</span> — عدم عكس الرمز عند ÷ (−3)."
+      },
+      {
+        "id": "C",
+        "noteHtml": "<span class='math-ltr'>x ≥ 2</span> — إسقاط الإشارة السالبة."
+      },
+      {
+        "id": "D",
+        "noteHtml": "<span class='math-ltr'>x ≤ -16/3</span> — جمع 11 + 5 بدل الطرح."
+      }
+    ]
+  },
+  {
+    "id": "4AM-Q5",
+    "grade": "4AM",
+    "gradeLabelAr": "السنة الرابعة متوسط (BEM)",
+    "number": 5,
+    "skill": "4AM-012",
+    "prereq": "4AM-011",
+    "promptHtml": "لتكن <span class='math-ltr'>g(x) = 3x + 2</span>. ما العدد الذي صورته <span class='math-ltr'>17</span>؟",
+    "svg": null,
+    "options": [
+      {
+        "id": "A",
+        "html": "<span class='math-ltr'>53</span>"
+      },
+      {
+        "id": "B",
+        "html": "<span class='math-ltr'>5</span>"
+      },
+      {
+        "id": "C",
+        "html": "<span class='math-ltr'>19/3</span>"
+      },
+      {
+        "id": "D",
+        "html": "<span class='math-ltr'>15</span>"
+      }
+    ],
+    "correct": "B",
+    "proofHtml": "3x + 2 = 17 ⟹ 3x = 15 ⟹ x = 5.",
+    "distractors": [
+      {
+        "id": "A",
+        "noteHtml": "<span class='math-ltr'>53</span> — حساب g(17) بدل السابقة."
+      },
+      {
+        "id": "C",
+        "noteHtml": "<span class='math-ltr'>19/3</span> — جمع 17 + 2."
+      },
+      {
+        "id": "D",
+        "noteHtml": "<span class='math-ltr'>15</span> — نسيان القسمة على 3."
+      }
+    ]
+  },
+  {
+    "id": "4AM-Q6",
+    "grade": "4AM",
+    "gradeLabelAr": "السنة الرابعة متوسط (BEM)",
+    "number": 6,
+    "skill": "4AM-014",
+    "prereq": "3AM-014",
+    "promptHtml": "مجسم حجمه <span class='math-ltr'>V = 80 cm³</span> صُغّر بنسبة <span class='math-ltr'>k = 1/2</span>. ما حجمه الجديد؟",
+    "svg": null,
+    "options": [
+      {
+        "id": "A",
+        "html": "<span class='math-ltr'>40 cm³</span>"
+      },
+      {
+        "id": "B",
+        "html": "<span class='math-ltr'>20 cm³</span>"
+      },
+      {
+        "id": "C",
+        "html": "<span class='math-ltr'>10 cm³</span>"
+      },
+      {
+        "id": "D",
+        "html": "<span class='math-ltr'>640 cm³</span>"
+      }
+    ],
+    "correct": "C",
+    "proofHtml": "V' = 80 × (1/2)³ = 10 cm³.",
+    "distractors": [
+      {
+        "id": "A",
+        "noteHtml": "<span class='math-ltr'>40 cm³</span> — الضرب في k."
+      },
+      {
+        "id": "B",
+        "noteHtml": "<span class='math-ltr'>20 cm³</span> — الضرب في k²."
+      },
+      {
+        "id": "D",
+        "noteHtml": "<span class='math-ltr'>640 cm³</span> — الضرب في 2³."
+      }
+    ]
+  }
+]

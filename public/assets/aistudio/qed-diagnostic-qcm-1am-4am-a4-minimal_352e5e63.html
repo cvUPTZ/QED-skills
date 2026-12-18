@@ -1,0 +1,1376 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QED — QCM تشخيصي (1AM–4AM)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #fafafa;
+      --ink: #111111;
+      --mut: #666666;
+      --line: #e2e2e2;
+      --alert: #b91c1c;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--surface);
+      color: var(--ink);
+      font-family: 'IBM Plex Sans Arabic', -apple-system, sans-serif;
+      font-size: 13px;
+      line-height: 1.55;
+      padding: 20px 16px 56px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .bar {
+      max-width: 210mm;
+      margin: 0 auto 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .bar-grp { display: flex; flex-wrap: wrap; gap: 4px; }
+
+    .btn {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 10px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .btn:hover { border-color: var(--ink); }
+    .btn.on {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+
+    .sheet {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto 20px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      padding: 14mm 15mm 12mm;
+      display: flex;
+      flex-direction: column;
+    }
+    .sheet.hide { display: none !important; }
+
+    .head {
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--ink);
+      margin-bottom: 10px;
+    }
+
+    .head-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .id-line {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 11.5px;
+      color: var(--mut);
+    }
+
+    .note-line {
+      font-size: 11.5px;
+      color: var(--mut);
+    }
+
+    .mono {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    .math-ltr {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.96em;
+      font-weight: 600;
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+    }
+
+    .q-list {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .q-row {
+      padding: 9px 0;
+      border-bottom: 1px solid var(--line);
+      break-inside: avoid;
+    }
+    .q-row:last-child { border-bottom: none; }
+
+    .q-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 3px;
+    }
+
+    .q-n { font-weight: 700; font-size: 13px; }
+    .q-sk { color: var(--mut); }
+
+    .q-main {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 6px;
+    }
+
+    .q-txt { font-size: 13.5px; flex: 1; }
+
+    .q-fig {
+      flex: none;
+      border: 1px solid var(--line);
+      padding: 2px 4px;
+    }
+
+    .opts {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 5px 16px;
+      direction: ltr;
+    }
+
+    .opt {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12.5px;
+    }
+
+    .chk {
+      width: 12px;
+      height: 12px;
+      border: 1px solid var(--ink);
+      display: inline-block;
+      flex: none;
+    }
+
+    .opt-id {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .tbl {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11.5px;
+      flex: 1;
+    }
+
+    .tbl th {
+      text-align: right;
+      padding: 6px 8px;
+      border-bottom: 1px solid var(--ink);
+      color: var(--mut);
+      font-weight: 600;
+    }
+
+    .tbl td {
+      padding: 7px 8px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+
+    .c-center { text-align: center; }
+    .ok-ans { font-weight: 700; }
+    .mut-sm { font-size: 10px; color: var(--mut); }
+    .proof { margin-bottom: 3px; }
+    .dist { list-style: none; font-size: 11px; color: var(--mut); }
+    .bad-lbl { font-family: 'IBM Plex Mono', monospace; font-weight: 600; color: var(--alert); }
+
+    .foot {
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--mut);
+    }
+
+    @media print {
+      @page { size: A4 portrait; margin: 0; }
+      body { background: #ffffff; padding: 0; }
+      .bar { display: none !important; }
+      .sheet {
+        margin: 0;
+        border: none;
+        page-break-after: always;
+        break-after: page;
+      }
+      .sheet:last-of-type { page-break-after: auto; break-after: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bar">
+    <div class="bar-grp" id="gBar">
+      <button class="btn on" data-g="ALL" type="button">الكل</button>
+      <button class="btn" data-g="1AM" type="button">1AM</button>
+      <button class="btn" data-g="2AM" type="button">2AM</button>
+      <button class="btn" data-g="3AM" type="button">3AM</button>
+      <button class="btn" data-g="4AM" type="button">4AM</button>
+    </div>
+    <div class="bar-grp" id="mBar">
+      <button class="btn on" data-m="student" type="button">التلميذ</button>
+      <button class="btn" data-m="teacher" type="button">الأستاذ</button>
+      <button class="btn" data-m="both" type="button">كلاهما</button>
+      <button class="btn on" id="pBtn" type="button">طباعة / PDF</button>
+    </div>
+  </div>
+
+  <main>
+    
+    <section class="sheet student-sheet" data-grade="1AM">
+      <header class="head">
+        <div class="head-line">
+          <span>اختبار تشخيصي (QCM) — السنة الأولى متوسط</span>
+          <span class="mono">1AM · 30 د · 6 QCM</span>
+        </div>
+        <div class="id-line">
+          <span>الاسم واللقب: ..................................................</span>
+          <span>القسم: ..................</span>
+          <span>التاريخ: ...../...../2026</span>
+        </div>
+      </header>
+
+      <div class="q-list">
+        
+        <article class="q-row">
+          <div class="q-top">
+            <span class="q-n">س1.</span>
+            <span class="q-sk mono">1AM-002</span>
+          </div>
+          <div class="q-main">
+            <div class="q-txt">ما ناتج <span class='math-ltr'>48 × 0,1</span> ؟</div>
+            
+          </div>
+          <div class="opts"><div class="opt">
+              <span class="chk" aria-hidden="true"></span>
+              <span class="opt-id">A</span>
+              <span><span class='math-ltr'>480</span></span>
+            </div><div class="opt">
+              <span class="chk" aria-hidden="true"></span>
+              <span class="opt-id">B</span>
+              <span><span class='math-ltr'>4,8</span></span>
+            </div><div class="opt">
+              <span class="chk" aria-hidden="true"></span>
+              <span class="opt-id">C</span>
+              <span><span class='math-ltr'>0,48</span></span>
+            </div><div class="opt">
+              <span class="chk" aria-hidden="true"></span>
+              <span class="opt-id">D</span>
+              <span><span class='math-ltr'>48,1</span></span>
+            </div></div>
+        </article>
+        <article class="q-row">
+          <div class="q-top">
+            <span class="q-n">س2.</span>
+            <span class="q-sk mono">1AM-006</span>
+          </div>
+          <div class="q-main">
+            <div class="q-txt">دائرة نصف قطرها <span class='math-ltr'>r = 5 cm</span>. ما محيطها (<span class='math-ltr'>π ≈ 3,14</span>)؟</div>
+            <div class="q-fig"><svg viewBox="0 0 160 86" width="144" height="78" style="direction:ltr">
+                  <circle cx="80" cy="43" r="32" fill="none" stroke="#111111" stroke-width="1.2"/>
+                  <line x1="80" y1="43" x2="112" y2="43" stroke="#111111" stroke-width="1.4"/>
+                  <circle cx="80" cy="43" r="2.2" fill="#111111"/>
+                  <text x="96" y="37" text-anchor="middle" font-family="'IBM Plex Mono',monospace" font-size="10" font-weight="600" fill="#111111">r = 5 cm</text>
+                </svg></div>
+          </div>
+          <div class="opts"><div class="opt">
+              <span class="chk" aria-hidden="true"></span>
+              <span class="opt-id">A</span>
+              <span><span class='math-ltr'>15,7 cm</span></span>
+            </div><div class="opt">
+              <span class="chk" aria-hidden="true"></span>
+              <span class="opt-id">B</span>
+              <span><span class='math-ltr'>31,4 cm</span></span>
+            </div><div class="opt">
+              <span class="chk" aria-hidden="true"></span>
+              <span class="opt-id">C</span>
+              <span><span class='math-ltr'>78,5 cm</span></span>
+            </div><div class="opt">
+              <span class="chk" aria-hidden="true"></span>
+              <span class="opt-id">D</span>
+              <span><span class='math-ltr'>10 cm</span></span>
+            </div></div>
+        </article>
+        <article class="q-row">
+          <div class="q-top">
+            <span class="q-n">س3.</span>
+            <span class="q-sk mono">1AM-009</span>
+          </div>
+          <div class="q-main">
+            <div class="q-txt">ما المدوّر إلى الوحدة للعدد <span class='math-ltr'>7,49</span>؟</div>
+            
+          </div>
+          <div class="opts"><div class="opt">
+              <span class="chk" aria-hidden="true"></span>
+              <span class="opt-id">A</span>
+              <span><span class='math-ltr'>7</span></span>
+            </div><div class="opt">
+              <span class="chk" aria-hidden="true"></span>
+              <span class="opt-id">B</span>
+              <span><span class='math-ltr'>8</span></span>
+            </div><div class="opt">
+              <span class="chk" aria-hidden="true"></span>
+              <span class="opt-id">C</span>
+              <span><span class='math-ltr'>7,5</span></span>
+            </div><div class="opt">
+              <span class="chk" aria-hidden="true"></span>
+              <span class="opt-id">D</span>
+              <span><span class='math-ltr'>7,4</span></span>
+            </div></div>
+        </article>
+        <article class="q-row">
+          <div class="q-top">
+            <span class="q-n">س4.</span>
+            <span class="q-sk mono">1AM-010</span>
+          </div>
+          <div class="q-main">
+            <div class="q-txt">زاوية حادة على المنقلة، ضلعها على <span class='math-ltr'>0°</span> يساراً، والآخر يشير إلى <span class='math-ltr'>55°</span> و<span class='math-ltr'>125°</span>. ما قيسها؟</div>
+            
+          </div>
+          <div class="opts"><div class="opt">
+              <span class="chk" aria-hidden="true"></span>
+              <span class="opt-id">A</span>
+              <span><span class='math-ltr'>125°</span></span>
+            </div><div class="opt">
+              <span class="chk" aria-hidden="true"></span>
+              <span class="opt-id">B</span>
+              <span><span class='math-ltr'>55°</span></span>
+            </div><div class="opt">
+              <span class="chk" aria-hidden="true"></span>
+              <span class="opt-id">C</span>
+              <span><span class='math-ltr'>90°</span></span>
+            </div><div class="opt">
+              <span class="chk" aria-hidden="true"></span>
+              <span class="opt-id">D</span>
+              <span><span class='math-ltr'>70°</span></span>
+            </div></div>
+        </article>
+        <article class="q-row">
+          <div class="q-top">
+            <span class="q-n">س5.</span>
+            <span class="q-sk mono">1AM-015</span>
+          </div>
+          <div class="q-main">
+            <div class="q-txt">ما قيمة <span class='math-ltr'>□</span> في: <span class='math-ltr'>14,5 + □ = 20</span>؟</div>
+            
+          </div>
+          <div class="opts"><div class="opt">
+              <span class="chk" aria-hidden="true"></span>
+              <span class="opt-id">A</span>
+              <span><span class='math-ltr'>34,5</span></span>
+            </div><div class="opt">
+              <span class="chk" aria-hidden="true"></span>
+              <span class="opt-id">B</span>
+              <span><span class='math-ltr'>6,5</span></span>
+            </div><div class="opt">
+              <span class="chk" aria-hidden="true"></span>
+              <span class="opt-id">C</span>
+              <span><span class='math-ltr'>5,5</span></span>
+            </div><div class="opt">
+              <span class="chk" aria-hidden="true"></span>
+              <span class="opt-id">D</span>
+              <span><span class='math-ltr'>5,05</span></span>
+            </div></div>
+        </article>
+        <article class="q-row">
+          <div class="q-top">
+            <span class="q-n">س6.</span>
+            <span class="q-sk mono">1AM-019</span>
+          </div>
+          <div class="q-main">
+            <div class="q-txt">متوازي مستطيلات أبعاده <span class='math-ltr'>1,5 m</span> و<span class='math-ltr'>8 dm</span> و<span class='math-ltr'>5 dm</span>. ما سعته باللتر؟</div>
+            
+          </div>
+          <div class="opts"><div class="opt">
+              <span class="chk" aria-hidden="true"></span>
+              <span class="opt-id">A</span>
+              <span><span class='math-ltr'>60 L</span></span>
+            </div><div class="opt">
+              <span class="chk" aria-hidden="true"></span>
+              <span class="opt-id">B</span>
+              <span><span class='math-ltr'>600 L</span></span>
+            </div><div class="opt">
+              <span class="chk" aria-hidden="true"></span>
+              <span class="opt-id">C</span>
+              <span><span class='math-ltr'>6000 L</span></span>
+            </div><div class="opt">
+              <span class="chk" aria-hidden="true"></span>
+              <span class="opt-id">D</span>
+              <span><span class='math-ltr'>28 L</span></span>
+            </div></div>
+        </article>
+      </div>
+
+      <footer class="foot">
+        <span class="mono">QED · 1AM–4AM</span>
+        <span>إجابة واحدة صحيحة لكل سؤال (A, B, C, D).</span>
+      </footer>
+    </section>
+    <section class="sheet student-sheet" data-grade="2AM">
+      <header class="head">
+        <div class="head-line">
+          <span>اختبار تشخيصي (QCM) — السنة الثانية متوسط</span>
+          <span class="mono">2AM · 30 د · 6 QCM</span>
+        </div>
+        <div class="id-line">
+          <span>الاسم واللقب: ..................................................</span>
+          <span>القسم: ..................</span>
+          <span>التاريخ: ...../...../2026</span>
+        </div>
+      </header>
+
+      <div class="q-list">
+        
+        <article class="q-row">
+          <div class="q-top">
+            <span class="q-n">س1.</span>
+            <span class="q-sk mono">2AM-001</span>
+          </div>
+          <div class="q-main">
+            <div class="q-txt">ما قيمة <span class='math-ltr'>A = 12 + 3 × 7</span>؟</div>
+            
+          </div>
+          <div class="opts"><div class="opt">
+              <span class="chk" aria-hidden="true"></span>
+              <span class="opt-id">A</span>
+              <span><span class='math-ltr'>105</span></span>
+            </div><div class="opt">
+              <span class="chk" aria-hidden="true"></span>
+              <span class="opt-id">B</span>
+              <span><span class='math-ltr'>33</span></span>
+            </div><div class="opt">
+              <span class="chk" aria-hidden="true"></span>
+              <span class="opt-id">C</span>
+              <span><span class='math-ltr'>22</span></span>
+            </div><div class="opt">
+              <span class="chk" aria-hidden="true"></span>
+              <span class="opt-id">D</span>
+              <span><span class='math-ltr'>87</span></span>
+            </div></div>
+        </article>
+        <article class="q-row">
+          <div class="q-top">
+            <span class="q-n">س2.</span>
+            <span class="q-sk mono">2AM-003</span>
+          </div>
+          <div class="q-main">
+            <div class="q-txt">ما ناتج <span class='math-ltr'>1/3 + 1/6</span>؟</div>
+            
+          </div>
+          <div class="opts"><div class="opt">
+              <span class="chk" aria-hidden="true"></span>
+              <span class="opt-id">A</span>
+              <span><span class='math-ltr'>2/9</span></span>
+            </div><div class="opt">
+              <span class="chk" aria-hidden="true"></span>
+              <span class="opt-id">B</span>
+              <span><span class='math-ltr'>1/2</span></span>
+            </div><div class="opt">
+              <span class="chk" aria-hidden="true"></span>
+              <span class="opt-id">C</span>
+              <span><span class='math-ltr'>2/6</span></span>
+            </div><div class="opt">
+              <span class="chk" aria-hidden="true"></span>
+              <span class="opt-id">D</span>
+              <span><span class='math-ltr'>1/9</span></span>
+            </div></div>
+        </article>
+        <article class="q-row">
+          <div class="q-top">
+            <span class="q-n">س3.</span>
+            <span class="q-sk mono">2AM-008</span>
+          </div>
+          <div class="q-main">
+            <div class="q-txt">ما مساحة قرص نصف قطره <span class='math-ltr'>r = 4 cm</span> (<span class='math-ltr'>π ≈ 3,14</span>)؟</div>
+            
+          </div>
+          <div class="opts"><div class="opt">
+              <span class="chk" aria-hidden="true"></span>
+              <span class="opt-id">A</span>
+              <span><span class='math-ltr'>25,12 cm²</span></span>
+            </div><div class="opt">
+              <span class="chk" aria-hidden="true"></span>
+              <span class="opt-id">B</span>
+              <span><span class='math-ltr'>12,56 cm²</span></span>
+            </div><div class="opt">
+              <span class="chk" aria-hidden="true"></span>
+              <span class="opt-id">C</span>
+              <span><span class='math-ltr'>50,24 cm²</span></span>
+            </div><div class="opt">
+              <span class="chk" aria-hidden="true"></span>
+              <span class="opt-id">D</span>
+              <span><span class='math-ltr'>16 cm²</span></span>
+            </div></div>
+        </article>
+        <article class="q-row">
+          <div class="q-top">
+            <span class="q-n">س4.</span>
+            <span class="q-sk mono">2AM-009</span>
+          </div>
+          <div class="q-main">
+            <div class="q-txt">ما ناتج <span class='math-ltr'>(-4) + (-5)</span>؟</div>
+            
+          </div>
+          <div class="opts"><div class="opt">
+              <span class="chk" aria-hidden="true"></span>
+              <span class="opt-id">A</span>
+              <span><span class='math-ltr'>+9</span></span>
+            </div><div class="opt">
+              <span class="chk" aria-hidden="true"></span>
+              <span class="opt-id">B</span>
+              <span><span class='math-ltr'>-9</span></span>
+            </div><div class="opt">
+              <span class="chk" aria-hidden="true"></span>
+              <span class="opt-id">C</span>
+              <span><span class='math-ltr'>-1</span></span>
+            </div><div class="opt">
+              <span class="chk" aria-hidden="true"></span>
+              <span class="opt-id">D</span>
+              <span><span class='math-ltr'>+1</span></span>
+            </div></div>
+        </article>
+        <article class="q-row">
+          <div class="q-top">
+            <span class="q-n">س5.</span>
+            <span class="q-sk mono">2AM-013</span>
+          </div>
+          <div class="q-main">
+            <div class="q-txt">متوازي أضلاع قاعدته <span class='math-ltr'>8 cm</span>، ضلعه <span class='math-ltr'>5 cm</span>، وارتفاعه <span class='math-ltr'>4 cm</span>. ما مساحته؟</div>
+            <div class="q-fig"><svg viewBox="0 0 185 88" width="168" height="80" style="direction:ltr">
+                  <polygon points="34,68 138,68 160,18 56,18" fill="none" stroke="#111111" stroke-width="1.2"/>
+                  <line x1="56" y1="18" x2="56" y2="68" stroke="#111111" stroke-width="1.3" stroke-dasharray="3 3"/>
+                  <polyline points="56,60 64,60 64,68" fill="none" stroke="#111111" stroke-width="1"/>
+                  <text x="88" y="81" text-anchor="middle" font-family="'IBM Plex Mono',monospace" font-size="10" font-weight="600" fill="#111111">8 cm</text>
+                  <text x="63" y="46" font-family="'IBM Plex Mono',monospace" font-size="10" font-weight="600" fill="#111111">4 cm</text>
+                  <text x="32" y="45" text-anchor="end" font-family="'IBM Plex Mono',monospace" font-size="10" fill="#555555">5 cm</text>
+                </svg></div>
+          </div>
+          <div class="opts"><div class="opt">
+              <span class="chk" aria-hidden="true"></span>
+              <span class="opt-id">A</span>
+              <span><span class='math-ltr'>40 cm²</span></span>
+            </div><div class="opt">
+              <span class="chk" aria-hidden="true"></span>
+              <span class="opt-id">B</span>
+              <span><span class='math-ltr'>32 cm²</span></span>
+            </div><div class="opt">
+              <span class="chk" aria-hidden="true"></span>
+              <span class="opt-id">C</span>
+              <span><span class='math-ltr'>26 cm²</span></span>
+            </div><div class="opt">
+              <span class="chk" aria-hidden="true"></span>
+              <span class="opt-id">D</span>
+              <span><span class='math-ltr'>16 cm²</span></span>
+            </div></div>
+        </article>
+        <article class="q-row">
+          <div class="q-top">
+            <span class="q-n">س6.</span>
+            <span class="q-sk mono">2AM-015</span>
+          </div>
+          <div class="q-main">
+            <div class="q-txt">في مخطط دائري (<span class='math-ltr'>360°</span>)، ما زاوية قطاع يمثّل <span class='math-ltr'>25%</span>؟</div>
+            
+          </div>
+          <div class="opts"><div class="opt">
+              <span class="chk" aria-hidden="true"></span>
+              <span class="opt-id">A</span>
+              <span><span class='math-ltr'>25°</span></span>
+            </div><div class="opt">
+              <span class="chk" aria-hidden="true"></span>
+              <span class="opt-id">B</span>
+              <span><span class='math-ltr'>45°</span></span>
+            </div><div class="opt">
+              <span class="chk" aria-hidden="true"></span>
+              <span class="opt-id">C</span>
+              <span><span class='math-ltr'>90°</span></span>
+            </div><div class="opt">
+              <span class="chk" aria-hidden="true"></span>
+              <span class="opt-id">D</span>
+              <span><span class='math-ltr'>180°</span></span>
+            </div></div>
+        </article>
+      </div>
+
+      <footer class="foot">
+        <span class="mono">QED · 1AM–4AM</span>
+        <span>إجابة واحدة صحيحة لكل سؤال (A, B, C, D).</span>
+      </footer>
+    </section>
+    <section class="sheet student-sheet" data-grade="3AM">
+      <header class="head">
+        <div class="head-line">
+          <span>اختبار تشخيصي (QCM) — السنة الثالثة متوسط</span>
+          <span class="mono">3AM · 30 د · 6 QCM</span>
+        </div>
+        <div class="id-line">
+          <span>الاسم واللقب: ..................................................</span>
+          <span>القسم: ..................</span>
+          <span>التاريخ: ...../...../2026</span>
+        </div>
+      </header>
+
+      <div class="q-list">
+        
+        <article class="q-row">
+          <div class="q-top">
+            <span class="q-n">س1.</span>
+            <span class="q-sk mono">3AM-002</span>
+          </div>
+          <div class="q-main">
+            <div class="q-txt">ما مقلوب العدد <span class='math-ltr'>-4</span>؟</div>
+            
+          </div>
+          <div class="opts"><div class="opt">
+              <span class="chk" aria-hidden="true"></span>
+              <span class="opt-id">A</span>
+              <span><span class='math-ltr'>+4</span></span>
+            </div><div class="opt">
+              <span class="chk" aria-hidden="true"></span>
+              <span class="opt-id">B</span>
+              <span><span class='math-ltr'>-1/4</span></span>
+            </div><div class="opt">
+              <span class="chk" aria-hidden="true"></span>
+              <span class="opt-id">C</span>
+              <span><span class='math-ltr'>+1/4</span></span>
+            </div><div class="opt">
+              <span class="chk" aria-hidden="true"></span>
+              <span class="opt-id">D</span>
+              <span><span class='math-ltr'>0</span></span>
+            </div></div>
+        </article>
+        <article class="q-row">
+          <div class="q-top">
+            <span class="q-n">س2.</span>
+            <span class="q-sk mono">3AM-007</span>
+          </div>
+          <div class="q-main">
+            <div class="q-txt">ما قيمة <span class='math-ltr'>B = -2 + 3 × 5²</span>؟</div>
+            
+          </div>
+          <div class="opts"><div class="opt">
+              <span class="chk" aria-hidden="true"></span>
+              <span class="opt-id">A</span>
+              <span><span class='math-ltr'>223</span></span>
+            </div><div class="opt">
+              <span class="chk" aria-hidden="true"></span>
+              <span class="opt-id">B</span>
+              <span><span class='math-ltr'>73</span></span>
+            </div><div class="opt">
+              <span class="chk" aria-hidden="true"></span>
+              <span class="opt-id">C</span>
+              <span><span class='math-ltr'>28</span></span>
+            </div><div class="opt">
+              <span class="chk" aria-hidden="true"></span>
+              <span class="opt-id">D</span>
+              <span><span class='math-ltr'>25</span></span>
+            </div></div>
+        </article>
+        <article class="q-row">
+          <div class="q-top">
+            <span class="q-n">س3.</span>
+            <span class="q-sk mono">3AM-009</span>
+          </div>
+          <div class="q-main">
+            <div class="q-txt">مثلث <span class='math-ltr'>ABC</span> قائم في <span class='math-ltr'>A</span>، وتره <span class='math-ltr'>BC = 10 cm</span> و<span class='math-ltr'>AB = 6 cm</span>. ما طول <span class='math-ltr'>AC</span>؟</div>
+            <div class="q-fig"><svg viewBox="0 0 180 88" width="164" height="80" style="direction:ltr">
+                  <polygon points="32,70 136,70 32,18" fill="none" stroke="#111111" stroke-width="1.3"/>
+                  <polyline points="32,60 42,60 42,70" fill="none" stroke="#111111" stroke-width="1"/>
+                  <text x="20" y="75" font-family="'IBM Plex Mono',monospace" font-size="10.5" font-weight="600">A</text>
+                  <text x="20" y="20" font-family="'IBM Plex Mono',monospace" font-size="10.5" font-weight="600">B</text>
+                  <text x="142" y="75" font-family="'IBM Plex Mono',monospace" font-size="10.5" font-weight="600">C</text>
+                  <text x="18" y="46" text-anchor="end" font-family="'IBM Plex Mono',monospace" font-size="10" fill="#555555">6</text>
+                  <text x="96" y="38" font-family="'IBM Plex Mono',monospace" font-size="10" font-weight="600" fill="#111111">10 cm</text>
+                  <text x="84" y="83" text-anchor="middle" font-family="'IBM Plex Mono',monospace" font-size="10" font-weight="600" fill="#111111">AC = ?</text>
+                </svg></div>
+          </div>
+          <div class="opts"><div class="opt">
+              <span class="chk" aria-hidden="true"></span>
+              <span class="opt-id">A</span>
+              <span><span class='math-ltr'>≈ 11,66 cm</span></span>
+            </div><div class="opt">
+              <span class="chk" aria-hidden="true"></span>
+              <span class="opt-id">B</span>
+              <span><span class='math-ltr'>8 cm</span></span>
+            </div><div class="opt">
+              <span class="chk" aria-hidden="true"></span>
+              <span class="opt-id">C</span>
+              <span><span class='math-ltr'>4 cm</span></span>
+            </div><div class="opt">
+              <span class="chk" aria-hidden="true"></span>
+              <span class="opt-id">D</span>
+              <span><span class='math-ltr'>64 cm</span></span>
+            </div></div>
+        </article>
+        <article class="q-row">
+          <div class="q-top">
+            <span class="q-n">س4.</span>
+            <span class="q-sk mono">3AM-011</span>
+          </div>
+          <div class="q-main">
+            <div class="q-txt">بسّط العبارة: <span class='math-ltr'>E = 5x − (2x − 3)</span>.</div>
+            
+          </div>
+          <div class="opts"><div class="opt">
+              <span class="chk" aria-hidden="true"></span>
+              <span class="opt-id">A</span>
+              <span><span class='math-ltr'>3x − 3</span></span>
+            </div><div class="opt">
+              <span class="chk" aria-hidden="true"></span>
+              <span class="opt-id">B</span>
+              <span><span class='math-ltr'>3x + 3</span></span>
+            </div><div class="opt">
+              <span class="chk" aria-hidden="true"></span>
+              <span class="opt-id">C</span>
+              <span><span class='math-ltr'>7x − 3</span></span>
+            </div><div class="opt">
+              <span class="chk" aria-hidden="true"></span>
+              <span class="opt-id">D</span>
+              <span><span class='math-ltr'>6x</span></span>
+            </div></div>
+        </article>
+        <article class="q-row">
+          <div class="q-top">
+            <span class="q-n">س5.</span>
+            <span class="q-sk mono">3AM-014</span>
+          </div>
+          <div class="q-main">
+            <div class="q-txt">هرم مساحة قاعدته <span class='math-ltr'>B = 30 cm²</span> وارتفاعه <span class='math-ltr'>h = 6 cm</span>. ما حجمه؟</div>
+            
+          </div>
+          <div class="opts"><div class="opt">
+              <span class="chk" aria-hidden="true"></span>
+              <span class="opt-id">A</span>
+              <span><span class='math-ltr'>180 cm³</span></span>
+            </div><div class="opt">
+              <span class="chk" aria-hidden="true"></span>
+              <span class="opt-id">B</span>
+              <span><span class='math-ltr'>90 cm³</span></span>
+            </div><div class="opt">
+              <span class="chk" aria-hidden="true"></span>
+              <span class="opt-id">C</span>
+              <span><span class='math-ltr'>60 cm³</span></span>
+            </div><div class="opt">
+              <span class="chk" aria-hidden="true"></span>
+              <span class="opt-id">D</span>
+              <span><span class='math-ltr'>36 cm³</span></span>
+            </div></div>
+        </article>
+        <article class="q-row">
+          <div class="q-top">
+            <span class="q-n">س6.</span>
+            <span class="q-sk mono">3AM-015</span>
+          </div>
+          <div class="q-main">
+            <div class="q-txt">مسافة <span class='math-ltr'>120 km</span> في <span class='math-ltr'>1 h 30 min</span>. ما السرعة المتوسطة؟</div>
+            
+          </div>
+          <div class="opts"><div class="opt">
+              <span class="chk" aria-hidden="true"></span>
+              <span class="opt-id">A</span>
+              <span><span class='math-ltr'>≈ 92,3 km/h</span></span>
+            </div><div class="opt">
+              <span class="chk" aria-hidden="true"></span>
+              <span class="opt-id">B</span>
+              <span><span class='math-ltr'>80 km/h</span></span>
+            </div><div class="opt">
+              <span class="chk" aria-hidden="true"></span>
+              <span class="opt-id">C</span>
+              <span><span class='math-ltr'>180 km/h</span></span>
+            </div><div class="opt">
+              <span class="chk" aria-hidden="true"></span>
+              <span class="opt-id">D</span>
+              <span><span class='math-ltr'>60 km/h</span></span>
+            </div></div>
+        </article>
+      </div>
+
+      <footer class="foot">
+        <span class="mono">QED · 1AM–4AM</span>
+        <span>إجابة واحدة صحيحة لكل سؤال (A, B, C, D).</span>
+      </footer>
+    </section>
+    <section class="sheet student-sheet" data-grade="4AM">
+      <header class="head">
+        <div class="head-line">
+          <span>اختبار تشخيصي (QCM) — السنة الرابعة متوسط (BEM)</span>
+          <span class="mono">4AM · 30 د · 6 QCM</span>
+        </div>
+        <div class="id-line">
+          <span>الاسم واللقب: ..................................................</span>
+          <span>القسم: ..................</span>
+          <span>التاريخ: ...../...../2026</span>
+        </div>
+      </header>
+
+      <div class="q-list">
+        
+        <article class="q-row">
+          <div class="q-top">
+            <span class="q-n">س1.</span>
+            <span class="q-sk mono">4AM-002</span>
+          </div>
+          <div class="q-main">
+            <div class="q-txt">ما حلول المعادلة <span class='math-ltr'>x² = 49</span> في <span class='math-ltr'>ℝ</span>؟</div>
+            
+          </div>
+          <div class="opts"><div class="opt">
+              <span class="chk" aria-hidden="true"></span>
+              <span class="opt-id">A</span>
+              <span><span class='math-ltr'>x = 7</span> فقط</span>
+            </div><div class="opt">
+              <span class="chk" aria-hidden="true"></span>
+              <span class="opt-id">B</span>
+              <span><span class='math-ltr'>x = 7</span> أو <span class='math-ltr'>x = -7</span></span>
+            </div><div class="opt">
+              <span class="chk" aria-hidden="true"></span>
+              <span class="opt-id">C</span>
+              <span><span class='math-ltr'>x = 24,5</span></span>
+            </div><div class="opt">
+              <span class="chk" aria-hidden="true"></span>
+              <span class="opt-id">D</span>
+              <span>لا حلول</span>
+            </div></div>
+        </article>
+        <article class="q-row">
+          <div class="q-top">
+            <span class="q-n">س2.</span>
+            <span class="q-sk mono">4AM-003</span>
+          </div>
+          <div class="q-main">
+            <div class="q-txt">بسّط (<span class='math-ltr'>a√3</span>): <span class='math-ltr'>C = √75 − 2√12 + √27</span>.</div>
+            
+          </div>
+          <div class="opts"><div class="opt">
+              <span class="chk" aria-hidden="true"></span>
+              <span class="opt-id">A</span>
+              <span><span class='math-ltr'>4√3</span></span>
+            </div><div class="opt">
+              <span class="chk" aria-hidden="true"></span>
+              <span class="opt-id">B</span>
+              <span><span class='math-ltr'>0</span></span>
+            </div><div class="opt">
+              <span class="chk" aria-hidden="true"></span>
+              <span class="opt-id">C</span>
+              <span><span class='math-ltr'>√90</span></span>
+            </div><div class="opt">
+              <span class="chk" aria-hidden="true"></span>
+              <span class="opt-id">D</span>
+              <span><span class='math-ltr'>6√3</span></span>
+            </div></div>
+        </article>
+        <article class="q-row">
+          <div class="q-top">
+            <span class="q-n">س3.</span>
+            <span class="q-sk mono">4AM-005</span>
+          </div>
+          <div class="q-main">
+            <div class="q-txt">إذا كان <span class='math-ltr'>cos α = 0,6</span> لزاوية حادة <span class='math-ltr'>α</span>، فما <span class='math-ltr'>sin α</span>؟</div>
+            
+          </div>
+          <div class="opts"><div class="opt">
+              <span class="chk" aria-hidden="true"></span>
+              <span class="opt-id">A</span>
+              <span><span class='math-ltr'>0,4</span></span>
+            </div><div class="opt">
+              <span class="chk" aria-hidden="true"></span>
+              <span class="opt-id">B</span>
+              <span><span class='math-ltr'>0,64</span></span>
+            </div><div class="opt">
+              <span class="chk" aria-hidden="true"></span>
+              <span class="opt-id">C</span>
+              <span><span class='math-ltr'>0,8</span></span>
+            </div><div class="opt">
+              <span class="chk" aria-hidden="true"></span>
+              <span class="opt-id">D</span>
+              <span><span class='math-ltr'>0,36</span></span>
+            </div></div>
+        </article>
+        <article class="q-row">
+          <div class="q-top">
+            <span class="q-n">س4.</span>
+            <span class="q-sk mono">4AM-007</span>
+          </div>
+          <div class="q-main">
+            <div class="q-txt">ما حلول المتراجحة: <span class='math-ltr'>-3x + 5 ≤ 11</span>؟</div>
+            <div class="q-fig"><svg viewBox="0 0 180 42" width="164" height="38" style="direction:ltr">
+                  <line x1="14" y1="20" x2="166" y2="20" stroke="#111111" stroke-width="1.2"/>
+                  <line x1="68" y1="15" x2="68" y2="25" stroke="#111111" stroke-width="1.2"/>
+                  <line x1="108" y1="15" x2="108" y2="25" stroke="#111111" stroke-width="1.2"/>
+                  <text x="68" y="37" text-anchor="middle" font-family="'IBM Plex Mono',monospace" font-size="9.5" font-weight="600">-2</text>
+                  <text x="108" y="37" text-anchor="middle" font-family="'IBM Plex Mono',monospace" font-size="9.5">0</text>
+                </svg></div>
+          </div>
+          <div class="opts"><div class="opt">
+              <span class="chk" aria-hidden="true"></span>
+              <span class="opt-id">A</span>
+              <span><span class='math-ltr'>x ≤ -2</span></span>
+            </div><div class="opt">
+              <span class="chk" aria-hidden="true"></span>
+              <span class="opt-id">B</span>
+              <span><span class='math-ltr'>x ≥ -2</span></span>
+            </div><div class="opt">
+              <span class="chk" aria-hidden="true"></span>
+              <span class="opt-id">C</span>
+              <span><span class='math-ltr'>x ≥ 2</span></span>
+            </div><div class="opt">
+              <span class="chk" aria-hidden="true"></span>
+              <span class="opt-id">D</span>
+              <span><span class='math-ltr'>x ≤ -16/3</span></span>
+            </div></div>
+        </article>
+        <article class="q-row">
+          <div class="q-top">
+            <span class="q-n">س5.</span>
+            <span class="q-sk mono">4AM-012</span>
+          </div>
+          <div class="q-main">
+            <div class="q-txt">لتكن <span class='math-ltr'>g(x) = 3x + 2</span>. ما العدد الذي صورته <span class='math-ltr'>17</span>؟</div>
+            
+          </div>
+          <div class="opts"><div class="opt">
+              <span class="chk" aria-hidden="true"></span>
+              <span class="opt-id">A</span>
+              <span><span class='math-ltr'>53</span></span>
+            </div><div class="opt">
+              <span class="chk" aria-hidden="true"></span>
+              <span class="opt-id">B</span>
+              <span><span class='math-ltr'>5</span></span>
+            </div><div class="opt">
+              <span class="chk" aria-hidden="true"></span>
+              <span class="opt-id">C</span>
+              <span><span class='math-ltr'>19/3</span></span>
+            </div><div class="opt">
+              <span class="chk" aria-hidden="true"></span>
+              <span class="opt-id">D</span>
+              <span><span class='math-ltr'>15</span></span>
+            </div></div>
+        </article>
+        <article class="q-row">
+          <div class="q-top">
+            <span class="q-n">س6.</span>
+            <span class="q-sk mono">4AM-014</span>
+          </div>
+          <div class="q-main">
+            <div class="q-txt">مجسم حجمه <span class='math-ltr'>V = 80 cm³</span> صُغّر بنسبة <span class='math-ltr'>k = 1/2</span>. ما حجمه الجديد؟</div>
+            
+          </div>
+          <div class="opts"><div class="opt">
+              <span class="chk" aria-hidden="true"></span>
+              <span class="opt-id">A</span>
+              <span><span class='math-ltr'>40 cm³</span></span>
+            </div><div class="opt">
+              <span class="chk" aria-hidden="true"></span>
+              <span class="opt-id">B</span>
+              <span><span class='math-ltr'>20 cm³</span></span>
+            </div><div class="opt">
+              <span class="chk" aria-hidden="true"></span>
+              <span class="opt-id">C</span>
+              <span><span class='math-ltr'>10 cm³</span></span>
+            </div><div class="opt">
+              <span class="chk" aria-hidden="true"></span>
+              <span class="opt-id">D</span>
+              <span><span class='math-ltr'>640 cm³</span></span>
+            </div></div>
+        </article>
+      </div>
+
+      <footer class="foot">
+        <span class="mono">QED · 1AM–4AM</span>
+        <span>إجابة واحدة صحيحة لكل سؤال (A, B, C, D).</span>
+      </footer>
+    </section>
+    
+    <section class="sheet teacher-sheet" data-grade="1AM">
+      <header class="head">
+        <div class="head-line">
+          <span>مفتاح التشخيص — السنة الأولى متوسط</span>
+          <span class="mono">1AM · TEACHER KEY</span>
+        </div>
+        <p class="note-line">قرينة خطأ أولية وليست حكماً نهائياً؛ يُؤكَّد بمسبار إضافي قبل المعالجة.</p>
+      </header>
+
+      <table class="tbl">
+        <thead>
+          <tr>
+            <th style="width:36px">س</th>
+            <th style="width:96px">المهارة</th>
+            <th style="width:48px">الحل</th>
+            <th>البرهان ومشتّتات الفرضيات (A, B, C, D)</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+        <tr>
+          <td class="mono c-center">1</td>
+          <td class="mono">1AM-002<br/><span class="mut-sm">← 5AP-011</span></td>
+          <td class="mono c-center ok-ans">B</td>
+          <td>
+            <div class="proof">48 × 0,1 = 4,8.</div>
+            <ul class="dist"><li><span class='bad-lbl'>A:</span> <span class='math-ltr'>480</span> — الخلط مع × 10.</li><li><span class='bad-lbl'>C:</span> <span class='math-ltr'>0,48</span> — الخلط مع × 0,01.</li><li><span class='bad-lbl'>D:</span> <span class='math-ltr'>48,1</span> — ضمّ العشري دون ضرب.</li></ul>
+          </td>
+        </tr>
+        <tr>
+          <td class="mono c-center">2</td>
+          <td class="mono">1AM-006<br/><span class="mut-sm">← 5AP-017</span></td>
+          <td class="mono c-center ok-ans">B</td>
+          <td>
+            <div class="proof">D = 10 cm ⟹ P = 3,14 × 10 = 31,4 cm.</div>
+            <ul class="dist"><li><span class='bad-lbl'>A:</span> <span class='math-ltr'>15,7 cm</span> — استعمال r بدل القطر D = 2r.</li><li><span class='bad-lbl'>C:</span> <span class='math-ltr'>78,5 cm</span> — الخلط مع المساحة πr².</li><li><span class='bad-lbl'>D:</span> <span class='math-ltr'>10 cm</span> — القطر فقط دون π.</li></ul>
+          </td>
+        </tr>
+        <tr>
+          <td class="mono c-center">3</td>
+          <td class="mono">1AM-009<br/><span class="mut-sm">← 1AM-001</span></td>
+          <td class="mono c-center ok-ans">A</td>
+          <td>
+            <div class="proof">رقم الأعشار 4 < 5 ⟹ المدور إلى الوحدة هو 7.</div>
+            <ul class="dist"><li><span class='bad-lbl'>B:</span> <span class='math-ltr'>8</span> — تدوير متسلسل خاطئ.</li><li><span class='bad-lbl'>C:</span> <span class='math-ltr'>7,5</span> — تدوير إلى 0,1 لا الوحدة.</li><li><span class='bad-lbl'>D:</span> <span class='math-ltr'>7,4</span> — قيمة مقربة بالنقصان إلى 0,1.</li></ul>
+          </td>
+        </tr>
+        <tr>
+          <td class="mono c-center">4</td>
+          <td class="mono">1AM-010<br/><span class="mut-sm">← 4AP-008</span></td>
+          <td class="mono c-center ok-ans">B</td>
+          <td>
+            <div class="proof">حادة (< 90°) من الصفر ⟹ 55°.</div>
+            <ul class="dist"><li><span class='bad-lbl'>A:</span> <span class='math-ltr'>125°</span> — قراءة التدريج المعاكس.</li><li><span class='bad-lbl'>C:</span> <span class='math-ltr'>90°</span> — افتراض زاوية قائمة.</li><li><span class='bad-lbl'>D:</span> <span class='math-ltr'>70°</span> — طرح 125 − 55.</li></ul>
+          </td>
+        </tr>
+        <tr>
+          <td class="mono c-center">5</td>
+          <td class="mono">1AM-015<br/><span class="mut-sm">← 4AP-018</span></td>
+          <td class="mono c-center ok-ans">C</td>
+          <td>
+            <div class="proof">□ = 20 − 14,5 = 5,5.</div>
+            <ul class="dist"><li><span class='bad-lbl'>A:</span> <span class='math-ltr'>34,5</span> — جمع الطرفين بدل الطرح.</li><li><span class='bad-lbl'>B:</span> <span class='math-ltr'>6,5</span> — خطأ استلاف في الطرح.</li><li><span class='bad-lbl'>D:</span> <span class='math-ltr'>5,05</span> — خطأ محاذاة الأعشار.</li></ul>
+          </td>
+        </tr>
+        <tr>
+          <td class="mono c-center">6</td>
+          <td class="mono">1AM-019<br/><span class="mut-sm">← 1AM-017</span></td>
+          <td class="mono c-center ok-ans">B</td>
+          <td>
+            <div class="proof">1,5 m = 15 dm ⟹ 15 × 8 × 5 = 600 dm³ = 600 L.</div>
+            <ul class="dist"><li><span class='bad-lbl'>A:</span> <span class='math-ltr'>60 L</span> — ضرب دون تحويل 1,5 m.</li><li><span class='bad-lbl'>C:</span> <span class='math-ltr'>6000 L</span> — تحويل خاطئ × 100.</li><li><span class='bad-lbl'>D:</span> <span class='math-ltr'>28 L</span> — جمع الأبعاد بدل ضربها.</li></ul>
+          </td>
+        </tr>
+        </tbody>
+      </table>
+
+      <footer class="foot">
+        <span class="mono">QED · KEY</span>
+        <span>السنة الأولى متوسط (1AM)</span>
+      </footer>
+    </section>
+    <section class="sheet teacher-sheet" data-grade="2AM">
+      <header class="head">
+        <div class="head-line">
+          <span>مفتاح التشخيص — السنة الثانية متوسط</span>
+          <span class="mono">2AM · TEACHER KEY</span>
+        </div>
+        <p class="note-line">قرينة خطأ أولية وليست حكماً نهائياً؛ يُؤكَّد بمسبار إضافي قبل المعالجة.</p>
+      </header>
+
+      <table class="tbl">
+        <thead>
+          <tr>
+            <th style="width:36px">س</th>
+            <th style="width:96px">المهارة</th>
+            <th style="width:48px">الحل</th>
+            <th>البرهان ومشتّتات الفرضيات (A, B, C, D)</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+        <tr>
+          <td class="mono c-center">1</td>
+          <td class="mono">2AM-001<br/><span class="mut-sm">← 1AM-003</span></td>
+          <td class="mono c-center ok-ans">B</td>
+          <td>
+            <div class="proof">12 + (3 × 7) = 12 + 21 = 33.</div>
+            <ul class="dist"><li><span class='bad-lbl'>A:</span> <span class='math-ltr'>105</span> — تجاهل أولوية الضرب.</li><li><span class='bad-lbl'>C:</span> <span class='math-ltr'>22</span> — جمع الكل دون ضرب.</li><li><span class='bad-lbl'>D:</span> <span class='math-ltr'>87</span> — خطأ حسابي.</li></ul>
+          </td>
+        </tr>
+        <tr>
+          <td class="mono c-center">2</td>
+          <td class="mono">2AM-003<br/><span class="mut-sm">← 1AM-013</span></td>
+          <td class="mono c-center ok-ans">B</td>
+          <td>
+            <div class="proof">2/6 + 1/6 = 3/6 = 1/2.</div>
+            <ul class="dist"><li><span class='bad-lbl'>A:</span> <span class='math-ltr'>2/9</span> — جمع البسطين والمقامين.</li><li><span class='bad-lbl'>C:</span> <span class='math-ltr'>2/6</span> — توحيد مقام دون ضرب البسط.</li><li><span class='bad-lbl'>D:</span> <span class='math-ltr'>1/9</span> — إبقاء 1 وجمع المقامين.</li></ul>
+          </td>
+        </tr>
+        <tr>
+          <td class="mono c-center">3</td>
+          <td class="mono">2AM-008<br/><span class="mut-sm">← 1AM-006</span></td>
+          <td class="mono c-center ok-ans">C</td>
+          <td>
+            <div class="proof">3,14 × 4² = 3,14 × 16 = 50,24 cm².</div>
+            <ul class="dist"><li><span class='bad-lbl'>A:</span> <span class='math-ltr'>25,12 cm²</span> — الخلط مع المحيط 2πr.</li><li><span class='bad-lbl'>B:</span> <span class='math-ltr'>12,56 cm²</span> — نسيان تربيع r.</li><li><span class='bad-lbl'>D:</span> <span class='math-ltr'>16 cm²</span> — r² فقط دون π.</li></ul>
+          </td>
+        </tr>
+        <tr>
+          <td class="mono c-center">4</td>
+          <td class="mono">2AM-009<br/><span class="mut-sm">← 1AM-014</span></td>
+          <td class="mono c-center ok-ans">B</td>
+          <td>
+            <div class="proof">(−4) + (−5) = −9.</div>
+            <ul class="dist"><li><span class='bad-lbl'>A:</span> <span class='math-ltr'>+9</span> — قاعدة الجداء بدل الجمع.</li><li><span class='bad-lbl'>C:</span> <span class='math-ltr'>-1</span> — طرح المسافتين.</li><li><span class='bad-lbl'>D:</span> <span class='math-ltr'>+1</span> — عكس الإشارة.</li></ul>
+          </td>
+        </tr>
+        <tr>
+          <td class="mono c-center">5</td>
+          <td class="mono">2AM-013<br/><span class="mut-sm">← 2AM-008</span></td>
+          <td class="mono c-center ok-ans">B</td>
+          <td>
+            <div class="proof">8 × 4 = 32 cm².</div>
+            <ul class="dist"><li><span class='bad-lbl'>A:</span> <span class='math-ltr'>40 cm²</span> — ضرب في الضلع المائل 5.</li><li><span class='bad-lbl'>C:</span> <span class='math-ltr'>26 cm²</span> — حساب المحيط.</li><li><span class='bad-lbl'>D:</span> <span class='math-ltr'>16 cm²</span> — القسمة على 2.</li></ul>
+          </td>
+        </tr>
+        <tr>
+          <td class="mono c-center">6</td>
+          <td class="mono">2AM-015<br/><span class="mut-sm">← 2AM-014</span></td>
+          <td class="mono c-center ok-ans">C</td>
+          <td>
+            <div class="proof">0,25 × 360° = 90°.</div>
+            <ul class="dist"><li><span class='bad-lbl'>A:</span> <span class='math-ltr'>25°</span> — أخذ النسبة مباشرة.</li><li><span class='bad-lbl'>B:</span> <span class='math-ltr'>45°</span> — استعمال 180°.</li><li><span class='bad-lbl'>D:</span> <span class='math-ltr'>180°</span> — الخلط مع 50%.</li></ul>
+          </td>
+        </tr>
+        </tbody>
+      </table>
+
+      <footer class="foot">
+        <span class="mono">QED · KEY</span>
+        <span>السنة الثانية متوسط (2AM)</span>
+      </footer>
+    </section>
+    <section class="sheet teacher-sheet" data-grade="3AM">
+      <header class="head">
+        <div class="head-line">
+          <span>مفتاح التشخيص — السنة الثالثة متوسط</span>
+          <span class="mono">3AM · TEACHER KEY</span>
+        </div>
+        <p class="note-line">قرينة خطأ أولية وليست حكماً نهائياً؛ يُؤكَّد بمسبار إضافي قبل المعالجة.</p>
+      </header>
+
+      <table class="tbl">
+        <thead>
+          <tr>
+            <th style="width:36px">س</th>
+            <th style="width:96px">المهارة</th>
+            <th style="width:48px">الحل</th>
+            <th>البرهان ومشتّتات الفرضيات (A, B, C, D)</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+        <tr>
+          <td class="mono c-center">1</td>
+          <td class="mono">3AM-002<br/><span class="mut-sm">← 2AM-009</span></td>
+          <td class="mono c-center ok-ans">B</td>
+          <td>
+            <div class="proof">(−4) × (−1/4) = 1.</div>
+            <ul class="dist"><li><span class='bad-lbl'>A:</span> <span class='math-ltr'>+4</span> — الخلط مع المعاكس.</li><li><span class='bad-lbl'>C:</span> <span class='math-ltr'>+1/4</span> — عكس الإشارة خطأً.</li><li><span class='bad-lbl'>D:</span> <span class='math-ltr'>0</span> — خلط المحايد.</li></ul>
+          </td>
+        </tr>
+        <tr>
+          <td class="mono c-center">2</td>
+          <td class="mono">3AM-007<br/><span class="mut-sm">← 2AM-001</span></td>
+          <td class="mono c-center ok-ans">B</td>
+          <td>
+            <div class="proof">−2 + (3 × 25) = −2 + 75 = 73.</div>
+            <ul class="dist"><li><span class='bad-lbl'>A:</span> <span class='math-ltr'>223</span> — (3 × 5)² − 2.</li><li><span class='bad-lbl'>C:</span> <span class='math-ltr'>28</span> — 5² كـ 5 × 2.</li><li><span class='bad-lbl'>D:</span> <span class='math-ltr'>25</span> — جمع −2 + 3 أولاً.</li></ul>
+          </td>
+        </tr>
+        <tr>
+          <td class="mono c-center">3</td>
+          <td class="mono">3AM-009<br/><span class="mut-sm">← 3AM-008</span></td>
+          <td class="mono c-center ok-ans">B</td>
+          <td>
+            <div class="proof">AC² = 10² − 6² = 64 ⟹ AC = 8 cm.</div>
+            <ul class="dist"><li><span class='bad-lbl'>A:</span> <span class='math-ltr'>≈ 11,66 cm</span> — جمع المربعين بدل الطرح.</li><li><span class='bad-lbl'>C:</span> <span class='math-ltr'>4 cm</span> — طرح 10 − 6 مباشرة.</li><li><span class='bad-lbl'>D:</span> <span class='math-ltr'>64 cm</span> — نسيان الجذر التربيعي.</li></ul>
+          </td>
+        </tr>
+        <tr>
+          <td class="mono c-center">4</td>
+          <td class="mono">3AM-011<br/><span class="mut-sm">← 2AM-001</span></td>
+          <td class="mono c-center ok-ans">B</td>
+          <td>
+            <div class="proof">5x − 2x + 3 = 3x + 3.</div>
+            <ul class="dist"><li><span class='bad-lbl'>A:</span> <span class='math-ltr'>3x − 3</span> — عدم عكس إشارة −3.</li><li><span class='bad-lbl'>C:</span> <span class='math-ltr'>7x − 3</span> — إهمال إشارة الطرح.</li><li><span class='bad-lbl'>D:</span> <span class='math-ltr'>6x</span> — دمج حدود غير متشابهة.</li></ul>
+          </td>
+        </tr>
+        <tr>
+          <td class="mono c-center">5</td>
+          <td class="mono">3AM-014<br/><span class="mut-sm">← 2AM-017</span></td>
+          <td class="mono c-center ok-ans">C</td>
+          <td>
+            <div class="proof">V = (30 × 6) ÷ 3 = 60 cm³.</div>
+            <ul class="dist"><li><span class='bad-lbl'>A:</span> <span class='math-ltr'>180 cm³</span> — نسيان القسمة على 3.</li><li><span class='bad-lbl'>B:</span> <span class='math-ltr'>90 cm³</span> — القسمة على 2.</li><li><span class='bad-lbl'>D:</span> <span class='math-ltr'>36 cm³</span> — جمع B و h.</li></ul>
+          </td>
+        </tr>
+        <tr>
+          <td class="mono c-center">6</td>
+          <td class="mono">3AM-015<br/><span class="mut-sm">← 2AM-014</span></td>
+          <td class="mono c-center ok-ans">B</td>
+          <td>
+            <div class="proof">1 h 30 min = 1,5 h ⟹ v = 120 ÷ 1,5 = 80 km/h.</div>
+            <ul class="dist"><li><span class='bad-lbl'>A:</span> <span class='math-ltr'>≈ 92,3 km/h</span> — تحويل 1h 30min إلى 1,3h.</li><li><span class='bad-lbl'>C:</span> <span class='math-ltr'>180 km/h</span> — ضرب d × t بدل القسمة.</li><li><span class='bad-lbl'>D:</span> <span class='math-ltr'>60 km/h</span> — تقريب إلى ساعتين.</li></ul>
+          </td>
+        </tr>
+        </tbody>
+      </table>
+
+      <footer class="foot">
+        <span class="mono">QED · KEY</span>
+        <span>السنة الثالثة متوسط (3AM)</span>
+      </footer>
+    </section>
+    <section class="sheet teacher-sheet" data-grade="4AM">
+      <header class="head">
+        <div class="head-line">
+          <span>مفتاح التشخيص — السنة الرابعة متوسط (BEM)</span>
+          <span class="mono">4AM · TEACHER KEY</span>
+        </div>
+        <p class="note-line">قرينة خطأ أولية وليست حكماً نهائياً؛ يُؤكَّد بمسبار إضافي قبل المعالجة.</p>
+      </header>
+
+      <table class="tbl">
+        <thead>
+          <tr>
+            <th style="width:36px">س</th>
+            <th style="width:96px">المهارة</th>
+            <th style="width:48px">الحل</th>
+            <th>البرهان ومشتّتات الفرضيات (A, B, C, D)</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+        <tr>
+          <td class="mono c-center">1</td>
+          <td class="mono">4AM-002<br/><span class="mut-sm">← 3AM-007</span></td>
+          <td class="mono c-center ok-ans">B</td>
+          <td>
+            <div class="proof">x = √49 = 7 أو x = −√49 = −7.</div>
+            <ul class="dist"><li><span class='bad-lbl'>A:</span> <span class='math-ltr'>x = 7</span> فقط — إغفال الحل السالب −7.</li><li><span class='bad-lbl'>C:</span> <span class='math-ltr'>x = 24,5</span> — قسمة 49 على 2.</li><li><span class='bad-lbl'>D:</span> لا حلول — الخلط مع x² = −49.</li></ul>
+          </td>
+        </tr>
+        <tr>
+          <td class="mono c-center">2</td>
+          <td class="mono">4AM-003<br/><span class="mut-sm">← 4AM-002</span></td>
+          <td class="mono c-center ok-ans">A</td>
+          <td>
+            <div class="proof">5√3 − 4√3 + 3√3 = 4√3.</div>
+            <ul class="dist"><li><span class='bad-lbl'>B:</span> <span class='math-ltr'>0</span> — 2√12 كـ 8√3.</li><li><span class='bad-lbl'>C:</span> <span class='math-ltr'>√90</span> — جمع وطرح ما تحت الجذور.</li><li><span class='bad-lbl'>D:</span> <span class='math-ltr'>6√3</span> — نسيان × 2 في 2√12.</li></ul>
+          </td>
+        </tr>
+        <tr>
+          <td class="mono c-center">3</td>
+          <td class="mono">4AM-005<br/><span class="mut-sm">← 3AM-010</span></td>
+          <td class="mono c-center ok-ans">C</td>
+          <td>
+            <div class="proof">sin²α = 1 − 0,36 = 0,64 ⟹ sin α = 0,8.</div>
+            <ul class="dist"><li><span class='bad-lbl'>A:</span> <span class='math-ltr'>0,4</span> — sin α + cos α = 1.</li><li><span class='bad-lbl'>B:</span> <span class='math-ltr'>0,64</span> — نسيان الجذر التربيعي.</li><li><span class='bad-lbl'>D:</span> <span class='math-ltr'>0,36</span> — إعطاء cos²α.</li></ul>
+          </td>
+        </tr>
+        <tr>
+          <td class="mono c-center">4</td>
+          <td class="mono">4AM-007<br/><span class="mut-sm">← 3AM-012</span></td>
+          <td class="mono c-center ok-ans">B</td>
+          <td>
+            <div class="proof">−3x ≤ 6 ⟹ x ≥ −2.</div>
+            <ul class="dist"><li><span class='bad-lbl'>A:</span> <span class='math-ltr'>x ≤ -2</span> — عدم عكس الرمز عند ÷ (−3).</li><li><span class='bad-lbl'>C:</span> <span class='math-ltr'>x ≥ 2</span> — إسقاط الإشارة السالبة.</li><li><span class='bad-lbl'>D:</span> <span class='math-ltr'>x ≤ -16/3</span> — جمع 11 + 5 بدل الطرح.</li></ul>
+          </td>
+        </tr>
+        <tr>
+          <td class="mono c-center">5</td>
+          <td class="mono">4AM-012<br/><span class="mut-sm">← 4AM-011</span></td>
+          <td class="mono c-center ok-ans">B</td>
+          <td>
+            <div class="proof">3x + 2 = 17 ⟹ 3x = 15 ⟹ x = 5.</div>
+            <ul class="dist"><li><span class='bad-lbl'>A:</span> <span class='math-ltr'>53</span> — حساب g(17) بدل السابقة.</li><li><span class='bad-lbl'>C:</span> <span class='math-ltr'>19/3</span> — جمع 17 + 2.</li><li><span class='bad-lbl'>D:</span> <span class='math-ltr'>15</span> — نسيان القسمة على 3.</li></ul>
+          </td>
+        </tr>
+        <tr>
+          <td class="mono c-center">6</td>
+          <td class="mono">4AM-014<br/><span class="mut-sm">← 3AM-014</span></td>
+          <td class="mono c-center ok-ans">C</td>
+          <td>
+            <div class="proof">V' = 80 × (1/2)³ = 10 cm³.</div>
+            <ul class="dist"><li><span class='bad-lbl'>A:</span> <span class='math-ltr'>40 cm³</span> — الضرب في k.</li><li><span class='bad-lbl'>B:</span> <span class='math-ltr'>20 cm³</span> — الضرب في k².</li><li><span class='bad-lbl'>D:</span> <span class='math-ltr'>640 cm³</span> — الضرب في 2³.</li></ul>
+          </td>
+        </tr>
+        </tbody>
+      </table>
+
+      <footer class="foot">
+        <span class="mono">QED · KEY</span>
+        <span>السنة الرابعة متوسط (BEM) (4AM)</span>
+      </footer>
+    </section>
+  </main>
+
+  <script>
+    let gVal = 'ALL', mVal = 'student';
+    function update() {
+      document.querySelectorAll('.sheet').forEach(s => {
+        const gOk = gVal === 'ALL' || s.dataset.grade === gVal;
+        const isS = s.classList.contains('student-sheet');
+        const mOk = mVal === 'both' || (mVal === 'student' && isS) || (mVal === 'teacher' && !isS);
+        s.classList.toggle('hide', !(gOk && mOk));
+      });
+    }
+    document.querySelectorAll('#gBar .btn').forEach(b => b.onclick = () => {
+      gVal = b.dataset.g;
+      document.querySelectorAll('#gBar .btn').forEach(x => x.classList.toggle('on', x === b));
+      update();
+    });
+    document.querySelectorAll('#mBar .btn[data-m]').forEach(b => b.onclick = () => {
+      mVal = b.dataset.m;
+      document.querySelectorAll('#mBar .btn[data-m]').forEach(x => x.classList.toggle('on', x === b));
+      update();
+    });
+    document.getElementById('pBtn').onclick = () => window.print();
+    update();
+  </script>
+</body>
+</html>

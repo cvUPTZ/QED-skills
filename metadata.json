@@ -1,0 +1,6 @@
+{
+  "name": "QED — استوديو الرياضيات",
+  "description": "منصة تعليمية شاملة لمناهج الرياضيات الجزائرية (1AP إلى 3AS BAC): خريطة 284 مهارة، تخطيط المسار التعلّمي، مولّد الامتحانات الرسمية A4، التشخيص والتحكيم البيداغوجي، وبوابة الاعتماد.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

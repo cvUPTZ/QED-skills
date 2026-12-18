@@ -1,0 +1,361 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --paper: #FAF8F3;
+    --surface: #FFFFFF;
+    --surface-muted: #F3F0E8;
+    --ink: #17161B;
+    --txt: #17161B;
+    --mut: #64606E;
+    --mute: #64606E;
+    --bd: #E2DDD2;
+    --hl: #EFEAE0;
+    --hl2: #D8D2C5;
+    --accent: #6C22A6;
+    --red: #B42318;
+    --green: #146C43;
+    --qed-ok: #146C43;
+    --gold: #A16207;
+
+    /* Standardized QED Brand Design System v2.0 Tokens */
+    --qed-canvas: #FAF8F3;
+    --qed-surface: #FFFFFF;
+    --qed-surface-muted: #F3F0E8;
+    --qed-ink: #17161B;
+    --qed-ink-muted: #64606E;
+    --qed-border: #E2DDD2;
+    --qed-accent: #6C22A6;
+    --qed-accent-strong: #531882;
+    --qed-verb-calc: #1B8A8F;
+    --qed-verb-write: #9A6B0A;
+    --qed-success: #146C43;
+    --qed-warning: #A16207;
+    --qed-danger: #B42318;
+    --qed-info: #1D4ED8;
+    --qed-radius-sm: 4px;
+    --qed-radius-md: 6px;
+    --qed-radius-lg: 8px;
+    --qed-dur-fast: 120ms;
+    --qed-dur-base: 180ms;
+    --qed-dur-slow: 260ms;
+    --qed-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .dark {
+    --paper: #0A0E1A;
+    --surface: #111624;
+    --surface-muted: #171D2E;
+    --ink: #E6E9F0;
+    --txt: #F3F4F6;
+    --mut: #94A3B8;
+    --mute: #94A3B8;
+    --bd: #242C40;
+    --hl: #1A2133;
+    --hl2: #2D374E;
+    --accent: #B779FF;
+    --red: #F87171;
+    --green: #34D399;
+    --qed-ok: #34D399;
+    --gold: #FBBF24;
+
+    /* Standardized QED Brand Design System v2.0 Dark Tokens */
+    --qed-canvas: #0A0E1A;
+    --qed-surface: #111624;
+    --qed-surface-muted: #171D2E;
+    --qed-ink: #F3F4F6;
+    --qed-ink-muted: #94A3B8;
+    --qed-border: #242C40;
+    --qed-accent: #B779FF;
+    --qed-accent-strong: #CDA0FF;
+    --qed-verb-calc: #38BDF8;
+    --qed-verb-write: #FBBF24;
+    --qed-success: #34D399;
+    --qed-warning: #FBBF24;
+    --qed-danger: #F87171;
+    --qed-info: #60A5FA;
+  }
+
+  html {
+    font-family: 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  h1,
+  h2 {
+    text-wrap: balance;
+  }
+
+  :where(button, a, input, select, textarea, summary):focus-visible {
+    outline: 2px solid var(--qed-accent);
+    outline-offset: 2px;
+  }
+}
+
+.font-mono-math {
+  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.font-calligraphy {
+  font-family: 'Aref Ruqaa', serif;
+}
+
+.math-ltr,
+.qm {
+  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0;
+  font-weight: 600;
+  font-size: 0.94em;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.qm sup,
+.qm sub {
+  font-size: 0.72em;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+  font-weight: 700;
+}
+.qm sup {
+  top: -0.46em;
+}
+.qm sub {
+  bottom: -0.24em;
+}
+
+/* Inline stacked fraction (25/4, -20/5, a/b) */
+.qm .qfrac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  line-height: 1.05;
+  font-size: 0.82em;
+  margin: 0 2px;
+  transform: translateY(-0.08em);
+}
+.qm .qfrac .qnum {
+  padding: 0 3px 1px;
+  border-bottom: 1.3px solid currentColor;
+}
+.qm .qfrac .qden {
+  padding: 1px 3px 0;
+}
+
+/* Square root with real horizontal vinculum overbar */
+.qm .qsqrt {
+  display: inline-flex;
+  align-items: baseline;
+  margin: 0 1px;
+}
+.qm .qrad {
+  font-family: 'Cambria Math', 'STIX Two Math', 'Times New Roman', serif;
+  font-size: 1.12em;
+  font-weight: 700;
+  line-height: 1;
+  margin-right: -0.5px;
+}
+.qm .qrad-in {
+  border-top: 1.35px solid currentColor;
+  padding: 0.08em 2px 0 2px;
+  line-height: 1.15;
+}
+
+/* Vector over-arrow (→AB) */
+.qm .qvec {
+  position: relative;
+  display: inline-block;
+  padding-top: 0.14em;
+}
+.qm .qvec::before {
+  content: '→';
+  position: absolute;
+  top: -0.56em;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.72em;
+  line-height: 1;
+}
+
+/* Blackboard-bold number sets */
+.qm .qset {
+  font-family: 'Cambria Math', 'STIX Two Math', 'Segoe UI Symbol', serif;
+  font-weight: 700;
+  font-size: 1.06em;
+}
+
+.ltr-iso {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+}
+
+/* 3-Act Mathematical Explainer SVG Animations */
+@keyframes qed-draw {
+  from {
+    stroke-dashoffset: 620;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes qed-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.72);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes qed-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes qed-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+
+.qed-vis-stage svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.qed-vis-stage .vdraw {
+  stroke-dasharray: 620;
+  stroke-dashoffset: 620;
+  animation: qed-draw 0.85s ease forwards;
+}
+.qed-vis-stage .vdraw2 {
+  stroke-dasharray: 620;
+  stroke-dashoffset: 620;
+  animation: qed-draw 0.95s 0.22s ease forwards;
+}
+.qed-vis-stage .vbeam {
+  stroke-dasharray: 620;
+  stroke-dashoffset: 620;
+  animation: qed-draw 0.75s 0.1s ease forwards;
+}
+.qed-vis-stage .vpop {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: qed-pop 0.38s ease forwards;
+}
+.qed-vis-stage .vfade {
+  opacity: 0;
+  animation: qed-fade 0.55s 0.18s ease forwards;
+}
+.qed-vis-stage .vbar {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  opacity: 0;
+  animation: qed-pop 0.42s ease forwards;
+}
+.qed-vis-stage .vpulse {
+  animation: qed-pulse 2.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qed-vis-stage .vdraw,
+  .qed-vis-stage .vdraw2,
+  .qed-vis-stage .vbeam,
+  .qed-vis-stage .vpop,
+  .qed-vis-stage .vfade,
+  .qed-vis-stage .vbar,
+  .qed-vis-stage .vpulse {
+    animation: none !important;
+    opacity: 1 !important;
+    stroke-dashoffset: 0 !important;
+  }
+}
+
+/* Styling embedded domain SVGs cleanly across light and dark modes */
+.qed-embedded-svg svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.qed-embedded-svg svg text {
+  fill: var(--txt);
+  font-family: 'IBM Plex Sans Arabic', 'IBM Plex Mono', sans-serif;
+}
+
+/* Always crisp white physical A4 paper even in dark mode */
+.qed-paper-sheet {
+  background-color: #FFFFFF;
+  color: #111111;
+}
+.qed-paper-sheet .qed-qcm-svg svg [stroke="#111111"] {
+  stroke: #111111;
+}
+.qed-paper-sheet .qed-qcm-svg svg [fill="#111111"] {
+  fill: #111111;
+}
+.qed-paper-sheet .qed-qcm-svg svg [fill="#555555"] {
+  fill: #555555;
+}
+
+/* A4 Print styling */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+
+  html,
+  body {
+    background: #FFFFFF !important;
+    color: #111111 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-full {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: #FFFFFF !important;
+    color: #111111 !important;
+  }
+
+  .print-break-avoid {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-page-break {
+    break-after: page;
+    page-break-after: always;
+  }
+}

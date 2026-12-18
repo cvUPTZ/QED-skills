@@ -1,0 +1,755 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>مراجعة واعتماد التمارين — QED</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <script src="/visuals/math_render.js"></script>
+  <link rel="stylesheet" href="/visuals/qed_studio.css">
+  <style>
+    :root {
+      --bg: #FAF8F3;
+      --surface: #FFFFFF;
+      --subtle: #F3EFE6;
+      --ink: #16181D;
+      --mut: #5E6472;
+      --line: #E4DFD4;
+      --line-strong: #CFC8B8;
+      --accent: #6C22A6;
+      --accent-soft: rgba(108, 34, 166, 0.08);
+      --ok: #146C43;
+      --ok-soft: rgba(20, 108, 67, 0.09);
+      --err: #B42318;
+      --err-soft: rgba(180, 35, 24, 0.08);
+      --warn: #9A5B13;
+      --warn-soft: rgba(154, 91, 19, 0.09);
+    }
+    [data-theme="dark"] {
+      --bg: #111318;
+      --surface: #181B22;
+      --subtle: #1F232C;
+      --ink: #F3F1EC;
+      --mut: #9AA1B2;
+      --line: #2A2F3A;
+      --line-strong: #3B4252;
+      --accent: #C084FC;
+      --accent-soft: rgba(192, 132, 252, 0.12);
+      --ok: #4ADE80;
+      --ok-soft: rgba(74, 222, 128, 0.12);
+      --err: #F87171;
+      --err-soft: rgba(248, 113, 113, 0.12);
+      --warn: #FBBF24;
+      --warn-soft: rgba(251, 191, 36, 0.12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      font-size: 14px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Clean 52px Editorial Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      height: 52px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .brand-mark {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: 0.08em;
+      direction: ltr;
+    }
+    .brand-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      background: var(--err);
+      margin-inline-start: 2px;
+      vertical-align: middle;
+    }
+    .brand-sub {
+      font-size: 13px;
+      color: var(--mut);
+      font-weight: 600;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      height: 100%;
+    }
+    .nav a {
+      height: 100%;
+      display: inline-flex;
+      align-items: center;
+      padding: 0 12px;
+      text-decoration: none;
+      color: var(--mut);
+      font-size: 13.5px;
+      font-weight: 600;
+      border-bottom: 2px solid transparent;
+      transition: color .15s, border-color .15s;
+    }
+    .nav a:hover { color: var(--ink); }
+    .nav a.active {
+      color: var(--ink);
+      border-bottom-color: var(--accent);
+      font-weight: 700;
+    }
+    .ghost-btn {
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--mut);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .ghost-btn:hover { color: var(--ink); border-color: var(--line-strong); }
+
+    /* Quiet 1-line Summary Strip (No KPI Card Bloat) */
+    .summary-strip {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--mut);
+    }
+    .summary-nums {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      align-items: center;
+    }
+    .summary-nums b { color: var(--ink); font-weight: 800; }
+    .summary-nums .ok b { color: var(--ok); }
+    .summary-nums .err b { color: var(--err); }
+
+    /* Main 2-Column Editorial Workspace */
+    .workspace {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 20px 24px 48px;
+      display: grid;
+      grid-template-columns: 330px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    @media (max-width: 920px) {
+      .workspace { grid-template-columns: 1fr; }
+      .nav { display: none; }
+    }
+
+    /* Queue Column */
+    .queue-col {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .queue-filters {
+      padding: 12px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .queue-filters input {
+      grid-column: 1 / -1;
+    }
+    select, input[type="text"], textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--ink);
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 7px 10px;
+      height: 36px;
+      outline: none;
+    }
+    textarea { height: auto; min-height: 82px; }
+    select:focus, input[type="text"]:focus, textarea:focus {
+      border-color: var(--ink);
+    }
+    .queue-list {
+      max-height: calc(100vh - 230px);
+      overflow-y: auto;
+    }
+    .q-item {
+      width: 100%;
+      text-align: right;
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid var(--line);
+      padding: 12px 14px;
+      cursor: pointer;
+      display: block;
+      font-family: inherit;
+      transition: background .12s;
+    }
+    .q-item:last-child { border-bottom: 0; }
+    .q-item:hover { background: var(--subtle); }
+    .q-item.active {
+      background: var(--subtle);
+      border-right: 2px solid var(--accent);
+      padding-right: 12px;
+    }
+    .q-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .q-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .q-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: var(--mut);
+      font-weight: 600;
+    }
+    .q-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--mut);
+      flex: none;
+    }
+    .q-dot.b-draft { background: var(--warn); }
+    .q-dot.b-checked { background: var(--ink); }
+    .q-dot.b-published { background: var(--ok); }
+    .q-dot.b-rejected { background: var(--err); }
+    .q-snip {
+      font-size: 12.5px;
+      color: var(--mut);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* Flat Bordered Header Status Tag (used ONLY in active header) */
+    .badge {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 4px;
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+      background: transparent;
+      white-space: nowrap;
+    }
+    .b-draft { border-color: var(--warn); color: var(--warn); }
+    .b-checked { border-color: var(--ink); color: var(--ink); }
+    .b-published { border-color: var(--ok); color: var(--ok); }
+    .b-rejected { border-color: var(--err); color: var(--err); }
+
+    /* Flattened Editorial Review Sheet (No Nested Box-in-Box) */
+    .sheet {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 26px 30px;
+    }
+    .sheet-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+    .sheet-head h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.4;
+    }
+    .sheet-meta {
+      margin-top: 4px;
+      font-size: 12.5px;
+      color: var(--mut);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .section-lbl {
+      margin: 22px 0 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--mut);
+      letter-spacing: 0.01em;
+    }
+    .prompt-paper {
+      padding: 4px 0 18px;
+      border-bottom: 1px solid var(--line);
+      font-size: 15.5px;
+      line-height: 1.9;
+      white-space: pre-wrap;
+      color: var(--ink);
+    }
+    .step-list {
+      list-style: none;
+      margin: 0;
+      padding: 0 0 14px;
+      border-bottom: 1px solid var(--line);
+    }
+    .step-list li {
+      padding: 8px 0;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      gap: 12px;
+      align-items: baseline;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+    .step-list li:last-child { border-bottom: 0; }
+    .step-num {
+      flex: none;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .checks {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 18px;
+      padding: 6px 0 16px;
+      border-bottom: 1px solid var(--line);
+    }
+    @media (max-width: 600px) { .checks { grid-template-columns: 1fr; } }
+    .checks label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .checks input { accent-color: var(--accent); width: 15px; height: 15px; }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    @media (max-width: 600px) { .form-row { grid-template-columns: 1fr; } }
+
+    .actions {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .btn {
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 6px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--subtle); }
+    .btn-primary {
+      background: var(--ok);
+      border-color: var(--ok);
+      color: #fff;
+    }
+    .btn-primary:hover { opacity: 0.92; background: var(--ok); }
+    .btn-accent {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .btn-accent:hover { opacity: 0.92; background: var(--accent); }
+    .btn-danger {
+      color: var(--err);
+      border-color: var(--err);
+      margin-right: auto;
+    }
+    .btn-danger:hover { background: var(--err-soft); }
+
+    .msg {
+      margin-top: 12px;
+      padding: 9px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      display: none;
+    }
+    .msg.on { display: block; }
+    .msg.ok { background: var(--ok-soft); color: var(--ok); }
+    .msg.err { background: var(--err-soft); color: var(--err); }
+
+    details.audit {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+    details.audit summary {
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--mut);
+    }
+    .audit-list {
+      margin-top: 10px;
+      font-size: 12.5px;
+      color: var(--mut);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .empty {
+      padding: 40px 20px;
+      text-align: center;
+      color: var(--mut);
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">
+      <span class="brand-mark">QED<span class="brand-dot"></span></span>
+      <span class="brand-sub">مراجعة التمارين واعتمادها</span>
+    </a>
+    <nav class="nav" aria-label="التنقل الرئيسي">
+      <a href="/">الخريطة الوطنية</a>
+      <a href="/path">المسار التعلّمي</a>
+      <a href="/exam">مولّد الامتحانات</a>
+      <a href="/cards">البطاقات</a>
+      <a href="/qa" class="active">المراجعة والاعتماد</a>
+    </nav>
+    <button type="button" class="ghost-btn" id="themeBtn">مظهر ليلي</button>
+  </header>
+
+  <div class="summary-strip" id="summaryStrip">
+    <div class="summary-nums" id="summaryNums">جارٍ تحميل قائمة التمارين...</div>
+    <div id="summaryHint">لا يظهر أي تمرين للتلاميذ قبل التحقق من حله واعتماده.</div>
+  </div>
+
+  <main class="workspace">
+    <aside class="queue-col" aria-label="قائمة التمارين">
+      <div class="queue-filters">
+        <select id="gradeFilt" aria-label="تصفية حسب المستوى">
+          <option value="ALL">كل المستويات</option>
+        </select>
+        <select id="stateFilt" aria-label="تصفية حسب الحالة">
+          <option value="ALL">كل الحالات</option>
+          <option value="draft">مسودة</option>
+          <option value="mathematically-checked">مدقّق رياضياً</option>
+          <option value="teacher-reviewed">مُراجَع من الأستاذ</option>
+          <option value="published">منشور للتلاميذ</option>
+          <option value="rejected">مرفوض</option>
+        </select>
+        <input type="text" id="searchInp" placeholder="ابحث في نص التمرين...">
+      </div>
+      <div class="queue-list" id="queueList"></div>
+    </aside>
+
+    <section class="sheet" id="reviewSheet" aria-live="polite">
+      <div class="empty">اختر تمريناً من القائمة لمراجعته واعتماد حله النموذجي.</div>
+    </section>
+  </main>
+
+  <script>
+    const GRADE_AR = {
+      '1AP':'السنة الأولى ابتدائي','2AP':'السنة الثانية ابتدائي','3AP':'السنة الثالثة ابتدائي',
+      '4AP':'السنة الرابعة ابتدائي','5AP':'السنة الخامسة ابتدائي',
+      '1AM':'السنة الأولى متوسط','2AM':'السنة الثانية متوسط','3AM':'السنة الثالثة متوسط',
+      '4AM':'السنة الرابعة متوسط','1AS':'السنة الأولى ثانوي','2AS':'السنة الثانية ثانوي',
+      '3AS':'السنة الثالثة ثانوي'
+    };
+    const STATE_AR = {
+      'draft': ['مسودة', 'b-draft'],
+      'mathematically-checked': ['مدقّق رياضياً', 'b-checked'],
+      'mapping-reviewed': ['مربوط بالمنهاج', 'b-checked'],
+      'teacher-reviewed': ['مُراجَع من الأستاذ', 'b-checked'],
+      'approved': ['معتمد للنشر', 'b-published'],
+      'published': ['منشور للتلاميذ', 'b-published'],
+      'rejected': ['مرفوض', 'b-rejected'],
+      'retired': ['مؤرشف', 'b-rejected']
+    };
+    const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+    const mf = s => (window.QED_MATH ? window.QED_MATH.fmt(s) : esc(s));
+
+    let QUEUE = [];
+    let SELECTED_ID = null;
+
+    function humanTitle(item, idx) {
+      const firstLine = String(item.prompt || '').split('\n')[0].trim();
+      const short = firstLine.length > 42 ? firstLine.slice(0, 42) + '…' : firstLine;
+      return short || `تمرين رقم ${idx + 1}`;
+    }
+
+    function cleanExpected(val) {
+      const s = String(val || '').trim();
+      if (!s || /^PENDING_/i.test(s) || /^TODO/i.test(s)) return '';
+      return s;
+    }
+
+    function statusDot(code) {
+      const [label, cls] = STATE_AR[code] || ['مسودة', 'b-draft'];
+      return `<span class="q-status"><span class="q-dot ${cls}"></span>${label}</span>`;
+    }
+
+    function stateBadge(code) {
+      const [label, cls] = STATE_AR[code] || ['مسودة', 'b-draft'];
+      return `<span class="badge ${cls}">${label}</span>`;
+    }
+
+    function applyTheme(t) {
+      document.documentElement.setAttribute('data-theme', t);
+      localStorage.setItem('qed_uni_theme', t);
+      document.getElementById('themeBtn').textContent = t === 'dark' ? 'مظهر نهاري' : 'مظهر ليلي';
+    }
+
+    async function loadQueue() {
+      const g = document.getElementById('gradeFilt').value || 'ALL';
+      const st = document.getElementById('stateFilt').value || 'ALL';
+      const res = await fetch(`/api/qa/queue?grade=${encodeURIComponent(g)}&state=${encodeURIComponent(st)}&source=ALL`);
+      const data = await res.json();
+      QUEUE = data.items || [];
+
+      // Populate grades once
+      const gSel = document.getElementById('gradeFilt');
+      if (gSel.options.length <= 1 && Array.isArray(data.grades)) {
+        data.grades.forEach(gr => {
+          const o = document.createElement('option');
+          o.value = gr;
+          o.textContent = GRADE_AR[gr] || gr;
+          gSel.appendChild(o);
+        });
+      }
+
+      const sc = data.state_counts || {};
+      const checked = (sc['mathematically-checked'] || 0) + (sc['teacher-reviewed'] || 0) + (sc['approved'] || 0);
+      const rejected = (sc['rejected'] || 0) + (sc['retired'] || 0);
+      document.getElementById('summaryNums').innerHTML = `
+        <span>الإجمالي: <b>${data.total_all || 0}</b></span>
+        <span>مسودات: <b>${sc.draft || 0}</b></span>
+        <span>قيد التدقيق: <b>${checked}</b></span>
+        <span class="ok">منشور للتلاميذ: <b>${sc.published || 0}</b></span>
+        ${rejected ? `<span class="err">مرفوض: <b>${rejected}</b></span>` : ''}
+      `;
+
+      renderList();
+      if (!SELECTED_ID && QUEUE.length) {
+        selectItem(QUEUE[0].id);
+      } else if (SELECTED_ID) {
+        const still = QUEUE.find(x => x.id === SELECTED_ID);
+        if (still) renderDetail(still);
+        else if (QUEUE.length) selectItem(QUEUE[0].id);
+        else document.getElementById('reviewSheet').innerHTML = '<div class="empty">لا توجد تمارين مطابقة للتصفية الحالية.</div>';
+      }
+    }
+
+    function renderList() {
+      const q = (document.getElementById('searchInp').value || '').trim().toLowerCase();
+      const filtered = QUEUE.filter(it => !q || String(it.prompt || '').toLowerCase().includes(q));
+      const host = document.getElementById('queueList');
+      if (!filtered.length) {
+        host.innerHTML = '<div class="empty">لا توجد تمارين في هذه القائمة.</div>';
+        return;
+      }
+      host.innerHTML = filtered.map((it, i) => `
+        <button type="button" class="q-item ${it.id === SELECTED_ID ? 'active' : ''}" data-id="${esc(it.id)}">
+          <div class="q-top">
+            <span class="q-title">${esc(GRADE_AR[it.grade] || it.grade)} · تمرين ${i + 1}</span>
+            ${statusDot(it.gate)}
+          </div>
+          <div class="q-snip">${mf(it.prompt || '')}</div>
+        </button>
+      `).join('');
+      host.querySelectorAll('.q-item').forEach(b => b.onclick = () => selectItem(b.dataset.id));
+    }
+
+    function selectItem(id) {
+      SELECTED_ID = id;
+      renderList();
+      const it = QUEUE.find(x => x.id === id);
+      if (it) renderDetail(it);
+    }
+
+    function renderDetail(it) {
+      const steps = Array.isArray(it.steps) ? it.steps : [];
+      const savedRev = localStorage.getItem('qed_qa_reviewer') || '';
+      const sheet = document.getElementById('reviewSheet');
+      sheet.innerHTML = `
+        <div class="sheet-head">
+          <div>
+            <h1>${esc(GRADE_AR[it.grade] || it.grade)}</h1>
+            <div class="sheet-meta">
+              ${it.points ? `<span>التنقيط: ${esc(it.points)} نقاط</span>` : ''}
+              ${steps.length ? `<span>· ${steps.length} خطوات للحل</span>` : ''}
+            </div>
+          </div>
+          ${stateBadge(it.gate)}
+        </div>
+
+        <div class="section-lbl">نص التمرين</div>
+        <div class="prompt-paper">${mf(it.prompt || '')}</div>
+
+        ${steps.length ? `
+          <div class="section-lbl">الخطوات المفكّكة</div>
+          <ol class="step-list">
+            ${steps.map((s, idx) => `
+              <li>
+                <span class="step-num">الخطوة ${idx + 1}</span>
+                <span>${mf(s.prompt_ar || s.prompt || '')}</span>
+              </li>
+            `).join('')}
+          </ol>
+        ` : ''}
+
+        <div class="section-lbl">الحل النموذجي المختصر (مطلوب قبل النشر)</div>
+        <textarea id="expEdit" rows="3" placeholder="اكتب الحل النموذجي المختصر والنتيجة النهائية هنا...">${esc(cleanExpected(it.expected))}</textarea>
+
+        <div class="section-lbl">قائمة التحقق قبل الاعتماد</div>
+        <div class="checks">
+          <label><input type="checkbox" id="chkMath" checked> صحة الحسابات والنتائج رياضياً</label>
+          <label><input type="checkbox" id="chkMap" checked> مطابقة التمرين للمستوى والمنهاج</label>
+          <label><input type="checkbox" id="chkRub" checked> وضوح التنقيط وتدرّج الأسئلة</label>
+          <label><input type="checkbox" id="chkLang" checked> سلامة الصياغة العربية والرموز</label>
+        </div>
+
+        <div class="form-row">
+          <input type="text" id="revInp" value="${esc(savedRev)}" placeholder="اسم الأستاذ المراجع">
+          <input type="text" id="notesInp" placeholder="ملاحظة اختيارية حول المراجعة...">
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn btn-accent" data-go="mathematically-checked">اعتماد التدقيق الرياضي</button>
+          <button type="button" class="btn btn-primary" data-go="published">نشر التمرين للتلاميذ</button>
+          <button type="button" class="btn btn-danger" data-go="rejected">رفض التمرين</button>
+        </div>
+
+        <div class="msg" id="qaMsg"></div>
+
+        <details class="audit" id="auditBox">
+          <summary>سجل قرارات المراجعة</summary>
+          <div class="audit-list" id="auditList">جارٍ التحميل...</div>
+        </details>
+      `;
+
+      sheet.querySelectorAll('[data-go]').forEach(b => {
+        b.onclick = () => submitTransition(b.dataset.go);
+      });
+      sheet.querySelector('#auditBox').addEventListener('toggle', e => {
+        if (e.target.open) loadAudit();
+      });
+    }
+
+    async function loadAudit() {
+      const host = document.getElementById('auditList');
+      if (!host) return;
+      const res = await fetch('/api/qa/audit');
+      const data = await res.json();
+      const rows = (data.entries || []).slice(-8).reverse();
+      if (!rows.length) {
+        host.textContent = 'لا توجد قرارات مراجعة مسجّلة بعد.';
+        return;
+      }
+      host.innerHTML = rows.map(r => {
+        const [lbl] = STATE_AR[r.to_state] || [r.to_state];
+        return `<div>• <b>${esc(r.reviewer || 'أستاذ')}</b> ← ${esc(lbl)}${r.notes ? ` — ${esc(r.notes)}` : ''}</div>`;
+      }).join('');
+    }
+
+    async function submitTransition(targetState) {
+      if (!SELECTED_ID) return;
+      const revEl = document.getElementById('revInp');
+      const reviewer = (revEl ? revEl.value.trim() : '') || 'أستاذ مراجع';
+      localStorage.setItem('qed_qa_reviewer', reviewer);
+      const payload = {
+        item_id: SELECTED_ID,
+        to_state: targetState,
+        reviewer,
+        notes: (document.getElementById('notesInp')?.value || '').trim(),
+        verified_expected: (document.getElementById('expEdit')?.value || '').trim(),
+        checklist: {
+          math_ok: !!document.getElementById('chkMath')?.checked,
+          mapping_ok: !!document.getElementById('chkMap')?.checked,
+          rubric_ok: !!document.getElementById('chkRub')?.checked,
+          language_ok: !!document.getElementById('chkLang')?.checked,
+        }
+      };
+      const res = await fetch('/api/qa/transition', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      const msg = document.getElementById('qaMsg');
+      if (!res.ok) {
+        msg.className = 'msg on err';
+        msg.textContent = data.error || 'تعذّر حفظ القرار. تأكد من كتابة الحل النموذجي قبل النشر.';
+        return;
+      }
+      const [lbl] = STATE_AR[targetState] || [targetState];
+      msg.className = 'msg on ok';
+      msg.textContent = `تم تحديث حالة التمرين إلى «${lbl}» بنجاح.`;
+      await loadQueue();
+    }
+
+    applyTheme(localStorage.getItem('qed_uni_theme') || 'light');
+    document.getElementById('themeBtn').onclick = () =>
+      applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    document.getElementById('gradeFilt').onchange = loadQueue;
+    document.getElementById('stateFilt').onchange = loadQueue;
+    document.getElementById('searchInp').oninput = renderList;
+    loadQueue();
+  </script>
+</body>
+</html>

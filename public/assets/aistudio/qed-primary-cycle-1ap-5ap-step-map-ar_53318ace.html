@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>خريطة خطوات ومهارات الطور الابتدائي (1AP–5AP)</title>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#fdfdf9;--hl:#d9e2f2;--hl2:#b9c9e6;--vl:#e3e9f5;--mar:#e0555b;--ink:#1f3a8a;--txt:#1d2a4d;--mute:#5e6b8c;--red:#d6262f;--green:#12805c;--gold:#b7791f}
+*{box-sizing:border-box}
+body{margin:0;color:var(--txt);background-color:var(--paper);background-image:linear-gradient(var(--hl) 1px,transparent 1px),linear-gradient(var(--hl2) 1px,transparent 1px),linear-gradient(to left,var(--vl) 1px,transparent 1px);background-size:100% 8px,100% 32px,32px 100%;font:400 18px/32px "Noto Naskh Arabic",serif;position:relative}
+body::before{content:"";position:absolute;top:0;bottom:0;right:44px;width:2px;background:var(--mar);opacity:.8}
+main{max-width:880px;margin:0 auto;padding:32px 76px 64px 18px}
+h1{font:700 clamp(28px,5.5vw,42px)/1.4 "Aref Ruqaa",serif;color:var(--ink);margin:0}
+h2{font:700 26px/32px "Aref Ruqaa",serif;color:var(--ink);margin:48px 0 0}
+.pen{font-family:"Aref Ruqaa",serif;color:var(--red);font-weight:700}
+.mute{color:var(--mute);font-size:16px}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.stamp{display:inline-block;border:3px solid var(--red);color:var(--red);font:700 20px/1.2 "Aref Ruqaa",serif;padding:4px 14px;transform:rotate(-3deg);margin-top:10px}
+.meta{display:flex;gap:6px 22px;flex-wrap:wrap;margin-top:18px}
+.meta span b{font:700 22px "Aref Ruqaa",serif;color:var(--ink)}
+.ex{border-top:2px solid var(--hl2);margin-top:26px;padding-top:4px}
+.ex h3{font:700 22px/32px "Aref Ruqaa",serif;margin:0;color:var(--txt)}
+.fig{background:var(--paper);border:2px solid var(--ink);padding:8px;margin:8px 0}
+svg{max-width:100%;height:auto;display:block}
+svg text{fill:var(--txt);font-family:"Noto Naskh Arabic",serif}
+.n{transition:opacity .2s}.dim{opacity:.18}
+.sk{display:grid;grid-template-columns:9em 1fr 2em;gap:10px;align-items:center;width:100%;background:none;border:0;border-bottom:1px dashed var(--hl2);padding:2px 0;color:inherit;font:inherit;cursor:pointer;text-align:right}
+.sk svg{width:100%;transform:scaleX(-1)}.sk[aria-pressed="true"]{background:var(--hl)}
+</style>
+</head>
+<body>
+<main>
+<p class="mute">خريطة ترابط عمودية · 6 ديسمبر 2026 · الطور الابتدائي الكامل (1AP → 5AP)</p>
+<h1>خريطة الخطوات وتدرّج المهارات<br>الطور الابتدائي (10 فروض واختبارات)</h1>
+<span class="stamp">مسودة · 48 تمريناً و 61 خطوة</span>
+<div class="meta"><span><b>5</b> مستويات</span><span><b>10</b> مواضيع</span><span><b>48</b> تمريناً</span><span><b>4</b> أخطاء مفاتيح مرصودة</span></div>
+
+<h2>الميادين والمهارات (انقر لإضاءة تدرّجها عبر السنوات الخمس)</h2>
+<div id="sk" style="margin-top:10px"></div>
+
+<h2>شبكة الخطوات حسب كل مستوى (فرض + اختبار)</h2>
+<p class="mute">السهم يعني «اعتمادية خطوة على سابقتها». اقرأ من اليمين إلى اليسار.</p>
+<div id="ex"></div>
+</main>
+<script>
+const NS="http://www.w3.org/2000/svg";
+const mk=(p,t,a,x)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;p.appendChild(e);return e};
+const D=[
+ {t:"السنة الأولى ابتدائي (1AP — فرض + اختبار)",p:"10 ن",s:[["NUM-COUNT",[]],["NUM-COMP",[1]],["OPS-ADD",[2]],["GEO-SPACE",[]],["MEAS-LEN",[]]],m:"العدّ 0–10 · المقارنة · الجمع البسيط (5+3=8) · فوق/تحت وأمام/وراء"},
+ {t:"السنة الثانية ابتدائي (2AP — تقويم + اختبار)",p:"10 ن",f:1,s:[["NUM-PLACE",[]],["NUM-COMP",[1]],["OPS-ADD",[1]],["OPS-SUB",[3]],["GEO-GRID",[]]],m:"الأعداد إلى 99 · العدّ عشرة عشرة · الجمع والطرح العمودي (79، 32) · نقل على مرصوفة"},
+ {t:"السنة الثالثة ابتدائي (3AP — فرض + اختبار)",p:"10 ن",f:1,s:[["NUM-PLACE",[]],["OPS-ADD",[1]],["OPS-SUB",[2]],["MEAS-CAP",[]],["GEO-GRID",[]],["DATA-CHART",[]]],m:"الأعداد إلى 999 · عدد العشرات · السعات (L/cL) · المرصوفة · مخطط الأعمدة · وضعية مرحلتين"},
+ {t:"السنة الرابعة ابتدائي (4AP — فرض + اختبار)",p:"10 ن",f:1,s:[["NUM-PLACE",[]],["OPS-MUL",[1]],["OPS-ADD",[2]],["OPS-SUB",[3]],["MEAS-MASS",[]],["GEO-PERP",[]],["DATA-CHART",[]]],m:"الأعداد إلى 999999 · الضرب في رقم · الكتل (g/dag/hg/kg) · المنتصف والتعامد · وضعية 3 مراحل"},
+ {t:"السنة الخامسة ابتدائي (5AP — فرض + اختبار)",p:"10 ن",f:1,s:[["NUM-PLACE",[]],["OPS-MUL",[1]],["OPS-DIV",[1]],["OPS-ADD",[2]],["OPS-SUB",[4]],["MEAS-LEN",[]],["GEO-PERP",[]],["DATA-CHART",[]]],m:"الملايين والحصر · الضرب في رقمين والقسمة · التحويلات · المسافة والتعامد · وضعية 4 عمليات"}
+];
+const NAMES={"NUM-COUNT":"العدّ والكميات","NUM-PLACE":"المراتب والحصر","NUM-COMP":"المقارنة والترتيب","OPS-ADD":"الجمع","OPS-SUB":"الطرح","OPS-MUL":"الضرب","OPS-DIV":"القسمة","MEAS-LEN":"الأطوال","MEAS-CAP":"السعات","MEAS-MASS":"الكتل","GEO-SPACE":"الفضاء","GEO-GRID":"المرصوفة","GEO-PERP":"التعامد والتوازي","DATA-CHART":"الجداول والمخططات"};
+const nodes=[],edges=[];
+const root=document.getElementById("ex");
+D.forEach(d=>{
+ const lv=[];d.s.forEach((s,i)=>{lv[i]=s[1].length?Math.max(...s[1].map(j=>lv[j-1]))+1:0});
+ const maxL=Math.max(...lv),rows={},W=106,H=62,nw=78,nh=32;
+ const pos=d.s.map((s,i)=>{const r=rows[lv[i]]=(rows[lv[i]]??-1)+1;return{x:(maxL-lv[i])*W+8,y:r*H+10}});
+ const nr=Math.max(...Object.values(rows))+1,vw=(maxL+1)*W+12,vh=nr*H+8;
+ const hasKid=d.s.map((_,i)=>d.s.some(t=>t[1].includes(i+1)));
+ const wrap=document.createElement("div");wrap.className="ex";
+ wrap.innerHTML='<h3>'+d.t+(d.f?' <span class="pen" style="font-size:16px">⚠ تنبيه جودة</span>':'')+'</h3>';
+ const box=document.createElement("div");box.className="fig";
+ const svg=document.createElementNS(NS,"svg");svg.setAttribute("viewBox","0 0 "+vw+" "+vh);svg.style.width="100%";svg.style.maxWidth=vw*1.35+"px";
+ d.s.forEach((s,i)=>s[1].forEach(j=>{const a=pos[j-1],b=pos[i],x1=a.x,y1=a.y+nh/2,x2=b.x+nw+8,y2=b.y+nh/2,mx=(x1+x2)/2;
+  const g=mk(svg,"g",{class:"n"});mk(g,"path",{d:`M${x1} ${y1}C${mx} ${y1} ${mx} ${y2} ${x2} ${y2}`,fill:"none",stroke:"var(--mute)","stroke-width":2});
+  mk(g,"polygon",{points:`${x2-8},${y2} ${x2},${y2-4.5} ${x2},${y2+4.5}`,fill:"var(--mute)"});edges.push({g,a:d.s[j-1][0],b:s[0]})}));
+ d.s.forEach((s,i)=>{const p=pos[i],c=s[0].startsWith("OPS")?"var(--green)":s[0].startsWith("NUM")?"var(--ink)":"var(--gold)",alone=!s[1].length&&!hasKid[i];
+  const g=mk(svg,"g",{class:"n"});
+  mk(g,"rect",{x:p.x,y:p.y,width:nw,height:nh,rx:7,fill:alone?"none":c,stroke:c,"stroke-width":2.2,"stroke-dasharray":alone?"5 3":"0"});
+  mk(g,"text",{x:p.x+nw/2,y:p.y+21,"text-anchor":"middle","font-size":12.5,"font-weight":600,style:"fill:"+(alone?"var(--txt)":"#fff")},NAMES[s[0]]||s[0]);
+  nodes.push({g,k:s[0]})});
+ box.appendChild(svg);wrap.appendChild(box);
+ const m=document.createElement("div");m.innerHTML='<span class="mute">النطاق: </span>'+d.m;wrap.appendChild(m);root.appendChild(wrap)});
+const cnt={};D.forEach(d=>d.s.forEach(s=>cnt[s[0]]=(cnt[s[0]]||0)+1));
+const maxCnt=Math.max(1,...Object.values(cnt));
+const keys=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]),skb=document.getElementById("sk");let sel=null;
+keys.forEach((k,i)=>{const b=document.createElement("button");b.className="sk";b.setAttribute("aria-pressed","false");
+ const w=250*cnt[k]/maxCnt,c=k.startsWith("OPS")?"var(--green)":k.startsWith("NUM")?"var(--ink)":"var(--gold)";
+ let d="M2 9";for(let x=6;x<=w;x+=6)d+=" L"+x+" "+(9+Math.sin(x/9+i)*1.6);
+ b.innerHTML='<span>'+NAMES[k]+'</span><svg viewBox="0 0 260 18"><path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="5" stroke-linecap="round"/></svg><b class="ltr">'+cnt[k]+'</b>';
+ b.onclick=()=>{sel=sel===k?null:k;[...skb.children].forEach(x=>x.setAttribute("aria-pressed","false"));if(sel)b.setAttribute("aria-pressed","true");
+  nodes.forEach(n=>n.g.classList.toggle("dim",!!sel&&n.k!==sel));edges.forEach(e=>e.g.classList.toggle("dim",!!sel&&!(e.a===sel&&e.b===sel)))};
+ skb.appendChild(b)});
+</script>
+</body>
+</html>

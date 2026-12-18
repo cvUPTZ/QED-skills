@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QED — اللوحة المعمارية للطور الابتدائي (1AP–5AP) — النسخة التربوية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --desk: #e5e3dc;
+      --paper: #f7f6f2;
+      --ink: #141413;
+      --muted: #5c5b57;
+      --rule: #d4d1c7;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--desk);
+      font-family: 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 16px 36px;
+      gap: 14px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .toolbar {
+      width: 100%;
+      max-width: 1600px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: #ffffff;
+      border: 1px solid var(--rule);
+      border-top: 2px solid var(--ink);
+      padding: 10px 18px;
+    }
+
+    .toolbar-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--ink);
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      padding: 3px 9px;
+    }
+
+    .toolbar-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      color: #ffffff;
+      background: var(--ink);
+      border: 1px solid var(--ink);
+      padding: 7px 14px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .btn:hover { background: #2c2c2a; }
+
+    .btn-ghost {
+      background: #ffffff;
+      color: var(--ink);
+      border-color: var(--rule);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--ink);
+      background: var(--paper);
+    }
+
+    .stage {
+      width: 100%;
+      max-width: 1600px;
+      border: 1px solid #c5c1b5;
+      background: var(--paper);
+    }
+
+    .stage svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    @media print {
+      @page {
+        size: landscape;
+        margin: 5mm;
+      }
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .toolbar { display: none; }
+      .stage { border: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="toolbar">
+    <div class="toolbar-meta">
+      <span class="tag">QED // 1AP–5AP · EDITION v3</span>
+      <span class="toolbar-title">اللوحة المعمارية لحزمة الطور الابتدائي (تقرير التحكيم · خريطة الخطوات · دليل المعالجة)</span>
+    </div>
+    <div class="actions">
+      <button class="btn" id="btn-svg" type="button">تحميل SVG</button>
+      <button class="btn btn-ghost" id="btn-png" type="button">تصدير PNG (2x)</button>
+      <button class="btn btn-ghost" id="btn-print" type="button">طباعة / PDF</button>
+    </div>
+  </header>
+
+  <main class="stage">
+    <svg id="qed-clean-v3-svg"
+         xmlns="http://www.w3.org/2000/svg"
+         viewBox="0 0 1600 1040"
+         width="1600"
+         height="1040"
+         role="img"
+         aria-labelledby="clean-title clean-desc"
+         style="direction: ltr;">
+      <title id="clean-title">QED — اللوحة المعمارية للطور الابتدائي (1AP–5AP)</title>
+      <desc id="clean-desc">مخطط معماري متجهي لحزمة الطور الابتدائي يتكوّن من ثلاثة أركان تربوية: تقرير التحكيم، خريطة الخطوات، ودليل المعالجة، مع شريط منهجي سفلي من أربع مراحل.</desc>
+
+      <defs>
+        <!-- Crisp millimeter drafting grid -->
+        <pattern id="draftGrid" width="16" height="16" patternUnits="userSpaceOnUse">
+          <rect width="16" height="16" fill="#ffffff" />
+          <path d="M 16 0 L 0 0 0 16" fill="none" stroke="#eceae3" stroke-width="0.7" />
+        </pattern>
+
+        <!-- Fine architectural hatch for critical 4AP bar -->
+        <pattern id="errHatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <rect width="6" height="6" fill="#fef2f2" />
+          <line x1="0" y1="0" x2="0" y2="6" stroke="#b91c1c" stroke-width="1.2" stroke-opacity="0.35" />
+        </pattern>
+
+        <!-- Sharp technical arrowheads -->
+        <marker id="arrInk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+          <path d="M 1 2 L 8.5 5 L 1 8 z" fill="#141413" />
+        </marker>
+        <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+          <path d="M 1 2 L 8.5 5 L 1 8 z" fill="#1d3557" />
+        </marker>
+      </defs>
+
+      <!-- ================= BASE SHEET ================= -->
+      <rect x="0" y="0" width="1600" height="1040" fill="#f7f6f2" />
+
+      <!-- ================= TOP MASTHEAD ================= -->
+      <rect x="0" y="0" width="1600" height="104" fill="#141413" />
+      <line x1="0" y1="104" x2="1600" y2="104" stroke="#141413" stroke-width="1" />
+
+      <!-- Brand Left -->
+      <text x="36" y="66" font-family="'IBM Plex Mono', monospace" font-size="34" font-weight="700" fill="#ffffff" letter-spacing="3">QED</text>
+      <line x1="126" y1="32" x2="126" y2="74" stroke="#3f3f3c" stroke-width="1" />
+      <text x="144" y="49" font-family="'IBM Plex Mono', monospace" font-size="11.5" font-weight="600" fill="#e5e3dc" letter-spacing="0.8">PRIMARY CYCLE // 1AP–5AP</text>
+      <text x="144" y="69" font-family="'IBM Plex Mono', monospace" font-size="10.5" font-weight="400" fill="#9a9890" letter-spacing="0.4">TERM 1 · 10 ASSESSMENTS · 31 PAGES</text>
+
+      <!-- Center Title -->
+      <text x="800" y="62"
+            direction="rtl" text-anchor="middle"
+            font-family="'IBM Plex Sans Arabic', sans-serif"
+            font-size="26" font-weight="600" fill="#ffffff">تحليل دقيق .. خطة واضحة .. علاج فعّال</text>
+
+      <!-- Right Context Block -->
+      <line x1="1312" y1="32" x2="1312" y2="74" stroke="#3f3f3c" stroke-width="1" />
+      <text x="1564" y="48" direction="rtl" text-anchor="start" font-family="'IBM Plex Sans Arabic', sans-serif" font-size="15" font-weight="700" fill="#ffffff">الطور الابتدائي (1AP–5AP)</text>
+      <text x="1564" y="70" direction="rtl" text-anchor="start" font-family="'IBM Plex Sans Arabic', sans-serif" font-size="11.5" font-weight="400" fill="#a8a69e">من التشخيص الرمزي إلى المعالجة الموجهة</text>
+
+      <!-- =================================================================== -->
+      <!-- COLUMN 1 (RIGHTMOST): 01 / تقرير التحكيم (x=1068, w=496)             -->
+      <!-- =================================================================== -->
+      <g id="col-1-audit">
+        <rect x="1068" y="128" width="496" height="744" fill="#ffffff" stroke="#d4d1c7" stroke-width="1" />
+        <rect x="1068" y="128" width="496" height="4" fill="#1d3557" />
+
+        <!-- Clean Column Header -->
+        <text x="1090" y="156" font-family="'IBM Plex Mono', monospace" font-size="11" font-weight="600" fill="#8a8882">01 / AUDIT</text>
+        <text x="1542" y="162" direction="rtl" text-anchor="start" font-family="'IBM Plex Sans Arabic', sans-serif" font-size="20" font-weight="700" fill="#141413">تقرير التحكيم</text>
+        <text x="1542" y="185" direction="rtl" text-anchor="start" font-family="'IBM Plex Sans Arabic', sans-serif" font-size="12" fill="#5c5b57">التحقق الرمزي لـ 10 فروض واختبارات (31 صفحة)</text>
+        <line x1="1090" y1="199" x2="1542" y2="199" stroke="#e5e3dc" stroke-width="1" />
+
+        <!-- Precision Gauge + 3-Row Status Ledger -->
+        <g transform="translate(1090, 214)">
+          <!-- Thin Architectural Ring (r=50, C=314.16, 85.1%=267.35) -->
+          <g transform="translate(62, 58)">
+            <circle cx="0" cy="0" r="50" fill="none" stroke="#eceae3" stroke-width="6.5" />
+            <circle cx="0" cy="0" r="50" fill="none" stroke="#1d3557" stroke-width="6.5"
+                    stroke-dasharray="267.35 314.16" transform="rotate(-90)" />
+            <text x="0" y="-4" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="22" font-weight="700" fill="#141413">29.8</text>
+            <text x="0" y="14" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="11" font-weight="500" fill="#8a8882">/ 35</text>
+            <text x="0" y="30" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="11" font-weight="600" fill="#166534">85.1%</text>
+          </g>
+
+          <!-- Clean Status Ledger (w=302) -->
+          <g transform="translate(150, 10)" font-family="'IBM Plex Sans Arabic', sans-serif" font-size="12.5">
+            <!-- Row 1 -->
+            <rect x="294" y="10" width="8" height="8" fill="#166534" />
+            <text x="282" y="18" direction="rtl" text-anchor="start" font-weight="600" fill="#141413">مواضيع سليمة / مرجعية</text>
+            <text x="0" y="18" font-family="'IBM Plex Mono', monospace" font-weight="700" fill="#166534">4 / 10</text>
+            <line x1="0" y1="30" x2="302" y2="30" stroke="#eceae3" stroke-width="1" />
+
+            <!-- Row 2 -->
+            <rect x="294" y="42" width="8" height="8" fill="#78716c" />
+            <text x="282" y="50" direction="rtl" text-anchor="start" font-weight="600" fill="#141413">أخطاء طباعية أو تدرّج فصلي</text>
+            <text x="0" y="50" font-family="'IBM Plex Mono', monospace" font-weight="700" fill="#5c5b57">4 / 10</text>
+            <line x1="0" y1="62" x2="302" y2="62" stroke="#eceae3" stroke-width="1" />
+
+            <!-- Row 3 -->
+            <rect x="294" y="74" width="8" height="8" fill="#b91c1c" />
+            <text x="282" y="82" direction="rtl" text-anchor="start" font-weight="600" fill="#141413">أخطاء حسابية حرجة (4AP)</text>
+            <text x="0" y="82" font-family="'IBM Plex Mono', monospace" font-weight="700" fill="#b91c1c">2 / 10</text>
+          </g>
+        </g>
+
+        <!-- Errata Block (w=452) -->
+        <g transform="translate(1090, 344)">
+          <rect x="0" y="0" width="452" height="222" fill="#faf7f5" stroke="#e5e3dc" stroke-width="1" />
+          <rect x="449" y="0" width="3" height="222" fill="#b91c1c" />
+
+          <text x="434" y="24" direction="rtl" text-anchor="start" font-family="'IBM Plex Sans Arabic', sans-serif" font-size="13.5" font-weight="700" fill="#b91c1c">أبرز الأخطاء المكتشفة بالتحقق الرمزي</text>
+          <line x1="16" y1="34" x2="434" y2="34" stroke="#e8dcd9" stroke-width="1" />
+
+          <!-- Item 1 -->
+          <text x="434" y="54" direction="rtl" text-anchor="start" font-family="'IBM Plex Sans Arabic', sans-serif" font-size="12" font-weight="700" fill="#141413">1. اختبار 4AP (ت3): عكس إشارة الترتيب والخلط بين الكتل</text>
+          <text x="16" y="72" direction="ltr" text-anchor="start" font-family="'IBM Plex Mono', monospace" font-size="10.8" fill="#b91c1c">✗ 25000g &lt; 4230g &lt; 5000g &lt; 1500g</text>
+          <text x="16" y="88" direction="ltr" text-anchor="start" font-family="'IBM Plex Mono', monospace" font-size="10.8" fill="#166534">✓ 25000g &gt; 5000g &gt; 4230g &gt; 1500g</text>
+
+          <line x1="16" y1="99" x2="434" y2="99" stroke="#eceae3" stroke-width="1" />
+
+          <!-- Item 2 -->
+          <text x="434" y="118" direction="rtl" text-anchor="start" font-family="'IBM Plex Sans Arabic', sans-serif" font-size="12" font-weight="700" fill="#141413">2. فرض 4AP (ت2): سقوط رقم الآحاد في الحصر</text>
+          <text x="434" y="136" direction="rtl" text-anchor="start" font-family="'IBM Plex Sans Arabic', sans-serif" font-size="11.5" fill="#5c5b57">المعطى 58629 لكن الحصر طُبّق على 5862 فقط (سقوط الرقم 9)</text>
+
+          <line x1="16" y1="147" x2="434" y2="147" stroke="#eceae3" stroke-width="1" />
+
+          <!-- Item 3 -->
+          <text x="434" y="166" direction="rtl" text-anchor="start" font-family="'IBM Plex Sans Arabic', sans-serif" font-size="12" font-weight="700" fill="#141413">3. أخطاء طباعية في مفاتيح التصحيح (2AP / 3AP / 5AP)</text>
+          <text x="16" y="184" direction="ltr" text-anchor="start" font-family="'IBM Plex Mono', monospace" font-size="10.8" fill="#5c5b57">2AP: 27→26  ·  3AP: 416→419  ·  5AP: 5200→59200</text>
+
+          <line x1="16" y1="194" x2="434" y2="194" stroke="#eceae3" stroke-width="1" />
+
+          <!-- Item 4 -->
+          <text x="434" y="212" direction="rtl" text-anchor="start" font-family="'IBM Plex Sans Arabic', sans-serif" font-size="11.8" font-weight="600" fill="#b91c1c">4. غياب سلّم التنقيط الرسمي (10/10) في 8 من أصل 10 مواضيع</text>
+        </g>
+
+        <!-- Clean Sharp-Edged Bar Chart (w=452) -->
+        <g transform="translate(1090, 584)">
+          <text x="452" y="16" direction="rtl" text-anchor="start" font-family="'IBM Plex Sans Arabic', sans-serif" font-size="13" font-weight="700" fill="#141413">توزيع متوسط التقييم حسب المستوى (/35)</text>
+          <line x1="0" y1="26" x2="452" y2="26" stroke="#eceae3" stroke-width="1" />
+
+          <!-- Threshold 30/35 (y=218 - 140*(30/35) = 98) -->
+          <line x1="26" y1="98" x2="444" y2="98" stroke="#b91c1c" stroke-width="0.9" stroke-dasharray="3 3" />
+          <text x="18" y="101" text-anchor="end" font-family="'IBM Plex Mono', monospace" font-size="10" fill="#b91c1c">30</text>
+
+          <!-- Baseline -->
+          <line x1="26" y1="218" x2="444" y2="218" stroke="#141413" stroke-width="1.2" />
+
+          <!-- 5 Bars (w=48, evenly spaced across 44..428) -->
+          <!-- 1AP: 31.3 => h=125, y=93 -->
+          <rect x="374" y="93" width="48" height="125" fill="#1d3557" />
+          <text x="398" y="84" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="11.5" font-weight="700" fill="#141413">31.3</text>
+          <text x="398" y="238" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="11.5" font-weight="600" fill="#141413">1AP</text>
+
+          <!-- 2AP: 31.8 => h=127, y=91 -->
+          <rect x="292" y="91" width="48" height="127" fill="#141413" />
+          <text x="316" y="82" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="11.5" font-weight="700" fill="#141413">31.8</text>
+          <text x="316" y="238" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="11.5" font-weight="600" fill="#141413">2AP</text>
+
+          <!-- 3AP: 30.5 => h=122, y=96 -->
+          <rect x="210" y="96" width="48" height="122" fill="#475569" />
+          <text x="234" y="87" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="11.5" font-weight="700" fill="#141413">30.5</text>
+          <text x="234" y="238" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="11.5" font-weight="600" fill="#141413">3AP</text>
+
+          <!-- 4AP: 27.0 => h=108, y=110 (Crimson Hatch) -->
+          <rect x="128" y="110" width="48" height="108" fill="url(#errHatch)" stroke="#b91c1c" stroke-width="1.25" />
+          <text x="152" y="101" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="11.5" font-weight="700" fill="#b91c1c">27.0</text>
+          <text x="152" y="238" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="11.5" font-weight="700" fill="#b91c1c">4AP</text>
+
+          <!-- 5AP: 28.5 => h=114, y=104 -->
+          <rect x="46" y="104" width="48" height="114" fill="#94a3b8" />
+          <text x="70" y="95" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="11.5" font-weight="700" fill="#5c5b57">28.5</text>
+          <text x="70" y="238" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="11.5" font-weight="600" fill="#141413">5AP</text>
+
+          <text x="452" y="266" direction="rtl" text-anchor="start" font-family="'IBM Plex Sans Arabic', sans-serif" font-size="11" fill="#5c5b57">أعلى نموذج مرجعي: اختبار 2AP (34.5/35) · الخط المتقطّع: عتبة الاعتماد الأكاديمي (30/35)</text>
+        </g>
+      </g>
+
+      <!-- =================================================================== -->
+      <!-- COLUMN 2 (CENTER): 02 / خريطة الخطوات (x=552, w=496)                 -->
+      <!-- =================================================================== -->
+      <g id="col-2-map">
+        <rect x="552" y="128" width="496" height="744" fill="#ffffff" stroke="#d4d1c7" stroke-width="1" />
+        <rect x="552" y="128" width="496" height="4" fill="#166534" />
+
+        <!-- Clean Column Header -->
+        <text x="574" y="156" font-family="'IBM Plex Mono', monospace" font-size="11" font-weight="600" fill="#8a8882">02 / GRAPH</text>
+        <text x="1026" y="162" direction="rtl" text-anchor="start" font-family="'IBM Plex Sans Arabic', sans-serif" font-size="20" font-weight="700" fill="#141413">خريطة الخطوات</text>
+        <text x="1026" y="185" direction="rtl" text-anchor="start" font-family="'IBM Plex Sans Arabic', sans-serif" font-size="12" fill="#5c5b57">تدرّج مهارات الطور الابتدائي وترابطها عبر السنوات الخمس</text>
+        <line x1="574" y1="199" x2="1026" y2="199" stroke="#e5e3dc" stroke-width="1" />
+
+        <!-- Precision Drafting Plate (w=452, h=552) -->
+        <rect x="574" y="214" width="452" height="552" fill="url(#draftGrid)" stroke="#d4d1c7" stroke-width="1" />
+
+        <!-- Top-Left Technical Legend -->
+        <g transform="translate(588, 226)">
+          <rect x="0" y="0" width="186" height="68" fill="#f7f6f2" stroke="#d4d1c7" stroke-width="0.9" />
+          <text x="174" y="20" direction="rtl" text-anchor="start" font-family="'IBM Plex Sans Arabic', sans-serif" font-size="11" font-weight="700" fill="#141413">مفتاح الترابط البيداغوجي</text>
+          <line x1="12" y1="28" x2="174" y2="28" stroke="#d4d1c7" stroke-width="0.8" />
+          <polyline points="14,50 14,40 34,40" fill="none" stroke="#1d3557" stroke-width="1.5" marker-end="url(#arrBlue)" />
+          <text x="174" y="45" direction="rtl" text-anchor="start" font-family="'IBM Plex Sans Arabic', sans-serif" font-size="10.5" fill="#5c5b57">متطلب سابق إلزامي</text>
+          <text x="174" y="60" direction="rtl" text-anchor="start" font-family="'IBM Plex Sans Arabic', sans-serif" font-size="10" fill="#8a8882">48 بنداً تشخيصياً موثّقاً</text>
+        </g>
+
+        <!-- Bottom-Right Architectural Note -->
+        <g transform="translate(820, 684)">
+          <rect x="0" y="0" width="192" height="68" fill="#f7f6f2" stroke="#d4d1c7" stroke-width="0.9" />
+          <text x="180" y="21" direction="rtl" text-anchor="start" font-family="'IBM Plex Sans Arabic', sans-serif" font-size="11" font-weight="700" fill="#166534">منطق المسار التشخيصي</text>
+          <line x1="12" y1="29" x2="180" y2="29" stroke="#d4d1c7" stroke-width="0.8" />
+          <text x="180" y="46" direction="rtl" text-anchor="start" font-family="'IBM Plex Sans Arabic', sans-serif" font-size="10.2" fill="#5c5b57">• رجوع عكسي لكشف الفجوة</text>
+          <text x="180" y="61" direction="rtl" text-anchor="start" font-family="'IBM Plex Sans Arabic', sans-serif" font-size="10.2" fill="#5c5b57">• توجيه تلقائي للمستوى المناسب</text>
+        </g>
+
+        <!-- Clean Orthogonal Elbow Connectors -->
+        <g fill="none" stroke="#1d3557" stroke-width="1.6">
+          <polyline points="612,674 612,612 642,612" marker-end="url(#arrBlue)" />
+          <polyline points="670,572 670,510 700,510" marker-end="url(#arrBlue)" />
+          <polyline points="728,470 728,408 758,408" marker-end="url(#arrBlue)" />
+          <polyline points="786,368 786,306 816,306" marker-end="url(#arrBlue)" />
+        </g>
+
+        <!-- 1AP (588, 674, w=192, h=80) -->
+        <g transform="translate(588, 674)">
+          <rect x="0" y="0" width="192" height="80" fill="#ffffff" stroke="#141413" stroke-width="1" />
+          <rect x="0" y="0" width="192" height="23" fill="#f0f2f5" />
+          <line x1="0" y1="23" x2="192" y2="23" stroke="#d4d1c7" stroke-width="1" />
+          <text x="10" y="16" font-family="'IBM Plex Mono', monospace" font-size="11.5" font-weight="700" fill="#1d3557">1AP</text>
+          <text x="182" y="16" direction="rtl" text-anchor="start" font-family="'IBM Plex Sans Arabic', sans-serif" font-size="11" font-weight="700" fill="#141413">السنة الأولى</text>
+          <text x="182" y="44" direction="rtl" text-anchor="start" font-family="'IBM Plex Sans Arabic', sans-serif" font-size="11.5" font-weight="500" fill="#141413">• العدّ وإكمال القريصات (0–10)</text>
+          <text x="182" y="65" direction="rtl" text-anchor="start" font-family="'IBM Plex Sans Arabic', sans-serif" font-size="11.5" font-weight="500" fill="#5c5b57">• الجمع والتموضع الفضائي</text>
+        </g>
+
+        <!-- 2AP (646, 572) -->
+        <g transform="translate(646, 572)">
+          <rect x="0" y="0" width="192" height="80" fill="#ffffff" stroke="#141413" stroke-width="1" />
+          <rect x="0" y="0" width="192" height="23" fill="#f0f2f5" />
+          <line x1="0" y1="23" x2="192" y2="23" stroke="#d4d1c7" stroke-width="1" />
+          <text x="10" y="16" font-family="'IBM Plex Mono', monospace" font-size="11.5" font-weight="700" fill="#1d3557">2AP</text>
+          <text x="182" y="16" direction="rtl" text-anchor="start" font-family="'IBM Plex Sans Arabic', sans-serif" font-size="11" font-weight="700" fill="#141413">السنة الثانية</text>
+          <text x="182" y="44" direction="rtl" text-anchor="start" font-family="'IBM Plex Sans Arabic', sans-serif" font-size="11.5" font-weight="500" fill="#141413">• العشرات والوحدات (0–99)</text>
+          <text x="182" y="65" direction="rtl" text-anchor="start" font-family="'IBM Plex Sans Arabic', sans-serif" font-size="11.5" font-weight="500" fill="#5c5b57">• العموديات والنقل على مرصوفة</text>
+        </g>
+
+        <!-- 3AP (704, 470) -->
+        <g transform="translate(704, 470)">
+          <rect x="0" y="0" width="192" height="80" fill="#ffffff" stroke="#141413" stroke-width="1" />
+          <rect x="0" y="0" width="192" height="23" fill="#f0f2f5" />
+          <line x1="0" y1="23" x2="192" y2="23" stroke="#d4d1c7" stroke-width="1" />
+          <text x="10" y="16" font-family="'IBM Plex Mono', monospace" font-size="11.5" font-weight="700" fill="#1d3557">3AP</text>
+          <text x="182" y="16" direction="rtl" text-anchor="start" font-family="'IBM Plex Sans Arabic', sans-serif" font-size="11" font-weight="700" fill="#141413">السنة الثالثة</text>
+          <text x="182" y="44" direction="rtl" text-anchor="start" font-family="'IBM Plex Sans Arabic', sans-serif" font-size="11.5" font-weight="500" fill="#141413">• تفكيك 3 أرقام ومراتبها</text>
+          <text x="182" y="65" direction="rtl" text-anchor="start" font-family="'IBM Plex Sans Arabic', sans-serif" font-size="11.5" font-weight="500" fill="#5c5b57">• السعات ومخطط الأعمدة</text>
+        </g>
+
+        <!-- 4AP (762, 368 - Crimson Signal) -->
+        <g transform="translate(762, 368)">
+          <rect x="0" y="0" width="192" height="80" fill="#ffffff" stroke="#b91c1c" stroke-width="1.2" />
+          <rect x="0" y="0" width="192" height="23" fill="#fef2f2" />
+          <line x1="0" y1="23" x2="192" y2="23" stroke="#fecaca" stroke-width="1" />
+          <text x="10" y="16" font-family="'IBM Plex Mono', monospace" font-size="11.5" font-weight="700" fill="#b91c1c">4AP</text>
+          <text x="182" y="16" direction="rtl" text-anchor="start" font-family="'IBM Plex Sans Arabic', sans-serif" font-size="11" font-weight="700" fill="#b91c1c">السنة الرابعة</text>
+          <text x="182" y="44" direction="rtl" text-anchor="start" font-family="'IBM Plex Sans Arabic', sans-serif" font-size="11.5" font-weight="500" fill="#141413">• الحصر وتحويل الكتل (g/kg)</text>
+          <text x="182" y="65" direction="rtl" text-anchor="start" font-family="'IBM Plex Sans Arabic', sans-serif" font-size="11.5" font-weight="500" fill="#5c5b57">• المنتصف والتعامد بالكوس</text>
+        </g>
+
+        <!-- 5AP (820, 266 - Solid Ink Capstone) -->
+        <g transform="translate(820, 266)">
+          <rect x="0" y="0" width="192" height="80" fill="#ffffff" stroke="#141413" stroke-width="1.3" />
+          <rect x="0" y="0" width="192" height="23" fill="#141413" />
+          <text x="10" y="16" font-family="'IBM Plex Mono', monospace" font-size="11.5" font-weight="700" fill="#ffffff">5AP</text>
+          <text x="182" y="16" direction="rtl" text-anchor="start" font-family="'IBM Plex Sans Arabic', sans-serif" font-size="11" font-weight="700" fill="#ffffff">السنة الخامسة</text>
+          <text x="182" y="44" direction="rtl" text-anchor="start" font-family="'IBM Plex Sans Arabic', sans-serif" font-size="11.5" font-weight="600" fill="#141413">• الملايين والمسافة العمودية</text>
+          <text x="182" y="65" direction="rtl" text-anchor="start" font-family="'IBM Plex Sans Arabic', sans-serif" font-size="11.5" font-weight="500" fill="#5c5b57">• الوضعيات متعددة العمليات</text>
+        </g>
+
+        <!-- Bottom Progression Axis (w=452) -->
+        <g transform="translate(574, 786)">
+          <line x1="12" y1="26" x2="438" y2="26" stroke="#141413" stroke-width="1.5" marker-end="url(#arrInk)" />
+
+          <circle cx="54" cy="26" r="4.5" fill="#ffffff" stroke="#141413" stroke-width="1.8" />
+          <text x="54" y="13" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10" font-weight="600" fill="#5c5b57">1AP</text>
+          <text x="54" y="46" direction="rtl" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-size="10.5" fill="#5c5b57">تأسيس</text>
+
+          <circle cx="140" cy="26" r="4.5" fill="#ffffff" stroke="#141413" stroke-width="1.8" />
+          <text x="140" y="13" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10" font-weight="600" fill="#5c5b57">2AP</text>
+          <text x="140" y="46" direction="rtl" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-size="10.5" fill="#5c5b57">بناء</text>
+
+          <circle cx="226" cy="26" r="4.5" fill="#ffffff" stroke="#141413" stroke-width="1.8" />
+          <text x="226" y="13" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10" font-weight="600" fill="#5c5b57">3AP</text>
+          <text x="226" y="46" direction="rtl" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-size="10.5" fill="#5c5b57">توسيع</text>
+
+          <circle cx="312" cy="26" r="4.5" fill="#ffffff" stroke="#b91c1c" stroke-width="2" />
+          <text x="312" y="13" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10" font-weight="700" fill="#b91c1c">4AP</text>
+          <text x="312" y="46" direction="rtl" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-size="10.5" fill="#b91c1c">تحليل</text>
+
+          <circle cx="398" cy="26" r="5" fill="#141413" />
+          <text x="398" y="13" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10" font-weight="700" fill="#141413">5AP</text>
+          <text x="398" y="46" direction="rtl" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-size="10.5" font-weight="700" fill="#141413">إتقان</text>
+
+          <text x="226" y="70" direction="rtl" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-size="12.5" font-weight="700" fill="#141413">من الأساسيات إلى الإتقان</text>
+        </g>
+      </g>
+
+      <!-- =================================================================== -->
+      <!-- COLUMN 3 (LEFTMOST): 03 / دليل المعالجة (x=36, w=496)                -->
+      <!-- =================================================================== -->
+      <g id="col-3-remediation">
+        <rect x="36" y="128" width="496" height="744" fill="#ffffff" stroke="#d4d1c7" stroke-width="1" />
+        <rect x="36" y="128" width="496" height="4" fill="#141413" />
+
+        <!-- Clean Column Header -->
+        <text x="58" y="156" font-family="'IBM Plex Mono', monospace" font-size="11" font-weight="600" fill="#8a8882">03 / REMEDIATION</text>
+        <text x="510" y="162" direction="rtl" text-anchor="start" font-family="'IBM Plex Sans Arabic', sans-serif" font-size="20" font-weight="700" fill="#141413">دليل المعالجة</text>
+        <text x="510" y="185" direction="rtl" text-anchor="start" font-family="'IBM Plex Sans Arabic', sans-serif" font-size="12" fill="#5c5b57">10 تصورات خاطئة برسوم السؤال والحل (1AP–5AP)</text>
+        <line x1="58" y1="199" x2="510" y2="199" stroke="#e5e3dc" stroke-width="1" />
+
+        <!-- Module 1: 5AP Geometry Probe + 3-Tier Ladder (w=452) -->
+        <g transform="translate(58, 214)">
+          <text x="452" y="14" direction="rtl" text-anchor="start" font-family="'IBM Plex Sans Arabic', sans-serif" font-size="13" font-weight="700" fill="#141413">تمارين علاجية متدرجة — نموذج 5AP</text>
+
+          <!-- Left Technical Geometry Box (w=256, h=150) -->
+          <rect x="0" y="26" width="256" height="150" fill="url(#draftGrid)" stroke="#d4d1c7" stroke-width="1" />
+          <text x="128" y="43" direction="rtl" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-size="10.5" font-weight="600" fill="#5c5b57">المسافة العمودية بين نقطة ومستقيم (MH)</text>
+
+          <!-- Line (d) -->
+          <line x1="20" y1="146" x2="236" y2="146" stroke="#141413" stroke-width="1.8" />
+          <text x="222" y="163" font-family="'IBM Plex Mono', monospace" font-size="11" font-weight="700" fill="#141413">(d)</text>
+
+          <!-- Slanted Misconception -->
+          <line x1="110" y1="64" x2="182" y2="146" stroke="#b91c1c" stroke-width="1.2" stroke-dasharray="4 3" />
+          <text x="166" y="96" font-family="'IBM Plex Sans Arabic', sans-serif" font-size="10" font-weight="600" fill="#b91c1c">خط مائل ✗</text>
+
+          <!-- Correct Perpendicular MH -->
+          <line x1="110" y1="64" x2="110" y2="146" stroke="#1d3557" stroke-width="2.3" />
+          <polyline points="110,132 124,132 124,146" fill="none" stroke="#141413" stroke-width="1.3" />
+          <circle cx="110" cy="64" r="3.2" fill="#b91c1c" />
+          <circle cx="110" cy="146" r="2.8" fill="#141413" />
+          <text x="94" y="66" font-family="'IBM Plex Mono', monospace" font-size="12" font-weight="700" fill="#b91c1c">M</text>
+          <text x="94" y="163" font-family="'IBM Plex Mono', monospace" font-size="11.5" font-weight="700" fill="#141413">H</text>
+          <text x="64" y="110" font-family="'IBM Plex Mono', monospace" font-size="11.5" font-weight="700" fill="#1d3557">3 cm ✓</text>
+
+          <!-- Right 3-Tier Clean Ladder (w=182) -->
+          <g transform="translate(270, 26)">
+            <rect x="0" y="0" width="182" height="44" fill="#f7f6f2" stroke="#d4d1c7" stroke-width="1" />
+            <text x="12" y="18" font-family="'IBM Plex Mono', monospace" font-size="10.5" font-weight="700" fill="#8a8882">01</text>
+            <text x="170" y="19" direction="rtl" text-anchor="start" font-family="'IBM Plex Sans Arabic', sans-serif" font-size="12.5" font-weight="700" fill="#141413">تمرين أساسي</text>
+            <text x="170" y="36" direction="rtl" text-anchor="start" font-family="'IBM Plex Sans Arabic', sans-serif" font-size="10.2" fill="#5c5b57">إنشاء التعامد بالكوس (5 د)</text>
+
+            <rect x="0" y="53" width="182" height="44" fill="#f7f6f2" stroke="#d4d1c7" stroke-width="1" />
+            <text x="12" y="71" font-family="'IBM Plex Mono', monospace" font-size="10.5" font-weight="700" fill="#8a8882">02</text>
+            <text x="170" y="72" direction="rtl" text-anchor="start" font-family="'IBM Plex Sans Arabic', sans-serif" font-size="12.5" font-weight="700" fill="#141413">تمرين متوسط</text>
+            <text x="170" y="89" direction="rtl" text-anchor="start" font-family="'IBM Plex Sans Arabic', sans-serif" font-size="10.2" fill="#5c5b57">تعيين مسافة معلومة (10 د)</text>
+
+            <rect x="0" y="106" width="182" height="44" fill="#f7f6f2" stroke="#141413" stroke-width="1" />
+            <text x="12" y="124" font-family="'IBM Plex Mono', monospace" font-size="10.5" font-weight="700" fill="#141413">03</text>
+            <text x="170" y="125" direction="rtl" text-anchor="start" font-family="'IBM Plex Sans Arabic', sans-serif" font-size="12.5" font-weight="700" fill="#141413">تمرين متقدم</text>
+            <text x="170" y="142" direction="rtl" text-anchor="start" font-family="'IBM Plex Sans Arabic', sans-serif" font-size="10.2" fill="#5c5b57">وضعية إدماج هندسية (15 د)</text>
+          </g>
+        </g>
+
+        <line x1="58" y1="408" x2="510" y2="408" stroke="#e5e3dc" stroke-width="1" />
+
+        <!-- Module 2: Visual Misconception Explanations (w=452) -->
+        <g transform="translate(58, 424)">
+          <text x="452" y="14" direction="rtl" text-anchor="start" font-family="'IBM Plex Sans Arabic', sans-serif" font-size="13" font-weight="700" fill="#141413">شرح بالرسوم التوضيحية (أخطاء حقيقية من الحزمة)</text>
+
+          <!-- 3AP Place Value Card -->
+          <rect x="0" y="28" width="452" height="114" fill="#ffffff" stroke="#d4d1c7" stroke-width="1" />
+          <text x="438" y="48" direction="rtl" text-anchor="start" font-family="'IBM Plex Sans Arabic', sans-serif" font-size="12" font-weight="700" fill="#1d3557">السنة الثالثة (3AP) · الفرق بين رقم العشرات وعدد العشرات في 967</text>
+
+          <!-- Clean 3-Cell Table with Bracket -->
+          <g transform="translate(20, 60)">
+            <rect x="0" y="0" width="42" height="38" fill="#f0f2f5" stroke="#1d3557" stroke-width="1" />
+            <text x="21" y="26" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="19" font-weight="700" fill="#1d3557">9</text>
+
+            <rect x="46" y="0" width="42" height="38" fill="#f0f2f5" stroke="#1d3557" stroke-width="1" />
+            <text x="67" y="26" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="19" font-weight="700" fill="#1d3557">6</text>
+
+            <rect x="92" y="0" width="42" height="38" fill="#f7f6f2" stroke="#d4d1c7" stroke-width="1" />
+            <text x="113" y="26" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="19" font-weight="600" fill="#8a8882">7</text>
+
+            <!-- Bracket under 9 & 6 -->
+            <path d="M 0 44 V 50 H 88 V 44" fill="none" stroke="#141413" stroke-width="1.2" />
+            <text x="44" y="66" direction="rtl" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-size="11" font-weight="700" fill="#166534">96 عشرة</text>
+            <text x="113" y="66" direction="rtl" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-size="10" fill="#8a8882">آحاد</text>
+          </g>
+
+          <text x="438" y="82" direction="rtl" text-anchor="start" font-family="'IBM Plex Sans Arabic', sans-serif" font-size="12" fill="#141413">• رقم العشرات (خانة واحدة): <tspan font-family="'IBM Plex Mono', monospace" font-weight="700" fill="#b91c1c">6</tspan></text>
+          <text x="438" y="106" direction="rtl" text-anchor="start" font-family="'IBM Plex Sans Arabic', sans-serif" font-size="12" fill="#141413">• عدد العشرات الكلي: <tspan font-family="'IBM Plex Mono', monospace" font-weight="700" fill="#166534">96 عشرة</tspan></text>
+
+          <!-- 4AP Mass Conversion Card -->
+          <rect x="0" y="154" width="452" height="72" fill="#ffffff" stroke="#d4d1c7" stroke-width="1" />
+          <text x="438" y="174" direction="rtl" text-anchor="start" font-family="'IBM Plex Sans Arabic', sans-serif" font-size="12" font-weight="700" fill="#1d3557">السنة الرابعة (4AP) · توحيد الوحدة إلى الغرام (g) قبل الترتيب التنازلي</text>
+          <rect x="18" y="185" width="416" height="30" fill="#f7f6f2" stroke="#166534" stroke-width="1" />
+          <text x="226" y="205" direction="ltr" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="13" font-weight="700" fill="#166534">25 000 g &gt; 5 000 g &gt; 4 230 g &gt; 1 500 g  ✓</text>
+        </g>
+
+        <!-- Module 3: 3-Step Personal Remediation Plan (w=452) -->
+        <g transform="translate(58, 672)">
+          <rect x="0" y="0" width="452" height="178" fill="#f7f6f2" stroke="#d4d1c7" stroke-width="1" />
+          <rect x="449" y="0" width="3" height="178" fill="#166534" />
+
+          <text x="434" y="25" direction="rtl" text-anchor="start" font-family="'IBM Plex Sans Arabic', sans-serif" font-size="14" font-weight="700" fill="#141413">خطة معالجة شخصية موحّدة (3 خطوات)</text>
+          <line x1="16" y1="36" x2="434" y2="36" stroke="#d4d1c7" stroke-width="1" />
+
+          <g font-family="'IBM Plex Sans Arabic', sans-serif" font-size="12.5">
+            <text x="16" y="64" font-family="'IBM Plex Mono', monospace" font-size="11" font-weight="700" fill="#166534">01</text>
+            <text x="434" y="64" direction="rtl" text-anchor="start" font-weight="600" fill="#141413">تشخيص التصور الخاطئ عبر سؤال مسبار ذي ملهيات مقصودة</text>
+            <line x1="16" y1="78" x2="434" y2="78" stroke="#e5e3dc" stroke-width="1" />
+
+            <text x="16" y="106" font-family="'IBM Plex Mono', monospace" font-size="11" font-weight="700" fill="#166534">02</text>
+            <text x="434" y="106" direction="rtl" text-anchor="start" font-weight="600" fill="#141413">معالجة بصرية متدرجة من التوضيح إلى 3 تمارين (أساسي ← متقدم)</text>
+            <line x1="16" y1="120" x2="434" y2="120" stroke="#e5e3dc" stroke-width="1" />
+
+            <text x="16" y="148" font-family="'IBM Plex Mono', monospace" font-size="11" font-weight="700" fill="#166534">03</text>
+            <text x="434" y="148" direction="rtl" text-anchor="start" font-weight="600" fill="#141413">إعادة التقييم للتحقق من تجاوز عتبة الإتقان المستهدفة (85%)</text>
+          </g>
+        </g>
+      </g>
+
+      <!-- =================================================================== -->
+      <!-- BOTTOM 4-STAGE WORKFLOW RIBBON (x=36..1564, 4 equal 364px stages)    -->
+      <!-- =================================================================== -->
+      <g id="bottom-workflow" transform="translate(36, 896)">
+        <!-- Stage 1 (Rightmost) -->
+        <rect x="1164" y="0" width="364" height="106" fill="#ffffff" stroke="#d4d1c7" stroke-width="1" />
+        <rect x="1524" y="0" width="4" height="106" fill="#1d3557" />
+        <text x="1182" y="28" font-family="'IBM Plex Mono', monospace" font-size="11" font-weight="700" fill="#1d3557">STEP 01</text>
+        <text x="1508" y="44" direction="rtl" text-anchor="start" font-family="'IBM Plex Sans Arabic', sans-serif" font-size="16.5" font-weight="700" fill="#141413">إجراء الاختبار والتحكيم</text>
+        <text x="1508" y="72" direction="rtl" text-anchor="start" font-family="'IBM Plex Sans Arabic', sans-serif" font-size="12" fill="#5c5b57">تشخيص دقيق لـ 10 مواضيع ومفاتيح تصحيحها</text>
+
+        <!-- Connector 1 -> 2 -->
+        <line x1="1162" y1="53" x2="1144" y2="53" stroke="#141413" stroke-width="1.4" marker-end="url(#arrInk)" />
+
+        <!-- Stage 2 -->
+        <rect x="776" y="0" width="364" height="106" fill="#ffffff" stroke="#d4d1c7" stroke-width="1" />
+        <rect x="1136" y="0" width="4" height="106" fill="#166534" />
+        <text x="794" y="28" font-family="'IBM Plex Mono', monospace" font-size="11" font-weight="700" fill="#166534">STEP 02</text>
+        <text x="1120" y="44" direction="rtl" text-anchor="start" font-family="'IBM Plex Sans Arabic', sans-serif" font-size="16.5" font-weight="700" fill="#141413">تحليل نقاط القوة والضعف</text>
+        <text x="1120" y="72" direction="rtl" text-anchor="start" font-family="'IBM Plex Sans Arabic', sans-serif" font-size="12" fill="#5c5b57">رصد الفجوات الجذرية عبر خريطة الخطوات</text>
+
+        <!-- Connector 2 -> 3 -->
+        <line x1="774" y1="53" x2="756" y2="53" stroke="#141413" stroke-width="1.4" marker-end="url(#arrInk)" />
+
+        <!-- Stage 3 -->
+        <rect x="388" y="0" width="364" height="106" fill="#ffffff" stroke="#d4d1c7" stroke-width="1" />
+        <rect x="748" y="0" width="4" height="106" fill="#141413" />
+        <text x="406" y="28" font-family="'IBM Plex Mono', monospace" font-size="11" font-weight="700" fill="#141413">STEP 03</text>
+        <text x="732" y="44" direction="rtl" text-anchor="start" font-family="'IBM Plex Sans Arabic', sans-serif" font-size="16.5" font-weight="700" fill="#141413">تطبيق خطة المعالجة</text>
+        <text x="732" y="72" direction="rtl" text-anchor="start" font-family="'IBM Plex Sans Arabic', sans-serif" font-size="12" fill="#5c5b57">تمارين ورسوم موجهة حسب كل تصور خاطئ</text>
+
+        <!-- Connector 3 -> 4 -->
+        <line x1="386" y1="53" x2="368" y2="53" stroke="#141413" stroke-width="1.4" marker-end="url(#arrInk)" />
+
+        <!-- Stage 4 (Leftmost - Pedagogical Mastery Only, No JSON) -->
+        <rect x="0" y="0" width="364" height="106" fill="#ffffff" stroke="#d4d1c7" stroke-width="1" />
+        <rect x="360" y="0" width="4" height="106" fill="#5c5b57" />
+        <text x="18" y="28" font-family="'IBM Plex Mono', monospace" font-size="11" font-weight="700" fill="#5c5b57">STEP 04</text>
+        <text x="344" y="44" direction="rtl" text-anchor="start" font-family="'IBM Plex Sans Arabic', sans-serif" font-size="16.5" font-weight="700" fill="#141413">متابعة التحسّن والإتقان</text>
+        <text x="344" y="72" direction="rtl" text-anchor="start" font-family="'IBM Plex Sans Arabic', sans-serif" font-size="12" fill="#5c5b57">إعادة التقييم وقياس التقدّم نحو عتبة الإتقان</text>
+      </g>
+    </svg>
+  </main>
+
+  <script>
+    const svgEl = document.getElementById('qed-clean-v3-svg');
+
+    document.getElementById('btn-svg').addEventListener('click', () => {
+      const source = '<?xml version="1.0" encoding="UTF-8"?>\n' + new XMLSerializer().serializeToString(svgEl);
+      const blob = new Blob([source], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'qed-primary-cycle-1ap-5ap-master-viz-v3.svg';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById('btn-png').addEventListener('click', () => {
+      const source = new XMLSerializer().serializeToString(svgEl);
+      const svgBlob = new Blob([source], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(svgBlob);
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        canvas.width = 3200;
+        canvas.height = 2080;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#f7f6f2';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        URL.revokeObjectURL(url);
+        const a = document.createElement('a');
+        a.href = canvas.toDataURL('image/png');
+        a.download = 'qed-primary-cycle-1ap-5ap-master-viz-v3-2x.png';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      };
+      img.src = url;
+    });
+
+    document.getElementById('btn-print').addEventListener('click', () => window.print());
+  </script>
+</body>
+</html>

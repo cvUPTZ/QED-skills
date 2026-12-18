@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QED — استوديو الرياضيات · مولّد الامتحانات والتشخيص (1AP → 3AS BAC)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=JetBrains+Mono:wght@500;700;800&family=Tajawal:wght@400;500;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ═══════════════════════════════════════════════════════
+       QED DESIGN SYSTEM v2.0 — CREAM LIGHT DEFAULT + NIGHT DARK
+       One Accent (#9B27E0), One Stamp (#E5484D), Zero Green,
+       Zero Glow, Zero Bounce, Arabic-First RTL.
+       ═══════════════════════════════════════════════════════ */
+    :root {
+      --qed-ink: #0A0E1A;
+      --qed-violet: #9B27E0;
+      --qed-lavender: #C9A0F0;
+      --qed-lavender-soft: #D9B3FF;
+      --qed-stamp: #E5484D;
+      --qed-stamp-soft: #FF8A80;
+      --qed-cream: #F3F0E8;
+      --qed-card: #FFFDF8;
+      --qed-paper: #FAF9F5;
+      --qed-slate: #3B4256;
+      --qed-night: #0A0E1A;
+      --qed-panel: #11172A;
+      --qed-panel-raised: #151B2E;
+      --qed-line: #2A3150;
+
+      --qed-font-ui: 'Tajawal', sans-serif;
+      --qed-font-script: 'Aref Ruqaa', serif;
+      --qed-font-mono: 'JetBrains Mono', monospace;
+      --qed-font-math: Georgia, serif;
+
+      --surface-page: var(--qed-cream);
+      --surface-card: var(--qed-card);
+      --surface-subtle: var(--qed-paper);
+      --text-primary: var(--qed-ink);
+      --text-secondary: var(--qed-slate);
+      --border-subtle: rgba(10, 14, 26, 0.14);
+      --border-interactive: rgba(10, 14, 26, 0.28);
+      --qed-ok: var(--qed-violet);
+      --qed-err-txt: var(--qed-ink);
+      --radius-ctrl: 12px;
+      --radius-card: 16px;
+    }
+
+    :root[data-theme="dark"] {
+      --surface-page: var(--qed-night);
+      --surface-card: var(--qed-panel);
+      --surface-subtle: var(--qed-panel-raised);
+      --text-primary: var(--qed-card);
+      --text-secondary: #B7BDD1;
+      --border-subtle: var(--qed-line);
+      --border-interactive: #3E4870;
+      --qed-ok: var(--qed-lavender);
+      --qed-err-txt: var(--qed-stamp-soft);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--qed-font-ui);
+      font-size: 15px;
+      line-height: 1.65;
+      background: var(--surface-page);
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Studio Top Bar ── */
+    header.topbar {
+      background: var(--surface-card);
+      border-bottom: 1.5px solid var(--border-subtle);
+      padding: 12px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-char { width: 40px; height: 40px; flex-shrink: 0; display: block; }
+    .brand-copy { display: flex; flex-direction: column; gap: 2px; }
+    .brand-line { display: flex; align-items: center; gap: 8px; }
+    .qed-wordmark {
+      font-family: var(--qed-font-mono);
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: 0.22em;
+      color: var(--text-primary);
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+    .qed-stamp {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      background: var(--qed-stamp);
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+    .brand-descriptor { font-size: 14.5px; font-weight: 800; color: var(--text-primary); }
+    .brand-tagline {
+      font-family: var(--qed-font-script);
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--qed-ok);
+    }
+    .brand-sub {
+      font-family: var(--qed-font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    .controls-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+
+    .nav-link {
+      font-family: var(--qed-font-ui);
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-primary);
+      background: var(--surface-subtle);
+      border: 1.5px solid var(--border-interactive);
+      border-radius: var(--radius-ctrl);
+      padding: 8px 12px;
+      text-decoration: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 100ms ease-out, background 100ms ease-out;
+    }
+    .nav-link:hover { border-color: var(--qed-violet); background: var(--surface-page); }
+    .nav-link:focus-visible, .btn-primary:focus-visible, .field:focus-visible, .tab-btn:focus-visible {
+      outline: 2px solid var(--qed-violet);
+      outline-offset: 2px;
+    }
+
+    .btn-primary {
+      font-family: var(--qed-font-ui);
+      font-size: 14px;
+      font-weight: 800;
+      color: #FFFFFF;
+      background: var(--qed-violet);
+      border: 1.5px solid var(--qed-violet);
+      border-radius: var(--radius-ctrl);
+      height: 44px;
+      padding: 0 18px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 100ms ease-out;
+    }
+    .btn-primary:hover { background: #841EC2; border-color: #841EC2; }
+
+    /* ── Workspace Layout: Blueprint Sidebar + Live A4 Preview ── */
+    .workspace {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 24px;
+      padding: 24px;
+      max-width: 1440px;
+      width: 100%;
+      margin: 0 auto;
+      align-items: start;
+    }
+
+    @media (max-width: 980px) {
+      .workspace { grid-template-columns: 1fr; padding: 16px; }
+    }
+
+    .panel {
+      background: var(--surface-card);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: var(--radius-card);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .panel-title {
+      font-size: 15px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      border-bottom: 1.5px solid var(--border-subtle);
+    }
+
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .form-field { display: flex; flex-direction: column; gap: 4px; }
+    .form-field.full { grid-column: 1 / -1; }
+    .form-field label { font-size: 12.5px; font-weight: 800; color: var(--text-secondary); }
+
+    select.field, input.field, textarea.field {
+      font-family: var(--qed-font-ui);
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-primary);
+      background: var(--surface-subtle);
+      border: 1.5px solid var(--border-interactive);
+      border-radius: var(--radius-ctrl);
+      padding: 8px 10px;
+      width: 100%;
+    }
+    textarea.field {
+      font-family: var(--qed-font-mono);
+      font-size: 11.5px;
+      direction: ltr;
+      text-align: left;
+      min-height: 78px;
+      resize: vertical;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: var(--radius-ctrl);
+      background: var(--surface-subtle);
+      border: 1.5px solid var(--border-subtle);
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+    .check-row input { margin-top: 3px; accent-color: var(--qed-violet); }
+
+    .gate-banner {
+      padding: 10px 12px;
+      border-radius: var(--radius-ctrl);
+      border: 1.5px solid var(--qed-stamp);
+      background: color-mix(in srgb, var(--qed-stamp) 8%, var(--surface-card));
+      font-size: 12.5px;
+      color: var(--qed-err-txt);
+      display: none;
+    }
+    .gate-banner.on { display: block; }
+
+    .audit-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .audit-kpi {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 8px 10px;
+      text-align: center;
+    }
+    .audit-kpi b {
+      display: block;
+      font-family: var(--qed-font-mono);
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--qed-ok);
+    }
+    .audit-kpi span { font-size: 11.5px; color: var(--text-secondary); }
+
+    /* ── Right Stage: Tabs + A4 Document Sheet ── */
+    .preview-col { display: flex; flex-direction: column; gap: 16px; align-items: center; }
+
+    .preview-toolbar {
+      width: 100%;
+      max-width: 210mm;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .tabs {
+      display: inline-flex;
+      background: var(--surface-card);
+      border: 1.5px solid var(--border-interactive);
+      border-radius: var(--radius-ctrl);
+      overflow: hidden;
+    }
+    .tab-btn {
+      font-family: var(--qed-font-ui);
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--text-secondary);
+      background: transparent;
+      border: none;
+      border-left: 1px solid var(--border-subtle);
+      padding: 9px 16px;
+      cursor: pointer;
+    }
+    .tab-btn:last-child { border-left: none; }
+    .tab-btn.active { background: var(--qed-ink); color: var(--qed-card); }
+    :root[data-theme="dark"] .tab-btn.active { background: var(--qed-violet); color: #FFFFFF; }
+
+    /* ── A4 Print Sheet (Clean Notebook Card / White Paper, Zero Drop Shadow) ── */
+    .a4-paper {
+      width: 100%;
+      max-width: 210mm;
+      min-height: 297mm;
+      background: #FFFDF8;
+      color: #0A0E1A;
+      border: 1.5px solid var(--border-interactive);
+      padding: 16mm 15mm 18mm;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      position: relative;
+      print-color-adjust: exact;
+      -webkit-print-color-adjust: exact;
+    }
+
+    .draft-watermark {
+      border: 1.5px dashed #E5484D;
+      background: rgba(229, 72, 77, 0.06);
+      color: #0A0E1A;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .draft-watermark .mark { color: #E5484D; }
+
+    .dz-header {
+      border-bottom: 2px solid #0A0E1A;
+      padding-bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .dz-republic {
+      text-align: center;
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1.4;
+    }
+    .dz-meta-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      border: 1px solid #111111;
+      border-radius: 0;
+      padding: 8px 12px;
+      background: #FFFFFF;
+      font-size: 12.5px;
+      color: #111111;
+    }
+    .dz-meta-bar b { font-weight: 800; color: #111111; }
+
+    .exam-title-banner {
+      text-align: center;
+      padding: 8px 12px;
+      border-top: 1.5px solid #111111;
+      border-bottom: 1.5px solid #111111;
+      font-size: 16px;
+      font-weight: 800;
+      color: #111111;
+    }
+
+    .ex-block {
+      border: 0;
+      border-bottom: 1px solid #D4D4D4;
+      border-radius: 0;
+      padding: 12px 0 16px;
+      background: #FFFFFF;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    .ex-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid #E5E5E5;
+    }
+    .ex-title { font-size: 14.5px; font-weight: 800; color: #111111; }
+    .ex-pts {
+      font-family: var(--qed-font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #111111;
+      background: #F5F5F5;
+      border: 1px solid #222222;
+      border-radius: 2px;
+      padding: 1px 8px;
+      direction: ltr;
+    }
+    .ex-prompt { font-size: 14.5px; line-height: 1.9; white-space: pre-line; color: #111111; }
+
+    /* Teacher Key Elements — Monochrome Editorial */
+    .key-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      background: #F7F7F5;
+      border: 1px solid #D4D4D4;
+      border-right: 2.5px solid #111111;
+      border-radius: 0;
+      font-size: 13px;
+      color: #111111;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .key-row b { color: #111111; }
+    .key-warn b { color: #B42318; }
+    .skill-pills { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
+    .sk-pill {
+      font-family: var(--qed-font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      background: #FFFFFF;
+      color: #333333;
+      border: 1px solid #CCCCCC;
+      border-radius: 2px;
+      padding: 1px 7px;
+      direction: ltr;
+    }
+
+    .paper-foot {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1.5px solid #111111;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: #444444;
+    }
+    .paper-foot .sig {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--qed-font-mono);
+      font-weight: 800;
+      color: #111111;
+      direction: ltr;
+    }
+    .paper-foot .tag {
+      font-family: var(--qed-font-ui);
+      font-weight: 700;
+      font-size: 12.5px;
+      color: #111111;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+
+    @page { size: A4 portrait; margin: 12mm; }
+
+    @media print {
+      body { background: #FFFFFF; }
+      header.topbar, .panel, .preview-toolbar { display: none !important; }
+      .workspace { display: block; padding: 0; max-width: none; }
+      .a4-paper {
+        max-width: none;
+        border: none;
+        padding: 0;
+        background: #FFFFFF;
+      }
+    }
+    /* Unified 52px QED Studio Navigation Bar (matches /, /path, /cards, /qa) */
+    header.topbar {
+      height: 52px !important;
+      padding: 0 24px !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      gap: 16px !important;
+      background: var(--panel) !important;
+      border-bottom: 1px solid var(--bd) !important;
+    }
+    .studio-brand { display: flex; align-items: baseline; gap: 10px; text-decoration: none; color: var(--ink); }
+    .studio-mark { font-family: var(--qed-font-mono); font-weight: 700; font-size: 15px; letter-spacing: 0.08em; direction: ltr; }
+    .studio-dot { display: inline-block; width: 6px; height: 6px; background: #B42318; margin-inline-start: 2px; vertical-align: middle; }
+    .studio-sub { font-size: 13px; color: var(--mut); font-weight: 600; }
+    .studio-links { display: flex; align-items: center; gap: 4px; height: 100%; }
+    .studio-links a {
+      height: 100%; display: inline-flex; align-items: center; padding: 0 12px;
+      text-decoration: none; color: var(--mut); font-size: 13.5px; font-weight: 600;
+      border-bottom: 2px solid transparent;
+    }
+    .studio-links a:hover { color: var(--ink); }
+    .studio-links a.active { color: var(--ink); border-bottom-color: var(--qed-violet); font-weight: 700; }
+    .top-right { display: flex; align-items: center; gap: 8px; }
+    .ghost-btn {
+      background: transparent; border: 1px solid var(--bd); color: var(--mut);
+      font-family: inherit; font-size: 12.5px; font-weight: 600; padding: 5px 11px;
+      border-radius: 6px; cursor: pointer;
+    }
+    .ghost-btn:hover { color: var(--ink); border-color: var(--bd-strong); }
+    @media (max-width: 900px) { .studio-links { display: none; } }
+  </style>
+  <script src="/visuals/math_render.js"></script>
+  <link rel="stylesheet" href="/visuals/qed_studio.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="studio-brand" href="/">
+      <span class="studio-mark">QED<span class="studio-dot"></span></span>
+      <span class="studio-sub">مولّد الامتحانات</span>
+    </a>
+    <nav class="studio-links" aria-label="التنقل الرئيسي">
+      <a href="/">الخريطة الوطنية</a>
+      <a href="/path">المسار التعلّمي</a>
+      <a href="/exam" class="active">مولّد الامتحانات</a>
+      <a href="/cards">البطاقات</a>
+      <a href="/qa">المراجعة والاعتماد</a>
+    </nav>
+    <div class="top-right">
+      <button type="button" class="ghost-btn" id="printBtn">طباعة الورقة (A4)</button>
+      <button type="button" class="ghost-btn" id="studioThemeBtn" aria-pressed="false">مظهر ليلي</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- Left Blueprint Builder -->
+    <aside class="panel" aria-label="إعداد الامتحان">
+      <div class="panel-title">
+        <span>1. إعداد الامتحان</span>
+        <span class="qed-stamp" aria-hidden="true"></span>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-field full">
+          <label for="gradeSel">المستوى الدراسي</label>
+          <select id="gradeSel" class="field"></select>
+        </div>
+
+        <div class="form-field full" id="streamWrap" style="display:none;">
+          <label for="streamSel">شعبة البكالوريا</label>
+          <select id="streamSel" class="field"></select>
+        </div>
+
+        <div class="form-field full">
+          <label for="modeSel">نوع التقويم</label>
+          <select id="modeSel" class="field">
+            <option value="exam-sim">محاكاة اختبار رسمي</option>
+            <option value="diagnostic">تشخيصي للكشف عن الفجوات</option>
+            <option value="reassessment">إعادة تقويم بعد المعالجة</option>
+            <option value="retention">فحص الاحتفاظ المؤجّل</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label for="pointsInp">العلامة الكلية</label>
+          <select id="pointsInp" class="field">
+            <option value="20">/ 20 نقطة</option>
+            <option value="10">/ 10 نقاط</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label for="numInp">عدد التمارين</label>
+          <input id="numInp" class="field" type="number" min="2" max="8" value="4" />
+        </div>
+
+        <div class="form-field">
+          <label for="variantSel">نموذج الامتحان</label>
+          <select id="variantSel" class="field">
+            <option value="A">النموذج أ (الأصلي)</option>
+            <option value="B">النموذج ب (نسخة بديلة)</option>
+            <option value="C">النموذج ج (نسخة بديلة)</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label for="domainSel">الميدان (اختياري)</label>
+          <select id="domainSel" class="field">
+            <option value="">جميع الميادين</option>
+            <option value="DOM-NUM">الأعداد والحساب</option>
+            <option value="DOM-GEO">الفضاء والهندسة</option>
+            <option value="DOM-MEA">المقادير والقياس</option>
+            <option value="DOM-DAT">تنظيم المعطيات والدوال</option>
+          </select>
+        </div>
+      </div>
+
+      <label class="check-row">
+        <input type="checkbox" id="draftToggle" checked />
+        <span><strong>معاينة مسودات التمارين</strong><br/>إظهار التمارين التي لم تُنشر بعد للأستاذ مع وسم معاينة واضح.</span>
+      </label>
+
+      <label class="check-row">
+        <input type="checkbox" id="sympyToggle" checked />
+        <span><strong>توليد أرقام بديلة متحقّق منها رياضياً</strong><br/>إنتاج نسخ متكافئة (أ / ب / ج) بحلول رمزية مضمونة.</span>
+      </label>
+
+      <label class="check-row">
+        <input type="checkbox" id="ingestedToggle" checked />
+        <span>تضمين التمارين المستوردة المحلية عند توفرها.</span>
+      </label>
+
+      <div class="form-field" id="masteryWrap" style="display:none;">
+        <label for="masteryInp">بيانات إتقان التلميذ (اختياري لإعادة التقويم)</label>
+        <textarea id="masteryInp" class="field" placeholder='{"4AM-007": 0.25}'></textarea>
+      </div>
+
+      <button type="button" class="btn-primary" id="genBtn" style="width:100%;justify-content:center;">توليد الامتحان والتصحيح النموذجي</button>
+      <button type="button" class="nav-link" id="altVariantBtn" style="width:100%;justify-content:center;">توليد نسخة بديلة (أ ← ب ← ج)</button>
+
+      <div class="gate-banner" id="gateErr" role="alert"></div>
+
+      <div class="panel-title" style="margin-top:4px;">
+        <span>2. تدقيق التغطية والجودة</span>
+      </div>
+      <div class="audit-grid" id="auditGrid">
+        <div class="audit-kpi"><b id="kPts">—</b><span>مجموع النقاط</span></div>
+        <div class="audit-kpi"><b id="kSkills">—</b><span>مهارة مُغطّاة</span></div>
+        <div class="audit-kpi"><b id="kMulti">—</b><span>تمرين متعدد المهارات</span></div>
+        <div class="audit-kpi"><b id="kMisc">—</b><span>فرضية خطأ مُراقبة</span></div>
+      </div>
+      <button type="button" class="nav-link" id="exportMasteryBtn" style="width:100%;justify-content:center;" disabled>
+        ⇪ تصدير قالب إتقان التلميذ (JSON للخريطة)
+      </button>
+    </aside>
+
+    <!-- Right A4 Preview -->
+    <section class="preview-col" aria-label="معاينة ورقة الامتحان">
+      <div class="preview-toolbar">
+        <div class="tabs" role="tablist">
+          <button type="button" class="tab-btn active" data-tab="student" role="tab" aria-selected="true">ورقة التلميذ (A4)</button>
+          <button type="button" class="tab-btn" data-tab="teacher" role="tab" aria-selected="false">التصحيح النموذجي وشبكة التشخيص</button>
+        </div>
+        <span id="examIdBadge" class="brand-sub"></span>
+      </div>
+
+      <article class="a4-paper" id="paperHost">
+        <div style="margin:auto;text-align:center;color:#3B4256;">
+          اضغط على <strong>«توليد الامتحان والتصحيح النموذجي»</strong> لبناء ورقة A4 جاهزة للطباعة.
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    let CATALOG = null;
+    let CURRENT_EXAM = null;
+    let ACTIVE_TAB = 'student';
+
+    const esc = s => String(s || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+    function applyStudioTheme(t) {
+      document.documentElement.setAttribute('data-theme', t);
+      localStorage.setItem('qed_uni_theme', t);
+      const btn = document.getElementById('studioThemeBtn');
+      btn.textContent = t === 'dark' ? '☀ كريمي' : '☾ ليلي';
+      btn.setAttribute('aria-pressed', t === 'dark');
+    }
+
+    function renderPaper() {
+      const host = document.getElementById('paperHost');
+      if (!CURRENT_EXAM) return;
+      const ex = CURRENT_EXAM;
+      const m = ex.meta;
+      const a = ex.audit;
+      const isTeacher = ACTIVE_TAB === 'teacher';
+
+      const watermark = a.contains_unreviewed_drafts
+        ? `<div class="draft-watermark"><span><span class="mark">∎</span> ${esc(a.watermark_ar)}</span><span style="font-family:var(--qed-font-mono);font-size:11px;">DRAFT PREVIEW</span></div>`
+        : '';
+
+      const streamStr = m.stream_ar ? ` · الشعبة: <b>${esc(m.stream_ar)}</b> (المعامل ${m.coeff})` : '';
+      const durStr = m.duration_min >= 60
+        ? `${Math.floor(m.duration_min / 60)} سا${m.duration_min % 60 ? ' و ' + (m.duration_min % 60) + ' د' : ''}`
+        : `${m.duration_min} دقيقة`;
+
+      const blocks = ex.exercises.map(item => {
+        let teacherHtml = '';
+        if (isTeacher) {
+          const skillsHtml = item.skills.map(s => `<span class="sk-pill">${esc(s.id)}</span>`).join('');
+          const miscHtml = item.misconceptions.length
+            ? `<div class="key-row key-warn"><b>مفاهيم خاطئة مُراقَبة:</b> ${item.misconceptions.map(x => `${esc(x.id)}: ${esc(x.idea)}`).join(' | ')}</div>`
+            : '';
+          const distHtml = item.distractor_note
+            ? `<div class="key-row key-warn"><b>ملاحظة المشتّتات:</b> ${esc(item.distractor_note)}</div>`
+            : '';
+          const rub = item.rubric || {};
+          const mf = s => (window.QED_MATH ? window.QED_MATH.fmt(s) : esc(s));
+          teacherHtml = `
+            <div class="key-box">
+              <div class="key-row"><b>الإجابة المتوقعة والحل:</b> ${mf(item.expected)}</div>
+              ${rub.observable_criteria ? `<div class="key-row"><b>معيار التصحيح الجزئي:</b> ${esc(rub.observable_criteria)}</div>` : ''}
+              ${distHtml}
+              ${miscHtml}
+              <div class="skill-pills">${skillsHtml} <span class="sk-pill">${esc(item.gate)}</span>${item.sympy_verified ? ' <span class="sk-pill" style="border-color:#111111;color:#111111;">متحقّق رياضياً ✓</span>' : ''}</div>
+            </div>
+          `;
+        }
+        const mfP = s => (window.QED_MATH ? window.QED_MATH.fmt(s) : esc(s));
+        return `
+          <section class="ex-block">
+            <div class="ex-head">
+              <span class="ex-title">${esc(item.label_ar)} — ${esc(item.domain_ar)}</span>
+              <span class="ex-pts">${item.points} / ${m.total_points}</span>
+            </div>
+            <div class="ex-prompt">${mfP(item.prompt)}</div>
+            ${teacherHtml}
+          </section>
+        `;
+      }).join('');
+
+      host.innerHTML = `
+        ${watermark}
+        <header class="dz-header">
+          <div class="dz-republic">الجمهورية الجزائرية الديمقراطية الشعبية<br/>وزارة التربية الوطنية — استوديو QED للرياضيات</div>
+          <div class="dz-meta-bar">
+            <div>المستوى: <b>${esc(m.grade_ar)}</b>${streamStr}</div>
+            <div>المدة: <b>${esc(durStr)}</b></div>
+            <div>العلامة: <b>/ ${m.total_points}</b></div>
+          </div>
+          <div class="exam-title-banner">
+            ${isTeacher ? 'التصحيح النموذجي وشبكة التشخيص — ' : ''}${esc(m.mode_ar)} في مادة الرياضيات (النموذج ${esc(m.variant_label || 'A')})
+          </div>
+        </header>
+        ${blocks}
+        <footer class="paper-foot">
+          <span class="sig">QED <span class="qed-stamp"></span> ${esc(ex.exam_id)}</span>
+          <span class="tag">وهو المطلوب إثباته</span>
+          <span>بالتوفيق — ${esc(ex.generated_at)}</span>
+        </footer>
+      `;
+    }
+
+    async function generateExam() {
+      const errBox = document.getElementById('gateErr');
+      errBox.classList.remove('on');
+
+      const grade = document.getElementById('gradeSel').value;
+      const stream = grade === '3AS' ? document.getElementById('streamSel').value : 'ALL';
+      const mode = document.getElementById('modeSel').value;
+      const domain = document.getElementById('domainSel').value;
+      let student_mastery = {};
+      const rawM = document.getElementById('masteryInp').value.trim();
+      if (rawM) {
+        try {
+          const parsed = JSON.parse(rawM);
+          student_mastery = parsed.mastery || parsed;
+        } catch (e) {
+          errBox.textContent = 'خطأ في صيغة JSON لبيانات التلميذ: ' + e.message;
+          errBox.classList.add('on');
+          return;
+        }
+      }
+
+      const payload = {
+        grade,
+        stream,
+        mode,
+        total_points: Number(document.getElementById('pointsInp').value),
+        num_items: Number(document.getElementById('numInp').value),
+        domains: domain ? [domain] : [],
+        variant_label: document.getElementById('variantSel').value,
+        use_parametric_variants: document.getElementById('sympyToggle').checked,
+        allow_draft_preview: document.getElementById('draftToggle').checked,
+        include_ingested: document.getElementById('ingestedToggle').checked,
+        student_mastery,
+      };
+
+      const res = await fetch('/api/exam/generate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        errBox.textContent = data.error || 'تعذّر توليد الامتحان.';
+        errBox.classList.add('on');
+        return;
+      }
+
+      CURRENT_EXAM = data;
+      document.getElementById('examIdBadge').textContent = data.exam_id;
+      document.getElementById('kPts').textContent = `${data.audit.point_sum}/${data.audit.target_points}`;
+      document.getElementById('kSkills').textContent = data.audit.skills_covered_count;
+      document.getElementById('kMulti').textContent = data.audit.multi_skill_exercises;
+      document.getElementById('kMisc').textContent = data.audit.misconceptions_probed_count;
+      document.getElementById('exportMasteryBtn').disabled = false;
+      renderPaper();
+    }
+
+    async function init() {
+      applyStudioTheme(localStorage.getItem('qed_uni_theme') || 'light');
+      document.getElementById('studioThemeBtn').addEventListener('click', () => {
+        applyStudioTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+      });
+      document.getElementById('printBtn').addEventListener('click', () => window.print());
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          ACTIVE_TAB = btn.dataset.tab;
+          document.querySelectorAll('.tab-btn').forEach(b => {
+            const on = b.dataset.tab === ACTIVE_TAB;
+            b.classList.toggle('active', on);
+            b.setAttribute('aria-selected', on);
+          });
+          renderPaper();
+        });
+      });
+
+      const res = await fetch('/api/exam/catalog');
+      CATALOG = await res.json();
+
+      const gSel = document.getElementById('gradeSel');
+      gSel.innerHTML = CATALOG.grades.map(g => `<option value="${g.code}">${g.code} — ${esc(g.label_ar)}</option>`).join('');
+      gSel.value = '4AM';
+
+      const sSel = document.getElementById('streamSel');
+      sSel.innerHTML = CATALOG.streams_3as.map(s => `<option value="${s.code}">${s.code} — ${esc(s.label_ar)} (معامل ${s.coeff})</option>`).join('');
+      sSel.value = 'SE';
+
+      const syncGradeUI = () => {
+        const g = gSel.value;
+        document.getElementById('streamWrap').style.display = g === '3AS' ? '' : 'none';
+        document.getElementById('pointsInp').value = g.endsWith('AP') ? '10' : '20';
+      };
+      gSel.addEventListener('change', syncGradeUI);
+      syncGradeUI();
+
+      document.getElementById('modeSel').addEventListener('change', e => {
+        const showM = e.target.value === 'reassessment' || e.target.value === 'retention';
+        document.getElementById('masteryWrap').style.display = showM ? '' : 'none';
+      });
+
+      document.getElementById('genBtn').addEventListener('click', generateExam);
+      document.getElementById('altVariantBtn').addEventListener('click', () => {
+        const vSel = document.getElementById('variantSel');
+        const order = ['A', 'B', 'C'];
+        vSel.value = order[(order.indexOf(vSel.value) + 1) % order.length];
+        document.getElementById('sympyToggle').checked = true;
+        generateExam();
+      });
+      document.getElementById('exportMasteryBtn').addEventListener('click', () => {
+        if (!CURRENT_EXAM) return;
+        const blob = new Blob([JSON.stringify(CURRENT_EXAM.mastery_export_template, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `${CURRENT_EXAM.exam_id}-mastery-sheet.json`;
+        a.click();
+      });
+
+      await generateExam();
+    }
+
+    init();
+  </script>
+</body>
+</html>
