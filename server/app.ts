@@ -7,12 +7,15 @@ import { fileURLToPath } from 'node:url';
 import { GoogleGenAI } from '@google/genai';
 import {
   applyDiagnosticSessionAction,
+  applyEducatorDiagnosticDecision,
   createDiagnosticSession,
   DiagnosticActionPayload,
   DiagnosticScopeMode,
+  EducatorDecisionAction,
   getDiagnosticSessionView,
   getEducatorRawDiagnosticDataset,
   getPublicDiagnosticCatalog,
+  inspectDiagnosticSessionForEducator,
   RequestedTermCode,
 } from './diagnosticEngine';
 
@@ -616,13 +619,22 @@ export function createApiApp(): Express {
   });
 
   const handleGetSession = (req: Request, res: Response): void => {
+    const silent = req.query.silent === '1';
     const token = extractDiagSessionToken(req);
     if (!VALID_TOKEN_RE.test(token)) {
+      if (silent) {
+        res.status(200).json({ active: false });
+        return;
+      }
       res.status(404).json({ error: 'الجلسة غير موجودة أو انتهت صلاحيتها.' });
       return;
     }
     const view = getDiagnosticSessionView(token);
     if (!view) {
+      if (silent) {
+        res.status(200).json({ active: false });
+        return;
+      }
       res.status(404).json({ error: 'الجلسة غير موجودة أو انتهت صلاحيتها.' });
       return;
     }
@@ -722,6 +734,47 @@ export function createApiApp(): Express {
     } catch {
       res.status(503).json({ error: 'تعذّر تحميل بيانات الاستوديو.' });
     }
+  });
+
+  app.post('/api/educator/diag-inspect', requireEducatorAuth, (req: Request, res: Response) => {
+    const body = (req.body || {}) as Record<string, unknown>;
+    const token = sanitizePlainString(body.sessionToken, 2400);
+    if (!VALID_TOKEN_RE.test(token)) {
+      res.status(404).json({ error: 'جلسة التشخيص غير صالحة.' });
+      return;
+    }
+    const info = inspectDiagnosticSessionForEducator(token);
+    if (!info) {
+      res.status(404).json({ error: 'لا يوجد سؤال نشط لهذه الجلسة.' });
+      return;
+    }
+    res.json(info);
+  });
+
+  app.post('/api/educator/diag-decision', requireEducatorAuth, (req: Request, res: Response) => {
+    const body = (req.body || {}) as Record<string, unknown>;
+    const token = sanitizePlainString(body.sessionToken, 2400);
+    const decision = sanitizePlainString(body.decision, 40) as EducatorDecisionAction;
+    if (!VALID_TOKEN_RE.test(token)) {
+      res.status(404).json({ error: 'جلسة التشخيص غير صالحة.' });
+      return;
+    }
+    const allowed: EducatorDecisionAction[] = [
+      'independent_mastery',
+      'first_error_probe',
+      'remediation_hints',
+      'dag_backtrack',
+    ];
+    if (!allowed.includes(decision)) {
+      res.status(400).json({ error: 'قرار تقييم غير صالح.' });
+      return;
+    }
+    const view = applyEducatorDiagnosticDecision(token, decision);
+    if (!view) {
+      res.status(404).json({ error: 'الجلسة غير موجودة أو انتهت صلاحيتها.' });
+      return;
+    }
+    res.json(view);
   });
 
   app.post('/api/decorticate-pdf', requireEducatorAuth, async (req: Request, res: Response) => {

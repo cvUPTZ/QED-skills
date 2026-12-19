@@ -1880,3 +1880,115 @@ export function applyDiagnosticSessionAction(token: string, payload: DiagnosticA
 
   return persistAndSerializeSession(session);
 }
+
+/**
+ * Educator-only inspection of the current diagnostic item (expected answer,
+ * misconception trap, prerequisite link). Caller MUST enforce requireEducatorAuth.
+ */
+export function inspectDiagnosticSessionForEducator(token: string) {
+  const session = resolveSession(token);
+  if (!session) return null;
+  const index = loadPrivateIndex();
+  const ctx = getActiveItemContext(index, session);
+  if (!ctx) return null;
+
+  const { skill, prompt, primaryBacktrack, primaryMisconception } = ctx;
+  return {
+    skillId: skill.skillId,
+    skillNameAr: skill.skillNameAr,
+    expectedAnswerAr: prompt.expectedAnswerAr,
+    acceptedAlternativesAr: prompt.acceptedAlternativesAr,
+    commonTrapAr: prompt.commonTrapAr,
+    misconceptionAnalysisAr: primaryMisconception?.analysisAndCounterexampleAr ?? '',
+    triggerClueAr: prompt.triggerClueAr,
+    sympyVerified: Boolean(skill.phase1InitialDiagnostic?.sympyVerified),
+    prereqTitleAr: primaryBacktrack?.sourcePrereqNameAr ?? null,
+    prereqTrack: primaryBacktrack?.sourceTrack ?? null,
+    probePromptAr: prompt.probePromptAr,
+    probeExpectedAr: prompt.probeExpectedAr,
+  };
+}
+
+export type EducatorDecisionAction =
+  | 'independent_mastery'
+  | 'first_error_probe'
+  | 'remediation_hints'
+  | 'dag_backtrack';
+
+/**
+ * Educator-only direct QED protocol decision control for live assessment.
+ * Caller MUST enforce requireEducatorAuth.
+ */
+export function applyEducatorDiagnosticDecision(
+  token: string,
+  decision: EducatorDecisionAction
+) {
+  const session = resolveSession(token);
+  if (!session) return null;
+  session.lastTouchedAt = Date.now();
+  if (session.completedAt) return persistAndSerializeSession(session);
+
+  const index = loadPrivateIndex();
+  const ctx = getActiveItemContext(index, session);
+  if (!ctx) return persistAndSerializeSession(session);
+
+  const { skill, prompt, primaryBacktrack, backtrackSkill, primaryMisconception } = ctx;
+  const rt = session.runtime;
+
+  if (decision === 'independent_mastery') {
+    recordOutcome(session, skill.skillId, prompt.stepId, {
+      state: 'demonstrated',
+      hintsUsed: 0,
+      phase1Answer: rt.phase1Answer,
+    });
+    rt.feedback = {
+      tone: 'good',
+      message: 'تم تسجيل نجاح مستقل (0 تلميحات) بواسطة الأستاذ المقيّم.',
+    };
+    rt.phase = 'resolved';
+  } else if (decision === 'first_error_probe') {
+    recordOutcome(session, skill.skillId, prompt.stepId, {
+      state: 'insufficient_evidence',
+      hintsUsed: 0,
+      phase1Answer: rt.phase1Answer,
+    });
+    rt.feedback = {
+      tone: 'warn',
+      message: 'قرار المقيّم: خطأ أول ← تفعيل المسبار الفارق السريع (دقيقة واحدة).',
+    };
+    rt.phase = 'phase2_probe';
+  } else if (decision === 'remediation_hints') {
+    rt.revealedHints = Math.max(1, rt.revealedHints);
+    recordOutcome(session, skill.skillId, prompt.stepId, {
+      state: 'assisted_practice',
+      hintsUsed: rt.revealedHints,
+      confirmedMisconceptionId: primaryMisconception?.misconceptionId ?? null,
+    });
+    rt.feedback = {
+      tone: 'info',
+      message: 'قرار المقيّم: بدء العلاج بـ 4 تلميحات متدرجة (المساعدة ≠ إتقان).',
+    };
+    rt.phase = 'phase3_remediation';
+  } else if (decision === 'dag_backtrack') {
+    if (primaryBacktrack && backtrackSkill) {
+      recordOutcome(session, skill.skillId, prompt.stepId, {
+        state: 'misconception_confirmed',
+        confirmedMisconceptionId: primaryMisconception?.misconceptionId ?? null,
+      });
+      rt.feedback = {
+        tone: 'warn',
+        message: `قرار المقيّم: تراجع قبلي عبر DAG لفحص «${primaryBacktrack.sourcePrereqNameAr}».`,
+      };
+      rt.phase = 'backtrack';
+    } else {
+      rt.feedback = {
+        tone: 'info',
+        message: 'لا توجد مهارة قبلية سابقة مسجلة لهذه النقطة — تم الانتقال للعلاج المتدرج.',
+      };
+      rt.phase = 'phase3_remediation';
+    }
+  }
+
+  return persistAndSerializeSession(session);
+}
+

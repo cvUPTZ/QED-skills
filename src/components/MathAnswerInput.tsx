@@ -1,10 +1,13 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { MathExpr, MathText } from './MathText';
 import {
+  DRAW_TAB_LABEL,
   GeoBoardType,
   GeoDrawingSnapshot,
   GeoGraphPad,
+  hasGeoDrawingContent,
 } from './GeoGraphPad';
+import { AdaptiveWorkspaceProfile } from '../lib/geoWorkspaceProfile';
 
 /* =========================================================================
    Custom Touch + Physical-Keyboard Multi-Step Math Copybook (1AP – 3AS)
@@ -29,12 +32,14 @@ export function keypadLevelForTrack(track?: string): KeypadLevel {
 
 const CSS = `
 .mk{margin-top:4px;font-family:'Tajawal',system-ui,sans-serif}
-.mk-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px}
+.mk-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
 .mk-lbl{font-family:'Alexandria',sans-serif;font-size:13.5px;color:var(--muted,#4D5D57);font-weight:600}
-.mk-mode{display:inline-flex;flex-wrap:wrap;gap:16px;border-bottom:1px solid var(--border,#D9E0DC)}
-.mk-mode button{height:32px;padding:0 2px 6px;margin-bottom:-1px;border-bottom:2px solid transparent;font-family:'Alexandria',sans-serif;font-size:13px;font-weight:600;background:transparent;color:var(--muted,#4D5D57);white-space:nowrap;transition:color 120ms ease,border-color 120ms ease}
-.mk-mode button:hover{color:var(--ink,#141C1A)}
-.mk-mode button[aria-pressed=true]{color:var(--teal,#0B5D4B);border-bottom-color:var(--teal,#0B5D4B)}
+.mk-mode{display:inline-flex;flex-wrap:wrap;gap:6px}
+.mk-mode button{min-height:36px;padding:0 13px;border:1px solid var(--border-strong,#B6C2BC);border-radius:3px;font-family:'Alexandria',sans-serif;font-size:13px;font-weight:600;background:var(--sheet,#fff);color:var(--muted,#4D5D57);white-space:nowrap;display:inline-flex;align-items:center;gap:6px;transition:background-color 120ms ease,color 120ms ease,border-color 120ms ease}
+.mk-mode button:hover{border-color:var(--teal,#0B5D4B);color:var(--teal,#0B5D4B)}
+.mk-mode button.is-geo-hint{border-color:color-mix(in srgb,var(--teal,#0B5D4B) 55%,var(--border-strong,#B6C2BC));color:var(--teal,#0B5D4B);background:color-mix(in srgb,var(--teal,#0B5D4B) 7%,var(--sheet,#fff))}
+.mk-mode button[aria-pressed=true]{background:var(--teal,#0B5D4B);border-color:var(--teal,#0B5D4B);color:var(--teal-ink,#FDFCF9)}
+.mk-dot{width:7px;height:7px;border-radius:1px;background:currentColor;display:inline-block}
 
 /* Lined Copybook Multi-Step Sheet */
 .mk-sheet{border:1px solid var(--border-strong,#B6C2BC);border-top:2px solid var(--ink,#141C1A);border-radius:3px;overflow:hidden;background:var(--sheet,#fff);cursor:text;
@@ -298,7 +303,10 @@ interface Props {
   extraMarginLines?: number;
   geoSymbols?: boolean;
   enableDrawingPad?: boolean;
+  highlightDrawing?: boolean;
+  openDrawTrigger?: number;
   preferredBoard?: GeoBoardType;
+  workspaceProfile?: AdaptiveWorkspaceProfile | null;
   drawing?: GeoDrawingSnapshot;
   onDrawingChange?: (next: GeoDrawingSnapshot) => void;
 }
@@ -315,7 +323,10 @@ export const MathAnswerInput: React.FC<Props> = ({
   extraMarginLines = 1,
   geoSymbols = false,
   enableDrawingPad = false,
+  highlightDrawing = false,
+  openDrawTrigger = 0,
   preferredBoard = 'plane',
+  workspaceProfile = null,
   drawing,
   onDrawingChange,
 }) => {
@@ -326,12 +337,28 @@ export const MathAnswerInput: React.FC<Props> = ({
   const [padOpen, setPadOpen] = useState<boolean>(!compact);
   const [mode, setMode] = useState<InputMode>('math');
   const [showGeoRow, setShowGeoRow] = useState<boolean>(geoSymbols);
+  const rootRef = useRef<HTMLDivElement>(null);
   const sheetRef = useRef<HTMLDivElement>(null);
   const lastInternal = useRef<string>(value);
+  const lastDrawTriggerRef = useRef<number>(openDrawTrigger);
 
   useEffect(() => {
     setShowGeoRow(geoSymbols);
   }, [geoSymbols]);
+
+  useEffect(() => {
+    if (!enableDrawingPad && mode === 'draw') {
+      setMode('math');
+    }
+  }, [enableDrawingPad, mode]);
+
+  useEffect(() => {
+    if (openDrawTrigger > lastDrawTriggerRef.current && enableDrawingPad) {
+      setMode('draw');
+      rootRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+    lastDrawTriggerRef.current = openDrawTrigger;
+  }, [openDrawTrigger, enableDrawingPad]);
 
   useEffect(() => {
     if (value !== lastInternal.current) {
@@ -543,8 +570,10 @@ export const MathAnswerInput: React.FC<Props> = ({
     .map((ln, idx) => ({ stepNumber: idx + 1, text: ln.trim() }))
     .filter((s) => s.text.length > 0);
 
+  const hasSketch = hasGeoDrawingContent(drawing);
+
   return (
-    <div className="mk">
+    <div ref={rootRef} className="mk">
       <div className="mk-head">
         {label ? <span className="mk-lbl">{label}</span> : <span />}
         <div className="mk-mode" role="group" aria-label="طريقة كتابة الإجابة">
@@ -568,10 +597,12 @@ export const MathAnswerInput: React.FC<Props> = ({
           {enableDrawingPad && (
             <button
               type="button"
+              className={highlightDrawing && mode !== 'draw' ? 'is-geo-hint' : undefined}
               aria-pressed={mode === 'draw'}
               onClick={() => setMode('draw')}
             >
-              ورقة الرسم
+              {DRAW_TAB_LABEL}
+              {hasSketch && <span className="mk-dot" aria-label="يوجد رسم محفوظ" />}
             </button>
           )}
         </div>
@@ -579,7 +610,8 @@ export const MathAnswerInput: React.FC<Props> = ({
 
       {mode === 'draw' && enableDrawingPad ? (
         <GeoGraphPad
-          initialBoard={preferredBoard}
+          initialBoard={workspaceProfile?.recommendedBoard ?? preferredBoard}
+          profile={workspaceProfile}
           value={drawing}
           onChange={onDrawingChange}
           onInsertText={appendTextLineFromDrawing}

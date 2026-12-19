@@ -342,14 +342,15 @@ export const LandingPortalView: React.FC<LandingPortalViewProps> = ({
     try {
       const tok = localStorage.getItem(STUDENT_DIAG_TOKEN_KEY);
       if (tok && tok.length >= 16) {
-        void fetch('/api/diag/sessions/current', {
+        void fetch('/api/diag/sessions/current?silent=1', {
           headers: { 'X-Diag-Session': tok },
         })
-          .then((res) => {
+          .then((res) => (res.ok ? res.json() : null))
+          .then((data: { sessionToken?: string; active?: boolean } | null) => {
             if (!active) return;
-            if (res.ok) {
+            if (data?.sessionToken) {
               setHasSavedStudentSession(true);
-            } else if (res.status === 404) {
+            } else {
               try {
                 localStorage.removeItem(STUDENT_DIAG_TOKEN_KEY);
               } catch {

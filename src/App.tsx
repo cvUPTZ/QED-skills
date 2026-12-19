@@ -1,7 +1,6 @@
 import { Suspense, lazy, useEffect, useState } from 'react';
-import { ArrowRight, Contrast, Loader2 } from 'lucide-react';
+import { Loader2 } from 'lucide-react';
 import { LandingPortalView } from './components/LandingPortalView';
-import { QEDSymbolSvg } from './components/QEDBrandMark';
 import { StudentDiagnosticPortal } from './components/StudentDiagnosticPortal';
 
 // Educator Studio (including curriculum graph, skill universe, décortiqueur, exam generator, QA)
@@ -126,57 +125,18 @@ export default function App() {
   }
 
   // ============================================================================
-  // PORTAL MODE 2: ISOLATED STUDENT DIAGNOSTIC PORTAL (SERVER-AUTHORITATIVE)
+  // PORTAL MODE 2: ISOLATED STUDENT DIAGNOSTIC PORTAL (QED v2.0 SPLIT-PANE)
   // ============================================================================
   if (portalMode === 'student') {
     return (
-      <div
-        className="min-h-screen bg-[#FDFCF9] text-[#141C1A] transition-colors dark:bg-[#0D1316] dark:text-[#EEF2F0]"
-        style={{ fontFamily: "'Tajawal', system-ui, sans-serif" }}
-      >
-        <header className="no-print sticky top-0 z-30 border-b border-[#D9E0DC] bg-[#FDFCF9]/95 backdrop-blur dark:border-[#25333A] dark:bg-[#0D1316]/95">
-          <div className="mx-auto flex h-[64px] max-w-[1040px] items-center justify-between gap-4 px-5">
-            <button
-              type="button"
-              onClick={() => navigateToLanding(false)}
-              className="inline-flex shrink-0 items-center gap-2.5 whitespace-nowrap text-[17px] font-bold text-[#141C1A] dark:text-[#EEF2F0]"
-              style={{ fontFamily: "'Alexandria', sans-serif" }}
-            >
-              <QEDSymbolSvg size={28} tone="emerald-tile" className="shrink-0" />
-              <span>QED للرياضيات</span>
-            </button>
-
-            <div className="hidden text-sm font-medium text-[#4D5D57] sm:block dark:text-[#9AA9A3]">
-              فضاء التلميذ · من الأولى ابتدائي إلى البكالوريا
-            </div>
-
-            <div className="flex shrink-0 items-center gap-2">
-              <button
-                type="button"
-                onClick={() => setDarkMode((d) => !d)}
-                title={darkMode ? 'الوضع النهاري' : 'الوضع الليلي'}
-                aria-label={darkMode ? 'التبديل إلى الوضع النهاري' : 'التبديل إلى الوضع الليلي'}
-                className="inline-flex h-9 w-9 items-center justify-center rounded-[3px] border border-[#B6C2BC] bg-transparent text-[#141C1A] transition-colors hover:border-[#0B5D4B] hover:text-[#0B5D4B] dark:border-[#3A4D56] dark:text-[#EEF2F0] dark:hover:border-[#2EC4A6] dark:hover:text-[#2EC4A6]"
-              >
-                <Contrast className="h-4 w-4" />
-              </button>
-              <button
-                type="button"
-                onClick={() => navigateToLanding(false)}
-                className="inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-[3px] border border-[#B6C2BC] bg-transparent px-3.5 text-xs font-semibold text-[#141C1A] transition-colors hover:border-[#0B5D4B] hover:bg-[#EAF3F0] hover:text-[#0B5D4B] dark:border-[#3A4D56] dark:text-[#EEF2F0] dark:hover:border-[#2EC4A6] dark:hover:bg-[#142A27] dark:hover:text-[#2EC4A6]"
-                style={{ fontFamily: "'Alexandria', sans-serif" }}
-              >
-                <ArrowRight className="h-4 w-4" />
-                <span>الصفحة الرئيسية</span>
-              </button>
-            </div>
-          </div>
-        </header>
-
-        <main>
-          <StudentDiagnosticPortal initialTrack={studentInitialTrack} />
-        </main>
-      </div>
+      <StudentDiagnosticPortal
+        initialTrack={studentInitialTrack}
+        darkMode={darkMode}
+        onToggleDark={() => setDarkMode((d) => !d)}
+        onNavigateLanding={() => navigateToLanding(false)}
+        educatorToken={educatorToken}
+        onEducatorAuthenticated={(token) => setEducatorToken(token)}
+      />
     );
   }
 

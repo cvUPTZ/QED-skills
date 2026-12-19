@@ -203,6 +203,18 @@
   display: inline-block;
 }
 
+/* Guaranteed LTR BiDi isolation for every math expression (divisions, fractions, inequalities, units) */
+.mt-m {
+  direction: ltr !important;
+  unicode-bidi: isolate !important;
+  display: inline-flex;
+  flex-direction: row;
+  align-items: baseline;
+  white-space: nowrap;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+
 /* 3-Act Mathematical Explainer SVG Animations */
 @keyframes qed-draw {
   from {

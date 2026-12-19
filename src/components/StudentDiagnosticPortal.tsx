@@ -2,22 +2,41 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   AlertCircle,
   ArrowLeft,
+  ArrowRight,
+  Check,
   CheckCircle2,
+  ChevronDown,
   ChevronLeft,
+  Contrast,
   Eye,
   HelpCircle,
   Loader2,
   Printer,
   RefreshCw,
   RotateCcw,
+  ShieldCheck,
   Shuffle,
   SkipForward,
+  X,
   XCircle,
 } from 'lucide-react';
-import { ExamStatementLines, MathText, SolutionStepLines } from './MathText';
-import { MathAnswerInput, keypadLevelForTrack } from './MathAnswerInput';
-import { detectGeoContext, GeoGraphFigure } from './GeoGraphFigure';
-import { EMPTY_GEO_DRAWING, GeoDrawingSnapshot, GeoGraphPad } from './GeoGraphPad';
+import '../styles/diagnosticV2.css';
+import { QEDSymbolSvg } from './QEDBrandMark';
+import { MathText, SolutionStepLines } from './MathText';
+import { EMPTY_GEO_DRAWING, GeoDrawingSnapshot, GeoGraphPad, hasGeoDrawingContent } from './GeoGraphPad';
+import { extractExerciseStructure } from '../lib/examLineFormatter';
+import { AnswerPrimitiveKind, classifySubQuestion } from '../lib/subQuestionClassifier';
+import {
+  EMPTY_SILENT_DRAFT,
+  GridTableComposer,
+  ManualPrimitiveOverride,
+  MathSlotInput,
+  PromptFigureWithZoom,
+  SelectOrderBoard,
+  SilentDraftPanel,
+  SilentDraftState,
+  TeacherSlideOverDrawer,
+} from './DiagnosticPrimitives';
 
 export const STUDENT_DIAG_TOKEN_KEY = 'qed_student_diag_token_v2';
 
@@ -171,8 +190,13 @@ interface SessionViewResponse {
   report: SanitizedReport | null;
 }
 
-interface StudentDiagnosticPortalProps {
+export interface StudentDiagnosticPortalProps {
   initialTrack?: string;
+  darkMode?: boolean;
+  onToggleDark?: () => void;
+  onNavigateLanding?: () => void;
+  educatorToken?: string | null;
+  onEducatorAuthenticated?: (token: string) => void;
 }
 
 const CYCLE_META: Array<{ key: CycleFilter; labelAr: string }> = [
@@ -208,123 +232,6 @@ function friendlyTrackName(track: string, fallback?: string): string {
   return FRIENDLY_TRACK_AR[track] || fallback || track;
 }
 
-const CSS = `
-.qd{--paper:#FDFCF9;--band:#F3F5F2;--sheet:#FFFFFF;--ink:#141C1A;--muted:#4D5D57;--border:#D9E0DC;--border-strong:#B6C2BC;
-  --brand:#0B5D4B;--brand-hover:#084739;--brand-soft:#EAF3F0;--teal:#0B5D4B;--teal-ink:#FDFCF9;--teal-soft:#EAF3F0;
-  --blue:#164E9F;--red:#B83227;--red-soft:#FCF1F0;--green:#0B5D4B;--green-soft:#EAF3F0;--amber:#B97409;--amber-soft:#FDF7EB;
-  --rule:rgba(20,28,26,.14);
-  background:var(--paper);color:var(--ink);min-height:calc(100vh - 64px);padding:32px 0 72px;
-  font-family:'Tajawal',system-ui,sans-serif;font-size:17px;line-height:1.8}
-.dark .qd{--paper:#0D1316;--band:#131C20;--sheet:#162025;--ink:#EEF2F0;--muted:#9AA9A3;--border:#25333A;--border-strong:#3A4D56;
-  --brand:#2EC4A6;--brand-hover:#22A98E;--brand-soft:#142A27;--teal:#2EC4A6;--teal-ink:#081613;--teal-soft:#142A27;
-  --blue:#6EA8FE;--red:#F27166;--red-soft:#2B1615;--green:#2EC4A6;--green-soft:#142A27;--amber:#F0B429;--amber-soft:#29200E;
-  --rule:rgba(238,242,240,.14)}
-.qd *{box-sizing:border-box}
-.qd h1,.qd h2,.qd h3,.qd p{margin:0}
-.qd h1,.qd h2,.qd h3{font-family:'Alexandria',sans-serif}
-.qd button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
-.qd :focus-visible{outline:2px solid var(--brand);outline-offset:2px}
-.qd .w{max-width:920px;margin:0 auto;padding:0 22px}
-.qd .w.wide{max-width:1040px}
-.qd .muted{color:var(--muted)}
-.qd .sm{font-size:15px}
-.qd .xs{font-size:13.5px}
-.qd .c-red{color:var(--red)}
-.qd .c-blue{color:var(--blue)}
-.qd .c-green{color:var(--green)}
-.qd .c-amber{color:var(--amber)}
-
-.qd .sheet{background:var(--sheet);border:1px solid var(--border);border-top:2px solid var(--ink);border-radius:3px;padding:30px 32px}
-@media(max-width:600px){.qd .sheet{padding:20px 16px}}
-.qd .folio{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;padding-bottom:12px;border-bottom:1px solid var(--border);font-family:'Alexandria',sans-serif;font-size:13px;font-weight:500;color:var(--muted)}
-.qd .title-h1{font-size:clamp(1.55rem,3vw,2.2rem);line-height:1.3;font-weight:800;letter-spacing:-.015em;padding:18px 0 14px;border-bottom:1px solid var(--border)}
-.qd .sec-h2{font-size:17px;font-weight:700;margin-bottom:12px;color:var(--ink)}
-.qd .sec-block{padding-top:24px;margin-top:24px;border-top:1px solid var(--border)}
-
-.qd .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:3px;border:1.5px solid var(--border-strong);background:transparent;color:var(--ink);font-family:'Alexandria',sans-serif;font-weight:600;font-size:14px;white-space:nowrap;transition:background-color 120ms ease,border-color 120ms ease,color 120ms ease}
-.qd .btn:hover:not(:disabled){border-color:var(--brand);color:var(--brand);background:var(--brand-soft)}
-.qd .btn:disabled{opacity:.45;cursor:not-allowed}
-.qd .btn.pri{border-color:var(--brand);background:var(--brand);color:#FDFCF9}
-.dark .qd .btn.pri{color:#081613}
-.qd .btn.pri:hover:not(:disabled){background:var(--brand-hover);border-color:var(--brand-hover);color:#FDFCF9}
-.dark .qd .btn.pri:hover:not(:disabled){color:#081613}
-.qd .btn.ok{border-color:var(--green);background:var(--green);color:#FDFCF9}
-.dark .qd .btn.ok{color:#081613}
-.qd .btn.ok:hover:not(:disabled){background:var(--brand-hover);border-color:var(--brand-hover)}
-.qd .btn.bad{border-color:var(--red);background:transparent;color:var(--red)}
-.qd .btn.bad:hover:not(:disabled){background:var(--red);color:#FDFCF9}
-.qd .btn.sm{min-height:36px;padding:0 14px;font-size:13px}
-
-.qd .field-in{display:block;width:100%;height:44px;padding:0 14px;border-radius:3px;border:1px solid var(--border-strong);background:var(--paper);color:var(--ink);font:inherit;font-size:16px}
-.qd .field-in:focus{border-color:var(--brand);outline:none}
-.qd .tabs{display:inline-flex;flex-wrap:wrap;gap:22px;border-bottom:1px solid var(--border)}
-.qd .tab{min-height:38px;padding:0 2px 8px;margin-bottom:-1px;border-bottom:2px solid transparent;font-family:'Alexandria',sans-serif;font-weight:600;font-size:14px;color:var(--muted);transition:color 120ms ease,border-color 120ms ease}
-.qd .tab:hover{color:var(--ink)}
-.qd .tab[aria-selected=true]{color:var(--brand);border-bottom-color:var(--brand)}
-
-.qd .tracks{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:8px;margin-top:16px}
-.qd .track-btn{text-align:right;padding:11px 13px;border-radius:3px;border:1px solid var(--border-strong);background:var(--paper);transition:border-color 120ms ease,background-color 120ms ease,color 120ms ease}
-.qd .track-btn:hover{border-color:var(--brand);background:var(--brand-soft)}
-.qd .track-btn.on{border-color:var(--brand);background:var(--brand);color:#FDFCF9}
-.dark .qd .track-btn.on{color:#081613}
-.qd .track-btn .code{font-family:'STIX Two Text',serif;font-weight:700;font-size:16.5px;direction:ltr;display:inline-block}
-.qd .track-btn .sub{display:block;font-size:13.5px;opacity:.86;margin-top:2px}
-
-.qd .scopes{display:grid;gap:10px;margin-top:12px}
-@media(min-width:680px){.qd .scopes{grid-template-columns:repeat(3,1fr)}}
-.qd .scope-btn{text-align:right;padding:14px 16px;border-radius:3px;border:1px solid var(--border-strong);background:var(--paper);transition:border-color 120ms ease,background-color 120ms ease}
-.qd .scope-btn:hover{border-color:var(--brand)}
-.qd .scope-btn.on{border-color:var(--brand);background:var(--brand-soft);box-shadow:inset 0 0 0 1px var(--brand)}
-.qd .scope-btn b{display:block;font-family:'Alexandria',sans-serif;font-size:14.5px;color:var(--ink)}
-.qd .scope-btn.on b{color:var(--brand)}
-.qd .scope-btn span{display:block;font-size:14px;color:var(--muted);margin-top:4px}
-
-.qd .unit-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
-.qd .unit-btn{min-height:36px;padding:0 13px;border-radius:3px;border:1px solid var(--border-strong);background:var(--sheet);font-family:'Alexandria',sans-serif;font-weight:600;font-size:13px}
-.qd .unit-btn.on{border-color:var(--brand);background:var(--brand);color:#FDFCF9}
-.dark .qd .unit-btn.on{color:#081613}
-
-.qd .pips{display:flex;gap:4px;margin:14px 0 0}
-.qd .pip{flex:1;height:5px;border-radius:1px;background:var(--border)}
-.qd .pip.cur{background:var(--ink)}
-.qd .pip.green{background:var(--green)}
-.qd .pip.amber{background:var(--amber)}
-.qd .pip.crimson{background:var(--red)}
-.qd .pip.violet{background:var(--blue)}
-
-.qd .notice{padding:13px 16px;border-radius:3px;border:1px solid var(--border);background:var(--band);margin-top:16px;font-size:15.5px}
-.qd .notice.good{background:var(--green-soft);border-color:color-mix(in srgb, var(--green) 40%, transparent)}
-.qd .notice.warn{background:var(--red-soft);border-color:color-mix(in srgb, var(--red) 40%, transparent)}
-.qd .notice.info{background:var(--amber-soft);border-color:color-mix(in srgb, var(--amber) 40%, transparent)}
-
-.qd .stmt-box{margin-top:16px;border-radius:3px;border:1px solid var(--border);background:var(--paper);padding:16px 20px}
-.qd .sol-box{margin-top:16px;border-radius:3px;border:1px solid color-mix(in srgb, var(--green) 35%, var(--border));background:var(--green-soft);padding:16px 20px}
-
-.qd .hint-item{padding:13px 16px;border-radius:3px;border:1px solid color-mix(in srgb, var(--amber) 35%, var(--border));background:var(--amber-soft);margin-top:10px}
-.qd .hint-item b{display:block;font-family:'Alexandria',sans-serif;font-size:14px;color:var(--amber);margin-bottom:4px}
-
-.qd .kpi-grid{display:grid;grid-template-columns:repeat(2,1fr);margin-top:18px;border-top:1.5px solid var(--ink);border-bottom:1px solid var(--border)}
-@media(min-width:680px){.qd .kpi-grid{grid-template-columns:repeat(4,1fr)}}
-.qd .kpi{padding:14px 16px;border-inline-start:1px solid var(--border)}
-.qd .kpi:first-child{border-inline-start:0}
-.qd .kpi .v{font-family:'STIX Two Text',serif;font-size:28px;font-weight:700;line-height:1.15;font-variant-numeric:tabular-nums}
-.qd .kpi .l{font-size:13.5px;color:var(--muted);margin-top:3px}
-
-.qd .tbl{width:100%;border-collapse:collapse;font-size:15px;background:var(--sheet);margin-top:14px;border-top:1.5px solid var(--ink);border-bottom:1px solid var(--border)}
-.qd .tbl th,.qd .tbl td{border-bottom:1px solid var(--border);padding:11px 12px;text-align:right;vertical-align:top;line-height:1.7}
-.qd .tbl th{background:var(--band);font-family:'Alexandria',sans-serif;font-size:13px;font-weight:600;color:var(--muted);white-space:nowrap}
-
-.qd .plan-card{border-radius:3px;border:1px solid color-mix(in srgb, var(--red) 35%, var(--border));background:var(--red-soft);padding:15px 18px;margin-top:12px}
-.qd .plan-card.amber{border-color:color-mix(in srgb, var(--amber) 38%, var(--border));background:var(--amber-soft)}
-.qd .quiet-links{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:16px;padding-top:12px;border-top:1px solid var(--border)}
-.qd .qlink{display:inline-flex;align-items:center;gap:5px;font-family:'Alexandria',sans-serif;font-size:13px;font-weight:500;color:var(--muted);transition:color 120ms ease}
-.qd .qlink:hover:not(:disabled){color:var(--brand)}
-.qd .qlink:disabled{opacity:.45;cursor:not-allowed}
-.qd .chosen-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;border:1px solid var(--border);background:var(--band);border-radius:3px}
-.qd .center{min-height:45vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center}
-@media print{.qd .no-print{display:none!important}.qd{background:#fff;padding:0}.qd .sheet{border:1px solid #cbd5e1;box-shadow:none}}
-`;
-
 function loadSavedToken(): string | null {
   try {
     const raw = localStorage.getItem(STUDENT_DIAG_TOKEN_KEY);
@@ -343,8 +250,37 @@ function saveToken(token: string | null): void {
   }
 }
 
+function secondaryPhaseNote(phase: SessionCurrentItem['phase']): {
+  label: string;
+  tone: '' | 'warn' | 'amber';
+} | null {
+  switch (phase) {
+    case 'phase1':
+      return null; // Keep phase 1 completely clean — zero useless status pill
+    case 'phase1_rubric':
+      return { label: 'مطابقة الحل النموذجي', tone: '' };
+    case 'phase2_probe':
+    case 'phase2_rubric':
+      return { label: 'سؤال قصير للتحقق', tone: 'warn' };
+    case 'backtrack':
+    case 'backtrack_rubric':
+      return { label: 'تحقق من قاعدة سابقة', tone: 'warn' };
+    case 'phase3_remediation':
+      return { label: 'توضيح وتلميحات متدرّجة', tone: 'amber' };
+    case 'phase3_transfer':
+      return { label: 'تطبيق مشابه بمفردك', tone: '' };
+    case 'resolved':
+      return { label: 'تم تقييم هذا السؤال', tone: '' };
+  }
+}
+
 export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = ({
   initialTrack,
+  darkMode = false,
+  onToggleDark,
+  onNavigateLanding,
+  educatorToken: externalEducatorToken = null,
+  onEducatorAuthenticated,
 }) => {
   const [tracks, setTracks] = useState<PublicTrackMeta[]>([]);
   const [currentPeriod, setCurrentPeriod] = useState<AcademicPeriodInfo | null>(null);
@@ -367,19 +303,40 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
   const [hasSavedToken, setHasSavedToken] = useState<boolean>(() => Boolean(loadSavedToken()));
   const [busy, setBusy] = useState<boolean>(false);
 
-  // Local student draft inputs for the CURRENT step only
-  const [phase1Input, setPhase1Input] = useState<string>('');
-  const [phase1Drawing, setPhase1Drawing] = useState<GeoDrawingSnapshot>(EMPTY_GEO_DRAWING);
+  // Per-sub-question student work
+  const [activeSubIdx, setActiveSubIdx] = useState<number>(0);
+  const [subAnswers, setSubAnswers] = useState<Record<string, string>>({});
+  const [subDrawings, setSubDrawings] = useState<Record<string, GeoDrawingSnapshot>>({});
+  const [subDrafts, setSubDrafts] = useState<Record<string, SilentDraftState>>({});
+
+  // Secondary phase inputs
   const [probeInput, setProbeInput] = useState<string>('');
   const [backtrackInput, setBacktrackInput] = useState<string>('');
   const [transferInput, setTransferInput] = useState<string>('');
 
+  // Teacher Slide-Over Drawer & Manual Input Override
+  const [drawerOpen, setDrawerOpen] = useState<boolean>(false);
+  const [localEducatorToken, setLocalEducatorToken] = useState<string | null>(externalEducatorToken);
+  const [manualOverride, setManualOverride] = useState<ManualPrimitiveOverride>('auto');
+
+  // Mobile (< 900px) Peek Mode
+  const [mobileFocused, setMobileFocused] = useState<boolean>(false);
+  const [mobilePromptModal, setMobilePromptModal] = useState<boolean>(false);
+
+  useEffect(() => {
+    setLocalEducatorToken(externalEducatorToken);
+  }, [externalEducatorToken]);
+
   const resetLocalDrafts = useCallback(() => {
-    setPhase1Input('');
-    setPhase1Drawing(EMPTY_GEO_DRAWING);
+    setActiveSubIdx(0);
+    setSubAnswers({});
+    setSubDrawings({});
+    setSubDrafts({});
     setProbeInput('');
     setBacktrackInput('');
     setTransferInput('');
+    setManualOverride('auto');
+    setMobileFocused(false);
   }, []);
 
   const safeReadJson = async <T,>(res: Response): Promise<T | null> => {
@@ -405,9 +362,7 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
       if (!res.ok || !data || !Array.isArray(data.tracks)) {
         throw new Error(data?.error || 'تعذّر الاتصال بخادم الاختبار حالياً. أعد المحاولة بعد قليل.');
       }
-      if (data.currentPeriod) {
-        setCurrentPeriod(data.currentPeriod);
-      }
+      if (data.currentPeriod) setCurrentPeriod(data.currentPeriod);
       setTracks(data.tracks);
       const preferred =
         (initialTrack && data.tracks.find((t) => t.track === initialTrack)) ||
@@ -433,6 +388,28 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
   useEffect(() => {
     void fetchCatalog();
   }, [fetchCatalog]);
+
+  // Silently validate saved token on mount so stale tokens never emit 404 console errors
+  useEffect(() => {
+    const tok = loadSavedToken();
+    if (!tok) return;
+    let active = true;
+    void fetch('/api/diag/sessions/current?silent=1', {
+      headers: { 'X-Diag-Session': tok },
+    })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d: { sessionToken?: string } | null) => {
+        if (!active) return;
+        if (!d?.sessionToken) {
+          saveToken(null);
+          setHasSavedToken(false);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const cycleTracks = useMemo(
     () => tracks.filter((t) => t.cycle === selectedCycle),
@@ -477,7 +454,6 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
       setHasSavedToken(true);
       resetLocalDrafts();
       setSession(data);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch (err: unknown) {
       setErrorMsg(err instanceof Error ? err.message : 'تعذّر بدء الاختبار.');
     } finally {
@@ -494,10 +470,10 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
     setBusy(true);
     setErrorMsg(null);
     try {
-      const res = await fetch('/api/diag/sessions/current', {
+      const res = await fetch('/api/diag/sessions/current?silent=1', {
         headers: { 'X-Diag-Session': token },
       });
-      const data = await safeReadJson<SessionViewResponse & { error?: string }>(res);
+      const data = await safeReadJson<SessionViewResponse & { active?: boolean }>(res);
       if (!res.ok || !data?.sessionToken) {
         saveToken(null);
         setHasSavedToken(false);
@@ -507,7 +483,6 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
       saveToken(data.sessionToken);
       resetLocalDrafts();
       setSession(data);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch {
       setErrorMsg('تعذّر استرجاع الجلسة السابقة.');
     } finally {
@@ -540,16 +515,9 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
         }
         throw new Error(data?.error || 'تعذّر إرسال الإجابة. أعد المحاولة.');
       }
-      if (data.sessionToken) {
-        saveToken(data.sessionToken);
-      }
-      if (opts?.resetDrafts) {
-        resetLocalDrafts();
-      }
+      if (data.sessionToken) saveToken(data.sessionToken);
+      if (opts?.resetDrafts) resetLocalDrafts();
       setSession(data);
-      if (data.screen === 'report') {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
     } catch (err: unknown) {
       setErrorMsg(err instanceof Error ? err.message : 'تعذّر معالجة الطلب.');
     } finally {
@@ -557,996 +525,1580 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
     }
   };
 
+  const handleTeacherDecision = async (
+    decision: 'independent_mastery' | 'first_error_probe' | 'remediation_hints' | 'dag_backtrack'
+  ) => {
+    if (!session || !localEducatorToken) return;
+    setBusy(true);
+    setErrorMsg(null);
+    try {
+      const res = await fetch('/api/educator/diag-decision', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${localEducatorToken}`,
+        },
+        body: JSON.stringify({
+          sessionToken: session.sessionToken,
+          decision,
+        }),
+      });
+      const data = await safeReadJson<SessionViewResponse & { error?: string }>(res);
+      if (!res.ok || !data) {
+        throw new Error(data?.error || 'تعذّر تنفيذ قرار المقيّم.');
+      }
+      if (data.sessionToken) saveToken(data.sessionToken);
+      setSession(data);
+      setDrawerOpen(false);
+    } catch (err: unknown) {
+      setErrorMsg(err instanceof Error ? err.message : 'تعذّر تنفيذ قرار المقيّم.');
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  // ==================== DERIVED SUB-QUESTION & PRIMITIVE DATA ====================
   const currentItem = session?.currentItem ?? null;
 
-  const geoContext = useMemo(() => {
-    if (!currentItem) return null;
-    const domainHint = /هندسة|أشكال|فضاء/.test(currentItem.domainAr)
-      ? 'GEO'
-      : /دوال|معطيات|إحصاء|احتمال/.test(currentItem.domainAr)
-        ? 'DAT'
-        : undefined;
-    return detectGeoContext(
-      currentItem.statementAr,
-      domainHint,
-      currentItem.hasFigure,
-      currentItem.actionVerbAr
-    );
-  }, [currentItem]);
-
-  const hasDrawingContent =
-    phase1Drawing.points.length > 0 ||
-    phase1Drawing.shapes.length > 0 ||
-    phase1Drawing.strokes.length > 0;
-
-  const shell = (children: React.ReactNode, wide = false) => (
-    <div className="qd">
-      <style>{CSS}</style>
-      <div className={wide ? 'w wide' : 'w'}>{children}</div>
-    </div>
+  const exerciseStructure = useMemo(
+    () => extractExerciseStructure(currentItem?.statementAr ?? ''),
+    [currentItem?.statementAr]
   );
 
+  const subQuestions = exerciseStructure.subQuestions;
+  const safeSubIdx = Math.min(activeSubIdx, Math.max(0, subQuestions.length - 1));
+  const activeSub = subQuestions[safeSubIdx] ?? null;
+
+  const sharedIntroText = useMemo(
+    () => exerciseStructure.introLines.map((l) => l.text).join('\n'),
+    [exerciseStructure.introLines]
+  );
+
+  const activeClassification = useMemo(() => {
+    if (!currentItem || !activeSub) return null;
+    const combinedSubText = [activeSub.text, ...activeSub.items].filter(Boolean).join('\n');
+    return classifySubQuestion({
+      subText: combinedSubText,
+      sharedIntro: sharedIntroText,
+      domainAr: currentItem.domainAr,
+      track: session?.track,
+      hasFigure: currentItem.hasFigure,
+      actionVerbAr: currentItem.actionVerbAr,
+      isMultiPart: exerciseStructure.isMultiPart,
+    });
+  }, [currentItem, activeSub, sharedIntroText, session?.track, exerciseStructure.isMultiPart]);
+
+  useEffect(() => {
+    setActiveSubIdx(0);
+    setManualOverride('auto');
+  }, [currentItem?.questionNumber, currentItem?.altIndex]);
+
+  const effectivePrimitive: AnswerPrimitiveKind = useMemo(() => {
+    if (manualOverride !== 'auto') return manualOverride;
+    return activeClassification?.primitive ?? 'math_slot';
+  }, [manualOverride, activeClassification]);
+
+  const isSubCompleted = useCallback(
+    (subId: string): boolean => {
+      const ans = (subAnswers[subId] || '').trim();
+      const drw = hasGeoDrawingContent(subDrawings[subId]);
+      const dft = subDrafts[subId];
+      const paper = Boolean(dft?.paperDone || dft?.paperImageDataUrl);
+      return Boolean(ans || drw || paper);
+    },
+    [subAnswers, subDrawings, subDrafts]
+  );
+
+  const completedSubCount = useMemo(
+    () => subQuestions.filter((sq) => isSubCompleted(sq.id)).length,
+    [subQuestions, isSubCompleted]
+  );
+
+  const composedFullAnswer = useMemo(() => {
+    const parts: string[] = [];
+    for (const sq of subQuestions) {
+      const ans = (subAnswers[sq.id] || '').trim();
+      const dft = subDrafts[sq.id];
+      const steps = dft?.stepsText.trim() || '';
+      const paperNote = dft?.paperDone ? 'أنجز على الدفتر' : '';
+      const body = [ans, steps ? `الخطوات: ${steps}` : '', paperNote].filter(Boolean).join(' · ');
+      if (body) {
+        parts.push(sq.marker ? `${sq.marker} ${body}` : body);
+      }
+    }
+    return parts.join('\n');
+  }, [subQuestions, subAnswers, subDrafts]);
+
+  const anyDrawingPresent = useMemo(
+    () => Object.values(subDrawings).some((d) => hasGeoDrawingContent(d)),
+    [subDrawings]
+  );
+
+  const probeClassification = useMemo(() => {
+    if (!currentItem?.probe?.promptAr) return null;
+    return classifySubQuestion({
+      subText: currentItem.probe.promptAr,
+      domainAr: currentItem.domainAr,
+      track: session?.track,
+      hasFigure: false,
+      actionVerbAr: currentItem.actionVerbAr,
+    });
+  }, [currentItem, session?.track]);
+
+  const backtrackClassification = useMemo(() => {
+    if (!currentItem?.backtrack?.promptAr) return null;
+    return classifySubQuestion({
+      subText: currentItem.backtrack.promptAr,
+      domainAr: currentItem.domainAr,
+      track: currentItem.backtrack.prereqTrack || session?.track,
+      hasFigure: false,
+    });
+  }, [currentItem, session?.track]);
+
+  const transferClassification = useMemo(() => {
+    if (!currentItem?.transfer?.promptAr) return null;
+    return classifySubQuestion({
+      subText: currentItem.transfer.promptAr,
+      domainAr: currentItem.domainAr,
+      track: session?.track,
+      hasFigure: false,
+    });
+  }, [currentItem, session?.track]);
+
+  const activeTrackCode = session?.track || selectedTrackMeta?.track || selectedTrack;
+  const activeTrackLabel = friendlyTrackName(
+    activeTrackCode,
+    session?.trackLabelAr || selectedTrackMeta?.streamAr
+  );
+
+  // ==================== CLEAN SINGLE-ROW TOP BAR (MATCHES LANDING PAGE) ====================
+  const renderTopBar = () => {
+    const pct =
+      session && session.totalQuestions > 0 && currentItem
+        ? Math.min(100, Math.round((currentItem.questionNumber / session.totalQuestions) * 100))
+        : 0;
+
+    return (
+      <header className="qv2-topbar no-print">
+        {/* Right (Start in RTL): Authentic QED Logo + Grade + الصفحة الرئيسية */}
+        <div className="qv2-top-start">
+          <button
+            type="button"
+            className="qv2-brand-btn"
+            onClick={() => onNavigateLanding?.()}
+            title="العودة إلى الصفحة الرئيسية"
+          >
+            <QEDSymbolSvg size={26} tone="emerald-tile" className="shrink-0" />
+            <span>QED للرياضيات</span>
+          </button>
+
+          <span className="qv2-vrule qv2-hide-sm" aria-hidden="true" />
+          <span className="qv2-grade-text qv2-hide-sm">{activeTrackLabel}</span>
+
+          {onNavigateLanding && (
+            <button
+              type="button"
+              className="qv2-top-btn quiet qv2-hide-sm"
+              onClick={onNavigateLanding}
+            >
+              <ArrowRight size={14} />
+              <span>الصفحة الرئيسية</span>
+            </button>
+          )}
+        </div>
+
+        {/* Center: Clean Slim Progress Bar + Question Counter (No Stress Timer) */}
+        <div className="qv2-top-center">
+          {session && session.screen === 'running' && currentItem ? (
+            <div className="qv2-progress-center">
+              <span className="qv2-q-counter">
+                السؤال {currentItem.questionNumber} من {session.totalQuestions}
+              </span>
+              <div className="qv2-prog-track" aria-hidden="true">
+                <div className="qv2-prog-fill" style={{ width: `${pct}%` }} />
+              </div>
+            </div>
+          ) : (
+            <span className="qv2-grade-text qv2-hide-sm">
+              فضاء التلميذ · من الأولى ابتدائي إلى البكالوريا
+            </span>
+          )}
+        </div>
+
+        {/* Left (End in RTL): Theme Toggle + وضع الأستاذ + إنهاء الاختبار */}
+        <div className="qv2-top-end">
+          {onToggleDark && (
+            <button
+              type="button"
+              className="qv2-icon-btn"
+              onClick={onToggleDark}
+              title={darkMode ? 'الوضع النهاري' : 'الوضع الليلي'}
+              aria-label={darkMode ? 'التبديل إلى الوضع النهاري' : 'التبديل إلى الوضع الليلي'}
+            >
+              <Contrast size={15} />
+            </button>
+          )}
+
+          <button
+            type="button"
+            className={`qv2-top-btn ${drawerOpen || localEducatorToken ? 'active' : 'quiet'}`}
+            onClick={() => setDrawerOpen(true)}
+            aria-haspopup="dialog"
+            aria-expanded={drawerOpen}
+          >
+            <ShieldCheck size={14} />
+            <span>وضع الأستاذ</span>
+            <ChevronDown size={13} />
+          </button>
+
+          {session && session.screen === 'running' && (
+            <button
+              type="button"
+              className="qv2-top-btn danger"
+              disabled={busy}
+              onClick={() => void dispatchAction({ action: 'finish_early' })}
+            >
+              إنهاء الاختبار
+            </button>
+          )}
+        </div>
+      </header>
+    );
+  };
+
+  const renderDrawer = () => (
+    <TeacherSlideOverDrawer
+      open={drawerOpen}
+      onClose={() => setDrawerOpen(false)}
+      sessionToken={session?.sessionToken ?? null}
+      currentPhase={currentItem?.phase ?? null}
+      educatorToken={localEducatorToken}
+      onEducatorAuthenticated={(tok) => {
+        setLocalEducatorToken(tok);
+        onEducatorAuthenticated?.(tok);
+      }}
+      manualOverride={manualOverride}
+      onManualOverrideChange={setManualOverride}
+      onTeacherDecision={(d) => void handleTeacherDecision(d)}
+      busy={busy}
+    />
+  );
+
+  // ==================== LOADING & ERROR STATES ====================
   if (loadingCatalog) {
-    return shell(
-      <div className="center">
-        <Loader2 size={24} className="animate-spin" />
-        <p style={{ fontSize: 18 }}>جاري تحضير ورقة الاختبار…</p>
+    return (
+      <div className="qv2">
+        {renderTopBar()}
+        <div className="qv2-center">
+          <Loader2 size={24} className="animate-spin qv2-accent-ic" />
+          <p style={{ fontSize: 17, fontWeight: 700 }}>جاري تحضير ورقة الاختبار…</p>
+        </div>
+        {renderDrawer()}
       </div>
     );
   }
 
   if (!session && tracks.length === 0) {
-    return shell(
-      <div className="center">
-        <AlertCircle size={26} className="c-red" />
-        <h2>تعذّر فتح الاختبار</h2>
-        <p className="muted sm">{errorMsg || 'تعذّر تحميل الأسئلة حالياً. أعد المحاولة بعد قليل.'}</p>
-        <button type="button" className="btn pri" onClick={() => void fetchCatalog()}>
-          <RefreshCw size={15} />
-          أعد المحاولة
-        </button>
+    return (
+      <div className="qv2">
+        {renderTopBar()}
+        <div className="qv2-center">
+          <AlertCircle size={28} className="qv2-c-red" />
+          <h2>تعذّر فتح الاختبار</h2>
+          <p className="qv2-muted-sm">
+            {errorMsg || 'تعذّر تحميل الأسئلة حالياً. أعد المحاولة بعد قليل.'}
+          </p>
+          <button type="button" className="qv2-btn-pri" onClick={() => void fetchCatalog()}>
+            <RefreshCw size={15} />
+            أعد المحاولة
+          </button>
+        </div>
+        {renderDrawer()}
       </div>
     );
   }
 
-  // ===================== SETUP SCREEN (SIMPLE & DIRECT) =====================
+  // ==================== SETUP SCREEN ====================
   if (!session) {
     const activeTrackTitle = selectedTrackMeta
       ? friendlyTrackName(selectedTrackMeta.track, selectedTrackMeta.streamAr)
       : friendlyTrackName(selectedTrack);
 
-    return shell(
-      <div className="sheet">
-        <h1 className="title-h1" style={{ paddingTop: 0 }}>
-          لنبدأ الاختبار
-        </h1>
+    const effectiveTerm: AcademicTermCode =
+      selectedTerm === 'auto' ? (currentPeriod?.term ?? 'T1') : selectedTerm;
+    const termTitleAr =
+      selectedTerm === 'auto'
+        ? (currentPeriod?.shortLabelAr ?? 'الفصل الحالي')
+        : effectiveTerm === 'T1'
+          ? 'الفصل الأول'
+          : effectiveTerm === 'T2'
+            ? 'الفصل الثاني'
+            : effectiveTerm === 'T3'
+              ? 'الفصل الثالث'
+              : 'كل السنة';
+    const termSubAr =
+      selectedTerm === 'auto' && currentPeriod?.hintAr
+        ? currentPeriod.hintAr
+        : effectiveTerm === 'all'
+          ? 'أسئلة متنوّعة من كل مقاطع السنة الدراسية'
+          : `أسئلة مختارة من مقاطع ${termTitleAr} فقط`;
+    const termQuestionCount =
+      selectedTerm === 'auto'
+        ? (selectedTrackMeta?.termCount ?? selectedTrackMeta?.quickCount ?? 7)
+        : (selectedTrackMeta?.quickCount ?? 7);
 
-        {errorMsg && (
-          <div className="notice warn" role="alert">
-            {errorMsg}
-          </div>
-        )}
+    return (
+      <div className="qv2">
+        {renderTopBar()}
+        <main className="qv2-page-wrap">
+          <div className="qv2-sheet">
+            <h1 className="qv2-h1">لنبدأ الاختبار</h1>
 
-        {hasSavedToken && (
-          <div
-            className="notice info"
-            style={{
-              display: 'flex',
-              flexWrap: 'wrap',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              gap: 12,
-            }}
-          >
-            <span>لديك اختبار سابق لم تكمله بعد.</span>
-            <div style={{ display: 'flex', gap: 8 }}>
-              <button
-                type="button"
-                className="btn sm pri"
-                disabled={busy}
-                onClick={() => void handleResumeSavedSession()}
-              >
-                أكمل من حيث توقّفت
-              </button>
-              <button
-                type="button"
-                className="btn sm"
-                onClick={() => {
-                  saveToken(null);
-                  setHasSavedToken(false);
-                }}
-              >
-                ابدأ من جديد
-              </button>
-            </div>
-          </div>
-        )}
-
-        <div className="sec-block" style={{ borderTop: 0, marginTop: 14, paddingTop: 6 }}>
-          {!pickingTrack ? (
-            <div className="chosen-bar">
-              <div>
-                <span className="xs muted" style={{ display: 'block' }}>
-                  سنتك الدراسية
-                </span>
-                <strong style={{ fontFamily: "'Alexandria', sans-serif", fontSize: 17 }}>
-                  {activeTrackTitle}
-                </strong>
+            {errorMsg && (
+              <div className="qv2-notice warn" style={{ marginTop: 14 }} role="alert">
+                {errorMsg}
               </div>
-              <button
-                type="button"
-                className="btn sm"
-                onClick={() => setPickingTrack(true)}
-              >
-                تغيير السنة
-              </button>
-            </div>
-          ) : (
-            <div>
+            )}
+
+            {hasSavedToken && (
               <div
+                className="qv2-notice info"
                 style={{
+                  marginTop: 14,
                   display: 'flex',
                   flexWrap: 'wrap',
                   alignItems: 'center',
                   justifyContent: 'space-between',
                   gap: 10,
-                  marginBottom: 12,
                 }}
               >
-                <h2 className="sec-h2" style={{ marginBottom: 0 }}>
-                  اختر سنتك الدراسية
-                </h2>
-                <div className="tabs" role="tablist" aria-label="الأطوار الدراسية">
-                  {CYCLE_META.map((c) => (
+                <span>لديك اختبار سابق لم تكمله بعد.</span>
+                <div style={{ display: 'flex', gap: 8 }}>
+                  <button
+                    type="button"
+                    className="qv2-btn-pri"
+                    style={{ minHeight: 36, padding: '0 14px', fontSize: 13 }}
+                    disabled={busy}
+                    onClick={() => void handleResumeSavedSession()}
+                  >
+                    أكمل من حيث توقّفت
+                  </button>
+                  <button
+                    type="button"
+                    className="qv2-btn-outline sm"
+                    onClick={() => {
+                      saveToken(null);
+                      setHasSavedToken(false);
+                    }}
+                  >
+                    ابدأ من جديد
+                  </button>
+                </div>
+              </div>
+            )}
+
+            <div className="qv2-sec" style={{ borderTop: 0, marginTop: 14, paddingTop: 4 }}>
+              {!pickingTrack ? (
+                <div
+                  style={{
+                    display: 'flex',
+                    flexWrap: 'wrap',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    gap: 10,
+                    padding: '12px 16px',
+                    borderRadius: 3,
+                    border: '1px solid var(--border)',
+                    background: 'var(--band)',
+                  }}
+                >
+                  <div>
+                    <span className="qv2-mini-label" style={{ display: 'block' }}>
+                      سنتك الدراسية
+                    </span>
+                    <strong style={{ fontFamily: "'Alexandria', sans-serif", fontSize: 16.5 }}>
+                      {activeTrackTitle}
+                    </strong>
+                  </div>
+                  <button
+                    type="button"
+                    className="qv2-btn-outline sm"
+                    onClick={() => setPickingTrack(true)}
+                  >
+                    تغيير السنة
+                  </button>
+                </div>
+              ) : (
+                <div>
+                  <div
+                    style={{
+                      display: 'flex',
+                      flexWrap: 'wrap',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      gap: 10,
+                    }}
+                  >
+                    <h2 className="qv2-h2" style={{ marginBottom: 0 }}>
+                      اختر سنتك الدراسية
+                    </h2>
+                    <div className="qv2-seg-tabs" role="tablist" aria-label="الأطوار الدراسية">
+                      {CYCLE_META.map((c) => (
+                        <button
+                          key={c.key}
+                          type="button"
+                          role="tab"
+                          aria-selected={selectedCycle === c.key}
+                          className={`qv2-seg-tab ${selectedCycle === c.key ? 'active' : ''}`}
+                          onClick={() => {
+                            setSelectedCycle(c.key);
+                            const first = tracks.find((t) => t.cycle === c.key);
+                            if (first) handleSelectTrack(first.track);
+                          }}
+                        >
+                          {c.labelAr}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="qv2-track-grid">
+                    {cycleTracks.map((t) => (
+                      <button
+                        key={t.track}
+                        type="button"
+                        className={`qv2-track-btn ${selectedTrack === t.track ? 'on' : ''}`}
+                        onClick={() => {
+                          handleSelectTrack(t.track);
+                          setPickingTrack(false);
+                        }}
+                      >
+                        {friendlyTrackName(t.track, t.streamAr)}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              <div style={{ marginTop: 18, maxWidth: 360 }}>
+                <label className="qv2-field-group">
+                  <span className="qv2-field-label">اسمك الأول (اختياري)</span>
+                  <input
+                    type="text"
+                    className="qv2-text-input"
+                    value={studentName}
+                    onChange={(e) => setStudentName(e.target.value)}
+                    placeholder="مثال: أمين"
+                    maxLength={60}
+                  />
+                </label>
+              </div>
+            </div>
+
+            <div className="qv2-sec">
+              <h2 className="qv2-h2">ماذا تريد أن تراجع؟</h2>
+              <div className="qv2-scopes">
+                <button
+                  type="button"
+                  className={`qv2-scope-btn ${scope === 'term' ? 'on' : ''}`}
+                  onClick={() => setScope('term')}
+                >
+                  <b>
+                    اختبار {termTitleAr} ({termQuestionCount} أسئلة)
+                  </b>
+                  <span>{termSubAr}</span>
+                </button>
+                <button
+                  type="button"
+                  className={`qv2-scope-btn ${scope === 'unit' ? 'on' : ''}`}
+                  onClick={() => setScope('unit')}
+                >
+                  <b>مقطع واحد فقط</b>
+                  <span>مناسب للمراجعة قبل الفرض</span>
+                </button>
+              </div>
+
+              {scope === 'unit' && selectedTrackMeta && selectedTrackMeta.units.length > 0 && (
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 7, marginTop: 12 }}>
+                  {selectedTrackMeta.units.map((u) => (
                     <button
-                      key={c.key}
+                      key={u}
                       type="button"
-                      role="tab"
-                      aria-selected={selectedCycle === c.key}
-                      className="tab"
-                      onClick={() => {
-                        setSelectedCycle(c.key);
-                        const first = tracks.find((t) => t.cycle === c.key);
-                        if (first) handleSelectTrack(first.track);
-                      }}
+                      className={`qv2-unit-btn ${selectedUnit === u ? 'on' : ''}`}
+                      onClick={() => setSelectedUnit(u)}
                     >
-                      {c.labelAr}
+                      المقطع {u}
                     </button>
                   ))}
                 </div>
+              )}
+
+              <div style={{ marginTop: 12, display: 'flex', flexWrap: 'wrap', gap: '8px 16px' }}>
+                <button
+                  type="button"
+                  className="qv2-btn-ghost"
+                  onClick={() => setShowTermPicker((v) => !v)}
+                >
+                  {showTermPicker
+                    ? 'إخفاء اختيار الفصل'
+                    : `الفترة الحالية: ${currentPeriod?.labelAr ?? 'الفصل الحالي'} — تغيير الفصل؟`}
+                </button>
+                <button
+                  type="button"
+                  className="qv2-btn-ghost"
+                  onClick={() => setScope(scope === 'full' ? 'term' : 'full')}
+                >
+                  {scope === 'full'
+                    ? `✓ اخترت الاختبار الشامل (${selectedTrackMeta?.fullCount ?? 16} سؤالاً) — عودة للفصل`
+                    : `الاختبار الشامل لكل السنة (${selectedTrackMeta?.fullCount ?? 16} سؤالاً)`}
+                </button>
               </div>
 
-              <div className="tracks">
-                {cycleTracks.map((t) => (
-                  <button
-                    key={t.track}
-                    type="button"
-                    className={`track-btn ${selectedTrack === t.track ? 'on' : ''}`}
-                    onClick={() => {
-                      handleSelectTrack(t.track);
-                      setPickingTrack(false);
-                    }}
-                  >
-                    <span
-                      style={{
-                        display: 'block',
-                        fontFamily: "'Alexandria', sans-serif",
-                        fontWeight: 600,
-                        fontSize: 14,
+              {showTermPicker && (
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 7, marginTop: 10 }}>
+                  {(
+                    [
+                      { id: 'auto', label: `تلقائي (${currentPeriod?.shortLabelAr ?? 'الحالي'})` },
+                      { id: 'T1', label: 'الفصل الأول' },
+                      { id: 'T2', label: 'الفصل الثاني' },
+                      { id: 'T3', label: 'الفصل الثالث' },
+                      { id: 'all', label: 'مراجعة عامة' },
+                    ] as Array<{ id: RequestedTermCode; label: string }>
+                  ).map((opt) => (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      className={`qv2-unit-btn ${scope === 'term' && selectedTerm === opt.id ? 'on' : ''}`}
+                      onClick={() => {
+                        setScope('term');
+                        setSelectedTerm(opt.id);
                       }}
                     >
-                      {friendlyTrackName(t.track, t.streamAr)}
-                    </span>
-                  </button>
-                ))}
-              </div>
+                      {opt.label}
+                    </button>
+                  ))}
+                </div>
+              )}
             </div>
-          )}
 
-          <div style={{ marginTop: 20 }}>
-            <label style={{ display: 'block', maxWidth: 360 }}>
-              <span
-                className="sm"
-                style={{
-                  display: 'block',
-                  marginBottom: 6,
-                  fontFamily: "'Alexandria', sans-serif",
-                  fontWeight: 600,
-                }}
+            <div
+              className="qv2-sec"
+              style={{
+                display: 'flex',
+                flexWrap: 'wrap',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: 14,
+              }}
+            >
+              <p className="qv2-muted-sm">
+                يُجهّز لك النظام نموذجاً خاصاً بك، وتحلّ بهدوء دون عدّاد وقت على الشاشة أو على دفترك.
+              </p>
+              <button
+                type="button"
+                className="qv2-btn-pri"
+                style={{ minHeight: 48, padding: '0 26px', fontSize: 15 }}
+                disabled={busy || !selectedTrackMeta}
+                onClick={() => void handleStartDiagnostic()}
               >
-                اسمك الأول (اختياري)
-              </span>
-              <input
-                type="text"
-                className="field-in"
-                value={studentName}
-                onChange={(e) => setStudentName(e.target.value)}
-                placeholder="مثال: أمين"
-                maxLength={60}
-              />
-            </label>
+                {busy ? <Loader2 size={16} className="animate-spin" /> : null}
+                <span>ابدأ الاختبار الآن</span>
+                <ArrowLeft size={16} />
+              </button>
+            </div>
           </div>
-        </div>
-
-        <div className="sec-block">
-          <h2 className="sec-h2">ماذا تريد أن تراجع؟</h2>
-          {(() => {
-            const effectiveTerm: AcademicTermCode =
-              selectedTerm === 'auto' ? (currentPeriod?.term ?? 'T1') : selectedTerm;
-            const termTitleAr =
-              selectedTerm === 'auto'
-                ? (currentPeriod?.shortLabelAr ?? 'الفصل الحالي')
-                : effectiveTerm === 'T1'
-                  ? 'الفصل الأول'
-                  : effectiveTerm === 'T2'
-                    ? 'الفصل الثاني'
-                    : effectiveTerm === 'T3'
-                      ? 'الفصل الثالث'
-                      : 'كل السنة';
-            const termSubAr =
-              selectedTerm === 'auto' && currentPeriod?.hintAr
-                ? currentPeriod.hintAr
-                : effectiveTerm === 'all'
-                  ? 'أسئلة متنوّعة من كل مقاطع السنة الدراسية'
-                  : `أسئلة مختارة من مقاطع ${termTitleAr} فقط`;
-            const termQuestionCount =
-              selectedTerm === 'auto'
-                ? (selectedTrackMeta?.termCount ?? selectedTrackMeta?.quickCount ?? 7)
-                : (selectedTrackMeta?.quickCount ?? 7);
-
-            return (
-              <>
-                <div className="scopes" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))' }}>
-                  <button
-                    type="button"
-                    className={`scope-btn ${scope === 'term' ? 'on' : ''}`}
-                    onClick={() => setScope('term')}
-                  >
-                    <b>
-                      اختبار {termTitleAr} ({termQuestionCount} أسئلة)
-                    </b>
-                    <span>{termSubAr}</span>
-                  </button>
-                  <button
-                    type="button"
-                    className={`scope-btn ${scope === 'unit' ? 'on' : ''}`}
-                    onClick={() => setScope('unit')}
-                  >
-                    <b>مقطع واحد فقط</b>
-                    <span>مناسب للمراجعة قبل الفرض</span>
-                  </button>
-                </div>
-
-                {scope === 'unit' && selectedTrackMeta && selectedTrackMeta.units.length > 0 && (
-                  <div className="unit-row" aria-label="اختر المقطع">
-                    {selectedTrackMeta.units.map((u) => (
-                      <button
-                        key={u}
-                        type="button"
-                        className={`unit-btn ${selectedUnit === u ? 'on' : ''}`}
-                        onClick={() => setSelectedUnit(u)}
-                      >
-                        المقطع {u}
-                      </button>
-                    ))}
-                  </div>
-                )}
-
-                <div style={{ marginTop: 12, display: 'flex', flexWrap: 'wrap', gap: '8px 18px' }}>
-                  <button
-                    type="button"
-                    className="qlink"
-                    onClick={() => setShowTermPicker((v) => !v)}
-                  >
-                    {showTermPicker
-                      ? 'إخفاء اختيار الفصل'
-                      : `الفترة الحالية: ${currentPeriod?.labelAr ?? 'الفصل الحالي'} — تغيير الفصل؟`}
-                  </button>
-                  <button
-                    type="button"
-                    className="qlink"
-                    onClick={() => setScope(scope === 'full' ? 'term' : 'full')}
-                  >
-                    {scope === 'full'
-                      ? `✓ اخترت الاختبار الشامل (${selectedTrackMeta?.fullCount ?? 16} سؤالاً) — عودة للفصل`
-                      : `الاختبار الشامل لكل السنة (${selectedTrackMeta?.fullCount ?? 16} سؤالاً)`}
-                  </button>
-                </div>
-
-                {showTermPicker && (
-                  <div className="unit-row" aria-label="اختيار الفصل الدراسي">
-                    {(
-                      [
-                        { id: 'auto', label: `تلقائي (${currentPeriod?.shortLabelAr ?? 'الحالي'})` },
-                        { id: 'T1', label: 'الفصل الأول' },
-                        { id: 'T2', label: 'الفصل الثاني' },
-                        { id: 'T3', label: 'الفصل الثالث' },
-                        { id: 'all', label: 'مراجعة عامة' },
-                      ] as Array<{ id: RequestedTermCode; label: string }>
-                    ).map((opt) => (
-                      <button
-                        key={opt.id}
-                        type="button"
-                        className={`unit-btn ${scope === 'term' && selectedTerm === opt.id ? 'on' : ''}`}
-                        onClick={() => {
-                          setScope('term');
-                          setSelectedTerm(opt.id);
-                        }}
-                      >
-                        {opt.label}
-                      </button>
-                    ))}
-                  </div>
-                )}
-              </>
-            );
-          })()}
-        </div>
-
-        <div className="sec-block" style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 14 }}>
-          <p className="sm muted">
-            يُجهّز لك النظام نموذجاً خاصاً بك، ويمكنك الحل هنا أو على دفترك.
-          </p>
-          <button
-            type="button"
-            className="btn pri"
-            style={{ minHeight: 50, padding: '0 28px', fontSize: 15.5 }}
-            disabled={busy || !selectedTrackMeta}
-            onClick={() => void handleStartDiagnostic()}
-          >
-            {busy ? <Loader2 size={16} className="animate-spin" /> : null}
-            <span>ابدأ الاختبار الآن</span>
-            <ArrowLeft size={17} />
-          </button>
-        </div>
+        </main>
+        {renderDrawer()}
       </div>
     );
   }
 
-  // ===================== REPORT SCREEN (CLEAR & SCANNABLE) =====================
+  // ==================== FINAL REPORT SCREEN ====================
   if (session.screen === 'report' && session.report) {
     const rep = session.report;
     const needsWorkCount = rep.summary.misconception + rep.summary.prereqGap;
-    const greetingName = rep.studentName && rep.studentName !== 'تلميذ' ? ` يا ${rep.studentName}` : '';
+    const greetingName =
+      rep.studentName && rep.studentName !== 'تلميذ' ? ` يا ${rep.studentName}` : '';
 
-    return shell(
-      <div className="sheet">
-        <div className="folio">
-          <span>
-            {friendlyTrackName(session.track, session.trackLabelAr)}
-            {session.termLabelAr ? ` · ${session.termLabelAr}` : ''}
-            {session.variantCode ? ` · ${session.variantCode}` : ''}
-          </span>
-          <span>المدة: {rep.durationMinutes} دقيقة</span>
-        </div>
-
-        <h1 className="title-h1">انتهيت{greetingName} — هذه نتيجتك</h1>
-
-        <div className="kpi-grid" style={{ gridTemplateColumns: 'repeat(3, 1fr)' }}>
-          <div className="kpi">
-            <div className="v c-green">{rep.summary.demonstrated}</div>
-            <div className="l">دروس متقنة</div>
-          </div>
-          <div className="kpi">
-            <div className="v c-amber">{rep.summary.assisted}</div>
-            <div className="l">للتثبيت</div>
-          </div>
-          <div className="kpi">
-            <div className="v c-red">{needsWorkCount}</div>
-            <div className="l">تحتاج مراجعة</div>
-          </div>
-        </div>
-
-        <div className="sec-block">
-          <h2 className="sec-h2">ماذا تراجع أولاً؟</h2>
-          {rep.remediationPlan.length === 0 ? (
-            <div className="notice good">
-              أحسنت! أجبت عن كل الدروس بشكل ممتاز. يمكنك الآن تجربة مقطع آخر أو التدرّب على تمارين إضافية.
+    return (
+      <div className="qv2">
+        {renderTopBar()}
+        <main className="qv2-page-wrap">
+          <div className="qv2-sheet">
+            <div
+              style={{
+                display: 'flex',
+                flexWrap: 'wrap',
+                justifyContent: 'space-between',
+                gap: 10,
+                paddingBottom: 12,
+                marginBottom: 14,
+                borderBottom: '1px solid var(--border)',
+                fontSize: 13.5,
+                color: 'var(--muted)',
+              }}
+            >
+              <span>
+                {activeTrackLabel}
+                {session.termLabelAr ? ` · ${session.termLabelAr}` : ''}
+                {session.variantCode ? ` · ${session.variantCode}` : ''}
+              </span>
+              <span>المدة: {rep.durationMinutes} دقيقة</span>
             </div>
-          ) : (
-            rep.remediationPlan.map((item) => (
-              <div
-                key={item.stepNumber}
-                className={`plan-card ${item.statusTone === 'amber' ? 'amber' : ''}`}
-              >
-                <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: 8 }}>
-                  <strong style={{ fontFamily: "'Alexandria', sans-serif", fontSize: 15.5 }}>
-                    {item.stepNumber}. {item.titleAr}
-                  </strong>
-                  <span className="xs muted">المقطع {item.unit}</span>
-                </div>
-                {item.prereqNeededAr && (
-                  <p className="sm c-red" style={{ marginTop: 6, fontWeight: 700 }}>
-                    راجع أولاً هذه القاعدة السابقة: {item.prereqNeededAr}
-                  </p>
-                )}
-                <p className="sm" style={{ marginTop: 6 }}>
-                  <MathText text={item.noteAr} />
-                </p>
-                {item.alternativeTipAr && (
-                  <p className="sm muted" style={{ marginTop: 4 }}>
-                    نصيحة: <MathText text={item.alternativeTipAr} />
-                  </p>
-                )}
+
+            <h1 className="qv2-h1">انتهيت{greetingName} — هذه نتيجتك</h1>
+
+            <div className="qv2-kpi-grid">
+              <div className="qv2-kpi">
+                <div className="v qv2-c-brand">{rep.summary.demonstrated}</div>
+                <div className="l">دروس متقنة بمفردك</div>
               </div>
-            ))
-          )}
-        </div>
-
-        <div className="sec-block">
-          <button
-            type="button"
-            className="qlink no-print"
-            onClick={() => setShowReportTable((v) => !v)}
-          >
-            {showReportTable ? 'إخفاء جدول تفاصيل الأسئلة' : `عرض تفاصيل كل الأسئلة (${rep.allItems.length})`}
-          </button>
-
-          {showReportTable && (
-            <div style={{ overflowX: 'auto', marginTop: 10 }}>
-              <table className="tbl">
-                <thead>
-                  <tr>
-                    <th>#</th>
-                    <th>الدرس</th>
-                    <th>المقطع</th>
-                    <th>النتيجة</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {rep.allItems.map((row) => (
-                    <tr key={row.index}>
-                      <td>{row.index}</td>
-                      <td>{row.titleAr}</td>
-                      <td>المقطع {row.unit}</td>
-                      <td
-                        style={{ fontWeight: 700 }}
-                        className={
-                          row.statusTone === 'green'
-                            ? 'c-green'
-                            : row.statusTone === 'amber'
-                              ? 'c-amber'
-                              : row.statusTone === 'crimson'
-                                ? 'c-red'
-                                : ''
-                        }
-                      >
-                        {row.statusLabelAr}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+              <div className="qv2-kpi">
+                <div className="v qv2-c-amber">{rep.summary.assisted}</div>
+                <div className="l">للتثبيت بعد مساعدة</div>
+              </div>
+              <div className="qv2-kpi">
+                <div className="v qv2-c-red">{needsWorkCount}</div>
+                <div className="l">تحتاج مراجعة</div>
+              </div>
             </div>
-          )}
-        </div>
 
-        <div className="sec-block no-print" style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
-          <button type="button" className="btn pri" onClick={() => window.print()}>
-            <Printer size={16} />
-            طباعة النتيجة
-          </button>
-          <button
-            type="button"
-            className="btn"
-            onClick={() => {
-              saveToken(null);
-              setHasSavedToken(false);
-              setShowReportTable(false);
-              resetLocalDrafts();
-              setSession(null);
-            }}
-          >
-            <RotateCcw size={16} />
-            اختبار جديد
-          </button>
-        </div>
+            <div className="qv2-sec">
+              <h2 className="qv2-h2">ماذا تراجع أولاً؟</h2>
+              {rep.remediationPlan.length === 0 ? (
+                <div className="qv2-notice good">
+                  أحسنت! أجبت عن كل الدروس بشكل مستقل وممتاز. يمكنك الآن تجربة مقطع آخر أو التدرّب
+                  على تمارين إضافية.
+                </div>
+              ) : (
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+                  {rep.remediationPlan.map((item) => (
+                    <div
+                      key={item.stepNumber}
+                      className={`qv2-notice ${item.statusTone === 'amber' ? 'info' : 'warn'}`}
+                    >
+                      <div
+                        style={{
+                          display: 'flex',
+                          flexWrap: 'wrap',
+                          justifyContent: 'space-between',
+                          gap: 8,
+                        }}
+                      >
+                        <strong style={{ fontFamily: "'Alexandria', sans-serif", fontSize: 15 }}>
+                          {item.stepNumber}. {item.titleAr}
+                        </strong>
+                        <span className="qv2-mini-label">المقطع {item.unit}</span>
+                      </div>
+                      {item.prereqNeededAr && (
+                        <p className="qv2-sm qv2-c-red" style={{ marginTop: 6, fontWeight: 700 }}>
+                          راجع أولاً هذه القاعدة القبلية: {item.prereqNeededAr}
+                        </p>
+                      )}
+                      <p className="qv2-sm" style={{ marginTop: 6 }}>
+                        <MathText text={item.noteAr} />
+                      </p>
+                      {item.alternativeTipAr && (
+                        <p className="qv2-muted-sm" style={{ marginTop: 4 }}>
+                          نصيحة: <MathText text={item.alternativeTipAr} />
+                        </p>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <div className="qv2-sec">
+              <button
+                type="button"
+                className="qv2-btn-ghost no-print"
+                onClick={() => setShowReportTable((v) => !v)}
+              >
+                {showReportTable
+                  ? 'إخفاء جدول تفاصيل الأسئلة'
+                  : `عرض تفاصيل كل الأسئلة (${rep.allItems.length})`}
+              </button>
+
+              {showReportTable && (
+                <div className="qv2-table-scroll" style={{ marginTop: 10 }}>
+                  <table className="qv2-grid-tbl">
+                    <thead>
+                      <tr>
+                        <th>#</th>
+                        <th style={{ textAlign: 'right' }}>الدرس</th>
+                        <th>المقطع</th>
+                        <th>النتيجة</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {rep.allItems.map((row) => (
+                        <tr key={row.index}>
+                          <td>{row.index}</td>
+                          <td style={{ textAlign: 'right' }}>{row.titleAr}</td>
+                          <td>المقطع {row.unit}</td>
+                          <td
+                            style={{ fontWeight: 700 }}
+                            className={
+                              row.statusTone === 'green'
+                                ? 'qv2-c-brand'
+                                : row.statusTone === 'amber'
+                                  ? 'qv2-c-amber'
+                                  : row.statusTone === 'crimson'
+                                    ? 'qv2-c-red'
+                                    : ''
+                            }
+                          >
+                            {row.statusLabelAr}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            </div>
+
+            <div className="qv2-sec no-print" style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+              <button type="button" className="qv2-btn-pri" onClick={() => window.print()}>
+                <Printer size={16} />
+                طباعة النتيجة
+              </button>
+              <button
+                type="button"
+                className="qv2-btn-outline"
+                onClick={() => {
+                  saveToken(null);
+                  setHasSavedToken(false);
+                  setShowReportTable(false);
+                  resetLocalDrafts();
+                  setSession(null);
+                }}
+              >
+                <RotateCcw size={16} />
+                اختبار جديد
+              </button>
+            </div>
+          </div>
+        </main>
+        {renderDrawer()}
       </div>
     );
   }
 
-  // ===================== RUNNING SCREEN (CALM & FOCUSED) =====================
-  if (!currentItem) {
-    return shell(<div className="center">جاري تجهيز السؤال…</div>);
+  // ==================== RUNNING SCREEN — CLEAN EDITORIAL SPLIT-PANE ====================
+  if (!currentItem || !activeSub || !activeClassification) {
+    return (
+      <div className="qv2">
+        {renderTopBar()}
+        <div className="qv2-center">جاري تجهيز السؤال…</div>
+        {renderDrawer()}
+      </div>
+    );
   }
 
-  const hasTypedOrDrawn = Boolean(phase1Input.trim() || hasDrawingContent);
+  const isPhase1 = currentItem.phase === 'phase1';
+  const isDirectSvgMode = isPhase1 && effectivePrimitive === 'direct_svg';
+  const phaseNote = secondaryPhaseNote(currentItem.phase);
+  const hasNextSub = safeSubIdx < subQuestions.length - 1;
+  const activeMarkerClean = activeSub.marker ? activeSub.marker.replace(/\)$/, '') : String(safeSubIdx + 1);
+  const nextSubMarker = hasNextSub
+    ? subQuestions[safeSubIdx + 1]?.marker?.replace(/\)$/, '') || String(safeSubIdx + 2)
+    : null;
 
-  return shell(
-    <div className="sheet">
-      <div className="folio">
-        <span style={{ color: 'var(--ink)', fontWeight: 700 }}>
-          السؤال {currentItem.questionNumber} من {session.totalQuestions}
-        </span>
-        <div className="no-print" style={{ display: 'inline-flex', alignItems: 'center', gap: 16 }}>
-          <span>
-            {friendlyTrackName(session.track, session.trackLabelAr)}
-            {session.termLabelAr ? ` · ${session.termLabelAr}` : ''}
-            {session.variantCode ? ` · ${session.variantCode}` : ''}
+  const activeSubId = activeSub.id;
+  const activeAnswerVal = subAnswers[activeSubId] ?? '';
+  const activeDraftVal = subDrafts[activeSubId] ?? EMPTY_SILENT_DRAFT;
+  const activeDrawingVal = subDrawings[activeSubId] ?? EMPTY_GEO_DRAWING;
+
+  const handlePrimaryCta = () => {
+    if (!isPhase1) return;
+    if (hasNextSub) {
+      setActiveSubIdx(safeSubIdx + 1);
+      setMobileFocused(false);
+      return;
+    }
+    void dispatchAction({
+      action: 'submit_phase1',
+      answer: composedFullAnswer,
+      hasDrawing: anyDrawingPresent,
+    });
+  };
+
+  const handleResetActiveSub = () => {
+    setSubAnswers((prev) => ({ ...prev, [activeSubId]: '' }));
+    setSubDrawings((prev) => {
+      const copy = { ...prev };
+      delete copy[activeSubId];
+      return copy;
+    });
+    setSubDrafts((prev) => ({ ...prev, [activeSubId]: EMPTY_SILENT_DRAFT }));
+  };
+
+  const renderQuestionAnchorContent = () => (
+    <>
+      {/* Clean Lesson Header (No Floating Pill) */}
+      <div className="qv2-lesson-head">
+        <h1 className="qv2-skill-title">{currentItem.lessonTitleAr}</h1>
+        {phaseNote && <div className={`qv2-phase-note ${phaseNote.tone}`}>{phaseNote.label}</div>}
+      </div>
+
+      {/* Crisp Editorial Underline Sub-Question Tabs */}
+      {subQuestions.length > 1 && (
+        <div className="qv2-subtabs-bar" aria-label="الأسئلة الفرعية للتمرين">
+          <div className="qv2-subtabs" role="tablist">
+            {subQuestions.map((sq, idx) => {
+              const done = isSubCompleted(sq.id);
+              const isAct = idx === safeSubIdx;
+              const labelNum = sq.marker ? sq.marker.replace(/\)$/, '') : String(idx + 1);
+              return (
+                <button
+                  key={sq.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isAct}
+                  className={`qv2-subtab ${isAct ? 'active' : ''}`}
+                  onClick={() => {
+                    setActiveSubIdx(idx);
+                    setMobileFocused(false);
+                  }}
+                >
+                  <span>السؤال {labelNum}</span>
+                  {done && <Check size={14} strokeWidth={2.8} className="qv2-subtab-check" />}
+                </button>
+              );
+            })}
+          </div>
+          <span className="qv2-subtabs-meta">
+            {completedSubCount} / {subQuestions.length}
           </span>
+        </div>
+      )}
+
+      {/* Shared Context / Intro (if multi-part exercise has shared givens) */}
+      {exerciseStructure.introLines.length > 0 && (
+        <div className="qv2-intro-prose">
+          {exerciseStructure.introLines.map((line, i) => (
+            <p key={`intro-${i}`} style={{ marginTop: i > 0 ? 6 : 0 }}>
+              <MathText text={line.text} />
+            </p>
+          ))}
+        </div>
+      )}
+
+      {/* Active Sub-Question Printed Directly on White Exam Paper (Zero Nested Card) */}
+      <div className="qv2-prompt-prose">
+        {activeSub.partHeading && <span className="qv2-prompt-part">{activeSub.partHeading}</span>}
+        <MathText text={activeSub.text} />
+        {activeSub.items.length > 0 && (
+          <ul className="qv2-prompt-items">
+            {activeSub.items.map((it, i) => (
+              <li key={`item-${i}`}>
+                <MathText text={it} />
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+
+      {/* Isolated Entry Givens Callout when cascade risk applies */}
+      {currentItem.cascadeRisk && isPhase1 && (
+        <div className="qv2-iso-callout">
+          <div>
+            <strong>معطى الدخول المعزول: </strong>
+            <span>
+              {currentItem.useIsolatedGivens
+                ? 'تم عزل معطيات هذه الخطوة لتفادي تراكم أخطاء الخطوات السابقة.'
+                : 'يمكنك تفعيل المعطى المعزول إذا لم تنجز الخطوة السابقة.'}
+            </span>
+          </div>
           <button
             type="button"
-            className="qlink"
+            className="qv2-btn-outline sm"
             disabled={busy}
-            onClick={() => void dispatchAction({ action: 'finish_early' })}
+            onClick={() => void dispatchAction({ action: 'toggle_isolated' })}
           >
-            إنهاء الاختبار
+            {currentItem.useIsolatedGivens ? 'النص الأصلي' : 'تفعيل المعطى المعزول'}
           </button>
         </div>
-      </div>
-
-      <div className="pips" aria-label="تقدّم الاختبار">
-        {session.progressPips.map((p) => (
-          <div
-            key={p.index}
-            className={`pip ${p.isCurrent ? 'cur' : p.tone}`}
-            title={`سؤال ${p.index + 1}`}
-          />
-        ))}
-      </div>
-
-      {errorMsg && (
-        <div className="notice warn" role="alert">
-          {errorMsg}
-        </div>
       )}
 
-      <div style={{ marginTop: 20 }}>
-        <h1 style={{ fontSize: 22, fontWeight: 700, lineHeight: 1.4 }}>
-          {currentItem.lessonTitleAr}
-        </h1>
-      </div>
-
-      {/* Question Statement */}
-      <div className="stmt-box">
-        <ExamStatementLines text={currentItem.statementAr} extraMarginLines={0} />
-      </div>
-
-      {/* Automatic Geometry / Graph Figure when applicable */}
-      {geoContext && (
-        <GeoGraphFigure detection={geoContext} hasFigure={currentItem.hasFigure} />
+      {/* Prompt-Only SVG Figure with Zoom Modal */}
+      {!isDirectSvgMode && (
+        <PromptFigureWithZoom
+          statementAr={[sharedIntroText, activeSub.text, ...activeSub.items].filter(Boolean).join('\n')}
+          domainCode={/هندسة|أشكال|فضاء/.test(currentItem.domainAr) ? 'GEO' : undefined}
+          hasFigure={currentItem.hasFigure}
+          actionVerbAr={currentItem.actionVerbAr}
+          skillTitleAr={`${currentItem.lessonTitleAr} ${currentItem.titleAr}`}
+        />
       )}
+    </>
+  );
 
-      {/* Server Feedback Notice */}
-      {currentItem.feedback && (
-        <div className={`notice ${currentItem.feedback.tone}`}>
-          <MathText text={currentItem.feedback.message} />
-        </div>
-      )}
-
-      {/* PHASE 1: Student Attempt */}
-      {currentItem.phase === 'phase1' && (
-        <div className="sec-block">
-          <MathAnswerInput
-            value={phase1Input}
-            onChange={setPhase1Input}
-            level={keypadLevelForTrack(session.track)}
-            label="اكتب حلك هنا"
-            onSubmit={() =>
-              void dispatchAction({
-                action: 'submit_phase1',
-                answer: phase1Input,
-                hasDrawing: hasDrawingContent,
-              })
-            }
-            placeholder="اكتب إجابتك هنا أو استعمل الأرقام بالأسفل…"
-            extraMarginLines={1}
-            geoSymbols={Boolean(geoContext?.needsGeoSymbols)}
-            enableDrawingPad={Boolean(geoContext?.needsDrawing)}
-            preferredBoard={geoContext?.preferredBoard ?? 'plane'}
-            drawing={phase1Drawing}
-            onDrawingChange={setPhase1Drawing}
-          />
-
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 18 }}>
-            {hasTypedOrDrawn ? (
-              <>
-                <button
-                  type="button"
-                  className="btn pri"
-                  style={{ minHeight: 48, padding: '0 24px' }}
-                  disabled={busy}
-                  onClick={() =>
-                    void dispatchAction({
-                      action: 'submit_phase1',
-                      answer: phase1Input,
-                      hasDrawing: hasDrawingContent,
-                    })
-                  }
-                >
-                  {busy ? <Loader2 size={15} className="animate-spin" /> : <CheckCircle2 size={16} />}
-                  تحقّق من إجابتي
-                </button>
-                <button
-                  type="button"
-                  className="btn"
-                  disabled={busy}
-                  onClick={() =>
-                    void dispatchAction({
-                      action: 'submit_phase1',
-                      answer: phase1Input,
-                      hasDrawing: hasDrawingContent,
-                    })
-                  }
-                >
-                  <Eye size={16} />
-                  أجبت على دفتري
-                </button>
-              </>
-            ) : (
-              <button
-                type="button"
-                className="btn pri"
-                style={{ minHeight: 48, padding: '0 24px' }}
-                disabled={busy}
-                onClick={() =>
-                  void dispatchAction({
-                    action: 'submit_phase1',
-                    answer: phase1Input,
-                    hasDrawing: hasDrawingContent,
-                  })
-                }
-              >
-                {busy ? <Loader2 size={15} className="animate-spin" /> : <Eye size={16} />}
-                أجبت على دفتري — اعرض الحل
-              </button>
-            )}
-          </div>
-
-          <div className="quiet-links no-print">
+  const renderBottomActionBar = () => (
+    <div className="qv2-bottom-bar no-print">
+      <div className="qv2-bottom-start">
+        <button
+          type="button"
+          className="qv2-btn-ghost"
+          disabled={busy}
+          onClick={handleResetActiveSub}
+        >
+          <RotateCcw size={14} />
+          إعادة تعيين
+        </button>
+        <span className="qv2-sep-dot" aria-hidden="true">·</span>
+        <button
+          type="button"
+          className="qv2-btn-ghost"
+          disabled={busy}
+          onClick={() => void dispatchAction({ action: 'skip_item' }, { resetDrafts: true })}
+        >
+          <SkipForward size={14} />
+          تجاوز هذا السؤال
+        </button>
+        {currentItem.altCount > 1 && (
+          <>
+            <span className="qv2-sep-dot" aria-hidden="true">·</span>
             <button
               type="button"
-              className="qlink"
+              className="qv2-btn-ghost"
               disabled={busy}
-              onClick={() => void dispatchAction({ action: 'skip_item' }, { resetDrafts: true })}
+              onClick={() => void dispatchAction({ action: 'switch_alt' }, { resetDrafts: true })}
             >
-              <SkipForward size={14} />
-              تجاوز هذا السؤال
+              <Shuffle size={14} />
+              جرّب سؤالاً آخر
             </button>
-            {currentItem.altCount > 1 && (
-              <button
-                type="button"
-                className="qlink"
-                disabled={busy}
-                onClick={() => void dispatchAction({ action: 'switch_alt' }, { resetDrafts: true })}
-              >
-                <Shuffle size={14} />
-                جرّب سؤالاً آخر
-              </button>
-            )}
-            {currentItem.cascadeRisk && (
-              <button
-                type="button"
-                className="qlink"
-                disabled={busy}
-                onClick={() => void dispatchAction({ action: 'toggle_isolated' })}
-              >
-                {currentItem.useIsolatedGivens ? 'عرض النص الأصلي' : 'بسّط المعطيات'}
-              </button>
-            )}
+          </>
+        )}
+      </div>
+
+      <button
+        type="button"
+        className="qv2-btn-pri"
+        disabled={busy}
+        onClick={handlePrimaryCta}
+      >
+        {busy ? <Loader2 size={15} className="animate-spin" /> : null}
+        <span>
+          {hasNextSub ? `حفظ والانتقال للسؤال ${nextSubMarker}` : 'تأكيد الإجابة'}
+        </span>
+        <ArrowLeft size={16} />
+      </button>
+    </div>
+  );
+
+  return (
+    <div className="qv2">
+      {renderTopBar()}
+
+      <div
+        className={`qv2-split ${isDirectSvgMode ? 'svg-mode' : ''} ${
+          mobileFocused ? 'mobile-focused' : ''
+        }`}
+      >
+        {/* Mobile (< 900px) Sticky Peek Bar */}
+        <div className="qv2-mobile-peek">
+          <div className="qv2-peek-text">
+            {subQuestions.length > 1 ? `${activeMarkerClean}) ` : ''}
+            <MathText text={activeSub.text} inlineOnly />
           </div>
+          <button
+            type="button"
+            className="qv2-btn-outline sm"
+            onClick={() => setMobilePromptModal(true)}
+          >
+            <Eye size={14} />
+            عرض النص
+          </button>
         </div>
-      )}
 
-      {/* PHASE 1 RUBRIC: Self-Check against Official Model Solution */}
-      {currentItem.phase === 'phase1_rubric' && currentItem.modelSolution && (
-        <div className="sec-block">
-          <h2 className="sec-h2">الحل النموذجي — قارن إجابتك</h2>
+        {/* ==================== RIGHT PANE: WHITE EXAM SHEET ==================== */}
+        <aside className="qv2-anchor-pane" aria-label="نص السؤال">
+          {renderQuestionAnchorContent()}
 
-          {hasDrawingContent && (
-            <div style={{ marginBottom: 14 }}>
-              <p className="sm muted" style={{ marginBottom: 6 }}>
-                رسمك الذي أنجزته:
-              </p>
+          {/* In Direct-on-SVG 68%/32% mode, compact submit controls sit at the bottom of the 32% rail */}
+          {isDirectSvgMode && (
+            <div className="qv2-svg-rail-footer">
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+                <button
+                  type="button"
+                  className="qv2-btn-ghost"
+                  onClick={handleResetActiveSub}
+                >
+                  <RotateCcw size={13} />
+                  إعادة تعيين
+                </button>
+                <button
+                  type="button"
+                  className="qv2-btn-ghost"
+                  disabled={busy}
+                  onClick={() => void dispatchAction({ action: 'skip_item' }, { resetDrafts: true })}
+                >
+                  <SkipForward size={13} />
+                  تجاوز
+                </button>
+                {currentItem.altCount > 1 && (
+                  <button
+                    type="button"
+                    className="qv2-btn-ghost"
+                    disabled={busy}
+                    onClick={() =>
+                      void dispatchAction({ action: 'switch_alt' }, { resetDrafts: true })
+                    }
+                  >
+                    <Shuffle size={13} />
+                    سؤال آخر
+                  </button>
+                )}
+              </div>
+              <button
+                type="button"
+                className="qv2-btn-pri"
+                style={{ width: '100%' }}
+                disabled={busy}
+                onClick={handlePrimaryCta}
+              >
+                {busy ? <Loader2 size={15} className="animate-spin" /> : null}
+                <span>
+                  {hasNextSub ? `حفظ والانتقال للسؤال ${nextSubMarker}` : 'تأكيد الإجابة'}
+                </span>
+                <ArrowLeft size={16} />
+              </button>
+            </div>
+          )}
+        </aside>
+
+        {/* ==================== LEFT PANE: WARM PAPER ANSWER DESK ==================== */}
+        <main className="qv2-desk-pane" aria-label="مكتب الإجابة">
+          {isDirectSvgMode ? (
+            <div className="qv2-svg-canvas-body">
+              {errorMsg && (
+                <div className="qv2-notice warn" role="alert">
+                  {errorMsg}
+                </div>
+              )}
+
               <GeoGraphPad
-                value={phase1Drawing}
-                onChange={setPhase1Drawing}
-                readOnly
-                initialBoard={geoContext?.preferredBoard ?? 'plane'}
+                value={activeDrawingVal}
+                onChange={(nextDrw) =>
+                  setSubDrawings((prev) => ({ ...prev, [activeSubId]: nextDrw }))
+                }
+                initialBoard={activeClassification.workspaceProfile.recommendedBoard}
+                profile={activeClassification.workspaceProfile}
+                onInsertText={(summary: string) =>
+                  setSubAnswers((prev) => ({
+                    ...prev,
+                    [activeSubId]: prev[activeSubId] ? `${prev[activeSubId]}\n${summary}` : summary,
+                  }))
+                }
               />
+
+              <label className="qv2-field-group">
+                <span className="qv2-field-label">ملاحظة أو تعليل مختصر للرسم (اختياري)</span>
+                <input
+                  type="text"
+                  className="qv2-text-input"
+                  value={activeAnswerVal}
+                  onFocus={() => setMobileFocused(true)}
+                  onChange={(e) =>
+                    setSubAnswers((prev) => ({ ...prev, [activeSubId]: e.target.value }))
+                  }
+                  placeholder="مثال: إحداثيات النقطة أو اسم الشكل المنشأ…"
+                />
+              </label>
             </div>
+          ) : (
+            <>
+              <div className="qv2-desk-scroll">
+                {errorMsg && (
+                  <div className="qv2-notice warn" role="alert">
+                    {errorMsg}
+                  </div>
+                )}
+
+                {currentItem.feedback && (
+                  <div className={`qv2-notice ${currentItem.feedback.tone}`}>
+                    <MathText text={currentItem.feedback.message} />
+                  </div>
+                )}
+
+                {/* ============ PHASE 1: CLEAN FLAT ANSWER DESK ============ */}
+                {isPhase1 && (
+                  <>
+                    <div className="qv2-desk-head">
+                      <h2>
+                        {subQuestions.length > 1
+                          ? `إجابة السؤال ${activeMarkerClean}`
+                          : 'إجابتك'}
+                      </h2>
+                    </div>
+
+                    {effectivePrimitive === 'grid_table' && activeClassification.tablePreset && (
+                      <GridTableComposer
+                        preset={activeClassification.tablePreset}
+                        value={activeAnswerVal}
+                        onChange={(nextVal) =>
+                          setSubAnswers((prev) => ({ ...prev, [activeSubId]: nextVal }))
+                        }
+                        onInputFocus={() => setMobileFocused(true)}
+                      />
+                    )}
+
+                    {effectivePrimitive === 'grid_table' && !activeClassification.tablePreset && (
+                      <GridTableComposer
+                        preset={{
+                          kind: 'generic',
+                          titleAr: 'جدول الإجابة',
+                          instructionAr: 'املأ الخانات المطلوبة في الجدول.',
+                          columns: [
+                            { id: 'c1', labelAr: 'الخانة 1', cellType: 'text' },
+                            { id: 'c2', labelAr: 'الخانة 2', cellType: 'text' },
+                            { id: 'c3', labelAr: 'الخانة 3', cellType: 'text' },
+                          ],
+                          rows: [
+                            { id: 'r1', label: 'السطر 1' },
+                            { id: 'r2', label: 'السطر 2' },
+                          ],
+                        }}
+                        value={activeAnswerVal}
+                        onChange={(nextVal) =>
+                          setSubAnswers((prev) => ({ ...prev, [activeSubId]: nextVal }))
+                        }
+                        onInputFocus={() => setMobileFocused(true)}
+                      />
+                    )}
+
+                    {effectivePrimitive === 'select_order' && (
+                      <SelectOrderBoard
+                        config={
+                          activeClassification.selectConfig ?? {
+                            mode: 'compare',
+                            titleAr: 'اختر الرمز المناسب',
+                            choices: ['<', '=', '>'],
+                          }
+                        }
+                        value={activeAnswerVal}
+                        onChange={(nextVal) =>
+                          setSubAnswers((prev) => ({ ...prev, [activeSubId]: nextVal }))
+                        }
+                      />
+                    )}
+
+                    {effectivePrimitive === 'math_slot' && (
+                      <MathSlotInput
+                        variant={activeClassification.mathVariant}
+                        value={activeAnswerVal}
+                        onChange={(nextVal) =>
+                          setSubAnswers((prev) => ({ ...prev, [activeSubId]: nextVal }))
+                        }
+                        contextualSymbols={activeClassification.contextualSymbols}
+                        suggestedUnits={activeClassification.suggestedUnits}
+                        euclideanHint={activeClassification.euclideanHint}
+                        hasWordQuestion={activeClassification.hasWordQuestion}
+                        wordQuestionHintAr={activeClassification.wordQuestionHintAr}
+                        onInputFocus={() => setMobileFocused(true)}
+                        onSubmit={handlePrimaryCta}
+                      />
+                    )}
+
+                    {/* Quiet Collapsible Silent Draft / Paper Work BELOW the Answer */}
+                    <SilentDraftPanel
+                      track={session.track}
+                      draft={activeDraftVal}
+                      onChange={(nextDraft) =>
+                        setSubDrafts((prev) => ({ ...prev, [activeSubId]: nextDraft }))
+                      }
+                      onInputFocus={() => setMobileFocused(true)}
+                    />
+                  </>
+                )}
+
+                {/* ============ PHASE 1 RUBRIC ============ */}
+                {currentItem.phase === 'phase1_rubric' && currentItem.modelSolution && (
+                  <>
+                    <div className="qv2-desk-head">
+                      <h2>الحل النموذجي — قارن إجابتك</h2>
+                    </div>
+
+                    <div className="qv2-sol-card">
+                      <SolutionStepLines
+                        text={currentItem.modelSolution.expectedAnswerAr}
+                        extraMarginLines={1}
+                      />
+                      {currentItem.modelSolution.acceptedAlternativesAr && (
+                        <p className="qv2-muted-sm" style={{ marginTop: 10 }}>
+                          <strong>طرق مقبولة أخرى: </strong>
+                          <MathText text={currentItem.modelSolution.acceptedAlternativesAr} />
+                        </p>
+                      )}
+                      {currentItem.modelSolution.triggerClueAr && (
+                        <p className="qv2-sm" style={{ marginTop: 8, color: 'var(--blue)' }}>
+                          <strong>كيف نعرف الطريقة؟ </strong>
+                          <MathText text={currentItem.modelSolution.triggerClueAr} />
+                        </p>
+                      )}
+                    </div>
+
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+                      <button
+                        type="button"
+                        className="qv2-btn-pri"
+                        disabled={busy}
+                        onClick={() => void dispatchAction({ action: 'rubric_phase1', passed: true })}
+                      >
+                        <CheckCircle2 size={16} />
+                        إجابتي صحيحة وطابقت الحل
+                      </button>
+                      <button
+                        type="button"
+                        className="qv2-btn-outline danger"
+                        disabled={busy}
+                        onClick={() => void dispatchAction({ action: 'rubric_phase1', passed: false })}
+                      >
+                        <XCircle size={16} />
+                        أخطأت أو لم أستطع إكمال الحل
+                      </button>
+                    </div>
+                  </>
+                )}
+
+                {/* ============ PHASE 2: PROBE ============ */}
+                {currentItem.phase === 'phase2_probe' && currentItem.probe && (
+                  <>
+                    <div className="qv2-desk-head">
+                      <h2>سؤال قصير للتحقق ({currentItem.probe.durationMin} دقيقة)</h2>
+                    </div>
+                    <div className="qv2-intro-prose">
+                      <MathText text={currentItem.probe.promptAr} />
+                    </div>
+                    <MathSlotInput
+                      variant={probeClassification?.mathVariant ?? 'symbolic'}
+                      value={probeInput}
+                      onChange={setProbeInput}
+                      contextualSymbols={
+                        probeClassification?.contextualSymbols ?? activeClassification.contextualSymbols
+                      }
+                      suggestedUnits={probeClassification?.suggestedUnits ?? []}
+                      onInputFocus={() => setMobileFocused(true)}
+                      onSubmit={() => void dispatchAction({ action: 'submit_probe', answer: probeInput })}
+                    />
+                    <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
+                      <button
+                        type="button"
+                        className="qv2-btn-pri"
+                        disabled={busy}
+                        onClick={() => void dispatchAction({ action: 'submit_probe', answer: probeInput })}
+                      >
+                        تحقّق من الإجابة
+                        <ArrowLeft size={16} />
+                      </button>
+                    </div>
+                  </>
+                )}
+
+                {/* ============ PHASE 2 RUBRIC ============ */}
+                {currentItem.phase === 'phase2_rubric' && currentItem.probe && (
+                  <>
+                    <div className="qv2-desk-head">
+                      <h2>الحل المختصر للسؤال القصير</h2>
+                    </div>
+                    <div className="qv2-sol-card">
+                      <MathText text={currentItem.probe.expectedAnswerAr || ''} />
+                    </div>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+                      <button
+                        type="button"
+                        className="qv2-btn-pri"
+                        disabled={busy}
+                        onClick={() => void dispatchAction({ action: 'rubric_probe', passed: true })}
+                      >
+                        <CheckCircle2 size={16} />
+                        أجبت بشكل صحيح
+                      </button>
+                      <button
+                        type="button"
+                        className="qv2-btn-outline danger"
+                        disabled={busy}
+                        onClick={() => void dispatchAction({ action: 'rubric_probe', passed: false })}
+                      >
+                        <XCircle size={16} />
+                        ما زلت أجد فيه صعوبة
+                      </button>
+                    </div>
+                  </>
+                )}
+
+                {/* ============ BACKTRACK: PREREQUISITE CHECK ============ */}
+                {currentItem.phase === 'backtrack' && currentItem.backtrack && (
+                  <>
+                    <div className="qv2-desk-head">
+                      <h2>
+                        تحقق من قاعدة سابقة: {currentItem.backtrack.prereqTitleAr} (
+                        {currentItem.backtrack.prereqTrack})
+                      </h2>
+                    </div>
+                    {currentItem.backtrack.rationaleAr && (
+                      <p className="qv2-muted-sm">
+                        <MathText text={currentItem.backtrack.rationaleAr} />
+                      </p>
+                    )}
+                    <div className="qv2-intro-prose">
+                      <MathText text={currentItem.backtrack.promptAr} />
+                    </div>
+                    <MathSlotInput
+                      variant={backtrackClassification?.mathVariant ?? 'symbolic'}
+                      value={backtrackInput}
+                      onChange={setBacktrackInput}
+                      contextualSymbols={
+                        backtrackClassification?.contextualSymbols ??
+                        activeClassification.contextualSymbols
+                      }
+                      suggestedUnits={backtrackClassification?.suggestedUnits ?? []}
+                      onInputFocus={() => setMobileFocused(true)}
+                      onSubmit={() =>
+                        void dispatchAction({ action: 'submit_backtrack', answer: backtrackInput })
+                      }
+                    />
+                    <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
+                      <button
+                        type="button"
+                        className="qv2-btn-pri"
+                        disabled={busy}
+                        onClick={() =>
+                          void dispatchAction({ action: 'submit_backtrack', answer: backtrackInput })
+                        }
+                      >
+                        تحقّق من القاعدة السابقة
+                        <ArrowLeft size={16} />
+                      </button>
+                    </div>
+                  </>
+                )}
+
+                {/* ============ BACKTRACK RUBRIC ============ */}
+                {currentItem.phase === 'backtrack_rubric' && currentItem.backtrack && (
+                  <>
+                    <div className="qv2-desk-head">
+                      <h2>إجابة القاعدة السابقة</h2>
+                    </div>
+                    <div className="qv2-sol-card">
+                      <MathText text={currentItem.backtrack.expectedAnswerAr || ''} />
+                    </div>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+                      <button
+                        type="button"
+                        className="qv2-btn-pri"
+                        disabled={busy}
+                        onClick={() => void dispatchAction({ action: 'rubric_backtrack', passed: true })}
+                      >
+                        <CheckCircle2 size={16} />
+                        أعرف هذه القاعدة جيداً
+                      </button>
+                      <button
+                        type="button"
+                        className="qv2-btn-outline danger"
+                        disabled={busy}
+                        onClick={() =>
+                          void dispatchAction({ action: 'rubric_backtrack', passed: false })
+                        }
+                      >
+                        <XCircle size={16} />
+                        أحتاج مراجعة هذه القاعدة أولاً
+                      </button>
+                    </div>
+                  </>
+                )}
+
+                {/* ============ PHASE 3: 4-HINT REMEDIATION ============ */}
+                {currentItem.phase === 'phase3_remediation' && currentItem.remediation && (
+                  <>
+                    <div className="qv2-desk-head">
+                      <h2>توضيح وتلميحات متدرّجة</h2>
+                    </div>
+
+                    {currentItem.remediation.commonTrapAr && (
+                      <div className="qv2-notice warn">
+                        <strong>انتبه لهذا الخطأ الشائع: </strong>
+                        <MathText text={currentItem.remediation.commonTrapAr} />
+                      </div>
+                    )}
+
+                    {currentItem.remediation.misconceptionAnalysisAr && (
+                      <div className="qv2-notice info">
+                        <MathText text={currentItem.remediation.misconceptionAnalysisAr} />
+                      </div>
+                    )}
+
+                    {currentItem.remediation.hintsRevealed.map((h) => (
+                      <div key={h.level} className="qv2-hint-card">
+                        <b>{h.roleLabelAr}</b>
+                        <MathText text={h.textAr} />
+                      </div>
+                    ))}
+
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+                      {currentItem.remediation.hasMoreHints && (
+                        <button
+                          type="button"
+                          className="qv2-btn-outline"
+                          disabled={busy}
+                          onClick={() => void dispatchAction({ action: 'reveal_hint' })}
+                        >
+                          <HelpCircle size={16} />
+                          اعرض التلميح التالي ({currentItem.remediation.revealedCount + 1}/
+                          {currentItem.remediation.totalHints})
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        className="qv2-btn-pri"
+                        disabled={busy}
+                        onClick={() => void dispatchAction({ action: 'skip_to_transfer' })}
+                      >
+                        جرّب تمريناً مشابهاً بمفردك
+                        <ChevronLeft size={16} />
+                      </button>
+                    </div>
+                  </>
+                )}
+
+                {/* ============ PHASE 3 TRANSFER ============ */}
+                {currentItem.phase === 'phase3_transfer' && currentItem.transfer && (
+                  <>
+                    <div className="qv2-desk-head">
+                      <h2>تمرين مشابه لتثبيت الفكرة (بمفردك)</h2>
+                    </div>
+                    <div className="qv2-intro-prose">
+                      <MathText text={currentItem.transfer.promptAr} />
+                    </div>
+                    <MathSlotInput
+                      variant={transferClassification?.mathVariant ?? 'symbolic'}
+                      value={transferInput}
+                      onChange={setTransferInput}
+                      contextualSymbols={
+                        transferClassification?.contextualSymbols ??
+                        activeClassification.contextualSymbols
+                      }
+                      suggestedUnits={transferClassification?.suggestedUnits ?? []}
+                      onInputFocus={() => setMobileFocused(true)}
+                    />
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+                      <button
+                        type="button"
+                        className="qv2-btn-pri"
+                        disabled={busy}
+                        onClick={() =>
+                          void dispatchAction({
+                            action: 'resolve_transfer',
+                            passed: true,
+                            answer: transferInput,
+                          })
+                        }
+                      >
+                        <CheckCircle2 size={16} />
+                        نجحت في حله بمفردي
+                      </button>
+                      <button
+                        type="button"
+                        className="qv2-btn-outline danger"
+                        disabled={busy}
+                        onClick={() =>
+                          void dispatchAction({
+                            action: 'resolve_transfer',
+                            passed: false,
+                            answer: transferInput,
+                          })
+                        }
+                      >
+                        <XCircle size={16} />
+                        ما زلت أحتاج مراجعة هذا الدرس
+                      </button>
+                    </div>
+                  </>
+                )}
+
+                {/* ============ RESOLVED ============ */}
+                {currentItem.phase === 'resolved' && currentItem.resolved && (
+                  <>
+                    {currentItem.modelSolution && (
+                      <div className="qv2-sol-card">
+                        <strong style={{ display: 'block', marginBottom: 6 }}>الحل النموذجي:</strong>
+                        <SolutionStepLines
+                          text={currentItem.modelSolution.expectedAnswerAr}
+                          extraMarginLines={1}
+                        />
+                      </div>
+                    )}
+                    <div
+                      style={{
+                        display: 'flex',
+                        flexWrap: 'wrap',
+                        alignItems: 'center',
+                        justifyContent: 'space-between',
+                        gap: 12,
+                      }}
+                    >
+                      <strong style={{ fontSize: 15.5 }}>
+                        النتيجة المسجّلة: {currentItem.resolved.labelAr}
+                      </strong>
+                      <button
+                        type="button"
+                        className="qv2-btn-pri"
+                        disabled={busy}
+                        onClick={() =>
+                          void dispatchAction({ action: 'next_item' }, { resetDrafts: true })
+                        }
+                      >
+                        {currentItem.questionNumber < session.totalQuestions
+                          ? 'السؤال التالي'
+                          : 'عرض النتيجة وخطة المراجعة'}
+                        <ArrowLeft size={16} />
+                      </button>
+                    </div>
+                  </>
+                )}
+              </div>
+
+              {isPhase1 && renderBottomActionBar()}
+            </>
           )}
+        </main>
+      </div>
 
-          <div className="sol-box">
-            <SolutionStepLines text={currentItem.modelSolution.expectedAnswerAr} extraMarginLines={1} />
-
-            {currentItem.modelSolution.acceptedAlternativesAr && (
-              <p className="sm muted" style={{ marginTop: 10 }}>
-                طرق مقبولة أخرى: <MathText text={currentItem.modelSolution.acceptedAlternativesAr} />
-              </p>
-            )}
-            {currentItem.modelSolution.triggerClueAr && (
-              <p className="sm c-blue" style={{ marginTop: 6 }}>
-                كيف نعرف الطريقة؟ <MathText text={currentItem.modelSolution.triggerClueAr} />
-              </p>
-            )}
-          </div>
-
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 16 }}>
-            <button
-              type="button"
-              className="btn ok"
-              disabled={busy}
-              onClick={() => void dispatchAction({ action: 'rubric_phase1', passed: true })}
-            >
-              <CheckCircle2 size={16} />
-              إجابتي صحيحة وطابقت الحل
-            </button>
-            <button
-              type="button"
-              className="btn bad"
-              disabled={busy}
-              onClick={() => void dispatchAction({ action: 'rubric_phase1', passed: false })}
-            >
-              <XCircle size={16} />
-              أخطأت أو لم أستطع إكمال الحل
-            </button>
-          </div>
-        </div>
-      )}
-
-      {/* PHASE 2: Quick Verification Question */}
-      {currentItem.phase === 'phase2_probe' && currentItem.probe && (
-        <div className="sec-block">
-          <h2 className="sec-h2">سؤال قصير للتحقق ({currentItem.probe.durationMin} دقيقة)</h2>
-          <div className="stmt-box">
-            <MathText text={currentItem.probe.promptAr} />
-          </div>
-          <div style={{ marginTop: 14 }}>
-            <MathAnswerInput
-              value={probeInput}
-              onChange={setProbeInput}
-              level={keypadLevelForTrack(session.track)}
-              onSubmit={() => void dispatchAction({ action: 'submit_probe', answer: probeInput })}
-              placeholder="اكتب إجابتك المختصرة هنا…"
-              compact
-              geoSymbols={Boolean(geoContext?.needsGeoSymbols)}
-            />
-          </div>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 14 }}>
-            <button
-              type="button"
-              className="btn pri"
-              disabled={busy}
-              onClick={() => void dispatchAction({ action: 'submit_probe', answer: probeInput })}
-            >
-              تحقّق من الإجابة
-            </button>
-          </div>
-        </div>
-      )}
-
-      {/* PHASE 2 RUBRIC */}
-      {currentItem.phase === 'phase2_rubric' && currentItem.probe && (
-        <div className="sec-block">
-          <h2 className="sec-h2">الحل المختصر للسؤال القصير</h2>
-          <div className="sol-box">
-            <MathText text={currentItem.probe.expectedAnswerAr || ''} />
-          </div>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 14 }}>
-            <button
-              type="button"
-              className="btn ok"
-              disabled={busy}
-              onClick={() => void dispatchAction({ action: 'rubric_probe', passed: true })}
-            >
-              <CheckCircle2 size={16} />
-              أجبت بشكل صحيح
-            </button>
-            <button
-              type="button"
-              className="btn bad"
-              disabled={busy}
-              onClick={() => void dispatchAction({ action: 'rubric_probe', passed: false })}
-            >
-              <XCircle size={16} />
-              ما زلت أجد فيه صعوبة
-            </button>
-          </div>
-        </div>
-      )}
-
-      {/* BACKTRACK: Prerequisite Check */}
-      {currentItem.phase === 'backtrack' && currentItem.backtrack && (
-        <div className="sec-block">
-          <h2 className="sec-h2">
-            تحقق سريع من قاعدة سابقة: {currentItem.backtrack.prereqTitleAr} ({currentItem.backtrack.prereqTrack})
-          </h2>
-          {currentItem.backtrack.rationaleAr && (
-            <p className="sm muted" style={{ marginBottom: 10 }}>
-              <MathText text={currentItem.backtrack.rationaleAr} />
-            </p>
-          )}
-          <div className="stmt-box">
-            <MathText text={currentItem.backtrack.promptAr} />
-          </div>
-          <div style={{ marginTop: 14 }}>
-            <MathAnswerInput
-              value={backtrackInput}
-              onChange={setBacktrackInput}
-              onSubmit={() =>
-                void dispatchAction({ action: 'submit_backtrack', answer: backtrackInput })
-              }
-              placeholder="أجب عن سؤال القاعدة السابقة…"
-              compact
-            />
-          </div>
-          <div style={{ marginTop: 14 }}>
-            <button
-              type="button"
-              className="btn pri"
-              disabled={busy}
-              onClick={() =>
-                void dispatchAction({ action: 'submit_backtrack', answer: backtrackInput })
-              }
-            >
-              تحقّق من القاعدة السابقة
-            </button>
-          </div>
-        </div>
-      )}
-
-      {/* BACKTRACK RUBRIC */}
-      {currentItem.phase === 'backtrack_rubric' && currentItem.backtrack && (
-        <div className="sec-block">
-          <h2 className="sec-h2">إجابة القاعدة السابقة</h2>
-          <div className="sol-box">
-            <MathText text={currentItem.backtrack.expectedAnswerAr || ''} />
-          </div>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 14 }}>
-            <button
-              type="button"
-              className="btn ok"
-              disabled={busy}
-              onClick={() => void dispatchAction({ action: 'rubric_backtrack', passed: true })}
-            >
-              <CheckCircle2 size={16} />
-              أعرف هذه القاعدة جيداً
-            </button>
-            <button
-              type="button"
-              className="btn bad"
-              disabled={busy}
-              onClick={() => void dispatchAction({ action: 'rubric_backtrack', passed: false })}
-            >
-              <XCircle size={16} />
-              أحتاج مراجعة هذه القاعدة أولاً
-            </button>
-          </div>
-        </div>
-      )}
-
-      {/* PHASE 3: Guided Hints (Strictly Progressive 1-by-1 from Server) */}
-      {currentItem.phase === 'phase3_remediation' && currentItem.remediation && (
-        <div className="sec-block">
-          <h2 className="sec-h2">توضيح وتلميحات متدرّجة</h2>
-
-          {currentItem.remediation.commonTrapAr && (
-            <div className="notice warn">
-              <strong>انتبه لهذا الخطأ الشائع: </strong>
-              <MathText text={currentItem.remediation.commonTrapAr} />
-            </div>
-          )}
-
-          {currentItem.remediation.misconceptionAnalysisAr && (
-            <div className="notice info">
-              <MathText text={currentItem.remediation.misconceptionAnalysisAr} />
-            </div>
-          )}
-
-          {currentItem.remediation.hintsRevealed.map((h) => (
-            <div key={h.level} className="hint-item">
-              <b>{h.roleLabelAr}</b>
-              <MathText text={h.textAr} />
-            </div>
-          ))}
-
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 16 }}>
-            {currentItem.remediation.hasMoreHints && (
+      {/* Mobile (< 900px) Full Prompt Modal */}
+      {mobilePromptModal && (
+        <div
+          className="qv2-modal-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-label="نص السؤال"
+          onClick={() => setMobilePromptModal(false)}
+        >
+          <div className="qv2-modal-card" onClick={(e) => e.stopPropagation()}>
+            <div className="qv2-modal-head">
+              <strong>نص السؤال والمعطيات</strong>
               <button
                 type="button"
-                className="btn"
-                disabled={busy}
-                onClick={() => void dispatchAction({ action: 'reveal_hint' })}
+                className="qv2-icon-btn"
+                onClick={() => setMobilePromptModal(false)}
+                aria-label="إغلاق"
               >
-                <HelpCircle size={16} />
-                اعرض التلميح التالي ({currentItem.remediation.revealedCount + 1}/
-                {currentItem.remediation.totalHints})
+                <X size={18} />
               </button>
-            )}
-            <button
-              type="button"
-              className="btn pri"
-              disabled={busy}
-              onClick={() => void dispatchAction({ action: 'skip_to_transfer' })}
-            >
-              جرّب تمريناً مشابهاً بمفردك
-              <ChevronLeft size={16} />
-            </button>
-          </div>
-        </div>
-      )}
-
-      {/* PHASE 3 TRANSFER: Independent Transfer Task */}
-      {currentItem.phase === 'phase3_transfer' && currentItem.transfer && (
-        <div className="sec-block">
-          <h2 className="sec-h2">تمرين مشابه لتثبيت الفكرة (بمفردك)</h2>
-          <div className="stmt-box">
-            <MathText text={currentItem.transfer.promptAr} />
-          </div>
-          <div style={{ marginTop: 14 }}>
-            <MathAnswerInput
-              value={transferInput}
-              onChange={setTransferInput}
-              level={keypadLevelForTrack(session.track)}
-              placeholder="اكتب محاولتك هنا أو على دفترك…"
-              compact
-              geoSymbols={Boolean(geoContext?.needsGeoSymbols)}
-            />
-          </div>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 14 }}>
-            <button
-              type="button"
-              className="btn ok"
-              disabled={busy}
-              onClick={() =>
-                void dispatchAction({
-                  action: 'resolve_transfer',
-                  passed: true,
-                  answer: transferInput,
-                })
-              }
-            >
-              <CheckCircle2 size={16} />
-              نجحت في حله بمفردي
-            </button>
-            <button
-              type="button"
-              className="btn bad"
-              disabled={busy}
-              onClick={() =>
-                void dispatchAction({
-                  action: 'resolve_transfer',
-                  passed: false,
-                  answer: transferInput,
-                })
-              }
-            >
-              <XCircle size={16} />
-              ما زلت أحتاج مراجعة هذا الدرس
-            </button>
-          </div>
-        </div>
-      )}
-
-      {/* RESOLVED: Next Question */}
-      {currentItem.phase === 'resolved' && currentItem.resolved && (
-        <div className="sec-block">
-          {currentItem.modelSolution && (
-            <div className="sol-box" style={{ marginBottom: 16 }}>
-              <strong style={{ display: 'block', marginBottom: 6 }}>الحل النموذجي:</strong>
-              <SolutionStepLines text={currentItem.modelSolution.expectedAnswerAr} extraMarginLines={1} />
             </div>
-          )}
-
-          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
-            <span style={{ fontWeight: 700 }}>
-              النتيجة المسجّلة: {currentItem.resolved.labelAr}
-            </span>
-            <button
-              type="button"
-              className="btn pri"
-              disabled={busy}
-              onClick={() => void dispatchAction({ action: 'next_item' }, { resetDrafts: true })}
+            <div
+              className="qv2-modal-body"
+              style={{ display: 'flex', flexDirection: 'column', gap: 14 }}
             >
-              {currentItem.questionNumber < session.totalQuestions
-                ? 'السؤال التالي'
-                : 'عرض ورقة النتيجة وخطة المراجعة'}
-              <ArrowLeft size={16} />
-            </button>
+              {renderQuestionAnchorContent()}
+            </div>
           </div>
         </div>
       )}
+
+      {renderDrawer()}
     </div>
   );
 };

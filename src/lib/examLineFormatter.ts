@@ -19,8 +19,25 @@ export interface SolutionStepLine {
   text: string;
 }
 
+export interface SubQuestionPrompt {
+  id: string;
+  marker: string;
+  text: string;
+  items: string[];
+  partHeading?: string;
+}
+
+export interface ParsedExerciseStructure {
+  /** Shared setup / givens before the first sub-question */
+  introLines: ExamStatementLine[];
+  /** Individual answerable sub-questions in exact exam order */
+  subQuestions: SubQuestionPrompt[];
+  /** True when the exercise genuinely has 2+ distinct sub-questions */
+  isMultiPart: boolean;
+}
+
 const PART_MARKERS =
-  '(?:الجزء\\s*(?:الأول|الثاني|الثالث|الرابع|[0-9٠-٩]+)\\s*:|(?<![A-Za-z])(?:III|II|I)\\))';
+  '(?:الجزء\\s*(?:الأول|الثاني|الثالث|الرابع|[0-9٠-٩]+)\\s*:|ج\\s*[1-4٠-٩]\\s*:|(?<![A-Za-z])(?:III|II|I)\\))';
 
 const QUESTION_MARKERS =
   '(?:أولاً\\s*:|ثانياً\\s*:|ثالثاً\\s*:|رابعاً\\s*:|خامساً\\s*:|(?:[1-9]|1[0-5])\\s*\\))';
@@ -94,7 +111,7 @@ function splitOutsideBrackets(
 
 function classifyMarker(marker: string): ExamLineKind {
   if (!marker) return 'context';
-  if (/^(?:الجزء|I+\))/.test(marker)) return 'part';
+  if (/^(?:الجزء|ج\s*[1-4٠-٩]\s*:|I+\))/.test(marker)) return 'part';
   if (/^(?:[أبجدهـ]|[a-e])\s*\)$/.test(marker)) return 'subquestion';
   return 'question';
 }
@@ -195,6 +212,122 @@ export function parseExamStatement(raw: string): ExamStatementLine[] {
 }
 
 /**
+ * Extracts structured, individually answerable sub-questions from an exam statement
+ * so the student can write/draw their answer directly underneath EACH sub-question
+ * rather than scrolling to the bottom of the whole exercise.
+ */
+export function extractExerciseStructure(raw: string): ParsedExerciseStructure {
+  const lines = parseExamStatement(raw);
+  if (lines.length === 0) {
+    return { introLines: [], subQuestions: [], isMultiPart: false };
+  }
+
+  // Check if there are explicit question/subquestion markers or standalone parts
+  const hasExplicitQuestions = lines.some(
+    (l) => l.kind === 'question' || l.kind === 'subquestion'
+  );
+  const partIndices = lines
+    .map((l, idx) => (l.kind === 'part' ? idx : -1))
+    .filter((idx) => idx >= 0);
+
+  // If no explicit questions/subquestions and <2 parts, treat as a single cohesive question
+  if (!hasExplicitQuestions && partIndices.length < 2) {
+    const leadLines = lines.filter((l) => l.kind !== 'item');
+    const items = lines.filter((l) => l.kind === 'item').map((l) => l.text);
+    return {
+      introLines: [],
+      subQuestions: [
+        {
+          id: 'q-0',
+          marker: leadLines[0]?.marker || '',
+          text: leadLines.map((l) => l.text).join('\n'),
+          items,
+        },
+      ],
+      isMultiPart: false,
+    };
+  }
+
+  const introLines: ExamStatementLine[] = [];
+  const subQuestions: SubQuestionPrompt[] = [];
+  let pendingPartHeading: string | undefined;
+  let startedQuestions = false;
+
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+
+    if (line.kind === 'context' && !startedQuestions) {
+      introLines.push(line);
+      continue;
+    }
+
+    if (line.kind === 'part') {
+      // Determine whether this part contains child questions before the next part
+      let hasChildQuestion = false;
+      for (let j = i + 1; j < lines.length; j++) {
+        if (lines[j].kind === 'part') break;
+        if (lines[j].kind === 'question' || lines[j].kind === 'subquestion') {
+          hasChildQuestion = true;
+          break;
+        }
+      }
+
+      if (hasChildQuestion) {
+        // Pure section header introducing nested 1), 2) sub-questions
+        const headingText = [line.marker, line.text].filter(Boolean).join(' ').trim();
+        pendingPartHeading = headingText;
+        startedQuestions = true;
+      } else {
+        // Standalone answerable part (e.g., ج1: ... / ج2: ... or I) ... / II) ...)
+        startedQuestions = true;
+        subQuestions.push({
+          id: `q-${subQuestions.length}`,
+          marker: line.marker || `${subQuestions.length + 1})`,
+          text: line.text,
+          items: [],
+        });
+      }
+      continue;
+    }
+
+    if (line.kind === 'question' || line.kind === 'subquestion') {
+      startedQuestions = true;
+      subQuestions.push({
+        id: `q-${subQuestions.length}`,
+        marker: line.marker || `${subQuestions.length + 1})`,
+        text: line.text,
+        items: [],
+        partHeading: pendingPartHeading,
+      });
+      pendingPartHeading = undefined;
+      continue;
+    }
+
+    if (line.kind === 'item') {
+      if (subQuestions.length > 0) {
+        subQuestions[subQuestions.length - 1].items.push(line.text);
+      } else {
+        introLines.push(line);
+      }
+      continue;
+    }
+
+    // Continuation context line after questions have already begun
+    if (subQuestions.length > 0) {
+      subQuestions[subQuestions.length - 1].text += `\n${line.text}`;
+    } else {
+      introLines.push(line);
+    }
+  }
+
+  return {
+    introLines,
+    subQuestions,
+    isMultiPart: subQuestions.length >= 2,
+  };
+}
+
+/**
  * Splits a model answer or student multi-step response into dedicated step lines
  * (splitting on newlines, pipe separators '|', numbered markers '1)', or implication arrows '⇒').
  */
@@ -229,7 +362,7 @@ export function parseSolutionSteps(raw: string): SolutionStepLine[] {
   }
 
   return lines.map((text, idx) => {
-    const m = /^((?:[1-9]|1[0-5])\s*\)|[أبجدهـ]\s*\))\s*(.*)$/.exec(text);
+    const m = /^((?:[1-9]|1[0-5])\s*\)|[أبجدهـ]\s*\)|ج\s*[1-4٠-٩]\s*:|(?:أولاً|ثانياً|ثالثاً|رابعاً)\s*:)\s*(.*)$/.exec(text);
     if (m) {
       return {
         stepNumber: idx + 1,

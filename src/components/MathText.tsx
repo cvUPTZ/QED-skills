@@ -18,9 +18,9 @@ import {
    ========================================================================= */
 
 const CSS = `
-.mt-m{font-family:'STIX Two Text','Cambria Math','Times New Roman',serif;font-size:1.12em;line-height:1.35;
-  direction:ltr;unicode-bidi:isolate;display:inline-block;white-space:nowrap;vertical-align:baseline;
-  margin:0 .18em;text-align:left;font-variant-numeric:tabular-nums}
+.mt-m{font-family:'STIX Two Text',Georgia,'Cambria Math','Times New Roman',serif;font-size:1.1em;line-height:1.35;
+  direction:ltr;unicode-bidi:isolate;display:inline-flex;flex-direction:row;align-items:baseline;white-space:nowrap;vertical-align:baseline;
+  margin:0 .2em;text-align:left;font-variant-numeric:tabular-nums}
 .mt-n{font-style:normal}
 .mt-v{font-style:italic;padding:0 .03em}
 .mt-s{font-style:normal}
@@ -114,7 +114,7 @@ const BIN = new Set([
   '∈', '∉', '⊂', '∪', '∩', '⇒', '⇔', '→',
 ]);
 const OPGLYPH: Record<string, string> = { '*': '×', '-': '−' };
-const UNITS = /^(km|cm²|cm³|cm|mm|dm|kg|mg|mL|ml|cl|cL|dl|dL|min|DA|m²|m³)(?![A-Za-z])/;
+const UNITS = /^(km²|km|hm|dam|dm²|dm³|dm|cm²|cm³|cm|mm|m²|m³|m|kg|hg|dag|dg|cg|mg|g|hL|daL|dL|cL|mL|ml|cl|dl|L|min|h|s|DA)(?![A-Za-z])/;
 const SKILL_ID_RE = /^[1-5]A[PMS](?:-[A-Z]{1,3})?-\d{3}$/;
 const TRACK_CODE_RE = /^[1-5]A[PMS](?:-[A-Z]{1,3})?$/;
 
@@ -412,13 +412,27 @@ function renderNode(n: N, key: string): React.ReactNode {
   }
 }
 
-/** Renders one plain mathematical expression, isolated left-to-right. */
-export const MathExpr: React.FC<{ src: string }> = ({ src }) => {
+/** Renders one plain mathematical expression, strictly isolated left-to-right (BiDi-safe in RTL). */
+export const MathExpr: React.FC<{ src?: string; children?: React.ReactNode; className?: string }> = ({
+  src,
+  children,
+  className,
+}) => {
   ensureStyle();
-  const nodes = React.useMemo(() => parse(tokenize(src)), [src]);
+  const nodes = React.useMemo(() => (src !== undefined ? parse(tokenize(src)) : null), [src]);
   return (
-    <span className="mt-m" dir="ltr">
-      {renderNodes(nodes, 'm')}
+    <span
+      className={className ? `mt-m ${className}` : 'mt-m'}
+      dir="ltr"
+      style={{
+        direction: 'ltr',
+        unicodeBidi: 'isolate',
+        display: 'inline-flex',
+        flexDirection: 'row',
+        alignItems: 'baseline',
+      }}
+    >
+      {nodes ? renderNodes(nodes, 'm') : children}
     </span>
   );
 };
@@ -500,9 +514,16 @@ function segment(line: string): Seg[] {
       return { v: core, c: classify(core), trail };
     });
 
-  // Units like "cm" stay attached to the number before them
+  // Units like "cm", "m", "L", "DA", "kg" stay attached to the number before them
   tks.forEach((t, i) => {
-    if (t.c !== 'text' || !/^(km|cm²|cm³|cm|mm|dm|kg|mg|mL|ml|cl|cL|dl|dL|min|DA|m²|m³)$/.test(t.v)) return;
+    if (
+      t.c !== 'text' ||
+      !/^(km²|km|hm|dam|dm²|dm³|dm|cm²|cm³|cm|mm|m²|m³|m|kg|hg|dag|dg|cg|mg|g|hL|daL|dL|cL|mL|ml|cl|dl|L|min|h|s|DA)$/.test(
+        t.v
+      )
+    ) {
+      return;
+    }
     let j = i - 1;
     while (j >= 0 && tks[j].c === 'ws') j--;
     if (j >= 0 && tks[j].c === 'math' && !tks[j].trail) t.c = 'math';

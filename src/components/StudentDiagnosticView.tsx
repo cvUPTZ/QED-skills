@@ -42,12 +42,15 @@ import {
   answerVariants,
   keypadLevelForTrack,
 } from './MathAnswerInput';
-import { GeoGraphFigure, detectGeoContext } from './GeoGraphFigure';
+import { detectGeoContext } from './GeoGraphFigure';
+import { GeoDrawingSnapshot } from './GeoGraphPad';
 import {
-  EMPTY_GEO_DRAWING,
-  GeoDrawingSnapshot,
-  GeoGraphPad,
-} from './GeoGraphPad';
+  ExerciseInlineWorksheet,
+  composeSubAnswers,
+  hasAnySubDrawing,
+} from './ExerciseInlineWorksheet';
+import { extractExerciseStructure } from '../lib/examLineFormatter';
+import { analyzeQuestionWorkspace } from '../lib/geoWorkspaceProfile';
 
 interface StudentDiagnosticViewProps {
   studentName: string;
@@ -237,8 +240,8 @@ export const StudentDiagnosticView: React.FC<StudentDiagnosticViewProps> = ({
   const [itemPhase, setItemPhase] = useState<ActiveItemPhase>('phase1');
   const [altStepOffset, setAltStepOffset] = useState<number>(0);
   const [useIsolatedGivens, setUseIsolatedGivens] = useState<boolean>(false);
-  const [phase1Input, setPhase1Input] = useState<string>('');
-  const [phase1Drawing, setPhase1Drawing] = useState<GeoDrawingSnapshot>(EMPTY_GEO_DRAWING);
+  const [phase1SubAnswers, setPhase1SubAnswers] = useState<Record<string, string>>({});
+  const [phase1SubDrawings, setPhase1SubDrawings] = useState<Record<string, GeoDrawingSnapshot>>({});
   const [probeInput, setProbeInput] = useState<string>('');
   const [backtrackInput, setBacktrackInput] = useState<string>('');
   const [transferInput, setTransferInput] = useState<string>('');
@@ -345,8 +348,8 @@ export const StudentDiagnosticView: React.FC<StudentDiagnosticViewProps> = ({
     setItemPhase('phase1');
     setAltStepOffset(0);
     setUseIsolatedGivens(false);
-    setPhase1Input('');
-    setPhase1Drawing(EMPTY_GEO_DRAWING);
+    setPhase1SubAnswers({});
+    setPhase1SubDrawings({});
     setProbeInput('');
     setBacktrackInput('');
     setTransferInput('');
@@ -465,24 +468,59 @@ export const StudentDiagnosticView: React.FC<StudentDiagnosticViewProps> = ({
     };
   }, [currentSkill, activeExamStep]);
 
+  const activeStatementText = useMemo(() => {
+    if (!activePrompt) return '';
+    return useIsolatedGivens && activePrompt.isolatedEntryGivensAr
+      ? activePrompt.isolatedEntryGivensAr
+      : activePrompt.statementAr;
+  }, [activePrompt, useIsolatedGivens]);
+
+  const exerciseStructure = useMemo(
+    () => extractExerciseStructure(activeStatementText),
+    [activeStatementText]
+  );
+
+  const phase1Input = useMemo(
+    () => composeSubAnswers(exerciseStructure, phase1SubAnswers),
+    [exerciseStructure, phase1SubAnswers]
+  );
+
+  const hasPhase1Drawing = useMemo(
+    () => hasAnySubDrawing(phase1SubDrawings),
+    [phase1SubDrawings]
+  );
+
   const geoContext = useMemo(() => {
     if (!activePrompt || !currentSkill) return null;
-    const text =
-      useIsolatedGivens && activePrompt.isolatedEntryGivensAr
-        ? activePrompt.isolatedEntryGivensAr
-        : activePrompt.statementAr;
     return detectGeoContext(
-      text,
+      activeStatementText,
       currentSkill.domainCode,
       activePrompt.hasFigure,
       activePrompt.actionVerbAr
     );
-  }, [activePrompt, currentSkill, useIsolatedGivens]);
+  }, [activePrompt, currentSkill, activeStatementText]);
 
-  const hasPhase1Drawing =
-    phase1Drawing.points.length > 0 ||
-    phase1Drawing.shapes.length > 0 ||
-    phase1Drawing.strokes.length > 0;
+  const probeWorkspaceProfile = useMemo(() => {
+    if (!activePrompt?.probePromptAr || !currentSkill) return null;
+    const det = detectGeoContext(activePrompt.probePromptAr, currentSkill.domainCode);
+    return analyzeQuestionWorkspace({
+      statementAr: activePrompt.probePromptAr,
+      domainAr: currentSkill.domainAr,
+      track: selectedTrack,
+      detection: det,
+    });
+  }, [activePrompt?.probePromptAr, currentSkill, selectedTrack]);
+
+  const transferWorkspaceProfile = useMemo(() => {
+    if (!activePrompt?.transferPromptAr || !currentSkill) return null;
+    const det = detectGeoContext(activePrompt.transferPromptAr, currentSkill.domainCode);
+    return analyzeQuestionWorkspace({
+      statementAr: activePrompt.transferPromptAr,
+      domainAr: currentSkill.domainAr,
+      track: selectedTrack,
+      detection: det,
+    });
+  }, [activePrompt?.transferPromptAr, currentSkill, selectedTrack]);
 
   const currentBacktrackRoutes = useMemo(() => {
     if (!index || !currentSkill) return [];
@@ -564,7 +602,7 @@ export const StudentDiagnosticView: React.FC<StudentDiagnosticViewProps> = ({
     if (!currentSkill || !activePrompt) return;
     const trimmed = phase1Input.trim();
     if (!trimmed && !hasPhase1Drawing) {
-      setAutoFeedback('اكتب إجابتك، أو ارسم في «رسم ومعلم بياني»، أو اضغط «حللتها على الورقة» للمقارنة بالحل النموذجي.');
+      setAutoFeedback('اكتب إجابتك، أو ارسم في «رسم هندسي ومعلم»، أو اضغط «حللتها على الورقة» للمقارنة بالحل النموذجي.');
       return;
     }
     setAutoFeedback(null);
@@ -755,7 +793,7 @@ export const StudentDiagnosticView: React.FC<StudentDiagnosticViewProps> = ({
     const targetId = queueSkillIds[nextIdx];
     const existing = outcomes[targetId];
     if (existing && existing.state !== 'untested') {
-      setPhase1Input(existing.phase1Answer);
+      setPhase1SubAnswers(existing.phase1Answer ? { 'q-0': existing.phase1Answer } : {});
       setProbeInput(existing.probeAnswer);
       setRevealedHints(existing.hintsUsed);
       setItemPhase('resolved');
@@ -1156,8 +1194,8 @@ export const StudentDiagnosticView: React.FC<StudentDiagnosticViewProps> = ({
                 className="lnk"
                 onClick={() => {
                   setAltStepOffset((o) => (o + 1) % linkedExamSteps.length);
-                  setPhase1Input('');
-                  setPhase1Drawing(EMPTY_GEO_DRAWING);
+                  setPhase1SubAnswers({});
+                  setPhase1SubDrawings({});
                   setAutoFeedback(null);
                 }}
               >
@@ -1177,20 +1215,28 @@ export const StudentDiagnosticView: React.FC<StudentDiagnosticViewProps> = ({
             <MathText text={activePrompt.titleAr} />
           </h2>
 
-          <div className="statement">
-            <ExamStatementLines
-              text={
-                useIsolatedGivens && activePrompt.isolatedEntryGivensAr
-                  ? activePrompt.isolatedEntryGivensAr
-                  : activePrompt.statementAr
+          <div style={{ marginTop: 12 }}>
+            <ExerciseInlineWorksheet
+              exerciseKey={`${currentSkill.skillId}-${altStepOffset}`}
+              statementAr={activeStatementText}
+              domainAr={currentSkill.domainAr}
+              track={selectedTrack}
+              hasFigure={activePrompt.hasFigure}
+              actionVerbAr={activePrompt.actionVerbAr}
+              level={keypadLevelForTrack(selectedTrack)}
+              interactive={itemPhase === 'phase1'}
+              subAnswers={phase1SubAnswers}
+              onSubAnswerChange={(subId, nextVal) =>
+                setPhase1SubAnswers((prev) => ({ ...prev, [subId]: nextVal }))
               }
-              extraMarginLines={1}
+              subDrawings={phase1SubDrawings}
+              onSubDrawingChange={(subId, nextDrw) =>
+                setPhase1SubDrawings((prev) => ({ ...prev, [subId]: nextDrw }))
+              }
+              onSubmitExercise={handlePhase1Submit}
+              onPaper={handlePhase1PaperCheck}
             />
           </div>
-
-          {geoContext && (
-            <GeoGraphFigure detection={geoContext} hasFigure={activePrompt.hasFigure} />
-          )}
 
           {activePrompt.isolatedEntryGivensAr && (
             <div className="between sm" style={{ marginTop: 10 }}>
@@ -1203,29 +1249,10 @@ export const StudentDiagnosticView: React.FC<StudentDiagnosticViewProps> = ({
 
           {autoFeedback && <p className="pen note">{autoFeedback}</p>}
 
-          {/* PHASE 1 */}
+          {/* PHASE 1 ACTIONS */}
           {itemPhase === 'phase1' && (
             <div className="phase">
-              <MathAnswerInput
-                value={phase1Input}
-                onChange={setPhase1Input}
-                onSubmit={handlePhase1Submit}
-                onPaper={handlePhase1PaperCheck}
-                level={keypadLevelForTrack(selectedTrack)}
-                label={
-                  geoContext?.needsDrawing
-                    ? 'ورقة إجابتك (يمكنك الكتابة بالرموز أو الرسم في المعلم والمرصوفة)'
-                    : 'ورقة إجابتك (خطوة في كل سطر)'
-                }
-                placeholder="اكتب الخطوة الأولى هنا، ثم اضغط «↵ سطر جديد» للخطوة التالية…"
-                extraMarginLines={3}
-                geoSymbols={Boolean(geoContext?.needsGeoSymbols)}
-                enableDrawingPad
-                preferredBoard={geoContext?.preferredBoard ?? 'plane'}
-                drawing={phase1Drawing}
-                onDrawingChange={setPhase1Drawing}
-              />
-              <div className="row" style={{ marginTop: 14 }}>
+              <div className="row" style={{ marginTop: 4 }}>
                 <button type="button" className="btn pri" onClick={handlePhase1Submit}>
                   <Check size={16} />
                   تحقق من الإجابة
@@ -1251,17 +1278,14 @@ export const StudentDiagnosticView: React.FC<StudentDiagnosticViewProps> = ({
               <div className="phase-t">قارن خطوات حلك بالحل النموذجي</div>
               <div className="compare">
                 <div className="mine">
-                  <div className="muted sm" style={{ marginBottom: 6 }}>إجابتك</div>
+                  <div className="muted sm" style={{ marginBottom: 6 }}>ملخّص إجابتك</div>
                   <div style={{ fontWeight: 700 }}>
                     {phase1Input.trim() ? (
                       <SolutionStepLines text={phase1Input} extraMarginLines={1} />
-                    ) : !hasPhase1Drawing ? (
+                    ) : hasPhase1Drawing ? (
+                      <span className="muted">تم إنجاز الرسم تحت السؤال أعلاه</span>
+                    ) : (
                       <span className="muted">حُلّت على الورقة</span>
-                    ) : null}
-                    {hasPhase1Drawing && (
-                      <div style={{ marginTop: phase1Input.trim() ? 10 : 0 }}>
-                        <GeoGraphPad value={phase1Drawing} readOnly />
-                      </div>
                     )}
                   </div>
                 </div>
@@ -1321,9 +1345,10 @@ export const StudentDiagnosticView: React.FC<StudentDiagnosticViewProps> = ({
                     label="جوابك عن سؤال التأكّد"
                     placeholder="اكتب خطوات جوابك هنا…"
                     extraMarginLines={2}
-                    geoSymbols={Boolean(geoContext?.needsGeoSymbols)}
-                    enableDrawingPad={Boolean(geoContext?.needsDrawing)}
-                    preferredBoard={geoContext?.preferredBoard ?? 'plane'}
+                    geoSymbols={Boolean(probeWorkspaceProfile?.isDrawingFocused || geoContext?.needsGeoSymbols)}
+                    enableDrawingPad
+                    highlightDrawing={Boolean(probeWorkspaceProfile?.isDrawingFocused)}
+                    workspaceProfile={probeWorkspaceProfile}
                   />
                   <div className="row" style={{ marginTop: 14 }}>
                     <button type="button" className="btn pri" onClick={handleProbeSubmit}>
@@ -1504,9 +1529,10 @@ export const StudentDiagnosticView: React.FC<StudentDiagnosticViewProps> = ({
                       label="إجابتك عن التمرين الشبيه"
                       placeholder="اكتب خطوات حلك هنا أو على دفترك…"
                       extraMarginLines={2}
-                      geoSymbols={Boolean(geoContext?.needsGeoSymbols)}
-                      enableDrawingPad={Boolean(geoContext?.needsDrawing)}
-                      preferredBoard={geoContext?.preferredBoard ?? 'plane'}
+                      geoSymbols={Boolean(transferWorkspaceProfile?.isDrawingFocused || geoContext?.needsGeoSymbols)}
+                      enableDrawingPad
+                      highlightDrawing={Boolean(transferWorkspaceProfile?.isDrawingFocused)}
+                      workspaceProfile={transferWorkspaceProfile}
                     />
                   </div>
                   <div className="row" style={{ marginTop: 14 }}>

@@ -1,0 +1,608 @@
+import { detectGeoContext, GeoDetection } from '../components/GeoGraphFigure';
+import { AdaptiveWorkspaceProfile, analyzeQuestionWorkspace } from './geoWorkspaceProfile';
+
+/* =========================================================================
+   QED v2.0 Sub-Question Classifier & Composable Input Selector (1AP – 3AS)
+   Analyzes any individual sub-question and returns:
+   1. The exact Answer Primitive:
+      - 'math_slot'    (Euclidean, fraction, interval, time, unit numeric, symbolic)
+      - 'select_order' (tactile compare < > = ∈ ∉ ∥ ⊥, order chips, true/false)
+      - 'grid_table'   (approximation/rounding, divisibility ✓/✗, variation/sign, proportionality, generic)
+      - 'direct_svg'   (ONLY when drawing/plotting/constructing/shading is actually required)
+   2. A single compact contextual symbol strip (5–8 symbols, strictly scoped to
+      the active sub-question — NEVER geometry symbols on arithmetic items)
+   3. Optional adaptive GeoGraphPad workspace profile for Direct-on-SVG mode
+   ========================================================================= */
+
+export type AnswerPrimitiveKind = 'math_slot' | 'select_order' | 'grid_table' | 'direct_svg';
+
+export type MathSlotVariant =
+  | 'euclidean'
+  | 'fraction'
+  | 'interval'
+  | 'time'
+  | 'unit_numeric'
+  | 'symbolic';
+
+export interface ContextualSymbolKey {
+  label: string;
+  insert: string;
+  titleAr?: string;
+  back?: number;
+}
+
+export interface GridTableColumn {
+  id: string;
+  labelAr: string;
+  isMath?: boolean;
+  cellType: 'text' | 'check_x' | 'sign_var';
+}
+
+export interface GridTableRow {
+  id: string;
+  label: string;
+  isMath?: boolean;
+  lockedCells?: Record<string, string>;
+}
+
+export interface GridTablePreset {
+  kind: 'approximation' | 'divisibility' | 'variation' | 'proportionality' | 'generic';
+  titleAr: string;
+  instructionAr: string;
+  expressionExpr?: string;
+  columns: GridTableColumn[];
+  rows: GridTableRow[];
+}
+
+export interface SelectOrderConfig {
+  mode: 'compare' | 'order' | 'tf';
+  titleAr: string;
+  choices: string[];
+  pairs?: Array<{ id: string; left: string; right: string }>;
+  items?: string[];
+  directionLabelAr?: string;
+}
+
+export interface SubQuestionClassification {
+  primitive: AnswerPrimitiveKind;
+  mathVariant: MathSlotVariant;
+  contextualSymbols: ContextualSymbolKey[];
+  suggestedUnits: string[];
+  hasWordQuestion: boolean;
+  wordQuestionHintAr?: string;
+  euclideanHint?: { dividend: string; divisor: string } | null;
+  tablePreset?: GridTablePreset;
+  selectConfig?: SelectOrderConfig;
+  workspaceProfile: AdaptiveWorkspaceProfile;
+  geoDetection: GeoDetection;
+  shouldRenderPromptFigure: boolean;
+}
+
+const SYMBOL_SETS: Record<string, ContextualSymbolKey[]> = {
+  euclidean: [
+    { label: '=', insert: ' = ', titleAr: 'يساوي' },
+    { label: '×', insert: ' × ', titleAr: 'ضرب' },
+    { label: '+', insert: ' + ', titleAr: 'جمع' },
+    { label: '÷', insert: ' ÷ ', titleAr: 'قسمة' },
+    { label: ',', insert: ',', titleAr: 'فاصلة عشرية' },
+    { label: '<', insert: ' < ', titleAr: 'أصغر من' },
+    { label: '( )', insert: '()', back: 1, titleAr: 'أقواس' },
+  ],
+  arithmetic: [
+    { label: '=', insert: ' = ', titleAr: 'يساوي' },
+    { label: '+', insert: ' + ', titleAr: 'جمع' },
+    { label: '−', insert: ' − ', titleAr: 'طرح' },
+    { label: '×', insert: ' × ', titleAr: 'ضرب' },
+    { label: '÷', insert: ' ÷ ', titleAr: 'قسمة' },
+    { label: ',', insert: ',', titleAr: 'فاصلة عشرية' },
+    { label: '( )', insert: '()', back: 1, titleAr: 'أقواس' },
+  ],
+  fraction: [
+    { label: 'a/b', insert: '/', titleAr: 'كسر' },
+    { label: '=', insert: ' = ', titleAr: 'يساوي' },
+    { label: '+', insert: ' + ', titleAr: 'جمع' },
+    { label: '−', insert: ' − ', titleAr: 'طرح' },
+    { label: '×', insert: ' × ', titleAr: 'ضرب' },
+    { label: '÷', insert: ' ÷ ', titleAr: 'قسمة' },
+    { label: '( )', insert: '()', back: 1, titleAr: 'أقواس' },
+  ],
+  interval: [
+    { label: '[', insert: '[', titleAr: 'مجال مغلق يساراً' },
+    { label: ']', insert: ']', titleAr: 'مجال مغلق يميناً' },
+    { label: ';', insert: ' ; ', titleAr: 'فاصل المجال' },
+    { label: '∪', insert: ' ∪ ', titleAr: 'اتحاد' },
+    { label: '−∞', insert: '−∞', titleAr: 'ناقص ما لا نهاية' },
+    { label: '+∞', insert: '+∞', titleAr: 'زائد ما لا نهاية' },
+    { label: '≤', insert: ' ≤ ', titleAr: 'أصغر أو يساوي' },
+    { label: '≥', insert: ' ≥ ', titleAr: 'أكبر أو يساوي' },
+  ],
+  algebra: [
+    { label: 'x', insert: 'x', titleAr: 'المجهول x' },
+    { label: 'x²', insert: '²', titleAr: 'مربع' },
+    { label: '√', insert: '√()', back: 1, titleAr: 'جذر تربيعي' },
+    { label: '/', insert: '/', titleAr: 'كسر' },
+    { label: '=', insert: ' = ', titleAr: 'يساوي' },
+    { label: '+', insert: ' + ', titleAr: 'زائد' },
+    { label: '−', insert: ' − ', titleAr: 'ناقص' },
+    { label: '( )', insert: '()', back: 1, titleAr: 'أقواس' },
+  ],
+  calculus: [
+    { label: 'x', insert: 'x', titleAr: 'المتغير x' },
+    { label: 'x²', insert: '²', titleAr: 'مربع' },
+    { label: 'eˣ', insert: 'e^', titleAr: 'أسية' },
+    { label: 'ln', insert: 'ln()', back: 1, titleAr: 'لوغاريتم نيبيري' },
+    { label: '√', insert: '√()', back: 1, titleAr: 'جذر تربيعي' },
+    { label: '∞', insert: '∞', titleAr: 'ما لا نهاية' },
+    { label: '/', insert: '/', titleAr: 'كسر' },
+    { label: '=', insert: ' = ', titleAr: 'يساوي' },
+  ],
+  geometryText: [
+    { label: '=', insert: ' = ', titleAr: 'يساوي' },
+    { label: '°', insert: '°', titleAr: 'درجة' },
+    { label: '⊥', insert: ' ⊥ ', titleAr: 'يعامد' },
+    { label: '∥', insert: ' ∥ ', titleAr: 'يوازي' },
+    { label: '∈', insert: ' ∈ ', titleAr: 'ينتمي' },
+    { label: '∉', insert: ' ∉ ', titleAr: 'لا ينتمي' },
+    { label: '√', insert: '√()', back: 1, titleAr: 'جذر' },
+  ],
+  time: [
+    { label: 'h', insert: ' h ', titleAr: 'ساعة' },
+    { label: 'min', insert: ' min ', titleAr: 'دقيقة' },
+    { label: 's', insert: ' s', titleAr: 'ثانية' },
+    { label: '+', insert: ' + ', titleAr: 'جمع' },
+    { label: '−', insert: ' − ', titleAr: 'طرح' },
+    { label: '=', insert: ' = ', titleAr: 'يساوي' },
+  ],
+};
+
+function extractSuggestedUnits(text: string): string[] {
+  const found: string[] = [];
+  const push = (u: string) => {
+    if (!found.includes(u)) found.push(u);
+  };
+  if (/\bcm²\b|سم²|سنتيمتر مربع/.test(text)) push('cm²');
+  if (/\bm²\b|م²|متر مربع/.test(text)) push('m²');
+  if (/\bcm³\b|سم³/.test(text)) push('cm³');
+  if (/\bm³\b|م³/.test(text)) push('m³');
+  if (/\bcm\b|سم|سنتيمتر/.test(text)) push('cm');
+  if (/\bmm\b|ملم/.test(text)) push('mm');
+  if (/\bkm\b|كلم|كيلومتر/.test(text)) push('km');
+  if (/(?<![a-zA-Z])m(?![a-zA-Z²³])|\bمتر\b/.test(text)) push('m');
+  if (/\bkg\b|كغ|كيلوغرام/.test(text)) push('kg');
+  if (/\bg\b|غ|غرام/.test(text)) push('g');
+  if (/\bL\b|\bl\b|لتر/.test(text)) push('L');
+  if (/\bDA\b|دج|دينار/.test(text)) push('DA');
+  if (/°|درجة|زاوية/.test(text)) push('°');
+  if (/قطعة|قطع/.test(text)) push('قطعة');
+  if (/%|نسبة مئوية/.test(text)) push('%');
+  return found.slice(0, 5);
+}
+
+function extractDivisionPair(text: string): { dividend: string; divisor: string } | null {
+  const m = text.match(/(\d+(?:[.,]\d+)?)\s*(?:÷|\/|على)\s*(\d+(?:[.,]\d+)?)/);
+  if (!m) return null;
+  return { dividend: m[1], divisor: m[2] };
+}
+
+function buildDivisibilityTable(text: string): GridTablePreset {
+  // Split around "على" to cleanly separate target numbers (rows) and divisors (columns)
+  const splitIdx = text.indexOf('على');
+  let rowNums: string[] = [];
+  let colNums: string[] = [];
+
+  if (splitIdx > 0) {
+    const before = text.slice(0, splitIdx);
+    const after = text.slice(splitIdx + 3);
+    rowNums = (before.match(/\d{2,6}/g) || []).filter((v, i, a) => a.indexOf(v) === i);
+    colNums = (after.match(/\d{1,2}/g) || []).filter((v, i, a) => a.indexOf(v) === i);
+  } else {
+    const allNums = (text.match(/\d+/g) || []).filter((v, i, a) => a.indexOf(v) === i);
+    rowNums = allNums.filter((n) => Number(n) >= 12);
+    colNums = allNums.filter((n) => Number(n) >= 2 && Number(n) <= 11);
+  }
+
+  if (rowNums.length === 0) rowNums = ['110', '2025', '512'];
+  if (colNums.length === 0) colNums = ['2', '3', '4', '5', '9', '10'];
+
+  return {
+    kind: 'divisibility',
+    titleAr: 'جدول قابلية القسمة',
+    instructionAr: 'انقر على كل خانة للتبديل بين يقبل القسمة (✓) ولا يقبل (✗).',
+    columns: colNums.map((d) => ({
+      id: `d_${d}`,
+      labelAr: d,
+      isMath: true,
+      cellType: 'check_x',
+    })),
+    rows: rowNums.map((n, idx) => ({
+      id: `r_${idx}_${n}`,
+      label: n,
+      isMath: true,
+    })),
+  };
+}
+
+function buildApproximationTable(text: string): GridTablePreset {
+  const div = extractDivisionPair(text);
+  const expr = div ? `${div.dividend} ÷ ${div.divisor}` : 'الحاصل';
+  const mentionsUnit = /إلى\s+الوحدة|للوحدة/.test(text);
+  const precisionLabel = /0[.,]1|العُشر|عُشر/.test(text)
+    ? 'إلى 0,1'
+    : /0[.,]01|المئة/.test(text)
+      ? 'إلى 0,01'
+      : mentionsUnit
+        ? 'إلى الوحدة'
+        : 'إلى الوحدة';
+
+  return {
+    kind: 'approximation',
+    titleAr: `جدول الحصر والتقريب والمدوّر (${precisionLabel})`,
+    instructionAr: `أنجز القسمة أولاً ثم أتمم خانات الحصر والقيم المقربة والمدوّر ${precisionLabel}.`,
+    expressionExpr: div ? expr : undefined,
+    columns: [
+      { id: 'quotient', labelAr: 'الحاصل', cellType: 'text', isMath: true },
+      { id: 'framing', labelAr: `الحصر ${precisionLabel}`, cellType: 'text', isMath: true },
+      { id: 'floor', labelAr: 'بالنقصان', cellType: 'text', isMath: true },
+      { id: 'ceil', labelAr: 'بالزيادة', cellType: 'text', isMath: true },
+      { id: 'rounded', labelAr: `المدوّر ${precisionLabel}`, cellType: 'text', isMath: true },
+    ],
+    rows: [
+      {
+        id: 'row_0',
+        label: expr,
+        isMath: Boolean(div),
+      },
+    ],
+  };
+}
+
+function buildVariationTable(text: string): GridTablePreset {
+  const isSignOnly = /جدول\s+الإشارة|إشارة/.test(text) && !/تغيرات/.test(text);
+  const cols: GridTableColumn[] = [
+    { id: 'c1', labelAr: '−∞ … x₁', isMath: true, cellType: 'sign_var' },
+    { id: 'c2', labelAr: 'x₁', isMath: true, cellType: 'sign_var' },
+    { id: 'c3', labelAr: 'x₁ … x₂', isMath: true, cellType: 'sign_var' },
+    { id: 'c4', labelAr: 'x₂', isMath: true, cellType: 'sign_var' },
+    { id: 'c5', labelAr: 'x₂ … +∞', isMath: true, cellType: 'sign_var' },
+  ];
+  const rows: GridTableRow[] = isSignOnly
+    ? [{ id: 'sign', label: 'إشارة العبارة', isMath: false }]
+    : [
+        { id: 'deriv', label: "f'(x)", isMath: true },
+        { id: 'var', label: 'f(x)', isMath: true },
+      ];
+  return {
+    kind: 'variation',
+    titleAr: isSignOnly ? 'جدول الإشارة' : 'جدول التغيّرات والإشارة',
+    instructionAr: 'انقر على الخانات لتدوير الرموز (+ ، − ، 0 ، || ، ↗ ، ↘).',
+    columns: cols,
+    rows,
+  };
+}
+
+function buildGenericTable(text: string): GridTablePreset {
+  const isProp = /تناسبية|متناسب/.test(text);
+  return {
+    kind: isProp ? 'proportionality' : 'generic',
+    titleAr: isProp ? 'جدول التناسبية' : 'إتمام الجدول',
+    instructionAr: 'املأ الخانات الناقصة في الجدول أدناه.',
+    columns: [
+      { id: 'c1', labelAr: 'الخانة 1', cellType: 'text' },
+      { id: 'c2', labelAr: 'الخانة 2', cellType: 'text' },
+      { id: 'c3', labelAr: 'الخانة 3', cellType: 'text' },
+      { id: 'c4', labelAr: 'الخانة 4', cellType: 'text' },
+    ],
+    rows: [
+      { id: 'r1', label: 'السطر 1' },
+      { id: 'r2', label: 'السطر 2' },
+    ],
+  };
+}
+
+function buildCompareOrOrder(text: string): SelectOrderConfig | null {
+  if (/صحيح\s*(?:أم|أو)\s*خطأ|أجب\s+بصحيح\s+أو\s+خطأ/.test(text)) {
+    return {
+      mode: 'tf',
+      titleAr: 'صحيح أم خطأ',
+      choices: ['صحيح', 'خطأ'],
+    };
+  }
+
+  if (/رتّب|رتب\s+(?:تصاعدياً|تنازلياً|الأعداد|الكسور)/.test(text)) {
+    const desc = /تنازلي/.test(text);
+    const matches =
+      text.match(/[−+-]?\d+(?:[.,]\d+)?(?:\s*\/\s*\d+)?/g)?.filter((v, i, a) => a.indexOf(v) === i) ??
+      [];
+    if (matches.length >= 3 && matches.length <= 8) {
+      return {
+        mode: 'order',
+        titleAr: desc ? 'رتّب تنازلياً (من الأكبر إلى الأصغر)' : 'رتّب تصاعدياً (من الأصغر إلى الأكبر)',
+        choices: [],
+        items: matches,
+        directionLabelAr: desc ? 'من الأكبر ← إلى الأصغر' : 'من الأصغر ← إلى الأكبر',
+      };
+    }
+  }
+
+  const wantsCompare =
+    /ضع\s+(?:الرمز|الإشارة|العلامة)|قارن\s+بين|أكمل\s+بالرمز|اختر\s+الرمز/.test(text) &&
+    !/احسب|أنجز|برهن|جدول/.test(text);
+  if (wantsCompare) {
+    const isMembership = /∈|∉|ينتمي/.test(text);
+    const isParallel = /∥|⊥|متوازي|متعامد/.test(text);
+    const choices = isMembership ? ['∈', '∉'] : isParallel ? ['∥', '⊥'] : ['<', '=', '>'];
+    // Try extracting a pair of numbers or expressions
+    const pairMatch = text.match(/([−+-]?\d+(?:[.,]\d+)?(?:\/\d+)?)\s*(?:و|،|؛|\.\.\.)\s*([−+-]?\d+(?:[.,]\d+)?(?:\/\d+)?)/);
+    const pairs = pairMatch
+      ? [{ id: 'p0', left: pairMatch[1], right: pairMatch[2] }]
+      : [{ id: 'p0', left: 'الطرف الأول', right: 'الطرف الثاني' }];
+    return {
+      mode: 'compare',
+      titleAr: 'اختر الرمز المناسب للمقارنة',
+      choices,
+      pairs,
+    };
+  }
+
+  return null;
+}
+
+/**
+ * Classifies an active sub-question and selects the exact QED v2.0 composable
+ * answer primitive + contextual symbol strip.
+ */
+export function classifySubQuestion(params: {
+  subText: string;
+  sharedIntro?: string;
+  domainAr?: string;
+  track?: string;
+  hasFigure?: boolean;
+  actionVerbAr?: string;
+  isMultiPart?: boolean;
+}): SubQuestionClassification {
+  const {
+    subText,
+    sharedIntro = '',
+    domainAr = '',
+    track = '',
+    hasFigure = false,
+    actionVerbAr = '',
+    isMultiPart = false,
+  } = params;
+
+  const localText = subText.trim();
+  const fullText = [sharedIntro, localText].filter(Boolean).join('\n');
+  const isHigh = /^[1-3]AS/i.test(track);
+  const isPrimary = /^[1-5]AP$/i.test(track);
+
+  const geoDetection = detectGeoContext(
+    isMultiPart ? localText : fullText,
+    /هندسة|أشكال|فضاء/.test(domainAr) ? 'GEO' : undefined,
+    hasFigure && !isMultiPart,
+    actionVerbAr
+  );
+
+  const workspaceProfile = analyzeQuestionWorkspace({
+    statementAr: isMultiPart ? localText : fullText,
+    domainAr,
+    track,
+    hasFigure: hasFigure && !isMultiPart,
+    actionVerbAr,
+    detection: geoDetection,
+  });
+
+  const suggestedUnits = extractSuggestedUnits(localText);
+
+  // 1. Check GRID TABLE COMPOSER first (divisibility, approximation/rounding, variation/sign, generic table)
+  const isDivisibilityTable =
+    /قابلية\s+القسمة|جدول\s+قابلية|يقبل\s+القسمة/.test(localText) &&
+    (/جدول|أتمم|أكمل|على\s+2|على\s*2/.test(localText) || (localText.match(/\d+/g)?.length ?? 0) >= 5);
+
+  const isApproximationTable =
+    /جدول\s+الحصر|الحصر\s+والتقريب|المدوّر|المدور|القيم\s+المقربة|التقريب\s+بالنقصان/.test(localText);
+
+  const isVariationTable =
+    /جدول\s+(?:التغيرات|التغيّرات|الإشارة)|شكّل\s+جدول\s+(?:تغيرات|إشارة)/.test(localText);
+
+  const isGenericTable =
+    /أتمم\s+الجدول|أكمل\s+الجدول|انقل\s+وأتمم\s+الجدول|جدول\s+التناسبية/.test(localText);
+
+  if (isDivisibilityTable) {
+    return {
+      primitive: 'grid_table',
+      mathVariant: 'unit_numeric',
+      contextualSymbols: SYMBOL_SETS.arithmetic,
+      suggestedUnits: [],
+      hasWordQuestion: false,
+      tablePreset: buildDivisibilityTable(localText),
+      workspaceProfile,
+      geoDetection,
+      shouldRenderPromptFigure: false,
+    };
+  }
+
+  if (isApproximationTable) {
+    return {
+      primitive: 'grid_table',
+      mathVariant: 'unit_numeric',
+      contextualSymbols: SYMBOL_SETS.euclidean,
+      suggestedUnits: [],
+      hasWordQuestion: false,
+      tablePreset: buildApproximationTable(localText),
+      workspaceProfile,
+      geoDetection,
+      shouldRenderPromptFigure: false,
+    };
+  }
+
+  if (isVariationTable) {
+    return {
+      primitive: 'grid_table',
+      mathVariant: 'symbolic',
+      contextualSymbols: SYMBOL_SETS.calculus,
+      suggestedUnits: [],
+      hasWordQuestion: false,
+      tablePreset: buildVariationTable(localText),
+      workspaceProfile,
+      geoDetection,
+      shouldRenderPromptFigure: false,
+    };
+  }
+
+  if (isGenericTable) {
+    return {
+      primitive: 'grid_table',
+      mathVariant: 'unit_numeric',
+      contextualSymbols: SYMBOL_SETS.arithmetic,
+      suggestedUnits,
+      hasWordQuestion: false,
+      tablePreset: buildGenericTable(localText),
+      workspaceProfile,
+      geoDetection,
+      shouldRenderPromptFigure: false,
+    };
+  }
+
+  // 2. Check DIRECT-ON-SVG WORKSPACE (ONLY when actual drawing / plotting / geometric construction / shading is requested)
+  const explicitDrawAction =
+    /ارسم|أنشئ|علّم\s+(?:النقط|على|الفواصل)|علم\s+على|انقل\s+رسم|مثّل\s+بيانياً|التمثيل\s+البياني|التّمثيل\s+البياني|لوّن\s+(?:الكسر|الجزء)|أعمدة\s+بيانية|مدرج\s+تكراري|على\s+المرصوفة|على\s+مستقيم\s+مدر|في\s+معلم\s+متعامد|نظير(?:ة)?\s+الشكل|بالمدور|بالمنقلة|بالكوس/.test(
+      localText
+    );
+  const pureArithmeticGuard =
+    /القسمة\s+الإقليدية|أنجز\s+(?:القسمة|العمليات|العملية)|احسب\s+(?:ما\s+يلي|العبارة|المجموع|الفرق|الجداء|PGCD|القاسم)|اختزل|انشر\s+وبسّط|حلّل\s+العبارة/.test(
+      localText
+    );
+
+  if (explicitDrawAction && !pureArithmeticGuard) {
+    const isGeoDomain = /هندسة|أشكال|معلم|زاوية|مثلث|دائرة|شعاع|مرصوفة|تناظر/.test(
+      `${localText} ${domainAr}`
+    );
+    return {
+      primitive: 'direct_svg',
+      mathVariant: 'symbolic',
+      contextualSymbols: isGeoDomain ? SYMBOL_SETS.geometryText : SYMBOL_SETS.algebra,
+      suggestedUnits,
+      hasWordQuestion: false,
+      workspaceProfile: { ...workspaceProfile, isDrawingFocused: true },
+      geoDetection,
+      shouldRenderPromptFigure: geoDetection.kind !== 'none',
+    };
+  }
+
+  // 3. Check SELECT / ORDER BOARD (compare, order chips, true/false)
+  const selectConfig = buildCompareOrOrder(localText);
+  if (selectConfig) {
+    return {
+      primitive: 'select_order',
+      mathVariant: 'unit_numeric',
+      contextualSymbols: SYMBOL_SETS.arithmetic,
+      suggestedUnits,
+      hasWordQuestion: false,
+      selectConfig,
+      workspaceProfile,
+      geoDetection,
+      shouldRenderPromptFigure: false,
+    };
+  }
+
+  // 4. Default: MATH SLOT INPUT (pick exact specialized variant)
+  const isEuclidean =
+    /القسمة\s+الإقليدية|قسمة\s+إقليدية|الحاصل\s+والباقي|اكتب\s+المساواة\s+المعبّرة/.test(localText);
+
+  if (isEuclidean) {
+    const hasWordQuestion = /هل\s+|كم\s+لكل|فكم\s+|ما\s+هو\s+نصيب|؟/.test(localText);
+    return {
+      primitive: 'math_slot',
+      mathVariant: 'euclidean',
+      contextualSymbols: SYMBOL_SETS.euclidean,
+      suggestedUnits,
+      hasWordQuestion,
+      wordQuestionHintAr: hasWordQuestion ? 'إجابة المسألة والتعليل المختصر' : undefined,
+      euclideanHint: extractDivisionPair(localText),
+      workspaceProfile,
+      geoDetection,
+      shouldRenderPromptFigure: false,
+    };
+  }
+
+  const isTime =
+    /المدّة|المدة\s+الزمنية|الساعة|توقيت|ساعة\s+و|دقيقة|\d+\s*h\s*\d+\s*min|\d+\s*سا/.test(localText) &&
+    !/دالة|معادلة/.test(localText);
+  if (isTime) {
+    return {
+      primitive: 'math_slot',
+      mathVariant: 'time',
+      contextualSymbols: SYMBOL_SETS.time,
+      suggestedUnits: ['h', 'min', 's'],
+      hasWordQuestion: false,
+      workspaceProfile,
+      geoDetection,
+      shouldRenderPromptFigure: false,
+    };
+  }
+
+  const isInterval =
+    /مجال|المجال|متراجحة|مجموعة\s+التعريف|مجموعة\s+الحلول|حصر\s+العدد|\]\s*[^[\]]+;/.test(localText) &&
+    !isPrimary;
+  if (isInterval) {
+    return {
+      primitive: 'math_slot',
+      mathVariant: 'interval',
+      contextualSymbols: SYMBOL_SETS.interval,
+      suggestedUnits: [],
+      hasWordQuestion: false,
+      workspaceProfile,
+      geoDetection,
+      shouldRenderPromptFigure: geoDetection.kind !== 'none',
+    };
+  }
+
+  const isFraction =
+    /كسر\s+غير\s+قابل\s+للاختزال|اختزل\s+الكسر|على\s+شكل\s+كسر|احسب\s+الكسر|اكتب\s+على\s+شكل\s+كسر/.test(
+      localText
+    );
+  if (isFraction) {
+    return {
+      primitive: 'math_slot',
+      mathVariant: 'fraction',
+      contextualSymbols: SYMBOL_SETS.fraction,
+      suggestedUnits,
+      hasWordQuestion: false,
+      workspaceProfile,
+      geoDetection,
+      shouldRenderPromptFigure: false,
+    };
+  }
+
+  const isCalculus =
+    isHigh && /نهاية|مشتقة|أصلية|تكامل|ln|exp|e\^|أسية|لوغاريتم|متتالية|حد\s+عام/.test(localText);
+  const isAlgebra =
+    /معادلة|انشر|بسّط|حلّل|متطابقة|دالة|جذر|PGCD|PPCM|x|y|عبارة\s+حرفية/.test(localText);
+  const isGeometryCalc =
+    /زاوية|مثلث|طالس|فيثاغورس|دائرة|مساحة|محيط|حجم|قطعة|طول|شعاع|معلم|مستقيم/.test(localText);
+
+  const mathVariant: MathSlotVariant =
+    isCalculus || isAlgebra ? 'symbolic' : suggestedUnits.length > 0 ? 'unit_numeric' : 'symbolic';
+
+  const contextualSymbols = isCalculus
+    ? SYMBOL_SETS.calculus
+    : isGeometryCalc
+      ? SYMBOL_SETS.geometryText
+      : isAlgebra
+        ? SYMBOL_SETS.algebra
+        : SYMBOL_SETS.arithmetic;
+
+  const shouldRenderPromptFigure =
+    geoDetection.kind !== 'none' && (isGeometryCalc || geoDetection.functions.length > 0 || hasFigure);
+
+  return {
+    primitive: 'math_slot',
+    mathVariant,
+    contextualSymbols,
+    suggestedUnits,
+    hasWordQuestion: false,
+    workspaceProfile,
+    geoDetection,
+    shouldRenderPromptFigure,
+  };
+}
