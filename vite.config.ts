@@ -25,9 +25,18 @@ export default defineConfig(() => {
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
           }
+          // Strip raw curriculum/engine data assets from public dist/ so students
+          // can never fetch proprietary JSON/Python/JS IP directly.
+          const distPrivateAssets = path.resolve(distDir, 'assets/aistudio');
+          if (fs.existsSync(distPrivateAssets)) {
+            fs.rmSync(distPrivateAssets, {recursive: true, force: true});
+          }
         },
       },
     ],
+    build: {
+      sourcemap: false,
+    },
     // Pre-bundle pre-installed React hook libraries at boot so lazy discovery
     // with HMR disabled cannot split React across mismatched .vite/deps hashes.
     optimizeDeps: {

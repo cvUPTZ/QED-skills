@@ -1,77 +1,44 @@
-import { useEffect, useState } from 'react';
-import {
-  AppSidebar,
-  DecompositionSubTab,
-  DiagnosticsSubTab,
-  StudioTab,
-  UniverseMode,
-} from './components/AppSidebar';
-import { SkillUniverseView } from './components/SkillUniverseView';
-import { LearningPathView } from './components/LearningPathView';
-import { ExamGeneratorView } from './components/ExamGeneratorView';
-import { DecortiqueurView } from './components/DecortiqueurView';
-import { ExerciseDecompositionView } from './components/ExerciseDecompositionView';
-import { DiagnosticsAuditView } from './components/DiagnosticsAuditView';
-import { QAReviewView } from './components/QAReviewView';
-import { GoogleDriveView } from './components/GoogleDriveView';
-import { BrandSubTab, BrandSystemView } from './components/BrandSystemView';
-import { buildDefaultDemoMastery } from './lib/curriculum';
+import { Suspense, lazy, useEffect, useState } from 'react';
+import { ArrowRight, Contrast, Loader2 } from 'lucide-react';
+import { LandingPortalView } from './components/LandingPortalView';
+import { QEDSymbolSvg } from './components/QEDBrandMark';
+import { StudentDiagnosticPortal } from './components/StudentDiagnosticPortal';
+
+// Educator Studio (including curriculum graph, skill universe, décortiqueur, exam generator, QA)
+// is strictly code-split and ONLY downloaded after server-verified educator sign-in.
+const EducatorStudioShell = lazy(() => import('./components/EducatorStudioShell'));
 
 const THEME_STORAGE_KEY = 'qed_studio_theme_v1';
-const MASTERY_STORAGE_KEY = 'qed_studio_mastery_v1';
 
-interface StoredMastery {
-  student: string;
-  mastery: Record<string, number>;
-}
+type PortalMode = 'landing' | 'student' | 'studio';
 
-function loadInitialMastery(): StoredMastery {
-  try {
-    const raw = localStorage.getItem(MASTERY_STORAGE_KEY);
-    if (raw) {
-      const parsed = JSON.parse(raw) as StoredMastery;
-      if (parsed && parsed.mastery && typeof parsed.mastery === 'object') {
-        return parsed;
-      }
-    }
-  } catch {
-    // fallback to realistic demo student
+function parsePortalFromHash(hasEducatorSession: boolean): { mode: PortalMode; track?: string } {
+  if (typeof window === 'undefined') return { mode: 'landing' };
+  const raw = window.location.hash.replace(/^#\/?/, '').trim();
+  if (!raw) return { mode: 'landing' };
+
+  const lower = raw.toLowerCase();
+  if (lower === 'diagnostic' || lower === 'student') {
+    return { mode: 'student' };
   }
-  return buildDefaultDemoMastery();
+  if (lower.startsWith('diagnostic/') || lower.startsWith('student/')) {
+    const track = raw.split('/')[1]?.trim();
+    return { mode: 'student', track: track || undefined };
+  }
+  if (lower === 'studio' && hasEducatorSession) {
+    return { mode: 'studio' };
+  }
+  return { mode: 'landing' };
 }
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState<StudioTab>('universe');
-  const [universeMode, setUniverseMode] = useState<UniverseMode>('explore');
-  const [decompositionSubTab, setDecompositionSubTab] = useState<DecompositionSubTab>('4am');
-  const [diagnosticsSubTab, setDiagnosticsSubTab] = useState<DiagnosticsSubTab>('qcm');
-  const [brandSubTab, setBrandSubTab] = useState<BrandSubTab>('strategy');
-  const [sidebarCollapsed, setSidebarCollapsed] = useState<boolean>(true);
-  const [canvasCommand, setCanvasCommand] = useState<{
-    type:
-      | 'search'
-      | 'diagnostic'
-      | 'explore_halmos'
-      | 'mastery'
-      | 'filter'
-      | 'labels'
-      | 'import'
-      | 'reset';
-    nonce: number;
-  } | null>(null);
-
-  const [targetSkillId, setTargetSkillId] = useState<string>('4AM-007');
-  const [mapFocusRequest, setMapFocusRequest] = useState<{
-    skillId?: string;
-    traceExerciseId?: string;
-    nonce: number;
-  } | null>(null);
-  const [decortiqueurJump, setDecortiqueurJump] = useState<{
-    exerciseId: string;
-    stepId?: string;
-    nonce: number;
-  } | null>(null);
-  const [qaRevision, setQaRevision] = useState<number>(0);
+  // Educator session Bearer token stays strictly in React memory (never persisted in browser storage).
+  const [educatorToken, setEducatorToken] = useState<string | null>(null);
+  const initialRoute = parsePortalFromHash(false);
+  const [portalMode, setPortalMode] = useState<PortalMode>(initialRoute.mode);
+  const [studentInitialTrack, setStudentInitialTrack] = useState<string | undefined>(
+    initialRoute.track
+  );
 
   const [darkMode, setDarkMode] = useState<boolean>(() => {
     try {
@@ -80,8 +47,6 @@ export default function App() {
       return false;
     }
   });
-
-  const [masteryState, setMasteryState] = useState<StoredMastery>(loadInitialMastery);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -97,145 +62,154 @@ export default function App() {
     }
   }, [darkMode]);
 
-  const handleUpdateMastery = (student: string, mastery: Record<string, number>) => {
-    const next: StoredMastery = { student, mastery };
-    setMasteryState(next);
-    try {
-      localStorage.setItem(MASTERY_STORAGE_KEY, JSON.stringify(next));
-    } catch {
-      // ignore
+  useEffect(() => {
+    const onHashChange = () => {
+      const next = parsePortalFromHash(Boolean(educatorToken));
+      setPortalMode(next.mode);
+      if (next.track) {
+        setStudentInitialTrack(next.track);
+      }
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, [educatorToken]);
+
+  const navigateToLanding = (logoutEducator = false) => {
+    if (logoutEducator && educatorToken) {
+      const tokenToRevoke = educatorToken;
+      setEducatorToken(null);
+      void fetch('/api/educator/logout', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${tokenToRevoke}` },
+      }).catch(() => {});
     }
-  };
-
-  const handleUpdateSingleSkillMastery = (skillId: string, value: number) => {
-    handleUpdateMastery(masteryState.student, {
-      ...masteryState.mastery,
-      [skillId]: value,
-    });
-  };
-
-  const handleOpenLearningPath = (skillId: string) => {
-    setTargetSkillId(skillId);
-    setActiveTab('path');
+    setPortalMode('landing');
+    if (window.location.hash) {
+      window.history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleOpenSkillOnMap = (skillId: string) => {
-    setActiveTab('universe');
-    setUniverseMode('explore');
-    setMapFocusRequest({ skillId, nonce: Date.now() });
-  };
-
-  const handleTraceExerciseOnMap = (exerciseId: string) => {
-    setActiveTab('universe');
-    setUniverseMode('explore');
-    setMapFocusRequest({ traceExerciseId: exerciseId, nonce: Date.now() });
-  };
-
-  const handleOpenExerciseInDecortiqueur = (exerciseId: string, stepId?: string) => {
-    setActiveTab('decomposition');
-    setDecompositionSubTab('4am');
-    setDecortiqueurJump({ exerciseId, stepId, nonce: Date.now() });
+  const navigateToStudentDiagnostic = (trackId?: string) => {
+    if (trackId) {
+      setStudentInitialTrack(trackId);
+    }
+    setPortalMode('student');
+    const targetHash = trackId ? `#diagnostic/${encodeURIComponent(trackId)}` : '#diagnostic';
+    if (window.location.hash !== targetHash) {
+      window.history.pushState(null, '', targetHash);
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const isFullBleedCanvas =
-    activeTab === 'universe' && (universeMode === 'explore' || universeMode === 'tour');
+  const navigateToStudio = (token: string) => {
+    setEducatorToken(token);
+    setPortalMode('studio');
+    if (window.location.hash !== '#studio') {
+      window.history.pushState(null, '', '#studio');
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
-  return (
-    <div className="min-h-screen bg-[#FAF8F3] text-[#17161B] transition-colors lg:flex dark:bg-[#0A0E1A] dark:text-[#F3F4F6]">
-      <AppSidebar
-        activeTab={activeTab}
-        onSelectTab={setActiveTab}
-        universeMode={universeMode}
-        onSelectUniverseMode={setUniverseMode}
-        decompositionSubTab={decompositionSubTab}
-        onSelectDecompositionSubTab={setDecompositionSubTab}
-        diagnosticsSubTab={diagnosticsSubTab}
-        onSelectDiagnosticsSubTab={setDiagnosticsSubTab}
-        brandSubTab={brandSubTab}
-        onSelectBrandSubTab={setBrandSubTab}
-        onDispatchCanvasCommand={(type) => setCanvasCommand({ type, nonce: Date.now() })}
+  // ============================================================================
+  // PORTAL MODE 1: PUBLIC LANDING PAGE (DEFAULT ENTRY)
+  // ============================================================================
+  if (portalMode === 'landing') {
+    return (
+      <LandingPortalView
+        onStartStudentDiagnostic={navigateToStudentDiagnostic}
+        onEnterStudio={navigateToStudio}
         darkMode={darkMode}
         onToggleDark={() => setDarkMode((d) => !d)}
-        collapsed={sidebarCollapsed}
-        onToggleCollapse={() => setSidebarCollapsed((c) => !c)}
       />
+    );
+  }
 
-      <main className={`min-w-0 flex-1 ${isFullBleedCanvas ? '' : 'pb-10'}`}>
-        {activeTab === 'universe' && (
-          <SkillUniverseView
-            mode={universeMode}
-            onChangeMode={setUniverseMode}
-            onOpenLearningPath={handleOpenLearningPath}
-            onOpenExerciseInDecortiqueur={handleOpenExerciseInDecortiqueur}
-            studentMastery={masteryState.mastery}
-            studentName={masteryState.student}
-            onUpdateMastery={handleUpdateMastery}
-            canvasCommand={canvasCommand}
-            focusRequest={mapFocusRequest}
-          />
-        )}
+  // ============================================================================
+  // PORTAL MODE 2: ISOLATED STUDENT DIAGNOSTIC PORTAL (SERVER-AUTHORITATIVE)
+  // ============================================================================
+  if (portalMode === 'student') {
+    return (
+      <div
+        className="min-h-screen bg-[#FDFCF9] text-[#141C1A] transition-colors dark:bg-[#0D1316] dark:text-[#EEF2F0]"
+        style={{ fontFamily: "'Tajawal', system-ui, sans-serif" }}
+      >
+        <header className="no-print sticky top-0 z-30 border-b border-[#D9E0DC] bg-[#FDFCF9]/95 backdrop-blur dark:border-[#25333A] dark:bg-[#0D1316]/95">
+          <div className="mx-auto flex h-[64px] max-w-[1040px] items-center justify-between gap-4 px-5">
+            <button
+              type="button"
+              onClick={() => navigateToLanding(false)}
+              className="inline-flex shrink-0 items-center gap-2.5 whitespace-nowrap text-[17px] font-bold text-[#141C1A] dark:text-[#EEF2F0]"
+              style={{ fontFamily: "'Alexandria', sans-serif" }}
+            >
+              <QEDSymbolSvg size={28} tone="emerald-tile" className="shrink-0" />
+              <span>QED للرياضيات</span>
+            </button>
 
-        {activeTab === 'path' && (
-          <LearningPathView
-            targetSkillId={targetSkillId}
-            onChangeTargetSkill={setTargetSkillId}
-            studentMastery={masteryState.mastery}
-            studentName={masteryState.student}
-            onUpdateMasterySkill={handleUpdateSingleSkillMastery}
-            onReplaceMastery={handleUpdateMastery}
-            onOpenSkillOnMap={handleOpenSkillOnMap}
-          />
-        )}
+            <div className="hidden text-sm font-medium text-[#4D5D57] sm:block dark:text-[#9AA9A3]">
+              فضاء التلميذ · من الأولى ابتدائي إلى البكالوريا
+            </div>
 
-        {activeTab === 'exam' && (
-          <ExamGeneratorView
-            qaRevision={qaRevision}
-            studentMastery={masteryState.mastery}
-            onApplyMasteryTemplate={(name, mastery) => {
-              handleUpdateMastery(name, { ...masteryState.mastery, ...mastery });
-            }}
-          />
-        )}
+            <div className="flex shrink-0 items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setDarkMode((d) => !d)}
+                title={darkMode ? 'الوضع النهاري' : 'الوضع الليلي'}
+                aria-label={darkMode ? 'التبديل إلى الوضع النهاري' : 'التبديل إلى الوضع الليلي'}
+                className="inline-flex h-9 w-9 items-center justify-center rounded-[3px] border border-[#B6C2BC] bg-transparent text-[#141C1A] transition-colors hover:border-[#0B5D4B] hover:text-[#0B5D4B] dark:border-[#3A4D56] dark:text-[#EEF2F0] dark:hover:border-[#2EC4A6] dark:hover:text-[#2EC4A6]"
+              >
+                <Contrast className="h-4 w-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => navigateToLanding(false)}
+                className="inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-[3px] border border-[#B6C2BC] bg-transparent px-3.5 text-xs font-semibold text-[#141C1A] transition-colors hover:border-[#0B5D4B] hover:bg-[#EAF3F0] hover:text-[#0B5D4B] dark:border-[#3A4D56] dark:text-[#EEF2F0] dark:hover:border-[#2EC4A6] dark:hover:bg-[#142A27] dark:hover:text-[#2EC4A6]"
+                style={{ fontFamily: "'Alexandria', sans-serif" }}
+              >
+                <ArrowRight className="h-4 w-4" />
+                <span>الصفحة الرئيسية</span>
+              </button>
+            </div>
+          </div>
+        </header>
 
-        {activeTab === 'decomposition' &&
-          (decompositionSubTab === '4am' ? (
-            <DecortiqueurView
-              jumpRequest={decortiqueurJump}
-              onTraceOnSkillMap={handleTraceExerciseOnMap}
-            />
-          ) : (
-            <ExerciseDecompositionView onOpenLearningPath={handleOpenLearningPath} />
-          ))}
+        <main>
+          <StudentDiagnosticPortal initialTrack={studentInitialTrack} />
+        </main>
+      </div>
+    );
+  }
 
-        {activeTab === 'diagnostics' && (
-          <DiagnosticsAuditView
-            subTab={diagnosticsSubTab}
-            onOpenLearningPath={handleOpenLearningPath}
-          />
-        )}
+  // ============================================================================
+  // PORTAL MODE 3: SERVER-VERIFIED LAZY-LOADED EDUCATOR STUDIO
+  // ============================================================================
+  if (!educatorToken) {
+    return (
+      <LandingPortalView
+        onStartStudentDiagnostic={navigateToStudentDiagnostic}
+        onEnterStudio={navigateToStudio}
+        darkMode={darkMode}
+        onToggleDark={() => setDarkMode((d) => !d)}
+      />
+    );
+  }
 
-        {activeTab === 'drive' && (
-          <GoogleDriveView
-            studentName={masteryState.student}
-            studentMastery={masteryState.mastery}
-            targetSkillId={targetSkillId}
-            onApplyMastery={handleUpdateMastery}
-            onSyncComplete={() => setQaRevision((r) => r + 1)}
-            onOpenExerciseInDecortiqueur={handleOpenExerciseInDecortiqueur}
-          />
-        )}
-
-        {activeTab === 'qa' && (
-          <QAReviewView
-            qaRevision={qaRevision}
-            onQAChanged={() => setQaRevision((r) => r + 1)}
-          />
-        )}
-
-        {activeTab === 'brand' && <BrandSystemView subTab={brandSubTab} />}
-      </main>
-    </div>
+  return (
+    <Suspense
+      fallback={
+        <div className="flex min-h-screen items-center justify-center gap-3 bg-[#FAF8F3] text-[#17161B] dark:bg-[#0A0E1A] dark:text-[#F3F4F6]">
+          <Loader2 className="h-5 w-5 animate-spin" />
+          <span>جاري فتح استوديو الأستاذ…</span>
+        </div>
+      }
+    >
+      <EducatorStudioShell
+        educatorToken={educatorToken}
+        darkMode={darkMode}
+        onToggleDark={() => setDarkMode((d) => !d)}
+        onExitStudio={() => navigateToLanding(true)}
+        onOpenStudentPortal={() => navigateToStudentDiagnostic()}
+      />
+    </Suspense>
   );
 }

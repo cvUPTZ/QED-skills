@@ -1,9 +1,20 @@
 import 'dotenv/config';
-import express, { Request, Response } from 'express';
+import crypto from 'node:crypto';
+import express, { NextFunction, Request, Response } from 'express';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { GoogleGenAI } from '@google/genai';
+import {
+  applyDiagnosticSessionAction,
+  createDiagnosticSession,
+  DiagnosticActionPayload,
+  DiagnosticScopeMode,
+  getDiagnosticSessionView,
+  getEducatorRawDiagnosticDataset,
+  getPublicDiagnosticCatalog,
+  RequestedTermCode,
+} from './server/diagnosticEngine';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -213,20 +224,432 @@ function getGeminiClient(): GoogleGenAI | null {
   });
 }
 
+// ============================================================================
+// Server-Side Rate Limiting & Educator Auth (Zero Client Secrets)
+// ============================================================================
+interface RateBucket {
+  count: number;
+  resetAt: number;
+}
+
+function createRateLimiter(windowMs: number, maxRequests: number) {
+  const buckets = new Map<string, RateBucket>();
+  return (req: Request, res: Response, next: NextFunction): void => {
+    const now = Date.now();
+    const ip = req.ip || req.socket.remoteAddress || 'unknown';
+    const existing = buckets.get(ip);
+    if (!existing || now > existing.resetAt) {
+      buckets.set(ip, { count: 1, resetAt: now + windowMs });
+      if (buckets.size > 5000) {
+        for (const [k, v] of buckets.entries()) {
+          if (now > v.resetAt) buckets.delete(k);
+        }
+      }
+      next();
+      return;
+    }
+    if (existing.count >= maxRequests) {
+      res.status(429).json({
+        error: 'تم تجاوز عدد المحاولات المسموح به مؤقتاً. انتظر قليلاً ثم أعد المحاولة.',
+      });
+      return;
+    }
+    existing.count += 1;
+    next();
+  };
+}
+
+interface ClaimedEducatorCredential {
+  salt: string;
+  hashHex: string;
+}
+
+let claimedEducatorCredential: ClaimedEducatorCredential | null = null;
+const EDUCATOR_TOKENS = new Map<string, { expiresAt: number }>();
+const EDUCATOR_TOKEN_TTL_MS = 8 * 60 * 60 * 1000; // 8 hours
+
+function getEnvEducatorPasscode(): string {
+  return (process.env.EDUCATOR_PASSCODE || '').trim();
+}
+
+function getEducatorAuthStatus(): { configured: boolean; source: 'env' | 'claimed' | 'unclaimed' } {
+  if (getEnvEducatorPasscode()) {
+    return { configured: true, source: 'env' };
+  }
+  if (claimedEducatorCredential) {
+    return { configured: true, source: 'claimed' };
+  }
+  return { configured: false, source: 'unclaimed' };
+}
+
+function timingSafeStringMatch(a: string, b: string): boolean {
+  const digestA = crypto.createHash('sha256').update(a).digest();
+  const digestB = crypto.createHash('sha256').update(b).digest();
+  return crypto.timingSafeEqual(digestA, digestB);
+}
+
+function verifyEducatorPasscode(candidate: string): boolean {
+  const clean = candidate.trim();
+  if (!clean) return false;
+  const envPass = getEnvEducatorPasscode();
+  if (envPass) {
+    return timingSafeStringMatch(clean, envPass);
+  }
+  if (!claimedEducatorCredential) return false;
+  const derived = crypto.scryptSync(clean, claimedEducatorCredential.salt, 64);
+  const stored = Buffer.from(claimedEducatorCredential.hashHex, 'hex');
+  return stored.length === derived.length && crypto.timingSafeEqual(derived, stored);
+}
+
+function issueEducatorToken(): string {
+  const now = Date.now();
+  for (const [tok, meta] of EDUCATOR_TOKENS.entries()) {
+    if (now > meta.expiresAt) EDUCATOR_TOKENS.delete(tok);
+  }
+  const token = crypto.randomBytes(32).toString('base64url');
+  EDUCATOR_TOKENS.set(token, { expiresAt: now + EDUCATOR_TOKEN_TTL_MS });
+  return token;
+}
+
+const EDUCATOR_GATE_COOKIE = 'qed_edu_gate';
+
+function extractCookieValue(req: Request, name: string): string {
+  const raw = req.headers.cookie || '';
+  if (!raw) return '';
+  const parts = raw.split(';');
+  for (const part of parts) {
+    const idx = part.indexOf('=');
+    if (idx === -1) continue;
+    const k = part.slice(0, idx).trim();
+    if (k === name) {
+      return part.slice(idx + 1).trim();
+    }
+  }
+  return '';
+}
+
+function isSecureRequest(req: Request): boolean {
+  return req.secure || req.headers['x-forwarded-proto'] === 'https';
+}
+
+function setEducatorGateCookie(req: Request, res: Response, token: string): void {
+  const maxAgeSec = Math.floor(EDUCATOR_TOKEN_TTL_MS / 1000);
+  const attrs = [
+    `${EDUCATOR_GATE_COOKIE}=${token}`,
+    'Path=/',
+    'HttpOnly',
+    `Max-Age=${maxAgeSec}`,
+  ];
+  if (isSecureRequest(req)) {
+    attrs.push('Secure', 'SameSite=None', 'Partitioned');
+  } else {
+    attrs.push('SameSite=Lax');
+  }
+  res.setHeader('Set-Cookie', attrs.join('; '));
+}
+
+function clearEducatorGateCookie(req: Request, res: Response): void {
+  const attrs = [`${EDUCATOR_GATE_COOKIE}=`, 'Path=/', 'HttpOnly', 'Max-Age=0'];
+  if (isSecureRequest(req)) {
+    attrs.push('Secure', 'SameSite=None', 'Partitioned');
+  } else {
+    attrs.push('SameSite=Lax');
+  }
+  res.setHeader('Set-Cookie', attrs.join('; '));
+}
+
+function extractBearerToken(req: Request): string {
+  const header = req.headers.authorization || '';
+  if (!header.startsWith('Bearer ')) return '';
+  return header.slice(7).trim();
+}
+
+function isValidEducatorToken(token: string): boolean {
+  if (!token) return false;
+  const entry = EDUCATOR_TOKENS.get(token);
+  if (!entry) return false;
+  if (Date.now() > entry.expiresAt) {
+    EDUCATOR_TOKENS.delete(token);
+    return false;
+  }
+  return true;
+}
+
+function requireEducatorAuth(req: Request, res: Response, next: NextFunction): void {
+  const token = extractBearerToken(req);
+  if (!isValidEducatorToken(token)) {
+    res.status(401).json({ error: 'الدخول مخصّص للأساتذة فقط. يُرجى تسجيل الدخول أولاً.' });
+    return;
+  }
+  next();
+}
+
+function isEducatorRestrictedAssetPath(normalizedLowerPath: string): boolean {
+  // Production code-split Educator chunk
+  if (normalizedLowerPath.startsWith('/assets/educatorstudioshell')) return true;
+  // Dev-mode Educator-only modules & curriculum graph data
+  if (
+    normalizedLowerPath.startsWith('/src/components/educatorstudioshell') ||
+    normalizedLowerPath.startsWith('/src/data/') ||
+    normalizedLowerPath.startsWith('/src/lib/curriculum') ||
+    normalizedLowerPath.startsWith('/src/lib/decortiqueur') ||
+    normalizedLowerPath.startsWith('/src/lib/diagnosticrunner') ||
+    normalizedLowerPath.startsWith('/src/lib/exambuilder') ||
+    normalizedLowerPath.startsWith('/src/lib/pathplanner') ||
+    normalizedLowerPath.startsWith('/src/lib/qareview') ||
+    normalizedLowerPath.startsWith('/server/')
+  ) {
+    return true;
+  }
+  return false;
+}
+
+const VALID_TOKEN_RE = /^[A-Za-z0-9_-]{16,80}$/;
+
+function parseDiagnosticAction(body: unknown): DiagnosticActionPayload | null {
+  if (!body || typeof body !== 'object') return null;
+  const b = body as Record<string, unknown>;
+  const action = b.action;
+  switch (action) {
+    case 'switch_alt':
+    case 'toggle_isolated':
+    case 'reveal_hint':
+    case 'skip_to_transfer':
+    case 'skip_item':
+    case 'next_item':
+    case 'finish_early':
+      return { action };
+    case 'submit_phase1':
+      return {
+        action,
+        answer: typeof b.answer === 'string' ? b.answer.slice(0, 4000) : '',
+        hasDrawing: Boolean(b.hasDrawing),
+      };
+    case 'rubric_phase1':
+    case 'rubric_probe':
+    case 'rubric_backtrack':
+      if (typeof b.passed !== 'boolean') return null;
+      return { action, passed: b.passed };
+    case 'submit_probe':
+    case 'submit_backtrack':
+      return {
+        action,
+        answer: typeof b.answer === 'string' ? b.answer.slice(0, 2000) : '',
+      };
+    case 'resolve_transfer':
+      if (typeof b.passed !== 'boolean') return null;
+      return {
+        action,
+        passed: b.passed,
+        answer: typeof b.answer === 'string' ? b.answer.slice(0, 2000) : undefined,
+      };
+    default:
+      return null;
+  }
+}
+
 async function createServer() {
   const app = express();
+  app.set('trust proxy', 1);
   app.disable('x-powered-by');
   app.use(express.json({ limit: '26mb' }));
 
-  app.get('/api/health', (_req: Request, res: Response) => {
-    res.json({
-      ok: true,
-      geminiConfigured: Boolean(getGeminiClient()),
-      skillsLoaded: VALID_SKILL_IDS.size,
-    });
+  // Block ALL direct HTTP access to raw curriculum/engine assets in public/assets/aistudio
+  // and gate Educator Studio lazy chunks / internal curriculum modules behind educator auth.
+  app.use((req: Request, res: Response, next: NextFunction) => {
+    let decodedPath = req.path;
+    try {
+      decodedPath = decodeURIComponent(req.path);
+    } catch {
+      res.status(400).end();
+      return;
+    }
+    const normalized = path.posix.normalize(decodedPath).toLowerCase();
+    if (
+      normalized === '/assets/aistudio' ||
+      normalized.startsWith('/assets/aistudio/') ||
+      normalized.includes('/assets/aistudio/')
+    ) {
+      res.status(404).type('text/plain').send('Not Found');
+      return;
+    }
+    if (isEducatorRestrictedAssetPath(normalized)) {
+      const gateToken = extractCookieValue(req, EDUCATOR_GATE_COOKIE) || extractBearerToken(req);
+      if (!isValidEducatorToken(gateToken)) {
+        res.status(404).type('text/plain').send('Not Found');
+        return;
+      }
+      res.setHeader('Cache-Control', 'no-store');
+    }
+    next();
   });
 
-  app.post('/api/decorticate-pdf', async (req: Request, res: Response) => {
+  // Harden API responses (no sniffing, no caching, no referrer leaks)
+  app.use('/api', (_req: Request, res: Response, next: NextFunction) => {
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('Cache-Control', 'no-store');
+    res.setHeader('Referrer-Policy', 'no-referrer');
+    next();
+  });
+
+  app.get('/api/health', (_req: Request, res: Response) => {
+    res.json({ ok: true });
+  });
+
+  // --------------------------------------------------------------------------
+  // Student Diagnostic API (Server-Authoritative, Progressive Disclosure Only)
+  // --------------------------------------------------------------------------
+  const diagSessionLimiter = createRateLimiter(15 * 60 * 1000, 25);
+  const diagActionLimiter = createRateLimiter(15 * 60 * 1000, 220);
+
+  app.get('/api/diag/catalog', (_req: Request, res: Response) => {
+    try {
+      res.json(getPublicDiagnosticCatalog());
+    } catch {
+      res.status(503).json({ error: 'تعذّر تحميل قائمة المستويات حالياً.' });
+    }
+  });
+
+  app.post('/api/diag/sessions', diagSessionLimiter, (req: Request, res: Response) => {
+    try {
+      const body = (req.body || {}) as Record<string, unknown>;
+      const track = sanitizePlainString(body.track, 24);
+      const studentName = sanitizePlainString(body.studentName, 80);
+      const scopeRaw = sanitizePlainString(body.scope, 16);
+      const scope: DiagnosticScopeMode =
+        scopeRaw === 'unit' || scopeRaw === 'full' || scopeRaw === 'quick' || scopeRaw === 'term'
+          ? scopeRaw
+          : 'term';
+      const termRaw = sanitizePlainString(body.term, 12);
+      const term: RequestedTermCode =
+        termRaw === 'T1' || termRaw === 'T2' || termRaw === 'T3' || termRaw === 'all'
+          ? termRaw
+          : 'auto';
+      const selectedUnit =
+        typeof body.selectedUnit === 'number' && Number.isInteger(body.selectedUnit)
+          ? body.selectedUnit
+          : null;
+      const preferExamBacked = body.preferExamBacked !== false;
+
+      if (!track) {
+        res.status(400).json({ error: 'يُرجى اختيار المستوى الدراسي أولاً.' });
+        return;
+      }
+
+      const view = createDiagnosticSession({
+        studentName,
+        track,
+        scope,
+        term,
+        selectedUnit,
+        preferExamBacked,
+      });
+      res.status(201).json(view);
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : 'تعذّر بدء الاختبار.';
+      res.status(400).json({ error: message });
+    }
+  });
+
+  app.get('/api/diag/sessions/:token', diagActionLimiter, (req: Request, res: Response) => {
+    const token = String(req.params.token || '');
+    if (!VALID_TOKEN_RE.test(token)) {
+      res.status(404).json({ error: 'الجلسة غير موجودة أو انتهت صلاحيتها.' });
+      return;
+    }
+    const view = getDiagnosticSessionView(token);
+    if (!view) {
+      res.status(404).json({ error: 'الجلسة غير موجودة أو انتهت صلاحيتها.' });
+      return;
+    }
+    res.json(view);
+  });
+
+  app.post('/api/diag/sessions/:token/action', diagActionLimiter, (req: Request, res: Response) => {
+    const token = String(req.params.token || '');
+    if (!VALID_TOKEN_RE.test(token)) {
+      res.status(404).json({ error: 'الجلسة غير موجودة أو انتهت صلاحيتها.' });
+      return;
+    }
+    const actionPayload = parseDiagnosticAction(req.body);
+    if (!actionPayload) {
+      res.status(400).json({ error: 'طلب غير صالح.' });
+      return;
+    }
+    const view = applyDiagnosticSessionAction(token, actionPayload);
+    if (!view) {
+      res.status(404).json({ error: 'الجلسة غير موجودة أو انتهت صلاحيتها.' });
+      return;
+    }
+    res.json(view);
+  });
+
+  // --------------------------------------------------------------------------
+  // Educator Studio Authentication & Protected Routes
+  // --------------------------------------------------------------------------
+  const educatorAuthLimiter = createRateLimiter(15 * 60 * 1000, 12);
+
+  app.get('/api/educator/status', (_req: Request, res: Response) => {
+    res.json(getEducatorAuthStatus());
+  });
+
+  app.post('/api/educator/setup', educatorAuthLimiter, (req: Request, res: Response) => {
+    if (getEnvEducatorPasscode() || claimedEducatorCredential) {
+      res.status(409).json({ error: 'رمز الأستاذ مهيّأ مسبقاً. استخدم تسجيل الدخول.' });
+      return;
+    }
+    const body = (req.body || {}) as Record<string, unknown>;
+    const passcode = typeof body.passcode === 'string' ? body.passcode.trim() : '';
+    if (passcode.length < 6 || passcode.length > 128) {
+      res.status(400).json({ error: 'يُرجى اختيار رمز من 6 أحرف أو أرقام على الأقل.' });
+      return;
+    }
+    const salt = crypto.randomBytes(16).toString('hex');
+    const hashHex = crypto.scryptSync(passcode, salt, 64).toString('hex');
+    claimedEducatorCredential = { salt, hashHex };
+    const token = issueEducatorToken();
+    setEducatorGateCookie(req, res, token);
+    res.status(201).json({ token, source: 'claimed' });
+  });
+
+  app.post('/api/educator/login', educatorAuthLimiter, (req: Request, res: Response) => {
+    const status = getEducatorAuthStatus();
+    if (!status.configured) {
+      res.status(409).json({ error: 'لم يُعيّن رمز الأستاذ بعد. أنشئ الرمز لأول مرة.' });
+      return;
+    }
+    const body = (req.body || {}) as Record<string, unknown>;
+    const passcode = typeof body.passcode === 'string' ? body.passcode.trim() : '';
+    if (!verifyEducatorPasscode(passcode)) {
+      res.status(401).json({ error: 'الرمز غير صحيح. تأكد منه وأعد المحاولة.' });
+      return;
+    }
+    const token = issueEducatorToken();
+    setEducatorGateCookie(req, res, token);
+    res.json({ token, source: status.source });
+  });
+
+  app.post('/api/educator/logout', (req: Request, res: Response) => {
+    const token = extractBearerToken(req) || extractCookieValue(req, EDUCATOR_GATE_COOKIE);
+    if (token) EDUCATOR_TOKENS.delete(token);
+    clearEducatorGateCookie(req, res);
+    res.json({ ok: true });
+  });
+
+  app.get('/api/educator/session', (req: Request, res: Response) => {
+    const token = extractBearerToken(req);
+    res.json({ authenticated: isValidEducatorToken(token) });
+  });
+
+  app.get('/api/educator/diagnostic-dataset', requireEducatorAuth, (_req: Request, res: Response) => {
+    try {
+      res.json(getEducatorRawDiagnosticDataset());
+    } catch {
+      res.status(503).json({ error: 'تعذّر تحميل بيانات الاستوديو.' });
+    }
+  });
+
+  app.post('/api/decorticate-pdf', requireEducatorAuth, async (req: Request, res: Response) => {
     const ai = getGeminiClient();
     if (!ai) {
       res.status(503).json({

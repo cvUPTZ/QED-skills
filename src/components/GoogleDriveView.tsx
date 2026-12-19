@@ -78,6 +78,7 @@ interface GoogleDriveViewProps {
   studentName: string;
   studentMastery: Record<string, number>;
   targetSkillId: string;
+  educatorToken?: string;
   onApplyMastery: (student: string, mastery: Record<string, number>) => void;
   onSyncComplete?: () => void;
   onOpenExerciseInDecortiqueur?: (exerciseId: string, stepId?: string) => void;
@@ -167,6 +168,7 @@ export const GoogleDriveView: React.FC<GoogleDriveViewProps> = ({
   studentName,
   studentMastery,
   targetSkillId,
+  educatorToken,
   onApplyMastery,
   onSyncComplete,
   onOpenExerciseInDecortiqueur,
@@ -373,7 +375,10 @@ export const GoogleDriveView: React.FC<GoogleDriveViewProps> = ({
 
         const res = await fetch('/api/decorticate-pdf', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: {
+            'Content-Type': 'application/json',
+            ...(educatorToken ? { Authorization: `Bearer ${educatorToken}` } : {}),
+          },
           body: JSON.stringify({
             pdfBase64,
             fileName: file.name,

@@ -1,0 +1,775 @@
+import React, { useEffect, useMemo, useState } from 'react';
+import { ArrowLeft, Check, Contrast, Copy } from 'lucide-react';
+import { QEDSymbolSvg } from './QEDBrandMark';
+import { MathExpr } from './MathText';
+import { keypadLevelForTrack, MathAnswerInput } from './MathAnswerInput';
+import { STUDENT_DIAG_TOKEN_KEY } from './StudentDiagnosticPortal';
+
+interface LandingPortalViewProps {
+  onStartStudentDiagnostic: (trackId?: string) => void;
+  onEnterStudio: (educatorToken: string) => void;
+  darkMode: boolean;
+  onToggleDark: () => void;
+}
+
+type CycleKey = 'Primary' | 'Middle' | 'High';
+type AcademicTermCode = 'T1' | 'T2' | 'T3' | 'all';
+
+interface TrackOption {
+  track: string;
+  cycle: CycleKey;
+  shortLabelAr: string;
+}
+
+const TRACK_OPTIONS: TrackOption[] = [
+  { track: '1AP', cycle: 'Primary', shortLabelAr: 'الأولى ابتدائي' },
+  { track: '2AP', cycle: 'Primary', shortLabelAr: 'الثانية ابتدائي' },
+  { track: '3AP', cycle: 'Primary', shortLabelAr: 'الثالثة ابتدائي' },
+  { track: '4AP', cycle: 'Primary', shortLabelAr: 'الرابعة ابتدائي' },
+  { track: '5AP', cycle: 'Primary', shortLabelAr: 'الخامسة ابتدائي' },
+  { track: '1AM', cycle: 'Middle', shortLabelAr: 'الأولى متوسط' },
+  { track: '2AM', cycle: 'Middle', shortLabelAr: 'الثانية متوسط' },
+  { track: '3AM', cycle: 'Middle', shortLabelAr: 'الثالثة متوسط' },
+  { track: '4AM', cycle: 'Middle', shortLabelAr: 'الرابعة متوسط' },
+  { track: '1AS-ST', cycle: 'High', shortLabelAr: '1 ثانوي · علوم وتكنولوجيا' },
+  { track: '1AS-L', cycle: 'High', shortLabelAr: '1 ثانوي · آداب' },
+  { track: '2AS-SCI', cycle: 'High', shortLabelAr: '2 ثانوي · علوم تجريبية' },
+  { track: '2AS-MT', cycle: 'High', shortLabelAr: '2 ثانوي · رياضيات وتقني' },
+  { track: '2AS-GE', cycle: 'High', shortLabelAr: '2 ثانوي · تسيير واقتصاد' },
+  { track: '2AS-LP', cycle: 'High', shortLabelAr: '2 ثانوي · آداب وفلسفة ولغات' },
+  { track: '3AS-SE', cycle: 'High', shortLabelAr: 'باك · علوم تجريبية' },
+  { track: '3AS-M', cycle: 'High', shortLabelAr: 'باك · رياضيات' },
+  { track: '3AS-TM', cycle: 'High', shortLabelAr: 'باك · تقني رياضي' },
+  { track: '3AS-GE', cycle: 'High', shortLabelAr: 'باك · تسيير واقتصاد' },
+  { track: '3AS-LP', cycle: 'High', shortLabelAr: 'باك · آداب وفلسفة ولغات' },
+];
+
+const CYCLE_TABS: Array<{ key: CycleKey; label: string }> = [
+  { key: 'Primary', label: 'الابتدائي' },
+  { key: 'Middle', label: 'المتوسط' },
+  { key: 'High', label: 'الثانوي' },
+];
+
+const HERO_STUDY_IMG = '/src/assets/images/student_tablet_math_focus_1797636304942.jpg';
+
+interface LandingPeriodCopy {
+  term: AcademicTermCode;
+  shortLabelAr: string;
+  kickerSuffixAr: string;
+  leadScopeAr: string;
+  stepScopeAr: string;
+}
+
+function buildPeriodCopy(term: AcademicTermCode, shortLabelAr?: string): LandingPeriodCopy {
+  if (term === 'all') {
+    return {
+      term: 'all',
+      shortLabelAr: shortLabelAr || 'كل السنة',
+      kickerSuffixAr: 'مراجعة شاملة للسنة جاهزة الآن',
+      leadScopeAr: 'مقاطع السنة الدراسية',
+      stepScopeAr: 'كل مقاطع السنة',
+    };
+  }
+  const label =
+    shortLabelAr ||
+    (term === 'T1' ? 'الفصل الأول' : term === 'T2' ? 'الفصل الثاني' : 'الفصل الثالث');
+  return {
+    term,
+    shortLabelAr: label,
+    kickerSuffixAr: `اختبارات ${label} جاهزة الآن`,
+    leadScopeAr: `دروس ${label}`,
+    stepScopeAr: label,
+  };
+}
+
+function getFallbackAlgiersPeriod(): LandingPeriodCopy {
+  try {
+    const month = Number(
+      new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Africa/Algiers',
+        month: '2-digit',
+      }).format(new Date())
+    );
+    if (month >= 9 && month <= 12) return buildPeriodCopy('T1', 'الفصل الأول');
+    if (month >= 1 && month <= 3) return buildPeriodCopy('T2', 'الفصل الثاني');
+    if (month >= 4 && month <= 6) return buildPeriodCopy('T3', 'الفصل الثالث');
+    return buildPeriodCopy('all', 'كل السنة');
+  } catch {
+    return buildPeriodCopy('T1', 'الفصل الأول');
+  }
+}
+
+const CSS = `
+.ql{
+  --bg:#FDFCF9;
+  --band:#F3F5F2;
+  --surface:#FFFFFF;
+  --ink:#141C1A;
+  --muted:#4D5D57;
+  --rule:#D9E0DC;
+  --rule-strong:#B6C2BC;
+  --brand:#0B5D4B;
+  --brand-hover:#084739;
+  --brand-tint:#EAF3F0;
+  --ochre:#B97409;
+  --carmine:#B83227;
+  --cobalt:#164E9F;
+  /* Shared tokens for embedded MathAnswerInput */
+  --paper:var(--bg);
+  --sheet:var(--surface);
+  --border:var(--rule);
+  --blue:var(--cobalt);
+  --teal:var(--brand);
+  --teal-ink:#FDFCF9;
+  --red:var(--carmine);
+  background:var(--bg);
+  color:var(--ink);
+  min-height:100vh;
+  font-family:'Tajawal',system-ui,sans-serif;
+  font-size:17px;
+  line-height:1.75;
+}
+.ql[data-theme=dark]{
+  --bg:#0D1316;
+  --band:#131C20;
+  --surface:#172227;
+  --ink:#EEF2F0;
+  --muted:#9AA9A3;
+  --rule:#25333A;
+  --rule-strong:#3A4D56;
+  --brand:#2EC4A6;
+  --brand-hover:#22A98E;
+  --brand-tint:#142A27;
+  --ochre:#F0B429;
+  --carmine:#F27166;
+  --cobalt:#6EA8FE;
+  --paper:var(--bg);
+  --sheet:var(--surface);
+  --border:var(--rule);
+  --blue:var(--cobalt);
+  --teal:var(--brand);
+  --teal-ink:#081613;
+  --red:var(--carmine);
+}
+.ql *{box-sizing:border-box}
+.ql a{color:inherit;text-decoration:none}
+.ql button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+.ql :focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.ql h1,.ql h2,.ql h3,.ql p{margin:0}
+.ql h1,.ql h2,.ql h3,.ql .ql-disp{font-family:'Alexandria',sans-serif}
+.ql-wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+@media(max-width:640px){.ql-wrap{padding:0 16px}}
+.ql-muted{color:var(--muted)}
+
+/* Top Bar — Strict 3-Zone Clean Header */
+.ql-bar{
+  position:sticky;top:0;z-index:25;
+  background:color-mix(in srgb, var(--bg) 95%, transparent);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--rule);
+}
+.ql-bar-in{display:flex;align-items:center;justify-content:space-between;gap:28px;height:64px}
+.ql-brand{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:'Alexandria',sans-serif;font-weight:700;font-size:17px;
+  white-space:nowrap;flex-shrink:0;
+}
+.ql-nav{display:none;align-items:center;gap:28px;font-family:'Alexandria',sans-serif;font-size:14px;font-weight:500;color:var(--muted)}
+.ql-nav a{white-space:nowrap;flex-shrink:0;padding:4px 0;border-bottom:1.5px solid transparent;transition:color 120ms ease,border-color 120ms ease}
+.ql-nav a:hover{color:var(--ink);border-bottom-color:var(--brand)}
+@media(min-width:760px){.ql-nav{display:flex}}
+
+/* Simple, High-Contrast Student Buttons */
+.ql-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  min-height:48px;padding:0 24px;border-radius:4px;
+  background:var(--brand);border:1.5px solid var(--brand);color:var(--teal-ink);
+  font-family:'Alexandria',sans-serif;font-weight:600;font-size:15px;
+  white-space:nowrap;flex-shrink:0;
+  transition:background-color 120ms ease,border-color 120ms ease;
+}
+.ql-btn:hover:not(:disabled){background:var(--brand-hover);border-color:var(--brand-hover)}
+.ql-btn:disabled{opacity:.48;cursor:not-allowed}
+.ql-btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--rule-strong)}
+.ql-btn.ghost:hover:not(:disabled){border-color:var(--ink);background:var(--band)}
+.ql-btn.sm{min-height:38px;padding:0 16px;font-size:13.5px}
+.ql-link{
+  font-family:'Alexandria',sans-serif;font-weight:600;font-size:14px;color:var(--brand);
+  border-bottom:1.5px solid color-mix(in srgb, var(--brand) 45%, transparent);padding-bottom:2px;
+}
+.ql-link:hover{border-bottom-color:var(--brand)}
+
+/* SECTION 1: DIRECT STUDENT HERO */
+.ql-hero{padding:44px 0 60px}
+@media(max-width:640px){.ql-hero{padding:26px 0 40px}}
+.ql-hero-grid{display:grid;gap:36px;align-items:center}
+@media(min-width:940px){.ql-hero-grid{grid-template-columns:1.12fr 0.88fr;gap:52px}}
+
+.ql-kicker{font-family:'Alexandria',sans-serif;font-size:13px;font-weight:600;color:var(--brand);margin-bottom:10px}
+.ql-h1{
+  font-size:clamp(2rem,3.6vw,3rem);
+  line-height:1.25;font-weight:800;letter-spacing:-.015em;
+  text-wrap:balance;margin-bottom:14px;
+}
+.ql-lead{font-size:17.5px;color:var(--muted);max-width:34em;margin-bottom:26px}
+
+/* Clean Unboxed Grade Picker */
+.ql-picker{border-top:1.5px solid var(--ink);padding-top:18px}
+.ql-tabs{display:inline-flex;gap:22px;border-bottom:1px solid var(--rule);margin-bottom:16px}
+.ql-tabs button{
+  font-family:'Alexandria',sans-serif;font-size:15px;font-weight:600;color:var(--muted);
+  padding:4px 0 9px;margin-bottom:-1px;border-bottom:2px solid transparent;
+  white-space:nowrap;flex-shrink:0;transition:color 120ms ease,border-color 120ms ease;
+}
+.ql-tabs button:hover{color:var(--ink)}
+.ql-tabs button[aria-selected=true]{color:var(--brand);border-bottom-color:var(--brand)}
+
+.ql-grades{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.ql-grade-btn{
+  min-height:42px;padding:0 15px;border-radius:4px;
+  border:1px solid var(--rule-strong);background:var(--surface);color:var(--ink);
+  font-family:'Alexandria',sans-serif;font-size:14px;font-weight:500;
+  white-space:nowrap;transition:border-color 120ms ease,background-color 120ms ease,color 120ms ease;
+}
+.ql-grade-btn:hover{border-color:var(--brand);color:var(--brand);background:var(--brand-tint)}
+.ql-grade-btn.on{border-color:var(--brand);background:var(--brand);color:var(--teal-ink);font-weight:600}
+
+.ql-hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
+.ql-note{margin-top:12px;font-size:14px;color:var(--muted)}
+
+.ql-photo{
+  overflow:hidden;border-radius:4px;border:1px solid var(--rule);
+  background:var(--band);aspect-ratio:4/3;
+}
+.ql-photo img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* SECTION 2: 3 SIMPLE STEPS */
+.ql-sec{padding:56px 0;border-top:1px solid var(--rule)}
+@media(max-width:640px){.ql-sec{padding:38px 0}}
+.ql-sec.band{background:var(--band)}
+.ql-h2{font-size:clamp(1.45rem,2.4vw,2rem);font-weight:700;line-height:1.35;margin-bottom:24px}
+
+.ql-steps{display:grid;gap:24px;border-top:1.5px solid var(--ink);padding-top:22px}
+@media(min-width:780px){
+  .ql-steps{grid-template-columns:repeat(3,1fr);gap:0}
+  .ql-step{padding:0 24px}
+  .ql-step:first-child{padding-inline-start:0}
+  .ql-step:last-child{padding-inline-end:0}
+  .ql-step + .ql-step{border-inline-start:1px solid var(--rule)}
+}
+.ql-step-n{
+  display:block;font-family:'STIX Two Text',serif;font-size:22px;font-weight:700;
+  color:var(--ochre);margin-bottom:6px;font-variant-numeric:tabular-nums;
+}
+.ql-step h3{font-size:17px;font-weight:700;margin-bottom:6px}
+.ql-step p{font-size:15.5px;color:var(--muted);line-height:1.75}
+
+/* SECTION 3: TRY KEYPAD + 3 QUICK QUESTIONS */
+.ql-try-grid{display:grid;gap:36px;align-items:start}
+@media(min-width:900px){.ql-try-grid{grid-template-columns:0.9fr 1.1fr;gap:48px}}
+.ql-demo-picks{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:16px 0 26px}
+.ql-demo-picks span{font-family:'Alexandria',sans-serif;font-size:13px;font-weight:600;color:var(--muted)}
+.ql-demo-picks button{
+  padding:3px 0;border-bottom:1.5px solid var(--rule-strong);
+  font-size:15.5px;color:var(--cobalt);transition:border-color 120ms ease,color 120ms ease;
+}
+.ql-demo-picks button:hover{border-bottom-color:var(--brand);color:var(--brand)}
+
+.ql-qas{border-top:1px solid var(--rule)}
+.ql-qa{padding:14px 0;border-bottom:1px solid var(--rule)}
+.ql-qa b{display:block;font-family:'Alexandria',sans-serif;font-size:14.5px;margin-bottom:3px;color:var(--ink)}
+.ql-qa p{font-size:15px;color:var(--muted)}
+
+/* Quiet Footer */
+.ql-foot{border-top:1px solid var(--rule);background:var(--band);padding:24px 0 30px}
+.ql-foot-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;font-size:14.5px;color:var(--muted)}
+.ql-foot-actions{display:flex;flex-wrap:wrap;align-items:center;gap:20px}
+.ql-foot-btn{
+  display:inline-flex;align-items:center;gap:6px;
+  font-family:'Alexandria',sans-serif;font-size:13.5px;font-weight:500;color:var(--muted);
+  white-space:nowrap;transition:color 120ms ease;
+}
+.ql-foot-btn:hover{color:var(--brand)}
+
+.ql-edu-drawer{
+  margin-top:18px;padding-top:18px;border-top:1px solid var(--rule);
+  display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px;
+}
+.ql-edu-drawer label{min-width:220px;font-family:'Alexandria',sans-serif;font-size:13.5px;font-weight:600;color:var(--ink)}
+.ql-edu-drawer input{
+  display:block;width:100%;height:40px;margin-top:6px;padding:0 12px;border-radius:4px;
+  border:1px solid var(--rule-strong);background:var(--surface);color:var(--ink);font-size:15px;
+}
+.ql-err{flex-basis:100%;color:var(--carmine);font-weight:600;font-size:14px}
+@media print{.ql-bar,.ql-foot button{display:none}}
+`;
+
+export const LandingPortalView: React.FC<LandingPortalViewProps> = ({
+  onStartStudentDiagnostic,
+  onEnterStudio,
+  darkMode,
+  onToggleDark,
+}) => {
+  const [selectedCycle, setSelectedCycle] = useState<CycleKey>('Middle');
+  const [selectedTrack, setSelectedTrack] = useState<string>('1AM');
+  const [demoMathInput, setDemoMathInput] = useState<string>('3/4 + 1/2 = 5/4');
+  const [copiedLink, setCopiedLink] = useState<boolean>(false);
+
+  // Discreet footer educator authentication state (server-verified only)
+  const [educatorOpen, setEducatorOpen] = useState<boolean>(false);
+  const [educatorStatus, setEducatorStatus] = useState<'unknown' | 'configured' | 'unclaimed'>(
+    'unknown'
+  );
+  const [educatorBusy, setEducatorBusy] = useState<boolean>(false);
+  const [passcodeInput, setPasscodeInput] = useState<string>('');
+  const [passcodeConfirm, setPasscodeConfirm] = useState<string>('');
+  const [passcodeError, setPasscodeError] = useState<string | null>(null);
+
+  const [hasSavedStudentSession, setHasSavedStudentSession] = useState<boolean>(false);
+  const [periodCopy, setPeriodCopy] = useState<LandingPeriodCopy>(() => getFallbackAlgiersPeriod());
+
+  // Sync academic period with the server and verify any saved student session token
+  useEffect(() => {
+    let active = true;
+    void fetch('/api/diag/catalog')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { currentPeriod?: { term?: AcademicTermCode; shortLabelAr?: string } } | null) => {
+        if (!active || !data?.currentPeriod?.term) return;
+        setPeriodCopy(buildPeriodCopy(data.currentPeriod.term, data.currentPeriod.shortLabelAr));
+      })
+      .catch(() => {});
+
+    try {
+      const tok = localStorage.getItem(STUDENT_DIAG_TOKEN_KEY);
+      if (tok && tok.length >= 16) {
+        void fetch(`/api/diag/sessions/${encodeURIComponent(tok)}`)
+          .then((res) => {
+            if (!active) return;
+            if (res.ok) {
+              setHasSavedStudentSession(true);
+            } else if (res.status === 404) {
+              try {
+                localStorage.removeItem(STUDENT_DIAG_TOKEN_KEY);
+              } catch {
+                // ignore
+              }
+              setHasSavedStudentSession(false);
+            }
+          })
+          .catch(() => {});
+      }
+    } catch {
+      // ignore storage errors
+    }
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const cycleTracks = useMemo(
+    () => TRACK_OPTIONS.filter((t) => t.cycle === selectedCycle),
+    [selectedCycle]
+  );
+
+  const activeTrackObj = useMemo(
+    () => TRACK_OPTIONS.find((t) => t.track === selectedTrack) ?? TRACK_OPTIONS[5],
+    [selectedTrack]
+  );
+
+  const handleSelectCycle = (cycle: CycleKey) => {
+    setSelectedCycle(cycle);
+    const first = TRACK_OPTIONS.find((t) => t.cycle === cycle);
+    if (first) setSelectedTrack(first.track);
+  };
+
+  const handleCopyShareLink = async () => {
+    const directUrl = `${window.location.origin}${window.location.pathname}#diagnostic`;
+    try {
+      await navigator.clipboard.writeText(directUrl);
+      setCopiedLink(true);
+      setTimeout(() => setCopiedLink(false), 2600);
+    } catch {
+      setCopiedLink(false);
+    }
+  };
+
+  const handleToggleEducator = async () => {
+    const nextOpen = !educatorOpen;
+    setEducatorOpen(nextOpen);
+    setPasscodeError(null);
+    setPasscodeInput('');
+    setPasscodeConfirm('');
+    if (nextOpen) {
+      try {
+        const res = await fetch('/api/educator/status');
+        const data = (await res.json()) as { configured?: boolean };
+        setEducatorStatus(data.configured ? 'configured' : 'unclaimed');
+      } catch {
+        setEducatorStatus('configured');
+      }
+    }
+  };
+
+  const handleEducatorSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const clean = passcodeInput.trim();
+    if (!clean) {
+      setPasscodeError('يُرجى إدخال رمز الدخول.');
+      return;
+    }
+    if (educatorStatus === 'unclaimed') {
+      if (clean.length < 6) {
+        setPasscodeError('اختر رمزاً من 6 أحرف أو أرقام على الأقل.');
+        return;
+      }
+      if (clean !== passcodeConfirm.trim()) {
+        setPasscodeError('الرمزان غير متطابقين.');
+        return;
+      }
+    }
+
+    setEducatorBusy(true);
+    setPasscodeError(null);
+    try {
+      const endpoint =
+        educatorStatus === 'unclaimed' ? '/api/educator/setup' : '/api/educator/login';
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ passcode: clean }),
+      });
+      const data = (await res.json().catch(() => ({}))) as { token?: string; error?: string };
+      if (!res.ok || !data.token) {
+        if (res.status === 409) setEducatorStatus('configured');
+        setPasscodeError(data.error || 'تعذّر التحقق من الرمز.');
+        return;
+      }
+      setPasscodeInput('');
+      setPasscodeConfirm('');
+      setEducatorOpen(false);
+      onEnterStudio(data.token);
+    } catch {
+      setPasscodeError('تعذّر الاتصال بالخادم حالياً.');
+    } finally {
+      setEducatorBusy(false);
+    }
+  };
+
+  return (
+    <div className="ql" data-theme={darkMode ? 'dark' : 'light'}>
+      <style>{CSS}</style>
+
+      {/* Clean 3-Zone Top Bar */}
+      <header className="ql-bar">
+        <div className="ql-wrap ql-bar-in">
+          <a href="#top" className="ql-brand">
+            <QEDSymbolSvg size={28} tone="emerald-tile" className="shrink-0" />
+            <span>QED للرياضيات</span>
+          </a>
+
+          <nav aria-label="أقسام الصفحة" className="ql-nav">
+            <a href="#how">كيف يعمل</a>
+            <a href="#try">جرّب الكتابة</a>
+            <a href="#faq">أسئلة سريعة</a>
+          </nav>
+
+          <button
+            type="button"
+            className="ql-btn sm"
+            onClick={() => onStartStudentDiagnostic(selectedTrack)}
+          >
+            ابدأ الآن
+          </button>
+        </div>
+      </header>
+
+      <main id="top">
+        {/* SECTION 1: SIMPLE, DIRECT STUDENT HERO */}
+        <section className="ql-hero">
+          <div className="ql-wrap">
+            <div className="ql-hero-grid">
+              <div>
+                <p className="ql-kicker">
+                  المنهاج الجزائري للرياضيات · {periodCopy.kickerSuffixAr}
+                </p>
+                <h1 className="ql-h1">اعرف مستواك في الرياضيات ومن أين تبدأ المراجعة</h1>
+                <p className="ql-lead">
+                  اختر سنتك الدراسية ليجهّز لك النظام نموذجاً خاصاً بك من {periodCopy.leadScopeAr} —
+                  تحلّ بهدوء دون عدّاد وقت على الشاشة أو دفترك، وتعرف بالضبط ما أتقنته وما يحتاج
+                  مراجعة.
+                </p>
+
+                <div className="ql-picker">
+                  <div className="ql-tabs" role="tablist" aria-label="اختر الطور الدراسي">
+                    {CYCLE_TABS.map((tab) => (
+                      <button
+                        key={tab.key}
+                        type="button"
+                        role="tab"
+                        aria-selected={selectedCycle === tab.key}
+                        onClick={() => handleSelectCycle(tab.key)}
+                      >
+                        {tab.label}
+                      </button>
+                    ))}
+                  </div>
+
+                  <div className="ql-grades" role="group" aria-label="اختر سنتك الدراسية">
+                    {cycleTracks.map((tr) => (
+                      <button
+                        key={tr.track}
+                        type="button"
+                        className={`ql-grade-btn ${selectedTrack === tr.track ? 'on' : ''}`}
+                        onClick={() => setSelectedTrack(tr.track)}
+                      >
+                        {tr.shortLabelAr}
+                      </button>
+                    ))}
+                  </div>
+
+                  <div className="ql-hero-actions">
+                    <button
+                      type="button"
+                      className="ql-btn"
+                      onClick={() => onStartStudentDiagnostic(selectedTrack)}
+                    >
+                      <span>ابدأ اختبار {activeTrackObj.shortLabelAr}</span>
+                      <ArrowLeft size={17} />
+                    </button>
+
+                    {hasSavedStudentSession && (
+                      <button
+                        type="button"
+                        className="ql-link"
+                        onClick={() => onStartStudentDiagnostic()}
+                      >
+                        أكمل اختبارك السابق
+                      </button>
+                    )}
+                  </div>
+
+                  <p className="ql-note">مجاناً · بدون تسجيل حساب · يعمل على الهاتف والحاسوب</p>
+                </div>
+              </div>
+
+              <div className="ql-photo">
+                <img
+                  src={HERO_STUDY_IMG}
+                  alt="تلميذة تحلّ تمارين الرياضيات بهدوء على دفترها وبجانبها هاتفها"
+                  referrerPolicy="no-referrer"
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* SECTION 2: 3 SHORT STEPS */}
+        <section id="how" className="ql-sec band">
+          <div className="ql-wrap">
+            <h2 className="ql-h2">ثلاث خطوات بسيطة فقط</h2>
+
+            <div className="ql-steps">
+              <div className="ql-step">
+                <span className="ql-step-n">01</span>
+                <h3>اختر سنتك الدراسية</h3>
+                <p>
+                  يجلب لك النظام تلقائياً تمارين {periodCopy.stepScopeAr} بنموذج مختلف لكل تلميذ، أو
+                  يمكنك اختيار مقطع واحد للمراجعة قبل الفرض.
+                </p>
+              </div>
+
+              <div className="ql-step">
+                <span className="ql-step-n">02</span>
+                <h3>أجب بالطريقة الأسهل لك</h3>
+                <p>
+                  استعمل أزرار الأرقام والكسور أو ورقة الرسم في الهندسة، أو حلّ على دفترك وقارن
+                  إجابتك بالحل النموذجي.
+                </p>
+              </div>
+
+              <div className="ql-step">
+                <span className="ql-step-n">03</span>
+                <h3>خذ خطة مراجعتك</h3>
+                <p>
+                  ستعرف الدروس التي أتقنتها، والدروس التي تحتاج تثبيتاً أو مراجعة مع ترتيب واضح من
+                  أين تبدأ.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* SECTION 3: QUICK KEYPAD TRYOUT + 3 SHORT ANSWERS */}
+        <section id="try" className="ql-sec">
+          <div className="ql-wrap">
+            <div className="ql-try-grid">
+              <div>
+                <h2 className="ql-h2" style={{ marginBottom: 10 }}>
+                  الكتابة الرياضية سهلة حتى من الهاتف
+                </h2>
+                <p className="ql-muted">
+                  لا تحتاج إلى لوحة مفاتيح معقّدة — اضغط على الأرقام والكسور والرموز مباشرة، أو حلّ
+                  على دفترك العادي.
+                </p>
+
+                <div className="ql-demo-picks" aria-label="أمثلة للتجربة">
+                  <span>جرّب مثالاً:</span>
+                  <button type="button" onClick={() => setDemoMathInput('3/4 + 1/2 = 5/4')}>
+                    <MathExpr src="3/4 + 1/2" />
+                  </button>
+                  <button type="button" onClick={() => setDemoMathInput('2x + 5 = 17\nx = 6')}>
+                    <MathExpr src="2x + 5 = 17" />
+                  </button>
+                  <button type="button" onClick={() => setDemoMathInput('(BC) ∥ (AD)')}>
+                    <MathExpr src="(BC) ∥ (AD)" />
+                  </button>
+                </div>
+
+                <div id="faq" className="ql-qas">
+                  <div className="ql-qa">
+                    <b>هل أحتاج إلى تسجيل حساب؟</b>
+                    <p>لا. اختر سنتك الدراسية وابدأ مباشرة دون بريد أو كلمة مرور.</p>
+                  </div>
+                  <div className="ql-qa">
+                    <b>ماذا لو أخطأت في سؤال؟</b>
+                    <p>
+                      ستظهر لك خطوات الحل النموذجي لتقارن إجابتك، ثم يطرح عليك النظام سؤالاً قصيراً
+                      ليتأكد هل كان سهواً عابراً أم درساً يحتاج مراجعة، ويقدّم لك تلميحات متدرّجة
+                      لتفهمه.
+                    </p>
+                  </div>
+                  <div className="ql-qa">
+                    <b>هل يمكن طباعة النتيجة لوليّ الأمر أو الأستاذ؟</b>
+                    <p>نعم، في نهاية الاختبار يظهر زر طباعة واضح مع خطة المراجعة جاهزة.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <MathAnswerInput
+                  value={demoMathInput}
+                  onChange={setDemoMathInput}
+                  level={keypadLevelForTrack(selectedTrack)}
+                  label="جرّب الكتابة هنا"
+                  extraMarginLines={1}
+                  enableDrawingPad
+                  preferredBoard="plane"
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      {/* Quiet Footer with Discreet Educator Access */}
+      <footer className="ql-foot">
+        <div className="ql-wrap">
+          <div className="ql-foot-row">
+            <div
+              className="ql-disp"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 8,
+                color: 'var(--ink)',
+                fontWeight: 700,
+                fontSize: 14.5,
+              }}
+            >
+              <QEDSymbolSvg size={22} tone="emerald-tile" className="shrink-0" />
+              <span>QED للرياضيات · من الأولى ابتدائي إلى البكالوريا</span>
+            </div>
+
+            <div className="ql-foot-actions">
+              <button
+                type="button"
+                className="ql-foot-btn"
+                onClick={() => void handleCopyShareLink()}
+              >
+                {copiedLink ? <Check size={14} /> : <Copy size={14} />}
+                <span>{copiedLink ? 'نُسخ الرابط' : 'نسخ رابط الاختبار'}</span>
+              </button>
+
+              <button type="button" className="ql-foot-btn" onClick={onToggleDark}>
+                <Contrast size={14} />
+                <span>{darkMode ? 'الوضع النهاري' : 'الوضع الليلي'}</span>
+              </button>
+
+              <button
+                type="button"
+                className="ql-foot-btn"
+                onClick={() => void handleToggleEducator()}
+              >
+                <span>دخول الأستاذ</span>
+              </button>
+            </div>
+          </div>
+
+          {educatorOpen && (
+            <form onSubmit={(e) => void handleEducatorSubmit(e)} className="ql-edu-drawer">
+              {educatorStatus === 'unclaimed' && (
+                <p className="ql-muted" style={{ flexBasis: '100%', fontSize: 14 }}>
+                  الإعداد الأولي: عيّن رمزاً خاصاً لحماية فضاء الأستاذ (6 أحرف أو أرقام على الأقل).
+                </p>
+              )}
+              <label>
+                {educatorStatus === 'unclaimed' ? 'رمز الأستاذ الجديد' : 'رمز الأستاذ'}
+                <input
+                  type="password"
+                  dir="ltr"
+                  value={passcodeInput}
+                  onChange={(e) => {
+                    setPasscodeInput(e.target.value);
+                    if (passcodeError) setPasscodeError(null);
+                  }}
+                  placeholder="••••••"
+                  autoFocus
+                  autoComplete="off"
+                />
+              </label>
+              {educatorStatus === 'unclaimed' && (
+                <label>
+                  تأكيد الرمز
+                  <input
+                    type="password"
+                    dir="ltr"
+                    value={passcodeConfirm}
+                    onChange={(e) => {
+                      setPasscodeConfirm(e.target.value);
+                      if (passcodeError) setPasscodeError(null);
+                    }}
+                    placeholder="••••••"
+                    autoComplete="off"
+                  />
+                </label>
+              )}
+              <button type="submit" className="ql-btn sm" disabled={educatorBusy}>
+                {educatorBusy
+                  ? 'جاري التحقق…'
+                  : educatorStatus === 'unclaimed'
+                    ? 'حفظ ودخول'
+                    : 'دخول'}
+              </button>
+              <button
+                type="button"
+                className="ql-btn sm ghost"
+                onClick={() => {
+                  setEducatorOpen(false);
+                  setPasscodeError(null);
+                }}
+              >
+                إلغاء
+              </button>
+              {passcodeError && (
+                <p className="ql-err" role="alert">
+                  {passcodeError}
+                </p>
+              )}
+            </form>
+          )}
+        </div>
+      </footer>
+    </div>
+  );
+};

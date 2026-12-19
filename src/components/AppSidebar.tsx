@@ -10,6 +10,7 @@ import {
   GitBranch,
   GraduationCap,
   HardDrive,
+  Home,
   Layers,
   Map,
   Menu,
@@ -30,6 +31,7 @@ import { BrandSubTab } from './BrandSystemView';
 export type StudioTab =
   | 'universe'
   | 'path'
+  | 'student-diagnostic'
   | 'exam'
   | 'decomposition'
   | 'diagnostics'
@@ -58,6 +60,8 @@ interface AppSidebarProps {
   onToggleDark: () => void;
   collapsed: boolean;
   onToggleCollapse: () => void;
+  onOpenLanding?: () => void;
+  onOpenStudentPortal?: () => void;
 }
 
 const UNIVERSE_SUBS: Array<{
@@ -100,6 +104,7 @@ const MAIN_NAV: Array<{
 }> = [
   { id: 'universe', label: 'الخريطة الوطنية', icon: Map },
   { id: 'path', label: 'المسار التعلّمي', icon: Route },
+  { id: 'student-diagnostic', label: 'اختبار التلميذ التشخيصي', icon: GraduationCap },
   { id: 'decomposition', label: 'تفكيك التمارين', icon: GitBranch },
   { id: 'exam', label: 'مولّد الامتحانات', icon: FileText },
   { id: 'diagnostics', label: 'التشخيص والتحكيم', icon: ClipboardCheck },
@@ -138,6 +143,8 @@ export const AppSidebar: React.FC<AppSidebarProps> = ({
   onToggleDark,
   collapsed,
   onToggleCollapse,
+  onOpenLanding,
+  onOpenStudentPortal,
 }) => {
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -456,8 +463,40 @@ export const AppSidebar: React.FC<AppSidebarProps> = ({
         )}
       </nav>
 
-      {/* Bottom Footer: Contrast Half-Circle Theme Switch */}
-      <div className="shrink-0 border-t border-[#E2DDD2] p-2 dark:border-[#242C40]">
+      {/* Bottom Footer: Portal Controls + Contrast Theme Switch */}
+      <div className="shrink-0 space-y-1 border-t border-[#E2DDD2] p-2 dark:border-[#242C40]">
+        {onOpenStudentPortal && (
+          <button
+            type="button"
+            onClick={() => {
+              onOpenStudentPortal();
+              closeMobile?.();
+            }}
+            title="فتح بوابة التلميذ المعزولة"
+            className={`flex h-8 w-full items-center gap-2 rounded-md text-xs font-semibold text-[#6C22A6] transition-colors hover:bg-[#EFEAE0] dark:text-[#C084FC] dark:hover:bg-[#1E2436] ${
+              isCollapsed ? 'justify-center px-0' : 'px-2.5'
+            }`}
+          >
+            <GraduationCap className="h-4 w-4 shrink-0" />
+            {!isCollapsed && <span className="truncate">بوابة التلميذ المعزولة</span>}
+          </button>
+        )}
+        {onOpenLanding && (
+          <button
+            type="button"
+            onClick={() => {
+              onOpenLanding();
+              closeMobile?.();
+            }}
+            title="الخروج إلى الصفحة الرئيسية"
+            className={`flex h-8 w-full items-center gap-2 rounded-md text-xs font-medium text-[#64606E] transition-colors hover:bg-[#EFEAE0] hover:text-[#17161B] dark:text-[#94A3B8] dark:hover:bg-[#1E2436] dark:hover:text-[#F3F4F6] ${
+              isCollapsed ? 'justify-center px-0' : 'px-2.5'
+            }`}
+          >
+            <Home className="h-4 w-4 shrink-0" />
+            {!isCollapsed && <span className="truncate">الصفحة الرئيسية</span>}
+          </button>
+        )}
         <button
           type="button"
           onClick={onToggleDark}

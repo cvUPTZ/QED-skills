@@ -1,235 +1,730 @@
 import React from 'react';
-import { formatLatexSnippet } from '../lib/mathFormat';
+import katex from 'katex';
+import 'katex/dist/katex.min.css';
+import {
+  parseExamStatement,
+  parseSolutionSteps,
+  type ExamStatementLine,
+  type SolutionStepLine,
+} from '../lib/examLineFormatter';
 
-interface MathTextProps {
-  text: string;
-  className?: string;
+/* =========================================================================
+   RTL-Safe Mathematical Typesetting for Algerian Arabic Curriculum (1AP–3AS)
+   Arabic flows right-to-left while mathematical notation flows left-to-right.
+   Every math run is isolated with dir="ltr" + unicode-bidi:isolate and drawn
+   with real stacked fractions, superscripts/subscripts, vinculum radicals,
+   vectors, or KaTeX when LaTeX delimiters ($...$, $$...$$, \(...\), \[...\])
+   are present.
+   ========================================================================= */
+
+const CSS = `
+.mt-m{font-family:'STIX Two Text','Cambria Math','Times New Roman',serif;font-size:1.12em;line-height:1.35;
+  direction:ltr;unicode-bidi:isolate;display:inline-block;white-space:nowrap;vertical-align:baseline;
+  margin:0 .18em;text-align:left;font-variant-numeric:tabular-nums}
+.mt-n{font-style:normal}
+.mt-v{font-style:italic;padding:0 .03em}
+.mt-s{font-style:normal}
+.mt-fn{font-style:normal;margin-right:.14em;letter-spacing:-.01em}
+.mt-u{font-style:normal;margin-left:.22em;font-family:'IBM Plex Sans Arabic','STIX Two Text',sans-serif;font-size:.82em}
+.mt-o{margin:0 .26em}
+.mt-o.u{margin:0 .05em 0 .1em}
+.mt-t{display:inline}
+.mt-f{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .22em;
+  font-size:.92em;line-height:1.18;transform:translateY(-.05em)}
+.mt-fn1{padding:0 .32em .08em;border-bottom:.08em solid currentColor}
+.mt-fd{padding:.08em .32em 0}
+.mt-pw{display:inline-block}
+.mt-sup{font-size:.68em;line-height:0;vertical-align:.62em;margin-left:.05em;font-style:normal}
+.mt-sub{font-size:.66em;line-height:0;vertical-align:-.28em;margin-left:.04em;font-style:normal}
+.mt-r{display:inline-flex;align-items:stretch;margin:0 .08em}
+.mt-rs{font-size:1.15em;line-height:1}
+.mt-rb{border-top:.08em solid currentColor;padding:0 .16em;margin-top:.12em}
+.mt-vec{position:relative;display:inline-block;padding-top:.14em;font-style:normal}
+.mt-vec::before{content:'→';position:absolute;top:-.58em;left:50%;transform:translateX(-50%);font-size:.72em;line-height:1}
+.mt-ph{display:inline-block;min-width:.74em;height:.94em;border:1.5px dotted var(--red,#D01F1F);vertical-align:-.12em;margin:0 .06em}
+.mt-w{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:'STIX Two Text','IBM Plex Mono',serif;margin:0 .1em}
+.mt-code{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:'IBM Plex Mono','STIX Two Text',monospace;
+  font-size:.88em;font-weight:600;letter-spacing:-.01em;margin:0 .12em}
+.mt-block{display:block;text-align:center;margin:.65em 0;padding:.4em .5em;overflow-x:auto;
+  border-top:1px dotted color-mix(in srgb,currentColor 35%,transparent);
+  border-bottom:1px dotted color-mix(in srgb,currentColor 35%,transparent)}
+.mt-block>.mt-m{font-size:1.38em;margin:0}
+.mt-tex{white-space:normal}
+.mt-tex .katex{font-size:1.06em;direction:ltr;unicode-bidi:isolate}
+.mt-tex .katex-display{margin:.35em 0;overflow-x:auto;overflow-y:hidden}
+
+/* Dedicated Exam Question / Sub-Question Line Sheet */
+.mt-exam-lines{display:flex;flex-direction:column;gap:0;width:100%}
+.mt-exam-row{display:flex;align-items:baseline;gap:10px;padding:9px 2px;
+  border-bottom:1px dotted color-mix(in srgb,currentColor 20%,transparent)}
+.mt-exam-row:last-child{border-bottom:none}
+.mt-exam-row.is-context{padding-top:4px;padding-bottom:11px;
+  border-bottom:1px solid color-mix(in srgb,currentColor 16%,transparent)}
+.mt-exam-row.is-part{margin-top:8px;padding:8px 0 6px;font-weight:700;
+  border-top:1.5px solid color-mix(in srgb,currentColor 28%,transparent);
+  border-bottom:1px solid color-mix(in srgb,currentColor 22%,transparent)}
+.mt-exam-row.is-question{padding-top:10px;padding-bottom:10px}
+.mt-exam-row.is-subquestion{padding-right:26px;padding-top:8px;padding-bottom:8px}
+.mt-exam-row.is-item{padding-right:30px;padding-top:7px;padding-bottom:7px}
+.mt-exam-mark{flex:none;min-width:28px;font-weight:700;color:var(--red,#C81E1E);
+  font-variant-numeric:tabular-nums;text-align:right;line-height:1.4}
+.mt-exam-row.is-part .mt-exam-mark{color:var(--ink,#111);text-decoration:underline;
+  text-decoration-color:var(--red,#C81E1E);text-underline-offset:4px}
+.mt-exam-row.is-subquestion .mt-exam-mark{color:var(--blue,#1A3DB8);min-width:24px}
+.mt-exam-row.is-item .mt-exam-mark{color:var(--muted,#4A4A46);min-width:16px}
+.mt-exam-body{flex:1;min-width:0}
+
+/* Dedicated Copybook Step Lines (Model Solutions & Student Steps) */
+.mt-step-sheet{display:flex;flex-direction:column;width:100%;
+  border-top:1px dotted color-mix(in srgb,currentColor 24%,transparent)}
+.mt-step-row{display:flex;align-items:baseline;min-height:42px;
+  border-bottom:1px dotted color-mix(in srgb,currentColor 24%,transparent)}
+.mt-step-gutter{flex:none;width:44px;padding:8px 6px 8px 8px;text-align:center;
+  font-size:13px;font-weight:700;color:var(--muted,#4A4A46);font-variant-numeric:tabular-nums;
+  border-left:1.5px solid color-mix(in srgb,var(--red,#C81E1E) 42%,transparent);
+  user-select:none;align-self:stretch;display:flex;align-items:center;justify-content:center}
+.mt-step-content{flex:1;min-width:0;padding:7px 12px 7px 6px;line-height:1.85;overflow-x:auto}
+.mt-step-row.is-margin{min-height:36px}
+.mt-step-row.is-margin .mt-step-gutter{opacity:.35}
+.mt-exam-margin{height:28px;border-bottom:1px dotted color-mix(in srgb,currentColor 14%,transparent)}
+`;
+
+let styled = false;
+function ensureStyle() {
+  if (styled || typeof document === 'undefined') return;
+  if (!document.getElementById('qed-math-css')) {
+    const el = document.createElement('style');
+    el.id = 'qed-math-css';
+    el.textContent = CSS;
+    document.head.appendChild(el);
+  }
+  styled = true;
 }
 
+/* ---------------------------- tokenizer / parser ------------------------- */
+
+const isDigit = (c?: string) => !!c && /[0-9\u0660-\u0669]/.test(c);
+const toWestern = (s: string) =>
+  s.replace(/[\u0660-\u0669]/g, (d) => String(d.charCodeAt(0) - 0x0660)).replace(/٫/g, ',');
+
+const FUNCS = ['PGCD', 'PPCM', 'sqrt', 'sin', 'cos', 'tan', 'ln', 'log', 'lim', 'exp'];
+const FUNC_RE = /^(PGCD|PPCM|sqrt|sin|cos|tan|ln|log|lim|exp)(?![A-Za-z])/;
+const BIN = new Set([
+  '+', '-', '−', '*', '×', '÷', '=', '<', '>', '≤', '≥', '≠', '≈', '±', ':',
+  '∈', '∉', '⊂', '∪', '∩', '⇒', '⇔', '→',
+]);
+const OPGLYPH: Record<string, string> = { '*': '×', '-': '−' };
+const UNITS = /^(km|cm²|cm³|cm|mm|dm|kg|mg|mL|ml|cl|cL|dl|dL|min|DA|m²|m³)(?![A-Za-z])/;
 const SKILL_ID_RE = /^[1-5]A[PMS](?:-[A-Z]{1,3})?-\d{3}$/;
-const SET_MAP: Record<string, string> = {
-  N: 'ℕ',
-  Z: 'ℤ',
-  D: '𝔻',
-  Q: 'ℚ',
-  R: 'ℝ',
-  C: 'ℂ',
+const TRACK_CODE_RE = /^[1-5]A[PMS](?:-[A-Z]{1,3})?$/;
+
+const SUP_MAP: Record<string, string> = {
+  '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4',
+  '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9',
+  '⁺': '+', '⁻': '-', 'ⁿ': 'n', 'ⁱ': 'i',
 };
 
-const CHUNK_RE = /[^\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]+/g;
-const HAS_MATH_SIGNAL =
-  /[a-zA-Zα-ωΑ-ΩΔΩ∞∫∑√≤≥≠≈≡±×÷·∘∩∪∈∉⊂∀∃⇒⇔→−^_=<>²³°%/]/;
+const SUB_MAP: Record<string, string> = {
+  '₀': '0', '₁': '1', '₂': '2', '₃': '3', '₄': '4',
+  '₅': '5', '₆': '6', '₇': '7', '₈': '8', '₉': '9',
+  '₊': '+', '₋': '-', 'ₙ': 'n', 'ᵢ': 'i',
+};
 
-function normalizeMathOperators(raw: string): string {
-  return raw
-    .replace(/<=/g, '≤')
-    .replace(/>=/g, '≥')
-    .replace(/!=/g, '≠')
-    .replace(/=>/g, '⇒')
-    .replace(/->/g, '→')
-    .replace(/-/g, '−')
-    .replace(/\s*([=≠≤≥⊂⇒⇔])\s*/g, ' $1 ')
-    .replace(/\s*([×÷])\s*/g, ' $1 ')
-    .replace(/\s{2,}/g, ' ')
-    .trim();
-}
+function tokenize(s: string): string[] {
+  const out: string[] = [];
+  let i = 0;
+  while (i < s.length) {
+    const c = s[i];
+    if (/\s/.test(c)) { i++; continue; }
 
-/**
- * Pure React recursive tokenizer for a single LTR mathematical span:
- * renders real stacked fractions (.qfrac), vinculum square roots (.qsqrt),
- * vector over-arrows (.qvec), blackboard-bold number sets (.qset), and <sup>/<sub>.
- */
-function renderMathTokens(expr: string, keyPrefix: string): React.ReactNode[] {
-  const nodes: React.ReactNode[] = [];
-  let rest = expr;
-  let k = 0;
-
-  // Ordered priority regex for structured publication math tokens
-  const tokenRe =
-    /(→([A-Z]{2})|\^\{([^}]+)\}|\^\(([^)]+)\)|_\{([^}]+)\}|_\(([^)]+)\)|\^([a-zA-Z0-9α-ωΑ-Ω∞+−])|_([a-zA-Z0-9α-ωΑ-Ω])|√\(([^)]+)\)|√(\d+|[a-zA-Z])|(?<![a-zA-Z0-9_])(\d{1,3}|[a-zA-Z])\/(\d{1,3}|[a-zA-Z])(?![a-zA-Z0-9_/])|\b([NZDQRC])(?=\s*⊂)|(?<=⊂\s*)([NZDQRC])\b|(?<=[∈∉]\s*)([NZDQRC])\b|([ℕℤ𝔻ℚℝℂ]))/;
-
-  while (rest.length > 0) {
-    const m = tokenRe.exec(rest);
-    if (!m) {
-      nodes.push(<React.Fragment key={`${keyPrefix}-t-${k++}`}>{rest}</React.Fragment>);
-      break;
+    // Vector arrow prefix: →AB
+    if (c === '→' && /^[A-Za-z]{1,2}/.test(s.slice(i + 1))) {
+      const vm = /^[A-Za-z]{1,2}/.exec(s.slice(i + 1));
+      if (vm) {
+        out.push('⃗' + vm[0]);
+        i += 1 + vm[0].length;
+        continue;
+      }
     }
 
-    if (m.index > 0) {
-      nodes.push(
-        <React.Fragment key={`${keyPrefix}-p-${k++}`}>
-          {rest.slice(0, m.index)}
-        </React.Fragment>
-      );
+    // Unicode superscript runs like 10⁻⁴, x², (1/2)ⁿ
+    if (SUP_MAP[c]) {
+      let run = '';
+      while (i < s.length && SUP_MAP[s[i]]) {
+        run += SUP_MAP[s[i]];
+        i++;
+      }
+      out.push('^', '(', ...tokenize(run), ')');
+      continue;
     }
 
-    if (m[2]) {
-      // Vector over-arrow: →AB
-      nodes.push(
-        <span key={`${keyPrefix}-v-${k++}`} className="qvec">
-          {m[2]}
-        </span>
-      );
-    } else if (m[3] || m[4] || m[7]) {
-      // Superscript
-      nodes.push(<sup key={`${keyPrefix}-sup-${k++}`}>{m[3] ?? m[4] ?? m[7]}</sup>);
-    } else if (m[5] || m[6] || m[8]) {
-      // Subscript
-      nodes.push(<sub key={`${keyPrefix}-sub-${k++}`}>{m[5] ?? m[6] ?? m[8]}</sub>);
-    } else if (m[9] || m[10]) {
-      // Square root with horizontal vinculum
-      const inner = m[9] ?? m[10];
-      nodes.push(
-        <span key={`${keyPrefix}-rt-${k++}`} className="qsqrt">
-          <span className="qrad">√</span>
-          <span className="qrad-in">
-            {renderMathTokens(inner, `${keyPrefix}-ri-${k}`)}
-          </span>
-        </span>
-      );
-    } else if (m[11] && m[12]) {
-      // Stacked fraction: num/den
-      nodes.push(
-        <span key={`${keyPrefix}-fr-${k++}`} className="qfrac">
-          <span className="qnum">{m[11]}</span>
-          <span className="qden">{m[12]}</span>
-        </span>
-      );
-    } else if (m[13] || m[14] || m[15] || m[16]) {
-      const ch = m[13] ?? m[14] ?? m[15] ?? m[16];
-      nodes.push(
-        <span key={`${keyPrefix}-set-${k++}`} className="qset">
-          {SET_MAP[ch] ?? ch}
-        </span>
-      );
-    } else {
-      nodes.push(<React.Fragment key={`${keyPrefix}-f-${k++}`}>{m[0]}</React.Fragment>);
+    // Unicode subscript runs like u₀, u₁, uₙ
+    if (SUB_MAP[c]) {
+      let run = '';
+      while (i < s.length && SUB_MAP[s[i]]) {
+        run += SUB_MAP[s[i]];
+        i++;
+      }
+      out.push('_', '(', ...tokenize(run), ')');
+      continue;
     }
 
-    rest = rest.slice(m.index + m[0].length);
-  }
+    if (isDigit(c)) {
+      let j = i;
+      while (isDigit(s[j])) j++;
+      if ((s[j] === ',' || s[j] === '.' || s[j] === '٫') && isDigit(s[j + 1])) {
+        j++;
+        while (isDigit(s[j])) j++;
+      }
+      out.push(s.slice(i, j));
+      i = j;
+      continue;
+    }
 
-  return nodes;
-}
+    if (/[A-Za-z]/.test(c)) {
+      const prev = out[out.length - 1];
+      if (prev && isDigit(prev[0])) {
+        const um = UNITS.exec(s.slice(i));
+        if (um) { out.push('§' + um[1]); i += um[1].length; continue; }
+      }
+      const fm = FUNC_RE.exec(s.slice(i));
+      if (fm) { out.push(fm[1]); i += fm[1].length; continue; }
+      out.push(c);
+      i++;
+      continue;
+    }
 
-function renderSingleMathSpan(raw: string, key: string): React.ReactNode {
-  const trimmed = raw.trim();
-  if (!trimmed) return raw;
-  if (SKILL_ID_RE.test(trimmed)) {
-    return (
-      <span
-        key={key}
-        dir="ltr"
-        className="qm mx-0.5 rounded-[3px] bg-[#EFEAE0]/70 px-1 py-px text-[#17161B] dark:bg-[#1A2133] dark:text-[#F3F4F6]"
-      >
-        {trimmed}
-      </span>
-    );
-  }
-  const normalized = normalizeMathOperators(trimmed);
-  return (
-    <span
-      key={key}
-      dir="ltr"
-      className="qm mx-0.5 rounded-[3px] bg-[#EFEAE0]/60 px-1 py-px text-[#17161B] dark:bg-[#1A2133] dark:text-[#F3F4F6]"
-    >
-      {renderMathTokens(normalized, key)}
-    </span>
-  );
-}
-
-function renderAutoArabicMath(chunk: string, baseKey: string): React.ReactNode[] {
-  const out: React.ReactNode[] = [];
-  let last = 0;
-  let idxKey = 0;
-  const re = new RegExp(CHUNK_RE.source, 'g');
-  let m: RegExpExecArray | null;
-
-  while ((m = re.exec(chunk)) !== null) {
-    const seg = m[0];
-    const start = m.index;
-    if (start > last) {
+    const two = s.slice(i, i + 2);
+    if (two === '<=' || two === '>=' || two === '!=' || two === '==' || two === '=>' || two === '->') {
       out.push(
-        <React.Fragment key={`${baseKey}-ar-${idxKey++}`}>
-          {chunk.slice(last, start)}
-        </React.Fragment>
+        two === '<=' ? '≤' :
+        two === '>=' ? '≥' :
+        two === '!=' ? '≠' :
+        two === '==' ? '=' :
+        two === '=>' ? '⇒' : '→'
       );
+      i += 2;
+      continue;
     }
 
-    const leadMatch = seg.match(/^([\s،؛:.()[\]«»؟!—–]*)/);
-    const trailMatch = seg.match(/([\s،؛:.()[\]«»؟!—–]*)$/);
-    let lead = leadMatch ? leadMatch[1] : '';
-    let trail = trailMatch ? trailMatch[1] : '';
-    let core = seg.slice(lead.length, seg.length - trail.length);
-
-    if (core) {
-      const openP = (core.match(/\(/g) || []).length;
-      const closeP = (core.match(/\)/g) || []).length;
-      if (closeP > openP && lead.endsWith('(')) {
-        lead = lead.slice(0, -1);
-        core = `(${core}`;
-      }
-      if (openP > closeP && trail.startsWith(')')) {
-        trail = trail.slice(1);
-        core = `${core})`;
-      }
-      const openB = (core.match(/\[/g) || []).length;
-      const closeB = (core.match(/\]/g) || []).length;
-      if (closeB > openB && lead.endsWith('[')) {
-        lead = lead.slice(0, -1);
-        core = `[${core}`;
-      }
-      if (openB > closeB && trail.startsWith(']')) {
-        trail = trail.slice(1);
-        core = `${core}]`;
-      }
-    }
-
-    if (core && HAS_MATH_SIGNAL.test(core)) {
-      if (lead) {
-        out.push(<React.Fragment key={`${baseKey}-ld-${idxKey++}`}>{lead}</React.Fragment>);
-      }
-      out.push(renderSingleMathSpan(core, `${baseKey}-m-${idxKey++}`));
-      if (trail) {
-        out.push(<React.Fragment key={`${baseKey}-tr-${idxKey++}`}>{trail}</React.Fragment>);
-      }
-    } else {
-      out.push(<React.Fragment key={`${baseKey}-raw-${idxKey++}`}>{seg}</React.Fragment>);
-    }
-
-    last = start + seg.length;
-  }
-
-  if (last < chunk.length) {
-    out.push(
-      <React.Fragment key={`${baseKey}-end-${idxKey++}`}>{chunk.slice(last)}</React.Fragment>
-    );
+    out.push(c);
+    i++;
   }
   return out;
 }
 
-export const MathText: React.FC<MathTextProps> = ({ text, className }) => {
-  if (!text) return null;
+type N =
+  | { k: 'leaf'; v: string }
+  | { k: 'op'; v: string }
+  | { k: 'fn'; v: string }
+  | { k: 'vec'; v: string }
+  | { k: 'group'; inner: N[] }
+  | { k: 'frac'; n: N[]; d: N[] | null }
+  | { k: 'pow'; b: N; e: N[] | null }
+  | { k: 'sub'; b: N; s: N[] | null }
+  | { k: 'root'; inner: N[] }
+  | { k: 'term'; items: N[] };
 
-  // Support explicit LaTeX delimiters \(...\) and $...$ alongside automatic Arabic/Math isolation
-  const latexRe = /\\\(([\s\S]*?)\\\)|\$([^$]+)\$/g;
-  const parts: React.ReactNode[] = [];
-  let last = 0;
-  let seq = 0;
-  let m: RegExpExecArray | null;
+const isOperandStart = (t?: string) =>
+  !!t &&
+  (isDigit(t[0]) ||
+    /^[A-Za-zπ∞α-ωΑ-Ωℕℤ𝔻ℚℝℂ]$/.test(t) ||
+    FUNCS.includes(t) ||
+    t === '(' ||
+    t === '√' ||
+    t[0] === '§' ||
+    t[0] === '⃗');
 
-  while ((m = latexRe.exec(text)) !== null) {
-    if (m.index > last) {
-      parts.push(...renderAutoArabicMath(text.slice(last, m.index), `c${seq++}`));
+function parse(tokens: string[]): N[] {
+  let p = 0;
+
+  function seq(stopChar?: ')' | '}'): N[] {
+    const out: N[] = [];
+    while (p < tokens.length) {
+      const t = tokens[p];
+      if (stopChar && t === stopChar) break;
+      if (isOperandStart(t)) { out.push(item()); continue; }
+      p++;
+      out.push(BIN.has(t) ? { k: 'op', v: t } : { k: 'leaf', v: t });
     }
-    const expr = formatLatexSnippet(m[1] ?? m[2] ?? '');
-    parts.push(renderSingleMathSpan(expr, `l${seq++}`));
-    last = latexRe.lastIndex;
+    return out;
   }
 
-  if (last < text.length) {
-    parts.push(...renderAutoArabicMath(text.slice(last), `c${seq++}`));
+  // A product like 2x or 3(x+1), optionally over a denominator: 2x/3
+  function item(): N {
+    const fs: N[] = [operand()];
+    while (isOperandStart(tokens[p])) fs.push(operand());
+    let left: N = fs.length > 1 ? { k: 'term', items: fs } : fs[0];
+    while (tokens[p] === '/') {
+      p++;
+      const d = isOperandStart(tokens[p]) ? operand() : null;
+      left = { k: 'frac', n: [left], d: d ? [d] : null };
+    }
+    return left;
   }
 
-  return <span className={className}>{parts}</span>;
+  function operand(): N {
+    let base = atom();
+    while (tokens[p] === '^' || tokens[p] === '_') {
+      const op = tokens[p++];
+      if (op === '^') {
+        base = { k: 'pow', b: base, e: script() };
+      } else {
+        base = { k: 'sub', b: base, s: script() };
+      }
+    }
+    return base;
+  }
+
+  function script(): N[] | null {
+    const t = tokens[p];
+    if (t === undefined || t === ')' || t === '}') return null;
+    if (t === '(') {
+      p++;
+      const inner = seq(')');
+      if (tokens[p] === ')') p++;
+      return inner;
+    }
+    if (t === '{') {
+      p++;
+      const inner = seq('}');
+      if (tokens[p] === '}') p++;
+      return inner;
+    }
+    if ((t === '-' || t === '−') && isDigit(tokens[p + 1]?.[0])) {
+      const num = tokens[p + 1];
+      p += 2;
+      return [{ k: 'op', v: '-' }, { k: 'leaf', v: num }];
+    }
+    if (BIN.has(t) || t === '/') return null;
+    p++;
+    return [{ k: 'leaf', v: t }];
+  }
+
+  function atom(): N {
+    const t = tokens[p++];
+    if (t === '(') {
+      const inner = seq(')');
+      if (tokens[p] === ')') p++;
+      return { k: 'group', inner };
+    }
+    if (t === '√' || t === 'sqrt') {
+      if (tokens[p] === '(') {
+        p++;
+        const inner = seq(')');
+        if (tokens[p] === ')') p++;
+        return { k: 'root', inner };
+      }
+      if (tokens[p] === '{') {
+        p++;
+        const inner = seq('}');
+        if (tokens[p] === '}') p++;
+        return { k: 'root', inner };
+      }
+      if (isOperandStart(tokens[p])) return { k: 'root', inner: [atom()] };
+      return { k: 'root', inner: [] };
+    }
+    if (t[0] === '⃗') return { k: 'vec', v: t.slice(1) };
+    if (FUNCS.includes(t)) return { k: 'fn', v: t };
+    return { k: 'leaf', v: t };
+  }
+
+  return seq();
+}
+
+/* -------------------------------- renderer ------------------------------- */
+
+const ph = (key: string) => <span key={key} className="mt-ph" aria-hidden="true" />;
+
+function renderNodes(ns: N[], base: string): React.ReactNode[] {
+  return ns.map((n, i) => {
+    if (n.k === 'op') {
+      const prev = ns[i - 1];
+      const unary =
+        (n.v === '-' || n.v === '−' || n.v === '+' || n.v === '±') &&
+        (!prev || prev.k === 'op' || (prev.k === 'leaf' && (prev.v === '[' || prev.v === ']' || prev.v === ';' || prev.v === ',')));
+      return (
+        <span key={base + i} className={'mt-o' + (unary ? ' u' : '')}>
+          {OPGLYPH[n.v] ?? n.v}
+        </span>
+      );
+    }
+    return renderNode(n, base + i);
+  });
+}
+
+function renderNode(n: N, key: string): React.ReactNode {
+  switch (n.k) {
+    case 'leaf': {
+      const v = n.v;
+      if (v[0] === '§') return <span key={key} className="mt-u">{v.slice(1)}</span>;
+      if (isDigit(v[0])) return <span key={key} className="mt-n">{toWestern(v)}</span>;
+      if (/^[A-Za-z]$/.test(v)) return <i key={key} className="mt-v">{v}</i>;
+      return <span key={key} className="mt-s">{v}</span>;
+    }
+    case 'op':
+      return <span key={key} className="mt-o">{OPGLYPH[n.v] ?? n.v}</span>;
+    case 'fn':
+      return <span key={key} className="mt-fn">{n.v}</span>;
+    case 'vec':
+      return <span key={key} className="mt-vec">{n.v}</span>;
+    case 'group':
+      return (
+        <span key={key} className="mt-g">
+          {'('}
+          {renderNodes(n.inner, key + 'g')}
+          {')'}
+        </span>
+      );
+    case 'term':
+      return <span key={key} className="mt-t">{n.items.map((it, i) => renderNode(it, key + 't' + i))}</span>;
+    case 'frac': {
+      const unwrap = (x: N[]) =>
+        x.length === 1 && x[0].k === 'group' ? renderNodes(x[0].inner, key + 'u') : renderNodes(x, key + 'u');
+      return (
+        <span key={key} className="mt-f">
+          <span className="mt-fn1">{unwrap(n.n)}</span>
+          <span className="mt-fd">{n.d ? unwrap(n.d) : ph(key + 'p')}</span>
+        </span>
+      );
+    }
+    case 'pow':
+      return (
+        <span key={key} className="mt-pw">
+          {renderNode(n.b, key + 'b')}
+          <sup className="mt-sup">{n.e && n.e.length ? renderNodes(n.e, key + 'e') : ph(key + 'q')}</sup>
+        </span>
+      );
+    case 'sub':
+      return (
+        <span key={key} className="mt-pw">
+          {renderNode(n.b, key + 'b')}
+          <sub className="mt-sub">{n.s && n.s.length ? renderNodes(n.s, key + 's') : ph(key + 'qs')}</sub>
+        </span>
+      );
+    case 'root':
+      return (
+        <span key={key} className="mt-r">
+          <span className="mt-rs">√</span>
+          <span className="mt-rb">{n.inner.length ? renderNodes(n.inner, key + 'r') : ph(key + 'z')}</span>
+        </span>
+      );
+  }
+}
+
+/** Renders one plain mathematical expression, isolated left-to-right. */
+export const MathExpr: React.FC<{ src: string }> = ({ src }) => {
+  ensureStyle();
+  const nodes = React.useMemo(() => parse(tokenize(src)), [src]);
+  return (
+    <span className="mt-m" dir="ltr">
+      {renderNodes(nodes, 'm')}
+    </span>
+  );
 };
+
+/* ------------------------------ LaTeX ($...$) ---------------------------- */
+
+function latexLite(s: string): string {
+  return s
+    .replace(/\\left|\\right/g, '')
+    .replace(/\\frac\s*\{([^{}]*)\}\s*\{([^{}]*)\}/g, '($1)/($2)')
+    .replace(/\\sqrt\s*\{([^{}]*)\}/g, '√($1)')
+    .replace(/\\vec\s*\{([^{}]*)\}/g, '→$1')
+    .replace(/\\text\s*\{([^{}]*)\}/g, '$1')
+    .replace(/\\times|\\cdot/g, '*')
+    .replace(/\\div/g, '÷')
+    .replace(/\\leq?/g, '≤')
+    .replace(/\\geq?/g, '≥')
+    .replace(/\\neq/g, '≠')
+    .replace(/\\pi/g, 'π')
+    .replace(/\\infty/g, '∞')
+    .replace(/\\in\b/g, '∈')
+    .replace(/\^\{([^{}]*)\}/g, '^($1)')
+    .replace(/_\{([^{}]*)\}/g, '_($1)')
+    .replace(/[{}]/g, '');
+}
+
+const TeX: React.FC<{ src: string; display?: boolean }> = ({ src, display }) => {
+  const html = React.useMemo(() => {
+    try {
+      return katex.renderToString(src, {
+        displayMode: !!display,
+        throwOnError: true,
+        output: 'html',
+        strict: 'ignore',
+      });
+    } catch {
+      return null;
+    }
+  }, [src, display]);
+  if (html) {
+    return (
+      <span
+        className="mt-m mt-tex"
+        dir="ltr"
+        dangerouslySetInnerHTML={{ __html: html }}
+      />
+    );
+  }
+  return <MathExpr src={latexLite(src)} />;
+};
+
+/* ------------------- finding bare math inside Arabic prose --------------- */
+
+const AR = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]/;
+const OPS = /[=+\-−×÷*/^_<>≤≥≠≈√π⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿⁱ₀₁₂₃₄₅₆₇₈₉₊₋ₙᵢ∞%°∈∉⊂∪∩⇒⇔→]/;
+const ACRONYM = /^\(?[A-Z]{2,}[a-z]*\)?$/;
+const DASH = /^[-–—]$/;
+
+type Seg = { t: 'text' | 'math' | 'word' | 'code'; v: string };
+type Tk = { v: string; c: 'ws' | 'math' | 'letters' | 'code' | 'text'; trail: string };
+
+function classify(core: string): Tk['c'] {
+  if (AR.test(core)) return 'text';
+  if (SKILL_ID_RE.test(core) || TRACK_CODE_RE.test(core)) return 'code';
+  if (/[0-9\u0660-\u0669]/.test(core) || OPS.test(core) || /[()[\]{}]/.test(core)) return 'math';
+  if (/^[A-Za-z]$/.test(core) || /^[A-Z]{2,3}$/.test(core)) return 'letters';
+  return 'text';
+}
+
+function segment(line: string): Seg[] {
+  const tks: Tk[] = line
+    .split(/(\s+)/)
+    .filter((x) => x !== '')
+    .map((v) => {
+      if (/^\s+$/.test(v)) return { v, c: 'ws' as const, trail: '' };
+      const m = /^(.*?)([.,:;،؛؟!]+)$/.exec(v);
+      const core = m && m[1] ? m[1] : v;
+      const trail = m && m[1] ? m[2] : '';
+      return { v: core, c: classify(core), trail };
+    });
+
+  // Units like "cm" stay attached to the number before them
+  tks.forEach((t, i) => {
+    if (t.c !== 'text' || !/^(km|cm²|cm³|cm|mm|dm|kg|mg|mL|ml|cl|cL|dl|dL|min|DA|m²|m³)$/.test(t.v)) return;
+    let j = i - 1;
+    while (j >= 0 && tks[j].c === 'ws') j--;
+    if (j >= 0 && tks[j].c === 'math' && !tks[j].trail) t.c = 'math';
+  });
+
+  const segs: Seg[] = [];
+  const pushText = (v: string) => {
+    if (!v) return;
+    const last = segs[segs.length - 1];
+    if (last && last.t === 'text') last.v += v;
+    else segs.push({ t: 'text', v });
+  };
+
+  let i = 0;
+  while (i < tks.length) {
+    const tk = tks[i];
+    if (tk.c === 'code') {
+      segs.push({ t: 'code', v: tk.v });
+      pushText(tk.trail);
+      i++;
+      continue;
+    }
+    if (tk.c !== 'math' && tk.c !== 'letters') {
+      pushText(tk.v + tk.trail);
+      i++;
+      continue;
+    }
+    let j = i;
+    for (;;) {
+      if (tks[j].trail) break;
+      const nxt = tks[j + 1]?.c === 'ws' ? j + 2 : j + 1;
+      if (nxt < tks.length && (tks[nxt].c === 'math' || tks[nxt].c === 'letters')) {
+        j = nxt;
+        continue;
+      }
+      break;
+    }
+    let run = tks.slice(i, j + 1);
+    // A lone dash at the edge is a sentence separator, not a minus sign
+    let before = '';
+    let after = '';
+    while (run.length > 1 && DASH.test(run[0].v)) {
+      before += run[0].v + ' ';
+      run = run.slice(1);
+    }
+    while (run.length > 1 && DASH.test(run[run.length - 1].v) && !run[run.length - 1].trail) {
+      after = ' ' + run[run.length - 1].v + after;
+      run = run.slice(0, -1);
+    }
+    pushText(before);
+    const joined = run.map((t) => t.v).join(' ');
+    if (run.length === 1 && DASH.test(run[0].v)) {
+      pushText(run[0].v);
+    } else {
+      segs.push({ t: run.every((t) => ACRONYM.test(t.v)) ? 'word' : 'math', v: joined });
+    }
+    pushText(after + run[run.length - 1].trail);
+    i = j + 1;
+  }
+  return segs;
+}
+
+function splitDelims(s: string) {
+  const re = /(\$\$[\s\S]+?\$\$|\$[^$\n]+?\$|\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\])/g;
+  const out: Array<{ v: string; math: boolean; display: boolean }> = [];
+  let last = 0;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(s))) {
+    if (m.index > last) out.push({ v: s.slice(last, m.index), math: false, display: false });
+    const raw = m[0];
+    const display = raw.startsWith('$$') || raw.startsWith('\\[');
+    const inner = raw.startsWith('$$')
+      ? raw.slice(2, -2)
+      : raw.startsWith('$')
+        ? raw.slice(1, -1)
+        : raw.slice(2, -2);
+    out.push({ v: inner.trim(), math: true, display });
+    last = m.index + raw.length;
+  }
+  if (last < s.length) out.push({ v: s.slice(last), math: false, display: false });
+  return out;
+}
+
+/* --------------------------------- public -------------------------------- */
+
+export const MathText: React.FC<{
+  text?: string;
+  className?: string;
+  inlineOnly?: boolean;
+}> = ({ text = '', className, inlineOnly = false }) => {
+  ensureStyle();
+  if (!text) return null;
+  const lines = text.split(/\n+/).filter((l, i, a) => l.trim() !== '' || a.length === 1);
+
+  return (
+    <span className={className}>
+      {lines.map((ln, li) => {
+        const nodes: React.ReactNode[] = [];
+        let mathOnly = true;
+        let forceBlock = false;
+
+        splitDelims(ln).forEach((pt, pi) => {
+          if (pt.math) {
+            if (pt.display) forceBlock = true;
+            nodes.push(<TeX key={`${li}-${pi}`} src={pt.v} display={pt.display} />);
+            return;
+          }
+          segment(pt.v).forEach((sg, si) => {
+            const key = `${li}-${pi}-${si}`;
+            if (sg.t === 'math') {
+              nodes.push(<MathExpr key={key} src={sg.v} />);
+            } else if (sg.t === 'code') {
+              mathOnly = false;
+              nodes.push(
+                <bdi key={key} dir="ltr" className="mt-code">
+                  {sg.v}
+                </bdi>
+              );
+            } else if (sg.t === 'word') {
+              mathOnly = false;
+              nodes.push(
+                <bdi key={key} dir="ltr" className="mt-w">
+                  {sg.v}
+                </bdi>
+              );
+            } else {
+              if (sg.v.trim()) mathOnly = false;
+              nodes.push(<React.Fragment key={key}>{sg.v}</React.Fragment>);
+            }
+          });
+        });
+
+        const mathNodes = nodes.filter(
+          (n) => !(React.isValidElement(n) && n.type === React.Fragment)
+        );
+        if (!inlineOnly && ((mathOnly && mathNodes.length === 1) || forceBlock)) {
+          return (
+            <span key={li} className="mt-block">
+              {mathNodes}
+            </span>
+          );
+        }
+        return (
+          <React.Fragment key={li}>
+            {li > 0 && <br />}
+            {nodes}
+          </React.Fragment>
+        );
+      })}
+    </span>
+  );
+};
+
+/**
+ * Renders an exam statement so every part, question (1), 2)...), sub-question (أ), ب)...),
+ * and semicolon-separated calculation item appears on its own dedicated line,
+ * with optional extra margin lines below for clean reading rhythm.
+ */
+export const ExamStatementLines: React.FC<{
+  text?: string;
+  className?: string;
+  extraMarginLines?: number;
+}> = ({ text = '', className, extraMarginLines = 1 }) => {
+  ensureStyle();
+  const parsed: ExamStatementLine[] = React.useMemo(() => parseExamStatement(text), [text]);
+  if (parsed.length === 0) return null;
+
+  return (
+    <div className={className ? `mt-exam-lines ${className}` : 'mt-exam-lines'}>
+      {parsed.map((line, idx) => (
+        <div key={idx} className={`mt-exam-row is-${line.kind}`}>
+          {line.marker ? (
+            <span className="mt-exam-mark">{line.marker}</span>
+          ) : line.kind === 'item' ? (
+            <span className="mt-exam-mark" aria-hidden="true">•</span>
+          ) : null}
+          <div className="mt-exam-body">
+            <MathText text={line.text} inlineOnly={line.kind === 'item'} />
+          </div>
+        </div>
+      ))}
+      {extraMarginLines > 0 &&
+        Array.from({ length: extraMarginLines }).map((_, i) => (
+          <div key={`em-${i}`} className="mt-exam-margin" aria-hidden="true" />
+        ))}
+    </div>
+  );
+};
+
+/**
+ * Renders a model answer or submitted student derivation with each step
+ * on its own dedicated ruled copybook line, plus optional blank margin lines.
+ */
+export const SolutionStepLines: React.FC<{
+  text?: string;
+  className?: string;
+  extraMarginLines?: number;
+}> = ({ text = '', className, extraMarginLines = 1 }) => {
+  ensureStyle();
+  const steps: SolutionStepLine[] = React.useMemo(() => parseSolutionSteps(text), [text]);
+  if (steps.length === 0) return null;
+
+  return (
+    <div className={className ? `mt-step-sheet ${className}` : 'mt-step-sheet'}>
+      {steps.map((step) => (
+        <div key={step.stepNumber} className="mt-step-row">
+          <div className="mt-step-gutter" aria-label={`الخطوة ${step.stepNumber}`}>
+            {step.marker ?? step.stepNumber}
+          </div>
+          <div className="mt-step-content">
+            <MathText text={step.text} inlineOnly />
+          </div>
+        </div>
+      ))}
+      {extraMarginLines > 0 &&
+        Array.from({ length: extraMarginLines }).map((_, idx) => (
+          <div key={`sm-${idx}`} className="mt-step-row is-margin" aria-hidden="true">
+            <div className="mt-step-gutter">·</div>
+            <div className="mt-step-content" />
+          </div>
+        ))}
+    </div>
+  );
+};
+

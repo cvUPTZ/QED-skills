@@ -5,6 +5,7 @@ export type BrandLogoTone =
   | 'full'
   | 'full-dark'
   | 'accent-tile'
+  | 'emerald-tile'
   | 'mono-ink'
   | 'mono-white'
   | 'black';
@@ -42,6 +43,14 @@ const PALETTES: Record<BrandLogoTone, TonePalette> = {
     wordmark: '#17161B',
     subtext: '#64606E',
     rule: '#E2DDD2',
+  },
+  'emerald-tile': {
+    tileBg: '#0B5D4B',
+    frame: '#FDFCF9',
+    halmos: '#F0B429',
+    wordmark: '#141C1A',
+    subtext: '#51605B',
+    rule: '#DCE3DF',
   },
   'mono-ink': {
     tileBg: null,
@@ -92,7 +101,7 @@ export const QEDSymbolSvg: React.FC<QEDSymbolSvgProps> = ({
   className,
 }) => {
   const pal = PALETTES[tone];
-  const hasTile = asTile || tone === 'accent-tile';
+  const hasTile = asTile || tone === 'accent-tile' || tone === 'emerald-tile';
   const tileFill = pal.tileBg ?? (tone === 'full-dark' ? '#171D2E' : '#FAF8F3');
   const gridLines = [8, 16, 24, 32, 40, 48, 56];
 
@@ -112,7 +121,7 @@ export const QEDSymbolSvg: React.FC<QEDSymbolSvgProps> = ({
           y="0"
           width="64"
           height="64"
-          rx="10"
+          rx={tone === 'emerald-tile' ? '4' : '10'}
           fill={tileFill}
           stroke={tone === 'full' ? '#E2DDD2' : undefined}
           strokeWidth={tone === 'full' ? '1.5' : undefined}
