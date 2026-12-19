@@ -1,11 +1,13 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
+import { createRequire } from 'node:module';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import zlib from 'node:zlib';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+const nodeRequire = createRequire(import.meta.url);
 
 export type DiagnosticStateCode =
   | 'untested'
@@ -285,6 +287,7 @@ const HINT_ROLE_LABELS_AR: Record<string, string> = {
 function resolveDatasetFile(): string | null {
   const candidates = [
     path.resolve(__dirname, './data/diagnostic_runner.json'),
+    path.resolve(__dirname, '../server/data/diagnostic_runner.json'),
     path.resolve(process.cwd(), 'server/data/diagnostic_runner.json'),
     path.resolve(__dirname, '../public/assets/aistudio/QED_All_Levels_Diagnostic_Runner_v1.0_2ad5e54a.json'),
     path.resolve(process.cwd(), 'public/assets/aistudio/QED_All_Levels_Diagnostic_Runner_v1.0_2ad5e54a.json'),
@@ -297,13 +300,22 @@ function resolveDatasetFile(): string | null {
 
 let cachedIndex: DiagnosticIndex | null = null;
 
-function loadPrivateIndex(): DiagnosticIndex {
-  if (cachedIndex) return cachedIndex;
+function loadRawDiagnosticDataset(): DiagnosticRunnerDataset {
   const datasetPath = resolveDatasetFile();
-  if (!datasetPath) {
+  if (datasetPath) {
+    return JSON.parse(fs.readFileSync(datasetPath, 'utf8')) as DiagnosticRunnerDataset;
+  }
+  // Static relative require lets Vercel NFT / esbuild trace and bundle the dataset automatically
+  try {
+    return nodeRequire('./data/diagnostic_runner.json') as DiagnosticRunnerDataset;
+  } catch {
     throw new Error('Diagnostic dataset unavailable on server.');
   }
-  const dataset = JSON.parse(fs.readFileSync(datasetPath, 'utf8')) as DiagnosticRunnerDataset;
+}
+
+function loadPrivateIndex(): DiagnosticIndex {
+  if (cachedIndex) return cachedIndex;
+  const dataset = loadRawDiagnosticDataset();
 
   const trackById = new Map<string, DiagnosticTrackMeta>();
   for (const t of dataset.tracks) trackById.set(t.track, t);

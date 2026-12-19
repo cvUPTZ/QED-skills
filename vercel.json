@@ -1,13 +1,15 @@
 {
   "functions": {
     "api/index.ts": {
-      "includeFiles": "{server/data/**,src/data/curriculumGraph.json}"
+      "memory": 1024,
+      "maxDuration": 30,
+      "includeFiles": "server/data/**"
     }
   },
   "rewrites": [
     {
       "source": "/api/(.*)",
-      "destination": "/api/index"
+      "destination": "/api/index?__qed_path=$1"
     }
   ]
 }

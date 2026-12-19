@@ -17,7 +17,7 @@ import {
   getPublicDiagnosticCatalog,
   inspectDiagnosticSessionForEducator,
   RequestedTermCode,
-} from './diagnosticEngine';
+} from './diagnosticEngine.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -519,6 +519,34 @@ export function createApiApp(): Express {
   const app = express();
   app.set('trust proxy', 1);
   app.disable('x-powered-by');
+
+  // Restore original /api/* path when Vercel rewrites /api/(.*) -> /api/index?__qed_path=$1
+  app.use((req: Request, _res: Response, next: NextFunction) => {
+    const rawUrl = req.url || '/';
+    if (rawUrl.includes('__qed_path=')) {
+      try {
+        const parsed = new URL(rawUrl, 'http://localhost');
+        const forwarded = parsed.searchParams.get('__qed_path');
+        parsed.searchParams.delete('__qed_path');
+        const qs = parsed.searchParams.toString();
+        if (rawUrl.startsWith('/api/index') && forwarded !== null) {
+          const cleanPath = forwarded.replace(/^\/+/, '');
+          req.url = `/api/${cleanPath}${qs ? `?${qs}` : ''}`;
+        } else {
+          req.url = `${parsed.pathname}${qs ? `?${qs}` : ''}`;
+        }
+      } catch {
+        // Keep original req.url on malformed URL
+      }
+    }
+    // Guard against Vercel @vercel/node pre-parsing req.body before express.json()
+    const maybeParsed = req as Request & { _body?: boolean };
+    if (req.body !== undefined && !maybeParsed._body) {
+      maybeParsed._body = true;
+    }
+    next();
+  });
+
   app.use(express.json({ limit: '26mb' }));
 
   // Block ALL direct HTTP access to raw curriculum/engine assets in public/assets/aistudio
@@ -560,7 +588,14 @@ export function createApiApp(): Express {
   });
 
   app.get('/api/health', (_req: Request, res: Response) => {
-    res.json({ ok: true });
+    let datasetReady = false;
+    try {
+      const cat = getPublicDiagnosticCatalog();
+      datasetReady = Array.isArray(cat.tracks) && cat.tracks.length > 0;
+    } catch {
+      datasetReady = false;
+    }
+    res.json({ ok: true, datasetReady });
   });
 
   // --------------------------------------------------------------------------
@@ -984,6 +1019,16 @@ export function createApiApp(): Express {
       }
       res.status(500).json({ error: msg });
     }
+  });
+
+  // Guarantee JSON responses for unmatched /api/* routes and unexpected server errors
+  app.use('/api', (req: Request, res: Response) => {
+    res.status(404).json({ error: `المسار غير موجود: ${req.path}` });
+  });
+
+  app.use((err: unknown, _req: Request, res: Response, _next: NextFunction) => {
+    const message = err instanceof Error ? err.message : 'حدث خطأ غير متوقع في الخادم.';
+    res.status(500).json({ error: message });
   });
 
   return app;
