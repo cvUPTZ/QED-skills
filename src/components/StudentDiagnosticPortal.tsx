@@ -382,18 +382,28 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
     setTransferInput('');
   }, []);
 
+  const safeReadJson = async <T,>(res: Response): Promise<T | null> => {
+    const ct = res.headers.get('content-type') || '';
+    if (!ct.includes('application/json')) return null;
+    try {
+      return (await res.json()) as T;
+    } catch {
+      return null;
+    }
+  };
+
   const fetchCatalog = useCallback(async () => {
     setLoadingCatalog(true);
     setErrorMsg(null);
     try {
       const res = await fetch('/api/diag/catalog');
-      const data = (await res.json()) as {
+      const data = await safeReadJson<{
         currentPeriod?: AcademicPeriodInfo;
         tracks?: PublicTrackMeta[];
         error?: string;
-      };
-      if (!res.ok || !Array.isArray(data.tracks)) {
-        throw new Error(data.error || 'تعذّر تحميل قائمة المستويات حالياً.');
+      }>(res);
+      if (!res.ok || !data || !Array.isArray(data.tracks)) {
+        throw new Error(data?.error || 'تعذّر الاتصال بخادم الاختبار حالياً. أعد المحاولة بعد قليل.');
       }
       if (data.currentPeriod) {
         setCurrentPeriod(data.currentPeriod);
@@ -410,7 +420,11 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
         if (defaultUnit !== undefined) setSelectedUnit(defaultUnit);
       }
     } catch (err: unknown) {
-      setErrorMsg(err instanceof Error ? err.message : 'تعذّر تحميل قائمة المستويات حالياً.');
+      setErrorMsg(
+        err instanceof Error && !err.message.includes('JSON')
+          ? err.message
+          : 'تعذّر الاتصال بخادم الاختبار حالياً. أعد المحاولة بعد قليل.'
+      );
     } finally {
       setLoadingCatalog(false);
     }
@@ -455,9 +469,9 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
           preferExamBacked: true,
         }),
       });
-      const data = (await res.json()) as SessionViewResponse & { error?: string };
-      if (!res.ok || !data.sessionToken) {
-        throw new Error(data.error || 'تعذّر بدء الاختبار. أعد المحاولة.');
+      const data = await safeReadJson<SessionViewResponse & { error?: string }>(res);
+      if (!res.ok || !data?.sessionToken) {
+        throw new Error(data?.error || 'تعذّر بدء الاختبار. أعد المحاولة.');
       }
       saveToken(data.sessionToken);
       setHasSavedToken(true);
@@ -480,14 +494,17 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
     setBusy(true);
     setErrorMsg(null);
     try {
-      const res = await fetch(`/api/diag/sessions/${encodeURIComponent(token)}`);
-      const data = (await res.json()) as SessionViewResponse & { error?: string };
-      if (!res.ok || !data.sessionToken) {
+      const res = await fetch('/api/diag/sessions/current', {
+        headers: { 'X-Diag-Session': token },
+      });
+      const data = await safeReadJson<SessionViewResponse & { error?: string }>(res);
+      if (!res.ok || !data?.sessionToken) {
         saveToken(null);
         setHasSavedToken(false);
         setErrorMsg('انتهت صلاحية الجلسة السابقة. يمكنك بدء اختبار جديد.');
         return;
       }
+      saveToken(data.sessionToken);
       resetLocalDrafts();
       setSession(data);
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -506,22 +523,25 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
     setBusy(true);
     setErrorMsg(null);
     try {
-      const res = await fetch(
-        `/api/diag/sessions/${encodeURIComponent(session.sessionToken)}/action`,
-        {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload),
-        }
-      );
-      const data = (await res.json()) as SessionViewResponse & { error?: string };
-      if (!res.ok) {
+      const res = await fetch('/api/diag/sessions/action', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Diag-Session': session.sessionToken,
+        },
+        body: JSON.stringify(payload),
+      });
+      const data = await safeReadJson<SessionViewResponse & { error?: string }>(res);
+      if (!res.ok || !data) {
         if (res.status === 404) {
           saveToken(null);
           setHasSavedToken(false);
           setSession(null);
         }
-        throw new Error(data.error || 'تعذّر إرسال الإجابة. أعد المحاولة.');
+        throw new Error(data?.error || 'تعذّر إرسال الإجابة. أعد المحاولة.');
+      }
+      if (data.sessionToken) {
+        saveToken(data.sessionToken);
       }
       if (opts?.resetDrafts) {
         resetLocalDrafts();

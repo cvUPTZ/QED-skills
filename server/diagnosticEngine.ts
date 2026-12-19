@@ -2,6 +2,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import zlib from 'node:zlib';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -281,19 +282,28 @@ const HINT_ROLE_LABELS_AR: Record<string, string> = {
   parallel_model: '4. مثال قريب منه',
 };
 
-const DATASET_FILE = path.resolve(
-  __dirname,
-  '../public/assets/aistudio/QED_All_Levels_Diagnostic_Runner_v1.0_2ad5e54a.json'
-);
+function resolveDatasetFile(): string | null {
+  const candidates = [
+    path.resolve(__dirname, './data/diagnostic_runner.json'),
+    path.resolve(process.cwd(), 'server/data/diagnostic_runner.json'),
+    path.resolve(__dirname, '../public/assets/aistudio/QED_All_Levels_Diagnostic_Runner_v1.0_2ad5e54a.json'),
+    path.resolve(process.cwd(), 'public/assets/aistudio/QED_All_Levels_Diagnostic_Runner_v1.0_2ad5e54a.json'),
+  ];
+  for (const candidate of candidates) {
+    if (fs.existsSync(candidate)) return candidate;
+  }
+  return null;
+}
 
 let cachedIndex: DiagnosticIndex | null = null;
 
 function loadPrivateIndex(): DiagnosticIndex {
   if (cachedIndex) return cachedIndex;
-  if (!fs.existsSync(DATASET_FILE)) {
+  const datasetPath = resolveDatasetFile();
+  if (!datasetPath) {
     throw new Error('Diagnostic dataset unavailable on server.');
   }
-  const dataset = JSON.parse(fs.readFileSync(DATASET_FILE, 'utf8')) as DiagnosticRunnerDataset;
+  const dataset = JSON.parse(fs.readFileSync(datasetPath, 'utf8')) as DiagnosticRunnerDataset;
 
   const trackById = new Map<string, DiagnosticTrackMeta>();
   for (const t of dataset.tracks) trackById.set(t.track, t);
@@ -1331,11 +1341,97 @@ export function serializeStudentSessionView(session: ServerDiagnosticSession) {
 }
 
 // ============================================================================
-// In-Memory Server Session Store (with TTL + cap)
+// Stateless AES-256-GCM Sealed Session Store (Serverless + Warm-Cache Safe)
 // ============================================================================
 const SESSIONS = new Map<string, ServerDiagnosticSession>();
 const SESSION_TTL_MS = 4 * 60 * 60 * 1000; // 4 hours
 const MAX_SESSIONS = 2000;
+const EPHEMERAL_FALLBACK_KEY = crypto.randomBytes(32);
+
+function getSessionCipherKey(): Buffer {
+  const material =
+    process.env.SESSION_SECRET?.trim() ||
+    process.env.EDUCATOR_PASSCODE?.trim() ||
+    process.env.GEMINI_API_KEY?.trim() ||
+    process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim() ||
+    process.env.VERCEL_URL?.trim() ||
+    '';
+  if (!material) return EPHEMERAL_FALLBACK_KEY;
+  return crypto.createHash('sha256').update(`qed-diag-session-v2::${material}`).digest();
+}
+
+function sealSessionState(session: ServerDiagnosticSession): string {
+  // Strip verbose free-text fields from sealed token to keep header payload compact
+  const compactOutcomes: Record<string, InternalOutcome> = {};
+  for (const [k, o] of Object.entries(session.outcomes)) {
+    compactOutcomes[k] = {
+      ...o,
+      phase1Answer: o.phase1Answer.slice(0, 120),
+      probeAnswer: o.probeAnswer.slice(0, 80),
+      backtrackRationaleAr: o.backtrackRationaleAr ? o.backtrackRationaleAr.slice(0, 160) : null,
+    };
+  }
+  const payloadObj: Omit<ServerDiagnosticSession, 'token'> = {
+    variantCode: session.variantCode,
+    studentName: session.studentName,
+    track: session.track,
+    scope: session.scope,
+    resolvedTerm: session.resolvedTerm,
+    termLabelAr: session.termLabelAr,
+    selectedUnit: session.selectedUnit,
+    preferExamBacked: session.preferExamBacked,
+    queueSkillIds: session.queueSkillIds,
+    initialStepOffsetBySkill: session.initialStepOffsetBySkill,
+    currentIndex: session.currentIndex,
+    runtime: {
+      ...session.runtime,
+      phase1Answer: session.runtime.phase1Answer.slice(0, 120),
+      probeAnswer: session.runtime.probeAnswer.slice(0, 80),
+      backtrackAnswer: session.runtime.backtrackAnswer.slice(0, 80),
+      transferAnswer: session.runtime.transferAnswer.slice(0, 80),
+    },
+    outcomes: compactOutcomes,
+    startedAt: session.startedAt,
+    completedAt: session.completedAt,
+    lastTouchedAt: session.lastTouchedAt,
+  };
+
+  const compressed = zlib.deflateRawSync(Buffer.from(JSON.stringify(payloadObj), 'utf8'));
+  const key = getSessionCipherKey();
+  const iv = crypto.randomBytes(12);
+  const cipher = crypto.createCipheriv('aes-256-gcm', key, iv);
+  const encrypted = Buffer.concat([cipher.update(compressed), cipher.final()]);
+  const authTag = cipher.getAuthTag();
+  return `v2.${Buffer.concat([iv, authTag, encrypted]).toString('base64url')}`;
+}
+
+function unsealSessionState(token: string): ServerDiagnosticSession | null {
+  if (!token || !token.startsWith('v2.') || token.length > 16000) return null;
+  try {
+    const raw = Buffer.from(token.slice(3), 'base64url');
+    if (raw.length < 29) return null;
+    const iv = raw.subarray(0, 12);
+    const authTag = raw.subarray(12, 28);
+    const ciphertext = raw.subarray(28);
+
+    const key = getSessionCipherKey();
+    const decipher = crypto.createDecipheriv('aes-256-gcm', key, iv);
+    decipher.setAuthTag(authTag);
+    const compressed = Buffer.concat([decipher.update(ciphertext), decipher.final()]);
+    const json = zlib.inflateRawSync(compressed).toString('utf8');
+    const parsed = JSON.parse(json) as Omit<ServerDiagnosticSession, 'token'>;
+
+    if (!parsed || typeof parsed.track !== 'string' || !Array.isArray(parsed.queueSkillIds)) {
+      return null;
+    }
+    if (Date.now() - (parsed.lastTouchedAt || 0) > SESSION_TTL_MS) {
+      return null;
+    }
+    return { ...parsed, token };
+  } catch {
+    return null;
+  }
+}
 
 function pruneSessions(): void {
   const now = Date.now();
@@ -1349,6 +1445,23 @@ function pruneSessions(): void {
     const toRemove = oldest.slice(0, SESSIONS.size - MAX_SESSIONS + 50);
     for (const s of toRemove) SESSIONS.delete(s.token);
   }
+}
+
+function resolveSession(token: string): ServerDiagnosticSession | null {
+  pruneSessions();
+  const cached = SESSIONS.get(token);
+  if (cached) return cached;
+  return unsealSessionState(token);
+}
+
+function persistAndSerializeSession(session: ServerDiagnosticSession) {
+  const prevToken = session.token;
+  if (prevToken) SESSIONS.delete(prevToken);
+  session.lastTouchedAt = Date.now();
+  const sealedToken = sealSessionState(session);
+  session.token = sealedToken;
+  SESSIONS.set(sealedToken, session);
+  return serializeStudentSessionView(session);
 }
 
 export function createDiagnosticSession(params: {
@@ -1408,11 +1521,10 @@ export function createDiagnosticSession(params: {
             ? getTermLabelAr(resolvedTerm)
             : autoPeriod.shortLabelAr;
 
-  const token = crypto.randomBytes(24).toString('base64url');
   const firstSkillId = queue[0].skillId;
   const now = Date.now();
   const session: ServerDiagnosticSession = {
-    token,
+    token: '',
     variantCode: generateVariantCode(),
     studentName: (params.studentName || '').trim().slice(0, 80) || 'تلميذ',
     track: trackMeta.track,
@@ -1431,16 +1543,13 @@ export function createDiagnosticSession(params: {
     lastTouchedAt: now,
   };
 
-  SESSIONS.set(token, session);
-  return serializeStudentSessionView(session);
+  return persistAndSerializeSession(session);
 }
 
 export function getDiagnosticSessionView(token: string) {
-  pruneSessions();
-  const session = SESSIONS.get(token);
+  const session = resolveSession(token);
   if (!session) return null;
-  session.lastTouchedAt = Date.now();
-  return serializeStudentSessionView(session);
+  return persistAndSerializeSession(session);
 }
 
 export type DiagnosticActionPayload =
@@ -1460,20 +1569,19 @@ export type DiagnosticActionPayload =
   | { action: 'finish_early' };
 
 export function applyDiagnosticSessionAction(token: string, payload: DiagnosticActionPayload) {
-  pruneSessions();
-  const session = SESSIONS.get(token);
+  const session = resolveSession(token);
   if (!session) return null;
   session.lastTouchedAt = Date.now();
 
   if (session.completedAt) {
-    return serializeStudentSessionView(session);
+    return persistAndSerializeSession(session);
   }
 
   const index = loadPrivateIndex();
   const ctx = getActiveItemContext(index, session);
   if (!ctx) {
     session.completedAt = Date.now();
-    return serializeStudentSessionView(session);
+    return persistAndSerializeSession(session);
   }
 
   const { skill, linkedSteps, prompt, primaryBacktrack, backtrackSkill, primaryMisconception } = ctx;
@@ -1770,5 +1878,5 @@ export function applyDiagnosticSessionAction(token: string, payload: DiagnosticA
     }
   }
 
-  return serializeStudentSessionView(session);
+  return persistAndSerializeSession(session);
 }

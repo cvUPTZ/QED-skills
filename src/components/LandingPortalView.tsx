@@ -342,7 +342,9 @@ export const LandingPortalView: React.FC<LandingPortalViewProps> = ({
     try {
       const tok = localStorage.getItem(STUDENT_DIAG_TOKEN_KEY);
       if (tok && tok.length >= 16) {
-        void fetch(`/api/diag/sessions/${encodeURIComponent(tok)}`)
+        void fetch('/api/diag/sessions/current', {
+          headers: { 'X-Diag-Session': tok },
+        })
           .then((res) => {
             if (!active) return;
             if (res.ok) {
