@@ -96,8 +96,8 @@ export const DOMAIN_META: Record<
     fullCode: 'DOM-MEA',
     labelAr: 'المقادير والقياس',
     shortAr: 'القياس',
-    colorLight: '#146C43',
-    colorDark: '#34D399',
+    colorLight: '#7C3AED',
+    colorDark: '#C9A0F0',
   },
   DAT: {
     code: 'DAT',

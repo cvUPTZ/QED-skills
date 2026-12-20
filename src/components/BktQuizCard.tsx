@@ -94,7 +94,7 @@ export const BktQuizCard: React.FC<BktQuizCardProps> = ({
     asked === 0
       ? 'text-[#64606E] dark:text-[#94A3B8]'
       : pL >= 0.85
-        ? 'text-[#146C43] dark:text-[#34D399]'
+        ? 'text-[#7C3AED] dark:text-[#C9A0F0]'
         : pL <= 0.35
           ? 'text-[#B42318] dark:text-[#F87171]'
           : 'text-[#6C22A6] dark:text-[#C084FC]';
@@ -219,7 +219,7 @@ export const BktQuizCard: React.FC<BktQuizCardProps> = ({
           if (picked !== null) {
             if (opt.ok) {
               cls =
-                'border-[#146C43] bg-[#146C43]/12 text-[#17161B] font-bold dark:border-[#34D399] dark:text-[#F3F4F6]';
+                'border-[#7C3AED] bg-[#7C3AED]/12 text-[#17161B] font-bold dark:border-[#C9A0F0] dark:text-[#F3F4F6]';
             } else if (i === picked) {
               cls =
                 'border-[#B42318] bg-[#B42318]/12 text-[#B42318] dark:border-[#F87171] dark:text-[#F87171]';
@@ -245,7 +245,7 @@ export const BktQuizCard: React.FC<BktQuizCardProps> = ({
           <div
             className={`mt-2.5 rounded-md border px-2.5 py-2 text-[11.5px] leading-relaxed ${
               currentItem.opts[picked].ok
-                ? 'border-[#146C43]/50 bg-[#146C43]/6 text-[#146C43] dark:border-[#34D399]/50 dark:text-[#34D399]'
+                ? 'border-[#7C3AED]/50 bg-[#7C3AED]/6 text-[#7C3AED] dark:border-[#C9A0F0]/50 dark:text-[#C9A0F0]'
                 : 'border-[#B42318]/50 bg-[#B42318]/6 text-[#B42318] dark:border-[#F87171]/50 dark:text-[#F87171]'
             }`}
           >

@@ -185,10 +185,9 @@ function splitArabicSemicolonList(text: string): { lead: string; items: string[]
 }
 
 /**
- * Strips robotic/automated generator prefixes from KB-only prompts so every
- * displayed line reads like a real Algerian teacher's exam sheet.
+ * Strips robotic prefixes for model solutions (preserves full solution expressions).
  */
-function cleanHumanExamText(raw: string): string {
+function cleanHumanSolutionText(raw: string): string {
   return raw
     .replace(/^مسبار فحص سريع\s*\(دقيقة واحدة\)\s*حول:\s*/i, 'تطبيق مباشر: ')
     .replace(/^تحقق مستقل\s*\(0 تلميحات\)\s*من المعيار الأدائي لـ\s*/i, 'تأكّد أن حلك يطبّق بدقة: ')
@@ -198,11 +197,33 @@ function cleanHumanExamText(raw: string): string {
 }
 
 /**
+ * Fix 5 — Sanitizes student-facing exam prompts: strips robotic prefixes AND
+ * removes parenthetical or arrow-leaked answers such as `(=38)`, `(=ln2)`,
+ * `({-3;2})`, `(+∞)`, `(6+6+6=18)`, `(الجواب: ...)`, or `⇒ lim = 0`,
+ * while strictly preserving genuine givens like `(AL=110km, BAL=60°)`.
+ */
+export function sanitizeStudentExamPrompt(raw: string): string {
+  if (!raw) return '';
+  let out = cleanHumanSolutionText(raw);
+  // Strip parenthetical answer leaks: (=38), (= ln2), (= 3 ua), ({-3;2}), (+∞), (-∞)
+  out = out.replace(/\s*\(\s*=\s*[^)]{1,60}\)/g, '');
+  out = out.replace(/\s*\(\s*\{[^}]{1,40}\}\s*\)/g, '');
+  out = out.replace(/\s*\(\s*[+−-]∞\s*\)/g, '');
+  // Strip parenthetical solved arithmetic leaks like (6+6+6=18)
+  out = out.replace(/\s*\(\s*\d+(?:\s*[+×÷−-]\s*\d+)+\s*=\s*-?\d+(?:[.,]\d+)?\s*\)/g, '');
+  // Strip explicit Arabic answer leak annotations
+  out = out.replace(/\s*\(\s*(?:الجواب|الحل|النتيجة|الإجابة)\s*:[^)]{1,120}\)/g, '');
+  // Strip trailing arrow-leaked solutions (e.g. "⇒ lim = 0", "⇒ S = {...}", "⇒ n=4")
+  out = out.replace(/\s*[⇒→]\s*(?:lim\b|S\s*=|[a-zA-Z]\s*=\s*[-+]?\d)[^.\n؛]*/g, '');
+  return out.replace(/\s{2,}/g, ' ').replace(/\s+([.,؛،؟!:])/g, '$1').trim();
+}
+
+/**
  * Converts any raw diagnostic statement into structured lines where every
  * part, question, sub-question, and multi-item calculation gets a dedicated line.
  */
 export function parseExamStatement(raw: string): ExamStatementLine[] {
-  const cleanedRaw = cleanHumanExamText(raw || '');
+  const cleanedRaw = sanitizeStudentExamPrompt(raw || '');
   if (!cleanedRaw) return [];
 
   const result: ExamStatementLine[] = [];
@@ -362,7 +383,7 @@ export function extractExerciseStructure(raw: string): ParsedExerciseStructure {
  * (splitting on newlines, pipe separators '|', numbered markers '1)', or implication arrows '⇒').
  */
 export function parseSolutionSteps(raw: string): SolutionStepLine[] {
-  const cleanedRaw = cleanHumanExamText(raw || '');
+  const cleanedRaw = cleanHumanSolutionText(raw || '');
   if (!cleanedRaw) return [];
 
   const lines: string[] = [];

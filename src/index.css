@@ -3,40 +3,39 @@
 
 @layer base {
   :root {
-    --paper: #FAF8F3;
-    --surface: #FFFFFF;
-    --surface-muted: #F3F0E8;
-    --ink: #17161B;
-    --txt: #17161B;
-    --mut: #64606E;
-    --mute: #64606E;
-    --bd: #E2DDD2;
-    --hl: #EFEAE0;
-    --hl2: #D8D2C5;
-    --accent: #6C22A6;
-    --red: #B42318;
-    --green: #146C43;
-    --qed-ok: #146C43;
-    --gold: #A16207;
+    --paper: #F3F0E8;
+    --surface: #FFFDF8;
+    --surface-muted: #FAF9F5;
+    --ink: #0A0E1A;
+    --txt: #0A0E1A;
+    --mut: #3B4256;
+    --mute: #3B4256;
+    --bd: #DED9CE;
+    --hl: #ECE8DE;
+    --hl2: #D4CEC2;
+    --accent: #9B27E0;
+    --red: #E5484D;
+    --qed-ok: #7C3AED;
+    --gold: #B45309;
 
-    /* Standardized QED Brand Design System v2.0 Tokens */
-    --qed-canvas: #FAF8F3;
-    --qed-surface: #FFFFFF;
-    --qed-surface-muted: #F3F0E8;
-    --qed-ink: #17161B;
-    --qed-ink-muted: #64606E;
-    --qed-border: #E2DDD2;
-    --qed-accent: #6C22A6;
-    --qed-accent-strong: #531882;
-    --qed-verb-calc: #1B8A8F;
-    --qed-verb-write: #9A6B0A;
-    --qed-success: #146C43;
-    --qed-warning: #A16207;
-    --qed-danger: #B42318;
-    --qed-info: #1D4ED8;
+    /* Standardized QED Brand Design System v2.0 Tokens (Strictly Zero Green) */
+    --qed-canvas: #F3F0E8;
+    --qed-surface: #FFFDF8;
+    --qed-surface-muted: #FAF9F5;
+    --qed-ink: #0A0E1A;
+    --qed-ink-muted: #3B4256;
+    --qed-border: #DED9CE;
+    --qed-accent: #9B27E0;
+    --qed-accent-strong: #7E1CB8;
+    --qed-verb-calc: #4F46E5;
+    --qed-verb-write: #B45309;
+    --qed-success: #7C3AED;
+    --qed-warning: #B45309;
+    --qed-danger: #E5484D;
+    --qed-info: #4F46E5;
     --qed-radius-sm: 4px;
     --qed-radius-md: 6px;
-    --qed-radius-lg: 8px;
+    --qed-radius-lg: 12px;
     --qed-dur-fast: 120ms;
     --qed-dur-base: 180ms;
     --qed-dur-slow: 260ms;
@@ -45,40 +44,39 @@
 
   .dark {
     --paper: #0A0E1A;
-    --surface: #111624;
-    --surface-muted: #171D2E;
-    --ink: #E6E9F0;
+    --surface: #11172A;
+    --surface-muted: #172038;
+    --ink: #F3F4F6;
     --txt: #F3F4F6;
-    --mut: #94A3B8;
-    --mute: #94A3B8;
-    --bd: #242C40;
-    --hl: #1A2133;
-    --hl2: #2D374E;
-    --accent: #B779FF;
-    --red: #F87171;
-    --green: #34D399;
-    --qed-ok: #34D399;
-    --gold: #FBBF24;
+    --mut: #9BA5BE;
+    --mute: #9BA5BE;
+    --bd: #2A3150;
+    --hl: #1A223B;
+    --hl2: #313B5E;
+    --accent: #C9A0F0;
+    --red: #FF8A80;
+    --qed-ok: #C9A0F0;
+    --gold: #F5B942;
 
-    /* Standardized QED Brand Design System v2.0 Dark Tokens */
+    /* Standardized QED Brand Design System v2.0 Dark Tokens (Strictly Zero Green) */
     --qed-canvas: #0A0E1A;
-    --qed-surface: #111624;
-    --qed-surface-muted: #171D2E;
+    --qed-surface: #11172A;
+    --qed-surface-muted: #172038;
     --qed-ink: #F3F4F6;
-    --qed-ink-muted: #94A3B8;
-    --qed-border: #242C40;
-    --qed-accent: #B779FF;
-    --qed-accent-strong: #CDA0FF;
-    --qed-verb-calc: #38BDF8;
-    --qed-verb-write: #FBBF24;
-    --qed-success: #34D399;
-    --qed-warning: #FBBF24;
-    --qed-danger: #F87171;
-    --qed-info: #60A5FA;
+    --qed-ink-muted: #9BA5BE;
+    --qed-border: #2A3150;
+    --qed-accent: #C9A0F0;
+    --qed-accent-strong: #D9BAFA;
+    --qed-verb-calc: #93C5FD;
+    --qed-verb-write: #F5B942;
+    --qed-success: #C9A0F0;
+    --qed-warning: #F5B942;
+    --qed-danger: #FF8A80;
+    --qed-info: #93C5FD;
   }
 
   html {
-    font-family: 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
+    font-family: 'Tajawal', 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
     scroll-behavior: smooth;
   }
 
@@ -98,8 +96,33 @@
 }
 
 .font-mono-math {
-  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  font-family: 'JetBrains Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
   font-variant-numeric: tabular-nums;
+}
+
+.qv2-brand-monogram {
+  font-family: 'JetBrains Mono', 'IBM Plex Mono', monospace;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.qv2-brand-letters {
+  letter-spacing: 0.22em;
+  color: var(--ink, #0A0E1A);
+  transition: color 120ms ease;
+}
+
+.qv2-brand-stamp {
+  display: inline-block;
+  width: 0.72em;
+  height: 0.72em;
+  border-radius: 3px;
+  background: #E5484D;
+  flex-shrink: 0;
+}
+
+.dark .qv2-brand-stamp {
+  background: #FF8A80;
 }
 
 .font-calligraphy {

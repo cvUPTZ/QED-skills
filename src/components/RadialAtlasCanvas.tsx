@@ -438,7 +438,7 @@ export const RadialAtlasCanvas: React.FC<RadialAtlasCanvasProps> = ({
               markerHeight="6"
               orient="auto"
             >
-              <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#146C43" />
+              <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7C3AED" />
             </marker>
             {/* Exercise-Trace Mode Arrowheads (Red gap / Ochre prereq / Blue step flow) */}
             <marker
@@ -637,7 +637,7 @@ export const RadialAtlasCanvas: React.FC<RadialAtlasCanvasProps> = ({
 
                 let strokeColor: string | undefined;
                 if (isPathwayEdge || isDirectUp || isDeepUp) strokeColor = '#6C22A6';
-                else if (isDirectDown || isDeepDown) strokeColor = '#146C43';
+                else if (isDirectDown || isDeepDown) strokeColor = '#7C3AED';
                 else if (isHighlightedChain) strokeColor = '#B96B1E';
 
                 const strokeWidth = isPathwayEdge
@@ -818,7 +818,7 @@ export const RadialAtlasCanvas: React.FC<RadialAtlasCanvasProps> = ({
                           isSelected || isDirectUpNode || isInPathway
                             ? '#6C22A6'
                             : isDirectDownNode
-                              ? '#146C43'
+                              ? '#7C3AED'
                               : '#17161B'
                         }
                         strokeWidth={isSelected ? 2.2 : 1.5}
@@ -907,7 +907,7 @@ export const RadialAtlasCanvas: React.FC<RadialAtlasCanvasProps> = ({
                           width="12"
                           height="12"
                           rx="2"
-                          fill="#146C43"
+                          fill="#7C3AED"
                           stroke="#FFFFFF"
                           strokeWidth="1.1"
                         />

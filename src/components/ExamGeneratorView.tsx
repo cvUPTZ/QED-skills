@@ -410,7 +410,7 @@ export const ExamGeneratorView: React.FC<ExamGeneratorViewProps> = ({
             <div className="flex flex-wrap items-center gap-3 text-xs text-[#64606E] dark:text-[#94A3B8]">
               <span>
                 مجموع النقاط:{' '}
-                <strong className="font-mono-math text-[#146C43] dark:text-[#34D399]">
+                <strong className="font-mono-math text-[#7C3AED] dark:text-[#C9A0F0]">
                   {result.exam.audit.pointSum}/{result.exam.audit.targetPoints} ✓
                 </strong>
               </span>
@@ -436,7 +436,7 @@ export const ExamGeneratorView: React.FC<ExamGeneratorViewProps> = ({
           </div>
 
           {masteryNotice && (
-            <p className="no-print mb-3 text-xs font-semibold text-[#146C43] dark:text-[#34D399]">
+            <p className="no-print mb-3 text-xs font-semibold text-[#7C3AED] dark:text-[#C9A0F0]">
               {masteryNotice}
             </p>
           )}
@@ -527,7 +527,7 @@ export const ExamGeneratorView: React.FC<ExamGeneratorViewProps> = ({
                   {sheetView === 'teacher' && (
                     <div className="mt-3 space-y-1.5 border-t border-dashed border-[#CFC9BC] pt-2.5 text-xs leading-relaxed text-[#222222]">
                       <div>
-                        <strong className="text-[#146C43]">الإجابة النموذجية: </strong>
+                        <strong className="text-[#7C3AED]">الإجابة النموذجية: </strong>
                         <MathText text={ex.expected} />
                       </div>
                       <div>

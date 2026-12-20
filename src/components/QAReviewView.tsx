@@ -29,7 +29,7 @@ const DEFAULT_CHECKLIST: QAChecklist = {
 };
 
 function stateDotColor(state: QAState): string {
-  if (state === 'published' || state === 'approved') return '#146C43';
+  if (state === 'published' || state === 'approved') return '#7C3AED';
   if (state === 'rejected' || state === 'retired') return '#B42318';
   if (state === 'draft') return '#A16207';
   return '#6C22A6';
@@ -188,7 +188,7 @@ export const QAReviewView: React.FC<QAReviewViewProps> = ({
           قيد التدقيق: <strong className="font-mono-math text-[#6C22A6] dark:text-[#C084FC]">{counts.inReview}</strong>
         </span>
         <span>
-          منشور للتلاميذ: <strong className="font-mono-math text-[#146C43] dark:text-[#34D399]">{counts.published}</strong>
+          منشور للتلاميذ: <strong className="font-mono-math text-[#7C3AED] dark:text-[#C9A0F0]">{counts.published}</strong>
         </span>
         <span>
           مرفوض: <strong className="font-mono-math text-[#B42318] dark:text-[#F87171]">{counts.rejected}</strong>
@@ -299,7 +299,7 @@ export const QAReviewView: React.FC<QAReviewViewProps> = ({
                     {activeItem.sympy_verified && (
                       <>
                         <span>·</span>
-                        <span className="font-semibold text-[#146C43] dark:text-[#34D399]">
+                        <span className="font-semibold text-[#7C3AED] dark:text-[#C9A0F0]">
                           مُتحقَّق رمزياً ✓
                         </span>
                       </>
@@ -480,7 +480,7 @@ export const QAReviewView: React.FC<QAReviewViewProps> = ({
                 <p
                   className={`text-xs font-semibold ${
                     feedback.type === 'ok'
-                      ? 'text-[#146C43] dark:text-[#34D399]'
+                      ? 'text-[#7C3AED] dark:text-[#C9A0F0]'
                       : 'text-[#B42318] dark:text-[#F87171]'
                   }`}
                 >
@@ -493,7 +493,7 @@ export const QAReviewView: React.FC<QAReviewViewProps> = ({
                 <button
                   type="button"
                   onClick={() => handleTransition('published')}
-                  className="inline-flex h-9 items-center gap-1.5 rounded-md bg-[#146C43] px-4 text-xs font-semibold text-white hover:bg-[#0F5534]"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-md bg-[#7C3AED] px-4 text-xs font-semibold text-white hover:bg-[#0F5534]"
                 >
                   <ShieldCheck className="h-4 w-4" />
                   <span>اعتماد ونشر للتلاميذ</span>

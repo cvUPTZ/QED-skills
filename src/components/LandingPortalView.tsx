@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, Check, Contrast, Copy } from 'lucide-react';
-import { QEDSymbolSvg } from './QEDBrandMark';
+import { QEDMonogramV2 } from './QEDBrandMark';
 import { MathExpr } from './MathText';
 import { keypadLevelForTrack, MathAnswerInput } from './MathAnswerInput';
 import { STUDENT_DIAG_TOKEN_KEY } from './StudentDiagnosticPortal';
@@ -101,26 +101,26 @@ function getFallbackAlgiersPeriod(): LandingPeriodCopy {
 
 const CSS = `
 .ql{
-  --bg:#FDFCF9;
-  --band:#F3F5F2;
-  --surface:#FFFFFF;
-  --ink:#141C1A;
-  --muted:#4D5D57;
-  --rule:#D9E0DC;
-  --rule-strong:#B6C2BC;
-  --brand:#0B5D4B;
-  --brand-hover:#084739;
-  --brand-tint:#EAF3F0;
-  --ochre:#B97409;
-  --carmine:#B83227;
-  --cobalt:#164E9F;
+  --bg:#F3F0E8;
+  --band:#ECE8DE;
+  --surface:#FFFDF8;
+  --ink:#0A0E1A;
+  --muted:#3B4256;
+  --rule:#DED9CE;
+  --rule-strong:#C9C3B6;
+  --brand:#9B27E0;
+  --brand-hover:#7E1CB8;
+  --brand-tint:#F6EDFC;
+  --ochre:#B45309;
+  --carmine:#E5484D;
+  --cobalt:#4F46E5;
   /* Shared tokens for embedded MathAnswerInput */
   --paper:var(--bg);
   --sheet:var(--surface);
   --border:var(--rule);
   --blue:var(--cobalt);
   --teal:var(--brand);
-  --teal-ink:#FDFCF9;
+  --teal-ink:#FFFDF8;
   --red:var(--carmine);
   background:var(--bg);
   color:var(--ink);
@@ -130,25 +130,25 @@ const CSS = `
   line-height:1.75;
 }
 .ql[data-theme=dark]{
-  --bg:#0D1316;
-  --band:#131C20;
-  --surface:#172227;
-  --ink:#EEF2F0;
-  --muted:#9AA9A3;
-  --rule:#25333A;
-  --rule-strong:#3A4D56;
-  --brand:#2EC4A6;
-  --brand-hover:#22A98E;
-  --brand-tint:#142A27;
-  --ochre:#F0B429;
-  --carmine:#F27166;
-  --cobalt:#6EA8FE;
+  --bg:#0A0E1A;
+  --band:#172038;
+  --surface:#11172A;
+  --ink:#F3F4F6;
+  --muted:#9BA5BE;
+  --rule:#2A3150;
+  --rule-strong:#394469;
+  --brand:#C9A0F0;
+  --brand-hover:#B47EE8;
+  --brand-tint:rgba(201,160,240,0.15);
+  --ochre:#F5B942;
+  --carmine:#FF8A80;
+  --cobalt:#93C5FD;
   --paper:var(--bg);
   --sheet:var(--surface);
   --border:var(--rule);
   --blue:var(--cobalt);
   --teal:var(--brand);
-  --teal-ink:#081613;
+  --teal-ink:#0A0E1A;
   --red:var(--carmine);
 }
 .ql *{box-sizing:border-box}
@@ -467,8 +467,7 @@ export const LandingPortalView: React.FC<LandingPortalViewProps> = ({
       <header className="ql-bar">
         <div className="ql-wrap ql-bar-in">
           <a href="#top" className="ql-brand">
-            <QEDSymbolSvg size={28} tone="emerald-tile" className="shrink-0" />
-            <span>QED للرياضيات</span>
+            <QEDMonogramV2 size={17} />
           </a>
 
           <nav aria-label="أقسام الصفحة" className="ql-nav">
@@ -679,8 +678,8 @@ export const LandingPortalView: React.FC<LandingPortalViewProps> = ({
                 fontSize: 14.5,
               }}
             >
-              <QEDSymbolSvg size={22} tone="emerald-tile" className="shrink-0" />
-              <span>QED للرياضيات · من الأولى ابتدائي إلى البكالوريا</span>
+              <QEDMonogramV2 size={14} />
+              <span>للرياضيات · من الأولى ابتدائي إلى البكالوريا</span>
             </div>
 
             <div className="ql-foot-actions">

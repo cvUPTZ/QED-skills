@@ -1,33 +1,36 @@
 /* =========================================================================
-   QED Editorial Exam-Sheet Split-Pane Stylesheet
-   Unified with LandingPortalView & EducatorStudioShell:
-   Warm Paper #FDFCF9 · Crisp Sheet #FFFFFF · Subtle Band #F3F5F2
-   Deep Ink #141C1A · Slate #4D5D57 · Hairline #D9E0DC / #B6C2BC
-   Algerian Emerald #0B5D4B (Dark #2EC4A6) · Carmine #B83227 · Ochre #B97409
-   Sharp 3px Editorial Radii · Zero AI Slop · Zero Nested Bubble Cards
+   QED Design System v2.0 — Editorial Exam-Sheet Split-Pane Stylesheet
+   Page Canvas: Warm Cream #F3F0E8 (Dark: #0A0E1A)
+   Question Anchor Card: #FFFDF8 (Dark: #11172A)
+   Answer Desk Surface: #FAF9F5 (Dark: #11172A)
+   Text: Ink #0A0E1A · Slate #3B4256 · Hairline #DED9CE (Dark: #2A3150)
+   Primary Accent / CTA / Focus Ring: QED Violet #9B27E0 (Dark: #C9A0F0)
+   Errors / Traps / ∎ Stamp: Stamp Red #E5484D (Dark: #FF8A80)
+   Strictly Zero Green · Crisp Editorial Geometry · Zero AI Slop
    ========================================================================= */
 
 .qv2 {
-  --paper: #FDFCF9;
-  --sheet: #FFFFFF;
-  --band: #F3F5F2;
-  --ink: #141C1A;
-  --muted: #4D5D57;
-  --border: #D9E0DC;
-  --border-strong: #B6C2BC;
-  --brand: #0B5D4B;
-  --brand-hover: #084739;
-  --brand-soft: #EAF3F0;
-  --brand-ink: #FDFCF9;
-  --teal: #0B5D4B;
-  --teal-ink: #FDFCF9;
-  --teal-soft: #EAF3F0;
-  --red: #B83227;
-  --red-soft: #FCF1F0;
-  --amber: #B97409;
-  --amber-soft: #FDF7EB;
-  --blue: #164E9F;
-  --rule: rgba(20, 28, 26, 0.14);
+  --paper: #F3F0E8;
+  --sheet: #FFFDF8;
+  --desk: #FAF9F5;
+  --band: #ECE8DE;
+  --ink: #0A0E1A;
+  --muted: #3B4256;
+  --border: #DED9CE;
+  --border-strong: #C9C3B6;
+  --brand: #9B27E0;
+  --brand-hover: #7E1CB8;
+  --brand-soft: #F6EDFC;
+  --brand-ink: #FFFDF8;
+  --teal: #9B27E0;
+  --teal-ink: #FFFDF8;
+  --teal-soft: #F6EDFC;
+  --red: #E5484D;
+  --red-soft: #FDF2F2;
+  --amber: #B45309;
+  --amber-soft: #FEF7EC;
+  --blue: #4F46E5;
+  --rule: rgba(10, 14, 26, 0.14);
 
   background: var(--paper);
   color: var(--ink);
@@ -41,26 +44,27 @@
 }
 
 .dark .qv2 {
-  --paper: #0D1316;
-  --sheet: #141D22;
-  --band: #10181C;
-  --ink: #EEF2F0;
-  --muted: #9AA9A3;
-  --border: #25333A;
-  --border-strong: #3A4D56;
-  --brand: #2EC4A6;
-  --brand-hover: #22A98E;
-  --brand-soft: #142A27;
-  --brand-ink: #081613;
-  --teal: #2EC4A6;
-  --teal-ink: #081613;
-  --teal-soft: #142A27;
-  --red: #F27166;
-  --red-soft: #2B1615;
-  --amber: #F0B429;
-  --amber-soft: #29200E;
-  --blue: #6EA8FE;
-  --rule: rgba(238, 242, 240, 0.14);
+  --paper: #0A0E1A;
+  --sheet: #11172A;
+  --desk: #11172A;
+  --band: #172038;
+  --ink: #F3F4F6;
+  --muted: #9BA5BE;
+  --border: #2A3150;
+  --border-strong: #394469;
+  --brand: #C9A0F0;
+  --brand-hover: #B47EE8;
+  --brand-soft: rgba(201, 160, 240, 0.15);
+  --brand-ink: #0A0E1A;
+  --teal: #C9A0F0;
+  --teal-ink: #0A0E1A;
+  --teal-soft: rgba(201, 160, 240, 0.15);
+  --red: #FF8A80;
+  --red-soft: rgba(255, 138, 128, 0.14);
+  --amber: #F5B942;
+  --amber-soft: rgba(245, 185, 66, 0.12);
+  --blue: #93C5FD;
+  --rule: rgba(243, 244, 246, 0.14);
 }
 
 .qv2 *,
@@ -134,16 +138,38 @@
 .qv2-brand-btn {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
-  font-family: 'Alexandria', sans-serif;
-  font-size: 15.5px;
-  font-weight: 700;
+  gap: 8px;
   color: var(--ink);
   white-space: nowrap;
 }
 
-.qv2-brand-btn:hover {
+.qv2-brand-btn:hover .qv2-brand-letters {
   color: var(--brand);
+}
+
+.qv2-brand-monogram {
+  font-family: 'JetBrains Mono', 'IBM Plex Mono', monospace;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.qv2-brand-letters {
+  letter-spacing: 0.22em;
+  color: var(--ink);
+  transition: color 120ms ease;
+}
+
+.qv2-brand-stamp {
+  display: inline-block;
+  width: 0.72em;
+  height: 0.72em;
+  border-radius: 3px;
+  background: #E5484D;
+  flex-shrink: 0;
+}
+
+.dark .qv2-brand-stamp {
+  background: #FF8A80;
 }
 
 .qv2-vrule {
@@ -278,9 +304,9 @@
   gap: 20px;
 }
 
-/* Left Pane (RTL End): Warm Paper Answer Desk */
+/* Left Pane (RTL End): QED v2.0 Answer Desk Surface (#FAF9F5 / Dark #11172A) */
 .qv2-desk-pane {
-  background: var(--paper);
+  background: var(--desk);
   height: 100%;
   display: flex;
   flex-direction: column;
@@ -335,6 +361,20 @@
   font-weight: 700;
   line-height: 1.45;
   color: var(--ink);
+}
+
+.qv2-kb-draft-badge {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 8px;
+  padding: 2px 10px;
+  border-radius: 3px;
+  border: 1px solid var(--border-strong);
+  background: var(--band);
+  color: var(--muted);
+  font-family: 'Alexandria', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
 }
 
 .qv2-phase-note {
@@ -544,12 +584,16 @@
   font-size: 15px;
 }
 
+.qv2-math-input:placeholder-shown {
+  text-align: start;
+}
+
 .qv2-math-input:focus,
 .qv2-text-input:focus,
 .qv2-select:focus {
   outline: none;
   border-color: var(--brand);
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--brand) 18%, transparent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--brand) 22%, transparent);
 }
 
 /* Stacked Fraction */
@@ -657,24 +701,35 @@
   color: var(--brand);
 }
 
-/* Compact Tactile Symbol Strip (Crisp Keycaps) */
+/* Single Balanced Contextual Symbol Row (Never Wraps Orphaned Keys onto Line 2) */
 .qv2-sym-bar {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
   padding-top: 2px;
+  overflow-x: auto;
+  scrollbar-width: thin;
 }
 
 .qv2-sym-keys {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   gap: 6px;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.qv2-sym-keys::-webkit-scrollbar {
+  display: none;
 }
 
 .qv2-sym-key {
+  flex: 0 0 auto;
   min-width: 38px;
   height: 36px;
   padding: 0 10px;
@@ -686,6 +741,7 @@
   font-size: 16.5px;
   font-weight: 600;
   box-shadow: 0 1px 0 var(--border);
+  white-space: nowrap;
   transition: border-color 110ms ease, background-color 110ms ease, color 110ms ease;
 }
 
@@ -807,6 +863,24 @@
   border-bottom: 1px solid var(--border);
 }
 
+/* Single-row non-wrapping 3-tab Silent Draft Header (Mobile + Desktop) */
+.qv2-draft-tabs-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  width: 100%;
+  border-bottom: 1px solid var(--border);
+}
+
+.qv2-draft-tabs-3 .qv2-seg-tab {
+  justify-content: center;
+  white-space: nowrap;
+  padding: 0 4px 6px;
+  font-size: 12.5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 .qv2-seg-tab {
   display: inline-flex;
   align-items: center;
@@ -819,6 +893,7 @@
   font-size: 13px;
   font-weight: 600;
   color: var(--muted);
+  white-space: nowrap;
 }
 
 .qv2-seg-tab:hover {
@@ -828,6 +903,91 @@
 .qv2-seg-tab.active {
   color: var(--brand);
   border-bottom-color: var(--brand);
+}
+
+/* ==================== STRUCTURED 3-STAGE PROOF CARD ==================== */
+.qv2-proof-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.qv2-proof-head {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.qv2-proof-head strong {
+  font-family: 'Alexandria', sans-serif;
+  font-size: 14.5px;
+  color: var(--ink);
+}
+
+.qv2-proof-head span {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.qv2-proof-stages {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.qv2-proof-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 14px;
+  border-radius: 3px;
+  border: 1px solid var(--border);
+  border-inline-start: 3px solid var(--brand);
+  background: var(--sheet);
+}
+
+.qv2-proof-stage-lbl {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Alexandria', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.qv2-proof-step-num {
+  width: 22px;
+  height: 22px;
+  border-radius: 3px;
+  background: var(--brand-soft);
+  color: var(--brand);
+  border: 1px solid color-mix(in srgb, var(--brand) 35%, transparent);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.qv2-proof-paper {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 3px;
+  border: 1px dashed var(--border-strong);
+  background: var(--sheet);
+}
+
+.qv2-proof-paper-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
 }
 
 .qv2-textarea {
@@ -2011,12 +2171,14 @@
     display: none;
   }
 
+  .qv2-split.mobile-peek-on .qv2-mobile-peek,
   .qv2-split.mobile-focused .qv2-mobile-peek {
     display: flex;
     position: sticky;
     top: 52px;
     z-index: 30;
-    height: 58px;
+    min-height: 58px;
+    max-height: 64px;
     padding: 0 12px;
     background: var(--sheet);
     border-bottom: 1px solid var(--border);
@@ -2073,6 +2235,32 @@
   }
 }
 
+/* Primary 1AP–2AP Friendly Sizing (>= 48px touch targets, 18–20px readable font) */
+.qv2.qv2-primary-touch {
+  font-size: 18.5px;
+}
+
+.qv2.qv2-primary-touch .qv2-prompt-prose {
+  font-size: 20px;
+}
+
+.qv2.qv2-primary-touch .qv2-math-input,
+.qv2.qv2-primary-touch .qv2-text-input,
+.qv2.qv2-primary-touch .qv2-btn-pri,
+.qv2.qv2-primary-touch .qv2-choice-card,
+.qv2.qv2-primary-touch .qv2-choice-chip,
+.qv2.qv2-primary-touch .qv2-order-chip,
+.qv2.qv2-primary-touch .qv2-sym-choice {
+  min-height: 48px;
+  font-size: 19px;
+}
+
+.qv2.qv2-primary-touch .qv2-sym-key {
+  min-width: 48px;
+  height: 48px;
+  font-size: 19px;
+}
+
 @media (max-width: 599px) {
   .qv2-hide-xs {
     display: none !important;
@@ -2085,6 +2273,11 @@
   .qv2-top-btn {
     padding: 0 9px;
     font-size: 12px;
+  }
+
+  .qv2-draft-tabs-3 .qv2-seg-tab {
+    font-size: 11.5px;
+    gap: 4px;
   }
 }
 

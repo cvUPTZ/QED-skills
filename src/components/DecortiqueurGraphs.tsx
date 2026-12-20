@@ -208,7 +208,7 @@ const COLORS = {
   plate: '#FFFFFF',
   violet: '#6C22A6',
   crimson: '#B42318',
-  green: '#146C43',
+  green: '#7C3AED',
   amber: '#A16207',
 };
 
@@ -1414,7 +1414,7 @@ export const PointsLedgerCanvas: React.FC<{
 
       {/* Numeric breakdown strip */}
       <div className="mt-2 flex flex-wrap items-center justify-center gap-4 border-t border-[#E2DDD2] pt-3 text-xs dark:border-[#242C40]">
-        <span className="text-[#146C43] dark:text-[#4ADE80]">
+        <span className="text-[#7C3AED] dark:text-[#C9A0F0]">
           مؤمَّنة: <strong className="font-mono-math">{+summary.secured.toFixed(2)} ن</strong>
         </span>
         <span className="text-[#A16207] dark:text-[#FBBF24]">

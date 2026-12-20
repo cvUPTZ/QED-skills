@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertCircle,
   ArrowLeft,
@@ -21,7 +21,7 @@ import {
   XCircle,
 } from 'lucide-react';
 import '../styles/diagnosticV2.css';
-import { QEDSymbolSvg } from './QEDBrandMark';
+import { QEDMonogramV2 } from './QEDBrandMark';
 import { MathText, SolutionStepLines } from './MathText';
 import { EMPTY_GEO_DRAWING, GeoDrawingSnapshot, GeoGraphPad, hasGeoDrawingContent } from './GeoGraphPad';
 import { extractExerciseStructure } from '../lib/examLineFormatter';
@@ -36,6 +36,7 @@ import {
   SelectOrderBoard,
   SilentDraftPanel,
   SilentDraftState,
+  StructuredProofCard,
   TeacherSlideOverDrawer,
 } from './DiagnosticPrimitives';
 
@@ -100,6 +101,8 @@ interface SessionCurrentItem {
   useIsolatedGivens: boolean;
   altCount: number;
   altIndex: number;
+  primaryDiagnosticSource?: string;
+  isKbDraftStub?: boolean;
   feedback: { tone: 'good' | 'warn' | 'info'; message: string } | null;
   modelSolution: {
     expectedAnswerAr: string;
@@ -318,15 +321,42 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
   // Teacher Slide-Over Drawer & Manual Input Override
   const [drawerOpen, setDrawerOpen] = useState<boolean>(false);
   const [localEducatorToken, setLocalEducatorToken] = useState<string | null>(externalEducatorToken);
+  const [includeKbDrafts, setIncludeKbDrafts] = useState<boolean>(false);
   const [manualOverride, setManualOverride] = useState<ManualPrimitiveOverride>('auto');
 
-  // Mobile (< 900px) Peek Mode
+  // Mobile (< 900px) Peek Mode (triggered by scroll down OR input focus)
+  const anchorPaneRef = useRef<HTMLElement | null>(null);
   const [mobileFocused, setMobileFocused] = useState<boolean>(false);
+  const [mobileScrolledPast, setMobileScrolledPast] = useState<boolean>(false);
   const [mobilePromptModal, setMobilePromptModal] = useState<boolean>(false);
 
   useEffect(() => {
     setLocalEducatorToken(externalEducatorToken);
   }, [externalEducatorToken]);
+
+  useEffect(() => {
+    if (!session || session.screen !== 'running') {
+      setMobileScrolledPast(false);
+      return;
+    }
+    const updateScrollPeek = () => {
+      if (window.innerWidth >= 900) {
+        setMobileScrolledPast(false);
+        return;
+      }
+      const el = anchorPaneRef.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      setMobileScrolledPast(rect.bottom < 96);
+    };
+    window.addEventListener('scroll', updateScrollPeek, { passive: true });
+    window.addEventListener('resize', updateScrollPeek, { passive: true });
+    updateScrollPeek();
+    return () => {
+      window.removeEventListener('scroll', updateScrollPeek);
+      window.removeEventListener('resize', updateScrollPeek);
+    };
+  }, [session?.screen, session?.currentIndex, activeSubIdx]);
 
   const resetLocalDrafts = useCallback(() => {
     setActiveSubIdx(0);
@@ -338,6 +368,7 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
     setTransferInput('');
     setManualOverride('auto');
     setMobileFocused(false);
+    setMobileScrolledPast(false);
   }, []);
 
   const safeReadJson = async <T,>(res: Response): Promise<T | null> => {
@@ -435,9 +466,13 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
     setBusy(true);
     setErrorMsg(null);
     try {
+      const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+      if (localEducatorToken) {
+        headers.Authorization = `Bearer ${localEducatorToken}`;
+      }
       const res = await fetch('/api/diag/sessions', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers,
         body: JSON.stringify({
           studentName: studentName.trim() || 'تلميذ',
           track: selectedTrackMeta.track,
@@ -445,6 +480,7 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
           term: scope === 'term' ? selectedTerm : 'auto',
           selectedUnit: scope === 'unit' ? selectedUnit : null,
           preferExamBacked: true,
+          includeKbDrafts: Boolean(localEducatorToken && includeKbDrafts),
         }),
       });
       const data = await safeReadJson<SessionViewResponse & { error?: string }>(res);
@@ -690,10 +726,7 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
             onClick={() => onNavigateLanding?.()}
             title="العودة إلى الصفحة الرئيسية"
           >
-            <QEDSymbolSvg size={26} tone="emerald-tile" className="shrink-0" />
-            <span>
-              QED<span className="qv2-hide-xs"> للرياضيات</span>
-            </span>
+            <QEDMonogramV2 size={16} />
           </button>
 
           <span className="qv2-vrule qv2-hide-sm" aria-hidden="true" />
@@ -711,13 +744,12 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
           )}
         </div>
 
-        {/* Center: Clean Slim Progress Bar + Question Counter (No Stress Timer) */}
+        {/* Center: Clean Slim Progress Bar + Explicit Arabic Question Counter */}
         <div className="qv2-top-center">
           {session && session.screen === 'running' && currentItem ? (
             <div className="qv2-progress-center">
               <span className="qv2-q-counter">
-                <span className="qv2-hide-xs">السؤال </span>
-                {currentItem.questionNumber} / {session.totalQuestions}
+                السؤال {currentItem.questionNumber} من {session.totalQuestions}
               </span>
               <div className="qv2-prog-track" aria-hidden="true">
                 <div className="qv2-prog-fill" style={{ width: `${pct}%` }} />
@@ -1088,6 +1120,19 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
                   ))}
                 </div>
               )}
+
+              {localEducatorToken && (
+                <div style={{ marginTop: 12 }}>
+                  <label className="qv2-check-row" style={{ fontSize: 13.5 }}>
+                    <input
+                      type="checkbox"
+                      checked={includeKbDrafts}
+                      onChange={(e) => setIncludeKbDrafts(e.target.checked)}
+                    />
+                    <span>تضمين مسودات المهارات غير المكتملة للمعاينة (وضع الأستاذ)</span>
+                  </label>
+                </div>
+              )}
             </div>
 
             <div
@@ -1308,6 +1353,17 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
 
   const isPhase1 = currentItem.phase === 'phase1';
   const isDirectSvgMode = isPhase1 && effectivePrimitive === 'direct_svg';
+  const isHighCycle = /^[1-3]AS/i.test(session.track);
+  const isEarlyPrimary = /^[12]AP$/i.test(session.track);
+  const isMultiStepProblem =
+    subQuestions.length > 1 ||
+    /خطوات|برهن|أثبت|بيّن|علّل|ادرس|ناقش|احسب النهاية|جدول التغيرات/.test(activeSub.text);
+  const draftAboveAnswer =
+    (isHighCycle || isMultiStepProblem) &&
+    effectivePrimitive !== 'structured_proof' &&
+    !isEarlyPrimary;
+  const showMobilePeek = mobileFocused || mobileScrolledPast;
+
   const phaseNote = secondaryPhaseNote(currentItem.phase);
   const hasNextSub = safeSubIdx < subQuestions.length - 1;
   const activeMarkerClean = activeSub.marker ? activeSub.marker.replace(/\)$/, '') : String(safeSubIdx + 1);
@@ -1349,6 +1405,9 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
       {/* Clean Lesson Header (No Floating Pill) */}
       <div className="qv2-lesson-head">
         <h1 className="qv2-skill-title">{currentItem.lessonTitleAr}</h1>
+        {currentItem.isKbDraftStub && (
+          <div className="qv2-kb-draft-badge">مسودة مهارة — بانتظار تمرين تطبيقي</div>
+        )}
         {phaseNote && <div className={`qv2-phase-note ${phaseNote.tone}`}>{phaseNote.label}</div>}
       </div>
 
@@ -1379,7 +1438,7 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
             })}
           </div>
           <span className="qv2-subtabs-meta">
-            {completedSubCount} / {subQuestions.length}
+            {completedSubCount} من {subQuestions.length}
           </span>
         </div>
       )}
@@ -1506,19 +1565,19 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
   );
 
   return (
-    <div className="qv2">
+    <div className={`qv2 ${isEarlyPrimary ? 'qv2-primary-touch' : ''}`}>
       {renderTopBar()}
 
       <div
         className={`qv2-split ${isDirectSvgMode ? 'svg-mode' : ''} ${
           mobileFocused ? 'mobile-focused' : ''
-        }`}
+        } ${showMobilePeek ? 'mobile-peek-on' : ''}`}
       >
-        {/* Mobile (< 900px) Sticky Peek Bar */}
+        {/* Mobile (< 900px) Sticky Collapsible Peek Bar (triggered on scroll down OR input focus) */}
         <div className="qv2-mobile-peek">
           <div className="qv2-peek-text">
             {subQuestions.length > 1 ? `${activeMarkerClean}) ` : ''}
-            <MathText text={activeSub.text} inlineOnly />
+            <MathText text={activeSub.text || currentItem.lessonTitleAr} inlineOnly />
           </div>
           <button
             type="button"
@@ -1526,12 +1585,12 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
             onClick={() => setMobilePromptModal(true)}
           >
             <Eye size={14} />
-            عرض النص
+            عرض السؤال / الشكل
           </button>
         </div>
 
         {/* ==================== RIGHT PANE: WHITE EXAM SHEET ==================== */}
-        <aside className="qv2-anchor-pane" aria-label="نص السؤال">
+        <aside ref={anchorPaneRef} className="qv2-anchor-pane" aria-label="نص السؤال">
           {renderQuestionAnchorContent()}
 
           {/* In Direct-on-SVG 68%/32% mode, compact submit controls sit at the bottom of the 32% rail */}
@@ -1643,13 +1702,57 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
                 {/* ============ PHASE 1: CLEAN FLAT ANSWER DESK ============ */}
                 {isPhase1 && (
                   <>
+                    {/* Cycle-Aware Placement: High School (1AS–3AS) & multi-step problems open Silent Draft ABOVE final answer */}
+                    {draftAboveAnswer && (
+                      <SilentDraftPanel
+                        track={session.track}
+                        draft={activeDraftVal}
+                        onChange={(nextDraft) =>
+                          setSubDrafts((prev) => ({ ...prev, [activeSubId]: nextDraft }))
+                        }
+                        onInputFocus={() => setMobileFocused(true)}
+                        defaultOpenOverride={true}
+                        titleAr="مسوّدة الحل / خطوات البرهان"
+                      />
+                    )}
+
                     <div className="qv2-desk-head">
                       <h2>
-                        {subQuestions.length > 1
-                          ? `إجابة السؤال ${activeMarkerClean}`
-                          : 'إجابتك'}
+                        {effectivePrimitive === 'structured_proof'
+                          ? subQuestions.length > 1
+                            ? `خطوات البرهان — السؤال ${activeMarkerClean}`
+                            : 'خطوات البرهان والتعليل'
+                          : subQuestions.length > 1
+                            ? `الإجابة النهائية — السؤال ${activeMarkerClean}`
+                            : 'الإجابة النهائية'}
                       </h2>
                     </div>
+
+                    {effectivePrimitive === 'structured_proof' && (
+                      <StructuredProofCard
+                        config={
+                          activeClassification.proofConfig ?? {
+                            titleAr: 'بطاقة البرهان والتعليل المنظّم',
+                            stage1LabelAr: '1. المعطيات والشروط',
+                            stage1PlaceholderAr: 'اذكر المعطيات الأساسية والشروط اللازمة...',
+                            stage2LabelAr: '2. الخاصية / المبرهنة',
+                            stage2PlaceholderAr: 'اذكر الخاصية أو المبرهنة الموظّفة...',
+                            stage3LabelAr: '3. الاستنتاج / حالات المناقشة',
+                            stage3PlaceholderAr: 'اكتب النتيجة النهائية أو خلاصة البرهان...',
+                          }
+                        }
+                        value={activeAnswerVal}
+                        onChange={(nextVal) =>
+                          setSubAnswers((prev) => ({ ...prev, [activeSubId]: nextVal }))
+                        }
+                        draft={activeDraftVal}
+                        onDraftChange={(nextDraft) =>
+                          setSubDrafts((prev) => ({ ...prev, [activeSubId]: nextDraft }))
+                        }
+                        contextualSymbols={activeClassification.contextualSymbols}
+                        onInputFocus={() => setMobileFocused(true)}
+                      />
+                    )}
 
                     {effectivePrimitive === 'grid_table' && activeClassification.tablePreset && (
                       <GridTableComposer
@@ -1744,15 +1847,18 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
                       />
                     )}
 
-                    {/* Quiet Collapsible Silent Draft / Paper Work BELOW the Answer */}
-                    <SilentDraftPanel
-                      track={session.track}
-                      draft={activeDraftVal}
-                      onChange={(nextDraft) =>
-                        setSubDrafts((prev) => ({ ...prev, [activeSubId]: nextDraft }))
-                      }
-                      onInputFocus={() => setMobileFocused(true)}
-                    />
+                    {/* Collapsible Silent Draft BELOW the Answer (Middle / Primary; hidden by default for 1AP–2AP) */}
+                    {!draftAboveAnswer && effectivePrimitive !== 'structured_proof' && (
+                      <SilentDraftPanel
+                        track={session.track}
+                        draft={activeDraftVal}
+                        onChange={(nextDraft) =>
+                          setSubDrafts((prev) => ({ ...prev, [activeSubId]: nextDraft }))
+                        }
+                        onInputFocus={() => setMobileFocused(true)}
+                        defaultOpenOverride={false}
+                      />
+                    )}
                   </>
                 )}
 
@@ -1988,8 +2094,11 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
                           onClick={() => void dispatchAction({ action: 'reveal_hint' })}
                         >
                           <HelpCircle size={16} />
-                          اعرض التلميح التالي ({currentItem.remediation.revealedCount + 1}/
-                          {currentItem.remediation.totalHints})
+                          اعرض التلميح التالي{' '}
+                          <span dir="ltr" className="inline-block">
+                            ({currentItem.remediation.revealedCount + 1}/
+                            {currentItem.remediation.totalHints})
+                          </span>
                         </button>
                       )}
                       <button

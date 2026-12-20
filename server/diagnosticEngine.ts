@@ -664,6 +664,72 @@ function pickAntiCollisionStepOffset(
 }
 
 /**
+ * Fix 2 — Concrete Student Readiness Filter.
+ * Tracks that currently have 0 own `real_exam_sympy` skills fall back to their
+ * sibling track's concrete solvable exercises for student sessions, while Educator
+ * preview (`includeKbDrafts: true`) still exposes their KB draft stubs.
+ */
+const CONCRETE_SIBLING_TRACK_FALLBACK: Record<string, string> = {
+  '1AS-L': '1AS-ST',
+  '2AS-GE': '2AS-SCI',
+  '2AS-LP': '2AS-SCI',
+  '2AS-MT': '2AS-SCI',
+};
+
+const GENERIC_KB_STUB_RE = /^(?:تطبيق\s+مباشر\s*:|مسبار\s+فحص\s+سريع|تحقق\s+مستقل)/i;
+
+export function isConcreteSolvableItem(
+  skill: DiagnosticMasterSkill,
+  linkedSteps: RealExamDiagnosticStep[]
+): boolean {
+  if (skill.primaryDiagnosticSource === 'real_exam_sympy') return true;
+  if (linkedSteps.some((st) => Boolean(st.statementAr?.trim()))) return true;
+
+  const stmt = (skill.phase1InitialDiagnostic?.statementAr || '').trim();
+  if (!stmt) return false;
+  if (GENERIC_KB_STUB_RE.test(stmt)) return false;
+
+  // Must contain actual mathematical givens (numbers, equations, functions, or figures)
+  const hasMathGivens = /\d|[=+\-−×÷<>≤≥]|[a-zA-Z]\s*\(\s*x\s*\)|\[[A-Z]{2}\]/.test(stmt);
+  return hasMathGivens && stmt.length >= 24;
+}
+
+/**
+ * Fix 5 — Strips leaked parenthetical or arrow-appended answers from student-facing prompts
+ * (e.g. `(=38)`, `(=ln2)`, `({-3;2})`, `(+∞)`, `(6+6+6=18)`, `⇒ lim = 0`) while preserving
+ * genuine givens like `(AL=110km, BAL=60°)`.
+ */
+export function sanitizeStudentPrompt(raw: string): string {
+  if (!raw) return '';
+  let out = raw;
+  out = out.replace(/\s*\(\s*=\s*[^)]{1,60}\)/g, '');
+  out = out.replace(/\s*\(\s*\{[^}]{1,40}\}\s*\)/g, '');
+  out = out.replace(/\s*\(\s*[+−-]∞\s*\)/g, '');
+  out = out.replace(/\s*\(\s*\d+(?:\s*[+×÷−-]\s*\d+)+\s*=\s*-?\d+(?:[.,]\d+)?\s*\)/g, '');
+  out = out.replace(/\s*\(\s*(?:الجواب|الحل|النتيجة|الإجابة)\s*:[^)]{1,120}\)/g, '');
+  out = out.replace(/\s*[⇒→]\s*(?:lim\b|S\s*=|[a-zA-Z]\s*=\s*[-+]?\d)[^.\n؛]*/g, '');
+  return out.replace(/\s{2,}/g, ' ').replace(/\s+([.,؛،؟!:])/g, '$1').trim();
+}
+
+function getConcreteSkillsForTrack(index: DiagnosticIndex, trackId: string): DiagnosticMasterSkill[] {
+  const own = index.skillsByTrack.get(trackId) ?? [];
+  const ownConcrete = own.filter((sk) =>
+    isConcreteSolvableItem(sk, getLinkedStepsForSkill(index, sk))
+  );
+  if (ownConcrete.length > 0) return ownConcrete;
+
+  const fallbackTrack = CONCRETE_SIBLING_TRACK_FALLBACK[trackId];
+  if (fallbackTrack) {
+    const sibling = index.skillsByTrack.get(fallbackTrack) ?? [];
+    const siblingConcrete = sibling.filter((sk) =>
+      isConcreteSolvableItem(sk, getLinkedStepsForSkill(index, sk))
+    );
+    if (siblingConcrete.length > 0) return siblingConcrete;
+  }
+  return ownConcrete;
+}
+
+/**
  * Public-safe catalog metadata for the Student Diagnostic Setup screen.
  * Contains ONLY level/track names, unit numbers, and current academic period.
  */
@@ -674,21 +740,24 @@ export function getPublicDiagnosticCatalog() {
   return {
     currentPeriod,
     tracks: index.dataset.tracks.map((t) => {
-      const skills = index.skillsByTrack.get(t.track) ?? [];
-      const termUnits = getUnitsForTerm(t.track, t.units, currentPeriod.term);
-      const termSkillCount = skills.filter((s) => termUnits.includes(s.unit)).length;
-      const effectiveTermCount = Math.min(7, Math.max(termSkillCount, Math.min(4, t.skillCount)));
+      const concreteSkills = getConcreteSkillsForTrack(index, t.track);
+      const effectivePool = concreteSkills.length > 0 ? concreteSkills : index.skillsByTrack.get(t.track) ?? [];
+      const effectiveUnits = Array.from(new Set(effectivePool.map((s) => s.unit))).sort((a, b) => a - b);
+      const termUnits = getUnitsForTerm(t.track, effectiveUnits.length ? effectiveUnits : t.units, currentPeriod.term);
+      const termSkillCount = effectivePool.filter((s) => termUnits.includes(s.unit)).length;
+      const effectiveTermCount = Math.min(7, Math.max(termSkillCount, Math.min(4, effectivePool.length)));
       return {
         track: t.track,
         grade: t.grade,
         cycle: t.cycle,
         cycleAr: t.cycleAr,
         streamAr: t.streamAr,
-        units: t.units,
+        units: effectiveUnits.length ? effectiveUnits : t.units,
         termUnits,
         termCount: effectiveTermCount,
-        quickCount: Math.min(8, t.skillCount),
-        fullCount: t.skillCount,
+        quickCount: Math.min(8, effectivePool.length),
+        fullCount: effectivePool.length,
+        concreteCount: concreteSkills.length,
       };
     }),
   };
@@ -700,23 +769,27 @@ function buildDiversePrivateQueue(
   scope: DiagnosticScopeMode,
   resolvedTerm: AcademicTermCode,
   selectedUnit: number | null,
-  preferExamBacked: boolean
+  preferExamBacked: boolean,
+  includeKbDrafts = false
 ): {
   queue: DiagnosticMasterSkill[];
   initialStepOffsetBySkill: Record<string, number>;
 } {
-  const all = index.skillsByTrack.get(trackId) ?? [];
+  const rawTrackSkills = index.skillsByTrack.get(trackId) ?? [];
+  const all = includeKbDrafts
+    ? rawTrackSkills
+    : getConcreteSkillsForTrack(index, trackId);
   if (all.length === 0) return { queue: [], initialStepOffsetBySkill: {} };
 
-  const trackMeta = index.trackById.get(trackId);
-  const allUnits = trackMeta?.units ?? Array.from(new Set(all.map((s) => s.unit))).sort((a, b) => a - b);
-  const bucketKey = `${trackId}::${scope === 'unit' ? `U${selectedUnit}` : resolvedTerm}`;
+  const allUnits = Array.from(new Set(all.map((s) => s.unit))).sort((a, b) => a - b);
+  const bucketKey = `${trackId}::${scope === 'unit' ? `U${selectedUnit}` : resolvedTerm}${includeKbDrafts ? '::edu' : ''}`;
   const { skillExposure, stepExposure, lastFirstSkillId } = getRecentExposureMaps(bucketKey);
 
   // Determine eligible skill pool
   let eligible: DiagnosticMasterSkill[];
   if (scope === 'unit' && selectedUnit !== null) {
     eligible = all.filter((s) => s.unit === selectedUnit);
+    if (eligible.length === 0) eligible = [...all];
   } else if (scope === 'term' && resolvedTerm !== 'all') {
     const termUnits = getUnitsForTerm(trackId, allUnits, resolvedTerm);
     eligible = all.filter((s) => termUnits.includes(s.unit));
@@ -1269,12 +1342,15 @@ export function serializeStudentSessionView(session: ServerDiagnosticSession) {
       domainAr: skill.domainAr,
       phase,
       sourceLabelAr: prompt.sourceLabelAr,
+      primaryDiagnosticSource: skill.primaryDiagnosticSource,
+      isKbDraftStub: !isConcreteSolvableItem(skill, linkedSteps),
       points: prompt.points,
       titleAr: prompt.titleAr,
-      statementAr:
+      statementAr: sanitizeStudentPrompt(
         rt.useIsolatedGivens && prompt.isolatedEntryGivensAr
           ? prompt.isolatedEntryGivensAr
-          : prompt.statementAr,
+          : prompt.statementAr
+      ),
       hasFigure: prompt.hasFigure,
       actionVerbAr: prompt.actionVerbAr,
       cascadeRisk: prompt.cascadeRisk && Boolean(prompt.isolatedEntryGivensAr),
@@ -1295,7 +1371,7 @@ export function serializeStudentSessionView(session: ServerDiagnosticSession) {
       // ONLY sent during Phase 2 probe
       probe: showProbePrompt
         ? {
-            promptAr: prompt.probePromptAr,
+            promptAr: sanitizeStudentPrompt(prompt.probePromptAr),
             durationMin: skill.phase2DiscriminatingProbe.durationMin || 1,
             expectedAnswerAr: showProbeSolution ? prompt.probeExpectedAr : null,
           }
@@ -1307,9 +1383,10 @@ export function serializeStudentSessionView(session: ServerDiagnosticSession) {
             prereqTitleAr: primaryBacktrack.sourcePrereqNameAr,
             prereqTrack: primaryBacktrack.sourceTrack,
             rationaleAr: primaryBacktrack.rationaleAr,
-            promptAr:
+            promptAr: sanitizeStudentPrompt(
               backtrackSkill.phase2DiscriminatingProbe.promptAr ||
-              backtrackSkill.phase1InitialDiagnostic.statementAr,
+                backtrackSkill.phase1InitialDiagnostic.statementAr
+            ),
             expectedAnswerAr: showBacktrackSolution
               ? backtrackSkill.phase2DiscriminatingProbe.expectedAnswerAr ||
                 backtrackSkill.phase1InitialDiagnostic.expectedAnswerAr
@@ -1333,7 +1410,7 @@ export function serializeStudentSessionView(session: ServerDiagnosticSession) {
       // ONLY sent during transfer verification
       transfer: showTransfer
         ? {
-            promptAr: prompt.transferPromptAr,
+            promptAr: sanitizeStudentPrompt(prompt.transferPromptAr),
             hintsUsedSoFar: rt.revealedHints,
           }
         : null,
@@ -1483,6 +1560,7 @@ export function createDiagnosticSession(params: {
   term?: RequestedTermCode;
   selectedUnit?: number | null;
   preferExamBacked?: boolean;
+  includeKbDrafts?: boolean;
 }) {
   pruneSessions();
   const index = loadPrivateIndex();
@@ -1504,10 +1582,17 @@ export function createDiagnosticSession(params: {
         ? params.term
         : autoPeriod.term;
 
+  const includeKbDrafts = params.includeKbDrafts === true;
+  const availablePool = includeKbDrafts
+    ? index.skillsByTrack.get(trackMeta.track) ?? []
+    : getConcreteSkillsForTrack(index, trackMeta.track);
+  const availableUnits = Array.from(new Set(availablePool.map((s) => s.unit))).sort((a, b) => a - b);
+  const unitSource = availableUnits.length > 0 ? availableUnits : trackMeta.units;
+
   const selectedUnit =
-    scope === 'unit' && typeof params.selectedUnit === 'number' && trackMeta.units.includes(params.selectedUnit)
+    scope === 'unit' && typeof params.selectedUnit === 'number' && unitSource.includes(params.selectedUnit)
       ? params.selectedUnit
-      : trackMeta.units[0] ?? null;
+      : unitSource[0] ?? null;
   const preferExamBacked = params.preferExamBacked !== false;
 
   const { queue, initialStepOffsetBySkill } = buildDiversePrivateQueue(
@@ -1516,7 +1601,8 @@ export function createDiagnosticSession(params: {
     scope,
     resolvedTerm,
     selectedUnit,
-    preferExamBacked
+    preferExamBacked,
+    includeKbDrafts
   );
   if (queue.length === 0) {
     throw new Error('لا توجد أسئلة متوفرة لهذا الاختيار.');

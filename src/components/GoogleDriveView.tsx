@@ -1040,7 +1040,7 @@ export const GoogleDriveView: React.FC<GoogleDriveViewProps> = ({
                 type="button"
                 disabled={isDecorticating}
                 onClick={() => void runDecorticationQueue(selectedPdfs)}
-                className="inline-flex h-7 items-center gap-1.5 rounded border border-[#146C43] bg-[#146C43] px-2.5 text-[11.5px] font-bold text-white hover:bg-[#0F5534] disabled:opacity-50"
+                className="inline-flex h-7 items-center gap-1.5 rounded border border-[#7C3AED] bg-[#7C3AED] px-2.5 text-[11.5px] font-bold text-white hover:bg-[#0F5534] disabled:opacity-50"
               >
                 {isDecorticating ? (
                   <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -1089,7 +1089,7 @@ export const GoogleDriveView: React.FC<GoogleDriveViewProps> = ({
 
       {/* Feedback Banners */}
       {statusNotice && (
-        <div className="mb-2.5 flex items-center justify-between gap-2 rounded-md border border-[#146C43]/30 bg-[#146C43]/5 px-3 py-2 text-xs font-medium text-[#146C43] dark:border-[#34D399]/30 dark:text-[#34D399]">
+        <div className="mb-2.5 flex items-center justify-between gap-2 rounded-md border border-[#7C3AED]/30 bg-[#7C3AED]/5 px-3 py-2 text-xs font-medium text-[#7C3AED] dark:border-[#C9A0F0]/30 dark:text-[#C9A0F0]">
           <div className="flex items-center gap-2">
             <Check className="h-4 w-4 shrink-0" />
             <span>{statusNotice}</span>
@@ -1279,7 +1279,7 @@ export const GoogleDriveView: React.FC<GoogleDriveViewProps> = ({
                           type="button"
                           disabled={busyAction !== null}
                           onClick={() => void handleLoadIntoQed(file)}
-                          className="inline-flex h-7 items-center gap-1 rounded border border-[#146C43]/40 bg-[#146C43]/8 px-2 text-[11px] font-bold text-[#146C43] hover:bg-[#146C43] hover:text-white disabled:opacity-50 dark:border-[#34D399]/40 dark:text-[#34D399]"
+                          className="inline-flex h-7 items-center gap-1 rounded border border-[#7C3AED]/40 bg-[#7C3AED]/8 px-2 text-[11px] font-bold text-[#7C3AED] hover:bg-[#7C3AED] hover:text-white disabled:opacity-50 dark:border-[#C9A0F0]/40 dark:text-[#C9A0F0]"
                         >
                           <Download className="h-3 w-3" />
                           <span>
@@ -1417,7 +1417,7 @@ export const GoogleDriveView: React.FC<GoogleDriveViewProps> = ({
                             <span className="text-[#64606E]">في الانتظار…</span>
                           )}
                           {log.status === 'downloading' && (
-                            <span className="inline-flex items-center gap-1 text-[#1B8A8F]">
+                            <span className="inline-flex items-center gap-1 text-[#4F46E5]">
                               <Loader2 className="h-3 w-3 animate-spin" />
                               تحميل PDF
                             </span>
@@ -1429,7 +1429,7 @@ export const GoogleDriveView: React.FC<GoogleDriveViewProps> = ({
                             </span>
                           )}
                           {log.status === 'done' && (
-                            <span className="text-[#146C43] dark:text-[#34D399]">
+                            <span className="text-[#7C3AED] dark:text-[#C9A0F0]">
                               ✓ {log.extractedCount} تمارين
                               {log.detectedGrade ? ` (${log.detectedGrade})` : ''}
                             </span>
@@ -1459,7 +1459,7 @@ export const GoogleDriveView: React.FC<GoogleDriveViewProps> = ({
                     <button
                       type="button"
                       onClick={() => handleSaveExtractedToQed(extractedExercises, false)}
-                      className="inline-flex h-7 items-center gap-1 rounded border border-[#146C43] bg-[#146C43] px-2.5 text-[11px] font-bold text-white hover:bg-[#0F5534]"
+                      className="inline-flex h-7 items-center gap-1 rounded border border-[#7C3AED] bg-[#7C3AED] px-2.5 text-[11px] font-bold text-white hover:bg-[#0F5534]"
                     >
                       <Check className="h-3.5 w-3.5" />
                       <span>إدراج الكل في QED ({extractedExercises.length})</span>
@@ -1524,7 +1524,7 @@ export const GoogleDriveView: React.FC<GoogleDriveViewProps> = ({
                                 <span>·</span>
                                 <span>{ex.points} ن</span>
                                 {isSaved && (
-                                  <span className="font-bold text-[#146C43] dark:text-[#34D399]">
+                                  <span className="font-bold text-[#7C3AED] dark:text-[#C9A0F0]">
                                     · محفوظ في QED
                                   </span>
                                 )}
@@ -1599,7 +1599,7 @@ export const GoogleDriveView: React.FC<GoogleDriveViewProps> = ({
                                     {st.result && (
                                       <div
                                         dir="ltr"
-                                        className="font-mono-math mt-1 text-[11px] font-semibold text-[#146C43] dark:text-[#34D399]"
+                                        className="font-mono-math mt-1 text-[11px] font-semibold text-[#7C3AED] dark:text-[#C9A0F0]"
                                       >
                                         ⇒ {st.result}
                                       </div>

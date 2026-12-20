@@ -401,7 +401,7 @@ export const DiagnosticsAuditView: React.FC<DiagnosticsAuditViewProps> = ({
                           if (qcmMode === 'interactive' && graded) {
                             if (opt.id === q.correct) {
                               styleCls =
-                                'border-[#146C43] bg-[#146C43]/10 text-[#146C43] dark:border-[#34D399] dark:text-[#34D399]';
+                                'border-[#7C3AED] bg-[#7C3AED]/10 text-[#7C3AED] dark:border-[#C9A0F0] dark:text-[#C9A0F0]';
                             } else if (selected && !isCorrect) {
                               styleCls =
                                 'border-[#B42318] bg-[#B42318]/10 text-[#B42318] dark:border-[#F87171] dark:text-[#F87171]';
@@ -434,7 +434,7 @@ export const DiagnosticsAuditView: React.FC<DiagnosticsAuditViewProps> = ({
                       {qcmMode === 'interactive' && graded && (
                         <div className="mt-3 rounded-md border border-[#E4DFD4] bg-[#FAF8F3] p-3 text-xs dark:border-[#252A36] dark:bg-[#0E1015]">
                           {isCorrect ? (
-                            <div className="flex items-start gap-2 text-[#146C43] dark:text-[#34D399]">
+                            <div className="flex items-start gap-2 text-[#7C3AED] dark:text-[#C9A0F0]">
                               <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
                               <div>
                                 <strong>إجابة صحيحة ({q.correct}).</strong>{' '}
@@ -554,7 +554,7 @@ export const DiagnosticsAuditView: React.FC<DiagnosticsAuditViewProps> = ({
                             ← {q.prereq}
                           </div>
                         </td>
-                        <td className="font-mono-math py-3 text-center font-bold text-[#146C43]">
+                        <td className="font-mono-math py-3 text-center font-bold text-[#7C3AED]">
                           {q.correct}
                         </td>
                         <td className="py-3">
@@ -638,7 +638,7 @@ export const DiagnosticsAuditView: React.FC<DiagnosticsAuditViewProps> = ({
                     onClick={() => setShowFixedErrata(true)}
                     className={`h-8 rounded-md border px-3 text-xs font-medium ${
                       showFixedErrata
-                        ? 'border-[#146C43] bg-[#146C43] text-white'
+                        ? 'border-[#7C3AED] bg-[#7C3AED] text-white'
                         : 'border-[#E4DFD4] bg-[#FFFFFF] text-[#17161B] dark:border-[#252A36] dark:bg-[#151821] dark:text-[#F3F4F6]'
                     }`}
                   >
@@ -659,12 +659,12 @@ export const DiagnosticsAuditView: React.FC<DiagnosticsAuditViewProps> = ({
                   </div>
                 </div>
               ) : (
-                <div className="space-y-2 text-xs text-[#146C43] dark:text-[#34D399]">
-                  <div className="rounded border border-[#146C43]/30 bg-[#FFFFFF] p-3 font-medium dark:bg-[#151821]">
+                <div className="space-y-2 text-xs text-[#7C3AED] dark:text-[#C9A0F0]">
+                  <div className="rounded border border-[#7C3AED]/30 bg-[#FFFFFF] p-3 font-medium dark:bg-[#151821]">
                     <span className="font-bold">اختبار 4AP (ت3): </span>
                     <span className="math-ltr">25000g &gt; 5000g &gt; 4230g &gt; 1500g</span> — ترتيب تنازلي سليم بعد التوحيد إلى الغرام ✓
                   </div>
-                  <div className="rounded border border-[#146C43]/30 bg-[#FFFFFF] p-3 font-medium dark:bg-[#151821]">
+                  <div className="rounded border border-[#7C3AED]/30 bg-[#FFFFFF] p-3 font-medium dark:bg-[#151821]">
                     <span className="font-bold">فرض 4AP (ت2): </span>
                     <span className="math-ltr">58620 &lt; 58629 &lt; 58630 · 58600 &lt; 58629 &lt; 58700</span> — حصر سليم للعدد الكامل ✓
                   </div>
@@ -682,7 +682,7 @@ export const DiagnosticsAuditView: React.FC<DiagnosticsAuditViewProps> = ({
               {PRIMARY_AUDIT_DOCS.map((doc) => {
                 const statusColor =
                   doc.status === 'ok'
-                    ? 'text-[#146C43] dark:text-[#34D399]'
+                    ? 'text-[#7C3AED] dark:text-[#C9A0F0]'
                     : doc.status === 'warn'
                     ? 'text-[#A16207] dark:text-[#FBBF24]'
                     : 'text-[#B42318] dark:text-[#F87171]';
@@ -734,7 +734,7 @@ export const DiagnosticsAuditView: React.FC<DiagnosticsAuditViewProps> = ({
                     axis.score < 3.8
                       ? 'bg-[#B42318] dark:bg-[#F87171]'
                       : axis.score >= 4.5
-                      ? 'bg-[#146C43] dark:bg-[#34D399]'
+                      ? 'bg-[#7C3AED] dark:bg-[#C9A0F0]'
                       : 'bg-[#6C22A6] dark:bg-[#B779FF]';
                   return (
                     <div key={axis.labelAr} className="text-xs">
@@ -887,7 +887,7 @@ export const DiagnosticsAuditView: React.FC<DiagnosticsAuditViewProps> = ({
                           <p className="mt-1.5 font-medium leading-relaxed text-[#17161B] dark:text-[#F3F4F6]">
                             <MathText text={ex.prompt_ar} />
                           </p>
-                          <p className="mt-1.5 text-[#146C43] dark:text-[#34D399]">
+                          <p className="mt-1.5 text-[#7C3AED] dark:text-[#C9A0F0]">
                             <strong>الحل: </strong>
                             <MathText text={ex.expected_ar} />
                           </p>
@@ -917,7 +917,7 @@ export const DiagnosticsAuditView: React.FC<DiagnosticsAuditViewProps> = ({
                                   }
                                   className={`rounded px-2 py-0.5 text-[11px] font-medium ${
                                     showingSol
-                                      ? 'bg-[#146C43] text-white'
+                                      ? 'bg-[#7C3AED] text-white'
                                       : 'text-[#64606E] dark:text-[#9CA3AF]'
                                   }`}
                                 >

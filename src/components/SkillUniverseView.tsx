@@ -870,12 +870,12 @@ export const SkillUniverseView: React.FC<SkillUniverseViewProps> = ({
                   </span>
                 )}
                 {effectiveShowMastery && !showClassHeatmapOnMap && (
-                  <span className="font-bold text-[#146C43] dark:text-[#34D399]">
+                  <span className="font-bold text-[#7C3AED] dark:text-[#C9A0F0]">
                     تشخيص {studentName} · {masteryAnalysis.rootGaps.size} فجوات جذرية
                   </span>
                 )}
                 {stampedSkillIds.size > 0 && (
-                  <span className="font-mono-math text-[11px] font-bold text-[#146C43] dark:text-[#34D399]">
+                  <span className="font-mono-math text-[11px] font-bold text-[#7C3AED] dark:text-[#C9A0F0]">
                     ∎ {stampedSkillIds.size}/{SKILL_NODES.length}
                   </span>
                 )}
@@ -936,7 +936,7 @@ export const SkillUniverseView: React.FC<SkillUniverseViewProps> = ({
             </span>
             {atlasViewMode !== 'pathway' && (
               <span className="inline-flex items-center gap-1.5">
-                <span className="inline-block h-0 w-4 border-t-2 border-dashed border-[#146C43]" />
+                <span className="inline-block h-0 w-4 border-t-2 border-dashed border-[#7C3AED]" />
                 <span>مهارة تابعة</span>
               </span>
             )}
@@ -1351,7 +1351,7 @@ export const SkillUniverseView: React.FC<SkillUniverseViewProps> = ({
                   </div>
 
                   <div>
-                    <div className="font-bold text-[#146C43] dark:text-[#34D399]">
+                    <div className="font-bold text-[#7C3AED] dark:text-[#C9A0F0]">
                       المهارات التي تفتحها ({selectedUnlocks.length})
                     </div>
                     {selectedUnlocks.length > 0 ? (
@@ -1745,7 +1745,7 @@ export const SkillUniverseView: React.FC<SkillUniverseViewProps> = ({
           </div>
           <div className="py-4 sm:pr-6">
             <dt className="text-xs text-[#64606E] dark:text-[#94A3B8]">تلاميذ بحاجة لمرافقة (&lt; 60%)</dt>
-            <dd className="font-mono-math mt-1 text-2xl font-bold text-[#146C43] dark:text-[#34D399]">
+            <dd className="font-mono-math mt-1 text-2xl font-bold text-[#7C3AED] dark:text-[#C9A0F0]">
               {classReport.studentsAtRisk.filter((s) => s.average < 0.6).length}
             </dd>
           </div>
@@ -1835,7 +1835,7 @@ export const SkillUniverseView: React.FC<SkillUniverseViewProps> = ({
       <dl className="mt-6 grid grid-cols-1 divide-y divide-[#E2DDD2] border-y border-[#E2DDD2] sm:grid-cols-3 sm:divide-x sm:divide-y-0 sm:divide-x-reverse dark:divide-[#242C40] dark:border-[#242C40]">
         <div className="py-4 sm:pl-6">
           <dt className="text-xs text-[#64606E] dark:text-[#94A3B8]">نسبة التمكّن الكلي</dt>
-          <dd className="font-mono-math mt-1 text-2xl font-bold text-[#146C43] dark:text-[#34D399]">
+          <dd className="font-mono-math mt-1 text-2xl font-bold text-[#7C3AED] dark:text-[#C9A0F0]">
             {parentReport.totalTracked > 0
               ? Math.round((parentReport.masteredCount / parentReport.totalTracked) * 100)
               : 0}

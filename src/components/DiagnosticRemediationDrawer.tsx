@@ -419,7 +419,7 @@ export function getExamItemsForSkill(skillId: string): Array<{
 
 const ST_COLOR: Record<DiagItemStatus, string> = {
   unmeasured: '#64748B',
-  verified: '#146C43',
+  verified: '#7C3AED',
   uncertain: '#A16207',
   gap_suspected: '#B42318',
 };
@@ -806,7 +806,7 @@ export const DiagnosticRemediationDrawer: React.FC<DiagnosticRemediationDrawerPr
                     const active = st === key;
                     const activeStyle =
                       key === 'verified'
-                        ? 'border-[#146C43] bg-[#146C43] text-white'
+                        ? 'border-[#7C3AED] bg-[#7C3AED] text-white'
                         : key === 'uncertain'
                           ? 'border-[#A16207] bg-[#A16207] text-white'
                           : 'border-[#B42318] bg-[#B42318] text-white';
@@ -861,8 +861,8 @@ export const DiagnosticRemediationDrawer: React.FC<DiagnosticRemediationDrawerPr
                               onClick={() => handleToggleProbe(it.code, sid, 'ok')}
                               className={`rounded px-1.5 py-0.5 text-[10px] font-bold ${
                                 pv === 'ok'
-                                  ? 'bg-[#146C43] text-white'
-                                  : 'bg-[#FAF8F3] text-[#64606E] hover:text-[#146C43] dark:bg-[#0D1322]'
+                                  ? 'bg-[#7C3AED] text-white'
+                                  : 'bg-[#FAF8F3] text-[#64606E] hover:text-[#7C3AED] dark:bg-[#0D1322]'
                               }`}
                             >
                               سليمة
@@ -884,7 +884,7 @@ export const DiagnosticRemediationDrawer: React.FC<DiagnosticRemediationDrawerPr
             <div className="flex items-center justify-between text-[11.5px]">
               <div className="flex items-center gap-2 font-bold">
                 {counts.verified > 0 && (
-                  <span className="text-[#146C43] dark:text-[#34D399]">
+                  <span className="text-[#7C3AED] dark:text-[#C9A0F0]">
                     {counts.verified} متقَنة
                   </span>
                 )}

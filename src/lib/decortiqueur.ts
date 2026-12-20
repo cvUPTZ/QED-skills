@@ -166,7 +166,7 @@ export const ACTION_FAMILIES: Record<ActionFamily, NodeTypeMeta> = {
     family: 'calc',
     glyph: '=',
     label: 'حساب',
-    accent: '#1B8A8F',
+    accent: '#4F46E5',
     path: 'M8 0H240A8 8 0 0 1 248 8V108A8 8 0 0 1 240 116H8A8 8 0 0 1 0 108V8A8 8 0 0 1 8 0Z',
   },
   prove: {

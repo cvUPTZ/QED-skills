@@ -187,7 +187,7 @@ export const HalmosLessonPlayer: React.FC<HalmosLessonPlayerProps> = ({
                 onClick={() => onToggleStamp(skillId)}
                 className={`inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-bold transition-colors ${
                   isStamped
-                    ? 'bg-[#146C43] text-white'
+                    ? 'bg-[#7C3AED] text-white'
                     : 'border border-[#231F1B]/30 bg-[#FAF8F3] text-[#231F1B] hover:border-[#6C22A6] dark:border-[#2A3348] dark:bg-[#111624] dark:text-[#E6E9F0]'
                 }`}
                 title="تأشير بختم هالموس QED ∎"

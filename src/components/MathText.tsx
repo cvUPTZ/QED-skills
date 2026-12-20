@@ -34,15 +34,21 @@ const CSS = `
 .mt-fn1{padding:0 .32em .08em;border-bottom:.08em solid currentColor}
 .mt-fd{padding:.08em .32em 0}
 .mt-pw{display:inline-block}
-.mt-sup{font-size:.68em;line-height:0;vertical-align:.62em;margin-left:.05em;font-style:normal}
-.mt-sub{font-size:.66em;line-height:0;vertical-align:-.28em;margin-left:.04em;font-style:normal}
+.mt-sup{font-size:.72em;line-height:0;position:relative;top:-.45em;vertical-align:baseline;margin-left:.04em;font-style:normal}
+.mt-sub{font-size:.7em;line-height:0;position:relative;top:.25em;vertical-align:baseline;margin-left:.04em;font-style:normal}
+.mt-prime{font-style:normal;font-size:.95em;margin-left:.02em;margin-right:.04em;position:relative;top:-.06em}
+.mt-int{display:inline-flex;align-items:center;margin:0 .16em 0 .08em;vertical-align:middle}
+.mt-int-sym{font-size:1.38em;line-height:1;font-style:normal}
+.mt-int-lim{display:inline-flex;flex-direction:column;justify-content:space-between;margin-left:.08em;font-size:.66em;line-height:1.08;min-height:1.8em}
+.mt-int-hi{align-self:flex-start}
+.mt-int-lo{align-self:flex-start}
 .mt-r{display:inline-flex;align-items:stretch;margin:0 .08em}
 .mt-rs{font-size:1.15em;line-height:1}
 .mt-rb{border-top:.08em solid currentColor;padding:0 .16em;margin-top:.12em}
 .mt-vec{position:relative;display:inline-block;padding-top:.14em;font-style:normal}
 .mt-vec::before{content:'→';position:absolute;top:-.58em;left:50%;transform:translateX(-50%);font-size:.72em;line-height:1}
-.mt-ph{display:inline-block;min-width:.74em;height:.94em;border:1.5px dotted var(--red,#D01F1F);vertical-align:-.12em;margin:0 .06em}
-.mt-blank{display:inline-flex;align-items:center;justify-content:center;min-width:2.15em;height:1.22em;padding:0 .28em;margin:0 .16em;border-bottom:2px dotted var(--brand,#0B5D4B);background:var(--brand-soft,#EAF3F0);color:var(--brand,#0B5D4B);border-radius:2px;font-family:'STIX Two Text',Georgia,serif;font-weight:700;font-size:.9em;line-height:1;vertical-align:baseline}
+.mt-ph{display:inline-block;min-width:.74em;height:.94em;border:1.5px dotted var(--red,#E5484D);vertical-align:-.12em;margin:0 .06em}
+.mt-blank{display:inline-flex;align-items:center;justify-content:center;min-width:2.15em;height:1.22em;padding:0 .28em;margin:0 .16em;border-bottom:2px dotted var(--brand,#9B27E0);background:var(--brand-soft,#F6EDFC);color:var(--brand,#9B27E0);border-radius:2px;font-family:'STIX Two Text',Georgia,serif;font-weight:700;font-size:.9em;line-height:1;vertical-align:baseline}
 .mt-w{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:'STIX Two Text','IBM Plex Mono',serif;margin:0 .1em}
 .mt-code{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:'IBM Plex Mono','STIX Two Text',monospace;
   font-size:.88em;font-weight:600;letter-spacing:-.01em;margin:0 .12em}
@@ -216,6 +222,24 @@ function tokenize(s: string): string[] {
       continue;
     }
 
+    // Derivative prime marks: f'(x), g''(x), f′(x), g″(x)
+    if (c === '″') {
+      out.push('″');
+      i++;
+      continue;
+    }
+    if (c === "'" || c === '’' || c === '′') {
+      const next = s[i + 1];
+      if (next === "'" || next === '’' || next === '′') {
+        out.push('″');
+        i += 2;
+      } else {
+        out.push('′');
+        i++;
+      }
+      continue;
+    }
+
     const two = s.slice(i, i + 2);
     if (two === '<=' || two === '>=' || two === '!=' || two === '==' || two === '=>' || two === '->') {
       out.push(
@@ -240,6 +264,8 @@ type N =
   | { k: 'op'; v: string }
   | { k: 'fn'; v: string }
   | { k: 'vec'; v: string }
+  | { k: 'prime'; b: N; p: string }
+  | { k: 'int'; lo: N[] | null; hi: N[] | null }
   | { k: 'group'; inner: N[] }
   | { k: 'frac'; n: N[]; d: N[] | null }
   | { k: 'pow'; b: N; e: N[] | null }
@@ -251,6 +277,7 @@ const isOperandStart = (t?: string) =>
   !!t &&
   (isDigit(t[0]) ||
     t === '§BLANK' ||
+    t === '∫' ||
     /^[A-Za-zπ∞α-ωΑ-Ωℕℤ𝔻ℚℝℂ]$/.test(t) ||
     FUNCS.includes(t) ||
     t === '(' ||
@@ -287,10 +314,23 @@ function parse(tokens: string[]): N[] {
   }
 
   function operand(): N {
+    if (tokens[p] === '∫') {
+      p++;
+      let lo: N[] | null = null;
+      let hi: N[] | null = null;
+      while (tokens[p] === '_' || tokens[p] === '^') {
+        const op = tokens[p++];
+        if (op === '_') lo = script();
+        else hi = script();
+      }
+      return { k: 'int', lo, hi };
+    }
     let base = atom();
-    while (tokens[p] === '^' || tokens[p] === '_') {
+    while (tokens[p] === '′' || tokens[p] === '″' || tokens[p] === '^' || tokens[p] === '_') {
       const op = tokens[p++];
-      if (op === '^') {
+      if (op === '′' || op === '″') {
+        base = { k: 'prime', b: base, p: op };
+      } else if (op === '^') {
         base = { k: 'pow', b: base, e: script() };
       } else {
         base = { k: 'sub', b: base, s: script() };
@@ -392,6 +432,25 @@ function renderNode(n: N, key: string): React.ReactNode {
       return <span key={key} className="mt-fn">{n.v}</span>;
     case 'vec':
       return <span key={key} className="mt-vec">{n.v}</span>;
+    case 'prime':
+      return (
+        <span key={key} className="mt-pw">
+          {renderNode(n.b, key + 'b')}
+          <span className="mt-prime">{n.p}</span>
+        </span>
+      );
+    case 'int':
+      return (
+        <span key={key} className="mt-int">
+          <span className="mt-int-sym">∫</span>
+          {(n.hi || n.lo) && (
+            <span className="mt-int-lim">
+              <span className="mt-int-hi">{n.hi && n.hi.length ? renderNodes(n.hi, key + 'hi') : ''}</span>
+              <span className="mt-int-lo">{n.lo && n.lo.length ? renderNodes(n.lo, key + 'lo') : ''}</span>
+            </span>
+          )}
+        </span>
+      );
     case 'group':
       return (
         <span key={key} className="mt-g">
@@ -511,7 +570,7 @@ const TeX: React.FC<{ src: string; display?: boolean }> = ({ src, display }) => 
 /* ------------------- finding bare math inside Arabic prose --------------- */
 
 const AR = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]/;
-const OPS = /[=+\-−×÷*/^_<>≤≥≠≈√π⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿⁱ₀₁₂₃₄₅₆₇₈₉₊₋ₙᵢ∞%°∈∉⊂∪∩⇒⇔→]/;
+const OPS = /[=+\-−×÷*/^_<>≤≥≠≈√π⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿⁱ₀₁₂₃₄₅₆₇₈₉₊₋ₙᵢ∞%°∈∉⊂∪∩⇒⇔→'’′″∫]/;
 const ACRONYM = /^\(?[A-Z]{2,}[a-z]*\)?$/;
 const DASH = /^[-–—]$/;
 

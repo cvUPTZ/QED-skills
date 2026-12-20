@@ -959,7 +959,7 @@ export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
                               );
                             })}
                           {ex.sympyVerified && (
-                            <span className="mr-auto text-[10.5px] font-semibold text-[#146C43] dark:text-[#4ADE80]">
+                            <span className="mr-auto text-[10.5px] font-semibold text-[#7C3AED] dark:text-[#C9A0F0]">
                               SymPy ✓
                             </span>
                           )}
@@ -1046,7 +1046,7 @@ export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
             {activeEx.sourceNotesAr &&
               activeEx.sourceNotesAr.trim() !== 'محلول ومحقّق بـ SymPy.' && (
                 <div className="mt-3 rounded-md border border-[#E2DDD2] bg-[#FAF8F3] px-3.5 py-2 text-xs leading-relaxed text-[#64606E] dark:border-[#242C40] dark:bg-[#0D1322] dark:text-[#94A3B8]">
-                  <span className="ml-1.5 font-bold text-[#146C43] dark:text-[#4ADE80]">
+                  <span className="ml-1.5 font-bold text-[#7C3AED] dark:text-[#C9A0F0]">
                     ملاحظة التدقيق الرمزي (SymPy):
                   </span>
                   <MathText text={activeEx.sourceNotesAr} />
@@ -1163,7 +1163,7 @@ export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
             <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-1.5 border-t border-[#E2DDD2] bg-[#FFFFFF] px-4 py-2.5 text-[11px] text-[#64606E] dark:border-[#242C40] dark:bg-[#111624] dark:text-[#94A3B8]">
               <div className="flex flex-wrap items-center gap-3.5">
                 <span className="inline-flex items-center gap-1.5">
-                  <span className="h-2 w-2 rounded-[2px] bg-[#1B8A8F]" />
+                  <span className="h-2 w-2 rounded-[2px] bg-[#4F46E5]" />
                   حساب
                 </span>
                 <span className="inline-flex items-center gap-1.5">
@@ -1176,7 +1176,7 @@ export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
                 </span>
                 <span className="text-[#CFC9BC] dark:text-[#334155]">|</span>
                 <span className="inline-flex items-center gap-1.5">
-                  <span className="h-2 w-2 rounded-[2px] bg-[#146C43]" />
+                  <span className="h-2 w-2 rounded-[2px] bg-[#7C3AED]" />
                   متقن
                 </span>
                 <span className="inline-flex items-center gap-1.5">
@@ -1195,7 +1195,7 @@ export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
                   متطلب مباشر
                 </span>
                 <span className="inline-flex items-center gap-1">
-                  <span className="inline-block h-0.5 w-3.5 border-t-2 border-dashed border-[#146C43]" />
+                  <span className="inline-block h-0.5 w-3.5 border-t-2 border-dashed border-[#7C3AED]" />
                   خطوة تابعة
                 </span>
                 <span className="inline-flex items-center gap-1">
@@ -1224,7 +1224,7 @@ export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
                       activeComputedStatus === 'failed' || activeComputedStatus === 'blocked'
                         ? 'text-[#B42318] dark:text-[#F87171]'
                         : activeComputedStatus === 'mastered'
-                          ? 'text-[#146C43] dark:text-[#4ADE80]'
+                          ? 'text-[#7C3AED] dark:text-[#C9A0F0]'
                           : activeComputedStatus === 'assisted'
                             ? 'text-[#A16207] dark:text-[#FBBF24]'
                             : 'text-[#64606E] dark:text-[#94A3B8]'
@@ -1306,7 +1306,7 @@ export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
                     const isCurrent = (rawState[activeStep.id] ?? 'neutral') === k;
                     const activeCls =
                       k === 'mastered'
-                        ? 'border-[#146C43] bg-[#146C43] text-white'
+                        ? 'border-[#7C3AED] bg-[#7C3AED] text-white'
                         : k === 'failed'
                           ? 'border-[#B42318] bg-[#B42318] text-white'
                           : k === 'assisted'
@@ -1470,8 +1470,8 @@ export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
 
                 {/* Skipped Mastered Banner */}
                 {masteredSteps.length > 0 && (
-                  <div className="mt-3 rounded-md border border-[#146C43]/30 bg-[#146C43]/8 px-3.5 py-2.5 text-xs dark:border-[#4ADE80]/30 dark:bg-[#146C43]/20">
-                    <div className="font-bold text-[#146C43] dark:text-[#4ADE80]">
+                  <div className="mt-3 rounded-md border border-[#7C3AED]/30 bg-[#7C3AED]/8 px-3.5 py-2.5 text-xs dark:border-[#C9A0F0]/30 dark:bg-[#7C3AED]/20">
+                    <div className="font-bold text-[#7C3AED] dark:text-[#C9A0F0]">
                       مستثناة — إتقان مستقل مثبت ({masteredSteps.length}):
                     </div>
                     <div className="mt-1.5 flex flex-wrap gap-1.5">
@@ -1480,7 +1480,7 @@ export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
                           key={ms.id}
                           type="button"
                           onClick={() => setSelectedStepId(ms.id)}
-                          className="rounded bg-[#FFFFFF] px-2 py-0.5 text-[11px] font-semibold text-[#146C43] hover:underline dark:bg-[#0A0E1A] dark:text-[#4ADE80]"
+                          className="rounded bg-[#FFFFFF] px-2 py-0.5 text-[11px] font-semibold text-[#7C3AED] hover:underline dark:bg-[#0A0E1A] dark:text-[#C9A0F0]"
                         >
                           {ms.num} · {ms.title} ✓
                         </button>

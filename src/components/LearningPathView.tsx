@@ -352,7 +352,7 @@ export const LearningPathView: React.FC<LearningPathViewProps> = ({
               </span>
               <span>
                 متقَنة:{' '}
-                <strong className="font-mono-math text-[#146C43] dark:text-[#34D399]">
+                <strong className="font-mono-math text-[#7C3AED] dark:text-[#C9A0F0]">
                   {plan.skippedCount}
                 </strong>
               </span>
@@ -391,7 +391,7 @@ export const LearningPathView: React.FC<LearningPathViewProps> = ({
                   <span
                     className={`font-mono-math absolute -right-[37px] top-1 flex h-6 w-6 items-center justify-center rounded-[4px] border text-[11px] font-bold ${
                       station.skipped
-                        ? 'border-[#146C43] bg-[#146C43] text-white'
+                        ? 'border-[#7C3AED] bg-[#7C3AED] text-white'
                         : isTarget
                         ? 'border-[#6C22A6] bg-[#6C22A6] text-white dark:border-[#B779FF] dark:bg-[#B779FF] dark:text-[#0A0E1A]'
                         : 'border-[#6C22A6] bg-[#FFFFFF] text-[#6C22A6] dark:border-[#B779FF] dark:bg-[#111624] dark:text-[#C084FC]'
@@ -420,7 +420,7 @@ export const LearningPathView: React.FC<LearningPathViewProps> = ({
                             <span
                               className={`font-mono-math font-bold ${
                                 masteryPct >= 70
-                                  ? 'text-[#146C43] dark:text-[#34D399]'
+                                  ? 'text-[#7C3AED] dark:text-[#C9A0F0]'
                                   : masteryPct >= 45
                                   ? 'text-[#A16207] dark:text-[#FBBF24]'
                                   : 'text-[#B42318] dark:text-[#F87171]'
@@ -478,7 +478,7 @@ export const LearningPathView: React.FC<LearningPathViewProps> = ({
                             station.mastery != null && station.mastery >= 0.8 ? 0.35 : 0.9
                           )
                         }
-                        className="h-7 rounded border border-[#E2DDD2] px-2 text-[11px] font-medium text-[#17161B] hover:border-[#146C43] hover:text-[#146C43] dark:border-[#242C40] dark:text-[#E6E9F0]"
+                        className="h-7 rounded border border-[#E2DDD2] px-2 text-[11px] font-medium text-[#17161B] hover:border-[#7C3AED] hover:text-[#7C3AED] dark:border-[#242C40] dark:text-[#E6E9F0]"
                       >
                         {station.mastery != null && station.mastery >= 0.8
                           ? 'إعادة للمراجعة'

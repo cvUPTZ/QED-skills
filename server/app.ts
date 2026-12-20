@@ -632,6 +632,9 @@ export function createApiApp(): Express {
           ? body.selectedUnit
           : null;
       const preferExamBacked = body.preferExamBacked !== false;
+      const requestedKbDrafts = body.includeKbDrafts === true;
+      const includeKbDrafts =
+        requestedKbDrafts && isValidEducatorToken(extractBearerToken(req));
 
       if (!track) {
         res.status(400).json({ error: 'يُرجى اختيار المستوى الدراسي أولاً.' });
@@ -645,6 +648,7 @@ export function createApiApp(): Express {
         term,
         selectedUnit,
         preferExamBacked,
+        includeKbDrafts,
       });
       res.status(201).json(view);
     } catch (err: unknown) {

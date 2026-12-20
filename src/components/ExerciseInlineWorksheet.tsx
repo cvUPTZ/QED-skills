@@ -64,10 +64,10 @@ const CSS = `
   border-top:2px solid var(--ink,#141C1A);border-radius:3px;background:var(--sheet,#fff);overflow:hidden}
 .ws-sq{padding:16px 18px;border-bottom:1px solid var(--border,#D9E0DC);transition:background-color 120ms ease}
 .ws-sq:last-child{border-bottom:none}
-.ws-sq.is-active{background:color-mix(in srgb,var(--teal,#0B5D4B) 2.5%,var(--sheet,#fff))}
+.ws-sq.is-active{background:color-mix(in srgb,var(--teal,#9B27E0) 2.5%,var(--sheet,#fff))}
 .ws-sq-head{display:flex;align-items:baseline;gap:10px;font-size:17.5px;line-height:1.85;color:var(--ink,#141C1A)}
 .ws-sq-mark{flex:none;min-width:30px;font-family:'Alexandria',sans-serif;font-size:15.5px;font-weight:700;
-  color:var(--teal,#0B5D4B);font-variant-numeric:tabular-nums}
+  color:var(--teal,#9B27E0);font-variant-numeric:tabular-nums}
 .ws-sq-body{flex:1;min-width:0}
 .ws-sq-items{margin-top:6px;padding-right:18px;display:flex;flex-direction:column;gap:4px;font-size:16.5px}
 .ws-sq-item{display:flex;align-items:baseline;gap:8px}
@@ -77,27 +77,27 @@ const CSS = `
 .ws-slot{margin-top:10px;margin-right:36px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;
   padding:10px 14px;border:1px dashed var(--border-strong,#B6C2BC);border-radius:3px;background:var(--band,#F3F5F2);
   cursor:pointer;text-align:right;transition:border-color 120ms ease,background-color 120ms ease}
-.ws-slot:hover{border-color:var(--teal,#0B5D4B);background:color-mix(in srgb,var(--teal,#0B5D4B) 5%,var(--sheet,#fff))}
-.ws-slot.has-val{border-style:solid;border-color:color-mix(in srgb,var(--teal,#0B5D4B) 48%,var(--border-strong,#B6C2BC));
+.ws-slot:hover{border-color:var(--teal,#9B27E0);background:color-mix(in srgb,var(--teal,#9B27E0) 5%,var(--sheet,#fff))}
+.ws-slot.has-val{border-style:solid;border-color:color-mix(in srgb,var(--teal,#9B27E0) 48%,var(--border-strong,#B6C2BC));
   background:var(--sheet,#fff)}
 .ws-slot-main{flex:1;min-width:180px;display:flex;flex-direction:column;gap:3px}
 .ws-slot-phd{font-size:14.5px;color:var(--muted,#4D5D57)}
 .ws-slot-val{font-size:16px;color:var(--blue,#164E9F);font-weight:600;line-height:1.6}
-.ws-slot-meta{font-family:'Alexandria',sans-serif;font-size:12px;font-weight:600;color:var(--teal,#0B5D4B)}
+.ws-slot-meta{font-family:'Alexandria',sans-serif;font-size:12px;font-weight:600;color:var(--teal,#9B27E0)}
 .ws-slot-acts{display:inline-flex;align-items:center;gap:6px;flex:none}
 .ws-mini-btn{min-height:32px;padding:0 11px;border:1px solid var(--border-strong,#B6C2BC);border-radius:3px;
   background:var(--sheet,#fff);color:var(--ink,#141C1A);font-family:'Alexandria',sans-serif;font-size:12px;font-weight:600;
   white-space:nowrap;cursor:pointer;transition:border-color 110ms ease,color 110ms ease,background-color 110ms ease}
-.ws-mini-btn:hover{border-color:var(--teal,#0B5D4B);color:var(--teal,#0B5D4B)}
-.ws-mini-btn.draw{border-color:color-mix(in srgb,var(--teal,#0B5D4B) 55%,var(--border-strong,#B6C2BC));color:var(--teal,#0B5D4B)}
+.ws-mini-btn:hover{border-color:var(--teal,#9B27E0);color:var(--teal,#9B27E0)}
+.ws-mini-btn.draw{border-color:color-mix(in srgb,var(--teal,#9B27E0) 55%,var(--border-strong,#B6C2BC));color:var(--teal,#9B27E0)}
 
 /* Expanded inline answer box right under the active sub-question */
 .ws-editor{margin-top:12px;padding-top:12px;border-top:1px dotted var(--border-strong,#B6C2BC)}
 .ws-editor-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
-.ws-next-sq{min-height:36px;padding:0 14px;border:1px solid var(--teal,#0B5D4B);border-radius:3px;
-  background:color-mix(in srgb,var(--teal,#0B5D4B) 8%,var(--sheet,#fff));color:var(--teal,#0B5D4B);
+.ws-next-sq{min-height:36px;padding:0 14px;border:1px solid var(--teal,#9B27E0);border-radius:3px;
+  background:color-mix(in srgb,var(--teal,#9B27E0) 8%,var(--sheet,#fff));color:var(--teal,#9B27E0);
   font-family:'Alexandria',sans-serif;font-size:13px;font-weight:600;cursor:pointer;transition:background-color 110ms ease,color 110ms ease}
-.ws-next-sq:hover{background:var(--teal,#0B5D4B);color:var(--teal-ink,#FDFCF9)}
+.ws-next-sq:hover{background:var(--teal,#9B27E0);color:var(--teal-ink,#FDFCF9)}
 .ws-progress-meta{font-family:'Alexandria',sans-serif;font-size:12.5px;color:var(--muted,#4D5D57);font-variant-numeric:tabular-nums}
 
 /* Read-only student answer preview under each sub-question (rubric/review phases) */

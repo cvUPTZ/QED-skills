@@ -3,7 +3,7 @@ import { Check, ChevronDown, ChevronUp, Maximize2, X } from 'lucide-react';
 import { SkillNode, getNodeActivities, getNodeSteps } from '../lib/curriculum';
 import { MathText } from './MathText';
 
-const PHASE_COLORS = ['#6C22A6', '#146C43', '#1D4ED8', '#A16207', '#0891B2', '#BE185D'];
+const PHASE_COLORS = ['#6C22A6', '#7C3AED', '#1D4ED8', '#A16207', '#0891B2', '#BE185D'];
 
 interface ActivityHintLadderProps {
   kind: string;
@@ -45,7 +45,7 @@ const ActivityHintLadder: React.FC<ActivityHintLadderProps> = ({ kind, body, hin
                   className={`rounded border px-1 py-1 text-center text-[10.5px] font-bold transition-colors ${
                     isActive
                       ? isSol
-                        ? 'border-[#146C43] bg-[#146C43] text-white'
+                        ? 'border-[#7C3AED] bg-[#7C3AED] text-white'
                         : 'border-[#6C22A6] bg-[#6C22A6] text-white dark:border-[#B779FF] dark:bg-[#B779FF] dark:text-[#0A0E1A]'
                       : 'border-[#E2DDD2] bg-[#FFFFFF] text-[#64606E] hover:border-[#6C22A6] hover:text-[#6C22A6] dark:border-[#242C40] dark:bg-[#111624] dark:text-[#94A3B8]'
                   }`}
@@ -60,14 +60,14 @@ const ActivityHintLadder: React.FC<ActivityHintLadderProps> = ({ kind, body, hin
             <div
               className={`mt-2 rounded border px-2.5 py-2 text-[11.5px] leading-relaxed ${
                 activeRung === hints.length - 1
-                  ? 'border-[#146C43]/50 bg-[#146C43]/6 text-[#17161B] dark:border-[#34D399]/50 dark:text-[#F3F4F6]'
+                  ? 'border-[#7C3AED]/50 bg-[#7C3AED]/6 text-[#17161B] dark:border-[#C9A0F0]/50 dark:text-[#F3F4F6]'
                   : 'border-[#6C22A6]/30 bg-[#FFFFFF] text-[#17161B] dark:border-[#B779FF]/30 dark:bg-[#111624] dark:text-[#F3F4F6]'
               }`}
             >
               <div
                 className={`mb-0.5 text-[10.5px] font-bold ${
                   activeRung === hints.length - 1
-                    ? 'text-[#146C43] dark:text-[#34D399]'
+                    ? 'text-[#7C3AED] dark:text-[#C9A0F0]'
                     : 'text-[#6C22A6] dark:text-[#C084FC]'
                 }`}
               >
@@ -205,8 +205,8 @@ export const TeachingPlanDiagram: React.FC<TeachingPlanDiagramProps> = ({ skill 
                           onClick={() => toggleStep(i)}
                           title="تأشير المرحلة كمنجزة"
                           style={{
-                            borderColor: isDone ? '#146C43' : col,
-                            backgroundColor: isDone ? '#146C43' : undefined,
+                            borderColor: isDone ? '#7C3AED' : col,
+                            backgroundColor: isDone ? '#7C3AED' : undefined,
                             color: isDone ? '#FFFFFF' : col,
                           }}
                           className="font-mono-math flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 bg-[#FFFFFF] text-[10px] font-extrabold transition-colors dark:bg-[#111624]"
@@ -220,14 +220,14 @@ export const TeachingPlanDiagram: React.FC<TeachingPlanDiagramProps> = ({ skill 
                         {i < steps.length - 1 && (
                           <div
                             className={`mt-1 w-0.5 flex-1 min-h-[14px] ${
-                              isDone ? 'bg-[#146C43]' : 'bg-[#E2DDD2] dark:bg-[#242C40]'
+                              isDone ? 'bg-[#7C3AED]' : 'bg-[#E2DDD2] dark:bg-[#242C40]'
                             }`}
                           />
                         )}
                       </div>
 
                       <div
-                        style={{ borderRightColor: isDone ? '#146C43' : col }}
+                        style={{ borderRightColor: isDone ? '#7C3AED' : col }}
                         className={`rounded border border-r-[3px] border-[#E2DDD2] bg-[#FAF8F3] px-2.5 py-2 transition-opacity dark:border-[#242C40] dark:bg-[#0D1322] ${
                           isDone ? 'opacity-65' : ''
                         }`}

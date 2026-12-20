@@ -19,6 +19,7 @@ export type AnswerPrimitiveKind =
   | 'operations_list'
   | 'select_order'
   | 'grid_table'
+  | 'structured_proof'
   | 'direct_svg';
 
 export interface OperationItemSpec {
@@ -77,6 +78,16 @@ export interface SelectOrderConfig {
   directionLabelAr?: string;
 }
 
+export interface ProofCardConfig {
+  titleAr: string;
+  stage1LabelAr: string;
+  stage1PlaceholderAr: string;
+  stage2LabelAr: string;
+  stage2PlaceholderAr: string;
+  stage3LabelAr: string;
+  stage3PlaceholderAr: string;
+}
+
 export interface SubQuestionClassification {
   primitive: AnswerPrimitiveKind;
   mathVariant: MathSlotVariant;
@@ -87,6 +98,7 @@ export interface SubQuestionClassification {
   euclideanHint?: { dividend: string; divisor: string } | null;
   tablePreset?: GridTablePreset;
   selectConfig?: SelectOrderConfig;
+  proofConfig?: ProofCardConfig;
   operationItems?: OperationItemSpec[];
   workspaceProfile: AdaptiveWorkspaceProfile;
   geoDetection: GeoDetection;
@@ -168,29 +180,109 @@ const SYMBOL_SETS: Record<string, ContextualSymbolKey[]> = {
     { label: '−', insert: ' − ', titleAr: 'طرح' },
     { label: '=', insert: ' = ', titleAr: 'يساوي' },
   ],
+  proof: [
+    { label: '⇒', insert: ' ⇒ ', titleAr: 'يستلزم' },
+    { label: '⇔', insert: ' ⇔ ', titleAr: 'يكافئ' },
+    { label: '∈', insert: ' ∈ ', titleAr: 'ينتمي' },
+    { label: '≤', insert: ' ≤ ', titleAr: 'أصغر أو يساوي' },
+    { label: '≥', insert: ' ≥ ', titleAr: 'أكبر أو يساوي' },
+    { label: '≠', insert: ' ≠ ', titleAr: 'لا يساوي' },
+    { label: '∞', insert: '∞', titleAr: 'ما لا نهاية' },
+  ],
 };
 
-function extractSuggestedUnits(text: string): string[] {
+/**
+ * Fix 1 — Strict Physical/Currency Unit Detection.
+ * NEVER matches standalone single letters (`m`, `g`, `h`, `s`, `a`, `L`) when
+ * they appear as algebraic variables, function parameters (`f(x)=m`, `g(x)`),
+ * or geometric labels (`[AB]`, `point A`).
+ * Only returns a unit if:
+ *   1. `explicitUnit` is defined in item schema, OR
+ *   2. A leading digit immediately precedes a real unit, OR
+ *   3. An unambiguous Arabic physical/currency unit word appears.
+ */
+export function extractSuggestedUnits(text: string, explicitUnit?: string): string[] {
   const found: string[] = [];
   const push = (u: string) => {
-    if (!found.includes(u)) found.push(u);
+    const clean = u.trim();
+    if (clean && !found.includes(clean)) found.push(clean);
   };
-  if (/\bcm²\b|سم²|سنتيمتر مربع/.test(text)) push('cm²');
-  if (/\bm²\b|م²|متر مربع/.test(text)) push('m²');
-  if (/\bcm³\b|سم³/.test(text)) push('cm³');
-  if (/\bm³\b|م³/.test(text)) push('m³');
-  if (/\bcm\b|سم|سنتيمتر/.test(text)) push('cm');
-  if (/\bmm\b|ملم/.test(text)) push('mm');
-  if (/\bkm\b|كلم|كيلومتر/.test(text)) push('km');
-  if (/(?<![a-zA-Z])m(?![a-zA-Z²³])|\bمتر\b/.test(text)) push('m');
-  if (/\bkg\b|كغ|كيلوغرام/.test(text)) push('kg');
-  if (/\bg\b|غ|غرام/.test(text)) push('g');
-  if (/\bL\b|\bl\b|لتر/.test(text)) push('L');
-  if (/\bDA\b|دج|دينار/.test(text)) push('DA');
-  if (/°|درجة|زاوية/.test(text)) push('°');
-  if (/قطعة|قطع/.test(text)) push('قطعة');
-  if (/%|نسبة مئوية/.test(text)) push('%');
+
+  if (explicitUnit && explicitUnit.trim()) {
+    push(explicitUnit);
+  }
+
+  // 1. Multi-character / unambiguous physical & currency units strictly preceded by a digit
+  const multiUnitRe =
+    /\b\d+(?:[.,]\d+)?\s*(cm²|m²|dm²|km²|cm³|m³|dm³|km\/h|DA|km|hm|dam|dm|cm|mm|kg|hg|dag|dg|cg|mg|hL|daL|dL|cL|mL|min|ha|°|%)(?![A-Za-z²³])/g;
+  let m: RegExpExecArray | null;
+  while ((m = multiUnitRe.exec(text)) !== null) {
+    push(m[1]);
+  }
+
+  // 2. Single-letter units STRICTLY requiring a leading digit (never bare `m`, `g`, `L`, `h`, `s`)
+  const singleUnitRe = /\b\d+(?:[.,]\d+)?\s*(m|g|L|h|s)(?![A-Za-z²³])/g;
+  while ((m = singleUnitRe.exec(text)) !== null) {
+    push(m[1]);
+  }
+
+  // 3. Unambiguous full Arabic physical/currency unit words (never ambiguous single letters or `قطعة`)
+  if (/سنتيمتر\s+مربع/.test(text)) push('cm²');
+  else if (/سنتيمتر/.test(text)) push('cm');
+  if (/متر\s+مربع/.test(text)) push('m²');
+  if (/متر\s+مكعب/.test(text)) push('m³');
+  if (/سنتيمتر\s+مكعب/.test(text)) push('cm³');
+  if (/كيلومتر/.test(text)) push('km');
+  if (/ميليمتر|مليمتر/.test(text)) push('mm');
+  if (/كيلوغرام/.test(text)) push('kg');
+  if (/(?<!كيلو)غرام/.test(text)) push('g');
+  if (/ميليلتر|مليلتر/.test(text)) push('mL');
+  else if (/سنتيلتر/.test(text)) push('cL');
+  else if (/\bلتر(?:ا|اً|ات)?\b/.test(text)) push('L');
+  if (/دينار|دج(?![أ-ي])/.test(text)) push('DA');
+  if (/نسبة\s+مئوية/.test(text)) push('%');
+  if (/(?:قيس|زاوية|الزاوية)[^.\n]{0,40}درجة|بالدرجات/.test(text)) push('°');
+
   return found.slice(0, 5);
+}
+
+function buildProofConfig(text: string): ProofCardConfig {
+  const isTvi = /مبرهنة\s+القيم\s+المتوسطة|\bTVI\b|حلاً\s+وحيداً|حلا\s+وحيدا|تقبل\s+حلاً/.test(text);
+  const isParametric = /مناقشة\s+بيانية|ناقش\s+بيانياً|ناقش\s+حسب\s+قيم\s+الوسيط|f\(x\)\s*=\s*m/.test(text);
+
+  if (isTvi) {
+    return {
+      titleAr: 'بطاقة برهان مبرهنة القيم المتوسطة (TVI)',
+      stage1LabelAr: '1. المعطيات والشروط (الاستمرارية والرتابة)',
+      stage1PlaceholderAr: 'مثال: الدالة مستمرة ورتيبة تماماً على المجال [a ; b]، ونحسب f(a)×f(b) < 0...',
+      stage2LabelAr: '2. الخاصية / المبرهنة الموظّفة',
+      stage2PlaceholderAr: 'حسب مبرهنة القيم المتوسطة (TVI)...',
+      stage3LabelAr: '3. الاستنتاج (وجود ووحدانية الحل α)',
+      stage3PlaceholderAr: 'ومنه المعادلة تقبل حلاً وحيداً α في المجال المفتوح ]a ; b[...',
+    };
+  }
+
+  if (isParametric) {
+    return {
+      titleAr: 'بطاقة المناقشة البيانية حسب قيم الوسيط',
+      stage1LabelAr: '1. المعطيات وتأويل المعادلة بيانياً',
+      stage1PlaceholderAr: 'حلول المعادلة هي فواصل نقط تقاطع (Cf) مع المستقيم ذي المعادلة y = ...',
+      stage2LabelAr: '2. تقسيم المجالات والقيم الحدية للوسيط',
+      stage2PlaceholderAr: 'نحدّد القيم الحدية للوسيط m (الذروة، المقاربات، المماسات)...',
+      stage3LabelAr: '3. الاستنتاج / حالات المناقشة (عدد وإشارة الحلول)',
+      stage3PlaceholderAr: 'من أجل m < ... لا توجد حلول؛ من أجل m = ... حل مضاعف؛ من أجل m > ...',
+    };
+  }
+
+  return {
+    titleAr: 'بطاقة البرهان والتعليل المنظّم',
+    stage1LabelAr: '1. المعطيات والشروط',
+    stage1PlaceholderAr: 'اذكر المعطيات الأساسية والشروط اللازمة من نص التمرين...',
+    stage2LabelAr: '2. الخاصية / المبرهنة',
+    stage2PlaceholderAr: 'اذكر الخاصية أو المبرهنة أو القاعدة الموظّفة مع التطبيق...',
+    stage3LabelAr: '3. الاستنتاج / حالات المناقشة',
+    stage3PlaceholderAr: 'اكتب النتيجة النهائية المطلوب إثباتها أو خلاصة التعليل...',
+  };
 }
 
 function extractDivisionPair(text: string): { dividend: string; divisor: string } | null {
@@ -460,6 +552,7 @@ export function classifySubQuestion(params: {
   hasFigure?: boolean;
   actionVerbAr?: string;
   isMultiPart?: boolean;
+  explicitUnit?: string;
 }): SubQuestionClassification {
   const {
     subText,
@@ -470,6 +563,7 @@ export function classifySubQuestion(params: {
     hasFigure = false,
     actionVerbAr = '',
     isMultiPart = false,
+    explicitUnit,
   } = params;
 
   const localText = subText.trim();
@@ -493,7 +587,7 @@ export function classifySubQuestion(params: {
     detection: geoDetection,
   });
 
-  const suggestedUnits = extractSuggestedUnits(localText);
+  const suggestedUnits = extractSuggestedUnits(localText, explicitUnit);
 
   // 1. Check GRID TABLE COMPOSER first (divisibility, approximation/rounding, variation/sign, generic table)
   const isDivisibilityTable =
@@ -635,6 +729,30 @@ export function classifySubQuestion(params: {
       workspaceProfile,
       geoDetection,
       shouldRenderPromptFigure: false,
+    };
+  }
+
+  // 3.5. Check STRUCTURED PROOF / TVI / JUSTIFICATION / PARAMETRIC DISCUSSION
+  // Never fall back to a 1-line numeric input with false unit badges for proofs or discussions.
+  const isProofOrDiscussion =
+    !isPrimary &&
+    /برهن|أثبت|بيّن|بين\s+أن|علّل|برّر|مبرهنة\s+القيم\s+المتوسطة|\bTVI\b|مناقشة\s+بيانية|ناقش\s+بيانياً|ناقش\s+حسب\s+قيم\s+الوسيط|f\(x\)\s*=\s*m/i.test(
+      localText
+    ) &&
+    !/القسمة\s+الإقليدية|أنجز\s+(?:القسمة|العمليات)/.test(localText);
+
+  if (isProofOrDiscussion) {
+    const isGeoProof = /زاوية|مثلث|طالس|فيثاغورس|دائرة|متوازي|متعامد|شعاع|استقامية/.test(localText);
+    return {
+      primitive: 'structured_proof',
+      mathVariant: 'symbolic',
+      contextualSymbols: isGeoProof ? SYMBOL_SETS.geometryText : SYMBOL_SETS.proof,
+      suggestedUnits: [],
+      hasWordQuestion: false,
+      proofConfig: buildProofConfig(localText),
+      workspaceProfile,
+      geoDetection,
+      shouldRenderPromptFigure: geoDetection.kind !== 'none' && (isGeoProof || geoDetection.functions.length > 0 || hasFigure),
     };
   }
 

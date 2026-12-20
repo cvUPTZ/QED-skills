@@ -25,6 +25,7 @@ import {
   GridTablePreset,
   MathSlotVariant,
   OperationItemSpec,
+  ProofCardConfig,
   SelectOrderConfig,
 } from '../lib/subQuestionClassifier';
 
@@ -56,6 +57,8 @@ interface SilentDraftPanelProps {
   draft: SilentDraftState;
   onChange: (next: SilentDraftState) => void;
   onInputFocus?: () => void;
+  defaultOpenOverride?: boolean;
+  titleAr?: string;
 }
 
 type DraftTabId = 'steps' | 'scratch' | 'paper';
@@ -65,15 +68,18 @@ export const SilentDraftPanel: React.FC<SilentDraftPanelProps> = ({
   draft,
   onChange,
   onInputFocus,
+  defaultOpenOverride,
+  titleAr,
 }) => {
   const isHigh = /^[1-3]AS/i.test(track);
-  const [open, setOpen] = useState<boolean>(isHigh);
+  const initialOpen = defaultOpenOverride !== undefined ? defaultOpenOverride : isHigh;
+  const [open, setOpen] = useState<boolean>(initialOpen);
   const [tab, setTab] = useState<DraftTabId>('steps');
   const fileRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    setOpen(/^[1-3]AS/i.test(track));
-  }, [track]);
+    setOpen(defaultOpenOverride !== undefined ? defaultOpenOverride : /^[1-3]AS/i.test(track));
+  }, [track, defaultOpenOverride]);
 
   const hasContent = Boolean(
     draft.stepsText.trim() || draft.scratchText.trim() || draft.paperDone || draft.paperImageDataUrl
@@ -98,7 +104,7 @@ export const SilentDraftPanel: React.FC<SilentDraftPanelProps> = ({
   };
 
   return (
-    <section className="qv2-draft" aria-label="مسوّدة الحل أو دفتري">
+    <section className="qv2-draft" aria-label={titleAr || 'مسوّدة الحل أو دفتري'}>
       <button
         type="button"
         className="qv2-draft-head"
@@ -107,7 +113,7 @@ export const SilentDraftPanel: React.FC<SilentDraftPanelProps> = ({
       >
         <div className="qv2-draft-title">
           <NotebookPen size={15} className="qv2-accent-ic" />
-          <span>مسوّدة الحل أو دفتري الورقي</span>
+          <span>{titleAr || 'مسوّدة الحل أو دفتري الورقي'}</span>
           {hasContent && <span className="qv2-dot-filled" aria-label="تحتوي على ملاحظات" />}
         </div>
         <span className="qv2-draft-toggle">
@@ -118,7 +124,7 @@ export const SilentDraftPanel: React.FC<SilentDraftPanelProps> = ({
 
       {open && (
         <div className="qv2-draft-body">
-          <div className="qv2-seg-tabs" role="tablist" aria-label="أوضاع المسوّدة">
+          <div className="qv2-seg-tabs qv2-draft-tabs-3" role="tablist" aria-label="أوضاع المسوّدة">
             <button
               type="button"
               role="tab"
@@ -146,7 +152,7 @@ export const SilentDraftPanel: React.FC<SilentDraftPanelProps> = ({
               onClick={() => setTab('paper')}
             >
               <Camera size={14} />
-              دفتري / صورة الورقة
+              صورة الورقة
             </button>
           </div>
 
@@ -601,7 +607,7 @@ export const MathSlotInput: React.FC<MathSlotInputProps> = ({
         <div className="qv2-field-group">
           <input
             type="text"
-            dir="ltr"
+            dir={value ? 'ltr' : 'rtl'}
             className="qv2-math-input qv2-math-input-lg"
             value={value}
             onFocus={(e) => {
@@ -619,8 +625,8 @@ export const MathSlotInput: React.FC<MathSlotInputProps> = ({
               variant === 'interval'
                 ? 'مثال: [-2 ; +∞['
                 : variant === 'unit_numeric'
-                  ? 'اكتب النتيجة العددية…'
-                  : 'اكتب الإجابة النهائية هنا…'
+                  ? 'اكتب النتيجة العددية هنا...'
+                  : 'اكتب الإجابة النهائية هنا...'
             }
           />
 
@@ -1406,7 +1412,7 @@ export const OperationsListComposer: React.FC<OperationsListComposerProps> = ({
                       inputRefs.current[`${op.id}__0`] = node;
                     }}
                     type="text"
-                    dir="ltr"
+                    dir={slots[0] ? 'ltr' : 'rtl'}
                     className="qv2-math-input qv2-op-in"
                     value={slots[0] || ''}
                     onFocus={() => {
@@ -1426,8 +1432,8 @@ export const OperationsListComposer: React.FC<OperationsListComposerProps> = ({
                     }}
                     placeholder={
                       op.blankCount === 1
-                        ? 'اكتب القيمة المناسبة في الفراغ…'
-                        : 'اكتب جواب هذه العملية…'
+                        ? 'اكتب القيمة المناسبة في الفراغ...'
+                        : 'اكتب جواب هذه العملية...'
                     }
                   />
                   {op.unitHint && (
@@ -1493,6 +1499,231 @@ export const OperationsListComposer: React.FC<OperationsListComposerProps> = ({
           )}
         </>
       )}
+    </div>
+  );
+};
+
+/* =========================================================================
+   4.5. STRUCTURED 3-STAGE PROOF CARD (Fix 3)
+   - Dedicated composer for Proofs, TVI, Justification & Parametric Discussions
+   - 3 clear stages: 1. المعطيات والشروط → 2. الخاصية / المبرهنة → 3. الاستنتاج
+   - Includes contextual symbol bar + prominent paper/camera capture option
+   ========================================================================= */
+
+interface StructuredProofCardProps {
+  config: ProofCardConfig;
+  value: string;
+  onChange: (next: string) => void;
+  draft: SilentDraftState;
+  onDraftChange: (next: SilentDraftState) => void;
+  contextualSymbols: ContextualSymbolKey[];
+  onInputFocus?: () => void;
+}
+
+const PROOF_STAGE_PREFIXES = ['[1] ', '[2] ', '[3] '] as const;
+
+function parseProofStages(raw: string): [string, string, string] {
+  if (!raw.trim()) return ['', '', ''];
+  const s1 = raw.match(/\[1\]\s*([\s\S]*?)(?=\n\[2\]|\n\[3\]|$)/);
+  const s2 = raw.match(/\[2\]\s*([\s\S]*?)(?=\n\[3\]|$)/);
+  const s3 = raw.match(/\[3\]\s*([\s\S]*?)$/);
+  if (s1 || s2 || s3) {
+    return [
+      s1 ? s1[1].trim() : '',
+      s2 ? s2[1].trim() : '',
+      s3 ? s3[1].trim() : '',
+    ];
+  }
+  return [raw, '', ''];
+}
+
+function serializeProofStages(stages: [string, string, string]): string {
+  const parts: string[] = [];
+  stages.forEach((txt, idx) => {
+    const clean = txt.trim();
+    if (clean) parts.push(`${PROOF_STAGE_PREFIXES[idx]}${clean}`);
+  });
+  return parts.join('\n');
+}
+
+export const StructuredProofCard: React.FC<StructuredProofCardProps> = ({
+  config,
+  value,
+  onChange,
+  draft,
+  onDraftChange,
+  contextualSymbols,
+  onInputFocus,
+}) => {
+  const [stages, setStages] = useState<[string, string, string]>(() => parseProofStages(value));
+  const activeStageRef = useRef<0 | 1 | 2>(0);
+  const textareaRefs = useRef<Array<HTMLTextAreaElement | null>>([null, null, null]);
+  const fileRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (!value.trim()) {
+      setStages(['', '', '']);
+    }
+  }, [value]);
+
+  const updateStage = (idx: 0 | 1 | 2, nextText: string) => {
+    const next: [string, string, string] = [...stages] as [string, string, string];
+    next[idx] = nextText;
+    setStages(next);
+    onChange(serializeProofStages(next));
+  };
+
+  const insertSymbol = (insert: string, back = 0) => {
+    const idx = activeStageRef.current;
+    const el = textareaRefs.current[idx];
+    const current = stages[idx];
+    if (!el) {
+      updateStage(idx, current + insert);
+      return;
+    }
+    const start = el.selectionStart ?? current.length;
+    const end = el.selectionEnd ?? current.length;
+    const nextText = current.slice(0, start) + insert + current.slice(end);
+    updateStage(idx, nextText);
+    const caret = Math.max(0, start + insert.length - back);
+    requestAnimationFrame(() => {
+      el.focus();
+      try {
+        el.setSelectionRange(caret, caret);
+      } catch {
+        // Ignore selection errors on unfocused inputs
+      }
+    });
+  };
+
+  const handlePaperUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file || !file.type.startsWith('image/')) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const url = typeof reader.result === 'string' ? reader.result : null;
+      if (url) {
+        onDraftChange({
+          ...draft,
+          paperDone: true,
+          paperImageDataUrl: url,
+          paperFileName: file.name,
+        });
+      }
+    };
+    reader.readAsDataURL(file);
+  };
+
+  const stageSpecs: Array<{ idx: 0 | 1 | 2; num: string; label: string; placeholder: string }> = [
+    { idx: 0, num: '1', label: config.stage1LabelAr, placeholder: config.stage1PlaceholderAr },
+    { idx: 1, num: '2', label: config.stage2LabelAr, placeholder: config.stage2PlaceholderAr },
+    { idx: 2, num: '3', label: config.stage3LabelAr, placeholder: config.stage3PlaceholderAr },
+  ];
+
+  return (
+    <div className="qv2-proof-card" aria-label={config.titleAr}>
+      <div className="qv2-proof-head">
+        <strong>{config.titleAr}</strong>
+        <span>رتّب خطوات برهانك في المراحل الثلاث، أو أنجزه على دفترك وأرفق صورته.</span>
+      </div>
+
+      <div className="qv2-proof-stages">
+        {stageSpecs.map((st) => (
+          <label key={st.num} className="qv2-proof-stage">
+            <span className="qv2-proof-stage-lbl">
+              <span className="qv2-proof-step-num">{st.num}</span>
+              <span>{st.label}</span>
+            </span>
+            <textarea
+              ref={(node) => {
+                textareaRefs.current[st.idx] = node;
+              }}
+              rows={2}
+              dir="rtl"
+              className="qv2-textarea"
+              value={stages[st.idx]}
+              onFocus={() => {
+                activeStageRef.current = st.idx;
+                onInputFocus?.();
+              }}
+              onChange={(e) => updateStage(st.idx, e.target.value)}
+              placeholder={st.placeholder}
+            />
+          </label>
+        ))}
+      </div>
+
+      {/* Single compact non-wrapping contextual symbol strip */}
+      <div className="qv2-sym-bar" aria-label="رموز البرهان المختصرة">
+        <div className="qv2-sym-keys" dir="ltr">
+          {contextualSymbols.slice(0, 7).map((k) => (
+            <button
+              key={k.label}
+              type="button"
+              className="qv2-sym-key"
+              title={k.titleAr || k.label}
+              onMouseDown={(e) => e.preventDefault()}
+              onClick={() => insertSymbol(k.insert, k.back ?? 0)}
+            >
+              {k.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Prominent Notebook / Paper Capture Option */}
+      <div className="qv2-proof-paper">
+        <div className="qv2-proof-paper-row">
+          <label className="qv2-check-row">
+            <input
+              type="checkbox"
+              checked={draft.paperDone}
+              onChange={(e) => onDraftChange({ ...draft, paperDone: e.target.checked })}
+            />
+            <span>كتبت البرهان الكامل على دفتري الورقي</span>
+          </label>
+
+          <div className="qv2-paper-actions">
+            <input
+              ref={fileRef}
+              type="file"
+              accept="image/*"
+              capture="environment"
+              style={{ display: 'none' }}
+              onChange={handlePaperUpload}
+            />
+            <button
+              type="button"
+              className="qv2-btn-outline sm"
+              onClick={() => fileRef.current?.click()}
+            >
+              <Camera size={14} />
+              <span>{draft.paperImageDataUrl ? 'تغيير صورة الورقة' : 'دفتري / صورة الورقة'}</span>
+            </button>
+            {draft.paperImageDataUrl && (
+              <button
+                type="button"
+                className="qv2-btn-ghost sm danger"
+                onClick={() =>
+                  onDraftChange({ ...draft, paperImageDataUrl: null, paperFileName: null })
+                }
+              >
+                <Trash2 size={14} />
+                حذف
+              </button>
+            )}
+          </div>
+        </div>
+
+        {draft.paperImageDataUrl && (
+          <div className="qv2-paper-preview">
+            <img
+              src={draft.paperImageDataUrl}
+              alt={draft.paperFileName || 'صورة البرهان من الدفتر'}
+            />
+          </div>
+        )}
+      </div>
     </div>
   );
 };
@@ -1740,6 +1971,7 @@ export const TeacherSlideOverDrawer: React.FC<TeacherSlideOverDrawerProps> = ({
                 <option value="operations_list">جواب تحت كل عملية (OperationsList)</option>
                 <option value="select_order">اختيار ومقارنة وترتيب (SelectOrderBoard)</option>
                 <option value="grid_table">جدول تفاعلي (GridTableComposer)</option>
+                <option value="structured_proof">بطاقة البرهان المنظّم (StructuredProofCard)</option>
                 <option value="direct_svg">لوحة الرسم المباشر 68% (DirectOnSvg)</option>
               </select>
             </label>

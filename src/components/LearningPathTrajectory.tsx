@@ -98,7 +98,7 @@ const MasteryRingGauge: React.FC<{ value: number }> = ({ value }) => {
   const r = 8.5;
   const c = 2 * Math.PI * r;
   const off = c * (1 - pct / 100);
-  const col = pct >= 70 ? '#146C43' : pct < 35 ? '#B42318' : '#A16207';
+  const col = pct >= 70 ? '#7C3AED' : pct < 35 ? '#B42318' : '#A16207';
   return (
     <span className="font-mono-math inline-flex items-center gap-1.5 text-[11px] font-bold">
       <svg width={22} height={22} viewBox="0 0 22 22" className="shrink-0">
@@ -231,7 +231,7 @@ export const LearningPathTrajectory: React.FC<LearningPathTrajectoryProps> = ({
       const isFrontier = (studentMastery[s] ?? 0) >= 0.7 && t === dag.nextId;
       const isGap = (studentMastery[s] ?? 0) < 0.35;
       const stroke = bothOk
-        ? '#146C43'
+        ? '#7C3AED'
         : isFrontier
           ? '#6C22A6'
           : isGap
@@ -291,7 +291,7 @@ export const LearningPathTrajectory: React.FC<LearningPathTrajectoryProps> = ({
           <span className="rounded border border-[#E2DDD2] bg-[#FFFFFF] px-2.5 py-1 font-semibold text-[#17161B] dark:border-[#242C40] dark:bg-[#111624] dark:text-[#F3F4F6]">
             التلميذ: {studentName}
           </span>
-          <span className="font-mono-math rounded border border-[#E2DDD2] bg-[#FFFFFF] px-2.5 py-1 font-bold text-[#146C43] dark:border-[#242C40] dark:bg-[#111624] dark:text-[#34D399]">
+          <span className="font-mono-math rounded border border-[#E2DDD2] bg-[#FFFFFF] px-2.5 py-1 font-bold text-[#7C3AED] dark:border-[#242C40] dark:bg-[#111624] dark:text-[#C9A0F0]">
             {dag.masteredCount} / {dag.ids.length} ({pctDone}%)
           </span>
           <span className="font-mono-math rounded border border-[#E2DDD2] bg-[#FFFFFF] px-2.5 py-1 font-semibold text-[#64606E] dark:border-[#242C40] dark:bg-[#111624] dark:text-[#94A3B8]">
@@ -336,7 +336,7 @@ export const LearningPathTrajectory: React.FC<LearningPathTrajectoryProps> = ({
       {/* Thin Mastery Progress Rail */}
       <div className="h-1 w-full bg-[#EFEAE0] dark:bg-[#1A2133]">
         <div
-          className="h-full bg-[#146C43] transition-[width] duration-300 dark:bg-[#34D399]"
+          className="h-full bg-[#7C3AED] transition-[width] duration-300 dark:bg-[#C9A0F0]"
           style={{ width: `${pctDone}%` }}
         />
       </div>
@@ -413,13 +413,13 @@ export const LearningPathTrajectory: React.FC<LearningPathTrajectoryProps> = ({
                       : isNext || isTgt
                         ? 'border-[#6C22A6] border-2 dark:border-[#B779FF]'
                         : isOk
-                          ? 'border-[#146C43]/60 dark:border-[#34D399]/60'
+                          ? 'border-[#7C3AED]/60 dark:border-[#C9A0F0]/60'
                           : isGap
                             ? 'border-[#B42318]/65 dark:border-[#F87171]/65'
                             : 'border-[#E2DDD2] dark:border-[#242C40]';
 
                     const bgCls = isOk
-                      ? 'bg-[#146C43]/[0.04] dark:bg-[#111624]'
+                      ? 'bg-[#7C3AED]/[0.04] dark:bg-[#111624]'
                       : isNext
                         ? 'bg-[#6C22A6]/[0.05] dark:bg-[#14192C]'
                         : isGap
@@ -451,7 +451,7 @@ export const LearningPathTrajectory: React.FC<LearningPathTrajectoryProps> = ({
                               ★ الهدف
                             </span>
                           ) : isOk ? (
-                            <span className="rounded bg-[#146C43]/14 px-1.5 py-0.5 text-[10px] font-bold text-[#146C43] dark:text-[#34D399]">
+                            <span className="rounded bg-[#7C3AED]/14 px-1.5 py-0.5 text-[10px] font-bold text-[#7C3AED] dark:text-[#C9A0F0]">
                               ✓ متقَنة
                             </span>
                           ) : isNext ? (
@@ -484,8 +484,8 @@ export const LearningPathTrajectory: React.FC<LearningPathTrajectoryProps> = ({
                             }}
                             className={`rounded border px-1.5 py-0.5 text-[10px] font-bold transition-colors ${
                               isOk
-                                ? 'border-[#146C43] bg-[#146C43] text-white'
-                                : 'border-[#E2DDD2] bg-[#FAF8F3] text-[#17161B] hover:border-[#146C43] dark:border-[#242C40] dark:bg-[#0D1322] dark:text-[#E6E9F0]'
+                                ? 'border-[#7C3AED] bg-[#7C3AED] text-white'
+                                : 'border-[#E2DDD2] bg-[#FAF8F3] text-[#17161B] hover:border-[#7C3AED] dark:border-[#242C40] dark:bg-[#0D1322] dark:text-[#E6E9F0]'
                             }`}
                           >
                             {isOk ? '✓' : 'إتقان'}
@@ -595,13 +595,13 @@ export const PathSidebarSummaryCard: React.FC<{
     <div className="rounded-md border border-[#E2DDD2] bg-[#FAF8F3] p-3 dark:border-[#242C40] dark:bg-[#0D1322]">
       <div className="flex items-center justify-between text-xs font-bold text-[#17161B] dark:text-[#F3F4F6]">
         <span>المسار الشخصي · {dag.ids.length} محطة</span>
-        <span dir="ltr" className="font-mono-math text-[#146C43] dark:text-[#34D399]">
+        <span dir="ltr" className="font-mono-math text-[#7C3AED] dark:text-[#C9A0F0]">
           {dag.masteredCount}/{dag.ids.length} ({pct}%)
         </span>
       </div>
       <div className="my-2 h-1.5 overflow-hidden rounded bg-[#E2DDD2] dark:bg-[#242C40]">
         <div
-          className="h-full bg-[#146C43] transition-[width] dark:bg-[#34D399]"
+          className="h-full bg-[#7C3AED] transition-[width] dark:bg-[#C9A0F0]"
           style={{ width: `${pct}%` }}
         />
       </div>

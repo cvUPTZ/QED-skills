@@ -5,7 +5,6 @@ export type BrandLogoTone =
   | 'full'
   | 'full-dark'
   | 'accent-tile'
-  | 'emerald-tile'
   | 'mono-ink'
   | 'mono-white'
   | 'black';
@@ -22,43 +21,35 @@ interface TonePalette {
 const PALETTES: Record<BrandLogoTone, TonePalette> = {
   full: {
     tileBg: null,
-    frame: '#17161B',
-    halmos: '#6C22A6',
-    wordmark: '#17161B',
-    subtext: '#64606E',
-    rule: '#E2DDD2',
+    frame: '#0A0E1A',
+    halmos: '#E5484D',
+    wordmark: '#0A0E1A',
+    subtext: '#3B4256',
+    rule: '#DED9CE',
   },
   'full-dark': {
     tileBg: null,
     frame: '#F3F4F6',
-    halmos: '#B779FF',
+    halmos: '#FF8A80',
     wordmark: '#F3F4F6',
-    subtext: '#94A3B8',
-    rule: '#242C40',
+    subtext: '#9BA5BE',
+    rule: '#2A3150',
   },
   'accent-tile': {
-    tileBg: '#6C22A6',
-    frame: '#FAF8F3',
-    halmos: '#FAF8F3',
-    wordmark: '#17161B',
-    subtext: '#64606E',
-    rule: '#E2DDD2',
-  },
-  'emerald-tile': {
-    tileBg: '#0B5D4B',
-    frame: '#FDFCF9',
-    halmos: '#F0B429',
-    wordmark: '#141C1A',
-    subtext: '#51605B',
-    rule: '#DCE3DF',
+    tileBg: '#9B27E0',
+    frame: '#FFFDF8',
+    halmos: '#E5484D',
+    wordmark: '#0A0E1A',
+    subtext: '#3B4256',
+    rule: '#DED9CE',
   },
   'mono-ink': {
     tileBg: null,
-    frame: '#17161B',
-    halmos: '#17161B',
-    wordmark: '#17161B',
-    subtext: '#17161B',
-    rule: '#17161B',
+    frame: '#0A0E1A',
+    halmos: '#0A0E1A',
+    wordmark: '#0A0E1A',
+    subtext: '#0A0E1A',
+    rule: '#0A0E1A',
   },
   'mono-white': {
     tileBg: null,
@@ -101,7 +92,7 @@ export const QEDSymbolSvg: React.FC<QEDSymbolSvgProps> = ({
   className,
 }) => {
   const pal = PALETTES[tone];
-  const hasTile = asTile || tone === 'accent-tile' || tone === 'emerald-tile';
+  const hasTile = asTile || tone === 'accent-tile';
   const tileFill = pal.tileBg ?? (tone === 'full-dark' ? '#171D2E' : '#FAF8F3');
   const gridLines = [8, 16, 24, 32, 40, 48, 56];
 
@@ -121,7 +112,7 @@ export const QEDSymbolSvg: React.FC<QEDSymbolSvgProps> = ({
           y="0"
           width="64"
           height="64"
-          rx={tone === 'emerald-tile' ? '4' : '10'}
+          rx="10"
           fill={tileFill}
           stroke={tone === 'full' ? '#E2DDD2' : undefined}
           strokeWidth={tone === 'full' ? '1.5' : undefined}
@@ -152,8 +143,8 @@ export const QEDSymbolSvg: React.FC<QEDSymbolSvgProps> = ({
               <line x1="0" y1={n} x2="64" y2={n} />
             </React.Fragment>
           ))}
-          <line x1="16" y1="16" x2="48" y2="48" stroke="#6C22A6" strokeDasharray="2 2" />
-          <circle cx="32" cy="32" r="16" fill="none" stroke="#1B8A8F" strokeDasharray="2 2" />
+          <line x1="16" y1="16" x2="48" y2="48" stroke="#9B27E0" strokeDasharray="2 2" />
+          <circle cx="32" cy="32" r="16" fill="none" stroke="#E5484D" strokeDasharray="2 2" />
         </g>
       )}
 
@@ -161,10 +152,28 @@ export const QEDSymbolSvg: React.FC<QEDSymbolSvgProps> = ({
       <path d="M16 16H48V38H40V24H24V40H32V48H16Z" fill={pal.frame} />
 
       {/* Solid Halmos Proof Tombstone (∎) */}
-      <rect x="36" y="36" width="12" height="12" fill={pal.halmos} />
+      <rect x="36" y="36" width="12" height="12" rx="2" fill={pal.halmos} />
     </svg>
   );
 };
+
+/**
+ * QED Design System v2.0 Brand Mark:
+ * Spaced bold monospace `QED` + crimson rounded square tombstone `∎` (#E5484D / Dark #FF8A80).
+ */
+export const QEDMonogramV2: React.FC<{ size?: number; className?: string }> = ({
+  size = 16,
+  className = '',
+}) => (
+  <span
+    dir="ltr"
+    className={`qv2-brand-monogram inline-flex items-center gap-2 select-none ${className}`}
+    style={{ fontSize: `${size}px` }}
+  >
+    <span className="qv2-brand-letters">QED</span>
+    <span className="qv2-brand-stamp" aria-hidden="true" />
+  </span>
+);
 
 interface QEDBrandMarkProps {
   variant?: BrandLogoVariant;

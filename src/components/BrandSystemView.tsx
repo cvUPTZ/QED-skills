@@ -220,13 +220,13 @@ export const BrandSystemView: React.FC<BrandSystemViewProps> = ({ subTab }) => {
 
             <div className="mt-4 grid gap-6 md:grid-cols-2">
               <div className="rounded-lg border border-[#E2DDD2] bg-[#FFFFFF] p-5 dark:border-[#242C40] dark:bg-[#111624]">
-                <div className="text-xs font-bold text-[#146C43] dark:text-[#34D399]">
+                <div className="text-xs font-bold text-[#7C3AED] dark:text-[#C9A0F0]">
                   ما يجب أن توصله العلامة
                 </div>
                 <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-[#17161B] dark:text-[#E6E9F0]">
                   {BRAND_STRATEGY_FOUNDATION.archetype.communicate.map((item) => (
                     <li key={item} className="flex items-start gap-2">
-                      <span className="font-mono-math mt-0.5 text-xs font-bold text-[#146C43] dark:text-[#34D399]">
+                      <span className="font-mono-math mt-0.5 text-xs font-bold text-[#7C3AED] dark:text-[#C9A0F0]">
                         ✓
                       </span>
                       <span>{item}</span>
@@ -1037,7 +1037,7 @@ export const BrandSystemView: React.FC<BrandSystemViewProps> = ({ subTab }) => {
 
                 {/* Semantic Alerts (No hue-only, no thick left bar) */}
                 <div className="space-y-2 border-t border-[#EFEAE0] pt-4 text-xs dark:border-[#1E2436]">
-                  <div className="flex items-start gap-2 rounded-md border border-[#146C43]/30 bg-[#146C43]/6 px-3.5 py-2.5 text-[#146C43] dark:border-[#34D399]/30 dark:bg-[#146C43]/15 dark:text-[#34D399]">
+                  <div className="flex items-start gap-2 rounded-md border border-[#7C3AED]/30 bg-[#7C3AED]/6 px-3.5 py-2.5 text-[#7C3AED] dark:border-[#C9A0F0]/30 dark:bg-[#7C3AED]/15 dark:text-[#C9A0F0]">
                     <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
                     <span>
                       <strong>إتقان مستقل:</strong> أتمّ التلميذ خطوة PGCD دون تلميحات — تُستثنى من
@@ -1097,7 +1097,7 @@ export const BrandSystemView: React.FC<BrandSystemViewProps> = ({ subTab }) => {
                       specimenInputState === 'error'
                         ? 'border-[#B42318] dark:border-[#F87171]'
                         : specimenInputState === 'success'
-                          ? 'border-[#146C43] dark:border-[#34D399]'
+                          ? 'border-[#7C3AED] dark:border-[#C9A0F0]'
                           : 'border-[#E2DDD2] dark:border-[#242C40]'
                     }`}
                   />
@@ -1106,7 +1106,7 @@ export const BrandSystemView: React.FC<BrandSystemViewProps> = ({ subTab }) => {
                       specimenInputState === 'error'
                         ? 'font-semibold text-[#B42318] dark:text-[#F87171]'
                         : specimenInputState === 'success'
-                          ? 'font-semibold text-[#146C43] dark:text-[#34D399]'
+                          ? 'font-semibold text-[#7C3AED] dark:text-[#C9A0F0]'
                           : 'text-[#64606E] dark:text-[#94A3B8]'
                     }`}
                   >
@@ -1144,7 +1144,7 @@ export const BrandSystemView: React.FC<BrandSystemViewProps> = ({ subTab }) => {
                           <td className="font-mono-math py-2 text-left text-[#64606E] dark:text-[#94A3B8]">
                             {count}
                           </td>
-                          <td className="font-mono-math py-2 text-left font-bold text-[#146C43] dark:text-[#34D399]">
+                          <td className="font-mono-math py-2 text-left font-bold text-[#7C3AED] dark:text-[#C9A0F0]">
                             {pct}
                           </td>
                         </tr>
@@ -1217,7 +1217,7 @@ export const BrandSystemView: React.FC<BrandSystemViewProps> = ({ subTab }) => {
                   className="inline-flex h-8 items-center gap-1.5 rounded-md border border-[#E2DDD2] bg-[#FAF8F3] px-3 text-xs font-semibold text-[#17161B] hover:border-[#6C22A6] dark:border-[#242C40] dark:bg-[#0D1322] dark:text-[#F3F4F6]"
                 >
                   {copiedId === 'tokens-code' ? (
-                    <Check className="h-3.5 w-3.5 text-[#146C43]" />
+                    <Check className="h-3.5 w-3.5 text-[#7C3AED]" />
                   ) : (
                     <Copy className="h-3.5 w-3.5" />
                   )}
@@ -1289,7 +1289,7 @@ export const BrandSystemView: React.FC<BrandSystemViewProps> = ({ subTab }) => {
                   onClick={() => setSimulateReducedMotion((r) => !r)}
                   className={`h-8 rounded-md border px-3 text-xs font-semibold ${
                     simulateReducedMotion
-                      ? 'border-[#146C43] bg-[#146C43]/10 text-[#146C43] dark:text-[#34D399]'
+                      ? 'border-[#7C3AED] bg-[#7C3AED]/10 text-[#7C3AED] dark:text-[#C9A0F0]'
                       : 'border-[#E2DDD2] bg-[#FAF8F3] text-[#64606E] dark:border-[#242C40] dark:bg-[#0D1322] dark:text-[#94A3B8]'
                   }`}
                 >
@@ -1413,7 +1413,7 @@ export const BrandSystemView: React.FC<BrandSystemViewProps> = ({ subTab }) => {
                       <td className="px-4 py-2.5 font-bold text-[#17161B] dark:text-[#F3F4F6]">
                         {row.axis}
                       </td>
-                      <td className="px-3 py-2.5 font-bold text-[#146C43] dark:text-[#34D399]">
+                      <td className="px-3 py-2.5 font-bold text-[#7C3AED] dark:text-[#C9A0F0]">
                         ✓ {row.status}
                       </td>
                       <td className="px-4 py-2.5 text-[#64606E] dark:text-[#CBD5E1]">
@@ -1492,7 +1492,7 @@ export const BrandSystemView: React.FC<BrandSystemViewProps> = ({ subTab }) => {
                     </ul>
                   </div>
 
-                  <div className="mt-4 border-t border-[#EFEAE0] pt-3 text-[11.5px] leading-relaxed text-[#146C43] dark:border-[#1E2436] dark:text-[#34D399]">
+                  <div className="mt-4 border-t border-[#EFEAE0] pt-3 text-[11.5px] leading-relaxed text-[#7C3AED] dark:border-[#1E2436] dark:text-[#C9A0F0]">
                     <strong>البديل المُنفَّذ في QED: </strong>
                     {group.qedEnforcement}
                   </div>
@@ -1572,7 +1572,7 @@ export const BrandSystemView: React.FC<BrandSystemViewProps> = ({ subTab }) => {
                   <div
                     className={`font-mono-math text-lg font-bold ${
                       rejectionScore.passed === rejectionScore.total
-                        ? 'text-[#146C43] dark:text-[#34D399]'
+                        ? 'text-[#7C3AED] dark:text-[#C9A0F0]'
                         : 'text-[#B42318] dark:text-[#F87171]'
                     }`}
                   >
@@ -1652,7 +1652,7 @@ export const BrandSystemView: React.FC<BrandSystemViewProps> = ({ subTab }) => {
                           ans === true
                             ? q.failIfYes
                               ? 'border-[#B42318] bg-[#B42318] text-white'
-                              : 'border-[#146C43] bg-[#146C43] text-white'
+                              : 'border-[#7C3AED] bg-[#7C3AED] text-white'
                             : 'border-[#E2DDD2] bg-[#FFFFFF] text-[#64606E] dark:border-[#242C40] dark:bg-[#111624] dark:text-[#94A3B8]'
                         }`}
                       >
@@ -1664,7 +1664,7 @@ export const BrandSystemView: React.FC<BrandSystemViewProps> = ({ subTab }) => {
                         className={`h-7 rounded border px-2.5 text-xs font-bold transition-colors ${
                           ans === false
                             ? q.failIfYes
-                              ? 'border-[#146C43] bg-[#146C43] text-white'
+                              ? 'border-[#7C3AED] bg-[#7C3AED] text-white'
                               : 'border-[#B42318] bg-[#B42318] text-white'
                             : 'border-[#E2DDD2] bg-[#FFFFFF] text-[#64606E] dark:border-[#242C40] dark:bg-[#111624] dark:text-[#94A3B8]'
                         }`}
@@ -1674,7 +1674,7 @@ export const BrandSystemView: React.FC<BrandSystemViewProps> = ({ subTab }) => {
                       <span
                         className={`font-mono-math w-11 text-left text-[11px] font-bold ${
                           isPassing
-                            ? 'text-[#146C43] dark:text-[#34D399]'
+                            ? 'text-[#7C3AED] dark:text-[#C9A0F0]'
                             : 'text-[#B42318] dark:text-[#F87171]'
                         }`}
                       >
@@ -1695,7 +1695,7 @@ export const BrandSystemView: React.FC<BrandSystemViewProps> = ({ subTab }) => {
             <ol className="mt-4 grid gap-x-8 gap-y-3 border-t border-[#E2DDD2] pt-4 text-xs sm:grid-cols-2 lg:grid-cols-3 dark:border-[#242C40]">
               {PHASE13_ANTI_SLOP_STANDARD.acceptanceCriteria.map((item, i) => (
                 <li key={item} className="flex items-start gap-2.5 leading-relaxed">
-                  <span className="font-mono-math font-bold text-[#146C43] dark:text-[#34D399]">
+                  <span className="font-mono-math font-bold text-[#7C3AED] dark:text-[#C9A0F0]">
                     0{i + 1}
                   </span>
                   <span className="text-[#17161B] dark:text-[#E6E9F0]">{item}</span>
