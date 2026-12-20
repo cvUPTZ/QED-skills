@@ -182,14 +182,29 @@
   transition: opacity 140ms ease;
 }
 
-.qp-print-btn:hover {
+.qp-print-btn:hover:not(:disabled) {
   opacity: 0.88;
+}
+
+.qp-print-btn:disabled {
+  opacity: 0.55;
+  cursor: wait;
 }
 
 .dark .qp-print-btn {
   background: #F5F5F4;
   color: #0A0E1A;
   border-color: #F5F5F4;
+}
+
+.qp-bar-error {
+  max-width: 980px;
+  margin: 0 auto 8px;
+  padding: 6px 12px;
+  font-size: 13px;
+  color: #B42318;
+  background: #FEF3F2;
+  border: 1px solid #FECDCA;
 }
 
 /* ==================== A4 ARCHIVAL PAPER STAGE ==================== */

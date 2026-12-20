@@ -1,11 +1,12 @@
-import React, { useMemo, useState } from 'react';
-import { ArrowRight, Lock, Printer } from 'lucide-react';
+import React, { useMemo, useRef, useState } from 'react';
+import { ArrowRight, Download, Loader2, Lock, Printer } from 'lucide-react';
 import '../styles/paperDiagnostic.css';
 import { MathExpr, MathText, SolutionStepLines } from './MathText';
 import { detectGeoContext, GeoGraphFigure, hasRenderableGeoVisual } from './GeoGraphFigure';
 import { extractExerciseStructure } from '../lib/examLineFormatter';
 import { classifySubQuestion, SubQuestionClassification } from '../lib/subQuestionClassifier';
 import { AdaptiveBoardType } from '../lib/geoWorkspaceProfile';
+import { exportStageSheetsToPdf, isEmbeddedIframe } from '../lib/paperPdfExport';
 
 export interface PaperStudentItem {
   questionNumber: number;
@@ -556,6 +557,39 @@ export const PaperDiagnosticSheet: React.FC<PaperDiagnosticSheetProps> = ({
 }) => {
   const [activeTab, setActiveTab] = useState<PaperDocTab>('student');
   const [printAllDocs, setPrintAllDocs] = useState<boolean>(false);
+  const [exportingPdf, setExportingPdf] = useState<boolean>(false);
+  const [exportError, setExportError] = useState<string | null>(null);
+  const stageRef = useRef<HTMLElement | null>(null);
+
+  const handleDownloadPdf = async () => {
+    if (exportingPdf) return;
+    setExportingPdf(true);
+    setExportError(null);
+    try {
+      const tabSuffix = printAllDocs ? 'all' : activeTab;
+      const safeTrack = packet.track.replace(/[^A-Za-z0-9_-]/g, '');
+      const fileName = `QED-${safeTrack}-${packet.variantCode}-${tabSuffix}.pdf`;
+      await exportStageSheetsToPdf(stageRef.current, fileName);
+    } catch (err: unknown) {
+      setExportError(
+        err instanceof Error ? err.message : 'تعذّر إنشاء ملف PDF حالياً.'
+      );
+    } finally {
+      setExportingPdf(false);
+    }
+  };
+
+  const handlePrint = () => {
+    if (isEmbeddedIframe()) {
+      void handleDownloadPdf();
+      return;
+    }
+    try {
+      window.print();
+    } catch {
+      void handleDownloadPdf();
+    }
+  };
 
   const isEarlyPrimary = packet.track === '1AP' || packet.track === '2AP';
   const hasEducatorPack = Boolean(
@@ -759,16 +793,39 @@ export const PaperDiagnosticSheet: React.FC<PaperDiagnosticSheetProps> = ({
               />
               <span>الكل</span>
             </label>
-            <button type="button" className="qp-print-btn" onClick={() => window.print()}>
-              <Printer size={14} />
-              <span>طباعة / PDF</span>
+            <button
+              type="button"
+              className="qp-util-link"
+              disabled={exportingPdf}
+              onClick={handlePrint}
+            >
+              <Printer size={13} />
+              <span>طباعة</span>
+            </button>
+            <button
+              type="button"
+              className="qp-print-btn"
+              disabled={exportingPdf}
+              onClick={() => void handleDownloadPdf()}
+            >
+              {exportingPdf ? (
+                <Loader2 size={14} className="animate-spin" />
+              ) : (
+                <Download size={14} />
+              )}
+              <span>{exportingPdf ? 'جاري إنشاء PDF…' : 'تحميل PDF'}</span>
             </button>
           </div>
         </div>
+        {exportError && (
+          <div className="qp-bar-error" role="alert">
+            {exportError}
+          </div>
+        )}
       </header>
 
       {/* ==================== A4 PAPER STAGE ==================== */}
-      <main className="qp-stage">
+      <main ref={stageRef} className="qp-stage">
         {/* ---------------- DOCUMENT 1: STUDENT PAPER (A4) ---------------- */}
         {showStudentDoc && (
           <article className={`qp-sheet ${isEarlyPrimary ? 'is-primary-early' : ''}`}>

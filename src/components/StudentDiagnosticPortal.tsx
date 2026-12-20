@@ -40,6 +40,7 @@ import {
   TeacherSlideOverDrawer,
 } from './DiagnosticPrimitives';
 import { PaperDiagnosticPacket, PaperDiagnosticSheet } from './PaperDiagnosticSheet';
+import { exportElementsToA4Pdf, isEmbeddedIframe } from '../lib/paperPdfExport';
 
 export const STUDENT_DIAG_TOKEN_KEY = 'qed_student_diag_token_v2';
 
@@ -309,6 +310,8 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
   const [busy, setBusy] = useState<boolean>(false);
   const [paperPacket, setPaperPacket] = useState<PaperDiagnosticPacket | null>(null);
   const [paperBusy, setPaperBusy] = useState<boolean>(false);
+  const [reportPdfBusy, setReportPdfBusy] = useState<boolean>(false);
+  const reportSheetRef = useRef<HTMLDivElement | null>(null);
 
   // Per-sub-question student work
   const [activeSubIdx, setActiveSubIdx] = useState<number>(0);
@@ -1243,7 +1246,7 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
       <div className="qv2">
         {renderTopBar()}
         <main className="qv2-page-wrap">
-          <div className="qv2-sheet">
+          <div ref={reportSheetRef} className="qv2-sheet">
             <div
               style={{
                 display: 'flex',
@@ -1379,9 +1382,29 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
             </div>
 
             <div className="qv2-sec no-print" style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
-              <button type="button" className="qv2-btn-pri" onClick={() => window.print()}>
-                <Printer size={16} />
-                طباعة النتيجة
+              <button
+                type="button"
+                className="qv2-btn-pri"
+                disabled={reportPdfBusy}
+                onClick={() => {
+                  if (!isEmbeddedIframe()) {
+                    try {
+                      window.print();
+                      return;
+                    } catch {
+                      // fall through to PDF download
+                    }
+                  }
+                  if (!reportSheetRef.current) return;
+                  setReportPdfBusy(true);
+                  void exportElementsToA4Pdf(
+                    [reportSheetRef.current],
+                    `QED-Report-${session.track}-${session.variantCode || 'result'}.pdf`
+                  ).finally(() => setReportPdfBusy(false));
+                }}
+              >
+                {reportPdfBusy ? <Loader2 size={16} className="animate-spin" /> : <Printer size={16} />}
+                {reportPdfBusy ? 'جاري إنشاء PDF…' : 'تحميل النتيجة PDF'}
               </button>
               <button
                 type="button"
