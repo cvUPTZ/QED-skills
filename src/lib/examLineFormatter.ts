@@ -205,10 +205,14 @@ function cleanHumanSolutionText(raw: string): string {
 export function sanitizeStudentExamPrompt(raw: string): string {
   if (!raw) return '';
   let out = cleanHumanSolutionText(raw);
-  // Strip parenthetical answer leaks: (=38), (= ln2), (= 3 ua), ({-3;2}), (+∞), (-∞)
+  // Strip internal SymPy / OCR / EMBED audit notes if any exist
+  out = out.replace(/\s*\([^)]*(?:SymPy|OCR|EMBED|خطأ\s+مطبعي|التصحيح\s+المرفق|التصحيح\s+النموذجي)[^)]*\)/gi, '');
+  // Strip parenthetical answer leaks: (=38), (= ln2), (= 3 ua), ({-3;2}), (+∞), (-∞), (n=7k), (الرتبة 100)
   out = out.replace(/\s*\(\s*=\s*[^)]{1,60}\)/g, '');
-  out = out.replace(/\s*\(\s*\{[^}]{1,40}\}\s*\)/g, '');
+  out = out.replace(/\s*\(\s*\{[^}]{1,60}\}\s*\)/g, '');
   out = out.replace(/\s*\(\s*[+−-]∞\s*\)/g, '');
+  out = out.replace(/\s*\(\s*n\s*=\s*[^)]{1,24}\)/g, '');
+  out = out.replace(/\s*\(\s*الرتبة\s+\d+\s*\)/g, '');
   // Strip parenthetical solved arithmetic leaks like (6+6+6=18)
   out = out.replace(/\s*\(\s*\d+(?:\s*[+×÷−-]\s*\d+)+\s*=\s*-?\d+(?:[.,]\d+)?\s*\)/g, '');
   // Strip explicit Arabic answer leak annotations

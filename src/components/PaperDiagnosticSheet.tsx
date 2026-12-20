@@ -6,7 +6,11 @@ import { detectGeoContext, GeoGraphFigure, hasRenderableGeoVisual } from './GeoG
 import { extractExerciseStructure } from '../lib/examLineFormatter';
 import { classifySubQuestion, SubQuestionClassification } from '../lib/subQuestionClassifier';
 import { AdaptiveBoardType } from '../lib/geoWorkspaceProfile';
-import { exportStageSheetsToPdf, isEmbeddedIframe } from '../lib/paperPdfExport';
+import {
+  downloadVectorPrintHtml,
+  exportStageSheetsToPdf,
+  isEmbeddedIframe,
+} from '../lib/paperPdfExport';
 
 export interface PaperStudentItem {
   questionNumber: number;
@@ -296,18 +300,20 @@ const PrintableAnswerZone: React.FC<{
     operationItems,
     euclideanHint,
     suggestedUnits,
+    decompositionSpec,
+    isMultiQuantityWordProblem,
     workspaceProfile,
   } = classification;
 
   if (primitive === 'grid_table' && tablePreset) {
     return (
       <div className="qp-ans-zone">
-        <table className="qp-table">
+        <table className="qp-table" dir="rtl">
           <thead>
             <tr>
-              <th>{tablePreset.kind === 'divisibility' ? 'العدد \\ القاسم' : ''}</th>
+              <th dir="rtl">{tablePreset.kind === 'divisibility' ? 'العدد \\ القاسم' : ''}</th>
               {tablePreset.columns.map((col) => (
-                <th key={col.id}>
+                <th key={col.id} dir={col.isMath ? 'ltr' : 'rtl'}>
                   {col.isMath ? <MathExpr src={col.labelAr} /> : col.labelAr}
                 </th>
               ))}
@@ -316,7 +322,7 @@ const PrintableAnswerZone: React.FC<{
           <tbody>
             {tablePreset.rows.map((row) => (
               <tr key={row.id}>
-                <td className="qp-cell-rowhead">
+                <td className="qp-cell-rowhead" dir={row.isMath ? 'ltr' : 'rtl'}>
                   {row.isMath ? <MathExpr src={row.label} /> : row.label}
                 </td>
                 {tablePreset.columns.map((col) => (
@@ -380,7 +386,7 @@ const PrintableAnswerZone: React.FC<{
         <div className="qp-ops-cols">
           {operationItems.map((op) => (
             <div key={op.id} className="qp-op-line">
-              <div>
+              <div className="qp-op-expr">
                 <MathText text={op.expression} inlineOnly />
               </div>
               {op.compareChoices ? (
@@ -392,11 +398,11 @@ const PrintableAnswerZone: React.FC<{
                     </span>
                   ))}
                 </div>
-              ) : (
+              ) : op.blankCount === 0 ? (
                 <div className="qp-op-write-line">
                   {op.unitHint ? <MathExpr src={op.unitHint} /> : ''}
                 </div>
-              )}
+              ) : null}
             </div>
           ))}
         </div>
@@ -462,7 +468,10 @@ const PrintableAnswerZone: React.FC<{
       <div className="qp-ans-zone">
         <div className="qp-euc-academic">
           <div className="qp-euc-bar">
-            <div className="qp-euc-dividend">{euclideanHint?.dividend ?? ''}</div>
+            <div className="qp-euc-lhs">
+              <div className="qp-euc-dividend">{euclideanHint?.dividend ?? ''}</div>
+              <div className="qp-euc-r-hint">r = ...</div>
+            </div>
             <div className="qp-euc-rhs">
               <div className="qp-euc-divisor">{euclideanHint?.divisor ?? ''}</div>
               <div className="qp-euc-q-hint">q = ...</div>
@@ -478,11 +487,12 @@ const PrintableAnswerZone: React.FC<{
             </div>
             <div className="qp-final-line">
               <span className="qp-final-lbl">المساواة:</span>
-              <span className="qp-final-dots" />
-              {euclideanHint && (
-                <span className="qp-final-unit" dir="ltr">
-                  {`${euclideanHint.dividend} = ${euclideanHint.divisor} × ... + ...`}
+              {euclideanHint ? (
+                <span className="qp-euc-template">
+                  <MathExpr src={`${euclideanHint.dividend} = ${euclideanHint.divisor} × ... + ...`} />
                 </span>
+              ) : (
+                <span className="qp-final-dots" />
               )}
             </div>
           </div>
@@ -491,7 +501,18 @@ const PrintableAnswerZone: React.FC<{
     );
   }
 
-  const unitLabel = suggestedUnits.length > 0 ? suggestedUnits[0] : '';
+  if (decompositionSpec) {
+    return (
+      <div className="qp-ans-zone">
+        <div className="qp-decomp-line">
+          <MathExpr src={decompositionSpec.templateExpr} />
+        </div>
+      </div>
+    );
+  }
+
+  const unitLabel =
+    !isMultiQuantityWordProblem && suggestedUnits.length === 1 ? suggestedUnits[0] : '';
 
   if (isEarlyPrimary) {
     return (
@@ -504,7 +525,7 @@ const PrintableAnswerZone: React.FC<{
     );
   }
 
-  if (cycle === 'High') {
+  if (cycle === 'High' || isMultiQuantityWordProblem) {
     return (
       <div className="qp-ans-zone">
         <div className="qp-ruled-area">
@@ -579,15 +600,34 @@ export const PaperDiagnosticSheet: React.FC<PaperDiagnosticSheetProps> = ({
     }
   };
 
-  const handlePrint = () => {
+  const handleVectorPrint = () => {
+    setExportError(null);
+    const tabSuffix = printAllDocs ? 'all' : activeTab;
+    const safeTrack = packet.track.replace(/[^A-Za-z0-9_-]/g, '');
+    const htmlFileName = `QED-${safeTrack}-${packet.variantCode}-${tabSuffix}-print.html`;
+    const docTitle = `الرياضيات — ${packet.trackLabelAr} (${packet.variantCode})`;
+
     if (isEmbeddedIframe()) {
-      void handleDownloadPdf();
+      try {
+        downloadVectorPrintHtml(stageRef.current, htmlFileName, docTitle);
+      } catch (err: unknown) {
+        setExportError(
+          err instanceof Error ? err.message : 'تعذّر تجهيز نسخة الطباعة المتّجهة.'
+        );
+      }
       return;
     }
+
     try {
       window.print();
     } catch {
-      void handleDownloadPdf();
+      try {
+        downloadVectorPrintHtml(stageRef.current, htmlFileName, docTitle);
+      } catch (err: unknown) {
+        setExportError(
+          err instanceof Error ? err.message : 'تعذّر تجهيز نسخة الطباعة المتّجهة.'
+        );
+      }
     }
   };
 
@@ -605,6 +645,7 @@ export const PaperDiagnosticSheet: React.FC<PaperDiagnosticSheetProps> = ({
           subText: sub.text,
           subItems: sub.items,
           sharedIntro: sharedIntroText,
+          fullExerciseText: item.statementAr,
           domainAr: item.domainAr,
           track: packet.track,
           hasFigure: item.hasFigure,
@@ -797,10 +838,11 @@ export const PaperDiagnosticSheet: React.FC<PaperDiagnosticSheetProps> = ({
               type="button"
               className="qp-util-link"
               disabled={exportingPdf}
-              onClick={handlePrint}
+              onClick={handleVectorPrint}
+              title="طباعة متّجهة عالية الدقة (PDF أصلي بنص عربي قابل للتحديد)"
             >
               <Printer size={13} />
-              <span>طباعة</span>
+              <span>طباعة / PDF متّجه</span>
             </button>
             <button
               type="button"
@@ -868,7 +910,7 @@ export const PaperDiagnosticSheet: React.FC<PaperDiagnosticSheetProps> = ({
                         </span>
                       </h2>
                       {item.points !== null && item.points > 0 && (
-                        <span className="qp-ex-meta">({item.points} ن)</span>
+                        <span className="qp-ex-meta" dir="rtl">({item.points} ن)</span>
                       )}
                     </div>
 
@@ -884,7 +926,12 @@ export const PaperDiagnosticSheet: React.FC<PaperDiagnosticSheetProps> = ({
 
                     {showIntroFigure && introGeoDet && (
                       <div className="qp-figure-wrap">
-                        <GeoGraphFigure detection={introGeoDet} hasFigure={item.hasFigure} bare />
+                        <GeoGraphFigure
+                          detection={introGeoDet}
+                          hasFigure={item.hasFigure}
+                          bare
+                          monochrome
+                        />
                       </div>
                     )}
 
@@ -917,6 +964,7 @@ export const PaperDiagnosticSheet: React.FC<PaperDiagnosticSheetProps> = ({
                                 detection={geoDet}
                                 hasFigure={item.hasFigure}
                                 bare
+                                monochrome
                               />
                             </div>
                           )}

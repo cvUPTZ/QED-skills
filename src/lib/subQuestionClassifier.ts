@@ -88,6 +88,11 @@ export interface ProofCardConfig {
   stage3PlaceholderAr: string;
 }
 
+export interface DecompositionSpec {
+  numberStr: string;
+  templateExpr: string;
+}
+
 export interface SubQuestionClassification {
   primitive: AnswerPrimitiveKind;
   mathVariant: MathSlotVariant;
@@ -100,6 +105,8 @@ export interface SubQuestionClassification {
   selectConfig?: SelectOrderConfig;
   proofConfig?: ProofCardConfig;
   operationItems?: OperationItemSpec[];
+  decompositionSpec?: DecompositionSpec;
+  isMultiQuantityWordProblem?: boolean;
   workspaceProfile: AdaptiveWorkspaceProfile;
   geoDetection: GeoDetection;
   shouldRenderPromptFigure: boolean;
@@ -246,9 +253,14 @@ export function extractSuggestedUnits(text: string, explicitUnit?: string): stri
   return found.slice(0, 5);
 }
 
-function buildProofConfig(text: string): ProofCardConfig {
-  const isTvi = /مبرهنة\s+القيم\s+المتوسطة|\bTVI\b|حلاً\s+وحيداً|حلا\s+وحيدا|تقبل\s+حلاً/.test(text);
-  const isParametric = /مناقشة\s+بيانية|ناقش\s+بيانياً|ناقش\s+حسب\s+قيم\s+الوسيط|f\(x\)\s*=\s*m/.test(text);
+function buildProofConfig(text: string, track: string): ProofCardConfig {
+  const isHigh = /^[1-3]AS/i.test(track);
+  const isTvi =
+    isHigh &&
+    /مبرهنة\s+القيم\s+المتوسطة|\bTVI\b|حلاً\s+وحيداً|حلا\s+وحيدا|تقبل\s+حلاً/.test(text);
+  const isParametric =
+    isHigh &&
+    /مناقشة\s+بيانية|ناقش\s+بيانياً|ناقش\s+حسب\s+قيم\s+الوسيط|f\(x\)\s*=\s*m/.test(text);
 
   if (isTvi) {
     return {
@@ -276,11 +288,11 @@ function buildProofConfig(text: string): ProofCardConfig {
 
   return {
     titleAr: 'بطاقة البرهان والتعليل المنظّم',
-    stage1LabelAr: '1. المعطيات والشروط',
-    stage1PlaceholderAr: 'اذكر المعطيات الأساسية والشروط اللازمة من نص التمرين...',
-    stage2LabelAr: '2. الخاصية / المبرهنة',
+    stage1LabelAr: isHigh ? '1. المعطيات والشروط' : '1. المعطيات',
+    stage1PlaceholderAr: 'اذكر المعطيات الأساسية من نص التمرين...',
+    stage2LabelAr: isHigh ? '2. الخاصية / المبرهنة' : '2. الخاصية أو المبرهنة',
     stage2PlaceholderAr: 'اذكر الخاصية أو المبرهنة أو القاعدة الموظّفة مع التطبيق...',
-    stage3LabelAr: '3. الاستنتاج / حالات المناقشة',
+    stage3LabelAr: '3. الاستنتاج',
     stage3PlaceholderAr: 'اكتب النتيجة النهائية المطلوب إثباتها أو خلاصة التعليل...',
   };
 }
@@ -289,6 +301,45 @@ function extractDivisionPair(text: string): { dividend: string; divisor: string 
   const m = text.match(/(\d+(?:[.,]\d+)?)\s*(?:÷|\/|على)\s*(\d+(?:[.,]\d+)?)/);
   if (!m) return null;
   return { dividend: m[1], divisor: m[2] };
+}
+
+function extractAllDivisionPairs(text: string): Array<{ dividend: string; divisor: string }> {
+  const out: Array<{ dividend: string; divisor: string }> = [];
+  const seen = new Set<string>();
+  const re = /(\d+(?:[.,]\d+)?)\s*(?:÷|\/)\s*(\d+(?:[.,]\d+)?)/g;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(text)) !== null) {
+    const key = `${m[1]}÷${m[2]}`;
+    if (!seen.has(key)) {
+      seen.add(key);
+      out.push({ dividend: m[1], divisor: m[2] });
+    }
+  }
+  return out;
+}
+
+function extractDecompositionSpec(text: string): DecompositionSpec | undefined {
+  if (!/(?:التفكيك|المفكوك)\s+النموذجي/.test(text)) return undefined;
+  const m = text.match(/\b(\d+(?:[.,]\d+)?)\b/);
+  if (!m) return undefined;
+  const numberStr = m[1];
+  const [intPart, fracPart = ''] = numberStr.split(/[.,]/);
+  const terms: string[] = [];
+
+  for (let i = 0; i < intPart.length; i++) {
+    const place = Math.pow(10, intPart.length - 1 - i);
+    terms.push(`(... × ${place})`);
+  }
+  for (let k = 1; k <= fracPart.length; k++) {
+    const decPlace = `0,${'0'.repeat(k - 1)}1`;
+    terms.push(`(... × ${decPlace})`);
+  }
+
+  if (terms.length === 0) return undefined;
+  return {
+    numberStr,
+    templateExpr: `${numberStr} = ${terms.join(' + ')}`,
+  };
 }
 
 function buildDivisibilityTable(text: string): GridTablePreset {
@@ -329,9 +380,21 @@ function buildDivisibilityTable(text: string): GridTablePreset {
   };
 }
 
-function buildApproximationTable(text: string): GridTablePreset {
-  const div = extractDivisionPair(text);
-  const expr = div ? `${div.dividend} ÷ ${div.divisor}` : 'الحاصل';
+function buildApproximationTable(
+  text: string,
+  fullExerciseText?: string,
+  subItems: string[] = []
+): GridTablePreset {
+  const combinedLocal = [text, ...subItems].join(' ');
+  let divs = extractAllDivisionPairs(combinedLocal);
+  if (divs.length === 0 && fullExerciseText) {
+    divs = extractAllDivisionPairs(fullExerciseText);
+  }
+  const singleFallback = divs.length === 0 ? extractDivisionPair(combinedLocal) : null;
+  if (singleFallback) {
+    divs = [singleFallback];
+  }
+
   const mentionsUnit = /إلى\s+الوحدة|للوحدة/.test(text);
   const precisionLabel = /0[.,]1|العُشر|عُشر/.test(text)
     ? 'إلى 0,1'
@@ -341,25 +404,49 @@ function buildApproximationTable(text: string): GridTablePreset {
         ? 'إلى الوحدة'
         : 'إلى الوحدة';
 
+  let rows: GridTableRow[];
+  if (divs.length > 0) {
+    rows = divs.map((d, idx) => ({
+      id: `row_${idx}`,
+      label: `${d.dividend} ÷ ${d.divisor}`,
+      isMath: true,
+    }));
+  } else {
+    // Check explicit subItems or decimal values listed in the prompt (e.g. 11,44 ؛ 315,51 ؛ 17,7)
+    const decSource = subItems.length > 0 ? subItems.join(' ') : combinedLocal;
+    const decs = (decSource.match(/\d+[.,]\d+/g) || [])
+      .filter((v) => v !== '0,1' && v !== '0,01' && v !== '0.1' && v !== '0.01')
+      .filter((v, i, a) => a.indexOf(v) === i);
+    if (decs.length > 0) {
+      rows = decs.slice(0, 6).map((num, idx) => ({
+        id: `row_${idx}`,
+        label: num,
+        isMath: true,
+      }));
+    } else {
+      rows = [
+        {
+          id: 'row_0',
+          label: 'الحاصل',
+          isMath: false,
+        },
+      ];
+    }
+  }
+
   return {
     kind: 'approximation',
     titleAr: `جدول الحصر والتقريب والمدوّر (${precisionLabel})`,
     instructionAr: `أنجز القسمة أولاً ثم أتمم خانات الحصر والقيم المقربة والمدوّر ${precisionLabel}.`,
-    expressionExpr: div ? expr : undefined,
+    expressionExpr: divs.length === 1 ? `${divs[0].dividend} ÷ ${divs[0].divisor}` : undefined,
     columns: [
-      { id: 'quotient', labelAr: 'الحاصل', cellType: 'text', isMath: true },
-      { id: 'framing', labelAr: `الحصر ${precisionLabel}`, cellType: 'text', isMath: true },
-      { id: 'floor', labelAr: 'بالنقصان', cellType: 'text', isMath: true },
-      { id: 'ceil', labelAr: 'بالزيادة', cellType: 'text', isMath: true },
-      { id: 'rounded', labelAr: `المدوّر ${precisionLabel}`, cellType: 'text', isMath: true },
+      { id: 'quotient', labelAr: 'الحاصل', cellType: 'text', isMath: false },
+      { id: 'framing', labelAr: `الحصر ${precisionLabel}`, cellType: 'text', isMath: false },
+      { id: 'floor', labelAr: 'بالنقصان', cellType: 'text', isMath: false },
+      { id: 'ceil', labelAr: 'بالزيادة', cellType: 'text', isMath: false },
+      { id: 'rounded', labelAr: `المدوّر ${precisionLabel}`, cellType: 'text', isMath: false },
     ],
-    rows: [
-      {
-        id: 'row_0',
-        label: expr,
-        isMath: Boolean(div),
-      },
-    ],
+    rows,
   };
 }
 
@@ -387,21 +474,280 @@ function buildVariationTable(text: string): GridTablePreset {
   };
 }
 
-function buildGenericTable(text: string): GridTablePreset {
-  const isProp = /تناسبية|متناسب/.test(text);
+function buildGenericTable(
+  text: string,
+  subItems: string[] = [],
+  fullExerciseText = ''
+): GridTablePreset {
+  const src = `${text} ${subItems.join(' ')}`.trim();
+
+  // 1. Arrow-based proportionality pairs: e.g. "5→160، 8→...، ...→480، 20→..."
+  const arrowPairs: Array<{ top: string; bot: string }> = [];
+  const arrowRe = /(\d+(?:[.,]\d+)?|\.{2,}|…|[a-zA-Z])\s*→\s*(\d+(?:[.,]\d+)?|\.{2,}|…|[a-zA-Z])/g;
+  let am: RegExpExecArray | null;
+  while ((am = arrowRe.exec(src)) !== null) {
+    arrowPairs.push({ top: am[1], bot: am[2] });
+  }
+  if (arrowPairs.length >= 2) {
+    const columns: GridTableColumn[] = arrowPairs.map((_, i) => ({
+      id: `c${i}`,
+      labelAr: `${i + 1}`,
+      isMath: true,
+      cellType: 'text',
+    }));
+    const r1Locks: Record<string, string> = {};
+    const r2Locks: Record<string, string> = {};
+    arrowPairs.forEach((p, i) => {
+      if (!/^\.{2,}|…$/.test(p.top)) r1Locks[`c${i}`] = p.top;
+      if (!/^\.{2,}|…$/.test(p.bot)) r2Locks[`c${i}`] = p.bot;
+    });
+    const isTrees = /أشجار|شجر/.test(src);
+    return {
+      kind: 'proportionality',
+      titleAr: 'جدول التناسبية',
+      instructionAr: 'أتمم الخانات الناقصة في جدول التناسبية.',
+      columns,
+      rows: [
+        { id: 'r1', label: isTrees ? 'عدد الأشجار' : 'المقدار 1', isMath: false, lockedCells: r1Locks },
+        { id: 'r2', label: isTrees ? 'كمية الماء (L)' : 'المقدار 2', isMath: false, lockedCells: r2Locks },
+      ],
+    };
+  }
+
+  // 2. Paired proportionality: "عدد الأقلام 5، 10، y مقابل الثمن 175، x، 525 DA"
+  const pairedProp = /([^(:]+?)\s+([0-9a-zA-Z.,،\s]+?)\s+مقابل\s+([^):]+?)\s+([0-9a-zA-Z.,،\s]+?)(?:\s*DA)?[).]/.exec(src);
+  if (pairedProp) {
+    const label1 = pairedProp[1].replace(/^.*(?:جدول\s+التناسبية\s*\(?)/, '').trim() || 'الكمية';
+    const vals1 = pairedProp[2].split(/[،,]+/).map((s) => s.trim()).filter(Boolean);
+    const label2 = pairedProp[3].trim() || 'الثمن';
+    const vals2 = pairedProp[4].split(/[،,]+/).map((s) => s.trim()).filter(Boolean);
+    const colCount = Math.max(vals1.length, vals2.length);
+    if (colCount >= 2) {
+      const columns: GridTableColumn[] = Array.from({ length: colCount }, (_, i) => ({
+        id: `c${i}`,
+        labelAr: `${i + 1}`,
+        isMath: true,
+        cellType: 'text',
+      }));
+      const r1Locks: Record<string, string> = {};
+      const r2Locks: Record<string, string> = {};
+      for (let i = 0; i < colCount; i++) {
+        if (vals1[i] && !/^[a-zA-Z]$/.test(vals1[i])) r1Locks[`c${i}`] = vals1[i];
+        if (vals2[i] && !/^[a-zA-Z]$/.test(vals2[i])) r2Locks[`c${i}`] = vals2[i];
+      }
+      return {
+        kind: 'proportionality',
+        titleAr: 'جدول التناسبية',
+        instructionAr: 'أوجد القيم المجهولة وأتمم جدول التناسبية.',
+        columns,
+        rows: [
+          { id: 'r1', label: label1, isMath: false, lockedCells: r1Locks },
+          { id: 'r2', label: /DA/.test(src) ? `${label2} (DA)` : label2, isMath: false, lockedCells: r2Locks },
+        ],
+      };
+    }
+  }
+
+  // 3. Word-problem proportionality: "5 قطع بـ 250 DA: جد ثمن 4 قطع وعدد قطع بـ 1000 DA"
+  const unitRateMatch = /(\d+)\s*قطع\s*بـ\s*(\d+)\s*DA/.exec(src);
+  if (unitRateMatch) {
+    const qty2 = /ثمن\s*(\d+)\s*قطع/.exec(src)?.[1];
+    const price3 = /بـ\s*(\d+)\s*DA(?![^]*بـ\s*\d+\s*DA)/.exec(src)?.[1];
+    const columns: GridTableColumn[] = [
+      { id: 'c0', labelAr: '1', isMath: true, cellType: 'text' },
+      { id: 'c1', labelAr: '2', isMath: true, cellType: 'text' },
+      { id: 'c2', labelAr: '3', isMath: true, cellType: 'text' },
+    ];
+    return {
+      kind: 'proportionality',
+      titleAr: 'جدول التناسبية',
+      instructionAr: 'أتمم جدول التناسبية أدناه.',
+      columns,
+      rows: [
+        {
+          id: 'r1',
+          label: 'عدد القطع',
+          isMath: false,
+          lockedCells: { c0: unitRateMatch[1], ...(qty2 ? { c1: qty2 } : {}) },
+        },
+        {
+          id: 'r2',
+          label: 'الثمن (DA)',
+          isMath: false,
+          lockedCells: { c0: unitRateMatch[2], ...(price3 && price3 !== unitRateMatch[2] ? { c2: price3 } : {}) },
+        },
+      ],
+    };
+  }
+
+  // 4. Ratio proportionality: "من النسبة 9/11" with unknowns a, b, c
+  const ratioMatch = /النسبة\s*(\d+)\s*\/\s*(\d+)/.exec(src);
+  if (ratioMatch && /تناسبية/.test(src)) {
+    return {
+      kind: 'proportionality',
+      titleAr: 'جدول التناسبية',
+      instructionAr: 'أكمل الجدول باستعمال معامل التناسبية.',
+      columns: [
+        { id: 'c0', labelAr: 'النسبة المرجعية', isMath: false, cellType: 'text' },
+        { id: 'c1', labelAr: 'a', isMath: true, cellType: 'text' },
+        { id: 'c2', labelAr: 'b', isMath: true, cellType: 'text' },
+        { id: 'c3', labelAr: 'c', isMath: true, cellType: 'text' },
+      ],
+      rows: [
+        { id: 'r1', label: 'السطر الأول', isMath: false, lockedCells: { c0: ratioMatch[1] } },
+        { id: 'r2', label: 'السطر الثاني', isMath: false, lockedCells: { c0: ratioMatch[2] } },
+      ],
+    };
+  }
+
+  // 5. Angle classification table (e.g. 1AM: xOy = 45°, ABC = 125°, EFG = 180°)
+  if (/جدول\s+الزوايا/.test(src)) {
+    const anglePairs: Array<{ name: string; deg: string }> = [];
+    const angRe = /\b([A-Za-z]{3})\s*=\s*(\d+(?:[.,]\d+)?°)/g;
+    let m: RegExpExecArray | null;
+    while ((m = angRe.exec(src)) !== null) {
+      anglePairs.push({ name: m[1], deg: m[2] });
+    }
+    if (anglePairs.length > 0) {
+      return {
+        kind: 'generic',
+        titleAr: 'جدول الزوايا',
+        instructionAr: 'حدّد نوع كل زاوية حسب قيسها.',
+        columns: [
+          { id: 'sym', labelAr: 'الترميز', isMath: false, cellType: 'text' },
+          { id: 'deg', labelAr: 'القيس', isMath: false, cellType: 'text' },
+          { id: 'type', labelAr: 'النوع (حادة / قائمة / منفرجة / مستقيمة)', isMath: false, cellType: 'text' },
+        ],
+        rows: anglePairs.map((a, i) => ({
+          id: `ang_${i}`,
+          label: `${i + 1}`,
+          isMath: true,
+          lockedCells: { sym: a.name, deg: a.deg },
+        })),
+      };
+    }
+  }
+
+  // 6. Slash-separated explicit headers: e.g. "(عشري / كسري / مفكوك نموذجي)"
+  const slashHeadersMatch = /\(([^()]+\/[^()]+)\)/.exec(text);
+  if (slashHeadersMatch && !/\d\s*\/\s*\d/.test(slashHeadersMatch[1])) {
+    const hdrs = slashHeadersMatch[1].split('/').map((h) => h.trim()).filter(Boolean);
+    if (hdrs.length >= 2) {
+      const rowCount = Math.max(subItems.length, 3);
+      return {
+        kind: 'generic',
+        titleAr: 'إتمام الجدول',
+        instructionAr: 'أتمم كل سطر بالكتابة المناسبة.',
+        columns: hdrs.map((h, i) => ({
+          id: `c${i}`,
+          labelAr: h,
+          isMath: false,
+          cellType: 'text',
+        })),
+        rows: Array.from({ length: rowCount }, (_, idx) => {
+          const item = subItems[idx];
+          const lockedCells: Record<string, string> = {};
+          if (item) {
+            if (/\+|×/.test(item)) lockedCells[`c${hdrs.length - 1}`] = item;
+            else if (/\//.test(item)) lockedCells[hdrs.length >= 2 ? 'c1' : 'c0'] = item;
+            else lockedCells['c0'] = item;
+          }
+          return {
+            id: `r${idx}`,
+            label: `${idx + 1}`,
+            isMath: true,
+            lockedCells,
+          };
+        }),
+      };
+    }
+  }
+
+  // 7. Conversion & framing table (e.g. 3AP: "5325 (m→km/m)، 4065 (g→kg/g)، 9876 (cL→L/cL): بالحروف، الحصر بين عشرتين، والتحويل")
+  if (/بالحروف/.test(src) && /التحويل|الحصر/.test(src)) {
+    const convRows: Array<{ num: string; target: string }> = [];
+    const convRe = /(\d+)\s*\(([^)]+→[^)]+)\)/g;
+    let cm: RegExpExecArray | null;
+    while ((cm = convRe.exec(src)) !== null) {
+      convRows.push({ num: cm[1], target: cm[2] });
+    }
+    if (convRows.length > 0) {
+      return {
+        kind: 'generic',
+        titleAr: 'جدول القراءة والحصر والتحويل',
+        instructionAr: 'أتمم الجدول بالكتابة بالحروف والحصر بين عشرتين متتاليتين والتحويل.',
+        columns: [
+          { id: 'words', labelAr: 'الكتابة بالحروف', isMath: false, cellType: 'text' },
+          { id: 'frame', labelAr: 'الحصر بين عشرتين', isMath: false, cellType: 'text' },
+          { id: 'conv', labelAr: 'التحويل', isMath: false, cellType: 'text' },
+        ],
+        rows: convRows.map((r, i) => ({
+          id: `conv_${i}`,
+          label: `${r.num} (${r.target})`,
+          isMath: true,
+        })),
+      };
+    }
+  }
+
+  // 8. Primary price table: "جدول الأسعار" / "جدول أسعار البضائع"
+  if (/جدول\s*(?:ال)?أسعار|سجلها\s+في\s+الجدول/.test(src)) {
+    const namedPrices: Array<{ name: string; price: string }> = [];
+    const npRe = /([\u0600-\u06FF]+)\s*\(\s*(\d+)\s*DA\s*\)/g;
+    let nm: RegExpExecArray | null;
+    while ((nm = npRe.exec(src)) !== null) {
+      namedPrices.push({ name: nm[1], price: `${nm[2]} DA` });
+    }
+    if (namedPrices.length >= 2) {
+      return {
+        kind: 'generic',
+        titleAr: 'جدول الأسعار',
+        instructionAr: 'سجّل سعر كل بضاعة في الخانة المناسبة.',
+        columns: namedPrices.map((p, i) => ({
+          id: `p${i}`,
+          labelAr: p.name,
+          isMath: false,
+          cellType: 'text',
+        })),
+        rows: [{ id: 'price', label: 'السعر (DA)', isMath: false }],
+      };
+    }
+  }
+
+  // 9. Frequency / statistics table if fullExerciseText mentions التكرار
+  if (/التكرار|الفئات|الجدول\s+الإحصائي/.test(fullExerciseText)) {
+    return {
+      kind: 'generic',
+      titleAr: 'الجدول الإحصائي',
+      instructionAr: 'أتمم خانات التكرار والتكرار النسبي.',
+      columns: [
+        { id: 'c1', labelAr: 'القيمة / الفئة', isMath: false, cellType: 'text' },
+        { id: 'c2', labelAr: 'التكرار', isMath: false, cellType: 'text' },
+        { id: 'c3', labelAr: 'التكرار النسبي', isMath: false, cellType: 'text' },
+        { id: 'c4', labelAr: 'النسبة المئوية (%)', isMath: false, cellType: 'text' },
+      ],
+      rows: [
+        { id: 'r1', label: '1', isMath: true },
+        { id: 'r2', label: '2', isMath: true },
+        { id: 'r3', label: 'المجموع', isMath: false },
+      ],
+    };
+  }
+
+  const isProp = /تناسبية|متناسب/.test(src);
   return {
     kind: isProp ? 'proportionality' : 'generic',
     titleAr: isProp ? 'جدول التناسبية' : 'إتمام الجدول',
     instructionAr: 'املأ الخانات الناقصة في الجدول أدناه.',
     columns: [
-      { id: 'c1', labelAr: 'الخانة 1', cellType: 'text' },
-      { id: 'c2', labelAr: 'الخانة 2', cellType: 'text' },
-      { id: 'c3', labelAr: 'الخانة 3', cellType: 'text' },
-      { id: 'c4', labelAr: 'الخانة 4', cellType: 'text' },
+      { id: 'c1', labelAr: '1', isMath: true, cellType: 'text' },
+      { id: 'c2', labelAr: '2', isMath: true, cellType: 'text' },
+      { id: 'c3', labelAr: '3', isMath: true, cellType: 'text' },
+      { id: 'c4', labelAr: '4', isMath: true, cellType: 'text' },
     ],
     rows: [
-      { id: 'r1', label: 'السطر 1' },
-      { id: 'r2', label: 'السطر 2' },
+      { id: 'r1', label: isProp ? 'المقدار 1' : 'أ', isMath: false },
+      { id: 'r2', label: isProp ? 'المقدار 2' : 'ب', isMath: false },
     ],
   };
 }
@@ -547,6 +893,7 @@ export function classifySubQuestion(params: {
   subText: string;
   subItems?: string[];
   sharedIntro?: string;
+  fullExerciseText?: string;
   domainAr?: string;
   track?: string;
   hasFigure?: boolean;
@@ -558,6 +905,7 @@ export function classifySubQuestion(params: {
     subText,
     subItems = [],
     sharedIntro = '',
+    fullExerciseText = '',
     domainAr = '',
     track = '',
     hasFigure = false,
@@ -568,6 +916,7 @@ export function classifySubQuestion(params: {
 
   const localText = subText.trim();
   const fullText = [sharedIntro, localText].filter(Boolean).join('\n');
+  const exerciseContext = fullExerciseText || fullText;
   const isHigh = /^[1-3]AS/i.test(track);
   const isPrimary = /^[1-5]AP$/i.test(track);
 
@@ -594,14 +943,20 @@ export function classifySubQuestion(params: {
     /قابلية\s+القسمة|جدول\s+قابلية|يقبل\s+القسمة/.test(localText) &&
     (/جدول|أتمم|أكمل|على\s+2|على\s*2/.test(localText) || (localText.match(/\d+/g)?.length ?? 0) >= 5);
 
+  // Guard strictly against `بالمدور` / `بالمدوّر` (with a compass!) so 2AM-4AM compass constructions NEVER become rounding tables
   const isApproximationTable =
-    /جدول\s+الحصر|الحصر\s+والتقريب|المدوّر|المدور|القيم\s+المقربة|التقريب\s+بالنقصان/.test(localText);
+    !/(?:بالمدوّر|بالمدور|ارسم|أنشئ|أنجز\s+مثيلاً)/.test(localText) &&
+    /(?:جدول\s+الحصر|الحصر\s+والتقريب|القيم(?:ة)?\s+المقربة|التقريب\s+بالنقصان|(?<![بـ])المدوّر|(?<![بـ])المدور\s+(?:إلى|للوحدة))/.test(
+      localText
+    );
 
   const isVariationTable =
     /جدول\s+(?:التغيرات|التغيّرات|الإشارة)|شكّل\s+جدول\s+(?:تغيرات|إشارة)/.test(localText);
 
   const isGenericTable =
-    /أتمم\s+الجدول|أكمل\s+الجدول|انقل\s+وأتمم\s+الجدول|جدول\s+التناسبية/.test(localText);
+    /أتمم\s+الجدول|أكمل\s+الجدول|انقل\s+وأتمم\s+الجدول|جدول\s+التناسبية|جدول\s+الزوايا|جدول\s*(?:ال)?أسعار|سجلها\s+في\s+الجدول/.test(
+      localText
+    );
 
   if (isDivisibilityTable) {
     return {
@@ -624,7 +979,7 @@ export function classifySubQuestion(params: {
       contextualSymbols: SYMBOL_SETS.euclidean,
       suggestedUnits: [],
       hasWordQuestion: false,
-      tablePreset: buildApproximationTable(localText),
+      tablePreset: buildApproximationTable(localText, exerciseContext, subItems),
       workspaceProfile,
       geoDetection,
       shouldRenderPromptFigure: false,
@@ -650,9 +1005,9 @@ export function classifySubQuestion(params: {
       primitive: 'grid_table',
       mathVariant: 'unit_numeric',
       contextualSymbols: SYMBOL_SETS.arithmetic,
-      suggestedUnits,
+      suggestedUnits: [],
       hasWordQuestion: false,
-      tablePreset: buildGenericTable(localText),
+      tablePreset: buildGenericTable(localText, subItems, exerciseContext),
       workspaceProfile,
       geoDetection,
       shouldRenderPromptFigure: false,
@@ -749,7 +1104,7 @@ export function classifySubQuestion(params: {
       contextualSymbols: isGeoProof ? SYMBOL_SETS.geometryText : SYMBOL_SETS.proof,
       suggestedUnits: [],
       hasWordQuestion: false,
-      proofConfig: buildProofConfig(localText),
+      proofConfig: buildProofConfig(localText, track),
       workspaceProfile,
       geoDetection,
       shouldRenderPromptFigure: geoDetection.kind !== 'none' && (isGeoProof || geoDetection.functions.length > 0 || hasFigure),
@@ -846,12 +1201,23 @@ export function classifySubQuestion(params: {
   const shouldRenderPromptFigure =
     geoDetection.kind !== 'none' && (isGeometryCalc || geoDetection.functions.length > 0 || hasFigure);
 
+  const decompositionSpec = extractDecompositionSpec(localText);
+  const isMultiQuantityWordProblem =
+    /(?:احسب|أوجد|جد)\s+[^.\n]{0,80}(?:،|و\s*(?:التكلفة|المساحة|الباقي|المتبقي|المصاريف|استنتج|الكمية|كل\s+حصة|المحيط|السعر|نسبته|بعديها|ثمن|نصيب|القنطار|الهكتار|الآر))/.test(
+      localText
+    ) ||
+    /(?:ثم\s+بالـ|ثم\s+استنتج|واشرح|ونسبته\s+المئوية|والسعر\s+الجديد|اشترى|يحتاج|خزان|قطعة|واجهة|تكلفة|مبلغ|كم\s+تبقى|بعديها)/.test(
+      localText
+    );
+
   return {
     primitive: 'math_slot',
     mathVariant,
     contextualSymbols,
     suggestedUnits,
     hasWordQuestion: false,
+    decompositionSpec,
+    isMultiQuantityWordProblem,
     workspaceProfile,
     geoDetection,
     shouldRenderPromptFigure,

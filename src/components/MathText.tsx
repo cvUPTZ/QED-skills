@@ -18,15 +18,15 @@ import {
    ========================================================================= */
 
 const CSS = `
-.mt-m{font-family:'STIX Two Text',Georgia,'Cambria Math','Times New Roman',serif;font-size:1.1em;line-height:1.35;
-  direction:ltr;unicode-bidi:isolate;display:inline-flex;flex-direction:row;align-items:baseline;white-space:nowrap;vertical-align:baseline;
-  margin:0 .2em;text-align:left;font-variant-numeric:tabular-nums}
+.mt-m{font-family:'STIX Two Text','Noto Sans Math','Cambria Math','DejaVu Serif',Georgia,'Times New Roman',serif;font-size:1.08em;line-height:1.35;
+  direction:ltr;unicode-bidi:isolate;display:inline-block;white-space:nowrap;vertical-align:baseline;
+  margin:0 .18em;text-align:left;font-variant-numeric:tabular-nums}
 .mt-n{font-style:normal}
 .mt-v{font-style:italic;padding:0 .03em}
 .mt-s{font-style:normal}
 .mt-fn{font-style:normal;margin-right:.14em;letter-spacing:-.01em}
-.mt-u{font-style:normal;margin-left:.22em;font-family:'IBM Plex Sans Arabic','STIX Two Text',sans-serif;font-size:.82em}
-.mt-o{margin:0 .26em}
+.mt-u{font-style:normal;margin-left:.22em;font-family:'STIX Two Text','IBM Plex Sans Arabic',sans-serif;font-size:.86em}
+.mt-o{margin:0 .24em}
 .mt-o.u{margin:0 .05em 0 .1em}
 .mt-t{display:inline}
 .mt-f{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .22em;
@@ -36,7 +36,7 @@ const CSS = `
 .mt-pw{display:inline-block}
 .mt-sup{font-size:.72em;line-height:0;position:relative;top:-.45em;vertical-align:baseline;margin-left:.04em;font-style:normal}
 .mt-sub{font-size:.7em;line-height:0;position:relative;top:.25em;vertical-align:baseline;margin-left:.04em;font-style:normal}
-.mt-prime{font-style:normal;font-size:.95em;margin-left:.02em;margin-right:.04em;position:relative;top:-.06em}
+.mt-prime{font-style:normal;font-weight:700;font-size:1em;margin-left:.03em;margin-right:.04em;position:relative;top:-.04em}
 .mt-int{display:inline-flex;align-items:center;margin:0 .16em 0 .08em;vertical-align:middle}
 .mt-int-sym{font-size:1.38em;line-height:1;font-style:normal}
 .mt-int-lim{display:inline-flex;flex-direction:column;justify-content:space-between;margin-left:.08em;font-size:.66em;line-height:1.08;min-height:1.8em}
@@ -48,7 +48,10 @@ const CSS = `
 .mt-vec{position:relative;display:inline-block;padding-top:.14em;font-style:normal}
 .mt-vec::before{content:'→';position:absolute;top:-.58em;left:50%;transform:translateX(-50%);font-size:.72em;line-height:1}
 .mt-ph{display:inline-block;min-width:.74em;height:.94em;border:1.5px dotted var(--red,#E5484D);vertical-align:-.12em;margin:0 .06em}
-.mt-blank{display:inline-flex;align-items:center;justify-content:center;min-width:2.15em;height:1.22em;padding:0 .28em;margin:0 .16em;border-bottom:2px dotted var(--brand,#9B27E0);background:var(--brand-soft,#F6EDFC);color:var(--brand,#9B27E0);border-radius:2px;font-family:'STIX Two Text',Georgia,serif;font-weight:700;font-size:.9em;line-height:1;vertical-align:baseline}
+.mt-blank{display:inline-block;min-width:2.4em;padding:0 .25em;margin:0 .18em;border-bottom:1.5px dotted var(--brand,#9B27E0);background:var(--brand-soft,#F6EDFC);color:var(--brand,#9B27E0);border-radius:2px;font-family:'STIX Two Text',Georgia,serif;font-weight:700;font-size:.9em;line-height:1.1;text-align:center;vertical-align:baseline}
+.qp-sheet .mt-blank,.qp-sheet .mt-ph{background:transparent !important;color:#000000 !important;border-color:#000000 !important;border-radius:0 !important}
+.qp-sheet .mt-blank{min-width:2.8em;border-bottom:1.25px dotted #000000 !important;color:transparent !important}
+@media print{.mt-blank,.mt-ph{background:transparent !important;color:#000000 !important;border-color:#000000 !important;border-radius:0 !important}.mt-blank{color:transparent !important;border-bottom:1.25px dotted #000000 !important}}
 .mt-w{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:'STIX Two Text','IBM Plex Mono',serif;margin:0 .1em}
 .mt-code{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:'IBM Plex Mono','STIX Two Text',monospace;
   font-size:.88em;font-weight:600;letter-spacing:-.01em;margin:0 .12em}
@@ -118,7 +121,7 @@ const FUNCS = ['PGCD', 'PPCM', 'sqrt', 'sin', 'cos', 'tan', 'ln', 'log', 'lim', 
 const FUNC_RE = /^(PGCD|PPCM|sqrt|sin|cos|tan|ln|log|lim|exp)(?![A-Za-z])/;
 const BIN = new Set([
   '+', '-', '−', '*', '×', '÷', '=', '<', '>', '≤', '≥', '≠', '≈', '±', ':',
-  '∈', '∉', '⊂', '∪', '∩', '⇒', '⇔', '→',
+  '∈', '∉', '⊂', '∪', '∩', '⇒', '⇔', '→', '⊥', '∥',
 ]);
 const OPGLYPH: Record<string, string> = { '*': '×', '-': '−' };
 const UNITS = /^(km²|km|hm|dam|dm²|dm³|dm|cm²|cm³|cm|mm|m²|m³|m|kg|hg|dag|dg|cg|mg|g|hL|daL|dL|cL|mL|ml|cl|dl|L|min|h|s|DA)(?![A-Za-z])/;
@@ -241,6 +244,11 @@ function tokenize(s: string): string[] {
     }
 
     const two = s.slice(i, i + 2);
+    if (two === '//') {
+      out.push('∥');
+      i += 2;
+      continue;
+    }
     if (two === '<=' || two === '>=' || two === '!=' || two === '==' || two === '=>' || two === '->') {
       out.push(
         two === '<=' ? '≤' :
@@ -502,7 +510,19 @@ export const MathExpr: React.FC<{ src?: string; children?: React.ReactNode; clas
   className,
 }) => {
   ensureStyle();
-  const nodes = React.useMemo(() => (src !== undefined ? parse(tokenize(src)) : null), [src]);
+  // Safety guard: never tokenize pure Arabic words letter-by-letter into LTR spans
+  const hasArabic = src !== undefined && AR.test(src);
+  const nodes = React.useMemo(
+    () => (src !== undefined && !hasArabic ? parse(tokenize(src)) : null),
+    [src, hasArabic]
+  );
+  if (hasArabic) {
+    return (
+      <span dir="rtl" className={className}>
+        {src}
+      </span>
+    );
+  }
   return (
     <span
       className={className ? `mt-m ${className}` : 'mt-m'}
@@ -510,9 +530,7 @@ export const MathExpr: React.FC<{ src?: string; children?: React.ReactNode; clas
       style={{
         direction: 'ltr',
         unicodeBidi: 'isolate',
-        display: 'inline-flex',
-        flexDirection: 'row',
-        alignItems: 'baseline',
+        display: 'inline-block',
       }}
     >
       {nodes ? renderNodes(nodes, 'm') : children}
@@ -570,7 +588,7 @@ const TeX: React.FC<{ src: string; display?: boolean }> = ({ src, display }) => 
 /* ------------------- finding bare math inside Arabic prose --------------- */
 
 const AR = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]/;
-const OPS = /[=+\-−×÷*/^_<>≤≥≠≈√π⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿⁱ₀₁₂₃₄₅₆₇₈₉₊₋ₙᵢ∞%°∈∉⊂∪∩⇒⇔→'’′″∫]/;
+const OPS = /[=+\-−×÷*/^_<>≤≥≠≈√π⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿⁱ₀₁₂₃₄₅₆₇₈₉₊₋ₙᵢ∞%°∈∉⊂∪∩⇒⇔→⊥∥ΔΓαβγθλμΩ'’′″∫]/;
 const ACRONYM = /^\(?[A-Z]{2,}[a-z]*\)?$/;
 const DASH = /^[-–—]$/;
 
@@ -586,7 +604,10 @@ function classify(core: string): Tk['c'] {
   return 'text';
 }
 
-function segment(line: string): Seg[] {
+function segment(rawLine: string): Seg[] {
+  // Normalize geometric parallel notation `//` -> `∥` (excluding URLs)
+  const line = rawLine.replace(/(?<!:)\/\//g, '∥');
+
   const tks: Tk[] = line
     .split(/(\s+)/)
     .filter((x) => x !== '')
@@ -594,6 +615,12 @@ function segment(line: string): Seg[] {
       if (/^\s+$/.test(v)) return { v, c: 'ws' as const, trail: '' };
       // Never strip fill-in-the-blank ellipses (`..`, `...`, `…`) as trailing sentence punctuation
       if (/(?:\.\.|…)$/.test(v)) {
+        return { v, c: classify(v), trail: '' };
+      }
+      // Keep ASCII comma inside unbalanced opening paren like `(AC=6cm,` so `(AC=6cm, AB=3cm)` stays intact
+      const opens = (v.match(/\(/g) || []).length;
+      const closes = (v.match(/\)/g) || []).length;
+      if (opens > closes && /,$/.test(v)) {
         return { v, c: classify(v), trail: '' };
       }
       const m = /^(.*?)([.,:;،؛؟!]+)$/.exec(v);

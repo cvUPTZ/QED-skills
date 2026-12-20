@@ -18,6 +18,10 @@ export type GeoQuestionKind =
   | 'geometry_figure';
 
 export type SchematicKind =
+  | 'house_facade'
+  | 'mosque_compound'
+  | 'roof_compound'
+  | 'grid_arrays'
   | 'circle_square'
   | 'thales_butterfly'
   | 'thales_triangle'
@@ -105,6 +109,8 @@ export interface SchematicMeta {
   clocks?: Array<{ h: number; m: number; raw: string }>;
   /** Fraction strips like ["1/4", "2/3"] */
   fractions?: Array<{ num: number; den: number }>;
+  /** Multiplication grids like (3×5), (4×5), (2×6) */
+  grids?: Array<{ rows: number; cols: number }>;
 }
 
 export interface GeoDetection {
@@ -364,6 +370,39 @@ function extractGeometryMeta(statementAr: string, full: string): {
 
   // --- Detect specific schematic in strict specificity order ---
 
+  // 0a. House facade with door + two square windows (Ex 5: 8 m × 4 m facade, 2 m × 1 m door, 2 × 1,5 m windows)
+  if (/واجهة\s+منزل/.test(statementAr) && /باب/.test(statementAr) && /نافذت/.test(statementAr)) {
+    return { schematic: 'house_facade', dimensions: [], meta };
+  }
+
+  // 0b. Partitioned mosque compound rectangle (Ex 7: 45 m × 24 m with square musalla A₂, right-triangle wudu A₃, courtyard A₁)
+  if (/مصلى/.test(statementAr) && /ميضأة/.test(statementAr)) {
+    return { schematic: 'mosque_compound', dimensions: [], meta };
+  }
+
+  // 0c. Composite roof plan (1AM: square garage 60 m × 60 m + rectangular house 120 m × 80 m + right-triangle entrance 60 m × 80 m)
+  if (/مساحة\s+السقف/.test(statementAr) && /مرآب/.test(statementAr)) {
+    return { schematic: 'roof_compound', dimensions: [], meta };
+  }
+
+  // 0d. Primary multiplication grid arrays (3AP: "عدد مربعات كل مرصوفة ... (3 × 5)، (4 × 5)، (2 × 6)")
+  if (/مربعات\s+كل\s+مرصوفة/.test(statementAr)) {
+    const grids: Array<{ rows: number; cols: number }> = [];
+    const gRe = /\(\s*(\d{1,2})\s*[×x]\s*(\d{1,2})\s*\)/g;
+    let gm: RegExpExecArray | null;
+    while ((gm = gRe.exec(statementAr)) !== null) {
+      const r = Number(gm[1]);
+      const c = Number(gm[2]);
+      if (r >= 2 && r <= 8 && c >= 2 && c <= 10 && grids.length < 3) {
+        grids.push({ rows: r, cols: c });
+      }
+    }
+    if (grids.length > 0) {
+      meta.grids = grids;
+      return { schematic: 'grid_arrays', dimensions: [], meta };
+    }
+  }
+
   // A. Clock reading questions (Primary)
   if (/الساعة|ساعة|التوقيت/.test(statementAr)) {
     const timeRe = /\b(\d{1,2}):(\d{2})\b/g;
@@ -587,10 +626,10 @@ function extractGeometryMeta(statementAr: string, full: string): {
   }
 
   // H. Right Triangle (مثلث قائم / فيثاغورس / sin / cos / tan)
-  if (/مثلث\s+قائم|مثلثاً?\s+قائماً?|قائم\s+في|فيثاغورس|sin\(|cos\(|tan\(/.test(statementAr)) {
-    const triM = /\b([A-Z]{3})\b(?=\s+(?:مثلث|قائم|حيث|فيه))|(?:مثلث[اً]?|المثلث)\s+([A-Z]{3})\b/.exec(statementAr);
+  if (/مثلث\s+قائم|مثلثاً?\s+قائماً?|قائماً?\s+في|فيثاغورس|sin\(|cos\(|tan\(/.test(statementAr)) {
+    const triM = /\b([A-Z]{3})\b(?=\s+(?:مثلث|قائماً?|حيث|فيه))|(?:مثلث[اً]?|المثلث)\s+([A-Z]{3})\b/.exec(statementAr);
     const letters = (triM?.[1] || triM?.[2] || 'ABC').split('');
-    const rAtM = /قائم\s+في\s+([A-Z])/.exec(statementAr);
+    const rAtM = /قائماً?\s+في\s+([A-Z])/.exec(statementAr);
     const rightAt = rAtM && letters.includes(rAtM[1]) ? rAtM[1] : letters[0];
     const others = letters.filter((l) => l !== rightAt);
     // Position rightAt at bottom-left corner (v1), others[0] at top-left (v2), others[1] at bottom-right (v3)
@@ -677,15 +716,17 @@ function extractGeometryMeta(statementAr: string, full: string): {
     return { schematic: 'angle_line', dimensions: dimList.slice(0, 4), meta };
   }
 
-  // N. Segment with midpoint / perpendicular bisector
-  if (/(?:قطعة\s+مستقيم|\[[A-Za-z]{2}\]).*(?:منتصف|محور)/.test(statementAr)) {
+  // N. Segment with midpoint / perpendicular bisector (matches both [AB] ... منتصف and منتصف [AB] and [MT]=5 cm ... ⊥)
+  if (
+    /(?:قطعة\s+مستقيم|\[[A-Za-z]{2}\]).*(?:منتصف|محور|⊥)|منتصف\s+\[[A-Za-z]{2}\]/.test(statementAr)
+  ) {
     const segM = /\[([A-Za-z]{2})\]/.exec(statementAr);
-    const midM = /منتصف(?:ها)?\s+([A-Za-z])/.exec(statementAr);
+    const midM = /منتصف(?:ها)?\s+([A-Za-z])|([A-Za-z])\s+منتصف\s+\[|([A-Za-z])\s*∈\s*\[[A-Za-z]{2}\]/.exec(statementAr);
     const perpM = /\(([^)]+)\)\s*⊥|محور(?:ها)?\s*\(([^)]+)\)/.exec(statementAr);
     meta.segment = {
       a: segM ? segM[1][0] : 'A',
       b: segM ? segM[1][1] : 'B',
-      mid: midM ? midM[1] : 'M',
+      mid: midM ? (midM[1] || midM[2] || midM[3]) : 'M',
       hasPerp: /⊥|عمودي|محور/.test(statementAr),
       perpName: perpM ? (perpM[1] || perpM[2]) : null,
     };
@@ -796,7 +837,8 @@ const FunctionGraphSvg: React.FC<{
   functions: GeoDetection['functions'];
   verticalAsymptotes: number[];
   obliqueAsymptote: string | null;
-}> = ({ functions, verticalAsymptotes, obliqueAsymptote }) => {
+  monochrome?: boolean;
+}> = ({ functions, verticalAsymptotes, obliqueAsymptote, monochrome = false }) => {
   const W = 440;
   const H = 260;
   const xMin = -5;
@@ -891,7 +933,7 @@ const FunctionGraphSvg: React.FC<{
           y1={0}
           x2={toX(vx)}
           y2={H}
-          stroke="var(--red,#B83227)"
+          stroke={monochrome ? '#000000' : 'var(--red,#B83227)'}
           strokeDasharray="5 4"
           strokeWidth={1.4}
         />
@@ -902,7 +944,7 @@ const FunctionGraphSvg: React.FC<{
           y1={obliqueLine.y1}
           x2={obliqueLine.x2}
           y2={obliqueLine.y2}
-          stroke="var(--red,#B83227)"
+          stroke={monochrome ? '#000000' : 'var(--red,#B83227)'}
           strokeDasharray="5 4"
           strokeWidth={1.3}
         />
@@ -915,7 +957,13 @@ const FunctionGraphSvg: React.FC<{
               key={si}
               d={d}
               fill="none"
-              stroke={fn.color === 'blue' ? 'var(--blue,#164E9F)' : 'var(--ink,#141C1A)'}
+              stroke={
+                monochrome
+                  ? '#000000'
+                  : fn.color === 'blue'
+                    ? 'var(--blue,#164E9F)'
+                    : 'var(--ink,#141C1A)'
+              }
               strokeWidth={2.2}
               strokeLinecap="round"
             />
@@ -926,9 +974,10 @@ const FunctionGraphSvg: React.FC<{
   );
 };
 
-const CoordinatePointsSvg: React.FC<{ points: Array<{ name: string; x: number; y: number }> }> = ({
-  points,
-}) => {
+const CoordinatePointsSvg: React.FC<{
+  points: Array<{ name: string; x: number; y: number }>;
+  monochrome?: boolean;
+}> = ({ points, monochrome = false }) => {
   const W = 400;
   const H = 250;
   const xs = points.map((p) => p.x).concat([-3, 4]);
@@ -978,14 +1027,14 @@ const CoordinatePointsSvg: React.FC<{ points: Array<{ name: string; x: number; y
       <text x={toX(0) - 8} y={toY(1) + 4} fontSize="10" textAnchor="end" fill="currentColor" opacity={0.75}>1</text>
       {points.map((pt) => (
         <g key={pt.name}>
-          <circle cx={toX(pt.x)} cy={toY(pt.y)} r={4.2} fill="var(--teal,#9B27E0)" />
+          <circle cx={toX(pt.x)} cy={toY(pt.y)} r={4.2} fill={monochrome ? '#000000' : 'var(--teal,#9B27E0)'} />
           <text
             x={toX(pt.x) + 7}
             y={toY(pt.y) - 6}
             fontSize="12"
             fontWeight="700"
             fontFamily="'STIX Two Text', serif"
-            fill="var(--teal,#9B27E0)"
+            fill={monochrome ? '#000000' : 'var(--teal,#9B27E0)'}
           >
             {pt.name}({pt.x};{pt.y})
           </text>
@@ -995,7 +1044,10 @@ const CoordinatePointsSvg: React.FC<{ points: Array<{ name: string; x: number; y
   );
 };
 
-const NumberLineSvg: React.FC<{ points: Array<{ name: string; x: number }> }> = ({ points }) => {
+const NumberLineSvg: React.FC<{
+  points: Array<{ name: string; x: number }>;
+  monochrome?: boolean;
+}> = ({ points, monochrome = false }) => {
   const W = 440;
   const H = 88;
   const minVal = Math.min(-5, ...points.map((p) => Math.floor(p.x) - 1));
@@ -1020,8 +1072,8 @@ const NumberLineSvg: React.FC<{ points: Array<{ name: string; x: number }> }> = 
       })}
       {points.map((pt) => (
         <g key={pt.name}>
-          <circle cx={toX(pt.x)} cy={y} r={4} fill="var(--teal,#9B27E0)" />
-          <text x={toX(pt.x)} y={y - 12} fontSize="12" fontWeight="700" textAnchor="middle" fill="var(--teal,#9B27E0)" fontFamily="'STIX Two Text',serif">
+          <circle cx={toX(pt.x)} cy={y} r={4} fill={monochrome ? '#000000' : 'var(--teal,#9B27E0)'} />
+          <text x={toX(pt.x)} y={y - 12} fontSize="12" fontWeight="700" textAnchor="middle" fill={monochrome ? '#000000' : 'var(--teal,#9B27E0)'} fontFamily="'STIX Two Text',serif">
             {pt.name}
           </text>
         </g>
@@ -1030,14 +1082,15 @@ const NumberLineSvg: React.FC<{ points: Array<{ name: string; x: number }> }> = 
   );
 };
 
-/** Small pill-less exam-sheet edge measurement label (given in slate/emerald, unknown `?` in carmine). */
+/** Small pill-less exam-sheet edge measurement label (monochrome black in print, accent on screen). */
 const EdgeLabel: React.FC<{
   x: number;
   y: number;
   text: string;
   isUnknown?: boolean;
   anchor?: 'start' | 'middle' | 'end';
-}> = ({ x, y, text, isUnknown = false, anchor = 'middle' }) => (
+  monochrome?: boolean;
+}> = ({ x, y, text, isUnknown = false, anchor = 'middle', monochrome = false }) => (
   <text
     x={x}
     y={y}
@@ -1045,8 +1098,8 @@ const EdgeLabel: React.FC<{
     fontSize="11"
     fontWeight={isUnknown ? '700' : '600'}
     fontFamily="'STIX Two Text', Georgia, serif"
-    fill={isUnknown ? 'var(--red, #B83227)' : 'var(--teal, #9B27E0)'}
-    stroke="var(--sheet, #FFFFFF)"
+    fill={monochrome ? '#000000' : isUnknown ? 'var(--red, #B83227)' : 'var(--teal, #9B27E0)'}
+    stroke={monochrome ? '#FFFFFF' : 'var(--sheet, #FFFFFF)'}
     strokeWidth="3"
     paintOrder="stroke"
     direction="ltr"
@@ -1059,8 +1112,11 @@ const GeometrySchematicSvg: React.FC<{
   schematic: SchematicKind;
   dimensions: string[];
   meta: SchematicMeta;
-}> = ({ schematic, dimensions, meta }) => {
+  monochrome?: boolean;
+}> = ({ schematic, dimensions, meta, monochrome = false }) => {
   const { lengths, unknownSegments, angles, equalAngles } = meta;
+  const ink = monochrome ? '#000000' : 'var(--ink, #141C1A)';
+  const muted = monochrome ? '#333333' : 'var(--muted, #4D5D57)';
 
   const segTag = (a: string, b: string): { text: string; unk: boolean } | null => {
     const val = getSegLength(lengths, a, b);
@@ -1069,14 +1125,204 @@ const GeometrySchematicSvg: React.FC<{
     return null;
   };
 
+  const inlineDimsRendered =
+    schematic === 'house_facade' ||
+    schematic === 'mosque_compound' ||
+    schematic === 'roof_compound' ||
+    schematic === 'grid_arrays' ||
+    schematic === 'triangle_general' ||
+    schematic === 'right_triangle' ||
+    schematic === 'segment_mid';
+
   return (
     <svg
       viewBox="0 0 380 212"
-      className="w-full max-w-[420px] border border-[var(--border,#D9E0DC)] bg-[var(--sheet,#FFFFFF)]"
-      style={{ borderRadius: 3 }}
+      className={
+        monochrome
+          ? 'w-full max-w-[420px] border border-[#111111] bg-white qp-mono-svg'
+          : 'w-full max-w-[420px] border border-[var(--border,#D9E0DC)] bg-[var(--sheet,#FFFFFF)]'
+      }
+      style={{
+        borderRadius: monochrome ? 0 : 3,
+        ...(monochrome
+          ? ({
+              ['--ink' as string]: '#000000',
+              ['--teal' as string]: '#000000',
+              ['--red' as string]: '#000000',
+              ['--blue' as string]: '#000000',
+              ['--muted' as string]: '#222222',
+              ['--sheet' as string]: '#FFFFFF',
+            } as React.CSSProperties)
+          : {}),
+      }}
       role="img"
       aria-label="شكل هندسي توضيحي للمعطيات"
     >
+      {/* 0a. HOUSE FACADE (Ex 5: 8 m × 4 m rectangle with 2 m × 1 m door + two 1,5 m square windows) */}
+      {schematic === 'house_facade' && (
+        <g stroke={ink} fill="none" strokeWidth={1.65} strokeLinecap="round" strokeLinejoin="round">
+          {/* Outer facade wall 8 m × 4 m */}
+          <rect x="62" y="42" width="256" height="128" fill="#FFFFFF" />
+          {/* Right-angle marker at top-left */}
+          <polyline points="62,54 74,54 74,42" stroke={ink} strokeWidth={1.15} />
+
+          {/* Bottom-center rectangular door 2 m × 1 m */}
+          <rect x="174" y="106" width="32" height="64" fill="#F5F5F5" strokeWidth={1.45} />
+          <circle cx="200" cy="140" r="1.8" fill={ink} stroke="none" />
+
+          {/* Two square windows 1,5 m × 1,5 m */}
+          <rect x="92" y="70" width="48" height="48" fill="#FFFFFF" strokeWidth={1.45} />
+          <line x1="116" y1="70" x2="116" y2="118" stroke={muted} strokeWidth={0.85} strokeDasharray="3 2" />
+          <line x1="92" y1="94" x2="140" y2="94" stroke={muted} strokeWidth={0.85} strokeDasharray="3 2" />
+
+          <rect x="240" y="70" width="48" height="48" fill="#FFFFFF" strokeWidth={1.45} />
+          <line x1="264" y1="70" x2="264" y2="118" stroke={muted} strokeWidth={0.85} strokeDasharray="3 2" />
+          <line x1="240" y1="94" x2="288" y2="94" stroke={muted} strokeWidth={0.85} strokeDasharray="3 2" />
+
+          {/* Equal-side ticks on windows */}
+          <line x1="113" y1="67" x2="119" y2="73" strokeWidth={1.1} />
+          <line x1="89" y1="91" x2="95" y2="97" strokeWidth={1.1} />
+          <line x1="261" y1="67" x2="267" y2="73" strokeWidth={1.1} />
+          <line x1="285" y1="91" x2="291" y2="97" strokeWidth={1.1} />
+
+          {/* Outer dimension lines: 8 m (top) & 4 m (left) */}
+          <line x1="62" y1="26" x2="318" y2="26" stroke={muted} strokeWidth={0.9} />
+          <line x1="62" y1="22" x2="62" y2="30" stroke={muted} strokeWidth={0.9} />
+          <line x1="318" y1="22" x2="318" y2="30" stroke={muted} strokeWidth={0.9} />
+          <EdgeLabel x={190} y={20} text="8 m" monochrome={monochrome} />
+
+          <line x1="44" y1="42" x2="44" y2="170" stroke={muted} strokeWidth={0.9} />
+          <line x1="40" y1="42" x2="48" y2="42" stroke={muted} strokeWidth={0.9} />
+          <line x1="40" y1="170" x2="48" y2="170" stroke={muted} strokeWidth={0.9} />
+          <EdgeLabel x={25} y={110} text="4 m" monochrome={monochrome} />
+
+          {/* Window & Door dimensions */}
+          <EdgeLabel x={116} y={64} text="1,5 m" monochrome={monochrome} />
+          <EdgeLabel x={264} y={64} text="1,5 m" monochrome={monochrome} />
+          <EdgeLabel x={190} y={185} text="1 m" monochrome={monochrome} />
+          <EdgeLabel x={222} y={142} text="2 m" monochrome={monochrome} />
+
+          {/* Arabic region captions */}
+          <text x="190" y="135" textAnchor="middle" fontSize="10.5" fontFamily="'Amiri', serif" fontWeight="700" fill={ink} stroke="none">باب</text>
+          <text x="116" y="133" textAnchor="middle" fontSize="10" fontFamily="'Amiri', serif" fill={muted} stroke="none">نافذة 1</text>
+          <text x="264" y="133" textAnchor="middle" fontSize="10" fontFamily="'Amiri', serif" fill={muted} stroke="none">نافذة 2</text>
+        </g>
+      )}
+
+      {/* 0b. MOSQUE COMPOUND (Ex 7: 45 m × 24 m partitioned into square musalla A₂ 15m, right-triangle wudu A₃ 20m×15m, remaining A₁) */}
+      {schematic === 'mosque_compound' && (
+        <g stroke={ink} fill="none" strokeWidth={1.65} strokeLinecap="round" strokeLinejoin="round">
+          {/* Outer rectangular plot: 45 m (270 px, 6px/m) × 24 m (144 px, 6px/m) -> x: 54..324, y: 38..182 */}
+          <rect x="54" y="38" width="270" height="144" fill="#FFFFFF" />
+          {/* Top-right right-angle marker */}
+          <polyline points="312,38 312,50 324,50" stroke={ink} strokeWidth={1.1} />
+
+          {/* Square Musalla A₂ (15 m × 15 m = 90 × 90 px) at bottom-left: x: 54..144, y: 92..182 */}
+          <rect x="54" y="92" width="90" height="90" fill="#F4F4F4" strokeWidth={1.55} />
+          <polyline points="54,170 66,170 66,182" stroke={ink} strokeWidth={1.1} />
+          {/* Equal side ticks on square */}
+          <line x1="96" y1="89" x2="102" y2="95" strokeWidth={1.15} />
+          <line x1="141" y1="134" x2="147" y2="140" strokeWidth={1.15} />
+
+          {/* Right-triangle Wudu A₃ (legs 20 m = 120 px along bottom, 15 m = 90 px along right): vertices (204,182), (324,182), (324,92) */}
+          <polygon points="204,182 324,182 324,92" fill="#ECECEC" strokeWidth={1.55} />
+          <polyline points="312,182 312,170 324,170" stroke={ink} strokeWidth={1.1} />
+
+          {/* Region labels: A₂ (musalla), A₃ (wudu), A₁ (remaining courtyard) */}
+          <text x="99" y="133" textAnchor="middle" fontSize="13.5" fontWeight="700" fontFamily="'STIX Two Text', serif" fill={ink} stroke="none">
+            A₂
+          </text>
+          <text x="99" y="151" textAnchor="middle" fontSize="11.5" fontFamily="'Amiri', serif" fill={muted} stroke="none">
+            (مصلى)
+          </text>
+
+          <text x="284" y="152" textAnchor="middle" fontSize="13.5" fontWeight="700" fontFamily="'STIX Two Text', serif" fill={ink} stroke="none">
+            A₃
+          </text>
+          <text x="284" y="169" textAnchor="middle" fontSize="11" fontFamily="'Amiri', serif" fill={muted} stroke="none">
+            (ميضأة)
+          </text>
+
+          <text x="195" y="72" textAnchor="middle" fontSize="14" fontWeight="700" fontFamily="'STIX Two Text', serif" fill={ink} stroke="none">
+            A₁
+          </text>
+          <text x="195" y="88" textAnchor="middle" fontSize="11" fontFamily="'Amiri', serif" fill={muted} stroke="none">
+            (الساحة المتبقية)
+          </text>
+
+          {/* Outer dimension lines */}
+          {/* Top length: 45 m */}
+          <line x1="54" y1="24" x2="324" y2="24" stroke={muted} strokeWidth={0.9} />
+          <line x1="54" y1="20" x2="54" y2="28" stroke={muted} strokeWidth={0.9} />
+          <line x1="324" y1="20" x2="324" y2="28" stroke={muted} strokeWidth={0.9} />
+          <EdgeLabel x={189} y={19} text="45 m" monochrome={monochrome} />
+
+          {/* Left side split: 9 m (top) + 15 m (square) */}
+          <EdgeLabel x={30} y={68} text="9 m" monochrome={monochrome} />
+          <EdgeLabel x={30} y={140} text="15 m" monochrome={monochrome} />
+
+          {/* Right height: 15 m on triangle leg, 24 m total */}
+          <EdgeLabel x={350} y={140} text="15 m" monochrome={monochrome} />
+          <EdgeLabel x={350} y={68} text="9 m" monochrome={monochrome} />
+
+          {/* Bottom dimensions: 15 m (square) & 20 m (triangle base) */}
+          <EdgeLabel x={99} y={199} text="15 m" monochrome={monochrome} />
+          <EdgeLabel x={264} y={199} text="20 m" monochrome={monochrome} />
+        </g>
+      )}
+
+      {/* 0c. COMPOSITE ROOF PLAN (1AM: square garage 60×60 + rectangular house 120×80 + right-triangle entrance 60×80) */}
+      {schematic === 'roof_compound' && (
+        <g stroke={ink} fill="none" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round">
+          {/* Square garage 60×60 (60px × 60px) */}
+          <rect x="44" y="88" width="60" height="60" fill="#F4F4F4" />
+          {/* Rectangular house 120×80 (120px × 80px) */}
+          <rect x="104" y="68" width="120" height="80" fill="#FFFFFF" />
+          {/* Right-triangle entrance 60×80 (60px base × 80px height) */}
+          <polygon points="224,148 284,148 224,68" fill="#ECECEC" />
+          <polyline points="224,136 236,136 236,148" stroke={ink} strokeWidth={1.1} />
+
+          <text x="74" y="122" textAnchor="middle" fontSize="11" fontFamily="'Amiri', serif" fontWeight="700" fill={ink} stroke="none">مرآب</text>
+          <text x="164" y="112" textAnchor="middle" fontSize="11.5" fontFamily="'Amiri', serif" fontWeight="700" fill={ink} stroke="none">منزل</text>
+          <text x="245" y="132" textAnchor="middle" fontSize="10.5" fontFamily="'Amiri', serif" fill={muted} stroke="none">مدخل</text>
+
+          <EdgeLabel x={74} y={165} text="60 m" monochrome={monochrome} />
+          <EdgeLabel x={25} y={122} text="60 m" monochrome={monochrome} />
+          <EdgeLabel x={164} y={58} text="120 m" monochrome={monochrome} />
+          <EdgeLabel x={164} y={165} text="120 m" monochrome={monochrome} />
+          <EdgeLabel x={254} y={165} text="60 m" monochrome={monochrome} />
+          <EdgeLabel x={306} y={108} text="80 m" monochrome={monochrome} />
+        </g>
+      )}
+
+      {/* 0d. PRIMARY MULTIPLICATION GRID ARRAYS (3AP) */}
+      {schematic === 'grid_arrays' && meta.grids && (
+        <g stroke={ink} fill="none" strokeWidth={1.2}>
+          {meta.grids.map((gr, idx) => {
+            const count = meta.grids!.length;
+            const slotW = 360 / count;
+            const cell = 15;
+            const gw = gr.cols * cell;
+            const gh = gr.rows * cell;
+            const x0 = 10 + idx * slotW + (slotW - gw) / 2;
+            const y0 = 36 + (130 - gh) / 2;
+            return (
+              <g key={idx}>
+                <rect x={x0} y={y0} width={gw} height={gh} strokeWidth={1.5} />
+                {Array.from({ length: gr.cols - 1 }).map((_, c) => (
+                  <line key={`c-${c}`} x1={x0 + (c + 1) * cell} y1={y0} x2={x0 + (c + 1) * cell} y2={y0 + gh} />
+                ))}
+                {Array.from({ length: gr.rows - 1 }).map((_, r) => (
+                  <line key={`r-${r}`} x1={x0} y1={y0 + (r + 1) * cell} x2={x0 + gw} y2={y0 + (r + 1) * cell} />
+                ))}
+                <text x={x0 + gw / 2} y={y0 + gh + 20} textAnchor="middle" fontSize="11.5" fontFamily="'Amiri', serif" fontWeight="700" fill={ink} stroke="none">
+                  المرصوفة {idx + 1}
+                </text>
+              </g>
+            );
+          })}
+        </g>
+      )}
       {/* 1. THALES BUTTERFLY — Dynamic vertices, equal angle arcs, segment measurements & ? unknown */}
       {schematic === 'thales_butterfly' && (() => {
         const bf = meta.butterfly ?? {
@@ -1559,14 +1805,14 @@ const GeometrySchematicSvg: React.FC<{
         </g>
       )}
 
-      {/* Compact dimensions footnote at bottom */}
-      {dimensions.length > 0 && (
+      {/* Compact dimensions footnote at bottom (omitted when dimensions are already drawn on edges) */}
+      {dimensions.length > 0 && !inlineDimsRendered && (
         <text
           x="190"
           y="202"
           textAnchor="middle"
           fontSize="10.5"
-          fill="var(--muted, #4D5D57)"
+          fill={muted}
           fontFamily="'STIX Two Text', Georgia, serif"
           direction="ltr"
         >
@@ -1585,7 +1831,8 @@ export const GeoGraphFigure: React.FC<{
   canDrawNow?: boolean;
   onOpenDrawing?: () => void;
   bare?: boolean;
-}> = ({ detection, hasFigure, canDrawNow = true, onOpenDrawing, bare = false }) => {
+  monochrome?: boolean;
+}> = ({ detection, hasFigure, canDrawNow = true, onOpenDrawing, bare = false, monochrome = false }) => {
   const hasVisual = hasRenderableGeoVisual(detection);
   if (!hasVisual && !hasFigure) return null;
 
@@ -1596,16 +1843,19 @@ export const GeoGraphFigure: React.FC<{
           functions={detection.functions}
           verticalAsymptotes={detection.verticalAsymptotes}
           obliqueAsymptote={detection.obliqueAsymptote}
+          monochrome={monochrome}
         />
       )}
 
       {detection.functions.length === 0 && detection.points2D.length >= 2 && (
-        <CoordinatePointsSvg points={detection.points2D} />
+        <CoordinatePointsSvg points={detection.points2D} monochrome={monochrome} />
       )}
 
       {detection.functions.length === 0 &&
         detection.points2D.length < 2 &&
-        detection.points1D.length >= 2 && <NumberLineSvg points={detection.points1D} />}
+        detection.points1D.length >= 2 && (
+          <NumberLineSvg points={detection.points1D} monochrome={monochrome} />
+        )}
 
       {detection.functions.length === 0 &&
         detection.points2D.length < 2 &&
@@ -1615,22 +1865,26 @@ export const GeoGraphFigure: React.FC<{
             schematic={detection.schematic}
             dimensions={detection.dimensions}
             meta={detection.meta}
+            monochrome={monochrome}
           />
         )}
     </>
   );
 
-  // Bare mode (used inside PromptFigureWithZoom so there are zero double boxes or duplicate titles)
+  // Bare mode (used inside PromptFigureWithZoom & PaperDiagnosticSheet — zero double boxes)
   if (bare) {
     if (!hasVisual) return null;
     return (
       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6 }}>
         {svgElement}
-        {detection.schematic && detection.schematic !== 'clock_faces' && detection.schematic !== 'fraction_bars' && (
-          <span style={{ fontSize: 12, color: 'var(--muted, #4D5D57)' }}>
-            رسم تخطيطي للمعطيات (الأبعاد غير حقيقية)
-          </span>
-        )}
+        {!monochrome &&
+          detection.schematic &&
+          detection.schematic !== 'clock_faces' &&
+          detection.schematic !== 'fraction_bars' && (
+            <span style={{ fontSize: 12, color: 'var(--muted, #4D5D57)' }}>
+              رسم تخطيطي للمعطيات (الأبعاد غير حقيقية)
+            </span>
+          )}
       </div>
     );
   }

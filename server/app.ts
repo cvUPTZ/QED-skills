@@ -823,6 +823,32 @@ export function createApiApp(): Express {
     }
   });
 
+  app.get('/api/educator/export-diagnostic-1am-zip', requireEducatorAuth, (_req: Request, res: Response) => {
+    const exportsBase = path.resolve(__dirname, './exports');
+    const candidates = [
+      path.resolve(exportsBase, 'diagnostic-1am-files.zip'),
+      path.resolve(process.cwd(), 'server/exports/diagnostic-1am-files.zip'),
+    ];
+    const zipPath = candidates.find((p) => {
+      const base = path.dirname(p);
+      return p.startsWith(base + path.sep) && fs.existsSync(p);
+    });
+    if (!zipPath) {
+      res.status(404).json({ error: 'ملف الحزمة غير متوفر حالياً.' });
+      return;
+    }
+    res.setHeader('Content-Type', 'application/zip');
+    res.setHeader('Content-Disposition', 'attachment; filename="diagnostic-1am-files.zip"');
+    res.setHeader('Cache-Control', 'no-store');
+    const stream = fs.createReadStream(zipPath);
+    stream.on('error', () => {
+      if (!res.headersSent) {
+        res.status(500).json({ error: 'تعذّر قراءة ملف الحزمة.' });
+      }
+    });
+    stream.pipe(res);
+  });
+
   app.post('/api/educator/diag-inspect', requireEducatorAuth, (req: Request, res: Response) => {
     const body = (req.body || {}) as Record<string, unknown>;
     const token = sanitizePlainString(body.sessionToken, 2400);

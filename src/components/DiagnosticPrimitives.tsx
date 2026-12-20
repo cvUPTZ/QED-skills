@@ -5,6 +5,7 @@ import {
   Check,
   ChevronDown,
   ChevronUp,
+  Download,
   Eye,
   FileText,
   Lock,
@@ -1860,6 +1861,8 @@ export const TeacherSlideOverDrawer: React.FC<TeacherSlideOverDrawerProps> = ({
   const [authBusy, setAuthBusy] = useState(false);
   const [inspectData, setInspectData] = useState<EducatorInspectPayload | null>(null);
   const [inspectLoading, setInspectLoading] = useState(false);
+  const [zipBusy, setZipBusy] = useState(false);
+  const [zipErr, setZipErr] = useState<string | null>(null);
 
   // Check educator auth configuration when drawer opens
   useEffect(() => {
@@ -1931,6 +1934,33 @@ export const TeacherSlideOverDrawer: React.FC<TeacherSlideOverDrawerProps> = ({
       setAuthErr('تعذّر الاتصال بالخادم.');
     } finally {
       setAuthBusy(false);
+    }
+  };
+
+  const handleDownloadDiagnosticZip = async () => {
+    if (!educatorToken || zipBusy) return;
+    setZipBusy(true);
+    setZipErr(null);
+    try {
+      const res = await fetch('/api/educator/export-diagnostic-1am-zip', {
+        headers: { Authorization: `Bearer ${educatorToken}` },
+      });
+      if (!res.ok) {
+        throw new Error('تعذّر تحميل الحزمة. تأكّد من تسجيل الدخول.');
+      }
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'diagnostic-1am-files.zip';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+    } catch (err: unknown) {
+      setZipErr(err instanceof Error ? err.message : 'تعذّر تحميل الملف.');
+    } finally {
+      setZipBusy(false);
     }
   };
 
@@ -2103,6 +2133,24 @@ export const TeacherSlideOverDrawer: React.FC<TeacherSlideOverDrawerProps> = ({
                   </div>
                 </div>
               )}
+              {/* Diagnostic/1AM Source Files ZIP Export (Educator-authenticated) */}
+              <div className="qv2-drawer-sec">
+                <div className="qv2-drawer-sec-title">
+                  <Download size={14} />
+                  <span>حزمة ملفات التشخيص (1AM)</span>
+                </div>
+                <button
+                  type="button"
+                  className="qv2-btn-outline sm"
+                  style={{ width: '100%' }}
+                  disabled={zipBusy}
+                  onClick={() => void handleDownloadDiagnosticZip()}
+                >
+                  <Download size={14} />
+                  <span>{zipBusy ? 'جاري التحميل…' : 'تحميل diagnostic-1am-files.zip (16 ملفاً)'}</span>
+                </button>
+                {zipErr && <div className="qv2-err-inline">{zipErr}</div>}
+              </div>
             </>
           )}
         </div>
