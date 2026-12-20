@@ -117,9 +117,25 @@ function classifyMarker(marker: string): ExamLineKind {
 }
 
 /**
- * Splits semicolon-separated calculation lists after a colon onto dedicated item lines,
- * e.g. "أتمم عمليات الجمع والطرح: 4+3 ؛ 5+2 ؛ 4+4."
- * Never splits semicolons inside parentheses like PGCD(798 ; 285).
+ * Trims surrounding whitespace and ONLY a single trailing sentence period,
+ * strictly preserving fill-in-the-blank ellipses (`...`, `..`, `…`, `___`)
+ * at both the start and end of an operation (e.g., `1,4935×100=...`, `...×0,001=4,2`).
+ */
+function trimItemEdgePunct(raw: string): string {
+  let s = raw.trim().replace(/^و\s+/, '');
+  // Strip ONLY a single standalone trailing period (never `..` or `...`)
+  if (s.endsWith('.') && !s.endsWith('..')) {
+    s = s.slice(0, -1).trim();
+  }
+  return s;
+}
+
+/**
+ * Splits semicolon-separated (or comma-separated math-operation) lists after a colon
+ * onto dedicated item lines, e.g.:
+ * - "املأ الفراغ: 1,4935×100=... ؛ 1386÷0,1=... ؛ ...×0,001=4,2 ؛ 25,1÷...=0,251."
+ * - "أتمم للعشرة الموالية: 23+..=30، 52+..=60، 74+..=80، 49+..=50."
+ * Never splits separators inside parentheses like PGCD(798 ; 285).
  */
 function splitArabicSemicolonList(text: string): { lead: string; items: string[] } | null {
   const colonIdx = text.indexOf(':');
@@ -128,29 +144,43 @@ function splitArabicSemicolonList(text: string): { lead: string; items: string[]
   const lead = text.slice(0, colonIdx + 1).trim();
   const rest = text.slice(colonIdx + 1).trim();
 
-  // Split on Arabic semicolon '؛' outside parentheses/brackets
-  const items: string[] = [];
-  let current = '';
-  let depth = 0;
-  for (let i = 0; i < rest.length; i++) {
-    const ch = rest[i];
-    if (ch === '(' || ch === '[') depth++;
-    else if ((ch === ')' || ch === ']') && depth > 0) depth--;
+  const splitByChar = (src: string, sep: string): string[] => {
+    const out: string[] = [];
+    let current = '';
+    let depth = 0;
+    for (let i = 0; i < src.length; i++) {
+      const ch = src[i];
+      if (ch === '(' || ch === '[') depth++;
+      else if ((ch === ')' || ch === ']') && depth > 0) depth--;
 
-    if (ch === '؛' && depth === 0) {
-      const cleaned = current.trim().replace(/^[.\s]+|[.\s]+$/g, '');
-      if (cleaned) items.push(cleaned);
-      current = '';
-    } else {
-      current += ch;
+      if (ch === sep && depth === 0) {
+        const cleaned = trimItemEdgePunct(current);
+        if (cleaned) out.push(cleaned);
+        current = '';
+      } else {
+        current += ch;
+      }
     }
-  }
-  const tail = current.trim().replace(/^[.\s]+|[.\s]+$/g, '');
-  if (tail) items.push(tail);
+    const tail = trimItemEdgePunct(current);
+    if (tail) out.push(tail);
+    return out;
+  };
 
-  if (items.length >= 2) {
-    return { lead, items };
+  // 1. Primary: Arabic semicolon '؛'
+  const semiItems = splitByChar(rest, '؛');
+  if (semiItems.length >= 2) {
+    return { lead, items: semiItems };
   }
+
+  // 2. Secondary: Arabic comma '،' ONLY when every item is a distinct math operation/blank/equation
+  const commaItems = splitByChar(rest, '،');
+  if (
+    commaItems.length >= 2 &&
+    commaItems.every((it) => /[=+\-−×÷/]|(?:\.\.|…|___)/.test(it))
+  ) {
+    return { lead, items: commaItems };
+  }
+
   return null;
 }
 

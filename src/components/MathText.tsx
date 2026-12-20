@@ -42,6 +42,7 @@ const CSS = `
 .mt-vec{position:relative;display:inline-block;padding-top:.14em;font-style:normal}
 .mt-vec::before{content:'→';position:absolute;top:-.58em;left:50%;transform:translateX(-50%);font-size:.72em;line-height:1}
 .mt-ph{display:inline-block;min-width:.74em;height:.94em;border:1.5px dotted var(--red,#D01F1F);vertical-align:-.12em;margin:0 .06em}
+.mt-blank{display:inline-flex;align-items:center;justify-content:center;min-width:2.15em;height:1.22em;padding:0 .28em;margin:0 .16em;border-bottom:2px dotted var(--brand,#0B5D4B);background:var(--brand-soft,#EAF3F0);color:var(--brand,#0B5D4B);border-radius:2px;font-family:'STIX Two Text',Georgia,serif;font-weight:700;font-size:.9em;line-height:1;vertical-align:baseline}
 .mt-w{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:'STIX Two Text','IBM Plex Mono',serif;margin:0 .1em}
 .mt-code{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:'IBM Plex Mono','STIX Two Text',monospace;
   font-size:.88em;font-weight:600;letter-spacing:-.01em;margin:0 .12em}
@@ -169,6 +170,27 @@ function tokenize(s: string): string[] {
       continue;
     }
 
+    // Fill-in-the-blank markers: ..., .., …, ___
+    if (c === '…') {
+      out.push('§BLANK');
+      i++;
+      continue;
+    }
+    if (c === '.' && s[i + 1] === '.') {
+      let j = i;
+      while (s[j] === '.') j++;
+      out.push('§BLANK');
+      i = j;
+      continue;
+    }
+    if (c === '_' && s[i + 1] === '_') {
+      let j = i;
+      while (s[j] === '_') j++;
+      out.push('§BLANK');
+      i = j;
+      continue;
+    }
+
     if (isDigit(c)) {
       let j = i;
       while (isDigit(s[j])) j++;
@@ -183,7 +205,7 @@ function tokenize(s: string): string[] {
 
     if (/[A-Za-z]/.test(c)) {
       const prev = out[out.length - 1];
-      if (prev && isDigit(prev[0])) {
+      if (prev && (isDigit(prev[0]) || prev === '§BLANK')) {
         const um = UNITS.exec(s.slice(i));
         if (um) { out.push('§' + um[1]); i += um[1].length; continue; }
       }
@@ -228,6 +250,7 @@ type N =
 const isOperandStart = (t?: string) =>
   !!t &&
   (isDigit(t[0]) ||
+    t === '§BLANK' ||
     /^[A-Za-zπ∞α-ωΑ-Ωℕℤ𝔻ℚℝℂ]$/.test(t) ||
     FUNCS.includes(t) ||
     t === '(' ||
@@ -357,6 +380,7 @@ function renderNode(n: N, key: string): React.ReactNode {
   switch (n.k) {
     case 'leaf': {
       const v = n.v;
+      if (v === '§BLANK') return <span key={key} className="mt-blank" aria-label="فراغ">……</span>;
       if (v[0] === '§') return <span key={key} className="mt-u">{v.slice(1)}</span>;
       if (isDigit(v[0])) return <span key={key} className="mt-n">{toWestern(v)}</span>;
       if (/^[A-Za-z]$/.test(v)) return <i key={key} className="mt-v">{v}</i>;
@@ -497,6 +521,7 @@ type Tk = { v: string; c: 'ws' | 'math' | 'letters' | 'code' | 'text'; trail: st
 function classify(core: string): Tk['c'] {
   if (AR.test(core)) return 'text';
   if (SKILL_ID_RE.test(core) || TRACK_CODE_RE.test(core)) return 'code';
+  if (/\.\.|…|__/.test(core)) return 'math';
   if (/[0-9\u0660-\u0669]/.test(core) || OPS.test(core) || /[()[\]{}]/.test(core)) return 'math';
   if (/^[A-Za-z]$/.test(core) || /^[A-Z]{2,3}$/.test(core)) return 'letters';
   return 'text';
@@ -508,6 +533,10 @@ function segment(line: string): Seg[] {
     .filter((x) => x !== '')
     .map((v) => {
       if (/^\s+$/.test(v)) return { v, c: 'ws' as const, trail: '' };
+      // Never strip fill-in-the-blank ellipses (`..`, `...`, `…`) as trailing sentence punctuation
+      if (/(?:\.\.|…)$/.test(v)) {
+        return { v, c: classify(v), trail: '' };
+      }
       const m = /^(.*?)([.,:;،؛؟!]+)$/.exec(v);
       const core = m && m[1] ? m[1] : v;
       const trail = m && m[1] ? m[2] : '';

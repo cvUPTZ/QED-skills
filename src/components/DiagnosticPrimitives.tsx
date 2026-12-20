@@ -24,6 +24,7 @@ import {
   ContextualSymbolKey,
   GridTablePreset,
   MathSlotVariant,
+  OperationItemSpec,
   SelectOrderConfig,
 } from '../lib/subQuestionClassifier';
 
@@ -1077,6 +1078,426 @@ export const GridTableComposer: React.FC<GridTableComposerProps> = ({
 };
 
 /* =========================================================================
+   4.5. OPERATIONS LIST COMPOSER (Per-Operation Answer Under Every Operation)
+   - Whenever a sub-question contains direct operations (fill-in-the-blank,
+     conversions, calculations, comparisons, equations), each operation renders
+     as its own exam-sheet block with its dedicated answer input(s) directly
+     underneath it — NEVER forcing 4 separate operations into one generic box.
+   ========================================================================= */
+
+interface OperationsListComposerProps {
+  items: OperationItemSpec[];
+  value: string;
+  onChange: (nextVal: string) => void;
+  contextualSymbols: ContextualSymbolKey[];
+  onInputFocus?: () => void;
+  onSubmit?: () => void;
+}
+
+const OP_BLANK_RE = /\.{2,}|…|_{2,}/g;
+const OP_AR_LABELS = ['أ', 'ب', 'ج', 'د', 'هـ', 'و', 'ز', 'ح', 'ط', 'ي'];
+
+function fillOperationBlanks(expr: string, slotValues: string[]): string {
+  let idx = 0;
+  return expr.replace(OP_BLANK_RE, () => {
+    const v = (slotValues[idx] || '').trim();
+    idx += 1;
+    return v || '...';
+  });
+}
+
+function serializeOperationsAnswers(
+  items: OperationItemSpec[],
+  answersMap: Record<string, string[]>
+): string {
+  const lines: string[] = [];
+  for (const op of items) {
+    const slots = answersMap[op.id] || [];
+    const hasAny = slots.some((s) => s.trim() !== '');
+    if (!hasAny) continue;
+
+    if (op.blankCount >= 1) {
+      lines.push(fillOperationBlanks(op.expression, slots));
+    } else {
+      const ans = (slots[0] || '').trim();
+      const hasEq = /=/.test(op.expression);
+      lines.push(hasEq ? `${op.expression} ⇐ ${ans}` : `${op.expression} = ${ans}`);
+    }
+  }
+  return lines.join('\n');
+}
+
+function extractBlankSlotsFromLine(op: OperationItemSpec, line: string): string[] | null {
+  if (op.blankCount === 0) {
+    if (line.startsWith(op.expression)) {
+      const rest = line.slice(op.expression.length).trim();
+      if (rest.startsWith('⇐')) return [rest.slice(1).trim()];
+      if (rest.startsWith('=')) return [rest.slice(1).trim()];
+    }
+    return null;
+  }
+  const parts = op.expression.split(OP_BLANK_RE);
+  if (parts.length !== op.blankCount + 1) return null;
+  const extracted: string[] = [];
+  let cursor = 0;
+  for (let b = 0; b < op.blankCount; b++) {
+    const left = parts[b];
+    const right = parts[b + 1];
+    if (left) {
+      const li = line.indexOf(left, cursor);
+      if (li === -1) return null;
+      cursor = li + left.length;
+    }
+    if (right) {
+      const ri = line.indexOf(right, cursor);
+      if (ri === -1) return null;
+      const val = line.slice(cursor, ri).trim();
+      extracted.push(val === '...' ? '' : val);
+      cursor = ri;
+    } else {
+      const val = line.slice(cursor).trim();
+      extracted.push(val === '...' ? '' : val);
+    }
+  }
+  return extracted.length === op.blankCount ? extracted : null;
+}
+
+function parseOperationsAnswers(
+  items: OperationItemSpec[],
+  serialized: string
+): Record<string, string[]> {
+  const out: Record<string, string[]> = {};
+  for (const op of items) {
+    out[op.id] = Array.from({ length: Math.max(1, op.blankCount) }, () => '');
+  }
+  if (!serialized.trim()) return out;
+
+  const lines = serialized.split('\n').map((l) => l.trim()).filter(Boolean);
+  const matchedOps = new Set<string>();
+  const unmatchedLines: string[] = [];
+
+  // First pass: match every serialized line to its exact operation skeleton (preserves partial answers in any order)
+  for (const line of lines) {
+    let found = false;
+    for (const op of items) {
+      if (matchedOps.has(op.id)) continue;
+      const slots = extractBlankSlotsFromLine(op, line);
+      if (slots) {
+        out[op.id] = slots;
+        matchedOps.add(op.id);
+        found = true;
+        break;
+      }
+    }
+    if (!found) unmatchedLines.push(line);
+  }
+
+  // Fallback pass: assign any remaining freeform lines in order to unmatched operations
+  let uIdx = 0;
+  for (const op of items) {
+    if (matchedOps.has(op.id) || uIdx >= unmatchedLines.length) continue;
+    const line = unmatchedLines[uIdx++];
+    if (op.blankCount === 0) {
+      if (line.includes('⇐')) {
+        out[op.id] = [line.split('⇐').slice(1).join('⇐').trim()];
+      } else {
+        out[op.id] = [line];
+      }
+    } else {
+      out[op.id][0] = line;
+    }
+  }
+  return out;
+}
+
+export const OperationsListComposer: React.FC<OperationsListComposerProps> = ({
+  items,
+  value,
+  onChange,
+  contextualSymbols,
+  onInputFocus,
+  onSubmit,
+}) => {
+  const [answersMap, setAnswersMap] = useState<Record<string, string[]>>(() =>
+    parseOperationsAnswers(items, value)
+  );
+  const [activeKey, setActiveKey] = useState<string>(() => (items[0] ? `${items[0].id}__0` : ''));
+  const [numpadOpen, setNumpadOpen] = useState(false);
+  const inputRefs = useRef<Record<string, HTMLInputElement | null>>({});
+  const itemsSignature = useMemo(
+    () => items.map((it) => `${it.id}:${it.expression}`).join('||'),
+    [items]
+  );
+
+  // Re-sync when active sub-question's operation list changes or when reset clears value
+  useEffect(() => {
+    setAnswersMap(parseOperationsAnswers(items, value));
+    if (items[0]) {
+      setActiveKey(`${items[0].id}__0`);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [itemsSignature]);
+
+  useEffect(() => {
+    if (!value) {
+      const fresh: Record<string, string[]> = {};
+      for (const op of items) {
+        fresh[op.id] = Array.from({ length: Math.max(1, op.blankCount) }, () => '');
+      }
+      setAnswersMap(fresh);
+    }
+  }, [value, items]);
+
+  const updateSlot = (opId: string, slotIdx: number, nextVal: string) => {
+    setAnswersMap((prev) => {
+      const op = items.find((x) => x.id === opId);
+      const count = Math.max(1, op?.blankCount ?? 1);
+      const existing = prev[opId]
+        ? [...prev[opId]]
+        : Array.from({ length: count }, () => '');
+      existing[slotIdx] = nextVal;
+      const next = { ...prev, [opId]: existing };
+      onChange(serializeOperationsAnswers(items, next));
+      return next;
+    });
+  };
+
+  const insertIntoFocusedSlot = (txt: string, back = 0) => {
+    const key = activeKey || (items[0] ? `${items[0].id}__0` : '');
+    if (!key) return;
+    const [opId, idxStr] = key.split('__');
+    const slotIdx = Number(idxStr) || 0;
+    const el = inputRefs.current[key];
+    const current = answersMap[opId]?.[slotIdx] ?? '';
+    if (!el) {
+      updateSlot(opId, slotIdx, current + txt);
+      return;
+    }
+    const start = el.selectionStart ?? current.length;
+    const end = el.selectionEnd ?? current.length;
+    const nextVal = current.slice(0, start) + txt + current.slice(end);
+    updateSlot(opId, slotIdx, nextVal);
+    requestAnimationFrame(() => {
+      el.focus();
+      const pos = start + txt.length - back;
+      el.setSelectionRange(pos, pos);
+    });
+  };
+
+  const backspaceFocusedSlot = () => {
+    const key = activeKey || (items[0] ? `${items[0].id}__0` : '');
+    if (!key) return;
+    const [opId, idxStr] = key.split('__');
+    const slotIdx = Number(idxStr) || 0;
+    const el = inputRefs.current[key];
+    const current = answersMap[opId]?.[slotIdx] ?? '';
+    if (!el) {
+      updateSlot(opId, slotIdx, current.slice(0, -1));
+      return;
+    }
+    const start = el.selectionStart ?? current.length;
+    const end = el.selectionEnd ?? current.length;
+    let nextVal = current;
+    let nextPos = start;
+    if (start !== end) {
+      nextVal = current.slice(0, start) + current.slice(end);
+    } else if (start > 0) {
+      nextVal = current.slice(0, start - 1) + current.slice(end);
+      nextPos = start - 1;
+    }
+    updateSlot(opId, slotIdx, nextVal);
+    requestAnimationFrame(() => {
+      el.focus();
+      el.setSelectionRange(nextPos, nextPos);
+    });
+  };
+
+  const answeredCount = items.filter((op) =>
+    (answersMap[op.id] || []).some((v) => v.trim() !== '')
+  ).length;
+
+  const hasTextSlots = items.some((op) => !op.compareChoices);
+
+  return (
+    <div className="qv2-op-wrap">
+      {items.length > 1 && (
+        <div className="qv2-op-summary">
+          <span>حرّر جواب كل عملية أسفلها مباشرة</span>
+          <span className="qv2-op-progress" dir="ltr">
+            {answeredCount} / {items.length}
+          </span>
+        </div>
+      )}
+
+      <div className="qv2-op-list">
+        {items.map((op, opIdx) => {
+          const slots = answersMap[op.id] ?? Array.from({ length: Math.max(1, op.blankCount) }, () => '');
+          const isFilled = slots.every((v) => v.trim() !== '');
+          const labelMark = OP_AR_LABELS[opIdx] ?? String(opIdx + 1);
+
+          return (
+            <div key={op.id} className={`qv2-op-card ${isFilled ? 'done' : ''}`}>
+              {/* Operation statement with visible blanks */}
+              <div className="qv2-op-head">
+                <span className={`qv2-op-num ${isFilled ? 'done' : ''}`} aria-hidden="true">
+                  {isFilled ? <Check size={13} strokeWidth={2.6} /> : labelMark}
+                </span>
+                <div className="qv2-op-expr">
+                  <MathText text={op.expression} inlineOnly />
+                </div>
+              </div>
+
+              {/* Answer editor directly underneath this operation */}
+              {op.compareChoices ? (
+                <div className="qv2-op-choices" role="group" aria-label={`اختيار العملية ${opIdx + 1}`}>
+                  {op.compareChoices.map((ch) => (
+                    <button
+                      key={ch}
+                      type="button"
+                      className={`qv2-choice-chip sm ${slots[0] === ch ? 'on' : ''}`}
+                      onClick={() => updateSlot(op.id, 0, ch)}
+                    >
+                      {ch}
+                    </button>
+                  ))}
+                </div>
+              ) : op.blankCount >= 2 ? (
+                <div className="qv2-op-multi-slots">
+                  {slots.map((slotVal, sIdx) => {
+                    const slotKey = `${op.id}__${sIdx}`;
+                    return (
+                      <label key={slotKey} className="qv2-op-slot-item">
+                        <span className="qv2-op-slot-lbl">الفراغ {sIdx + 1}</span>
+                        <input
+                          ref={(node) => {
+                            inputRefs.current[slotKey] = node;
+                          }}
+                          type="text"
+                          dir="ltr"
+                          className="qv2-math-input qv2-op-in"
+                          value={slotVal}
+                          onFocus={() => {
+                            setActiveKey(slotKey);
+                            onInputFocus?.();
+                          }}
+                          onChange={(e) => updateSlot(op.id, sIdx, e.target.value)}
+                          onKeyDown={(e) => {
+                            if (e.key === 'Enter') {
+                              e.preventDefault();
+                              if (sIdx + 1 < slots.length) {
+                                inputRefs.current[`${op.id}__${sIdx + 1}`]?.focus();
+                              } else if (opIdx + 1 < items.length) {
+                                inputRefs.current[`${items[opIdx + 1].id}__0`]?.focus();
+                              } else {
+                                onSubmit?.();
+                              }
+                            }
+                          }}
+                          placeholder="…"
+                        />
+                      </label>
+                    );
+                  })}
+                </div>
+              ) : (
+                <div className="qv2-op-single-row">
+                  <input
+                    ref={(node) => {
+                      inputRefs.current[`${op.id}__0`] = node;
+                    }}
+                    type="text"
+                    dir="ltr"
+                    className="qv2-math-input qv2-op-in"
+                    value={slots[0] || ''}
+                    onFocus={() => {
+                      setActiveKey(`${op.id}__0`);
+                      onInputFocus?.();
+                    }}
+                    onChange={(e) => updateSlot(op.id, 0, e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter') {
+                        e.preventDefault();
+                        if (opIdx + 1 < items.length) {
+                          inputRefs.current[`${items[opIdx + 1].id}__0`]?.focus();
+                        } else {
+                          onSubmit?.();
+                        }
+                      }
+                    }}
+                    placeholder={
+                      op.blankCount === 1
+                        ? 'اكتب القيمة المناسبة في الفراغ…'
+                        : 'اكتب جواب هذه العملية…'
+                    }
+                  />
+                  {op.unitHint && (
+                    <span className="qv2-op-unit" dir="ltr">
+                      {op.unitHint}
+                    </span>
+                  )}
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </div>
+
+      {/* Shared compact contextual symbol strip + optional collapsible numpad */}
+      {hasTextSlots && (
+        <>
+          <div className="qv2-sym-bar">
+            <div className="qv2-sym-keys" role="toolbar" aria-label="رموز رياضية مختصرة">
+              {contextualSymbols.slice(0, 8).map((k) => (
+                <button
+                  key={k.label}
+                  type="button"
+                  className="qv2-sym-key"
+                  title={k.titleAr}
+                  onMouseDown={(e) => e.preventDefault()}
+                  onClick={() => insertIntoFocusedSlot(k.insert, k.back ?? 0)}
+                >
+                  {k.label}
+                </button>
+              ))}
+            </div>
+            <button
+              type="button"
+              className={`qv2-numpad-toggle ${numpadOpen ? 'active' : ''}`}
+              onClick={() => setNumpadOpen((v) => !v)}
+              aria-expanded={numpadOpen}
+            >
+              <Calculator size={14} />
+              <span>لوحة الأرقام</span>
+            </button>
+          </div>
+
+          {numpadOpen && (
+            <div className="qv2-numpad" dir="ltr">
+              {['7', '8', '9', '⌫', '4', '5', '6', ',', '1', '2', '3', '−', '0', '.', '/', '='].map(
+                (k) => (
+                  <button
+                    key={k}
+                    type="button"
+                    className="qv2-num-key"
+                    onMouseDown={(e) => e.preventDefault()}
+                    onClick={() => {
+                      if (k === '⌫') backspaceFocusedSlot();
+                      else insertIntoFocusedSlot(k);
+                    }}
+                  >
+                    {k}
+                  </button>
+                )
+              )}
+            </div>
+          )}
+        </>
+      )}
+    </div>
+  );
+};
+
+/* =========================================================================
    5. PROMPT FIGURE WITH ZOOM MODAL (Read-Only, Zero Answer Leakage)
    ========================================================================= */
 
@@ -1316,6 +1737,7 @@ export const TeacherSlideOverDrawer: React.FC<TeacherSlideOverDrawerProps> = ({
               >
                 <option value="auto">تلقائي حسب طبيعة السؤال الفرعي</option>
                 <option value="math_slot">إدخال رياضي (MathSlotInput)</option>
+                <option value="operations_list">جواب تحت كل عملية (OperationsList)</option>
                 <option value="select_order">اختيار ومقارنة وترتيب (SelectOrderBoard)</option>
                 <option value="grid_table">جدول تفاعلي (GridTableComposer)</option>
                 <option value="direct_svg">لوحة الرسم المباشر 68% (DirectOnSvg)</option>

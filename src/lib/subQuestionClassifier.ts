@@ -14,7 +14,21 @@ import { AdaptiveWorkspaceProfile, analyzeQuestionWorkspace } from './geoWorkspa
    3. Optional adaptive GeoGraphPad workspace profile for Direct-on-SVG mode
    ========================================================================= */
 
-export type AnswerPrimitiveKind = 'math_slot' | 'select_order' | 'grid_table' | 'direct_svg';
+export type AnswerPrimitiveKind =
+  | 'math_slot'
+  | 'operations_list'
+  | 'select_order'
+  | 'grid_table'
+  | 'direct_svg';
+
+export interface OperationItemSpec {
+  id: string;
+  index: number;
+  expression: string;
+  blankCount: number;
+  unitHint?: string;
+  compareChoices?: string[];
+}
 
 export type MathSlotVariant =
   | 'euclidean'
@@ -73,6 +87,7 @@ export interface SubQuestionClassification {
   euclideanHint?: { dividend: string; divisor: string } | null;
   tablePreset?: GridTablePreset;
   selectConfig?: SelectOrderConfig;
+  operationItems?: OperationItemSpec[];
   workspaceProfile: AdaptiveWorkspaceProfile;
   geoDetection: GeoDetection;
   shouldRenderPromptFigure: boolean;
@@ -347,12 +362,98 @@ function buildCompareOrOrder(text: string): SelectOrderConfig | null {
   return null;
 }
 
+const BLANK_TOKEN_RE = /\.{2,}|…|_{2,}/g;
+
+function countBlanksInExpr(expr: string): number {
+  const m = expr.match(BLANK_TOKEN_RE);
+  return m ? m.length : 0;
+}
+
+function detectUnitAfterBlank(expr: string): string | undefined {
+  const m = expr.match(/(?:\.{2,}|…|_{2,})\s*(km²|km|hm|dam|dm²|dm³|dm|cm²|cm³|cm|mm|m²|m³|m|kg|hg|dag|dg|cg|mg|g|hL|daL|dL|cL|mL|ml|cl|dl|L|min|h|s|DA|q)(?![A-Za-z])/);
+  return m ? m[1] : undefined;
+}
+
+function buildOperationItems(
+  subItems: string[],
+  localText: string
+): OperationItemSpec[] | null {
+  // Determine if the sub-question asks to fill comparison/geometry symbols per operation
+  const isCompareLead =
+    /قارن|ضع\s+(?:الرمز|الإشارة|العلامة)|أكمل\s+ب(?:الرمز|ـ)/.test(localText);
+  const compareChoices = isCompareLead
+    ? /∈|∉|⊥|\/\/|∥/.test(localText)
+      ? [
+          '∈',
+          '∉',
+          '⊥',
+          '∥',
+          ...(/نصف\s+قطر/.test(localText) ? ['نصف قطر'] : []),
+          ...(/(?<!نصف\s)قطر/.test(localText) ? ['قطر'] : []),
+          ...(/وتر/.test(localText) ? ['وتر'] : []),
+        ]
+      : /متوازي|متعامد/.test(localText)
+        ? ['متوازيان', 'متعامدان', 'غير متوازيين']
+        : ['<', '=', '>']
+    : undefined;
+
+  if (subItems.length >= 2) {
+    return subItems.map((expr, idx) => {
+      const blankCount = countBlanksInExpr(expr);
+      const itemCompare =
+        compareChoices && (blankCount > 0 || !/=/.test(expr)) ? compareChoices : undefined;
+      return {
+        id: `op-${idx}`,
+        index: idx,
+        expression: expr,
+        blankCount,
+        unitHint: blankCount === 1 ? detectUnitAfterBlank(expr) : undefined,
+        compareChoices: itemCompare,
+      };
+    });
+  }
+
+  // Even for a single-line fill-in-the-blank prompt with multiple blanks (e.g. "للمكعب ... رؤوس، و ... وجوه")
+  if (subItems.length === 1 && countBlanksInExpr(subItems[0]) >= 1) {
+    const expr = subItems[0];
+    const blankCount = countBlanksInExpr(expr);
+    return [
+      {
+        id: 'op-0',
+        index: 0,
+        expression: expr,
+        blankCount,
+        unitHint: blankCount === 1 ? detectUnitAfterBlank(expr) : undefined,
+        compareChoices: compareChoices && !/=/.test(expr) ? compareChoices : undefined,
+      },
+    ];
+  }
+
+  // Inline fill-in-the-blank without colon split (e.g. "أكمل: MA = ...cm، MB = ...cm" or single equation with ...)
+  const inlineBlanks = countBlanksInExpr(localText);
+  if (inlineBlanks >= 1 && !/جدول|ارسم|أنشئ/.test(localText)) {
+    return [
+      {
+        id: 'op-0',
+        index: 0,
+        expression: localText,
+        blankCount: inlineBlanks,
+        unitHint: inlineBlanks === 1 ? detectUnitAfterBlank(localText) : undefined,
+        compareChoices: compareChoices && !/=/.test(localText) ? compareChoices : undefined,
+      },
+    ];
+  }
+
+  return null;
+}
+
 /**
  * Classifies an active sub-question and selects the exact QED v2.0 composable
  * answer primitive + contextual symbol strip.
  */
 export function classifySubQuestion(params: {
   subText: string;
+  subItems?: string[];
   sharedIntro?: string;
   domainAr?: string;
   track?: string;
@@ -362,6 +463,7 @@ export function classifySubQuestion(params: {
 }): SubQuestionClassification {
   const {
     subText,
+    subItems = [],
     sharedIntro = '',
     domainAr = '',
     track = '',
@@ -486,6 +588,37 @@ export function classifySubQuestion(params: {
       workspaceProfile: { ...workspaceProfile, isDrawingFocused: true },
       geoDetection,
       shouldRenderPromptFigure: geoDetection.kind !== 'none',
+    };
+  }
+
+  // 2.5. Check PER-OPERATION LIST COMPOSER (each direct operation or fill-in-the-blank gets its own answer input underneath)
+  const operationItems = buildOperationItems(subItems, localText);
+  if (operationItems && operationItems.length > 0) {
+    const opCombined = [localText, ...subItems].join(' ');
+    const isOpFraction = /\/|كسر|اختزل/.test(opCombined);
+    const isOpAlgebra = /معادلة|انشر|بسّط|حلّل|√|x\b|y\b/.test(opCombined);
+    const isOpGeo = /∈|∉|⊥|∥|\/\/|زاوية|مثلث|مستقيم/.test(opCombined);
+    const isOpTime = /\bh\b|\bmin\b|سا|دقيقة/.test(opCombined);
+    const contextualSymbols = isOpGeo
+      ? SYMBOL_SETS.geometryText
+      : isOpTime
+        ? SYMBOL_SETS.time
+        : isOpAlgebra
+          ? SYMBOL_SETS.algebra
+          : isOpFraction
+            ? SYMBOL_SETS.fraction
+            : SYMBOL_SETS.arithmetic;
+
+    return {
+      primitive: 'operations_list',
+      mathVariant: isOpAlgebra ? 'symbolic' : 'unit_numeric',
+      contextualSymbols,
+      suggestedUnits,
+      hasWordQuestion: false,
+      operationItems,
+      workspaceProfile,
+      geoDetection,
+      shouldRenderPromptFigure: geoDetection.kind !== 'none' && isOpGeo,
     };
   }
 

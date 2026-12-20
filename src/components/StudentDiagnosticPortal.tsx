@@ -31,6 +31,7 @@ import {
   GridTableComposer,
   ManualPrimitiveOverride,
   MathSlotInput,
+  OperationsListComposer,
   PromptFigureWithZoom,
   SelectOrderBoard,
   SilentDraftPanel,
@@ -579,6 +580,7 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
     const combinedSubText = [activeSub.text, ...activeSub.items].filter(Boolean).join('\n');
     return classifySubQuestion({
       subText: combinedSubText,
+      subItems: activeSub.items,
       sharedIntro: sharedIntroText,
       domainAr: currentItem.domainAr,
       track: session?.track,
@@ -689,7 +691,9 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
             title="العودة إلى الصفحة الرئيسية"
           >
             <QEDSymbolSvg size={26} tone="emerald-tile" className="shrink-0" />
-            <span>QED للرياضيات</span>
+            <span>
+              QED<span className="qv2-hide-xs"> للرياضيات</span>
+            </span>
           </button>
 
           <span className="qv2-vrule qv2-hide-sm" aria-hidden="true" />
@@ -712,7 +716,8 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
           {session && session.screen === 'running' && currentItem ? (
             <div className="qv2-progress-center">
               <span className="qv2-q-counter">
-                السؤال {currentItem.questionNumber} من {session.totalQuestions}
+                <span className="qv2-hide-xs">السؤال </span>
+                {currentItem.questionNumber} / {session.totalQuestions}
               </span>
               <div className="qv2-prog-track" aria-hidden="true">
                 <div className="qv2-prog-fill" style={{ width: `${pct}%` }} />
@@ -745,10 +750,12 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
             onClick={() => setDrawerOpen(true)}
             aria-haspopup="dialog"
             aria-expanded={drawerOpen}
+            title="وضع الأستاذ"
+            aria-label="وضع الأستاذ"
           >
             <ShieldCheck size={14} />
-            <span>وضع الأستاذ</span>
-            <ChevronDown size={13} />
+            <span className="qv2-hide-sm">وضع الأستاذ</span>
+            <ChevronDown size={13} className="qv2-hide-sm" />
           </button>
 
           {session && session.screen === 'running' && (
@@ -758,7 +765,9 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
               disabled={busy}
               onClick={() => void dispatchAction({ action: 'finish_early' })}
             >
-              إنهاء الاختبار
+              <span>
+                إنهاء<span className="qv2-hide-xs"> الاختبار</span>
+              </span>
             </button>
           )}
         </div>
@@ -1391,7 +1400,11 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
         {activeSub.partHeading && <span className="qv2-prompt-part">{activeSub.partHeading}</span>}
         <MathText text={activeSub.text} />
         {activeSub.items.length > 0 && (
-          <ul className="qv2-prompt-items">
+          <ul
+            className={`qv2-prompt-items ${
+              effectivePrimitive === 'operations_list' ? 'qv2-hide-sm' : ''
+            }`}
+          >
             {activeSub.items.map((it, i) => (
               <li key={`item-${i}`}>
                 <MathText text={it} />
@@ -1444,11 +1457,12 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
           className="qv2-btn-ghost"
           disabled={busy}
           onClick={handleResetActiveSub}
+          title="إعادة تعيين"
         >
           <RotateCcw size={14} />
-          إعادة تعيين
+          <span className="qv2-hide-xs">إعادة تعيين</span>
         </button>
-        <span className="qv2-sep-dot" aria-hidden="true">·</span>
+        <span className="qv2-sep-dot qv2-hide-xs" aria-hidden="true">·</span>
         <button
           type="button"
           className="qv2-btn-ghost"
@@ -1456,14 +1470,16 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
           onClick={() => void dispatchAction({ action: 'skip_item' }, { resetDrafts: true })}
         >
           <SkipForward size={14} />
-          تجاوز هذا السؤال
+          <span>
+            تجاوز<span className="qv2-hide-xs"> هذا السؤال</span>
+          </span>
         </button>
         {currentItem.altCount > 1 && (
           <>
-            <span className="qv2-sep-dot" aria-hidden="true">·</span>
+            <span className="qv2-sep-dot qv2-hide-sm" aria-hidden="true">·</span>
             <button
               type="button"
-              className="qv2-btn-ghost"
+              className="qv2-btn-ghost qv2-hide-sm"
               disabled={busy}
               onClick={() => void dispatchAction({ action: 'switch_alt' }, { resetDrafts: true })}
             >
@@ -1683,6 +1699,31 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
                         onChange={(nextVal) =>
                           setSubAnswers((prev) => ({ ...prev, [activeSubId]: nextVal }))
                         }
+                      />
+                    )}
+
+                    {effectivePrimitive === 'operations_list' && (
+                      <OperationsListComposer
+                        items={
+                          activeClassification.operationItems &&
+                          activeClassification.operationItems.length > 0
+                            ? activeClassification.operationItems
+                            : [
+                                {
+                                  id: 'op-0',
+                                  index: 0,
+                                  expression: activeSub.text,
+                                  blankCount: 0,
+                                },
+                              ]
+                        }
+                        value={activeAnswerVal}
+                        onChange={(nextVal) =>
+                          setSubAnswers((prev) => ({ ...prev, [activeSubId]: nextVal }))
+                        }
+                        contextualSymbols={activeClassification.contextualSymbols}
+                        onInputFocus={() => setMobileFocused(true)}
+                        onSubmit={handlePrimaryCta}
                       />
                     )}
 
