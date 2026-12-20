@@ -2090,3 +2090,271 @@ export function applyEducatorDiagnosticDecision(
   return persistAndSerializeSession(session);
 }
 
+/* ============================================================================
+   PRINTABLE PAPER DIAGNOSTIC PACKET GENERATOR (A4 Student + Educator A6 Cards)
+   - Student pack strictly uses concrete solvable items & sanitized prompts
+     (ZERO answer leakage, ZERO traps, ZERO probes).
+   - Educator pack (expected answers, traps, A6 discriminating probes, DAG
+     prerequisite backtrack cards, 4 progressive hints, transfer variant)
+     is ONLY included when caller passes includeEducatorPack: true after
+     server-side Educator Bearer authentication.
+   ============================================================================ */
+
+export interface PaperStudentItem {
+  questionNumber: number;
+  lessonTitleAr: string;
+  unit: number;
+  domainAr: string;
+  sourceLabelAr: string;
+  titleAr: string;
+  statementAr: string;
+  isolatedEntryGivensAr: string | null;
+  hasFigure: boolean;
+  actionVerbAr: string;
+  points: number | null;
+}
+
+export interface PaperEducatorItem {
+  questionNumber: number;
+  skillId: string;
+  lessonTitleAr: string;
+  unit: number;
+  expectedAnswerAr: string;
+  acceptedAlternativesAr: string;
+  commonTrapAr: string;
+  misconceptionAnalysisAr: string;
+  triggerClueAr: string;
+  sympyVerified: boolean;
+  probe: {
+    durationMin: number;
+    promptAr: string;
+    expectedAnswerAr: string;
+  };
+  backtrack: {
+    prereqTitleAr: string;
+    prereqTrack: string;
+    rationaleAr: string;
+    promptAr: string;
+    expectedAnswerAr: string;
+  } | null;
+  hints: Array<{
+    level: number;
+    roleLabelAr: string;
+    textAr: string;
+  }>;
+  transferPromptAr: string;
+}
+
+export interface PaperDiagnosticPacket {
+  variantCode: string;
+  track: string;
+  grade: string;
+  cycle: 'Primary' | 'Middle' | 'High';
+  cycleAr: string;
+  trackLabelAr: string;
+  termLabelAr: string;
+  schoolYearAr: string;
+  studentName: string;
+  generatedAtIso: string;
+  totalQuestions: number;
+  studentItems: PaperStudentItem[];
+  educatorItems: PaperEducatorItem[] | null;
+}
+
+export function generatePaperDiagnosticPacket(params: {
+  studentName?: string;
+  track: string;
+  scope?: DiagnosticScopeMode;
+  term?: RequestedTermCode;
+  selectedUnit?: number | null;
+  includeEducatorPack?: boolean;
+  includeKbDrafts?: boolean;
+}): PaperDiagnosticPacket {
+  const index = loadPrivateIndex();
+  const trackMeta = index.trackById.get(params.track);
+  if (!trackMeta) {
+    throw new Error('المستوى الدراسي المطلوب غير متوفر.');
+  }
+
+  const scope: DiagnosticScopeMode =
+    params.scope === 'unit' || params.scope === 'full' || params.scope === 'quick'
+      ? params.scope
+      : 'term';
+
+  const autoPeriod = getCurrentAcademicPeriod();
+  const resolvedTerm: AcademicTermCode =
+    scope === 'full' || scope === 'quick'
+      ? 'all'
+      : params.term === 'T1' || params.term === 'T2' || params.term === 'T3' || params.term === 'all'
+        ? params.term
+        : autoPeriod.term;
+
+  const includeEducatorPack = params.includeEducatorPack === true;
+  const includeKbDrafts = includeEducatorPack && params.includeKbDrafts === true;
+
+  const availablePool = includeKbDrafts
+    ? index.skillsByTrack.get(trackMeta.track) ?? []
+    : getConcreteSkillsForTrack(index, trackMeta.track);
+  const availableUnits = Array.from(new Set(availablePool.map((s) => s.unit))).sort((a, b) => a - b);
+  const unitSource = availableUnits.length > 0 ? availableUnits : trackMeta.units;
+
+  const selectedUnit =
+    scope === 'unit' && typeof params.selectedUnit === 'number' && unitSource.includes(params.selectedUnit)
+      ? params.selectedUnit
+      : unitSource[0] ?? null;
+
+  const { queue, initialStepOffsetBySkill } = buildDiversePrivateQueue(
+    index,
+    trackMeta.track,
+    scope,
+    resolvedTerm,
+    selectedUnit,
+    true,
+    includeKbDrafts
+  );
+  if (queue.length === 0) {
+    throw new Error('لا توجد أسئلة متوفرة لهذا الاختيار.');
+  }
+
+  const termLabelAr =
+    scope === 'unit' && selectedUnit !== null
+      ? `المقطع ${selectedUnit}`
+      : scope === 'full'
+        ? 'كل السنة'
+        : scope === 'quick'
+          ? 'مراجعة عامة'
+          : params.term && params.term !== 'auto'
+            ? getTermLabelAr(resolvedTerm)
+            : autoPeriod.shortLabelAr;
+
+  const studentItems: PaperStudentItem[] = [];
+  const educatorItems: PaperEducatorItem[] = [];
+
+  queue.forEach((skill, idx) => {
+    const linkedSteps = getLinkedStepsForSkill(index, skill);
+    const offset = initialStepOffsetBySkill[skill.skillId] ?? 0;
+    const activeStep = linkedSteps.length > 0 ? linkedSteps[offset % linkedSteps.length] : null;
+
+    const rawStatement = activeStep
+      ? activeStep.statementAr
+      : skill.phase1InitialDiagnostic.statementAr;
+    const rawIsolated = activeStep
+      ? activeStep.isolatedEntryGivensAr
+      : skill.phase1InitialDiagnostic.isolatedEntryGivensAr;
+    const cascadeRisk = activeStep
+      ? activeStep.cascadeRisk
+      : skill.phase1InitialDiagnostic.cascadeRisk;
+
+    studentItems.push({
+      questionNumber: idx + 1,
+      lessonTitleAr: skill.skillNameAr,
+      unit: skill.unit,
+      domainAr: skill.domainAr,
+      sourceLabelAr: activeStep ? activeStep.sourceAr : skill.phase1InitialDiagnostic.sourceLabelAr,
+      titleAr: activeStep
+        ? activeStep.titleAr
+        : skill.phase1InitialDiagnostic.titleAr || skill.skillNameAr,
+      statementAr: sanitizeStudentPrompt(rawStatement),
+      isolatedEntryGivensAr:
+        cascadeRisk && rawIsolated?.trim() ? sanitizeStudentPrompt(rawIsolated) : null,
+      hasFigure: activeStep ? activeStep.hasFigure : false,
+      actionVerbAr: activeStep ? activeStep.actionVerbAr : '',
+      points: activeStep ? activeStep.points : skill.phase1InitialDiagnostic.points,
+    });
+
+    if (includeEducatorPack) {
+      const backtrackRoutes = index.backtracksByTargetSkill.get(skill.skillId) ?? [];
+      const primaryBacktrack = backtrackRoutes[0] ?? null;
+      const backtrackSkill = primaryBacktrack
+        ? index.skillById.get(primaryBacktrack.sourcePrereqSkillId) ?? null
+        : null;
+
+      const linkedMisconceptions = index.misconceptionsBySkillId.get(skill.skillId) ?? [];
+      const primaryMisconception =
+        (skill.phase2DiscriminatingProbe.misconceptionId
+          ? index.misconceptionById.get(skill.phase2DiscriminatingProbe.misconceptionId)
+          : null) ??
+        linkedMisconceptions[0] ??
+        null;
+
+      const rawHints =
+        activeStep && activeStep.hints && activeStep.hints.length > 0
+          ? activeStep.hints
+          : skill.phase3RemediationAndTransfer.hints;
+
+      educatorItems.push({
+        questionNumber: idx + 1,
+        skillId: skill.skillId,
+        lessonTitleAr: skill.skillNameAr,
+        unit: skill.unit,
+        expectedAnswerAr: activeStep
+          ? activeStep.expectedAnswerAr
+          : skill.phase1InitialDiagnostic.expectedAnswerAr,
+        acceptedAlternativesAr: activeStep
+          ? activeStep.acceptedAlternativesAr
+          : skill.phase1InitialDiagnostic.acceptedAlternativesAr,
+        commonTrapAr: activeStep
+          ? activeStep.commonTrapAr || skill.phase2DiscriminatingProbe.commonTrapAr
+          : skill.phase2DiscriminatingProbe.commonTrapAr,
+        misconceptionAnalysisAr: primaryMisconception?.analysisAndCounterexampleAr ?? '',
+        triggerClueAr: activeStep
+          ? activeStep.triggerClueAr
+          : skill.phase1InitialDiagnostic.triggerClueAr,
+        sympyVerified: Boolean(
+          activeStep ? activeStep.sympyVerified : skill.phase1InitialDiagnostic.sympyVerified
+        ),
+        probe: {
+          durationMin: skill.phase2DiscriminatingProbe.durationMin || 1,
+          promptAr: sanitizeStudentPrompt(
+            activeStep?.discriminatingProbe?.promptAr || skill.phase2DiscriminatingProbe.promptAr
+          ),
+          expectedAnswerAr:
+            activeStep?.discriminatingProbe?.answerAr ||
+            skill.phase2DiscriminatingProbe.expectedAnswerAr,
+        },
+        backtrack:
+          primaryBacktrack && backtrackSkill
+            ? {
+                prereqTitleAr: primaryBacktrack.sourcePrereqNameAr,
+                prereqTrack: primaryBacktrack.sourceTrack,
+                rationaleAr: primaryBacktrack.rationaleAr,
+                promptAr: sanitizeStudentPrompt(
+                  backtrackSkill.phase2DiscriminatingProbe.promptAr ||
+                    backtrackSkill.phase1InitialDiagnostic.statementAr
+                ),
+                expectedAnswerAr:
+                  backtrackSkill.phase2DiscriminatingProbe.expectedAnswerAr ||
+                  backtrackSkill.phase1InitialDiagnostic.expectedAnswerAr,
+              }
+            : null,
+        hints: rawHints.slice(0, 4).map((h, hIdx) => ({
+          level: h.level ?? hIdx + 1,
+          roleLabelAr: HINT_ROLE_LABELS_AR[h.role] || `تلميح ${hIdx + 1}`,
+          textAr: h.textAr,
+        })),
+        transferPromptAr: sanitizeStudentPrompt(
+          activeStep?.transferVariantAr ||
+            skill.phase3RemediationAndTransfer.independentTransferTask.promptAr
+        ),
+      });
+    }
+  });
+
+  return {
+    variantCode: `P-${generateVariantCode()}`,
+    track: trackMeta.track,
+    grade: trackMeta.grade,
+    cycle: trackMeta.cycle,
+    cycleAr: trackMeta.cycleAr,
+    trackLabelAr: `${trackMeta.grade}${trackMeta.streamAr ? ` · ${trackMeta.streamAr}` : ''}`,
+    termLabelAr,
+    schoolYearAr: autoPeriod.schoolYearAr,
+    studentName: (params.studentName || '').trim().slice(0, 80),
+    generatedAtIso: new Date().toISOString(),
+    totalQuestions: studentItems.length,
+    studentItems,
+    educatorItems: includeEducatorPack ? educatorItems : null,
+  };
+}
+
+

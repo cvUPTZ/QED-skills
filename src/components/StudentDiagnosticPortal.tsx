@@ -39,6 +39,7 @@ import {
   StructuredProofCard,
   TeacherSlideOverDrawer,
 } from './DiagnosticPrimitives';
+import { PaperDiagnosticPacket, PaperDiagnosticSheet } from './PaperDiagnosticSheet';
 
 export const STUDENT_DIAG_TOKEN_KEY = 'qed_student_diag_token_v2';
 
@@ -306,6 +307,8 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
   const [session, setSession] = useState<SessionViewResponse | null>(null);
   const [hasSavedToken, setHasSavedToken] = useState<boolean>(() => Boolean(loadSavedToken()));
   const [busy, setBusy] = useState<boolean>(false);
+  const [paperPacket, setPaperPacket] = useState<PaperDiagnosticPacket | null>(null);
+  const [paperBusy, setPaperBusy] = useState<boolean>(false);
 
   // Per-sub-question student work
   const [activeSubIdx, setActiveSubIdx] = useState<number>(0);
@@ -495,6 +498,42 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
       setErrorMsg(err instanceof Error ? err.message : 'تعذّر بدء الاختبار.');
     } finally {
       setBusy(false);
+    }
+  };
+
+  const handleGeneratePaperPacket = async (overrideEducatorToken?: string | null) => {
+    setPaperBusy(true);
+    setErrorMsg(null);
+    try {
+      const activeEduToken =
+        overrideEducatorToken !== undefined ? overrideEducatorToken : localEducatorToken;
+      const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+      if (activeEduToken) {
+        headers.Authorization = `Bearer ${activeEduToken}`;
+      }
+      const res = await fetch('/api/diag/paper-packet', {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({
+          studentName: studentName.trim(),
+          track: selectedTrack,
+          scope,
+          term: scope === 'term' ? selectedTerm : 'all',
+          selectedUnit: scope === 'unit' ? selectedUnit : null,
+          includeEducatorPack: Boolean(activeEduToken),
+          includeKbDrafts: Boolean(activeEduToken && includeKbDrafts),
+        }),
+      });
+      const data = await safeReadJson<PaperDiagnosticPacket & { error?: string }>(res);
+      if (!res.ok || !data?.studentItems) {
+        throw new Error(data?.error || 'تعذّر تجهيز النسخة الورقية حالياً.');
+      }
+      setPaperPacket(data);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } catch (err: unknown) {
+      setErrorMsg(err instanceof Error ? err.message : 'تعذّر تجهيز النسخة الورقية.');
+    } finally {
+      setPaperBusy(false);
     }
   };
 
@@ -755,11 +794,7 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
                 <div className="qv2-prog-fill" style={{ width: `${pct}%` }} />
               </div>
             </div>
-          ) : (
-            <span className="qv2-grade-text qv2-hide-sm">
-              فضاء التلميذ · من الأولى ابتدائي إلى البكالوريا
-            </span>
-          )}
+          ) : null}
         </div>
 
         {/* Left (End in RTL): Theme Toggle + وضع الأستاذ + إنهاء الاختبار */}
@@ -817,6 +852,10 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
       onEducatorAuthenticated={(tok) => {
         setLocalEducatorToken(tok);
         onEducatorAuthenticated?.(tok);
+        if (paperPacket) {
+          setDrawerOpen(false);
+          void handleGeneratePaperPacket(tok);
+        }
       }}
       manualOverride={manualOverride}
       onManualOverrideChange={setManualOverride}
@@ -854,6 +893,23 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
             أعد المحاولة
           </button>
         </div>
+        {renderDrawer()}
+      </div>
+    );
+  }
+
+  // ==================== PRINTABLE PAPER DIAGNOSTIC STUDIO (A4) ====================
+  if (!session && paperPacket) {
+    return (
+      <div className="qv2">
+        <PaperDiagnosticSheet
+          packet={paperPacket}
+          hasEducatorAuth={Boolean(localEducatorToken)}
+          regenerating={paperBusy}
+          onRegenerate={() => void handleGeneratePaperPacket()}
+          onOpenEducatorUnlock={() => setDrawerOpen(true)}
+          onBack={() => setPaperPacket(null)}
+        />
         {renderDrawer()}
       </div>
     );
@@ -1141,24 +1197,33 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
                 display: 'flex',
                 flexWrap: 'wrap',
                 alignItems: 'center',
-                justifyContent: 'space-between',
-                gap: 14,
+                justifyContent: 'flex-end',
+                gap: 10,
               }}
             >
-              <p className="qv2-muted-sm">
-                يُجهّز لك النظام نموذجاً خاصاً بك، وتحلّ بهدوء دون عدّاد وقت على الشاشة أو على دفترك.
-              </p>
-              <button
-                type="button"
-                className="qv2-btn-pri"
-                style={{ minHeight: 48, padding: '0 26px', fontSize: 15 }}
-                disabled={busy || !selectedTrackMeta}
-                onClick={() => void handleStartDiagnostic()}
-              >
-                {busy ? <Loader2 size={16} className="animate-spin" /> : null}
-                <span>ابدأ الاختبار الآن</span>
-                <ArrowLeft size={16} />
-              </button>
+              <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 10 }}>
+                <button
+                  type="button"
+                  className="qv2-btn-outline"
+                  style={{ minHeight: 48, padding: '0 20px', fontSize: 14.5 }}
+                  disabled={busy || paperBusy || !selectedTrackMeta}
+                  onClick={() => void handleGeneratePaperPacket()}
+                >
+                  {paperBusy ? <Loader2 size={15} className="animate-spin" /> : <Printer size={16} />}
+                  <span>نسخة ورقية للطباعة (A4)</span>
+                </button>
+                <button
+                  type="button"
+                  className="qv2-btn-pri"
+                  style={{ minHeight: 48, padding: '0 26px', fontSize: 15 }}
+                  disabled={busy || paperBusy || !selectedTrackMeta}
+                  onClick={() => void handleStartDiagnostic()}
+                >
+                  {busy ? <Loader2 size={16} className="animate-spin" /> : null}
+                  <span>ابدأ الاختبار الآن</span>
+                  <ArrowLeft size={16} />
+                </button>
+              </div>
             </div>
           </div>
         </main>

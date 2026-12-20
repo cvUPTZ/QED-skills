@@ -12,6 +12,7 @@ import {
   DiagnosticActionPayload,
   DiagnosticScopeMode,
   EducatorDecisionAction,
+  generatePaperDiagnosticPacket,
   getDiagnosticSessionView,
   getEducatorRawDiagnosticDataset,
   getPublicDiagnosticCatalog,
@@ -653,6 +654,53 @@ export function createApiApp(): Express {
       res.status(201).json(view);
     } catch (err: unknown) {
       const message = err instanceof Error ? err.message : 'تعذّر بدء الاختبار.';
+      res.status(400).json({ error: message });
+    }
+  });
+
+  app.post('/api/diag/paper-packet', diagSessionLimiter, (req: Request, res: Response) => {
+    try {
+      const body = (req.body || {}) as Record<string, unknown>;
+      const track = sanitizePlainString(body.track, 24);
+      const studentName = sanitizePlainString(body.studentName, 80);
+      const scopeRaw = sanitizePlainString(body.scope, 16);
+      const scope: DiagnosticScopeMode =
+        scopeRaw === 'unit' || scopeRaw === 'full' || scopeRaw === 'quick' || scopeRaw === 'term'
+          ? scopeRaw
+          : 'term';
+      const termRaw = sanitizePlainString(body.term, 12);
+      const term: RequestedTermCode =
+        termRaw === 'T1' || termRaw === 'T2' || termRaw === 'T3' || termRaw === 'all'
+          ? termRaw
+          : 'auto';
+      const selectedUnit =
+        typeof body.selectedUnit === 'number' && Number.isInteger(body.selectedUnit)
+          ? body.selectedUnit
+          : null;
+
+      if (!track) {
+        res.status(400).json({ error: 'يُرجى اختيار المستوى الدراسي أولاً.' });
+        return;
+      }
+
+      // SECURITY: Educator answer key, misconception traps, and A6 intervention cards
+      // are strictly gated behind a verified Educator Bearer token.
+      const isEducator = isValidEducatorToken(extractBearerToken(req));
+      const includeEducatorPack = isEducator && body.includeEducatorPack !== false;
+      const includeKbDrafts = isEducator && body.includeKbDrafts === true;
+
+      const packet = generatePaperDiagnosticPacket({
+        studentName,
+        track,
+        scope,
+        term,
+        selectedUnit,
+        includeEducatorPack,
+        includeKbDrafts,
+      });
+      res.json(packet);
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : 'تعذّر تجهيز النسخة الورقية.';
       res.status(400).json({ error: message });
     }
   });

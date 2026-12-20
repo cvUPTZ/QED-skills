@@ -1,0 +1,998 @@
+/* ============================================================================
+   QED — Academic Paper Diagnostic Booklet (كراسة التشخيص الأكاديمية A4)
+   - Classical scholarly publication typography: Amiri (Arabic) + STIX Two Text (Math)
+   - Archival monochrome ink (#0A0E1A) on fine alabaster/white paper
+   - Open editorial whitespace & booktabs rules — ZERO dashboard cards or widgets
+   - Razor-sharp @media print A4 pagination & 2x2 A6 index card cutting grid
+   ============================================================================ */
+
+.qp-studio {
+  min-height: 100vh;
+  background: #ECE8DF;
+  color: #141413;
+  direction: rtl;
+  font-family: 'Amiri', 'STIX Two Text', Georgia, serif;
+}
+
+.dark .qp-studio {
+  background: #0A0E1A;
+  color: #EAE7DF;
+}
+
+/* ==================== QUIET SINGLE-ROW EDITORIAL UTILITY BAR (SCREEN ONLY) ==================== */
+.qp-bar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: #FBF9F4;
+  border-bottom: 1px solid #D6CFC1;
+  padding: 0 24px;
+  font-family: 'Tajawal', system-ui, sans-serif;
+}
+
+.dark .qp-bar {
+  background: #11172A;
+  border-bottom-color: #2A3150;
+}
+
+.qp-bar-inner {
+  max-width: 980px;
+  margin: 0 auto;
+  min-height: 52px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 6px 0;
+}
+
+.qp-bar-group {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.qp-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #44403C;
+  white-space: nowrap;
+  padding: 4px 0;
+}
+
+.qp-back-link:hover {
+  color: #0A0E1A;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.dark .qp-back-link {
+  color: #A8A29E;
+}
+
+.dark .qp-back-link:hover {
+  color: #F5F5F4;
+}
+
+.qp-bar-sep {
+  color: #BDB6A7;
+  user-select: none;
+  font-size: 12px;
+}
+
+/* Editorial Text-Only Document Navigation (Zero Dashboard Tabs/Icons) */
+.qp-doc-nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.qp-doc-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #57534E;
+  padding: 6px 2px;
+  border-bottom: 1.5px solid transparent;
+  white-space: nowrap;
+  transition: color 140ms ease, border-color 140ms ease;
+}
+
+.qp-doc-link:hover {
+  color: #0A0E1A;
+}
+
+.qp-doc-link.active {
+  color: #0A0E1A;
+  font-weight: 700;
+  border-bottom-color: #0A0E1A;
+}
+
+.dark .qp-doc-link {
+  color: #A8A29E;
+}
+
+.dark .qp-doc-link:hover,
+.dark .qp-doc-link.active {
+  color: #F5F5F4;
+  border-bottom-color: #C9A0F0;
+}
+
+.qp-util-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #44403C;
+  white-space: nowrap;
+  padding: 4px 2px;
+}
+
+.qp-util-link:hover {
+  color: #0A0E1A;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.dark .qp-util-link {
+  color: #A8A29E;
+}
+
+.dark .qp-util-link:hover {
+  color: #F5F5F4;
+}
+
+.qp-util-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  color: #57534E;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.dark .qp-util-check {
+  color: #A8A29E;
+}
+
+.qp-print-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 0 16px;
+  background: #0A0E1A;
+  color: #FFFDF8;
+  border: 1px solid #0A0E1A;
+  border-radius: 2px;
+  font-family: 'Tajawal', system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: opacity 140ms ease;
+}
+
+.qp-print-btn:hover {
+  opacity: 0.88;
+}
+
+.dark .qp-print-btn {
+  background: #F5F5F4;
+  color: #0A0E1A;
+  border-color: #F5F5F4;
+}
+
+/* ==================== A4 ARCHIVAL PAPER STAGE ==================== */
+.qp-stage {
+  max-width: 840px;
+  margin: 0 auto;
+  padding: 32px 18px 72px;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+/* Authentic A4 Sheet Proportion on Screen */
+.qp-sheet {
+  background: #FFFFFF;
+  color: #0A0E1A;
+  border: 1px solid #CFC8B8;
+  padding: 42px 48px 36px;
+  width: 100%;
+  box-sizing: border-box;
+  font-family: 'Amiri', 'STIX Two Text', Georgia, serif;
+  font-size: 16.5px;
+  line-height: 1.9;
+  box-shadow: 0 1px 3px rgba(10, 14, 26, 0.06);
+}
+
+.dark .qp-sheet {
+  background: #FFFDF9;
+  color: #0A0E1A;
+  border-color: #2A3150;
+}
+
+/* Early Primary (1AP–2AP): Generous Scholarly Readability */
+.qp-sheet.is-primary-early {
+  font-size: 19px;
+  line-height: 2.05;
+}
+
+.qp-sheet.is-primary-early .qp-rule-line {
+  height: 40px;
+}
+
+/* ==================== MINIMAL ACADEMIC PAPER HEADER ==================== */
+.qp-masthead {
+  margin-bottom: 22px;
+}
+
+.qp-head-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 15px;
+  color: #0A0E1A;
+  padding-bottom: 8px;
+  border-bottom: 1.5px solid #0A0E1A;
+}
+
+.qp-head-right {
+  text-align: right;
+}
+
+.qp-head-left {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 12px;
+  text-align: left;
+  font-size: 13.5px;
+  color: #44403C;
+  font-variant-numeric: tabular-nums;
+}
+
+.qp-mono-ref {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: #57534E;
+  direction: ltr;
+  display: inline-block;
+}
+
+/* Open Identity Line */
+.qp-identity-line {
+  display: grid;
+  grid-template-columns: 1.7fr 0.9fr 1fr;
+  gap: 12px 22px;
+  padding: 10px 0 8px;
+  border-bottom: 0.75px solid #A8A29E;
+  font-size: 14.5px;
+}
+
+.qp-id-field {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.qp-id-field span:first-child {
+  font-weight: 700;
+  color: #1C1917;
+  white-space: nowrap;
+}
+
+.qp-id-dots {
+  flex: 1;
+  border-bottom: 1px dotted #57534E;
+  min-height: 20px;
+  padding: 0 6px;
+  color: #0A0E1A;
+}
+
+/* ==================== EXERCISES — OPEN EDITORIAL FLOW (NO CARDS) ==================== */
+.qp-exercises {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.qp-exercise {
+  padding-top: 2px;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.qp-ex-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 4px;
+  margin-bottom: 12px;
+  border-bottom: 0.75px solid #1C1917;
+}
+
+.qp-ex-heading {
+  font-family: 'Amiri', Georgia, serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: #0A0E1A;
+  margin: 0;
+}
+
+.qp-ex-ordinal {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-thickness: 1px;
+}
+
+.qp-ex-lesson {
+  font-weight: 400;
+  color: #292524;
+}
+
+.qp-ex-meta {
+  font-size: 13px;
+  color: #57534E;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.qp-ex-intro {
+  margin-bottom: 10px;
+  color: #0A0E1A;
+  text-align: justify;
+}
+
+.qp-isolated-note {
+  margin: 6px 0 12px;
+  padding: 4px 0;
+  border-top: 0.75px dotted #78716C;
+  border-bottom: 0.75px dotted #78716C;
+  font-size: 14.5px;
+  color: #292524;
+}
+
+.qp-sub-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.qp-sub-item {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.qp-part-heading {
+  font-family: 'Amiri', Georgia, serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: #0A0E1A;
+  margin-top: 4px;
+}
+
+.qp-q-stem {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  color: #0A0E1A;
+}
+
+.qp-sub-mark {
+  font-family: 'STIX Two Text', Georgia, serif;
+  font-weight: 700;
+  color: #0A0E1A;
+  flex-shrink: 0;
+}
+
+.qp-figure-wrap {
+  margin: 6px auto;
+  max-width: 560px;
+  width: 100%;
+  text-align: center;
+}
+
+.qp-figure-caption {
+  margin-top: 4px;
+  font-size: 12.5px;
+  font-style: italic;
+  color: #57534E;
+  text-align: center;
+}
+
+/* ==================== ACADEMIC OPEN-PAGE ANSWER ZONES ==================== */
+.qp-ans-zone {
+  margin-top: 2px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.qp-zone-caption {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #292524;
+}
+
+/* Open Ruled Writing Lines (Directly on the Paper — No Enclosing Box) */
+.qp-ruled-area {
+  padding: 2px 4px 4px;
+}
+
+.qp-rule-line {
+  height: 30px;
+  border-bottom: 0.75px dotted #78716C;
+}
+
+/* Open Final Answer Line */
+.qp-final-line {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding-top: 6px;
+  font-size: 15px;
+}
+
+.qp-final-lbl {
+  font-weight: 700;
+  color: #0A0E1A;
+  white-space: nowrap;
+}
+
+.qp-final-dots {
+  flex: 1;
+  border-bottom: 1px solid #0A0E1A;
+  min-height: 24px;
+}
+
+.qp-final-unit {
+  font-family: 'STIX Two Text', Georgia, serif;
+  font-size: 14px;
+  color: #292524;
+  white-space: nowrap;
+}
+
+/* Subtle Academic Scratch Margin (Middle School) */
+.qp-scratch-margin {
+  margin-top: 4px;
+  padding: 6px 12px 8px;
+  border-top: 0.75px dashed #A8A29E;
+  border-bottom: 0.75px dashed #A8A29E;
+}
+
+.qp-scratch-lbl {
+  font-size: 12.5px;
+  font-style: italic;
+  color: #57534E;
+}
+
+/* Classical 3-Stage Academic Proof Structure (Open Numbered Sections) */
+.qp-proof-stages {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-right: 10px;
+}
+
+.qp-proof-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.qp-proof-stage-title {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #0A0E1A;
+}
+
+/* Authentic Textbook Vertical Euclidean Division (Open, Unboxed) */
+.qp-euc-academic {
+  display: grid;
+  grid-template-columns: 185px 1fr;
+  gap: 22px;
+  align-items: start;
+  padding: 8px 4px;
+}
+
+.qp-euc-bar {
+  direction: ltr;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 98px;
+  padding-top: 4px;
+}
+
+.qp-euc-dividend {
+  border-right: 1.5px solid #0A0E1A;
+  padding: 2px 10px 4px 4px;
+  font-family: 'STIX Two Text', Georgia, serif;
+  font-size: 17px;
+  text-align: right;
+}
+
+.qp-euc-rhs {
+  display: flex;
+  flex-direction: column;
+}
+
+.qp-euc-divisor {
+  border-bottom: 1.5px solid #0A0E1A;
+  padding: 2px 4px 4px 10px;
+  font-family: 'STIX Two Text', Georgia, serif;
+  font-size: 17px;
+  text-align: left;
+  min-height: 30px;
+}
+
+.qp-euc-q-hint {
+  padding: 6px 10px;
+  font-size: 12px;
+  font-style: italic;
+  color: #78716C;
+}
+
+.qp-euc-eqs {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 4px;
+}
+
+/* Booktabs Academic Examination Table */
+.qp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  border-top: 1.5px solid #0A0E1A;
+  border-bottom: 1.5px solid #0A0E1A;
+}
+
+.qp-table th,
+.qp-table td {
+  border: 0.75px solid #44403C;
+  padding: 7px 10px;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.qp-table th {
+  background: #F7F5F0;
+  font-weight: 700;
+  font-size: 14.5px;
+  color: #0A0E1A;
+  border-bottom: 1.25px solid #0A0E1A;
+}
+
+.qp-table td.qp-cell-rowhead {
+  font-weight: 700;
+  background: #FCFBF8;
+}
+
+.qp-table td.qp-cell-write {
+  height: 34px;
+  min-width: 54px;
+  background: #FFFFFF;
+}
+
+/* Open Per-Operation List (2-Column Textbook Style) */
+.qp-ops-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 28px;
+  padding: 4px 0;
+}
+
+.qp-op-line {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-bottom: 6px;
+}
+
+.qp-op-write-line {
+  border-bottom: 0.75px dotted #57534E;
+  min-height: 24px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+  font-size: 13px;
+  color: #57534E;
+}
+
+/* Select / Compare / Order Academic Lines */
+.qp-select-inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+  padding: 4px 0;
+}
+
+.qp-chk-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 15.5px;
+}
+
+.qp-sq {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 1px solid #0A0E1A;
+  flex-shrink: 0;
+}
+
+.qp-compare-slot {
+  display: inline-block;
+  width: 30px;
+  height: 26px;
+  border: 1px solid #0A0E1A;
+  vertical-align: middle;
+}
+
+.qp-order-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  direction: ltr;
+  padding: 4px 0;
+}
+
+.qp-order-blank {
+  width: 64px;
+  border-bottom: 1px solid #0A0E1A;
+  height: 24px;
+}
+
+/* Precision Monochrome Geometry / Coordinate Paper */
+.qp-geo-frame {
+  border: 0.75px solid #1C1917;
+  background: #FFFFFF;
+}
+
+.qp-geo-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ==================== ACADEMIC FOLIO FOOTER ==================== */
+.qp-folio {
+  margin-top: 28px;
+  padding-top: 8px;
+  border-top: 0.75px solid #A8A29E;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #57534E;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==================== DOCUMENT 2: STUDENT / PARENT SUMMARY ==================== */
+.qp-summary-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 16px;
+  border-top: 1.5px solid #0A0E1A;
+  border-bottom: 1.5px solid #0A0E1A;
+}
+
+.qp-summary-table th,
+.qp-summary-table td {
+  border: 0.75px solid #44403C;
+  padding: 10px 12px;
+  vertical-align: top;
+  text-align: right;
+}
+
+.qp-summary-table th {
+  background: #F7F5F0;
+  font-size: 15px;
+  font-weight: 700;
+  border-bottom: 1.25px solid #0A0E1A;
+}
+
+.qp-summary-lines div {
+  height: 32px;
+  border-bottom: 0.75px dotted #78716C;
+}
+
+.qp-summary-lines div:last-child {
+  border-bottom: none;
+}
+
+.qp-footnote {
+  margin-top: 18px;
+  padding-top: 10px;
+  border-top: 0.75px solid #A8A29E;
+  font-size: 13.5px;
+  line-height: 1.8;
+  color: #44403C;
+}
+
+/* ==================== DOCUMENT 3: EDUCATOR RUBRIC BOOKLET ==================== */
+.qp-edu-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  border-top: 1.5px solid #0A0E1A;
+  border-bottom: 1.5px solid #0A0E1A;
+}
+
+.qp-edu-table th,
+.qp-edu-table td {
+  border: 0.75px solid #44403C;
+  padding: 8px 9px;
+  vertical-align: top;
+  text-align: right;
+}
+
+.qp-edu-table th {
+  background: #F7F5F0;
+  font-weight: 700;
+  font-size: 14px;
+  border-bottom: 1.25px solid #0A0E1A;
+}
+
+.qp-edu-trap {
+  font-style: italic;
+  color: #292524;
+  font-size: 13.5px;
+  line-height: 1.65;
+}
+
+.qp-edu-checks {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.qp-edu-chk {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.qp-edu-chk .qp-sq {
+  width: 12px;
+  height: 12px;
+}
+
+/* ==================== DOCUMENT 4: ARCHIVAL A6 INDEX CARDS (2x2 CUT GRID) ==================== */
+.qp-a6-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  border-top: 1px dashed #57534E;
+  border-right: 1px dashed #57534E;
+}
+
+.qp-a6-card {
+  border-left: 1px dashed #57534E;
+  border-bottom: 1px dashed #57534E;
+  padding: 16px 18px 12px;
+  min-height: 276px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  background: #FFFFFF;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.qp-a6-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 5px;
+  border-bottom: 1.5px solid #0A0E1A;
+}
+
+.qp-a6-kind {
+  font-size: 14px;
+  font-weight: 700;
+  color: #0A0E1A;
+}
+
+.qp-a6-ref {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: #57534E;
+}
+
+.qp-a6-lesson {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #292524;
+  margin: 6px 0 4px;
+}
+
+.qp-a6-body {
+  font-size: 15px;
+  line-height: 1.8;
+  color: #0A0E1A;
+}
+
+.qp-a6-hints {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 13.5px;
+  line-height: 1.65;
+}
+
+.qp-a6-hint-row {
+  padding-bottom: 4px;
+  border-bottom: 0.75px dotted #A8A29E;
+}
+
+.qp-a6-hint-row:last-child {
+  border-bottom: none;
+}
+
+.qp-a6-key {
+  padding-top: 7px;
+  border-top: 0.75px dotted #57534E;
+  font-size: 13px;
+  color: #44403C;
+}
+
+.qp-a6-cut {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: #78716C;
+  text-align: left;
+  margin-top: 4px;
+}
+
+/* ==================== ACADEMIC EDUCATOR ACCESS NOTICE (SCREEN ONLY) ==================== */
+.qp-gate-notice {
+  background: #FFFFFF;
+  color: #0A0E1A;
+  border: 1px solid #CFC8B8;
+  padding: 40px 36px;
+  text-align: center;
+  max-width: 560px;
+  margin: 20px auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.dark .qp-gate-notice {
+  background: #11172A;
+  color: #F3F4F6;
+  border-color: #2A3150;
+}
+
+.qp-gate-notice h3 {
+  font-family: 'Amiri', Georgia, serif;
+  font-size: 21px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.qp-gate-notice p {
+  font-family: 'Tajawal', system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.75;
+  color: #57534E;
+  margin: 0 0 6px;
+}
+
+.dark .qp-gate-notice p {
+  color: #A8A29E;
+}
+
+/* ==================== RESPONSIVE SCREEN ==================== */
+@media (max-width: 760px) {
+  .qp-sheet {
+    padding: 24px 18px 26px;
+  }
+  .qp-head-row {
+    flex-direction: column;
+    gap: 4px;
+  }
+  .qp-identity-line,
+  .qp-euc-academic,
+  .qp-ops-cols,
+  .qp-a6-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==================== STRICT A4 PRINT STYLESHEET ==================== */
+@page {
+  size: A4 portrait;
+  margin: 14mm 13mm;
+}
+
+@media print {
+  html,
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print,
+  .qp-bar,
+  .qp-gate-notice {
+    display: none !important;
+  }
+
+  .qp-studio {
+    background: #FFFFFF !important;
+    min-height: auto;
+  }
+
+  .qp-stage {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    gap: 0;
+  }
+
+  .qp-sheet {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+
+  .qp-page-break {
+    break-before: page;
+    page-break-before: always;
+  }
+
+  .qp-exercise,
+  .qp-a6-card,
+  .qp-proof-stage,
+  .qp-euc-academic,
+  .qp-geo-frame {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .qp-head-row {
+    flex-direction: row !important;
+  }
+
+  .qp-identity-line {
+    grid-template-columns: 1.7fr 0.9fr 1fr !important;
+  }
+
+  .qp-euc-academic {
+    grid-template-columns: 185px 1fr !important;
+  }
+
+  .qp-ops-cols,
+  .qp-a6-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
