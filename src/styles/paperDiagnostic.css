@@ -23,6 +23,7 @@
 .qp-bar {
   position: sticky;
   top: 0;
+  
   z-index: 40;
   background: #FBF9F4;
   border-bottom: 1px solid #D6CFC1;
