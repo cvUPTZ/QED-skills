@@ -1,3 +1,4 @@
+// src/lib/examLineFormatter.ts
 /**
  * Parses Algerian mathematics exam statements and model answers into
  * dedicated, cleanly typed lines (context, part, question, sub-question,
@@ -49,22 +50,45 @@ const SPLIT_TOKEN_RE = new RegExp(
   'g'
 );
 
+const INTERVAL_ENDPOINT =
+  '[+\\-−]?\\s*(?:∞|(?:ln|exp|√)?\\([^()]{1,16}\\)|[0-9٠-٩A-Za-zπeαβ√^]+(?:[.,/+\\-−][0-9٠-٩A-Za-zπeαβ√^]+)*)';
+
+const FRENCH_INTERVAL_RE = new RegExp(
+  `[\\[\\]]\\s*${INTERVAL_ENDPOINT}\\s*[;؛]\\s*${INTERVAL_ENDPOINT}\\s*[\\[\\]]`,
+  'g'
+);
+
+const GEOMETRIC_RAY_RE = /\[[A-Za-z][A-Za-z0-9'′₀-₉]{0,2}\)|\([A-Za-z][A-Za-z0-9'′₀-₉]{0,2}\]/g;
+
 /**
- * Splits a string by a regex ONLY when outside parentheses () and brackets [].
+ * Masks French/Algerian open/half-open intervals (e.g. ]0;e[∪]e;+∞[, ]-1,7;-1,6[, [-2;5[)
+ * and geometric rays (e.g. [CA), [Ox)) with same-length spaces so unmatched '[' or ')'
+ * never corrupt bracket/parenthesis depth tracking across the rest of the exercise.
+ */
+function maskIntervalsAndRays(src: string): string {
+  return src
+    .replace(FRENCH_INTERVAL_RE, (m) => ' '.repeat(m.length))
+    .replace(GEOMETRIC_RAY_RE, (m) => ' '.repeat(m.length));
+}
+
+/**
+ * Splits a string by a regex ONLY when outside true grouping parentheses ()
+ * and closed brackets [], without getting stuck on open intervals or rays.
  */
 function splitOutsideBrackets(
   input: string,
   matcher: RegExp
 ): Array<{ marker: string; body: string }> {
-  const matches: Array<{ index: number; marker: string }> = [];
+  const matches: Array<{ index: number; marker: string; rawLength: number }> = [];
+  const masked = maskIntervalsAndRays(input);
   let depthParen = 0;
   let depthBracket = 0;
 
   // Walk character positions to build a depth map so we never split inside (...) or [...]
   const atTopLevel = new Uint8Array(input.length + 1);
-  for (let i = 0; i < input.length; i++) {
+  for (let i = 0; i < masked.length; i++) {
     atTopLevel[i] = depthParen === 0 && depthBracket === 0 ? 1 : 0;
-    const ch = input[i];
+    const ch = masked[i];
     if (ch === '(') depthParen++;
     else if (ch === ')' && depthParen > 0) depthParen--;
     else if (ch === '[') depthBracket++;
@@ -86,7 +110,7 @@ function splitOutsideBrackets(
     const token = m[0];
     if (/^[a-e]\s*\)$/.test(token) && prev && !/[\s.:؛،\n]/.test(prev)) continue;
 
-    matches.push({ index: idx, marker: token.trim() });
+    matches.push({ index: idx, marker: token.trim(), rawLength: token.length });
   }
 
   if (matches.length === 0) {
@@ -100,7 +124,7 @@ function splitOutsideBrackets(
   }
 
   for (let i = 0; i < matches.length; i++) {
-    const start = matches[i].index + matches[i].marker.length;
+    const start = matches[i].index + matches[i].rawLength;
     const end = i + 1 < matches.length ? matches[i + 1].index : input.length;
     const body = input.slice(start, end).trim();
     out.push({ marker: matches[i].marker, body });
@@ -135,7 +159,7 @@ function trimItemEdgePunct(raw: string): string {
  * onto dedicated item lines, e.g.:
  * - "املأ الفراغ: 1,4935×100=... ؛ 1386÷0,1=... ؛ ...×0,001=4,2 ؛ 25,1÷...=0,251."
  * - "أتمم للعشرة الموالية: 23+..=30، 52+..=60، 74+..=80، 49+..=50."
- * Never splits separators inside parentheses like PGCD(798 ; 285).
+ * Never splits separators inside parentheses like PGCD(798 ; 285) or intervals ]-2 ; 5[.
  */
 function splitArabicSemicolonList(text: string): { lead: string; items: string[] } | null {
   const colonIdx = text.indexOf(':');
@@ -145,15 +169,23 @@ function splitArabicSemicolonList(text: string): { lead: string; items: string[]
   const rest = text.slice(colonIdx + 1).trim();
 
   const splitByChar = (src: string, sep: string): string[] => {
+    const masked = maskIntervalsAndRays(src);
     const out: string[] = [];
     let current = '';
-    let depth = 0;
-    for (let i = 0; i < src.length; i++) {
-      const ch = src[i];
-      if (ch === '(' || ch === '[') depth++;
-      else if ((ch === ')' || ch === ']') && depth > 0) depth--;
+    let depthParen = 0;
+    let depthBracket = 0;
 
-      if (ch === sep && depth === 0) {
+    for (let i = 0; i < src.length; i++) {
+      const mCh = masked[i];
+      if (mCh === '(') depthParen++;
+      else if (mCh === ')' && depthParen > 0) depthParen--;
+      else if (mCh === '[') depthBracket++;
+      else if (mCh === ']' && depthBracket > 0) depthBracket--;
+
+      const ch = src[i];
+      // Do not split on a separator that sits inside a masked interval like ]-2 ; 5[
+      const isTopLevel = depthParen === 0 && depthBracket === 0 && mCh === ch;
+      if (ch === sep && isTopLevel) {
         const cleaned = trimItemEdgePunct(current);
         if (cleaned) out.push(cleaned);
         current = '';
@@ -197,28 +229,32 @@ function cleanHumanSolutionText(raw: string): string {
 }
 
 /**
- * Fix 5 — Sanitizes student-facing exam prompts: strips robotic prefixes AND
- * removes parenthetical or arrow-leaked answers such as `(=38)`, `(=ln2)`,
- * `({-3;2})`, `(+∞)`, `(6+6+6=18)`, `(الجواب: ...)`, or `⇒ lim = 0`,
- * while strictly preserving genuine givens like `(AL=110km, BAL=60°)`.
+ * Sanitizes student-facing exam prompts: strips robotic prefixes, internal QA/audit
+ * notes, and parenthetical or arrow-leaked answers such as `(=38)`, `(=ln2)`,
+ * `({-3;2})`, `(+∞)`, `(6+6+6=18)`, `(حلان سالبان لـ ...)`, `(الجواب: ...)`, or
+ * `⇒ lim = 0`, while strictly preserving genuine givens like `(AL=110km, BAL=60°)`.
  */
 export function sanitizeStudentExamPrompt(raw: string): string {
   if (!raw) return '';
   let out = cleanHumanSolutionText(raw);
-  // Strip internal SymPy / OCR / EMBED audit notes if any exist
-  out = out.replace(/\s*\([^)]*(?:SymPy|OCR|EMBED|خطأ\s+مطبعي|التصحيح\s+المرفق|التصحيح\s+النموذجي)[^)]*\)/gi, '');
-  // Strip parenthetical answer leaks: (=38), (= ln2), (= 3 ua), ({-3;2}), (+∞), (-∞), (n=7k), (الرتبة 100)
+  // Strip internal QA / SymPy / ONEC / OCR / EMBED audit notes if any exist
+  out = out.replace(
+    /\s*\([^)]*(?:\/qa|SymPy|ONEC|OCR|EMBED|يُراجَع|الحل\s+المرفق|خطأ\s+مطبعي|التصحيح\s+المرفق|التصحيح\s+النموذجي|BLOCKER|AUD-)[^)]*\)/gi,
+    ''
+  );
+  // Strip parenthetical answer leaks: (=38), (= ln2), (= 3 ua), ({-3;2}), (+∞), (-∞), (n=7k), (الرتبة 100), (نهايتها 0)
   out = out.replace(/\s*\(\s*=\s*[^)]{1,60}\)/g, '');
   out = out.replace(/\s*\(\s*\{[^}]{1,60}\}\s*\)/g, '');
   out = out.replace(/\s*\(\s*[+−-]∞\s*\)/g, '');
   out = out.replace(/\s*\(\s*n\s*=\s*[^)]{1,24}\)/g, '');
-  out = out.replace(/\s*\(\s*الرتبة\s+\d+\s*\)/g, '');
+  out = out.replace(/\s*\(\s*(?:الرتبة\s+\d+|نهايتها\s+[^)]{1,20})\s*\)/g, '');
+  out = out.replace(/\s*\(\s*(?:حلان|حل\s+وحيد|ثلاثة?\s+حلول|لا\s+توجد\s+حلول)[^)]{0,60}\)/g, '');
   // Strip parenthetical solved arithmetic leaks like (6+6+6=18)
   out = out.replace(/\s*\(\s*\d+(?:\s*[+×÷−-]\s*\d+)+\s*=\s*-?\d+(?:[.,]\d+)?\s*\)/g, '');
   // Strip explicit Arabic answer leak annotations
   out = out.replace(/\s*\(\s*(?:الجواب|الحل|النتيجة|الإجابة)\s*:[^)]{1,120}\)/g, '');
-  // Strip trailing arrow-leaked solutions (e.g. "⇒ lim = 0", "⇒ S = {...}", "⇒ n=4")
-  out = out.replace(/\s*[⇒→]\s*(?:lim\b|S\s*=|[a-zA-Z]\s*=\s*[-+]?\d)[^.\n؛]*/g, '');
+  // Strip trailing arrow-leaked solutions (e.g. "⇒ lim = 0", "⇒ S = {...}", "⇒ n=4", "⇒ المساحة ...")
+  out = out.replace(/\s*[⇒→]\s*(?:lim\b|S\s*=|المساحة\b|[a-zA-Z]\s*=\s*[-+]?\d)[^.\n؛]*/g, '');
   return out.replace(/\s{2,}/g, ' ').replace(/\s+([.,؛،؟!:])/g, '$1').trim();
 }
 
@@ -347,6 +383,19 @@ export function extractExerciseStructure(raw: string): ParsedExerciseStructure {
 
     if (line.kind === 'question' || line.kind === 'subquestion') {
       startedQuestions = true;
+      const nextLine = lines[i + 1];
+      if (
+        line.kind === 'question' &&
+        line.text.trim().endsWith(':') &&
+        nextLine &&
+        nextLine.kind === 'subquestion'
+      ) {
+        const stemHeading = [line.marker, line.text].filter(Boolean).join(' ').trim();
+        pendingPartHeading = pendingPartHeading
+          ? `${pendingPartHeading} — ${stemHeading}`
+          : stemHeading;
+        continue;
+      }
       subQuestions.push({
         id: `q-${subQuestions.length}`,
         marker: line.marker || `${subQuestions.length + 1})`,
@@ -404,7 +453,7 @@ export function parseSolutionSteps(raw: string): SolutionStepLine[] {
       .filter(Boolean);
 
     for (const part of pipeParts) {
-      // Split on implication arrow '⇒' outside brackets so each step gets its own line
+      // Split on implication arrow '⇒' so each step gets its own line
       const arrowParts = part
         .split(/\s*⇒\s*/)
         .map((a) => a.trim())
@@ -417,7 +466,10 @@ export function parseSolutionSteps(raw: string): SolutionStepLine[] {
   }
 
   return lines.map((text, idx) => {
-    const m = /^((?:[1-9]|1[0-5])\s*\)|[أبجدهـ]\s*\)|ج\s*[1-4٠-٩]\s*:|(?:أولاً|ثانياً|ثالثاً|رابعاً)\s*:)\s*(.*)$/.exec(text);
+    const m =
+      /^((?:[1-9]|1[0-5])\s*\)|[أبجدهـ]\s*\)|ج\s*[1-4٠-٩]\s*:|(?:أولاً|ثانياً|ثالثاً|رابعاً)\s*:)\s*(.*)$/.exec(
+        text
+      );
     if (m) {
       return {
         stepNumber: idx + 1,

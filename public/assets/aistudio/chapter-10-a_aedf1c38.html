@@ -1,0 +1,634 @@
+<!-- =========================================================================
+     الباب 10: حساب المثلثات في المثلث القائم — الصفحات 115 إلى 120 (طبعة QED التربوية المطابقة للمنهاج)
+     ========================================================================= -->
+
+<!-- ==================== ص 115 — تقديم الباب 10 ==================== -->
+<div class="page-spread" id="page-p115" data-page-label="ص 115 — تقديم الباب 10">
+  <section class="textbook-page opener-page" aria-label="الصفحة 115 — تقديم الباب العاشر">
+    <header class="opener-header">
+      <div class="opener-num-box" style="background:#D9534F;">10</div>
+      <h2 class="opener-title-bar" style="color:#C84336;">حساب المثلثات في المثلث القائم</h2>
+    </header>
+
+    <div class="opener-top-grid">
+      <div class="objectives-box">
+        <div class="objectives-head">سأتعلّم في هذا الباب</div>
+        <ul class="objectives-list">
+          <li>تعريف جيب (<span class="math-inline">$\sin$</span>) وظلّ (<span class="math-inline">$\tan$</span>) زاوية حادة في مثلث قائم وتذكّر جيب التمام (<span class="math-inline">$\cos$</span>).</li>
+          <li>استعمال حاسبة علمية لتعيين قيمة مقربة (أو مضبوطة) للنسب المثلثية أو لتعيين قيس زاوية بمعرفة إحدى نسبها.</li>
+          <li>حساب أطوال أضلاع وأقياس زوايا في مثلث قائم، وإنشاء زاوية هندسيا (بالمسطرة والمدور) عُلمت إحدى نسبها.</li>
+          <li>معرفة وتوظيف العلاقتين المثلثيتين: <span class="math-inline">$\cos^2 x + \sin^2 x = 1$</span> و <span class="math-inline">$\tan x = \dfrac{\sin x}{\cos x}$</span>.</li>
+        </ul>
+      </div>
+
+      <article class="history-card">
+        <div>
+          <strong>نصير الدين الطوسي وأبو الوفاء البوزجاني:</strong> يُعدّ العالمان من أبرز مؤسّسي علم المثلثات بوصفه فرعا رياضيا مستقلا عن علم الفلك. فقد أسهمت أبحاثهما في صياغة مفاهيم الجيب (<span class="math-inline">$\text{Sinus}$</span>) وجيب التمام (<span class="math-inline">$\text{Cosinus}$</span>) والظلّ (<span class="math-inline">$\text{Tangente}$</span>) الذي أدخله العالم العربي <strong>حبش الحاسب</strong> في جداوله لقياس ارتفاعات المعالم والأبراج اعتمادا على طول ظلالها.
+        </div>
+        <figure class="history-portrait" style="margin:0;">
+          <img src="assets/images/p115-tusi.png" alt="نصير الدين الطوسي">
+          <figcaption class="history-caption">نصير الدين الطوسي</figcaption>
+        </figure>
+      </article>
+    </div>
+
+    <div class="challenge-box">
+      <div>
+        <div class="challenge-label">تحدّ</div>
+        <p style="margin:0;">
+          أُسند سلّم إلى جدار شاقولي كما يوضّح الشكل المقابل، بحيث يرتفع طرفه العلوي عن سطح الأرض بمقدار <span class="math-inline">$2{,}4\,\text{m}$</span> ويصنع مع الأرض الأفقية زاوية قيسها <span class="math-inline">$58^\circ$</span>. احسب قيمة مقرّبة إلى الجزء من <span class="math-inline">$10$</span> لطول هذا السلّم.
+        </p>
+      </div>
+      <div style="text-align:center; background:#FFFFFF; border-radius:3mm; padding:2mm;">
+        <!-- SVG #1: Ladder leaning against a vertical wall -->
+        <svg viewBox="0 0 175 102" width="158" aria-label="سلّم مسند إلى جدار بارتفاع 2.4 متر وزاوية 58 درجة">
+          <!-- Ground & Wall -->
+          <rect x="16" y="10" width="22" height="76" fill="#DCE4EC" stroke="#53687E" stroke-width="1.2"/>
+          <line x1="10" y1="86" x2="165" y2="86" stroke="#4D6B4A" stroke-width="2"/>
+          <!-- Right angle marker -->
+          <polyline points="38,77 47,77 47,86" fill="none" stroke="#1B1B1A" stroke-width="1.1"/>
+          <!-- Ladder rails -->
+          <line x1="38" y1="16" x2="128" y2="86" stroke="#8C4E27" stroke-width="2.6"/>
+          <line x1="48" y1="16" x2="138" y2="86" stroke="#8C4E27" stroke-width="2.6"/>
+          <!-- Rungs -->
+          <line x1="53" y1="28" x2="63" y2="28" stroke="#A66134" stroke-width="1.6"/>
+          <line x1="68" y1="40" x2="78" y2="40" stroke="#A66134" stroke-width="1.6"/>
+          <line x1="84" y1="52" x2="94" y2="52" stroke="#A66134" stroke-width="1.6"/>
+          <line x1="100" y1="64" x2="110" y2="64" stroke="#A66134" stroke-width="1.6"/>
+          <line x1="115" y1="76" x2="125" y2="76" stroke="#A66134" stroke-width="1.6"/>
+          <!-- Angle arc 58 deg -->
+          <path d="M 106,86 A 22,22 0 0 1 111,72" fill="none" stroke="#C84336" stroke-width="1.3"/>
+          <g font-size="9" font-family="sans-serif" fill="#1B1B1A">
+            <text x="19" y="54" transform="rotate(-90 19 54)" font-weight="700" fill="#2A4D69">2,4 m</text>
+            <text x="88" y="81" font-weight="700" fill="#C84336">58°</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="ready-box">
+      <div class="ready-head">
+        <span class="ready-title">أستعدّ</span>
+        <span class="ready-subtitle">أصحيح أم خاطئ؟ برّر إجابتك.</span>
+      </div>
+      <ol class="ready-list">
+        <li><span class="sub-q-label">1)</span> مجموع أقياس زوايا أي مثلث يساوي <span class="math-inline">$180^\circ$</span>.</li>
+        <li><span class="sub-q-label">2)</span> مدوّر العدد <span class="math-inline">$1{,}36714$</span> إلى الوحدة هو <span class="math-inline">$1$</span>.</li>
+        <li><span class="sub-q-label">3)</span> مدوّر العدد <span class="math-inline">$1{,}36714$</span> إلى الجزء من <span class="math-inline">$10$</span> هو <span class="math-inline">$1{,}3$</span>.</li>
+        <li style="grid-column: 1 / -1;">
+          <div style="display:grid; grid-template-columns: 1.25fr 0.75fr; gap:3mm; align-items:center;">
+            <div>
+              <span class="sub-q-label">4)</span> في المثلث <span class="math-inline">$ABC$</span> القائم في <span class="math-inline">$A$</span>:<br>
+              • الوتر هو <span class="math-inline">$[BC]$</span>. &nbsp; • الضلع المقابل للزاوية <span class="math-inline">$\widehat{C}$</span> هو <span class="math-inline">$[BC]$</span>. &nbsp; • الضلع المجاور للزاوية <span class="math-inline">$\widehat{C}$</span> هو <span class="math-inline">$[AB]$</span>.
+            </div>
+            <!-- SVG #2: Right triangle ABC at A -->
+            <svg viewBox="0 0 150 62" width="135" aria-label="مثلث ABC قائم في A">
+              <polygon points="16,10 16,54 134,54" fill="none" stroke="#1B1B1A" stroke-width="1.3"/>
+              <polyline points="16,45 25,45 25,54" fill="none" stroke="#1B1B1A" stroke-width="1"/>
+              <g font-size="9" font-family="serif" fill="#1B1B1A">
+                <text x="6" y="13">B</text><text x="6" y="57">A</text><text x="137" y="57">C</text>
+              </g>
+            </svg>
+          </div>
+        </li>
+        <li><span class="sub-q-label">5)</span> في مثلث قائم، جيب تمام زاوية حادة يساوي <span class="math-inline">$\dfrac{\text{طول الضلع المقابل}}{\text{طول الوتر}}$</span>.</li>
+        <li style="grid-column: 1 / -1;">
+          <div style="display:grid; grid-template-columns: 1.25fr 0.75fr; gap:3mm; align-items:center;">
+            <div>
+              <span class="sub-q-label">6)</span> اعتمادا على المثلث <span class="math-inline">$ABC$</span> القائم في <span class="math-inline">$C$</span> حيث <span class="math-inline">$\widehat{B} = 59^\circ$</span>:<br>
+              • <span class="math-inline">$\widehat{BAC} = 31^\circ$</span>. &nbsp; • <span class="math-inline">$\cos \widehat{ABC} = \dfrac{AC}{AB}$</span>.
+            </div>
+            <!-- SVG #3: Right triangle ABC at C with B = 59 deg -->
+            <svg viewBox="0 0 150 64" width="135" aria-label="مثلث ABC قائم في C">
+              <polygon points="14,54 96,10 132,54" fill="none" stroke="#1B1B1A" stroke-width="1.3"/>
+              <polyline points="90,14 95,21 102,16" fill="none" stroke="#1B1B1A" stroke-width="1"/>
+              <path d="M 116,54 A 16,16 0 0 1 121,41" fill="none" stroke="#C84336" stroke-width="1.1"/>
+              <g font-size="9" font-family="serif" fill="#1B1B1A">
+                <text x="4" y="57">A</text><text x="95" y="9">C</text><text x="135" y="57">B</text>
+                <text x="99" y="49" font-family="sans-serif" font-size="8" fill="#C84336">59°</text>
+              </g>
+            </svg>
+          </div>
+        </li>
+      </ol>
+    </div>
+
+    <div class="qed-layer-strip">
+      <span>طبقة QED البيداغوجية — المهارات المرتبطة بالباب 10:</span>
+      <div class="qed-layer-links">
+        <a class="qed-chip" href="/halmos-lesson?id=4AM-010" target="_blank">Halmos: 4AM-010 (النسب المثلثية)</a>
+        <a class="qed-chip" href="/decortiqueur?grade=4AM" target="_blank">Decortiqueur 4AM</a>
+      </div>
+    </div>
+
+    <div class="page-num-tab pos-left">115</div>
+  </section>
+  <aside class="pdf-scan-panel">
+    <span class="pdf-scan-badge">PDF p. 117 · Book p. 115</span>
+    <img src="assets/scans/p115.jpg" alt="الصفحة 115 الأصلية">
+  </aside>
+</div>
+
+<!-- ==================== ص 116 — أنشطة (1 إلى 3) ==================== -->
+<div class="page-spread" id="page-p116" data-page-label="ص 116 — أنشطة (1–3)">
+  <section class="textbook-page ch2-rose" aria-label="الصفحة 116 — أنشطة">
+    <div class="section-tab tab-right tab-rose">أنشطة</div>
+
+    <div class="activity-block" style="margin-top: 2.5mm;">
+      <div class="activity-head">
+        <span class="activity-num">1</span>
+        <span class="activity-title">جيب تمام زاوية حادة في مثلث قائم</span>
+        <span class="activity-rule"></span>
+      </div>
+      <div class="activity-split" style="grid-template-columns: 1.3fr 0.7fr; align-items:center;">
+        <div>
+          <p><span class="sub-q-label">1)</span> لاحظ المثلث <span class="math-inline">$ABC$</span> القائم في <span class="math-inline">$A$</span> حيث <span class="math-inline">$\widehat{C} = 28^\circ$</span>:<br>
+          • ما هو وتره؟ عيّن قيس الزاوية <span class="math-inline">$\widehat{B}$</span> بالدرجات.<br>
+          • سمّ الضلع المجاور للزاوية <span class="math-inline">$\widehat{C}$</span> والضلع المقابل لها.</p>
+          <p><span class="sub-q-label">2)</span> النسبة <span class="math-inline">$\dfrac{AC}{BC}$</span> تُسمّى جيب تمام الزاوية <span class="math-inline">$\widehat{C}$</span> ويُرمز إليها <span class="math-inline">$\cos \widehat{C}$</span>.<br>
+          • انقل وأتمم: <span class="math-inline">$\cos 28^\circ = \dfrac{\dots}{\dots}$</span>. ما العبارة المضبوطة للعدد <span class="math-inline">$\cos \widehat{B}$</span>؟<br>
+          • باستعمال حاسبة، عيّن المدوّر إلى <span class="math-inline">$0{,}01$</span> لكل من <span class="math-inline">$\cos 28^\circ$</span> و <span class="math-inline">$\cos 62^\circ$</span>.</p>
+        </div>
+        <!-- SVG #4: Right triangle ABC at A with angle C = 28 deg -->
+        <svg viewBox="0 0 165 96" width="100%" aria-label="مثلث ABC قائم في A وزاويته C تساوي 28 درجة">
+          <polygon points="14,82 146,82 146,16" fill="none" stroke="#1B1B1A" stroke-width="1.35"/>
+          <polyline points="137,82 137,73 146,73" fill="none" stroke="#1B1B1A" stroke-width="1.1"/>
+          <path d="M 40,82 A 26,26 0 0 0 36,70" fill="none" stroke="#B93572" stroke-width="1.3"/>
+          <g font-size="9.5" font-family="serif" fill="#1B1B1A">
+            <text x="5" y="86">C</text><text x="150" y="86">A</text><text x="148" y="14">B</text>
+            <text x="44" y="77" font-family="sans-serif" font-size="8.5" fill="#B93572">28°</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="activity-block">
+      <div class="activity-head">
+        <span class="activity-num">2</span>
+        <span class="activity-title">جيب زاوية حادة وظلّها في مثلث قائم</span>
+        <span class="activity-rule"></span>
+      </div>
+      <p><span class="sub-q-label">1)</span> أ) ارسم مثلثا <span class="math-inline">$ABC$</span> قائما في <span class="math-inline">$A$</span> حيث <span class="math-inline">$\widehat{ABC} = 35^\circ$</span>.<br>
+      ب) قِس أطوال أضلاعه واحسب النسبتين <span class="math-inline">$\dfrac{AC}{BC}$</span> و <span class="math-inline">$\dfrac{AC}{AB}$</span>، ثم قارن نتيجتك مع زملائك. ماذا تلاحظ؟</p>
+
+      <div class="activity-subhead">2) من التخمين إلى البرهان</div>
+      <div class="activity-split" style="grid-template-columns: 1.2fr 0.8fr; align-items:center;">
+        <div>
+          <p>في الشكل المقابل، <span class="math-inline">$(AC) \perp (Bx)$</span> و <span class="math-inline">$(A'C') \perp (Bx)$</span>.<br>
+          أ) برّر صحة المساواة <span class="math-inline">$\dfrac{BC}{BC'} = \dfrac{AC}{A'C'}$</span> ثم استنتج أن <span class="math-inline">$\dfrac{AC}{BC} = \dfrac{A'C'}{BC'}$</span>.<br>
+          ب) أثبت بالمثل أن <span class="math-inline">$\dfrac{AC}{AB} = \dfrac{A'C'}{A'B}$</span>.<br>
+          هل تتعلّق النسبتان <span class="math-inline">$\dfrac{AC}{BC}$</span> و <span class="math-inline">$\dfrac{AC}{AB}$</span> بموقع النقطة <span class="math-inline">$A$</span> على نصف المستقيم <span class="math-inline">$[Bx)$</span>؟</p>
+        </div>
+        <!-- SVG #5: Nested right triangles BAC and BA'C' for Thales proof -->
+        <svg viewBox="0 0 185 102" width="100%" aria-label="مثلثان قائمان متداخلان للبرهان بخاصية طالس">
+          <line x1="12" y1="86" x2="176" y2="86" stroke="#1B1B1A" stroke-width="1.3"/>
+          <line x1="12" y1="86" x2="168" y2="12" stroke="#1B1B1A" stroke-width="1.3"/>
+          <line x1="88" y1="86" x2="88" y2="50" stroke="#B93572" stroke-width="1.3"/>
+          <line x1="146" y1="86" x2="146" y2="22" stroke="#2A6F97" stroke-width="1.3"/>
+          <polyline points="81,86 81,79 88,79" fill="none" stroke="#1B1B1A" stroke-width="1"/>
+          <polyline points="139,86 139,79 146,79" fill="none" stroke="#1B1B1A" stroke-width="1"/>
+          <g font-size="9" font-family="serif" fill="#1B1B1A">
+            <text x="4" y="90">B</text>
+            <text x="85" y="97">A</text><text x="142" y="97">A'</text><text x="171" y="96" font-style="italic">x</text>
+            <text x="82" y="45">C</text><text x="139" y="18">C'</text><text x="169" y="15" font-style="italic">y</text>
+          </g>
+        </svg>
+      </div>
+      <p style="background:#F7E1EE; border:1px solid #C43A78; border-radius:2mm; padding:1.3mm 3mm; margin-top:1mm;">
+        • النسبة <span class="math-inline">$\dfrac{AC}{BC}$</span> تُسمّى <strong>جيب الزاوية</strong> <span class="math-inline">$\widehat{B}$</span> ويُرمز إليها <span class="math-inline">$\sin \widehat{B}$</span>. &nbsp;
+        • النسبة <span class="math-inline">$\dfrac{AC}{AB}$</span> تُسمّى <strong>ظلّ الزاوية</strong> <span class="math-inline">$\widehat{B}$</span> ويُرمز إليها <span class="math-inline">$\tan \widehat{B}$</span>.
+      </p>
+    </div>
+
+    <div class="activity-block" style="margin-top:2mm;">
+      <div class="activity-head">
+        <span class="activity-num">3</span>
+        <span class="activity-title">في مثلث قائم</span>
+        <span class="activity-rule"></span>
+      </div>
+      <div class="activity-split" style="grid-template-columns: 1.25fr 0.75fr; align-items:center;">
+        <div>
+          <p><span class="math-inline">$ABC$</span> مثلث قائم في <span class="math-inline">$A$</span>، والزاوية <span class="math-inline">$\widehat{B}$</span> حادة.<br>
+          <span class="sub-q-label">1)</span> انقل وأتمم باستعمال العبارات: <em>الضلع المقابل</em>، <em>الضلع المجاور</em>، <em>الوتر</em>:<br>
+          <span class="math-inline">$\sin \widehat{B} = \dfrac{\dots}{\dots}$</span> &nbsp; ؛ &nbsp; <span class="math-inline">$\tan \widehat{B} = \dfrac{\dots}{\dots}$</span>.</p>
+          <p><span class="sub-q-label">2)</span> برّر لماذا من أجل كل زاوية حادة <span class="math-inline">$\widehat{B}$</span> يكون:<br>
+          <span class="math-inline">$0 < \sin \widehat{B} < 1$</span> و <span class="math-inline">$0 < \cos \widehat{B} < 1$</span>.</p>
+        </div>
+        <!-- SVG #6: Right triangle labeled with Hypotenuse, Opposite, Adjacent -->
+        <svg viewBox="0 0 165 110" width="100%" aria-label="تسمية أضلاع المثلث القائم بالنسبة للزاوية B">
+          <polygon points="34,14 34,88 128,88" fill="#FDF7FA" stroke="#1B1B1A" stroke-width="1.35"/>
+          <polyline points="34,79 43,79 43,88" fill="none" stroke="#1B1B1A" stroke-width="1.1"/>
+          <path d="M 108,88 A 20,20 0 0 1 112,75" fill="none" stroke="#B93572" stroke-width="1.3"/>
+          <g font-size="9" font-family="serif" fill="#1B1B1A">
+            <text x="29" y="11">C</text><text x="24" y="92">A</text><text x="131" y="92">B</text>
+          </g>
+          <g font-size="8" font-family="sans-serif" font-weight="700" fill="#B93572" text-anchor="middle">
+            <text x="108" y="42">الوتر</text>
+            <text x="81" y="102">الضلع المجاور لـ B</text>
+            <text x="14" y="54" transform="rotate(-90 14 54)">الضلع المقابل لـ B</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="page-num-tab pos-left">116</div>
+  </section>
+  <aside class="pdf-scan-panel">
+    <span class="pdf-scan-badge">PDF p. 118 · Book p. 116</span>
+    <img src="assets/scans/p116.jpg" alt="الصفحة 116 الأصلية">
+  </aside>
+</div>
+
+<!-- ==================== ص 117 — أنشطة (4 و 5) ==================== -->
+<div class="page-spread" id="page-p117" data-page-label="ص 117 — أنشطة (4–5)">
+  <section class="textbook-page page-odd" aria-label="الصفحة 117 — أنشطة">
+    <div class="section-tab tab-left tab-act">أنشطة</div>
+
+    <div class="activity-block" style="margin-top: 3mm;">
+      <div class="activity-head">
+        <span class="activity-num">4</span>
+        <span class="activity-title">استعمال حاسبة في حساب نسب مثلثية</span>
+        <span class="activity-rule"></span>
+      </div>
+      <p><span class="sub-q-label">1)</span> باستعمال حاسبة مبرمجة على وحدة الدرجة (<code class="ltr">DEG</code>)، انقل وأتمم الجدول الآتي بالمدوّر إلى <span class="math-inline">$0{,}01$</span>:</p>
+
+      <table class="act-table" style="margin: 2mm 0 3.5mm;">
+        <thead>
+          <tr>
+            <th>الزاوية</th>
+            <th>$15^\circ$</th>
+            <th>$25^\circ$</th>
+            <th>$30^\circ$</th>
+            <th>$45^\circ$</th>
+            <th>$60^\circ$</th>
+            <th>$70^\circ$</th>
+            <th>المدوّر إلى $\frac{1}{100}$</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>جيب تمام الزاوية (<span class="math-inline">$\cos$</span>)</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>جيب الزاوية (<span class="math-inline">$\sin$</span>)</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>ظلّ الزاوية (<span class="math-inline">$\tan$</span>)</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        </tbody>
+      </table>
+
+      <p><span class="sub-q-label">2)</span> استعمل الحاسبة لإيجاد قيس الزاوية الحادة <span class="math-inline">$x$</span> (بالدرجة) في كل حالة وأتمم الجدول:</p>
+
+      <table class="act-table" style="margin: 2mm 0 4mm;">
+        <thead>
+          <tr>
+            <th style="width:28%;">المعطى</th>
+            <th>المدوّر إلى الوحدة</th>
+            <th>المدوّر إلى $\dfrac{1}{10}$</th>
+            <th>المدوّر إلى $\dfrac{1}{100}$</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>$\sin x = 0{,}64$</td><td></td><td></td><td></td></tr>
+          <tr><td>$\cos x = 0{,}35$</td><td></td><td></td><td></td></tr>
+          <tr><td>$\tan x = 1{,}45$</td><td></td><td></td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="activity-block" style="margin-top: 4mm;">
+      <div class="activity-head">
+        <span class="activity-num">5</span>
+        <span class="activity-title">العلاقات المثلثية</span>
+        <span class="activity-rule"></span>
+      </div>
+      <p><span class="sub-q-label">1)</span> أ) بالاعتماد على القيم المتحصل عليها في النشاط السابق، انقل ثم أتمم:<br>
+      • <span class="math-inline">$(\cos 30^\circ)^2 + (\sin 30^\circ)^2 = \dots$</span> &nbsp; و &nbsp; <span class="math-inline">$\dfrac{\sin 30^\circ}{\cos 30^\circ} = \dots$</span><br>
+      • <span class="math-inline">$(\cos 45^\circ)^2 + (\sin 45^\circ)^2 = \dots$</span> &nbsp; و &nbsp; <span class="math-inline">$\dfrac{\sin 45^\circ}{\cos 45^\circ} = \dots$</span><br>
+      • <span class="math-inline">$(\cos 60^\circ)^2 + (\sin 60^\circ)^2 = \dots$</span> &nbsp; و &nbsp; <span class="math-inline">$\dfrac{\sin 60^\circ}{\cos 60^\circ} = \dots$</span></p>
+      <p>ب) قارن النتائج المستخلصة بقيم الظلّ وبالعدد <span class="math-inline">$1$</span>، ثم ضع تخمينا عاما.</p>
+
+      <p><span class="sub-q-label">2)</span> ليكن <span class="math-inline">$ABC$</span> مثلثا قائما في <span class="math-inline">$A$</span>، وليكن <span class="math-inline">$x$</span> قيس الزاوية الحادة <span class="math-inline">$\widehat{B}$</span>.<br>
+      أ) عبّر عن كل من <span class="math-inline">$\cos x$</span> ، <span class="math-inline">$\sin x$</span> و <span class="math-inline">$\tan x$</span> بدلالة أطوال أضلاع المثلث <span class="math-inline">$ABC$</span>.<br>
+      ب) اكتب المساواة التي تعبّر عن خاصية فيثاغورس في هذا المثلث.<br>
+      جـ) باستعمال النتيجتين السابقتين، أثبت أن: <span class="math-inline">$(\cos x)^2 + (\sin x)^2 = 1$</span>.<br>
+      د) احسب حاصل القسمة <span class="math-inline">$\dfrac{\sin x}{\cos x}$</span> بدلالة أطوال الأضلاع، واستنتج أن: <span class="math-inline">$\tan x = \dfrac{\sin x}{\cos x}$</span>.</p>
+    </div>
+
+    <div class="chapter-ribbon">
+      <span class="chapter-ribbon-text">10 - حساب المثلثات في المثلث القائم</span>
+      <span class="chapter-ribbon-num">117</span>
+    </div>
+  </section>
+  <aside class="pdf-scan-panel">
+    <span class="pdf-scan-badge">PDF p. 119 · Book p. 117</span>
+    <img src="assets/scans/p117.jpg" alt="الصفحة 117 الأصلية">
+  </aside>
+</div>
+
+<!-- ==================== ص 118 — معارف (1 و 2) ==================== -->
+<div class="page-spread" id="page-p118" data-page-label="ص 118 — معارف (1–2)">
+  <section class="textbook-page" aria-label="الصفحة 118 — معارف">
+    <div class="section-tab tab-right tab-know">معارف</div>
+
+    <div class="know-topic" style="margin-top: 2.5mm;">
+      <div class="know-head">
+        <span class="know-num">1</span>
+        <span class="know-title">جيب زاوية حادة</span>
+        <span class="know-rule"></span>
+      </div>
+      <div class="know-grid" style="grid-template-columns: 1.25fr 0.75fr; align-items:center;">
+        <div>
+          <div class="know-box">
+            <div class="know-box-label">تعريف</div>
+            <p style="margin:0;">في مثلث قائم، <strong>جيب زاوية حادة</strong> يساوي حاصل قسمة طول الضلع المقابل لهذه الزاوية على طول الوتر:<br>
+            <span class="math-inline">$\sin \widehat{B} = \dfrac{\text{طول الضلع المقابل للزاوية } \widehat{B}}{\text{طول الوتر}} = \dfrac{AC}{BC}$</span></p>
+          </div>
+          <p style="margin:1.5mm 0;"><strong>تذكير:</strong> جيب تمام الزاوية <span class="math-inline">$\widehat{B}$</span> هو النسبة <span class="math-inline">$\cos \widehat{B} = \dfrac{AB}{BC}$</span>.</p>
+          <p style="margin:1mm 0;"><strong>ملاحظة:</strong> بما أن الوتر هو أطول ضلع في المثلث القائم، فإن لكل زاوية حادة <span class="math-inline">$\widehat{B}$</span>:<br>
+          <span class="math-inline">$0 < \sin \widehat{B} < 1$</span> &nbsp; و &nbsp; <span class="math-inline">$0 < \cos \widehat{B} < 1$</span>.</p>
+        </div>
+        <!-- SVG #7: Right triangle ABC labeled for sine and cosine -->
+        <svg viewBox="0 0 165 110" width="100%" aria-label="المثلث القائم ABC لتعريف الجيب وجيب التمام">
+          <polygon points="32,16 32,88 144,88" fill="#FAF6FB" stroke="#1B1B1A" stroke-width="1.35"/>
+          <polyline points="32,79 41,79 41,88" fill="none" stroke="#1B1B1A" stroke-width="1.1"/>
+          <path d="M 32,36 A 20,20 0 0 0 49,27" fill="none" stroke="#C84336" stroke-width="1.3"/>
+          <g font-size="9" font-family="serif" fill="#1B1B1A">
+            <text x="27" y="13">B</text><text x="22" y="92">A</text><text x="147" y="92">C</text>
+          </g>
+          <g font-size="7.8" font-family="sans-serif" font-weight="700" fill="#C84336" text-anchor="middle">
+            <text x="108" y="42">وتر المثلث ABC</text>
+            <text x="88" y="102">الضلع المقابل للزاوية B</text>
+            <text x="13" y="54" transform="rotate(-90 13 54)">الضلع المجاور لـ B</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="know-grid" style="grid-template-columns: 1.3fr 0.7fr; align-items:center; margin-top:2mm;">
+        <div class="example-col">
+          <div class="example-label">مثال</div>
+          <p style="margin:0;">في المثلث <span class="math-inline">$EFG$</span> القائم في <span class="math-inline">$G$</span> حيث <span class="math-inline">$FG = 5$</span> و <span class="math-inline">$EG = 2$</span>، نجد بفيثاغورس <span class="math-inline">$EF = \sqrt{29}$</span>. إذن:<br>
+          <span class="math-inline">$\sin \widehat{E} = \dfrac{5}{\sqrt{29}} \text{ ، } \cos \widehat{E} = \dfrac{2}{\sqrt{29}} \text{ ، } \sin \widehat{F} = \dfrac{2}{\sqrt{29}} \text{ ، } \cos \widehat{F} = \dfrac{5}{\sqrt{29}}$</span>.<br>
+          القيمة المضبوطة للعدد <span class="math-inline">$\sin \widehat{E}$</span> هي <span class="math-inline">$\dfrac{5}{\sqrt{29}}$</span>، ومدوّرها إلى <span class="math-inline">$\dfrac{1}{100}$</span> هو <span class="math-inline">$0{,}93$</span>.</p>
+        </div>
+        <!-- SVG #8: Example right triangle EFG with sides 5, 2, sqrt(29) -->
+        <svg viewBox="0 0 150 94" width="100%" aria-label="مثلث EFG قائم في G أضلاعه 5 و 2 وجذر 29">
+          <polygon points="34,12 34,82 118,82" fill="none" stroke="#1B1B1A" stroke-width="1.35"/>
+          <polyline points="34,73 43,73 43,82" fill="none" stroke="#1B1B1A" stroke-width="1"/>
+          <path d="M 101,82 A 17,17 0 0 1 105,71" fill="none" stroke="#2A6F97" stroke-width="1.2"/>
+          <g font-size="9" font-family="serif" fill="#1B1B1A">
+            <text x="28" y="10">F</text><text x="23" y="86">G</text><text x="122" y="86">E</text>
+            <text x="22" y="50">5</text><text x="74" y="92">2</text><text x="82" y="42">√29</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="know-topic" style="margin-top: 3mm;">
+      <div class="know-head">
+        <span class="know-num">2</span>
+        <span class="know-title">ظلّ زاوية حادة</span>
+        <span class="know-rule"></span>
+      </div>
+      <div class="know-grid" style="grid-template-columns: 1.25fr 0.75fr; align-items:center;">
+        <div>
+          <div class="know-box">
+            <div class="know-box-label">تعريف</div>
+            <p style="margin:0;">في مثلث قائم، <strong>ظلّ زاوية حادة</strong> يساوي حاصل قسمة طول الضلع المقابل لهذه الزاوية على طول الضلع المجاور لها:<br>
+            <span class="math-inline">$\tan \widehat{B} = \dfrac{\text{طول الضلع المقابل للزاوية } \widehat{B}}{\text{طول الضلع المجاور للزاوية } \widehat{B}} = \dfrac{AC}{AB}$</span></p>
+          </div>
+          <p style="margin:1.5mm 0;"><strong>ملاحظة:</strong> ظلّ زاوية حادة في مثلث قائم هو عدد موجب تماما (<span class="math-inline">$\tan \widehat{B} > 0$</span>)، وقد يكون أكبر من <span class="math-inline">$1$</span> أو أصغر من <span class="math-inline">$1$</span> أو مساويا لـ <span class="math-inline">$1$</span>.</p>
+        </div>
+        <!-- SVG #9: Right triangle ABC labeled for tangent -->
+        <svg viewBox="0 0 165 106" width="100%" aria-label="المثلث القائم ABC لتعريف الظل">
+          <polygon points="24,86 130,86 130,14" fill="#FAF6FB" stroke="#1B1B1A" stroke-width="1.35"/>
+          <polyline points="121,86 121,77 130,77" fill="none" stroke="#1B1B1A" stroke-width="1.1"/>
+          <path d="M 44,86 A 20,20 0 0 0 40,74" fill="none" stroke="#C84336" stroke-width="1.3"/>
+          <g font-size="9" font-family="serif" fill="#1B1B1A">
+            <text x="14" y="90">B</text><text x="133" y="90">A</text><text x="132" y="12">C</text>
+          </g>
+          <g font-size="7.8" font-family="sans-serif" font-weight="700" fill="#C84336" text-anchor="middle">
+            <text x="64" y="42">وتر المثلث</text>
+            <text x="77" y="100">الضلع المجاور لـ B</text>
+            <text x="149" y="52" transform="rotate(-90 149 52)">الضلع المقابل لـ B</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="know-grid" style="grid-template-columns: 1.3fr 0.7fr; align-items:center; margin-top:2mm;">
+        <div class="example-col">
+          <div class="example-label">مثال</div>
+          <p style="margin:0;">في المثلث <span class="math-inline">$EFG$</span> القائم في <span class="math-inline">$F$</span> حيث <span class="math-inline">$\widehat{E} = 30^\circ$</span> و <span class="math-inline">$\widehat{G} = 60^\circ$</span>:<br>
+          • <span class="math-inline">$\tan 30^\circ = \dfrac{2}{2\sqrt{3}} = \dfrac{\sqrt{3}}{3}$</span> (قيمة مضبوطة)، ومدوّرها إلى <span class="math-inline">$0{,}01$</span> هو <span class="math-inline">$0{,}58$</span>.<br>
+          • <span class="math-inline">$\tan 60^\circ = \dfrac{2\sqrt{3}}{2} = \sqrt{3}$</span> (قيمة مضبوطة)، ومدوّرها إلى <span class="math-inline">$0{,}01$</span> هو <span class="math-inline">$1{,}73$</span>.</p>
+        </div>
+        <!-- SVG #10: 30-60-90 triangle EFG -->
+        <svg viewBox="0 0 155 82" width="100%" aria-label="مثلث قائم زواياه 30 و 60 درجة">
+          <polygon points="22,12 22,68 136,68" fill="none" stroke="#1B1B1A" stroke-width="1.35"/>
+          <polyline points="22,60 30,60 30,68" fill="none" stroke="#1B1B1A" stroke-width="1"/>
+          <g font-size="8.5" font-family="serif" fill="#1B1B1A">
+            <text x="15" y="11">G</text><text x="13" y="72">F</text><text x="140" y="72">E</text>
+            <text x="11" y="44">2</text><text x="72" y="79">2√3</text><text x="82" y="34">4</text>
+            <text x="27" y="29" font-family="sans-serif" font-size="7.5" fill="#C84336">60°</text>
+            <text x="103" y="64" font-family="sans-serif" font-size="7.5" fill="#2A6F97">30°</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="page-num-tab pos-left">118</div>
+  </section>
+  <aside class="pdf-scan-panel">
+    <span class="pdf-scan-badge">PDF p. 120 · Book p. 118</span>
+    <img src="assets/scans/p118.jpg" alt="الصفحة 118 الأصلية">
+  </aside>
+</div>
+
+<!-- ==================== ص 119 — طرائق (1) ==================== -->
+<div class="page-spread" id="page-p119" data-page-label="ص 119 — طرائق (1)">
+  <section class="textbook-page page-odd" aria-label="الصفحة 119 — طرائق">
+    <div class="section-tab tab-left tab-meth">طرائق</div>
+
+    <div class="method-topic" style="margin-top: 2.5mm;">
+      <div class="method-head">
+        <span class="method-title">• حساب طول ضلع في مثلث قائم باستعمال الجيب</span>
+        <span class="method-line"></span>
+      </div>
+      <div class="activity-split" style="grid-template-columns: 1.45fr 0.55fr; align-items:center;">
+        <div>
+          <p><span class="method-tag">تمرين:</span> <span class="math-inline">$ABC$</span> مثلث قائم في <span class="math-inline">$A$</span> حيث <span class="math-inline">$AC = 3{,}2\,\text{cm}$</span> و <span class="math-inline">$\widehat{B} = 28^\circ$</span>. احسب <span class="math-inline">$BC$</span> بالتدوير إلى <span class="math-inline">$0{,}01$</span>.</p>
+          <p><span class="method-tag">حلّ:</span> في المثلث <span class="math-inline">$ABC$</span> القائم في <span class="math-inline">$A$</span>، <span class="math-inline">$[BC]$</span> هو الوتر و <span class="math-inline">$[AC]$</span> مقابل لـ <span class="math-inline">$\widehat{B}$</span>. إذن:<br>
+          <span class="math-inline">$\sin \widehat{B} = \dfrac{AC}{BC}$</span> أي <span class="math-inline">$\sin 28^\circ = \dfrac{3{,}2}{BC}$</span> ومنه <span class="math-inline">$BC = \dfrac{3{,}2}{\sin 28^\circ}$</span>.<br>
+          نبرمج الحاسبة على الدرجة (<code class="ltr">DEG</code>) ثم ننفّذ:
+          <span class="calc-key">3.2</span><span class="calc-key">÷</span><span class="calc-key">sin</span><span class="calc-key">28</span><span class="calc-key">=</span>
+          يظهر <span class="math-inline">$6{,}816174298$</span>، إذن <span class="math-inline">$BC \approx 6{,}82\,\text{cm}$</span>.</p>
+        </div>
+        <!-- SVG #11: Method 1 right triangle ABC -->
+        <svg viewBox="0 0 115 96" width="100%" aria-label="مثلث ABC لحساب الوتر بالجيب">
+          <polygon points="22,12 22,82 98,82" fill="none" stroke="#1B1B1A" stroke-width="1.3"/>
+          <polyline points="22,74 30,74 30,82" fill="none" stroke="#1B1B1A" stroke-width="1"/>
+          <path d="M 22,30 A 18,18 0 0 0 36,24" fill="none" stroke="#C84336" stroke-width="1.2"/>
+          <g font-size="8.5" font-family="serif" fill="#1B1B1A">
+            <text x="17" y="10">B</text><text x="12" y="86">A</text><text x="101" y="86">C</text>
+            <text x="27" y="38" font-family="sans-serif" font-size="7.5" fill="#C84336">28°</text>
+            <text x="45" y="93" font-family="sans-serif" font-size="7.8">3,2 cm</text>
+          </g>
+        </svg>
+      </div>
+      <div class="method-rule-box">
+        <div class="method-rule-label">طريقة</div>
+        <div class="method-rule-body">لحساب طول ضلع عندما نعرف قياس زاوية حادة وطول الوتر أو الضلع المقابل لها، نستعمل النسبة المثلثية <span class="math-inline">$\sin$</span>.</div>
+      </div>
+    </div>
+
+    <div class="method-topic" style="margin-top: 2mm;">
+      <div class="method-head">
+        <span class="method-title">• حساب طول ضلع في مثلث قائم باستعمال جيب التمام</span>
+        <span class="method-line"></span>
+      </div>
+      <div class="activity-split" style="grid-template-columns: 1.45fr 0.55fr; align-items:center;">
+        <div>
+          <p><span class="method-tag">تمرين:</span> <span class="math-inline">$RST$</span> مثلث قائم في <span class="math-inline">$S$</span> حيث <span class="math-inline">$RT = 4{,}5\,\text{cm}$</span> و <span class="math-inline">$\widehat{R} = 34^\circ$</span>. احسب <span class="math-inline">$RS$</span> بالتدوير إلى <span class="math-inline">$0{,}1$</span>.</p>
+          <p><span class="method-tag">حلّ:</span> الوتر هو <span class="math-inline">$[RT]$</span> والمجاور للزاوية <span class="math-inline">$\widehat{R}$</span> هو <span class="math-inline">$[RS]$</span>. إذن:<br>
+          <span class="math-inline">$\cos \widehat{R} = \dfrac{RS}{RT}$</span> أي <span class="math-inline">$\cos 34^\circ = \dfrac{RS}{4{,}5}$</span> ومنه <span class="math-inline">$RS = 4{,}5 \times \cos 34^\circ$</span>.<br>
+          بالحاسبة: <span class="calc-key">4.5</span><span class="calc-key">×</span><span class="calc-key">cos</span><span class="calc-key">34</span><span class="calc-key">=</span>
+          يظهر <span class="math-inline">$3{,}730669076$</span>، إذن <span class="math-inline">$RS \approx 3{,}7\,\text{cm}$</span>.</p>
+        </div>
+        <!-- SVG #12: Method 2 right triangle RST -->
+        <svg viewBox="0 0 120 82" width="100%" aria-label="مثلث RST لحساب المجاور بجيب التمام">
+          <polygon points="14,44 82,12 108,68" fill="none" stroke="#1B1B1A" stroke-width="1.3"/>
+          <polyline points="75,16 79,23 86,19" fill="none" stroke="#1B1B1A" stroke-width="1"/>
+          <path d="M 32,36 A 20,20 0 0 1 33,49" fill="none" stroke="#2A6F97" stroke-width="1.2"/>
+          <g font-size="8.5" font-family="serif" fill="#1B1B1A">
+            <text x="5" y="47">R</text><text x="82" y="10">S</text><text x="110" y="72">T</text>
+            <text x="36" y="45" font-family="sans-serif" font-size="7.5" fill="#2A6F97">34°</text>
+            <text x="48" y="69" font-family="sans-serif" font-size="7.8">4,5 cm</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="method-topic" style="margin-top: 2mm;">
+      <div class="method-head">
+        <span class="method-title">• حساب طول ضلع في مثلث قائم باستعمال الظلّ</span>
+        <span class="method-line"></span>
+      </div>
+      <div class="activity-split" style="grid-template-columns: 1.45fr 0.55fr; align-items:center;">
+        <div>
+          <p><span class="method-tag">تمرين:</span> <span class="math-inline">$EFG$</span> مثلث قائم في <span class="math-inline">$F$</span> حيث <span class="math-inline">$EF = 5{,}2\,\text{cm}$</span> و <span class="math-inline">$\widehat{E} = 52^\circ$</span>. احسب <span class="math-inline">$FG$</span> بالتدوير إلى <span class="math-inline">$0{,}01$</span>.</p>
+          <p><span class="method-tag">حلّ:</span> <span class="math-inline">$[EF]$</span> مجاور لـ <span class="math-inline">$\widehat{E}$</span> و <span class="math-inline">$[FG]$</span> مقابل لها. إذن <span class="math-inline">$\tan \widehat{E} = \dfrac{FG}{EF}$</span> ومنه <span class="math-inline">$FG = 5{,}2 \times \tan 52^\circ$</span>.<br>
+          بالحاسبة: <span class="calc-key">5.2</span><span class="calc-key">×</span><span class="calc-key">tan</span><span class="calc-key">52</span><span class="calc-key">=</span>
+          يظهر <span class="math-inline">$6{,}655696487$</span>، إذن <span class="math-inline">$FG \approx 6{,}66\,\text{cm}$</span>.</p>
+        </div>
+        <!-- SVG #13: Method 3 right triangle EFG -->
+        <svg viewBox="0 0 120 76" width="100%" aria-label="مثلث EFG لحساب المقابل بالظل">
+          <polygon points="14,58 58,12 108,58" fill="none" stroke="#1B1B1A" stroke-width="1.3"/>
+          <polyline points="52,18 58,24 64,18" fill="none" stroke="#1B1B1A" stroke-width="1"/>
+          <path d="M 33,58 A 19,19 0 0 0 28,44" fill="none" stroke="#2F8A6B" stroke-width="1.2"/>
+          <g font-size="8.5" font-family="serif" fill="#1B1B1A">
+            <text x="5" y="61">E</text><text x="56" y="10">F</text><text x="111" y="61">G</text>
+            <text x="35" y="53" font-family="sans-serif" font-size="7.5" fill="#2F8A6B">52°</text>
+            <text x="15" y="29" font-family="sans-serif" font-size="7.6">5,2 cm</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="my-turn-bar">دوري الآن</div>
+      <div class="my-turn-body" style="display:grid; grid-template-columns:1fr 1fr; gap:4mm;">
+        <div><p style="margin:0;"><span class="sub-q-label">1)</span> <span class="math-inline">$KLM$</span> مثلث قائم في <span class="math-inline">$L$</span> ومتساوي الساقين حيث <span class="math-inline">$KM = 8\,\text{cm}$</span>. احسب <span class="math-inline">$LM$</span> بطريقتين مختلفتين ثم أعطِ المدوّر إلى <span class="math-inline">$0{,}1$</span>.</p></div>
+        <div><p style="margin:0;"><span class="sub-q-label">2)</span> <span class="math-inline">$PQR$</span> مثلث قائم في <span class="math-inline">$Q$</span> حيث <span class="math-inline">$QR = 3{,}6\,\text{cm}$</span> و <span class="math-inline">$\widehat{P} = 68^\circ$</span>. احسب الطول <span class="math-inline">$PQ$</span> بالتدوير إلى <span class="math-inline">$0{,}1$</span>.</p></div>
+      </div>
+    </div>
+
+    <div class="chapter-ribbon">
+      <span class="chapter-ribbon-text">10 - حساب المثلثات في المثلث القائم</span>
+      <span class="chapter-ribbon-num">119</span>
+    </div>
+  </section>
+  <aside class="pdf-scan-panel">
+    <span class="pdf-scan-badge">PDF p. 121 · Book p. 119</span>
+    <img src="assets/scans/p119.jpg" alt="الصفحة 119 الأصلية">
+  </aside>
+</div>
+
+<!-- ==================== ص 120 — معارف (3 و 4) ==================== -->
+<div class="page-spread" id="page-p120" data-page-label="ص 120 — معارف (3–4)">
+  <section class="textbook-page" aria-label="الصفحة 120 — معارف">
+    <div class="section-tab tab-right tab-know">معارف</div>
+
+    <div class="know-topic" style="margin-top: 2.5mm;">
+      <div class="know-head">
+        <span class="know-num">3</span>
+        <span class="know-title">استعمال حاسبة في حساب نسب مثلثية</span>
+        <span class="know-rule"></span>
+      </div>
+      <p style="margin:1mm 0 2mm;">قبل استعمال الحاسبة العلمية، يجب التأكد من ضبطها على وحدة <strong>الدرجة (<code class="ltr">DEG</code>)</strong>.</p>
+
+      <div class="example-col" style="margin-bottom:2.5mm;">
+        <div class="example-label">مثال 1 — حساب المدوّر إلى $\dfrac{1}{100}$ لكل من $\sin 48^\circ$ ، $\cos 48^\circ$ ، $\tan 48^\circ$</div>
+        <p style="margin:1mm 0;">• لحساب <span class="math-inline">$\sin 48^\circ$</span> (من اليسار إلى اليمين):
+          <span class="calc-key">sin</span><span class="calc-key">48</span><span class="calc-key">=</span>
+          يظهر <span class="math-inline">$0{,}743144825$</span>، إذن <span class="math-inline">$\sin 48^\circ \approx 0{,}74$</span>.</p>
+        <p style="margin:1mm 0;">• لحساب <span class="math-inline">$\cos 48^\circ$</span>:
+          <span class="calc-key">cos</span><span class="calc-key">48</span><span class="calc-key">=</span>
+          يظهر <span class="math-inline">$0{,}669130606$</span>، إذن <span class="math-inline">$\cos 48^\circ \approx 0{,}67$</span>.</p>
+        <p style="margin:1mm 0;">• لحساب <span class="math-inline">$\tan 48^\circ$</span>:
+          <span class="calc-key">tan</span><span class="calc-key">48</span><span class="calc-key">=</span>
+          يظهر <span class="math-inline">$1{,}110612515$</span>، إذن <span class="math-inline">$\tan 48^\circ \approx 1{,}11$</span>.</p>
+      </div>
+
+      <div class="example-col">
+        <div class="example-label">مثال 2 — تعيين قيس زاوية حادة بالتدوير إلى الوحدة</div>
+        <p style="margin:1mm 0;">نريد إيجاد قيس الزاويتين الحادتين <span class="math-inline">$\widehat{A}$</span> و <span class="math-inline">$\widehat{B}$</span> حيث <span class="math-inline">$\sin \widehat{A} = 0{,}45$</span> و <span class="math-inline">$\tan \widehat{B} = 0{,}6$</span>:</p>
+        <p style="margin:1mm 0;">• لحساب <span class="math-inline">$\widehat{A}$</span>:
+          <span class="calc-key">2nd</span><span class="calc-key">sin⁻¹</span><span class="calc-key">0.45</span><span class="calc-key">=</span>
+          يظهر <span class="math-inline">$26{,}74368395$</span>، إذن <span class="math-inline">$\widehat{A} \approx 27^\circ$</span>.</p>
+        <p style="margin:1mm 0;">• لحساب <span class="math-inline">$\widehat{B}$</span>:
+          <span class="calc-key">2nd</span><span class="calc-key">tan⁻¹</span><span class="calc-key">0.6</span><span class="calc-key">=</span>
+          يظهر <span class="math-inline">$30{,}96375653$</span>، إذن <span class="math-inline">$\widehat{B} \approx 31^\circ$</span>.</p>
+        <p style="margin:1mm 0; font-size:8.6pt; color:#4A5568;">(في بعض الحاسبات نستعمل اللمسة <span class="calc-key">SHIFT</span> أو <span class="calc-key">INV</span> بدلا من <span class="calc-key">2nd</span>).</p>
+      </div>
+    </div>
+
+    <div class="know-topic" style="margin-top: 4mm;">
+      <div class="know-head">
+        <span class="know-num">4</span>
+        <span class="know-title">العلاقات المثلثية</span>
+        <span class="know-rule"></span>
+      </div>
+
+      <div class="know-grid" style="grid-template-columns: 1.05fr 0.95fr; align-items:center;">
+        <div>
+          <div class="know-box">
+            <div class="know-box-label">خواص أساسية</div>
+            <p style="margin:0 0 1.5mm;">من أجل كل قيس <span class="math-inline">$x$</span> لزاوية حادة في مثلث قائم فإن:</p>
+            <p class="math-block" style="margin:1mm 0;">1) $\tan x = \dfrac{\sin x}{\cos x}$ &nbsp;&nbsp;&nbsp; 2) $\cos^2 x + \sin^2 x = 1$</p>
+          </div>
+          <p style="margin:2mm 0 0;"><strong>ملاحظة:</strong> الكتابة <span class="math-inline">$\cos^2 x + \sin^2 x = 1$</span> تعني <span class="math-inline">$(\cos x)^2 + (\sin x)^2 = 1$</span>.</p>
+        </div>
+
+        <div class="example-col">
+          <div class="example-label">مثال تحقّق (<span class="math-inline">$x = 60^\circ$</span>)</div>
+          <div style="display:grid; grid-template-columns: 1fr 34mm; gap:2mm; align-items:center;">
+            <div style="font-size:8.8pt;">
+              لدينا <span class="math-inline">$\cos 60^\circ = \dfrac{1}{2}$</span> و <span class="math-inline">$\sin 60^\circ = \dfrac{\sqrt{3}}{2}$</span>:<br>
+              • <span class="math-inline">$\tan 60^\circ = \dfrac{\frac{\sqrt{3}}{2}}{\frac{1}{2}} = \sqrt{3}$</span>.<br>
+              • <span class="math-inline">$\left(\dfrac{1}{2}\right)^2 + \left(\dfrac{\sqrt{3}}{2}\right)^2 = \dfrac{1}{4} + \dfrac{3}{4} = 1$</span>.
+            </div>
+            <!-- SVG #14: Verification right triangle 1, sqrt(3), 2 with 60 deg -->
+            <svg viewBox="0 0 92 94" width="100%" aria-label="مثلث قائم أضلاعه 1 وجذر 3 و 2 وزاويته 60 درجة">
+              <polygon points="22,12 22,80 78,80" fill="none" stroke="#1B1B1A" stroke-width="1.3"/>
+              <polyline points="22,72 30,72 30,80" fill="none" stroke="#1B1B1A" stroke-width="1"/>
+              <path d="M 62,80 A 16,16 0 0 1 67,67" fill="none" stroke="#C84336" stroke-width="1.2"/>
+              <g font-size="8.5" font-family="serif" fill="#1B1B1A">
+                <text x="6" y="48">√3</text><text x="48" y="90">1</text><text x="54" y="42">2</text>
+                <text x="47" y="75" font-family="sans-serif" font-size="7.5" fill="#C84336">60°</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-num-tab pos-left">120</div>
+  </section>
+  <aside class="pdf-scan-panel">
+    <span class="pdf-scan-badge">PDF p. 122 · Book p. 120</span>
+    <img src="assets/scans/p120.jpg" alt="الصفحة 120 الأصلية">
+  </aside>
+</div>

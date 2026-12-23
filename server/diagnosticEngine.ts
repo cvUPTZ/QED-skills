@@ -4,10 +4,130 @@ import { createRequire } from 'node:module';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import zlib from 'node:zlib';
+import {
+  normalizeStatementAr,
+  runDatasetPreflightAudit,
+  validatePacketPreflight,
+  validateSkillPreflight,
+  validateStepPreflight,
+  type DatasetPreflightReport,
+  type PacketPreflightReport,
+  type PreflightItemResult,
+} from './preflightQa';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const nodeRequire = createRequire(import.meta.url);
+
+export type PublicationGateStatus =
+  | 'published'
+  | 'approved'
+  | 'draft'
+  | 'mathematically-checked'
+  | 'mapping-reviewed'
+  | 'teacher-reviewed'
+  | 'rejected'
+  | 'retired';
+
+export const VALID_QA_GATE_STATUSES: ReadonlySet<string> = new Set<PublicationGateStatus>([
+  'published',
+  'approved',
+  'draft',
+  'mathematically-checked',
+  'mapping-reviewed',
+  'teacher-reviewed',
+  'rejected',
+  'retired',
+]);
+
+export const REJECT_REASON_PRESETS = [
+  'تسريب جواب',
+  'نقص فعل أمر',
+  'رسم غير واضح',
+  'تعارض مع السلم',
+] as const;
+
+export interface TeacherQAChecklist {
+  math_ok: boolean;
+  mapping_ok: boolean;
+  rubric_ok: boolean;
+  language_ok: boolean;
+}
+
+export interface TeacherQAReviewMeta {
+  checklist: TeacherQAChecklist;
+  reviewer?: string;
+  reviewerNotes?: string;
+  rejectReason?: string;
+  updatedAt?: string;
+}
+
+export interface PublicationGateMeta {
+  previewMode: 'student_published_only' | 'educator_preview';
+  totalInScope: number;
+  publishedCount: number;
+  blockedCount: number;
+  blockedByState: {
+    draft: number;
+    rejected: number;
+    retired: number;
+    other: number;
+  };
+  noticeAr: string | null;
+}
+
+export type EpistemicCategory =
+  | 'observed_performance'
+  | 'estimated_mastery'
+  | 'suspected_gap'
+  | 'misconception_hypothesis'
+  | 'insufficient_evidence_probe_required';
+
+export interface RemediationLoopPlan {
+  workedExampleAr: string;
+  guidedPracticeHints: string[];
+  independentTransferTaskAr: string;
+  delayedRetentionCheckAr: string;
+  onpsReferenceAr?: string;
+}
+
+export function isPublishedQAGate(qaGate?: string | null): boolean {
+  const g = String(qaGate || '').trim().toLowerCase();
+  return g === 'published' || g === 'approved';
+}
+
+function resolveEffectiveQAGate(skillGate?: string | null, stepGate?: string | null): string {
+  const s = String(skillGate || 'draft').trim().toLowerCase();
+  const st = stepGate ? String(stepGate).trim().toLowerCase() : null;
+  if (s === 'retired' || st === 'retired') return 'retired';
+  if (s === 'rejected' || st === 'rejected') return 'rejected';
+  if (!isPublishedQAGate(s)) return s;
+  if (st && !isPublishedQAGate(st)) return st;
+  return st || s;
+}
+
+export function getQAGateBadgeAr(qaGate?: string | null): string {
+  switch (String(qaGate || 'draft').trim().toLowerCase()) {
+    case 'published':
+      return 'منشور';
+    case 'approved':
+      return 'معتمد';
+    case 'draft':
+      return 'مسودة';
+    case 'rejected':
+      return 'مرفوض';
+    case 'retired':
+      return 'مؤرشف';
+    case 'mathematically-checked':
+      return 'مُحقَّق رياضياً';
+    case 'mapping-reviewed':
+      return 'مُراجَع منهاجياً';
+    case 'teacher-reviewed':
+      return 'بانتظار النشر';
+    default:
+      return 'غير معتمد';
+  }
+}
 
 export type DiagnosticStateCode =
   | 'untested'
@@ -48,11 +168,43 @@ interface DiagnosticTrackMeta {
   cycleAr: string;
   stream: string;
   streamAr: string;
+  fullLabelAr?: string;
   gOrd: number;
   skillCount: number;
   examSkillCount: number;
   examStepCount: number;
   units: number[];
+}
+
+const GRADE_FULL_AR: Record<string, string> = {
+  '1AP': 'السنة الأولى ابتدائي',
+  '2AP': 'السنة الثانية ابتدائي',
+  '3AP': 'السنة الثالثة ابتدائي',
+  '4AP': 'السنة الرابعة ابتدائي',
+  '5AP': 'السنة الخامسة ابتدائي',
+  '1AM': 'السنة الأولى متوسط',
+  '2AM': 'السنة الثانية متوسط',
+  '3AM': 'السنة الثالثة متوسط',
+  '4AM': 'السنة الرابعة متوسط',
+  '1AS': 'السنة الأولى ثانوي',
+  '2AS': 'السنة الثانية ثانوي',
+  '3AS': 'السنة الثالثة ثانوي',
+};
+
+export const SCIENTIFIC_NEUTRALITY_AR =
+  'ملاحظة علمية: التحقق الرمزي ومراجعة المحتوى يضمنان السلامة الرياضية والبيداغوجية للمنهاج، ولا يُعدّان بديلاً عن التحقق السيكومتري الميداني.';
+
+export function formatTrackLabelAr(trackMeta: DiagnosticTrackMeta | null | undefined, fallbackTrack = ''): string {
+  if (!trackMeta) return fallbackTrack;
+  if (trackMeta.fullLabelAr && !/جذع\s+موح/.test(trackMeta.fullLabelAr)) {
+    return trackMeta.fullLabelAr;
+  }
+  const gradeAr = GRADE_FULL_AR[trackMeta.grade] || trackMeta.grade;
+  const cleanStream =
+    trackMeta.stream === 'ALL' || !trackMeta.streamAr || /جذع\s+موح/.test(trackMeta.streamAr)
+      ? ''
+      : trackMeta.streamAr.trim();
+  return cleanStream ? `${trackMeta.track} — ${gradeAr} · ${cleanStream}` : `${trackMeta.track} — ${gradeAr}`;
 }
 
 interface DiagnosticHintItem {
@@ -85,15 +237,40 @@ interface Phase2DiscriminatingProbe {
   commonTrapAr: string;
   errorCategory: string;
   misconceptionId: string | null;
+  slipCandidateRoute?: {
+    outcomeIfCorrect: string;
+    durationMin: number;
+    hintsAllowed: number;
+    isolatedVariableAr: string;
+    ifCorrectAr: string;
+    ifWrongMisconceptionAr: string;
+    ifWrongPrereqAr: string;
+    targetPrereqSkillIds: string[];
+  };
 }
 
 interface Phase3RemediationAndTransfer {
   activityId: string;
   assistedNeqMastery: boolean;
   hints: DiagnosticHintItem[];
+  workedExample?: {
+    titleAr: string;
+    promptAr: string;
+    stepsAr: string[];
+    finalAnswerAr: string;
+    onpsReferenceAr?: string;
+  };
   independentTransferTask: {
     hintsAllowed: number;
     promptAr: string;
+  };
+  delayedRetentionCheck?: {
+    delayDaysMin: number;
+    delayDaysMax: number;
+    hintsAllowed: number;
+    assistedNeqMastery: boolean;
+    promptAr: string;
+    criterionAr: string;
   };
 }
 
@@ -110,6 +287,7 @@ interface DiagnosticMasterSkill {
   skillType: string;
   skillNameAr: string;
   descriptionAr: string;
+  onpsReferenceAr?: string;
   topoDepth: number;
   estimatedMinutes: number;
   primaryDiagnosticSource: string;
@@ -118,6 +296,7 @@ interface DiagnosticMasterSkill {
   dependentSkillIds: string[];
   backtrackRule: string;
   qaGate: string;
+  qaReview?: TeacherQAReviewMeta;
   phase1InitialDiagnostic: Phase1InitialDiagnostic;
   phase2DiscriminatingProbe: Phase2DiscriminatingProbe;
   phase3RemediationAndTransfer: Phase3RemediationAndTransfer;
@@ -156,6 +335,7 @@ interface RealExamDiagnosticStep {
   sympyVerified: boolean;
   assistedNeqMastery: boolean;
   qaGate: string;
+  qaReview?: TeacherQAReviewMeta;
 }
 
 interface DagBacktrackRoute {
@@ -214,6 +394,11 @@ interface DiagnosticIndex {
   backtracksByTargetSkill: Map<string, DagBacktrackRoute[]>;
   misconceptionById: Map<string, MisconceptionRecord>;
   misconceptionsBySkillId: Map<string, MisconceptionRecord[]>;
+  validSkillIds: Set<string>;
+  validStepIds: Set<string>;
+  validMisconceptionIds: Set<string>;
+  stepPreflightOk: Map<string, boolean>;
+  skillPreflightOk: Map<string, boolean>;
 }
 
 interface InternalOutcome {
@@ -255,6 +440,8 @@ interface ServerDiagnosticSession {
   termLabelAr: string;
   selectedUnit: number | null;
   preferExamBacked: boolean;
+  includeUnpublished?: boolean;
+  publicationGate?: PublicationGateMeta;
   queueSkillIds: string[];
   initialStepOffsetBySkill: Record<string, number>;
   currentIndex: number;
@@ -267,14 +454,56 @@ interface ServerDiagnosticSession {
 
 const STATE_META: Record<
   DiagnosticStateCode,
-  { labelAr: string; shortAr: string; tone: 'green' | 'amber' | 'violet' | 'crimson' | 'neutral' }
+  {
+    labelAr: string;
+    shortAr: string;
+    tone: 'green' | 'amber' | 'violet' | 'crimson' | 'neutral';
+    epistemicCategory: EpistemicCategory;
+    epistemicLabelAr: string;
+  }
 > = {
-  untested: { labelAr: 'لم يُفحص بعد', shortAr: 'لم يُفحص', tone: 'neutral' },
-  demonstrated: { labelAr: 'متقن بمفرده', shortAr: 'متقن', tone: 'green' },
-  assisted_practice: { labelAr: 'أنجزه بتلميح (يحتاج تثبيتاً)', shortAr: 'بتلميح', tone: 'amber' },
-  insufficient_evidence: { labelAr: 'خطأ أول — قيد التحقق', shortAr: 'قيد التحقق', tone: 'violet' },
-  misconception_confirmed: { labelAr: 'خلط في هذا الدرس', shortAr: 'يحتاج مراجعة', tone: 'crimson' },
-  prereq_gap: { labelAr: 'نقص في قاعدة سابقة', shortAr: 'قاعدة سابقة', tone: 'crimson' },
+  untested: {
+    labelAr: 'لم يُفحص بعد',
+    shortAr: 'لم يُفحص',
+    tone: 'neutral',
+    epistemicCategory: 'observed_performance',
+    epistemicLabelAr: 'الأداء المرصود (غير مفحوص بعد)',
+  },
+  demonstrated: {
+    labelAr: 'متقن بمفرده',
+    shortAr: 'متقن',
+    tone: 'green',
+    epistemicCategory: 'estimated_mastery',
+    epistemicLabelAr: 'الإتقان المقدّر (أداء مستقل بدون تلميحات)',
+  },
+  assisted_practice: {
+    labelAr: 'أنجزه بتلميح (≠ إتقان)',
+    shortAr: 'بتلميح',
+    tone: 'amber',
+    epistemicCategory: 'observed_performance',
+    epistemicLabelAr: 'الأداء المرصود بمساعدة (≠ إتقان مستقل)',
+  },
+  insufficient_evidence: {
+    labelAr: 'دليل غير كافٍ — يتطلّب مسباراً',
+    shortAr: 'يتطلّب مسباراً',
+    tone: 'violet',
+    epistemicCategory: 'insufficient_evidence_probe_required',
+    epistemicLabelAr: 'دليل غير كافٍ — يتطلّب مسباراً',
+  },
+  misconception_confirmed: {
+    labelAr: 'فرضية التصوّر الخاطئ المؤيَّدة',
+    shortAr: 'تصوّر خاطئ',
+    tone: 'crimson',
+    epistemicCategory: 'misconception_hypothesis',
+    epistemicLabelAr: 'فرضية التصوّر الخاطئ',
+  },
+  prereq_gap: {
+    labelAr: 'فجوة مشتبه بها في متطلب قبلي',
+    shortAr: 'فجوة قبلية',
+    tone: 'crimson',
+    epistemicCategory: 'suspected_gap',
+    epistemicLabelAr: 'الفجوة المشتبه بها (متطلب قبلي)',
+  },
 };
 
 const HINT_ROLE_LABELS_AR: Record<string, string> = {
@@ -357,6 +586,27 @@ function loadPrivateIndex(): DiagnosticIndex {
     misconceptionsBySkillId.set(m.skillId, list);
   }
 
+  const validSkillIds = new Set(dataset.diagnosticMaster.map((s) => s.skillId));
+  const validStepIds = new Set(dataset.realExamDiagnosticBank.map((b) => b.stepId));
+  const validMisconceptionIds = new Set(
+    (dataset.misconceptionsBank || []).map((m) => m.misconceptionId)
+  );
+
+  const stepPreflightOk = new Map<string, boolean>();
+  for (const st of dataset.realExamDiagnosticBank) {
+    stepPreflightOk.set(
+      st.stepId,
+      validateStepPreflight(st, validSkillIds, validMisconceptionIds).ok
+    );
+  }
+  const skillPreflightOk = new Map<string, boolean>();
+  for (const sk of dataset.diagnosticMaster) {
+    skillPreflightOk.set(
+      sk.skillId,
+      validateSkillPreflight(sk, validSkillIds, validStepIds, validMisconceptionIds).ok
+    );
+  }
+
   cachedIndex = {
     dataset,
     trackById,
@@ -367,8 +617,26 @@ function loadPrivateIndex(): DiagnosticIndex {
     backtracksByTargetSkill,
     misconceptionById,
     misconceptionsBySkillId,
+    validSkillIds,
+    validStepIds,
+    validMisconceptionIds,
+    stepPreflightOk,
+    skillPreflightOk,
   };
   return cachedIndex;
+}
+
+export function invalidateDiagnosticIndexCache(): void {
+  cachedIndex = null;
+}
+
+export function getDiagnosticDatasetPath(): string | null {
+  return resolveDatasetFile();
+}
+
+export function getDatasetPreflightReport(): DatasetPreflightReport {
+  const index = loadPrivateIndex();
+  return runDatasetPreflightAudit(index.dataset);
 }
 
 /**
@@ -376,6 +644,297 @@ function loadPrivateIndex(): DiagnosticIndex {
  */
 export function getEducatorRawDiagnosticDataset(): DiagnosticRunnerDataset {
   return loadPrivateIndex().dataset;
+}
+
+export interface EducatorQAItemSummary {
+  recordType: 'step' | 'skill';
+  recordId: string;
+  exerciseId: string | null;
+  skillId: string;
+  track: string;
+  grade: string;
+  unit: number;
+  titleAr: string;
+  statementAr: string;
+  expectedAnswerAr: string;
+  sourceAr: string;
+  hasFigure: boolean;
+  sympyVerified: boolean;
+  qaGate: string;
+  qaBadgeAr: string;
+  checklist: TeacherQAChecklist;
+  reviewer: string;
+  reviewerNotes: string;
+  rejectReason: string;
+  updatedAt: string | null;
+  preflight: PreflightItemResult;
+}
+
+export function getEducatorQAOverview(filters?: {
+  track?: string;
+  qaGate?: string;
+  recordType?: 'step' | 'skill' | 'all';
+  query?: string;
+  limit?: number;
+  offset?: number;
+}) {
+  const index = loadPrivateIndex();
+  const audit = runDatasetPreflightAudit(index.dataset);
+  const recordTypeFilter = filters?.recordType || 'step';
+  const trackFilter = (filters?.track || '').trim();
+  const gateFilter = (filters?.qaGate || '').trim().toLowerCase();
+  const q = (filters?.query || '').trim().toLowerCase();
+
+  const items: EducatorQAItemSummary[] = [];
+
+  if (recordTypeFilter === 'step' || recordTypeFilter === 'all') {
+    for (const st of index.dataset.realExamDiagnosticBank) {
+      const checklist: TeacherQAChecklist = st.qaReview?.checklist ?? {
+        math_ok: isPublishedQAGate(st.qaGate) && Boolean(st.sympyVerified),
+        mapping_ok: isPublishedQAGate(st.qaGate),
+        rubric_ok: isPublishedQAGate(st.qaGate),
+        language_ok: isPublishedQAGate(st.qaGate),
+      };
+      items.push({
+        recordType: 'step',
+        recordId: st.stepId,
+        exerciseId: st.exerciseId,
+        skillId: st.skillId,
+        track: st.track,
+        grade: st.grade,
+        unit: st.unit,
+        titleAr: st.titleAr,
+        statementAr: st.statementAr,
+        expectedAnswerAr: st.expectedAnswerAr,
+        sourceAr: st.sourceAr,
+        hasFigure: Boolean(st.hasFigure),
+        sympyVerified: Boolean(st.sympyVerified),
+        qaGate: st.qaGate || 'draft',
+        qaBadgeAr: getQAGateBadgeAr(st.qaGate),
+        checklist,
+        reviewer: st.qaReview?.reviewer || '',
+        reviewerNotes: st.qaReview?.reviewerNotes || '',
+        rejectReason: st.qaReview?.rejectReason || '',
+        updatedAt: st.qaReview?.updatedAt || null,
+        preflight: audit.stepResults[st.stepId] ?? {
+          recordId: st.stepId,
+          recordType: 'step',
+          ok: true,
+          blockers: [],
+          warnings: [],
+        },
+      });
+    }
+  }
+
+  if (recordTypeFilter === 'skill' || recordTypeFilter === 'all') {
+    for (const sk of index.dataset.diagnosticMaster) {
+      const checklist: TeacherQAChecklist = sk.qaReview?.checklist ?? {
+        math_ok: isPublishedQAGate(sk.qaGate) && Boolean(sk.phase1InitialDiagnostic.sympyVerified),
+        mapping_ok: isPublishedQAGate(sk.qaGate),
+        rubric_ok: isPublishedQAGate(sk.qaGate),
+        language_ok: isPublishedQAGate(sk.qaGate),
+      };
+      items.push({
+        recordType: 'skill',
+        recordId: sk.skillId,
+        exerciseId: sk.phase1InitialDiagnostic.exerciseId,
+        skillId: sk.skillId,
+        track: sk.track,
+        grade: sk.grade,
+        unit: sk.unit,
+        titleAr: sk.skillNameAr,
+        statementAr: sk.phase1InitialDiagnostic.statementAr,
+        expectedAnswerAr: sk.phase1InitialDiagnostic.expectedAnswerAr,
+        sourceAr: sk.phase1InitialDiagnostic.sourceLabelAr,
+        hasFigure: false,
+        sympyVerified: Boolean(sk.phase1InitialDiagnostic.sympyVerified),
+        qaGate: sk.qaGate || 'draft',
+        qaBadgeAr: getQAGateBadgeAr(sk.qaGate),
+        checklist,
+        reviewer: sk.qaReview?.reviewer || '',
+        reviewerNotes: sk.qaReview?.reviewerNotes || '',
+        rejectReason: sk.qaReview?.rejectReason || '',
+        updatedAt: sk.qaReview?.updatedAt || null,
+        preflight: audit.skillResults[sk.skillId] ?? {
+          recordId: sk.skillId,
+          recordType: 'skill',
+          ok: true,
+          blockers: [],
+          warnings: [],
+        },
+      });
+    }
+  }
+
+  // Gate summary across all records in the selected recordType
+  const counts = {
+    total: items.length,
+    published: 0,
+    approved: 0,
+    draft: 0,
+    rejected: 0,
+    retired: 0,
+    other: 0,
+    preflightFailing: 0,
+  };
+  for (const it of items) {
+    const g = it.qaGate.toLowerCase();
+    if (g === 'published') counts.published += 1;
+    else if (g === 'approved') counts.approved += 1;
+    else if (g === 'draft') counts.draft += 1;
+    else if (g === 'rejected') counts.rejected += 1;
+    else if (g === 'retired') counts.retired += 1;
+    else counts.other += 1;
+    if (!it.preflight.ok) counts.preflightFailing += 1;
+  }
+
+  const filtered = items.filter((it) => {
+    if (trackFilter && trackFilter !== 'ALL' && it.track !== trackFilter) return false;
+    if (gateFilter && gateFilter !== 'all') {
+      if (gateFilter === 'published_or_approved') {
+        if (!isPublishedQAGate(it.qaGate)) return false;
+      } else if (it.qaGate.toLowerCase() !== gateFilter) {
+        return false;
+      }
+    }
+    if (q) {
+      const hay = `${it.recordId} ${it.exerciseId || ''} ${it.skillId} ${it.titleAr} ${it.statementAr} ${it.reviewerNotes} ${it.rejectReason}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  const offset = Math.max(0, Number(filters?.offset ?? 0) || 0);
+  const limit = Math.min(200, Math.max(1, Number(filters?.limit ?? 60) || 60));
+
+  return {
+    counts,
+    preflightSummary: {
+      checkedAt: audit.checkedAt,
+      totalSteps: audit.totalSteps,
+      passingSteps: audit.passingSteps,
+      failingSteps: audit.failingSteps,
+      totalSkills: audit.totalSkills,
+      passingSkills: audit.passingSkills,
+      failingSkills: audit.failingSkills,
+      blockerCount: audit.blockerCount,
+      byCode: audit.byCode,
+    },
+    tracks: index.dataset.tracks.map((t) => ({
+      track: t.track,
+      grade: t.grade,
+      cycleAr: t.cycleAr,
+      streamAr: t.streamAr,
+    })),
+    totalFiltered: filtered.length,
+    offset,
+    limit,
+    items: filtered.slice(offset, offset + limit),
+  };
+}
+
+export interface UpdateDiagnosticQAInput {
+  recordType: 'step' | 'skill';
+  recordId: string;
+  qaGate: PublicationGateStatus;
+  checklist: TeacherQAChecklist;
+  reviewer?: string;
+  reviewerNotes?: string;
+  rejectReason?: string;
+}
+
+export function updateDiagnosticItemQA(input: UpdateDiagnosticQAInput): {
+  ok: true;
+  recordType: 'step' | 'skill';
+  recordId: string;
+  qaGate: PublicationGateStatus;
+  qaBadgeAr: string;
+  qaReview: TeacherQAReviewMeta;
+} {
+  if (!VALID_QA_GATE_STATUSES.has(input.qaGate)) {
+    throw new Error(`حالة بوابة النشر غير صالحة: ${input.qaGate}`);
+  }
+  const datasetPath = resolveDatasetFile();
+  if (!datasetPath) {
+    throw new Error('ملف المصدر الموحد diagnostic_runner.json غير متاح للكتابة.');
+  }
+
+  const dataset = JSON.parse(fs.readFileSync(datasetPath, 'utf8')) as DiagnosticRunnerDataset;
+  const validSkillIds = new Set(dataset.diagnosticMaster.map((s) => s.skillId));
+  const validStepIds = new Set(dataset.realExamDiagnosticBank.map((b) => b.stepId));
+  const validMisconceptionIds = new Set(
+    (dataset.misconceptionsBank || []).map((m) => m.misconceptionId)
+  );
+
+  const sanitizedChecklist: TeacherQAChecklist = {
+    math_ok: Boolean(input.checklist?.math_ok),
+    mapping_ok: Boolean(input.checklist?.mapping_ok),
+    rubric_ok: Boolean(input.checklist?.rubric_ok),
+    language_ok: Boolean(input.checklist?.language_ok),
+  };
+
+  const reviewMeta: TeacherQAReviewMeta = {
+    checklist: sanitizedChecklist,
+    reviewer: String(input.reviewer || '').trim().slice(0, 100),
+    reviewerNotes: String(input.reviewerNotes || '').trim().slice(0, 800),
+    rejectReason:
+      input.qaGate === 'rejected'
+        ? String(input.rejectReason || '').trim().slice(0, 200)
+        : '',
+    updatedAt: new Date().toISOString(),
+  };
+
+  if (input.recordType === 'step') {
+    const step = dataset.realExamDiagnosticBank.find((s) => s.stepId === input.recordId);
+    if (!step) {
+      throw new Error(`البند غير موجود في بنك الامتحانات: ${input.recordId}`);
+    }
+    if (isPublishedQAGate(input.qaGate)) {
+      const preflight = validateStepPreflight(step, validSkillIds, validMisconceptionIds);
+      if (!preflight.ok) {
+        const reasons = preflight.blockers.map((b) => b.messageAr).join(' | ');
+        throw new Error(`تعذّر النشر لفشل فحص ما قبل النشر (Pre-flight): ${reasons}`);
+      }
+    }
+    step.qaGate = input.qaGate;
+    step.qaReview = reviewMeta;
+  } else {
+    const skill = dataset.diagnosticMaster.find((s) => s.skillId === input.recordId);
+    if (!skill) {
+      throw new Error(`المهارة غير موجودة في الجدول المرجعي: ${input.recordId}`);
+    }
+    if (isPublishedQAGate(input.qaGate)) {
+      const preflight = validateSkillPreflight(
+        skill,
+        validSkillIds,
+        validStepIds,
+        validMisconceptionIds
+      );
+      if (!preflight.ok) {
+        const reasons = preflight.blockers.map((b) => b.messageAr).join(' | ');
+        throw new Error(`تعذّر النشر لفشل فحص ما قبل النشر (Pre-flight): ${reasons}`);
+      }
+    }
+    skill.qaGate = input.qaGate;
+    skill.qaReview = reviewMeta;
+  }
+
+  // Atomic write preserving 100% of statements, formulas, IDs, prereqs, hints, and probes
+  const tmpPath = `${datasetPath}.${process.pid}.${Date.now()}.tmp`;
+  fs.writeFileSync(tmpPath, JSON.stringify(dataset, null, 2), 'utf8');
+  fs.renameSync(tmpPath, datasetPath);
+
+  invalidateDiagnosticIndexCache();
+
+  return {
+    ok: true,
+    recordType: input.recordType,
+    recordId: input.recordId,
+    qaGate: input.qaGate,
+    qaBadgeAr: getQAGateBadgeAr(input.qaGate),
+    qaReview: reviewMeta,
+  };
 }
 
 // ============================================================================
@@ -631,12 +1190,21 @@ function pickWeightedDistinct<T>(
 
 function getLinkedStepsForSkill(
   index: DiagnosticIndex,
-  skill: DiagnosticMasterSkill
+  skill: DiagnosticMasterSkill,
+  includeUnpublished = false
 ): RealExamDiagnosticStep[] {
   const fromIds = skill.linkedExamStepIds
     .map((id) => index.examStepById.get(id))
     .filter((s): s is RealExamDiagnosticStep => Boolean(s));
-  return fromIds.length > 0 ? fromIds : (index.examStepsBySkillId.get(skill.skillId) ?? []);
+  const rawSteps = fromIds.length > 0 ? fromIds : (index.examStepsBySkillId.get(skill.skillId) ?? []);
+  if (includeUnpublished) {
+    // Educator preview mode can inspect draft & rejected items, excluding only retired items
+    return rawSteps.filter((st) => String(st.qaGate || 'draft').toLowerCase() !== 'retired');
+  }
+  // Strict Student Publication Gate + Pre-Flight invariant
+  return rawSteps.filter(
+    (st) => isPublishedQAGate(st.qaGate) && index.stepPreflightOk.get(st.stepId) !== false
+  );
 }
 
 function pickAntiCollisionStepOffset(
@@ -711,27 +1279,109 @@ export function sanitizeStudentPrompt(raw: string): string {
   return out.replace(/\s{2,}/g, ' ').replace(/\s+([.,؛،؟!:])/g, '$1').trim();
 }
 
-function getConcreteSkillsForTrack(index: DiagnosticIndex, trackId: string): DiagnosticMasterSkill[] {
+function computePublicationGateMeta(
+  index: DiagnosticIndex,
+  trackId: string,
+  includeUnpublished = false
+): PublicationGateMeta {
+  const ownSkills = index.skillsByTrack.get(trackId) ?? [];
+  const blockedByState = { draft: 0, rejected: 0, retired: 0, other: 0 };
+  let publishedCount = 0;
+
+  for (const sk of ownSkills) {
+    const rawSteps = (sk.linkedExamStepIds.length > 0
+      ? sk.linkedExamStepIds
+          .map((id) => index.examStepById.get(id))
+          .filter((s): s is RealExamDiagnosticStep => Boolean(s))
+      : (index.examStepsBySkillId.get(sk.skillId) ?? []));
+
+    const hasPublishedStep = rawSteps.some(
+      (st) => isPublishedQAGate(st.qaGate) && index.stepPreflightOk.get(st.stepId) !== false
+    );
+    const skillApproved =
+      isPublishedQAGate(sk.qaGate) &&
+      index.skillPreflightOk.get(sk.skillId) !== false &&
+      (rawSteps.length === 0 ? isConcreteSolvableItem(sk, rawSteps) : hasPublishedStep);
+
+    if (skillApproved) {
+      publishedCount += 1;
+    } else {
+      const effectiveGate = (
+        !isPublishedQAGate(sk.qaGate)
+          ? sk.qaGate
+          : rawSteps[0]?.qaGate || sk.qaGate || 'draft'
+      )
+        .trim()
+        .toLowerCase();
+      if (effectiveGate === 'draft') blockedByState.draft += 1;
+      else if (effectiveGate === 'rejected') blockedByState.rejected += 1;
+      else if (effectiveGate === 'retired') blockedByState.retired += 1;
+      else blockedByState.other += 1;
+    }
+  }
+
+  const blockedCount = Math.max(0, ownSkills.length - publishedCount);
+  let noticeAr: string | null = null;
+  if (includeUnpublished && blockedCount > 0) {
+    noticeAr = `معاينة الأستاذ مفعّلة: تشمل ${blockedCount} بنداً غير منشور (مسودة: ${blockedByState.draft} · مرفوض: ${blockedByState.rejected}).`;
+  } else if (!includeUnpublished && blockedCount > 0) {
+    noticeAr = `تم تفعيل بوابة النشر: ${publishedCount} بنداً معتمداً معروضاً للتلميذ وحُجب ${blockedCount} بنداً غير معتمد تلقائياً.`;
+  }
+
+  return {
+    previewMode: includeUnpublished ? 'educator_preview' : 'student_published_only',
+    totalInScope: ownSkills.length,
+    publishedCount,
+    blockedCount,
+    blockedByState,
+    noticeAr,
+  };
+}
+
+function getConcreteSkillsForTrack(
+  index: DiagnosticIndex,
+  trackId: string,
+  includeUnpublished = false
+): DiagnosticMasterSkill[] {
+  const isEligible = (sk: DiagnosticMasterSkill): boolean => {
+    const linked = getLinkedStepsForSkill(index, sk, includeUnpublished);
+    if (includeUnpublished) {
+      return String(sk.qaGate || 'draft').toLowerCase() !== 'retired';
+    }
+    if (!isPublishedQAGate(sk.qaGate)) return false;
+    if (index.skillPreflightOk.get(sk.skillId) === false) return false;
+    // If the skill is exam-backed, it MUST have at least one published, preflight-passing exam step
+    const allRawSteps =
+      sk.linkedExamStepIds.length > 0
+        ? sk.linkedExamStepIds
+            .map((id) => index.examStepById.get(id))
+            .filter((s): s is RealExamDiagnosticStep => Boolean(s))
+        : (index.examStepsBySkillId.get(sk.skillId) ?? []);
+    if (allRawSteps.length > 0) {
+      return linked.length > 0;
+    }
+    return isConcreteSolvableItem(sk, linked);
+  };
+
   const own = index.skillsByTrack.get(trackId) ?? [];
-  const ownConcrete = own.filter((sk) =>
-    isConcreteSolvableItem(sk, getLinkedStepsForSkill(index, sk))
-  );
+  const ownConcrete = own.filter(isEligible);
   if (ownConcrete.length > 0) return ownConcrete;
 
-  const fallbackTrack = CONCRETE_SIBLING_TRACK_FALLBACK[trackId];
-  if (fallbackTrack) {
-    const sibling = index.skillsByTrack.get(fallbackTrack) ?? [];
-    const siblingConcrete = sibling.filter((sk) =>
-      isConcreteSolvableItem(sk, getLinkedStepsForSkill(index, sk))
-    );
-    if (siblingConcrete.length > 0) return siblingConcrete;
+  // Only tracks explicitly configured as sibling fallbacks (e.g. 1AS-L -> 1AS-ST) borrow published sibling items
+  if (!includeUnpublished) {
+    const fallbackTrack = CONCRETE_SIBLING_TRACK_FALLBACK[trackId];
+    if (fallbackTrack) {
+      const sibling = index.skillsByTrack.get(fallbackTrack) ?? [];
+      const siblingConcrete = sibling.filter(isEligible);
+      if (siblingConcrete.length > 0) return siblingConcrete;
+    }
   }
   return ownConcrete;
 }
 
 /**
  * Public-safe catalog metadata for the Student Diagnostic Setup screen.
- * Contains ONLY level/track names, unit numbers, and current academic period.
+ * Contains ONLY level/track names, unit numbers, publication gate counts, and current academic period.
  */
 export function getPublicDiagnosticCatalog() {
   const index = loadPrivateIndex();
@@ -740,12 +1390,16 @@ export function getPublicDiagnosticCatalog() {
   return {
     currentPeriod,
     tracks: index.dataset.tracks.map((t) => {
-      const concreteSkills = getConcreteSkillsForTrack(index, t.track);
-      const effectivePool = concreteSkills.length > 0 ? concreteSkills : index.skillsByTrack.get(t.track) ?? [];
+      const gateMeta = computePublicationGateMeta(index, t.track, false);
+      const concreteSkills = getConcreteSkillsForTrack(index, t.track, false);
+      const effectivePool = concreteSkills;
       const effectiveUnits = Array.from(new Set(effectivePool.map((s) => s.unit))).sort((a, b) => a - b);
       const termUnits = getUnitsForTerm(t.track, effectiveUnits.length ? effectiveUnits : t.units, currentPeriod.term);
       const termSkillCount = effectivePool.filter((s) => termUnits.includes(s.unit)).length;
-      const effectiveTermCount = Math.min(7, Math.max(termSkillCount, Math.min(4, effectivePool.length)));
+      const effectiveTermCount =
+        effectivePool.length === 0
+          ? 0
+          : Math.min(7, Math.max(termSkillCount, Math.min(4, effectivePool.length)));
       return {
         track: t.track,
         grade: t.grade,
@@ -758,6 +1412,7 @@ export function getPublicDiagnosticCatalog() {
         quickCount: Math.min(8, effectivePool.length),
         fullCount: effectivePool.length,
         concreteCount: concreteSkills.length,
+        publicationGate: gateMeta,
       };
     }),
   };
@@ -770,19 +1425,20 @@ function buildDiversePrivateQueue(
   resolvedTerm: AcademicTermCode,
   selectedUnit: number | null,
   preferExamBacked: boolean,
-  includeKbDrafts = false
+  includeUnpublished = false
 ): {
   queue: DiagnosticMasterSkill[];
   initialStepOffsetBySkill: Record<string, number>;
+  publicationGate: PublicationGateMeta;
 } {
-  const rawTrackSkills = index.skillsByTrack.get(trackId) ?? [];
-  const all = includeKbDrafts
-    ? rawTrackSkills
-    : getConcreteSkillsForTrack(index, trackId);
-  if (all.length === 0) return { queue: [], initialStepOffsetBySkill: {} };
+  const publicationGate = computePublicationGateMeta(index, trackId, includeUnpublished);
+  const all = getConcreteSkillsForTrack(index, trackId, includeUnpublished);
+  if (all.length === 0) {
+    return { queue: [], initialStepOffsetBySkill: {}, publicationGate };
+  }
 
   const allUnits = Array.from(new Set(all.map((s) => s.unit))).sort((a, b) => a - b);
-  const bucketKey = `${trackId}::${scope === 'unit' ? `U${selectedUnit}` : resolvedTerm}${includeKbDrafts ? '::edu' : ''}`;
+  const bucketKey = `${trackId}::${scope === 'unit' ? `U${selectedUnit}` : resolvedTerm}${includeUnpublished ? '::edu' : ''}`;
   const { skillExposure, stepExposure, lastFirstSkillId } = getRecentExposureMaps(bucketKey);
 
   // Determine eligible skill pool
@@ -793,7 +1449,6 @@ function buildDiversePrivateQueue(
   } else if (scope === 'term' && resolvedTerm !== 'all') {
     const termUnits = getUnitsForTerm(trackId, allUnits, resolvedTerm);
     eligible = all.filter((s) => termUnits.includes(s.unit));
-    // Ensure small tracks (e.g. 4 total skills) still get at least 3–4 skills
     if (eligible.length < Math.min(4, all.length)) {
       const remaining = all.filter((s) => !eligible.some((e) => e.skillId === s.skillId));
       eligible = [...eligible, ...remaining.slice(0, Math.min(4, all.length) - eligible.length)];
@@ -805,10 +1460,8 @@ function buildDiversePrivateQueue(
   let selectedSkills: DiagnosticMasterSkill[];
 
   if (scope === 'full' || scope === 'unit') {
-    // Full year or single unit: include all skills in scope, but randomize ordering gently per user
     selectedSkills = [...eligible];
   } else {
-    // Stratified anti-collision sampling across units for 'term' and 'quick' modes
     const targetCount = Math.min(scope === 'term' ? 7 : 8, eligible.length);
     const byUnit = new Map<number, DiagnosticMasterSkill[]>();
     for (const sk of eligible) {
@@ -832,7 +1485,6 @@ function buildDiversePrivateQueue(
         const chosen = pickWeightedDistinct(remainingInUnit, (sk) => {
           const exp = skillExposure.get(sk.skillId) ?? 0;
           const examPenalty = preferExamBacked && sk.examStepCount === 0 ? 1.6 : 0;
-          // Slight bonus for skills that have multiple real exam steps (more per-user variety!)
           const varietyBonus = sk.examStepCount >= 3 ? -0.4 : 0;
           return exp * 2.0 + examPenalty + varietyBonus;
         });
@@ -850,52 +1502,104 @@ function buildDiversePrivateQueue(
     selectedSkills = picked;
   }
 
-  // Order questions in two gentle difficulty bands (foundational first, then integrative),
-  // cryptographically shuffled inside each band so two students never share the same sequence!
   const sortedByDepth = [...selectedSkills].sort(
     (a, b) => a.topoDepth - b.topoDepth || a.unit - b.unit || a.order - b.order
   );
   const splitIdx = Math.ceil(sortedByDepth.length / 2);
   const firstBand = cryptoShuffle(sortedByDepth.slice(0, splitIdx));
   const secondBand = cryptoShuffle(sortedByDepth.slice(splitIdx));
-  let finalQueue = [...firstBand, ...secondBand];
+  const candidateQueue = [...firstBand, ...secondBand];
 
-  // Guarantee Question #1 is different from the immediately preceding student when possible
-  if (finalQueue.length > 1 && lastFirstSkillId && finalQueue[0].skillId === lastFirstSkillId) {
-    const swapCandidates = finalQueue
+  if (candidateQueue.length > 1 && lastFirstSkillId && candidateQueue[0].skillId === lastFirstSkillId) {
+    const swapCandidates = candidateQueue
       .map((sk, i) => ({ sk, i }))
       .filter((x) => x.i > 0 && x.sk.skillId !== lastFirstSkillId);
     if (swapCandidates.length > 0) {
       const pick = swapCandidates[crypto.randomInt(0, Math.min(3, swapCandidates.length))];
-      const tmp = finalQueue[0];
-      finalQueue[0] = finalQueue[pick.i];
-      finalQueue[pick.i] = tmp;
+      const tmp = candidateQueue[0];
+      candidateQueue[0] = candidateQueue[pick.i];
+      candidateQueue[pick.i] = tmp;
     }
   }
 
-  // Pre-assign a distinct exam exercise offset for every skill in this session
+  // Pre-assign a distinct exam exercise offset for every skill while guaranteeing
+  // ZERO duplicate exerciseId AND ZERO duplicate normalized statementAr in one sheet/session!
   const initialStepOffsetBySkill: Record<string, number> = {};
   const assignedStepIds: string[] = [];
   const localStepExposure = new Map(stepExposure);
+  const usedExerciseIds = new Set<string>();
+  const usedStatements = new Set<string>();
+  const dedupedQueue: DiagnosticMasterSkill[] = [];
+  const usedSkillIds = new Set<string>();
 
-  for (const sk of finalQueue) {
-    const linkedSteps = getLinkedStepsForSkill(index, sk);
-    const offset = pickAntiCollisionStepOffset(linkedSteps, resolvedTerm, localStepExposure);
-    initialStepOffsetBySkill[sk.skillId] = offset;
-    const chosenStep = linkedSteps[offset];
-    if (chosenStep) {
-      assignedStepIds.push(chosenStep.stepId);
-      localStepExposure.set(chosenStep.stepId, (localStepExposure.get(chosenStep.stepId) ?? 0) + 10);
+  const tryAssignSkill = (sk: DiagnosticMasterSkill): boolean => {
+    if (usedSkillIds.has(sk.skillId)) return false;
+    const linkedSteps = getLinkedStepsForSkill(index, sk, includeUnpublished);
+    if (linkedSteps.length > 0) {
+      // Filter out any step whose exerciseId or normalized statementAr already appeared in this sheet
+      const nonCollidingIndices: number[] = [];
+      linkedSteps.forEach((st, idx) => {
+        const norm = normalizeStatementAr(st.statementAr);
+        if (st.exerciseId && usedExerciseIds.has(st.exerciseId)) return;
+        if (norm && usedStatements.has(norm)) return;
+        nonCollidingIndices.push(idx);
+      });
+      if (nonCollidingIndices.length === 0) return false;
+
+      const subSteps = nonCollidingIndices.map((idx) => linkedSteps[idx]);
+      const localOffset = pickAntiCollisionStepOffset(subSteps, resolvedTerm, localStepExposure);
+      const realOffset = nonCollidingIndices[localOffset] ?? nonCollidingIndices[0];
+      const chosenStep = linkedSteps[realOffset];
+
+      initialStepOffsetBySkill[sk.skillId] = realOffset;
+      usedSkillIds.add(sk.skillId);
+      dedupedQueue.push(sk);
+      if (chosenStep) {
+        assignedStepIds.push(chosenStep.stepId);
+        if (chosenStep.exerciseId) usedExerciseIds.add(chosenStep.exerciseId);
+        const norm = normalizeStatementAr(chosenStep.statementAr);
+        if (norm) usedStatements.add(norm);
+        localStepExposure.set(chosenStep.stepId, (localStepExposure.get(chosenStep.stepId) ?? 0) + 10);
+      }
+      return true;
+    }
+
+    // Skill without linked exam steps (e.g., Educator preview of KB draft)
+    const exId = sk.phase1InitialDiagnostic.exerciseId;
+    const norm = normalizeStatementAr(sk.phase1InitialDiagnostic.statementAr);
+    if (exId && usedExerciseIds.has(exId)) return false;
+    if (norm && usedStatements.has(norm)) return false;
+
+    initialStepOffsetBySkill[sk.skillId] = 0;
+    usedSkillIds.add(sk.skillId);
+    dedupedQueue.push(sk);
+    if (exId) usedExerciseIds.add(exId);
+    if (norm) usedStatements.add(norm);
+    return true;
+  };
+
+  for (const sk of candidateQueue) {
+    tryAssignSkill(sk);
+  }
+
+  // If any candidate collided on exerciseId, try backfilling from remaining eligible skills
+  if (dedupedQueue.length < candidateQueue.length) {
+    const remainingEligible = cryptoShuffle(
+      eligible.filter((sk) => !usedSkillIds.has(sk.skillId))
+    );
+    for (const sk of remainingEligible) {
+      if (dedupedQueue.length >= candidateQueue.length) break;
+      tryAssignSkill(sk);
     }
   }
 
   recordRecentAssignment(
     bucketKey,
-    finalQueue.map((s) => s.skillId),
+    dedupedQueue.map((s) => s.skillId),
     assignedStepIds
   );
 
-  return { queue: finalQueue, initialStepOffsetBySkill };
+  return { queue: dedupedQueue, initialStepOffsetBySkill, publicationGate };
 }
 
 function normalizeMathResponse(raw: string): string {
@@ -1012,13 +1716,14 @@ function getActiveItemContext(index: DiagnosticIndex, session: ServerDiagnosticS
   const skill = index.skillById.get(skillId);
   if (!skill) return null;
 
-  const linkedSteps = getLinkedStepsForSkill(index, skill);
+  const linkedSteps = getLinkedStepsForSkill(index, skill, session.includeUnpublished === true);
   const activeStep =
     linkedSteps.length > 0 ? linkedSteps[session.runtime.altStepOffset % linkedSteps.length] : null;
 
   const prompt = activeStep
     ? {
         stepId: activeStep.stepId,
+        qaGate: resolveEffectiveQAGate(skill.qaGate, activeStep.qaGate),
         sourceLabelAr: activeStep.sourceAr,
         points: activeStep.points,
         titleAr: activeStep.titleAr,
@@ -1045,6 +1750,7 @@ function getActiveItemContext(index: DiagnosticIndex, session: ServerDiagnosticS
       }
     : {
         stepId: null,
+        qaGate: skill.qaGate || 'draft',
         sourceLabelAr: skill.phase1InitialDiagnostic.sourceLabelAr,
         points: skill.phase1InitialDiagnostic.points,
         titleAr: skill.phase1InitialDiagnostic.titleAr || skill.skillNameAr,
@@ -1127,10 +1833,55 @@ function recordOutcome(
   };
 }
 
+function buildRemediationLoopPlan(
+  skill: DiagnosticMasterSkill,
+  activeStep: RealExamDiagnosticStep | null
+): RemediationLoopPlan {
+  const hints =
+    activeStep && activeStep.hints && activeStep.hints.length > 0
+      ? activeStep.hints
+      : skill.phase3RemediationAndTransfer.hints;
+  const structuredWorked = skill.phase3RemediationAndTransfer.workedExample;
+  const parallelHint = hints.find((h) => h.role === 'parallel_model')?.textAr;
+  const clue = activeStep?.triggerClueAr || skill.phase1InitialDiagnostic.triggerClueAr;
+  const workedExampleAr =
+    structuredWorked?.promptAr
+      ? `${structuredWorked.titleAr}: ${structuredWorked.promptAr}${structuredWorked.onpsReferenceAr ? ` (${structuredWorked.onpsReferenceAr})` : ''}`
+      : parallelHint && clue
+        ? `${clue} — ${parallelHint}`
+        : parallelHint || clue || `مثال محلول موجه حول: ${skill.skillNameAr}.`;
+
+  const guidedPracticeHints = hints.slice(0, 4).map((h, i) => {
+    const label = HINT_ROLE_LABELS_AR[h.role] || `تلميح ${i + 1}`;
+    return `${label}: ${h.textAr}`;
+  });
+
+  const independentTransferTaskAr = sanitizeStudentPrompt(
+    activeStep?.transferVariantAr ||
+      skill.phase3RemediationAndTransfer.independentTransferTask.promptAr
+  );
+
+  const delayedRetentionCheckAr =
+    skill.phase3RemediationAndTransfer.delayedRetentionCheck?.promptAr ||
+    `فحص احتفاظ مؤجّل (بعد 5–7 أيام، 0 تلميحات): إعادة تطبيق مهمة مكافئة في «${skill.skillNameAr}» للتأكد من ثبات الإتقان المستقل.`;
+
+  const onpsReferenceAr =
+    structuredWorked?.onpsReferenceAr || skill.onpsReferenceAr || undefined;
+
+  return {
+    workedExampleAr,
+    guidedPracticeHints,
+    independentTransferTaskAr,
+    delayedRetentionCheckAr,
+    ...(onpsReferenceAr ? { onpsReferenceAr } : {}),
+  };
+}
+
 function buildSanitizedReport(index: DiagnosticIndex, session: ServerDiagnosticSession) {
   let demonstrated = 0;
   let assisted = 0;
   let misconception = 0;
+  let insufficientEvidence = 0;
   let prereqGap = 0;
   let tested = 0;
 
@@ -1140,8 +1891,8 @@ function buildSanitizedReport(index: DiagnosticIndex, session: ServerDiagnosticS
     tested += 1;
     if (out.state === 'demonstrated') demonstrated += 1;
     else if (out.state === 'assisted_practice') assisted += 1;
-    else if (out.state === 'misconception_confirmed' || out.state === 'insufficient_evidence')
-      misconception += 1;
+    else if (out.state === 'misconception_confirmed') misconception += 1;
+    else if (out.state === 'insufficient_evidence') insufficientEvidence += 1;
     else if (out.state === 'prereq_gap') prereqGap += 1;
   }
 
@@ -1156,9 +1907,12 @@ function buildSanitizedReport(index: DiagnosticIndex, session: ServerDiagnosticS
     statusCode: DiagnosticStateCode;
     statusLabelAr: string;
     statusTone: string;
+    epistemicCategory: EpistemicCategory;
+    epistemicLabelAr: string;
     noteAr: string;
     prereqNeededAr: string | null;
     alternativeTipAr: string | null;
+    remediationLoop: RemediationLoopPlan;
   }> = [];
 
   for (const out of Object.values(session.outcomes)) {
@@ -1166,6 +1920,7 @@ function buildSanitizedReport(index: DiagnosticIndex, session: ServerDiagnosticS
     const skill = index.skillById.get(out.skillId);
     if (!skill) continue;
 
+    const usedStep = out.usedStepId ? index.examStepById.get(out.usedStepId) ?? null : null;
     const misc = out.confirmedMisconceptionId
       ? index.misconceptionById.get(out.confirmedMisconceptionId) ?? null
       : (index.misconceptionsBySkillId.get(skill.skillId)?.[0] ?? null);
@@ -1182,18 +1937,23 @@ function buildSanitizedReport(index: DiagnosticIndex, session: ServerDiagnosticS
       statusCode: out.state,
       statusLabelAr: meta.labelAr,
       statusTone: meta.tone,
+      epistemicCategory: meta.epistemicCategory,
+      epistemicLabelAr: meta.epistemicLabelAr,
       noteAr:
         out.state === 'prereq_gap'
-          ? (out.backtrackRationaleAr || backtrack?.rationaleAr || 'راجع القاعدة السابقة أولاً ثم أعد التطبيق.')
-          : misc?.analysisAndCounterexampleAr ||
-            (out.state === 'assisted_practice'
-              ? 'أنجزت التمرين بمساعدة؛ أعد حله بمفردك غداً لتثبيته.'
-              : 'راجع القاعدة الأساسية وأعد تطبيقاً مشابهاً بمفردك.'),
+          ? (out.backtrackRationaleAr || backtrack?.rationaleAr || 'فجوة مشتبه بها في القاعدة القبلية: راجع المتطلب السابق أولاً ثم أعد التطبيق.')
+          : out.state === 'insufficient_evidence'
+            ? 'دليل غير كافٍ — يتطلّب مسباراً فارقاً (دقيقة واحدة دون تلميحات) قبل تأكيد التصور الخاطئ أو الفجوة.'
+            : misc?.analysisAndCounterexampleAr ||
+              (out.state === 'assisted_practice'
+                ? 'أداء مرصود بمساعدة (≠ إتقان): أعد حل مهمة انتقال مستقلة بدون تلميحات ثم فحص احتفاظ بعد 5–7 أيام.'
+                : 'راجع القاعدة الأساسية وأعد تطبيقاً مشابهاً بمفردك.'),
       prereqNeededAr:
         out.state === 'prereq_gap' && backtrack
           ? `${backtrack.sourcePrereqNameAr} (${backtrack.sourceTrack})`
           : null,
       alternativeTipAr: misc?.alternativeExplanationsAr || null,
+      remediationLoop: buildRemediationLoopPlan(skill, usedStep),
     });
   }
 
@@ -1214,9 +1974,12 @@ function buildSanitizedReport(index: DiagnosticIndex, session: ServerDiagnosticS
     statusCode: item.statusCode,
     statusLabelAr: item.statusLabelAr,
     statusTone: item.statusTone,
+    epistemicCategory: item.epistemicCategory,
+    epistemicLabelAr: item.epistemicLabelAr,
     noteAr: item.noteAr,
     prereqNeededAr: item.prereqNeededAr,
     alternativeTipAr: item.alternativeTipAr,
+    remediationLoop: item.remediationLoop,
   }));
 
   const allItems = session.queueSkillIds.map((sid, idx) => {
@@ -1233,6 +1996,8 @@ function buildSanitizedReport(index: DiagnosticIndex, session: ServerDiagnosticS
       statusLabelAr: meta.labelAr,
       statusShortAr: meta.shortAr,
       statusTone: meta.tone,
+      epistemicCategory: meta.epistemicCategory,
+      epistemicLabelAr: meta.epistemicLabelAr,
       hintsUsed: out?.hintsUsed ?? 0,
     };
   });
@@ -1251,8 +2016,17 @@ function buildSanitizedReport(index: DiagnosticIndex, session: ServerDiagnosticS
       demonstrated,
       assisted,
       misconception,
+      insufficientEvidence,
       prereqGap,
     },
+    epistemicLegendAr: {
+      observedPerformance: 'الأداء المرصود: ما أظهره التلميذ فعلياً في الورقة أو المحاولة (مع أو بدون مساعدة).',
+      estimatedMastery: 'الإتقان المقدّر: أداء مستقل (0 تلميحات) يُثبَّت لاحقاً بفحص احتفاظ بعد 5–7 أيام.',
+      suspectedGap: 'الفجوة المشتبه بها: نقص محتمل في متطلب قبلي يتم التثبّت منه عبر التراجع القاعدي.',
+      misconceptionHypothesis: 'فرضية التصوّر الخاطئ: خطأ متكرر مؤيّد بالمسبار الفارق ويُعالج بالمثال المضاد.',
+      insufficientEvidence: 'دليل غير كافٍ — يتطلّب مسباراً: خطأ واحد لا يكفي لإصدار حكم؛ يلزم مسبار فارق من دقيقة واحدة.',
+    },
+    scientificNeutralityAr: SCIENTIFIC_NEUTRALITY_AR,
     remediationPlan,
     allItems,
   };
@@ -1277,6 +2051,10 @@ export function serializeStudentSessionView(session: ServerDiagnosticSession) {
     };
   });
 
+  const publicationGate =
+    session.publicationGate ??
+    computePublicationGateMeta(index, session.track, session.includeUnpublished === true);
+
   if (session.completedAt) {
     return {
       sessionToken: session.token,
@@ -1285,10 +2063,11 @@ export function serializeStudentSessionView(session: ServerDiagnosticSession) {
       screen: 'report' as const,
       studentName: session.studentName,
       track: session.track,
-      trackLabelAr: trackMeta ? `${trackMeta.grade}${trackMeta.streamAr ? ` · ${trackMeta.streamAr}` : ''}` : session.track,
+      trackLabelAr: formatTrackLabelAr(trackMeta, session.track),
       totalQuestions: session.queueSkillIds.length,
       currentIndex: session.currentIndex,
       progressPips,
+      publicationGate,
       currentItem: null,
       report: buildSanitizedReport(index, session),
     };
@@ -1331,10 +2110,11 @@ export function serializeStudentSessionView(session: ServerDiagnosticSession) {
     screen: 'running' as const,
     studentName: session.studentName,
     track: session.track,
-    trackLabelAr: trackMeta ? `${trackMeta.grade}${trackMeta.streamAr ? ` · ${trackMeta.streamAr}` : ''}` : session.track,
+    trackLabelAr: formatTrackLabelAr(trackMeta, session.track),
     totalQuestions: session.queueSkillIds.length,
     currentIndex: session.currentIndex,
     progressPips,
+    publicationGate,
     currentItem: {
       questionNumber: session.currentIndex + 1,
       lessonTitleAr: skill.skillNameAr,
@@ -1344,6 +2124,8 @@ export function serializeStudentSessionView(session: ServerDiagnosticSession) {
       sourceLabelAr: prompt.sourceLabelAr,
       primaryDiagnosticSource: skill.primaryDiagnosticSource,
       isKbDraftStub: !isConcreteSolvableItem(skill, linkedSteps),
+      qaGate: session.includeUnpublished ? prompt.qaGate : undefined,
+      qaBadgeAr: session.includeUnpublished ? getQAGateBadgeAr(prompt.qaGate) : undefined,
       points: prompt.points,
       titleAr: prompt.titleAr,
       statementAr: sanitizeStudentPrompt(
@@ -1561,6 +2343,7 @@ export function createDiagnosticSession(params: {
   selectedUnit?: number | null;
   preferExamBacked?: boolean;
   includeKbDrafts?: boolean;
+  includeUnpublished?: boolean;
 }) {
   pruneSessions();
   const index = loadPrivateIndex();
@@ -1582,10 +2365,9 @@ export function createDiagnosticSession(params: {
         ? params.term
         : autoPeriod.term;
 
-  const includeKbDrafts = params.includeKbDrafts === true;
-  const availablePool = includeKbDrafts
-    ? index.skillsByTrack.get(trackMeta.track) ?? []
-    : getConcreteSkillsForTrack(index, trackMeta.track);
+  const includeUnpublished =
+    params.includeUnpublished === true || params.includeKbDrafts === true;
+  const availablePool = getConcreteSkillsForTrack(index, trackMeta.track, includeUnpublished);
   const availableUnits = Array.from(new Set(availablePool.map((s) => s.unit))).sort((a, b) => a - b);
   const unitSource = availableUnits.length > 0 ? availableUnits : trackMeta.units;
 
@@ -1595,17 +2377,21 @@ export function createDiagnosticSession(params: {
       : unitSource[0] ?? null;
   const preferExamBacked = params.preferExamBacked !== false;
 
-  const { queue, initialStepOffsetBySkill } = buildDiversePrivateQueue(
+  const { queue, initialStepOffsetBySkill, publicationGate } = buildDiversePrivateQueue(
     index,
     trackMeta.track,
     scope,
     resolvedTerm,
     selectedUnit,
     preferExamBacked,
-    includeKbDrafts
+    includeUnpublished
   );
   if (queue.length === 0) {
-    throw new Error('لا توجد أسئلة متوفرة لهذا الاختيار.');
+    const blockedDetail =
+      publicationGate.blockedCount > 0
+        ? ` (تم حجب ${publicationGate.blockedCount} بنداً بواسطة بوابة النشر: مسودة ${publicationGate.blockedByState.draft}، مرفوض ${publicationGate.blockedByState.rejected}، مؤرشف ${publicationGate.blockedByState.retired})`
+        : '';
+    throw new Error(`لا توجد بنود معتمدة ومنشورة للتلميذ في هذا الاختيار${blockedDetail}.`);
   }
 
   const termLabelAr =
@@ -1631,6 +2417,8 @@ export function createDiagnosticSession(params: {
     termLabelAr,
     selectedUnit,
     preferExamBacked,
+    includeUnpublished,
+    publicationGate,
     queueSkillIds: queue.map((s) => s.skillId),
     initialStepOffsetBySkill,
     currentIndex: 0,
@@ -2112,11 +2900,17 @@ export interface PaperStudentItem {
   hasFigure: boolean;
   actionVerbAr: string;
   points: number | null;
+  qaGate?: string;
+  qaBadgeAr?: string;
 }
 
 export interface PaperEducatorItem {
   questionNumber: number;
   skillId: string;
+  stepId: string | null;
+  exerciseId: string | null;
+  qaGate: string;
+  qaBadgeAr: string;
   lessonTitleAr: string;
   unit: number;
   expectedAnswerAr: string;
@@ -2143,6 +2937,7 @@ export interface PaperEducatorItem {
     textAr: string;
   }>;
   transferPromptAr: string;
+  remediationLoop: RemediationLoopPlan;
 }
 
 export interface PaperDiagnosticPacket {
@@ -2151,14 +2946,25 @@ export interface PaperDiagnosticPacket {
   grade: string;
   cycle: 'Primary' | 'Middle' | 'High';
   cycleAr: string;
+  ageTier: 'T1' | 'T2' | 'T3' | 'T4';
   trackLabelAr: string;
   termLabelAr: string;
   schoolYearAr: string;
   studentName: string;
   generatedAtIso: string;
   totalQuestions: number;
+  publicationGate: PublicationGateMeta;
+  preflightReport: PacketPreflightReport;
+  scientificNeutralityAr: string;
   studentItems: PaperStudentItem[];
   educatorItems: PaperEducatorItem[] | null;
+}
+
+function resolveAgeTier(grade: string, cycle: 'Primary' | 'Middle' | 'High'): 'T1' | 'T2' | 'T3' | 'T4' {
+  if (grade === '1AP' || grade === '2AP') return 'T1';
+  if (cycle === 'Primary') return 'T2';
+  if (cycle === 'Middle') return 'T3';
+  return 'T4';
 }
 
 export function generatePaperDiagnosticPacket(params: {
@@ -2169,6 +2975,7 @@ export function generatePaperDiagnosticPacket(params: {
   selectedUnit?: number | null;
   includeEducatorPack?: boolean;
   includeKbDrafts?: boolean;
+  includeUnpublished?: boolean;
 }): PaperDiagnosticPacket {
   const index = loadPrivateIndex();
   const trackMeta = index.trackById.get(params.track);
@@ -2190,11 +2997,11 @@ export function generatePaperDiagnosticPacket(params: {
         : autoPeriod.term;
 
   const includeEducatorPack = params.includeEducatorPack === true;
-  const includeKbDrafts = includeEducatorPack && params.includeKbDrafts === true;
+  const includeUnpublished =
+    includeEducatorPack &&
+    (params.includeUnpublished === true || params.includeKbDrafts === true);
 
-  const availablePool = includeKbDrafts
-    ? index.skillsByTrack.get(trackMeta.track) ?? []
-    : getConcreteSkillsForTrack(index, trackMeta.track);
+  const availablePool = getConcreteSkillsForTrack(index, trackMeta.track, includeUnpublished);
   const availableUnits = Array.from(new Set(availablePool.map((s) => s.unit))).sort((a, b) => a - b);
   const unitSource = availableUnits.length > 0 ? availableUnits : trackMeta.units;
 
@@ -2203,17 +3010,21 @@ export function generatePaperDiagnosticPacket(params: {
       ? params.selectedUnit
       : unitSource[0] ?? null;
 
-  const { queue, initialStepOffsetBySkill } = buildDiversePrivateQueue(
+  const { queue, initialStepOffsetBySkill, publicationGate } = buildDiversePrivateQueue(
     index,
     trackMeta.track,
     scope,
     resolvedTerm,
     selectedUnit,
     true,
-    includeKbDrafts
+    includeUnpublished
   );
   if (queue.length === 0) {
-    throw new Error('لا توجد أسئلة متوفرة لهذا الاختيار.');
+    const blockedDetail =
+      publicationGate.blockedCount > 0
+        ? ` (تم حجب ${publicationGate.blockedCount} بنداً غير معتمد: مسودة ${publicationGate.blockedByState.draft}، مرفوض ${publicationGate.blockedByState.rejected}، مؤرشف ${publicationGate.blockedByState.retired})`
+        : '';
+    throw new Error(`لا توجد بنود معتمدة للطباعة في هذا المسار${blockedDetail}.`);
   }
 
   const termLabelAr =
@@ -2229,11 +3040,20 @@ export function generatePaperDiagnosticPacket(params: {
 
   const studentItems: PaperStudentItem[] = [];
   const educatorItems: PaperEducatorItem[] = [];
+  const preflightItems: Array<{
+    exerciseId: string;
+    stepId: string;
+    statementAr: string;
+    isolatedEntryGivensAr?: string;
+    skillId: string;
+    prereqSkillIds?: string[];
+  }> = [];
 
   queue.forEach((skill, idx) => {
-    const linkedSteps = getLinkedStepsForSkill(index, skill);
+    const linkedSteps = getLinkedStepsForSkill(index, skill, includeUnpublished);
     const offset = initialStepOffsetBySkill[skill.skillId] ?? 0;
     const activeStep = linkedSteps.length > 0 ? linkedSteps[offset % linkedSteps.length] : null;
+    const effectiveGate = resolveEffectiveQAGate(skill.qaGate, activeStep?.qaGate);
 
     const rawStatement = activeStep
       ? activeStep.statementAr
@@ -2245,6 +3065,19 @@ export function generatePaperDiagnosticPacket(params: {
       ? activeStep.cascadeRisk
       : skill.phase1InitialDiagnostic.cascadeRisk;
 
+    const cleanStatement = sanitizeStudentPrompt(rawStatement);
+    const cleanIsolated =
+      cascadeRisk && rawIsolated?.trim() ? sanitizeStudentPrompt(rawIsolated) : null;
+
+    preflightItems.push({
+      exerciseId: activeStep?.exerciseId || skill.phase1InitialDiagnostic.exerciseId || skill.skillId,
+      stepId: activeStep?.stepId || skill.phase1InitialDiagnostic.itemId || skill.skillId,
+      statementAr: cleanStatement,
+      isolatedEntryGivensAr: cleanIsolated || undefined,
+      skillId: skill.skillId,
+      prereqSkillIds: activeStep?.prereqSkillIds || skill.prereqSkillIds,
+    });
+
     studentItems.push({
       questionNumber: idx + 1,
       lessonTitleAr: skill.skillNameAr,
@@ -2254,12 +3087,17 @@ export function generatePaperDiagnosticPacket(params: {
       titleAr: activeStep
         ? activeStep.titleAr
         : skill.phase1InitialDiagnostic.titleAr || skill.skillNameAr,
-      statementAr: sanitizeStudentPrompt(rawStatement),
-      isolatedEntryGivensAr:
-        cascadeRisk && rawIsolated?.trim() ? sanitizeStudentPrompt(rawIsolated) : null,
+      statementAr: cleanStatement,
+      isolatedEntryGivensAr: cleanIsolated,
       hasFigure: activeStep ? activeStep.hasFigure : false,
       actionVerbAr: activeStep ? activeStep.actionVerbAr : '',
       points: activeStep ? activeStep.points : skill.phase1InitialDiagnostic.points,
+      ...(includeUnpublished
+        ? {
+            qaGate: effectiveGate,
+            qaBadgeAr: getQAGateBadgeAr(effectiveGate),
+          }
+        : {}),
     });
 
     if (includeEducatorPack) {
@@ -2285,6 +3123,10 @@ export function generatePaperDiagnosticPacket(params: {
       educatorItems.push({
         questionNumber: idx + 1,
         skillId: skill.skillId,
+        stepId: activeStep?.stepId ?? null,
+        exerciseId: activeStep?.exerciseId ?? skill.phase1InitialDiagnostic.exerciseId ?? null,
+        qaGate: effectiveGate,
+        qaBadgeAr: getQAGateBadgeAr(effectiveGate),
         lessonTitleAr: skill.skillNameAr,
         unit: skill.unit,
         expectedAnswerAr: activeStep
@@ -2336,9 +3178,16 @@ export function generatePaperDiagnosticPacket(params: {
           activeStep?.transferVariantAr ||
             skill.phase3RemediationAndTransfer.independentTransferTask.promptAr
         ),
+        remediationLoop: buildRemediationLoopPlan(skill, activeStep),
       });
     }
   });
+
+  const preflightReport = validatePacketPreflight(
+    preflightItems,
+    index.validSkillIds,
+    index.validMisconceptionIds
+  );
 
   return {
     variantCode: `P-${generateVariantCode()}`,
@@ -2346,12 +3195,16 @@ export function generatePaperDiagnosticPacket(params: {
     grade: trackMeta.grade,
     cycle: trackMeta.cycle,
     cycleAr: trackMeta.cycleAr,
-    trackLabelAr: `${trackMeta.grade}${trackMeta.streamAr ? ` · ${trackMeta.streamAr}` : ''}`,
+    ageTier: resolveAgeTier(trackMeta.grade, trackMeta.cycle),
+    trackLabelAr: formatTrackLabelAr(trackMeta, trackMeta.track),
     termLabelAr,
     schoolYearAr: autoPeriod.schoolYearAr,
     studentName: (params.studentName || '').trim().slice(0, 80),
     generatedAtIso: new Date().toISOString(),
     totalQuestions: studentItems.length,
+    publicationGate,
+    preflightReport,
+    scientificNeutralityAr: SCIENTIFIC_NEUTRALITY_AR,
     studentItems,
     educatorItems: includeEducatorPack ? educatorItems : null,
   };

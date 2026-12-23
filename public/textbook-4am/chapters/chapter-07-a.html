@@ -1,0 +1,892 @@
+<!-- =========================================================================
+     الباب 7: الدالة التآلفية — الصفحات 77 إلى 83 (طبعة QED التربوية المطابقة للمنهاج)
+     ========================================================================= -->
+
+<!-- ==================== ص 77 — تقديم الباب 7 ==================== -->
+<div class="page-spread" id="page-p77" data-page-label="ص 77 — تقديم الباب 7">
+  <section class="textbook-page opener-page" aria-label="الصفحة 77 — تقديم الباب السابع">
+    <header class="opener-header">
+      <div class="opener-num-box" style="background:#EA955E;">7</div>
+      <h2 class="opener-title-bar" style="color:#D86B32;">الدّالة التّآلفيّة</h2>
+    </header>
+
+    <div class="opener-top-grid">
+      <div class="objectives-box">
+        <div class="objectives-head">سأتعلّم في هذا الباب</div>
+        <ul class="objectives-list">
+          <li>معرفة الترميز <span class="math-inline">$x \mapsto ax + b$</span> وتعيين صورة عدد بدالة تآلفية.</li>
+          <li>تعيين عدد علمت صورته بدالة تآلفية، وتعيين دالة تآلفية انطلاقا من عددين وصورتيهما.</li>
+          <li>إنشاء التمثيل البياني لدالة تآلفية وقراءته، وتعيين المعاملين <span class="math-inline">$a$</span> و <span class="math-inline">$b$</span> بيانيا.</li>
+          <li>إنجاز تمثيل بياني لوضعية يتدخل فيها مقداران، وتفسير حل جملة معادلتين من الدرجة الأولى بمجهولين بيانيا.</li>
+        </ul>
+      </div>
+
+      <article class="history-card">
+        <div>
+          <strong>قياس درجة الحرارة:</strong> تُستعمل في قياس الحرارة وحدات متعددة، أشهرها الدرجة المئوية أو سلسيوس (<span class="math-inline">$^\circ\text{C}$</span>) المعتمدة عالميا، والدرجة فهرنهايت (<span class="math-inline">$^\circ\text{F}$</span>) المستخدمة في بعض البلدان الأنجلوساكسونية. ينسب المقياس الأول إلى الفلكي السويدي <strong>أندروس سلسيوس</strong>، والثاني إلى الفيزيائي الألماني <strong>دانيال غابرييل فهرنهايت</strong>، وتربط بينهما دالة تآلفية دقيقة.
+        </div>
+        <figure class="history-portrait" style="margin:0;">
+          <img src="assets/images/p77-celsius-fahrenheit.png" alt="أندروس سلسيوس ودانيال غابرييل فهرنهايت">
+          <figcaption class="history-caption">سلسيوس وفهرنهايت</figcaption>
+        </figure>
+      </article>
+    </div>
+
+    <div class="challenge-box">
+      <div>
+        <div class="challenge-label">تحدّ</div>
+        <p style="margin:0;">
+          يمثّل البيان المقابل العلاقة بين درجة الحرارة بالدرجة المئوية <span class="math-inline">$x$</span> (<span class="math-inline">$^\circ\text{C}$</span>) ودرجة الحرارة المقابلة لها بالفهرنهايت <span class="math-inline">$f(x)$</span> (<span class="math-inline">$^\circ\text{F}$</span>).<br>
+          <span class="sub-q-label">1)</span> اقرأ من البيان الدرجة بالفهرنهايت الموافقة لـ <span class="math-inline">$15^\circ\text{C}$</span> ثم لـ <span class="math-inline">$25^\circ\text{C}$</span>.<br>
+          <span class="sub-q-label">2)</span> عبّر عن <span class="math-inline">$f(x)$</span> بدلالة <span class="math-inline">$x$</span>.
+        </p>
+      </div>
+      <div style="text-align:center; background:#FFFFFF; border-radius:3mm; padding:1.5mm;">
+        <!-- Crisp SVG Celsius-to-Fahrenheit affine graph: f(x) = 1.8x + 32 -->
+        <svg viewBox="0 0 185 112" width="172" aria-label="تمثيل العلاقة بين الدرجة المئوية والفهرنهايت">
+          <defs>
+            <marker id="arr77" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+              <path d="M0,1 L7,4 L0,7 Z" fill="#1B1B1A"/>
+            </marker>
+          </defs>
+          <!-- Axes: origin at (28, 94), x: 0..40 -> 28..164 (3.4px per deg C), y: 0..112 -> 94..14 (0.714px per deg F) -->
+          <line x1="20" y1="94" x2="174" y2="94" stroke="#1B1B1A" stroke-width="1.1" marker-end="url(#arr77)"/>
+          <line x1="28" y1="100" x2="28" y2="10" stroke="#1B1B1A" stroke-width="1.1" marker-end="url(#arr77)"/>
+          <!-- Dashed guides for x=10(50), 15(59), 20(68), 25(77), 30(86), 40(104) -->
+          <g stroke="#7A8A94" stroke-width="0.65" stroke-dasharray="2.5 2">
+            <line x1="62" y1="94" x2="62" y2="58.3"/><line x1="28" y1="58.3" x2="62" y2="58.3"/>
+            <line x1="79" y1="94" x2="79" y2="51.9"/><line x1="28" y1="51.9" x2="79" y2="51.9"/>
+            <line x1="96" y1="94" x2="96" y2="45.4"/><line x1="28" y1="45.4" x2="96" y2="45.4"/>
+            <line x1="113" y1="94" x2="113" y2="39.0"/><line x1="28" y1="39.0" x2="113" y2="39.0"/>
+            <line x1="130" y1="94" x2="130" y2="32.6"/><line x1="28" y1="32.6" x2="130" y2="32.6"/>
+            <line x1="164" y1="94" x2="164" y2="19.7"/><line x1="28" y1="19.7" x2="164" y2="19.7"/>
+          </g>
+          <!-- Affine Line from (0,32) to (40,104) -->
+          <line x1="28" y1="71.1" x2="168" y2="17.1" stroke="#1D6FA5" stroke-width="1.8"/>
+          <circle cx="28" cy="71.1" r="2" fill="#D86B32"/>
+          <circle cx="79" cy="51.9" r="2" fill="#D86B32"/>
+          <circle cx="113" cy="39.0" r="2" fill="#D86B32"/>
+          <!-- Labels -->
+          <g font-size="6.8" font-family="sans-serif" fill="#1B1B1A" text-anchor="middle">
+            <text x="23" y="102">0</text>
+            <text x="62" y="102">10</text><text x="79" y="102">15</text>
+            <text x="96" y="102">20</text><text x="113" y="102">25</text>
+            <text x="130" y="102">30</text><text x="164" y="102">40</text>
+            <text x="176" y="103" font-size="6.5">(°C)</text>
+          </g>
+          <g font-size="6.5" font-family="sans-serif" fill="#1B1B1A" text-anchor="end">
+            <text x="25" y="73">32</text><text x="25" y="60">50</text>
+            <text x="25" y="53">59</text><text x="25" y="47">68</text>
+            <text x="25" y="41">77</text><text x="25" y="34">86</text>
+            <text x="25" y="21">104</text>
+            <text x="25" y="11">(°F)</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="ready-box">
+      <div class="ready-head">
+        <span class="ready-title">أستعدّ</span>
+        <span class="ready-subtitle">أصحيح أم خاطئ؟ برّر إجابتك.</span>
+      </div>
+      <ol class="ready-list">
+        <li><span class="sub-q-label">1)</span> إذا كان <span class="math-inline">$x = 8$</span> فإن <span class="math-inline">$\dfrac{1}{2}x = 16$</span>.</li>
+        <li><span class="sub-q-label">2)</span> صورة العدد <span class="math-inline">$0$</span> بالدالة الخطية <span class="math-inline">$x \mapsto -\sqrt{3}x$</span> هي <span class="math-inline">$0$</span>.</li>
+        <li><span class="sub-q-label">3)</span> صورة العدد <span class="math-inline">$\sqrt{2}$</span> بالدالة الخطية <span class="math-inline">$x \mapsto -\sqrt{2}x$</span> هي <span class="math-inline">$-2$</span>.</li>
+        <li><span class="sub-q-label">4)</span> الدالة <span class="math-inline">$x \mapsto \dfrac{1}{2}x + 1 + x - 1$</span> هي دالة خطية.</li>
+        <li><span class="sub-q-label">5)</span> العدد الذي صورته <span class="math-inline">$1$</span> بالدالة الخطية <span class="math-inline">$x \mapsto 5x$</span> هو <span class="math-inline">$\dfrac{1}{5}$</span>.</li>
+        <li><span class="sub-q-label">6)</span> التمثيل البياني للدالة <span class="math-inline">$x \mapsto \dfrac{1}{2}x$</span> يشمل المبدأ والنقطة <span class="math-inline">$A(4\,;\,2)$</span>.</li>
+        <li>
+          <div style="display:grid; grid-template-columns:1.25fr 0.75fr; gap:2mm; align-items:center;">
+            <div>
+              <span class="sub-q-label">7)</span> لاحظ التمثيل المقابل:<br>
+              أ) المستقيم <span class="math-inline">$(d)$</span> يمثّل الدالة الخطية <span class="math-inline">$f(x) = x$</span>.<br>
+              ب) المستقيم <span class="math-inline">$(d')$</span> يمثّل الدالة الخطية <span class="math-inline">$g(x) = -x$</span>.
+            </div>
+            <!-- Crisp SVG Mini Grid with (d): y=x and (d'): y=-x -->
+            <svg viewBox="0 0 96 72" width="90" aria-label="تمثيل مستقيمين خطيين متناظرين">
+              <g stroke="#C6D9E3" stroke-width="0.6">
+                <line x1="12" y1="8" x2="12" y2="64"/><line x1="24" y1="8" x2="24" y2="64"/>
+                <line x1="36" y1="8" x2="36" y2="64"/><line x1="60" y1="8" x2="60" y2="64"/>
+                <line x1="72" y1="8" x2="72" y2="64"/><line x1="84" y1="8" x2="84" y2="64"/>
+                <line x1="8" y1="12" x2="88" y2="12"/><line x1="8" y1="24" x2="88" y2="24"/>
+                <line x1="8" y1="48" x2="88" y2="48"/><line x1="8" y1="60" x2="88" y2="60"/>
+              </g>
+              <line x1="6" y1="36" x2="90" y2="36" stroke="#1B1B1A" stroke-width="1"/>
+              <line x1="48" y1="66" x2="48" y2="6" stroke="#1B1B1A" stroke-width="1"/>
+              <!-- (d): y = x -->
+              <line x1="20" y1="64" x2="76" y2="8" stroke="#1D6FA5" stroke-width="1.5"/>
+              <!-- (d'): y = -x -->
+              <line x1="20" y1="8" x2="76" y2="64" stroke="#D86B32" stroke-width="1.5"/>
+              <g font-size="7" font-family="serif" fill="#1B1B1A">
+                <text x="50" y="43">0</text><text x="59" y="43">1</text><text x="41" y="26">1</text>
+                <text x="69" y="14" fill="#1D6FA5" font-style="italic">(d)</text>
+                <text x="15" y="16" fill="#D86B32" font-style="italic">(d')</text>
+              </g>
+            </svg>
+          </div>
+        </li>
+      </ol>
+    </div>
+
+        <div class="qed-layer-strip">
+      <span>طبقة QED البيداغوجية — المهارات المرتبطة بالباب 7:</span>
+      <div class="qed-layer-links">
+        <a class="qed-chip" href="/#diagnostic/4AM" data-qed-action="diagnostic" data-track="4AM" data-skill-id="4AM-012" data-unit="5">مهارة 4AM-012 (الدالة التآلفية ومقارنة صيغتين)</a>
+        <a class="qed-chip" href="/#studio" data-qed-action="decortiqueur" data-track="4AM" data-skill-id="4AM-012">التفكيك الذري لـ 4AM</a>
+        <a class="qed-chip" href="/#studio" data-qed-action="skill-map" data-track="4AM" data-skill-id="4AM-012">خريطة المهارات والمسار</a>
+      </div>
+    </div>
+
+    <div class="page-num-tab pos-left">77</div>
+  </section>
+  <aside class="pdf-scan-panel">
+    <span class="pdf-scan-badge">PDF p. 79 · Book p. 77</span>
+    <img src="assets/scans/p77.jpg" alt="الصفحة 77 الأصلية">
+  </aside>
+</div>
+
+<!-- ==================== ص 78 — أنشطة (1 إلى 3) ==================== -->
+<div class="page-spread" id="page-p78" data-page-label="ص 78 — أنشطة (1–3)">
+  <section class="textbook-page" aria-label="الصفحة 78 — أنشطة">
+    <div class="section-tab tab-right tab-act">أنشطة</div>
+
+    <div class="activity-block" style="margin-top: 3mm;">
+      <div class="activity-head">
+        <span class="activity-num">1</span>
+        <span class="activity-title">تعيين دالة تآلفية</span>
+        <span class="activity-rule"></span>
+      </div>
+      <p>تقترح ورشة لصناعة الأثاث على عمالها أجرة شهرية تُحسب وفق الصيغة الآتية: أجرة قاعدية ثابتة قدرها <span class="math-inline">$32\,000\,\text{DA}$</span>، يُضاف إليها <span class="math-inline">$250\,\text{DA}$</span> عن كل ساعة عمل إضافية مُنجزة خلال الشهر.</p>
+      <p><span class="sub-q-label">1)</span> إذا أنجز عامل <span class="math-inline">$8$</span> ساعات إضافية، تحقّق من أن أجرته الشهرية تساوي <span class="math-inline">$34\,000\,\text{DA}$</span>.</p>
+      <p><span class="sub-q-label">2)</span> أ) انقل الجدول الآتي وأتممه:</p>
+      <table class="act-table" style="width:82%; margin:1.5mm auto;">
+        <thead>
+          <tr><th>عدد الساعات الإضافية</th><td>$4$</td><td>$8$</td><td>$10$</td><td>$14$</td><td>$16$</td></tr>
+        </thead>
+        <tbody>
+          <tr><th>الأجرة الشهرية ($\text{DA}$)</th><td>$\dots$</td><td>$34\,000$</td><td>$\dots$</td><td>$\dots$</td><td>$\dots$</td></tr>
+        </tbody>
+      </table>
+      <p>ب) هل يمثّل هذا الجدول وضعية تناسبية؟ برّر إجابتك.</p>
+      <p><span class="sub-q-label">3)</span> نرمز بـ <span class="math-inline">$x$</span> لعدد الساعات الإضافية التي أنجزها العامل. عبّر عن الأجرة الشهرية <span class="math-inline">$S(x)$</span> بدلالة <span class="math-inline">$x$</span>.</p>
+      <p><span class="sub-q-label">4)</span> كل دالة من الشكل <span class="math-inline">$x \mapsto ax + b$</span> حيث <span class="math-inline">$a$</span> و <span class="math-inline">$b$</span> عددان معلومان تُسمّى <strong>دالة تآلفية</strong>.<br>
+      أ) هل الوضعية المقترحة تعرّف دالة تآلفية؟ &nbsp; ب) صف الدالة <span class="math-inline">$S$</span> ببرنامج حساب: «أضرب <span class="math-inline">$x$</span> في $\dots$، ثم أضيف $\dots$».</p>
+    </div>
+
+    <div class="activity-block">
+      <div class="activity-head">
+        <span class="activity-num">2</span>
+        <span class="activity-title">التعرّف على دوال تآلفية</span>
+        <span class="activity-rule"></span>
+      </div>
+      <p><span class="sub-q-label">1)</span> نعتبر الدوال الآتية:<br>
+      أ) <span class="math-inline">$x \mapsto 2x^2 + 3$</span> &nbsp;؛&nbsp; ب) <span class="math-inline">$x \mapsto -3x + 4$</span> &nbsp;؛&nbsp; جـ) <span class="math-inline">$x \mapsto 7x$</span> &nbsp;؛&nbsp; د) <span class="math-inline">$x \mapsto \dfrac{x}{3} - 2$</span> &nbsp;؛&nbsp; هـ) <span class="math-inline">$x \mapsto 5 - 4x$</span> &nbsp;؛&nbsp; و) <span class="math-inline">$x \mapsto \dfrac{2}{x} + 1$</span>.<br>
+      حدّد الدوال التآلفية من بينها، ثم عيّن المعاملين <span class="math-inline">$a$</span> و <span class="math-inline">$b$</span> لكل دالة تآلفية.</p>
+      <p><span class="sub-q-label">2)</span> ما رأيك في القول: «كل دالة خطية هي أيضا دالة تآلفية»؟ علّل جوابك.</p>
+    </div>
+
+    <div class="activity-block">
+      <div class="activity-head">
+        <span class="activity-num">3</span>
+        <span class="activity-title">تمثيل دالة تآلفية</span>
+        <span class="activity-rule"></span>
+      </div>
+      <div class="activity-split" style="grid-template-columns: 1.25fr 0.75fr; align-items:center;">
+        <div>
+          <p>الشكل المقابل هو التمثيل البياني <span class="math-inline">$(d)$</span> للدالة الخطية <span class="math-inline">$g(x) = \dfrac{3}{2}x$</span> في معلم متعامد ومتجانس مبدؤه <span class="math-inline">$O$</span> (الوحدة <span class="math-inline">$1\,\text{cm}$</span>).</p>
+          <p><span class="sub-q-label">1)</span> لتكن <span class="math-inline">$f$</span> الدالة التآلفية <span class="math-inline">$f(x) = \dfrac{3}{2}x + 1$</span> و <span class="math-inline">$(d')$</span> تمثيلها البياني.<br>
+          أ) ما هو ترتيب النقطة من <span class="math-inline">$(d)$</span> التي فاصلتها <span class="math-inline">$2$</span>؟ استنتج دون حساب طويل ترتيب النقطة من <span class="math-inline">$(d')$</span> التي فاصلتها <span class="math-inline">$2$</span>.<br>
+          ب) بصفة عامة، كيف نجد ترتيب نقطة من <span class="math-inline">$(d')$</span> انطلاقا من نقطة من <span class="math-inline">$(d)$</span> لها نفس الفاصلة؟</p>
+          <p><span class="sub-q-label">2)</span> أ) تحقّق أن النقطة <span class="math-inline">$(0\,;\,1)$</span> تنتمي إلى <span class="math-inline">$(d')$</span>.<br>
+          ب) برهن بصفة عامة أن النقطة <span class="math-inline">$(0\,;\,b)$</span> تنتمي إلى المستقيم الممثّل للدالة <span class="math-inline">$f(x) = ax + b$</span> (يسمّى <span class="math-inline">$b$</span> <strong>الترتيب عند المبدأ</strong>).</p>
+        </div>
+        <!-- Crisp SVG Grid for g(x) = 1.5x -->
+        <svg viewBox="0 0 156 142" width="100%" aria-label="تمثيل الدالة الخطية g(x) = 3/2 x">
+          <defs>
+            <marker id="arr78" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+              <path d="M0,1 L7,4 L0,7 Z" fill="#1B1B1A"/>
+            </marker>
+          </defs>
+          <!-- Grid: origin (22, 124), unit = 24px (x: 0..5, y: 0..4.5) -->
+          <g stroke="#CFD8DC" stroke-width="0.6">
+            <line x1="34" y1="12" x2="34" y2="124"/><line x1="46" y1="12" x2="46" y2="124"/>
+            <line x1="58" y1="12" x2="58" y2="124"/><line x1="70" y1="12" x2="70" y2="124"/>
+            <line x1="82" y1="12" x2="82" y2="124"/><line x1="94" y1="12" x2="94" y2="124"/>
+            <line x1="106" y1="12" x2="106" y2="124"/><line x1="118" y1="12" x2="118" y2="124"/>
+            <line x1="130" y1="12" x2="130" y2="124"/><line x1="142" y1="12" x2="142" y2="124"/>
+            <line x1="22" y1="112" x2="146" y2="112"/><line x1="22" y1="100" x2="146" y2="100"/>
+            <line x1="22" y1="88" x2="146" y2="88"/><line x1="22" y1="76" x2="146" y2="76"/>
+            <line x1="22" y1="64" x2="146" y2="64"/><line x1="22" y1="52" x2="146" y2="52"/>
+            <line x1="22" y1="40" x2="146" y2="40"/><line x1="22" y1="28" x2="146" y2="28"/>
+            <line x1="22" y1="16" x2="146" y2="16"/>
+          </g>
+          <line x1="18" y1="124" x2="150" y2="124" stroke="#1B1B1A" stroke-width="1.2" marker-end="url(#arr78)"/>
+          <line x1="22" y1="128" x2="22" y2="8" stroke="#1B1B1A" stroke-width="1.2" marker-end="url(#arr78)"/>
+          <!-- Line (d): y = 1.5x -> (0,0) to (3, 4.5) => (22, 124) to (94, 16) -->
+          <line x1="22" y1="124" x2="94" y2="16" stroke="#C83E32" stroke-width="1.8"/>
+          <circle cx="46" cy="88" r="2.5" fill="#1B1B1A"/>
+          <circle cx="70" cy="52" r="2.2" fill="#C83E32"/>
+          <g font-size="7.5" font-family="sans-serif" fill="#1B1B1A" text-anchor="middle">
+            <text x="16" y="132">0</text>
+            <text x="46" y="133">1</text><text x="70" y="133">2</text>
+            <text x="94" y="133">3</text><text x="118" y="133">4</text>
+            <text x="142" y="133">5</text>
+            <text x="150" y="133" font-family="serif" font-style="italic">x</text>
+          </g>
+          <g font-size="7.5" font-family="sans-serif" fill="#1B1B1A" text-anchor="end">
+            <text x="17" y="102">1</text><text x="17" y="78">2</text>
+            <text x="17" y="54">3</text><text x="17" y="30">4</text>
+            <text x="17" y="13" font-family="serif" font-style="italic">g(x)</text>
+          </g>
+          <text x="78" y="24" font-size="8.5" font-family="serif" font-style="italic" fill="#C83E32">(d)</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="page-num-tab pos-left">78</div>
+  </section>
+  <aside class="pdf-scan-panel">
+    <span class="pdf-scan-badge">PDF p. 80 · Book p. 78</span>
+    <img src="assets/scans/p78.jpg" alt="الصفحة 78 الأصلية">
+  </aside>
+</div>
+
+<!-- ==================== ص 79 — أنشطة (4 و 5) ==================== -->
+<div class="page-spread" id="page-p79" data-page-label="ص 79 — أنشطة (4–5)">
+  <section class="textbook-page page-odd" aria-label="الصفحة 79 — أنشطة">
+    <div class="section-tab tab-left tab-act">أنشطة</div>
+
+    <div class="activity-block" style="margin-top: 3mm;">
+      <div class="activity-head">
+        <span class="activity-num">4</span>
+        <span class="activity-title">تناسب التّزايدات</span>
+        <span class="activity-rule"></span>
+      </div>
+      <p><span class="sub-q-label">1)</span> لمتابعة العروض المسرحية السنوية، يعرض مسرح المدينة على روّاده الصيغة الآتية: اشتراك سنوي قدره <span class="math-inline">$1\,500\,\text{DA}$</span>، يُضاف إليه <span class="math-inline">$250\,\text{DA}$</span> عند كل دخول لحضور عرض.<br>
+      • إذا حضر متفرّج <span class="math-inline">$6$</span> عروض خلال السنة، ما هو المبلغ الإجمالي الذي يدفعه؟<br>
+      • إذا دفع متفرّج مبلغا إجماليا قدره <span class="math-inline">$4\,000\,\text{DA}$</span>، فما عدد العروض التي حضرها؟</p>
+
+      <div class="activity-split" style="grid-template-columns: 1.15fr 0.85fr; align-items:center;">
+        <div>
+          <p><span class="sub-q-label">2)</span> لتكن <span class="math-inline">$f$</span> الدالة التآلفية التي ترفق بكل عدد عروض <span class="math-inline">$x$</span> المبلغ <span class="math-inline">$f(x)$</span> المدفوع.<br>
+          • بيّن أن <span class="math-inline">$f(x) = 250x + 1\,500$</span>.<br>
+          • احسب صور الأعداد <span class="math-inline">$1 \text{ ، } 4 \text{ ، } 6 \text{ ، } 8$</span> ثم احسب <span class="math-inline">$f(10)$</span> و <span class="math-inline">$f(12)$</span>.<br>
+          • ما هو العدد الذي صورته <span class="math-inline">$1\,500$</span>؟<br>
+          • احسب النسب الثلاث:<br>
+          <span class="math-inline">$\dfrac{f(4) - f(1)}{4 - 1} \text{ ؛ } \dfrac{f(1) - f(0)}{1 - 0} \text{ ؛ } \dfrac{f(6) - f(4)}{6 - 4}$</span>.<br>
+          ماذا تلاحظ؟<br>
+          • أكمل البيانات الناقصة على التمثيل البياني المقابل للدالة <span class="math-inline">$f$</span>.</p>
+        </div>
+        <!-- Crisp SVG Slope-Increment Graph for f(x) = 250x + 1500 -->
+        <svg viewBox="0 0 175 152" width="100%" aria-label="تمثيل الدالة f(x) = 250x + 1500 مع مثلثات التزايد">
+          <defs>
+            <marker id="arr79a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+              <path d="M0,1 L7,4 L0,7 Z" fill="#1B1B1A"/>
+            </marker>
+          </defs>
+          <!-- Origin (32, 132), x: 0..12 (10px/unit -> 32..152), y: 0..4500 (24px/1000 -> 132..24) -->
+          <g stroke="#CFD8DC" stroke-width="0.55">
+            <line x1="42" y1="18" x2="42" y2="132"/><line x1="52" y1="18" x2="52" y2="132"/>
+            <line x1="72" y1="18" x2="72" y2="132"/><line x1="92" y1="18" x2="92" y2="132"/>
+            <line x1="112" y1="18" x2="112" y2="132"/><line x1="132" y1="18" x2="132" y2="132"/>
+            <line x1="152" y1="18" x2="152" y2="132"/>
+            <line x1="32" y1="120" x2="158" y2="120"/><line x1="32" y1="108" x2="158" y2="108"/>
+            <line x1="32" y1="96" x2="158" y2="96"/><line x1="32" y1="84" x2="158" y2="84"/>
+            <line x1="32" y1="72" x2="158" y2="72"/><line x1="32" y1="60" x2="158" y2="60"/>
+            <line x1="32" y1="48" x2="158" y2="48"/><line x1="32" y1="36" x2="158" y2="36"/>
+            <line x1="32" y1="24" x2="158" y2="24"/>
+          </g>
+          <line x1="28" y1="132" x2="164" y2="132" stroke="#1B1B1A" stroke-width="1.1" marker-end="url(#arr79a)"/>
+          <line x1="32" y1="136" x2="32" y2="12" stroke="#1B1B1A" stroke-width="1.1" marker-end="url(#arr79a)"/>
+          <!-- Line f(x)=250x+1500: x=0 -> y=1500 (96); x=12 -> y=4500 (24) -->
+          <line x1="32" y1="96" x2="152" y2="24" stroke="#C83E32" stroke-width="1.7"/>
+          <!-- Step triangles: (0,1500)->(1,1750), (1,1750)->(4,2500), (4,2500)->(6,3000) -->
+          <g stroke="#1D6FA5" stroke-width="1" stroke-dasharray="2.5 1.5" fill="none">
+            <polyline points="32,96 42,96 42,90"/>
+            <polyline points="42,90 72,90 72,72"/>
+            <polyline points="72,72 92,72 92,60"/>
+          </g>
+          <g font-size="6.5" font-family="sans-serif" fill="#1D6FA5" text-anchor="middle">
+            <text x="57" y="98">+3</text><text x="84" y="83">+750</text>
+            <text x="82" y="79">+2</text><text x="103" y="68">+500</text>
+          </g>
+          <g font-size="6.5" font-family="sans-serif" fill="#1B1B1A" text-anchor="middle">
+            <text x="27" y="140">0</text><text x="42" y="140">1</text>
+            <text x="72" y="140">4</text><text x="92" y="140">6</text>
+            <text x="132" y="140">10</text><text x="152" y="140">12</text>
+            <text x="145" y="149">عدد العروض</text>
+          </g>
+          <g font-size="6.5" font-family="sans-serif" fill="#1B1B1A" text-anchor="end">
+            <text x="29" y="122">500</text><text x="29" y="98">1500</text>
+            <text x="29" y="74">2500</text><text x="29" y="62">3000</text>
+            <text x="29" y="38">4000</text><text x="29" y="26">4500</text>
+            <text x="30" y="12">المبلغ</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="activity-block" style="margin-top: 3mm;">
+      <div class="activity-head">
+        <span class="activity-num">5</span>
+        <span class="activity-title">التفسير البياني لحل جملة معادلتين</span>
+        <span class="activity-rule"></span>
+      </div>
+      <p><span class="sub-q-label">1)</span> لتجهيز مكتبة القسم، جمع التلاميذ مبلغ <span class="math-inline">$4\,600\,\text{DA}$</span> في شكل <span class="math-inline">$35$</span> قطعة نقدية من فئتي <span class="math-inline">$100\,\text{DA}$</span> و <span class="math-inline">$200\,\text{DA}$</span>. نرمز بـ <span class="math-inline">$x$</span> لعدد قطع <span class="math-inline">$100\,\text{DA}$</span> وبـ <span class="math-inline">$y$</span> لعدد قطع <span class="math-inline">$200\,\text{DA}$</span>. أوجد عدد قطع كل فئة جبريا.</p>
+      <div class="activity-split" style="grid-template-columns: 1.25fr 0.75fr; align-items:center;">
+        <div>
+          <p><span class="sub-q-label">2)</span> نعتبر الجملة المرفقة بالوضعية:<br>
+          <span class="math-inline">$\begin{cases} y = 35 - x &amp; (1) \\ y = 23 - \dfrac{1}{2}x &amp; (2) \end{cases}$</span><br>
+          أ) ما طبيعة كل من الدالتين <span class="math-inline">$f: x \mapsto 35 - x$</span> و <span class="math-inline">$g: x \mapsto 23 - \dfrac{1}{2}x$</span>؟<br>
+          ب) يمثّل الشكل المقابل المستقيمين الممثّلين للدالتين <span class="math-inline">$f$</span> و <span class="math-inline">$g$</span>. أرفق كل مستقيم بالدالة الموافقة له.<br>
+          جـ) أعد الرسم على ورق ملمتري ثم اقرأ إحداثيي نقطة تقاطع المستقيمين.<br>
+          د) كيف تفسّر هذه النتيجة في سياق الوضعية أعلاه؟</p>
+        </div>
+        <!-- Crisp SVG Intersecting Lines: y = 35 - x and y = 23 - 0.5x meeting at (24, 11) -->
+        <svg viewBox="0 0 156 122" width="100%" aria-label="تقاطع المستقيمين الممثلين لجملة معادلتين">
+          <defs>
+            <marker id="arr79b" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+              <path d="M0,1 L7,4 L0,7 Z" fill="#1B1B1A"/>
+            </marker>
+          </defs>
+          <!-- Origin (24, 102), scale: 10 units = 24px (2.4px/unit) -->
+          <line x1="14" y1="102" x2="148" y2="102" stroke="#1B1B1A" stroke-width="1.1" marker-end="url(#arr79b)"/>
+          <line x1="24" y1="112" x2="24" y2="8" stroke="#1B1B1A" stroke-width="1.1" marker-end="url(#arr79b)"/>
+          <!-- Ticks every 10 units -->
+          <g stroke="#1B1B1A" stroke-width="0.9">
+            <line x1="48" y1="99" x2="48" y2="105"/><line x1="72" y1="99" x2="72" y2="105"/>
+            <line x1="96" y1="99" x2="96" y2="105"/><line x1="120" y1="99" x2="120" y2="105"/>
+            <line x1="21" y1="78" x2="27" y2="78"/><line x1="21" y1="54" x2="27" y2="54"/>
+            <line x1="21" y1="30" x2="27" y2="30"/>
+          </g>
+          <!-- Line 1: y = 35 - x => (0, 35) -> (24, 18) to (35, 0) -> (108, 102) -->
+          <line x1="20" y1="14" x2="112" y2="106" stroke="#1D6FA5" stroke-width="1.5"/>
+          <!-- Line 2: y = 23 - 0.5x => (0, 23) -> (24, 46.8) to (46, 0) -> (134.4, 102) -->
+          <line x1="16" y1="42.8" x2="140" y2="104.8" stroke="#D86B32" stroke-width="1.5"/>
+          <!-- Intersection (24, 11) => x = 24 + 24*2.4 = 81.6, y = 102 - 11*2.4 = 75.6 -->
+          <line x1="81.6" y1="75.6" x2="81.6" y2="102" stroke="#555" stroke-width="0.7" stroke-dasharray="2.5 2"/>
+          <line x1="24" y1="75.6" x2="81.6" y2="75.6" stroke="#555" stroke-width="0.7" stroke-dasharray="2.5 2"/>
+          <circle cx="81.6" cy="75.6" r="2.4" fill="#1B1B1A"/>
+          <g font-size="7" font-family="sans-serif" fill="#1B1B1A">
+            <text x="17" y="110">0</text><text x="44" y="112">10</text>
+            <text x="10" y="80">10</text>
+            <text x="148" y="109" font-family="serif" font-style="italic">x</text>
+            <text x="16" y="12" font-family="serif" font-style="italic">y</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="chapter-ribbon">
+      <span class="chapter-ribbon-text">7 - الدالة التآلفية</span>
+      <span class="chapter-ribbon-num">79</span>
+    </div>
+  </section>
+  <aside class="pdf-scan-panel">
+    <span class="pdf-scan-badge">PDF p. 81 · Book p. 79</span>
+    <img src="assets/scans/p79.jpg" alt="الصفحة 79 الأصلية">
+  </aside>
+</div>
+
+<!-- ==================== ص 80 — معارف (1 و 2) ==================== -->
+<div class="page-spread" id="page-p80" data-page-label="ص 80 — معارف (1–2)">
+  <section class="textbook-page" aria-label="الصفحة 80 — معارف">
+    <div class="section-tab tab-right tab-know">معارف</div>
+
+    <div class="know-topic" style="margin-top: 3mm;">
+      <div class="know-head">
+        <span class="know-num">1</span>
+        <span class="know-title">الدالة التآلفية</span>
+        <span class="know-rule"></span>
+      </div>
+      <div class="know-grid">
+        <div class="know-box">
+          <div class="know-box-label">تعريف</div>
+          <p style="margin:0;">ليكن <span class="math-inline">$a$</span> و <span class="math-inline">$b$</span> عددين معلومين.<br>
+          عندما نرفق بكل عدد <span class="math-inline">$x$</span> العدد <span class="math-inline">$ax + b$</span>، نقول إنّنا عرّفنا <strong>دالة تآلفية</strong>.<br>
+          يُسمّى العدد <span class="math-inline">$ax + b$</span> صورة <span class="math-inline">$x$</span> بهذه الدالة، ويُسمّى <span class="math-inline">$a$</span> و <span class="math-inline">$b$</span> معاملي الدالة التآلفية.</p>
+        </div>
+        <div class="example-col">
+          <div class="example-label">مثال</div>
+          <p style="margin:0;">
+            الدالة <span class="math-inline">$f$</span> حيث <span class="math-inline">$f(x) = -2x + 7$</span> دالة تآلفية معاملاها <span class="math-inline">$a = -2$</span> و <span class="math-inline">$b = 7$</span>.<br>
+            • صورة العدد <span class="math-inline">$0$</span> هي <span class="math-inline">$f(0) = 7$</span>.<br>
+            • صورة العدد <span class="math-inline">$-1$</span> هي <span class="math-inline">$f(-1) = -2(-1) + 7 = 9$</span>.
+          </p>
+        </div>
+      </div>
+
+      <p style="margin:1.5mm 0;"><strong class="know-note-label">الترميز:</strong> يُرمز للدالة التآلفية بحرف مثل <span class="math-inline">$f \text{ ، } g \text{ ، } h$</span>، ونكتب <span class="math-inline">$f : x \mapsto ax + b$</span> أو <span class="math-inline">$f(x) = ax + b$</span>.</p>
+      <p style="margin:1.5mm 0;"><strong class="know-note-label">حالات خاصة:</strong><br>
+      • إذا كان <span class="math-inline">$b = 0$</span> فإن <span class="math-inline">$f : x \mapsto ax$</span> هي <strong>دالة خطية</strong>.<br>
+      • إذا كان <span class="math-inline">$a = 0$</span> فإن <span class="math-inline">$f : x \mapsto b$</span> هي <strong>دالة ثابتة</strong>.</p>
+    </div>
+
+    <div class="know-topic" style="margin-top: 4mm;">
+      <div class="know-head">
+        <span class="know-num">2</span>
+        <span class="know-title">التمثيل البياني لدالة تآلفية</span>
+        <span class="know-rule"></span>
+      </div>
+      <div class="know-box">
+        <div class="know-box-label">خاصية</div>
+        <p style="margin:0;">في معلم للمستوي، التمثيل البياني لدالة تآلفية <span class="math-inline">$f : x \mapsto ax + b$</span> هو <strong>مستقيم</strong> <span class="math-inline">$(d)$</span>.</p>
+      </div>
+
+      <p style="margin:2mm 0;"><strong class="know-note-label">ملاحظات:</strong><br>
+      • لدينا <span class="math-inline">$f(0) = b$</span>؛ العدد <span class="math-inline">$b$</span> يُسمّى <strong>الترتيب عند المبدأ</strong> للمستقيم <span class="math-inline">$(d)$</span>.<br>
+      • النقطة <span class="math-inline">$M(x_0\,;\,y_0)$</span> تنتمي إلى <span class="math-inline">$(d)$</span> معناه <span class="math-inline">$y_0 = ax_0 + b$</span>.<br>
+      • المساواة <span class="math-inline">$y = ax + b$</span> تُسمّى معادلة المستقيم <span class="math-inline">$(d)$</span>، والعدد <span class="math-inline">$a$</span> هو <strong>معامل توجيهه</strong>.</p>
+
+      <div class="activity-split" style="grid-template-columns: 1.15fr 0.85fr; align-items:center; margin-top:2.5mm;">
+        <div>
+          <div class="example-label">مثال</div>
+          <p style="margin:0 0 2mm;">لتكن <span class="math-inline">$f$</span> الدالة التآلفية حيث <span class="math-inline">$f(x) = -x + 4$</span> و <span class="math-inline">$(d)$</span> تمثيلها البياني. لإنشاء المستقيم <span class="math-inline">$(d)$</span> يكفي تعيين نقطتين <span class="math-inline">$A$</span> و <span class="math-inline">$B$</span> منه، فيكون <span class="math-inline">$(d) = (AB)$</span>.</p>
+          <table class="act-table" style="width:92%;">
+            <tbody>
+              <tr><th>$x$</th><td>$0$</td><td>$3$</td></tr>
+              <tr><th>$f(x)$</th><td>$4$</td><td>$1$</td></tr>
+              <tr><th>النقطة</th><td>$A(0\,;\,4)$</td><td>$B(3\,;\,1)$</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <!-- Crisp SVG for f(x) = -x + 4 passing through A(0,4) and B(3,1) -->
+        <svg viewBox="0 0 154 136" width="100%" aria-label="التمثيل البياني للدالة f(x) = -x + 4">
+          <defs>
+            <marker id="arr80" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+              <path d="M0,1 L7,4 L0,7 Z" fill="#1B1B1A"/>
+            </marker>
+          </defs>
+          <!-- Origin (26, 114), unit = 22px -->
+          <g stroke="#CFD8DC" stroke-width="0.6">
+            <line x1="48" y1="14" x2="48" y2="122"/><line x1="70" y1="14" x2="70" y2="122"/>
+            <line x1="92" y1="14" x2="92" y2="122"/><line x1="114" y1="14" x2="114" y2="122"/>
+            <line x1="136" y1="14" x2="136" y2="122"/>
+            <line x1="18" y1="92" x2="142" y2="92"/><line x1="18" y1="70" x2="142" y2="70"/>
+            <line x1="18" y1="48" x2="142" y2="48"/><line x1="18" y1="26" x2="142" y2="26"/>
+          </g>
+          <line x1="14" y1="114" x2="146" y2="114" stroke="#1B1B1A" stroke-width="1.2" marker-end="url(#arr80)"/>
+          <line x1="26" y1="126" x2="26" y2="10" stroke="#1B1B1A" stroke-width="1.2" marker-end="url(#arr80)"/>
+          <!-- Line y = -x + 4: (-0.4, 4.4) -> (17.2, 17.2) to (4.5, -0.5) -> (125, 125) -->
+          <line x1="17" y1="17" x2="125" y2="125" stroke="#C83E32" stroke-width="1.8"/>
+          <!-- Dashed guides for B(3,1) -->
+          <line x1="92" y1="92" x2="92" y2="114" stroke="#1B1B1A" stroke-width="0.8" stroke-dasharray="2.5 2"/>
+          <line x1="26" y1="92" x2="92" y2="92" stroke="#1B1B1A" stroke-width="0.8" stroke-dasharray="2.5 2"/>
+          <circle cx="26" cy="26" r="2.5" fill="#1B1B1A"/>
+          <circle cx="92" cy="92" r="2.5" fill="#1B1B1A"/>
+          <g font-size="8" font-family="serif" fill="#1B1B1A">
+            <text x="18" y="123">0</text>
+            <text x="46" y="124">1</text><text x="90" y="124">3</text>
+            <text x="16" y="95">1</text><text x="16" y="73">2</text>
+            <text x="16" y="51">3</text><text x="16" y="29">4</text>
+            <text x="31" y="24" font-weight="700">A</text>
+            <text x="96" y="88" font-weight="700">B</text>
+            <text x="66" y="56" fill="#C83E32" font-style="italic">(d)</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="page-num-tab pos-left">80</div>
+  </section>
+  <aside class="pdf-scan-panel">
+    <span class="pdf-scan-badge">PDF p. 82 · Book p. 80</span>
+    <img src="assets/scans/p80.jpg" alt="الصفحة 80 الأصلية">
+  </aside>
+</div>
+
+<!-- ==================== ص 81 — طرائق (1) ==================== -->
+<div class="page-spread" id="page-p81" data-page-label="ص 81 — طرائق (1)">
+  <section class="textbook-page page-odd" aria-label="الصفحة 81 — طرائق">
+    <div class="section-tab tab-left tab-meth">طرائق</div>
+
+    <div class="method-topic" style="margin-top: 3mm;">
+      <div class="method-head">
+        <span class="method-title">• تعيين صورة عدد وتعيين عدد صورته معلومة</span>
+        <span class="method-line"></span>
+      </div>
+      <p><span class="method-tag">تمرين:</span> <span class="math-inline">$f$</span> دالة تآلفية حيث <span class="math-inline">$f(x) = 3x - 4$</span>. عيّن صورة العدد <span class="math-inline">$-2$</span> بالدالة <span class="math-inline">$f$</span>، ثم عيّن العدد <span class="math-inline">$x$</span> الذي صورته بالدالة <span class="math-inline">$f$</span> هي <span class="math-inline">$5$</span>.</p>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:4mm;">
+        <p style="margin:0;"><span class="method-tag">حلّ:</span><br>
+        • صورة <span class="math-inline">$-2$</span> هي <span class="math-inline">$f(-2) = 3(-2) - 4 = -10$</span>.</p>
+        <p style="margin:0;">• تعيين <span class="math-inline">$x$</span> حيث <span class="math-inline">$f(x) = 5$</span>:<br>
+        <span class="math-inline">$3x - 4 = 5$</span> أي <span class="math-inline">$3x = 9$</span>، ومنه <span class="math-inline">$x = 3$</span>.</p>
+      </div>
+      <div class="method-rule-box">
+        <div class="method-rule-label">طريقة</div>
+        <div class="method-rule-body">
+          • لحساب صورة العدد <span class="math-inline">$x_0$</span> بالدالة <span class="math-inline">$f$</span>، نعوّض <span class="math-inline">$x$</span> بالعدد <span class="math-inline">$x_0$</span> في العبارة <span class="math-inline">$f(x)$</span> وننجز العمليات.<br>
+          • لتعيين العدد <span class="math-inline">$x$</span> الذي صورته <span class="math-inline">$k$</span> بالدالة <span class="math-inline">$f$</span>، نحل المعادلة <span class="math-inline">$f(x) = k$</span> ذات المجهول <span class="math-inline">$x$</span>.
+        </div>
+      </div>
+    </div>
+
+    <div class="method-topic">
+      <div class="method-head">
+        <span class="method-title">• إنشاء التمثيل البياني لدالة تآلفية</span>
+        <span class="method-line"></span>
+      </div>
+      <div class="activity-split" style="grid-template-columns: 1.25fr 0.75fr; align-items:center;">
+        <div>
+          <p><span class="method-tag">تمرين:</span> المستوي منسوب إلى معلم متعامد ومتجانس (الوحدة <span class="math-inline">$1\,\text{cm}$</span>).<br>
+          1) أنشئ التمثيل البياني <span class="math-inline">$(d)$</span> للدالة التآلفية <span class="math-inline">$f(x) = -2x + 3$</span>.<br>
+          2) أنشئ في نفس المعلم التمثيل البياني <span class="math-inline">$(d')$</span> للدالة <span class="math-inline">$g(x) = 4x - 3$</span>.</p>
+          <p><span class="method-tag">حلّ:</span><br>
+          1) <span class="math-inline">$(d)$</span> مستقيم معادلته <span class="math-inline">$y = -2x + 3$</span>. نعيّن نقطتين منه:</p>
+          <table class="act-table" style="width:92%; margin:1mm 0;">
+            <tbody>
+              <tr><th>$x$</th><td>$0$</td><td>$2$</td></tr>
+              <tr><th>$y$</th><td>$3$</td><td>$-1$</td></tr>
+              <tr><th>النقطة</th><td>$A(0\,;\,3)$</td><td>$B(2\,;\,-1)$</td></tr>
+            </tbody>
+          </table>
+          <p>إذن <span class="math-inline">$(d)$</span> هو المستقيم <span class="math-inline">$(AB)$</span>.<br>
+          2) لدينا <span class="math-inline">$g(1) = 1$</span> و <span class="math-inline">$g(0) = -3$</span>، فالنقطتان <span class="math-inline">$A'(1\,;\,1)$</span> و <span class="math-inline">$B'(0\,;\,-3)$</span> تنتميان إلى <span class="math-inline">$(d')$</span>؛ إذن <span class="math-inline">$(d') = (A'B')$</span>.</p>
+        </div>
+        <!-- Crisp SVG with (d): y=-2x+3 and (d'): y=4x-3 -->
+        <svg viewBox="0 0 130 162" width="100%" aria-label="تمثيل المستقيمين (d) و (d') في نفس المعلم">
+          <defs>
+            <marker id="arr81" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+              <path d="M0,1 L7,4 L0,7 Z" fill="#1B1B1A"/>
+            </marker>
+          </defs>
+          <!-- Origin (44, 86), unit = 20px (x: -1..3, y: -3.5..3.5) -->
+          <g stroke="#CFD8DC" stroke-width="0.55">
+            <line x1="24" y1="14" x2="24" y2="154"/><line x1="64" y1="14" x2="64" y2="154"/>
+            <line x1="84" y1="14" x2="84" y2="154"/><line x1="104" y1="14" x2="104" y2="154"/>
+            <line x1="14" y1="26" x2="114" y2="26"/><line x1="14" y1="46" x2="114" y2="46"/>
+            <line x1="14" y1="66" x2="114" y2="66"/><line x1="14" y1="106" x2="114" y2="106"/>
+            <line x1="14" y1="126" x2="114" y2="126"/><line x1="14" y1="146" x2="114" y2="146"/>
+          </g>
+          <line x1="12" y1="86" x2="118" y2="86" stroke="#1B1B1A" stroke-width="1.1" marker-end="url(#arr81)"/>
+          <line x1="44" y1="156" x2="44" y2="10" stroke="#1B1B1A" stroke-width="1.1" marker-end="url(#arr81)"/>
+          <!-- (d): y = -2x + 3 => (-0.4, 3.8) -> (36, 10) to (2.6, -2.2) -> (96, 130) -->
+          <line x1="36" y1="10" x2="96" y2="130" stroke="#1D6FA5" stroke-width="1.7"/>
+          <!-- (d'): y = 4x - 3 => (-0.2, -3.8) -> (40, 162) to (1.6, 3.4) -> (76, 18) -->
+          <line x1="40" y1="158" x2="76" y2="18" stroke="#D86B32" stroke-width="1.7"/>
+          <circle cx="44" cy="26" r="2.3" fill="#1D6FA5"/><circle cx="84" cy="106" r="2.3" fill="#1D6FA5"/>
+          <circle cx="64" cy="66" r="2.3" fill="#D86B32"/><circle cx="44" cy="146" r="2.3" fill="#D86B32"/>
+          <g font-size="7.5" font-family="serif" fill="#1B1B1A">
+            <text x="36" y="95">O</text><text x="20" y="96">-1</text>
+            <text x="62" y="96">1</text><text x="82" y="96">2</text>
+            <text x="35" y="29">3</text><text x="35" y="69">1</text>
+            <text x="33" y="109">-1</text><text x="33" y="149">-3</text>
+            <text x="48" y="25" fill="#1D6FA5" font-weight="700">A</text>
+            <text x="88" y="109" fill="#1D6FA5" font-weight="700">B</text>
+            <text x="68" y="67" fill="#D86B32" font-weight="700">A'</text>
+            <text x="49" y="149" fill="#D86B32" font-weight="700">B'</text>
+            <text x="95" y="126" fill="#1D6FA5" font-style="italic">(d)</text>
+            <text x="77" y="22" fill="#D86B32" font-style="italic">(d')</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="method-rule-box">
+        <div class="method-rule-label">طريقة</div>
+        <div class="method-rule-body">
+          لإنشاء المستقيم الممثّل لدالة تآلفية في معلم، يكفي تعيين نقطتين منه، ويمكن الاستعانة بجدول قيم مساعد.
+        </div>
+      </div>
+
+      <div class="my-turn-bar">دوري الآن</div>
+      <div class="my-turn-body" style="display:grid; grid-template-columns:1fr 1fr; gap:4mm;">
+        <div>
+          <p style="margin:0;"><span class="sub-q-label">1)</span> <span class="math-inline">$h$</span> دالة تآلفية حيث <span class="math-inline">$h(x) = -\dfrac{3}{2}x + \dfrac{5}{2}$</span>. عيّن صورة العدد <span class="math-inline">$-1$</span> بالدالة <span class="math-inline">$h$</span> والعدد الذي صورته <span class="math-inline">$7$</span>.</p>
+        </div>
+        <div>
+          <p style="margin:0;"><span class="sub-q-label">2)</span> أنشئ في معلم متعامد ومتجانس المستقيم <span class="math-inline">$(d)$</span> الممثّل للدالة <span class="math-inline">$g$</span> حيث <span class="math-inline">$g(x) = -\dfrac{1}{2}x + 2$</span>.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="chapter-ribbon">
+      <span class="chapter-ribbon-text">7 - الدالة التآلفية</span>
+      <span class="chapter-ribbon-num">81</span>
+    </div>
+  </section>
+  <aside class="pdf-scan-panel">
+    <span class="pdf-scan-badge">PDF p. 83 · Book p. 81</span>
+    <img src="assets/scans/p81.jpg" alt="الصفحة 81 الأصلية">
+  </aside>
+</div>
+
+<!-- ==================== ص 82 — معارف (3 و 4) ==================== -->
+<div class="page-spread" id="page-p82" data-page-label="ص 82 — معارف (3–4)">
+  <section class="textbook-page" aria-label="الصفحة 82 — معارف">
+    <div class="section-tab tab-right tab-know">معارف</div>
+
+    <div class="know-topic" style="margin-top: 3mm;">
+      <div class="know-head">
+        <span class="know-num">3</span>
+        <span class="know-title">الأوضاع النسبية للتمثيلين البيانيين لدالة تآلفية والدالة الخطية المرفقة</span>
+        <span class="know-rule"></span>
+      </div>
+      <div class="know-box">
+        <p style="margin:0;">المستقيم <span class="math-inline">$(D)$</span> الممثّل للدالة التآلفية <span class="math-inline">$x \mapsto ax + b$</span> هو صورة المستقيم <span class="math-inline">$(d)$</span> الممثّل للدالة الخطية <span class="math-inline">$x \mapsto ax$</span> بالانسحاب الذي شعاعه <span class="math-inline">$\vec{u}(0\,;\,b)$</span>؛ إذن المستقيمان <span class="math-inline">$(d)$</span> و <span class="math-inline">$(D)$</span> <strong>متوازيان</strong>.</p>
+      </div>
+
+      <!-- 3 Crisp SVG Panels: a > 0, a = 0, a < 0 -->
+      <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:3mm; margin-top:2.5mm; text-align:center;">
+        <div style="border-left:1px solid #C6D9E3; padding-left:2mm;">
+          <svg viewBox="0 0 130 96" width="100%" aria-label="الحالة a أكبر من 0">
+            <line x1="12" y1="78" x2="122" y2="78" stroke="#1B1B1A" stroke-width="1"/>
+            <line x1="34" y1="88" x2="34" y2="10" stroke="#1B1B1A" stroke-width="1"/>
+            <!-- (d): y = 0.6x -->
+            <line x1="18" y1="87.6" x2="114" y2="30" stroke="#1B1B1A" stroke-width="1.3"/>
+            <!-- (D): y = 0.6x + b -->
+            <line x1="18" y1="53.6" x2="102" y2="3.2" stroke="#D86B32" stroke-width="1.6"/>
+            <line x1="34" y1="44" x2="54" y2="44" stroke="#555" stroke-width="0.8" stroke-dasharray="2 1.5"/>
+            <line x1="54" y1="44" x2="54" y2="32" stroke="#D86B32" stroke-width="1"/>
+            <g font-size="8" font-family="serif" fill="#1B1B1A">
+              <text x="27" y="86">0</text><text x="52" y="87">1</text><text x="26" y="61">1</text>
+              <text x="26" y="46" font-style="italic">b</text>
+              <text x="58" y="40" font-style="italic" fill="#D86B32">a</text>
+              <text x="108" y="28" font-style="italic">(d)</text>
+              <text x="74" y="14" font-style="italic" fill="#D86B32">(D)</text>
+            </g>
+          </svg>
+          <div style="font-weight:700; font-size:9pt;">الحالة <span class="math-inline">$a &gt; 0$</span></div>
+        </div>
+
+        <div style="border-left:1px solid #C6D9E3; padding-left:2mm;">
+          <svg viewBox="0 0 130 96" width="100%" aria-label="الحالة a يساوي 0">
+            <line x1="12" y1="78" x2="122" y2="78" stroke="#1B1B1A" stroke-width="1.4"/>
+            <line x1="54" y1="88" x2="54" y2="10" stroke="#1B1B1A" stroke-width="1"/>
+            <!-- (D): y = b -->
+            <line x1="14" y1="36" x2="118" y2="36" stroke="#D86B32" stroke-width="1.6"/>
+            <g font-size="8" font-family="serif" fill="#1B1B1A">
+              <text x="46" y="86">0</text><text x="74" y="87">1</text><text x="46" y="61">1</text>
+              <text x="57" y="32" font-style="italic">b</text>
+              <text x="16" y="73" font-style="italic">(d)</text>
+              <text x="16" y="31" font-style="italic" fill="#D86B32">(D)</text>
+            </g>
+          </svg>
+          <div style="font-weight:700; font-size:9pt;">الحالة <span class="math-inline">$a = 0$</span></div>
+        </div>
+
+        <div>
+          <svg viewBox="0 0 130 96" width="100%" aria-label="الحالة a أصغر من 0">
+            <line x1="12" y1="76" x2="122" y2="76" stroke="#1B1B1A" stroke-width="1"/>
+            <line x1="48" y1="88" x2="48" y2="10" stroke="#1B1B1A" stroke-width="1"/>
+            <!-- (d): y = -0.5x -->
+            <line x1="14" y1="59" x2="92" y2="98" stroke="#1B1B1A" stroke-width="1.3"/>
+            <!-- (D): y = -0.5x + b -->
+            <line x1="14" y1="22" x2="120" y2="75" stroke="#D86B32" stroke-width="1.6"/>
+            <line x1="48" y1="39" x2="68" y2="39" stroke="#555" stroke-width="0.8" stroke-dasharray="2 1.5"/>
+            <line x1="68" y1="39" x2="68" y2="49" stroke="#D86B32" stroke-width="1"/>
+            <g font-size="8" font-family="serif" fill="#1B1B1A">
+              <text x="41" y="85">0</text><text x="66" y="86">1</text><text x="40" y="60">1</text>
+              <text x="40" y="42" font-style="italic">b</text>
+              <text x="72" y="46" font-style="italic" fill="#D86B32">a</text>
+              <text x="14" y="55" font-style="italic">(d)</text>
+              <text x="16" y="19" font-style="italic" fill="#D86B32">(D)</text>
+            </g>
+          </svg>
+          <div style="font-weight:700; font-size:9pt;">الحالة <span class="math-inline">$a &lt; 0$</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="know-topic" style="margin-top: 5mm;">
+      <div class="know-head">
+        <span class="know-num">4</span>
+        <span class="know-title">تناسبية التّزايدات</span>
+        <span class="know-rule"></span>
+      </div>
+
+      <div class="know-grid">
+        <div>
+          <div class="know-box">
+            <div class="know-box-label">خاصية</div>
+            <p style="margin:0;">لتكن <span class="math-inline">$f$</span> دالة تآلفية حيث <span class="math-inline">$f(x) = ax + b$</span>.<br>
+            من أجل كل عددين <span class="math-inline">$x_1$</span> و <span class="math-inline">$x_2$</span> حيث <span class="math-inline">$x_1 \neq x_2$</span>:<br>
+            <span class="math-block" style="margin:1.5mm 0 0;">$a = \dfrac{f(x_2) - f(x_1)}{x_2 - x_1}$</span></p>
+          </div>
+          <p style="margin-top:2mm;"><strong class="know-note-label">ملاحظة:</strong> تعني هذه الخاصية أن تزايد <span class="math-inline">$f(x)$</span> وتزايد <span class="math-inline">$x$</span> متناسبان ومعامل التناسبية هو <span class="math-inline">$a$</span>، وهو معامل توجيه المستقيم الممثّل للدالة <span class="math-inline">$f$</span> الذي يحدّد منحاه.</p>
+        </div>
+
+        <div class="example-col">
+          <div class="example-label">مثال</div>
+          <p style="margin:0 0 2mm;">لتكن <span class="math-inline">$f$</span> دالة تآلفية حيث <span class="math-inline">$f(1) = 2$</span> و <span class="math-inline">$f(4) = 8$</span>.<br>
+          لدينا: <span class="math-inline">$a = \dfrac{f(4) - f(1)}{4 - 1} = \dfrac{8 - 2}{4 - 1} = \dfrac{6}{3} = 2$</span>.</p>
+          <!-- Crisp SVG Slope Triangle for A(1,2) and B(4,8) -->
+          <svg viewBox="0 0 156 156" width="100%" aria-label="مثلث التزايد لمعامل التوجيه a=2">
+            <defs>
+              <marker id="arr82" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+                <path d="M0,1 L7,4 L0,7 Z" fill="#1B1B1A"/>
+              </marker>
+            </defs>
+            <!-- Origin (26, 136), ux = 24px, uy = 14px (y: 0..8 -> 136..24) -->
+            <g stroke="#CFD8DC" stroke-width="0.55">
+              <line x1="50" y1="16" x2="50" y2="136"/><line x1="74" y1="16" x2="74" y2="136"/>
+              <line x1="98" y1="16" x2="98" y2="136"/><line x1="122" y1="16" x2="122" y2="136"/>
+              <line x1="26" y1="122" x2="144" y2="122"/><line x1="26" y1="108" x2="144" y2="108"/>
+              <line x1="26" y1="94" x2="144" y2="94"/><line x1="26" y1="80" x2="144" y2="80"/>
+              <line x1="26" y1="66" x2="144" y2="66"/><line x1="26" y1="52" x2="144" y2="52"/>
+              <line x1="26" y1="38" x2="144" y2="38"/><line x1="26" y1="24" x2="144" y2="24"/>
+            </g>
+            <line x1="16" y1="136" x2="148" y2="136" stroke="#1B1B1A" stroke-width="1.1" marker-end="url(#arr82)"/>
+            <line x1="26" y1="146" x2="26" y2="10" stroke="#1B1B1A" stroke-width="1.1" marker-end="url(#arr82)"/>
+            <!-- Line y = 2x: (0,0)->(26,136), (1,2)->(50,108), (4,8)->(122,24) -->
+            <line x1="26" y1="136" x2="128" y2="17" stroke="#1D6FA5" stroke-width="1.8"/>
+            <!-- Slope triangle A(50,108) -> (122,108) -> B(122,24) -->
+            <polyline points="50,108 122,108 122,24" fill="none" stroke="#C83E32" stroke-width="1.3" stroke-dasharray="3 2"/>
+            <line x1="26" y1="108" x2="50" y2="108" stroke="#7A8A94" stroke-width="0.7" stroke-dasharray="2 2"/>
+            <line x1="26" y1="24" x2="122" y2="24" stroke="#7A8A94" stroke-width="0.7" stroke-dasharray="2 2"/>
+            <circle cx="50" cy="108" r="2.4" fill="#1B1B1A"/>
+            <circle cx="122" cy="24" r="2.4" fill="#1B1B1A"/>
+            <g font-size="7.5" font-family="sans-serif" fill="#1B1B1A">
+              <text x="48" y="146">1</text><text x="72" y="146">2</text>
+              <text x="96" y="146">3</text><text x="120" y="146">4</text>
+              <text x="148" y="144" font-family="serif" font-style="italic">x</text>
+              <text x="6" y="110" font-family="serif" font-style="italic">f(1)</text>
+              <text x="6" y="27" font-family="serif" font-style="italic">f(4)</text>
+              <text x="42" y="104" font-family="serif" font-weight="700">A</text>
+              <text x="114" y="22" font-family="serif" font-weight="700">B</text>
+            </g>
+            <g font-size="7.2" font-family="sans-serif" fill="#C83E32" font-weight="700" text-anchor="middle">
+              <text x="86" y="118">+3 (فرق الفاصلتين)</text>
+              <text x="135" y="68">+6</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-num-tab pos-left">82</div>
+  </section>
+  <aside class="pdf-scan-panel">
+    <span class="pdf-scan-badge">PDF p. 84 · Book p. 82</span>
+    <img src="assets/scans/p82.jpg" alt="الصفحة 82 الأصلية">
+  </aside>
+</div>
+
+<!-- ==================== ص 83 — طرائق (2) ==================== -->
+<div class="page-spread" id="page-p83" data-page-label="ص 83 — طرائق (2)">
+  <section class="textbook-page page-odd" aria-label="الصفحة 83 — طرائق">
+    <div class="section-tab tab-left tab-meth">طرائق</div>
+
+    <div class="method-topic" style="margin-top: 2.5mm;">
+      <div class="method-head">
+        <span class="method-title">• قراءة التمثيل البياني لدالة تآلفية</span>
+        <span class="method-line"></span>
+      </div>
+      <div class="activity-split" style="grid-template-columns: 1.25fr 0.75fr; align-items:center;">
+        <div>
+          <p><span class="method-tag">تمرين:</span> <span class="math-inline">$(d)$</span> هو التمثيل البياني للدالة التآلفية <span class="math-inline">$f$</span> (الشكل المقابل). بقراءة بيانية عيّن: أ) صورة كل من <span class="math-inline">$2$</span> و <span class="math-inline">$-1$</span>؛ &nbsp; ب) العدد <span class="math-inline">$x$</span> حيث <span class="math-inline">$f(x) = 1$</span>.</p>
+          <p><span class="method-tag">حلّ:</span> أ) صورة <span class="math-inline">$2$</span> هي <span class="math-inline">$3$</span>، وصورة <span class="math-inline">$-1$</span> هي <span class="math-inline">$-3$</span>. &nbsp; ب) <span class="math-inline">$x = 1$</span>.</p>
+        </div>
+        <!-- Crisp SVG for f(x) = 2x - 1 -->
+        <svg viewBox="0 0 120 112" width="100%" aria-label="قراءة التمثيل البياني للدالة f(x) = 2x - 1">
+          <!-- Origin (56, 62), unit = 14px -->
+          <g stroke="#CFD8DC" stroke-width="0.5">
+            <line x1="28" y1="8" x2="28" y2="106"/><line x1="42" y1="8" x2="42" y2="106"/>
+            <line x1="70" y1="8" x2="70" y2="106"/><line x1="84" y1="8" x2="84" y2="106"/>
+            <line x1="98" y1="8" x2="98" y2="106"/>
+            <line x1="18" y1="20" x2="108" y2="20"/><line x1="18" y1="34" x2="108" y2="34"/>
+            <line x1="18" y1="48" x2="108" y2="48"/><line x1="18" y1="76" x2="108" y2="76"/>
+            <line x1="18" y1="90" x2="108" y2="90"/><line x1="18" y1="104" x2="108" y2="104"/>
+          </g>
+          <line x1="14" y1="62" x2="112" y2="62" stroke="#1B1B1A" stroke-width="1"/>
+          <line x1="56" y1="108" x2="56" y2="6" stroke="#1B1B1A" stroke-width="1"/>
+          <!-- y = 2x - 1: x=-1.5->y=-4 (35,118) to x=2.5->y=4 (91,6) -->
+          <line x1="39" y1="110" x2="90" y2="8" stroke="#1D6FA5" stroke-width="1.6"/>
+          <!-- Reading guides for (2,3) and (-1,-3) -->
+          <polyline points="84,62 84,20 56,20" fill="none" stroke="#D86B32" stroke-width="0.9" stroke-dasharray="2 1.5"/>
+          <polyline points="42,62 42,104 56,104" fill="none" stroke="#D86B32" stroke-width="0.9" stroke-dasharray="2 1.5"/>
+          <circle cx="84" cy="20" r="2" fill="#D86B32"/><circle cx="42" cy="104" r="2" fill="#D86B32"/>
+          <circle cx="70" cy="48" r="2" fill="#1D6FA5"/>
+          <g font-size="6.8" font-family="sans-serif" fill="#1B1B1A">
+            <text x="68" y="70">1</text><text x="82" y="70">2</text><text x="37" y="70">-1</text>
+            <text x="48" y="50">1</text><text x="48" y="22">3</text><text x="45" y="106">-3</text>
+            <text x="92" y="16" font-family="serif" font-style="italic" fill="#1D6FA5">(d)</text>
+          </g>
+        </svg>
+      </div>
+      <div class="method-rule-box">
+        <div class="method-rule-label">طريقة</div>
+        <div class="method-rule-body">لقراءة صورة <span class="math-inline">$x_0$</span> بدالة تآلفية عُلم تمثيلها البياني <span class="math-inline">$(d)$</span>، نقرأ ترتيب النقطة من <span class="math-inline">$(d)$</span> التي فاصلتها <span class="math-inline">$x_0$</span>.</div>
+      </div>
+    </div>
+
+    <div class="method-topic">
+      <div class="method-head">
+        <span class="method-title">• تعيين دالة تآلفية انطلاقا من عددين وصورتيهما</span>
+        <span class="method-line"></span>
+      </div>
+      <p><span class="method-tag">تمرين:</span> <span class="math-inline">$f$</span> دالة تآلفية حيث <span class="math-inline">$f(-3) = 4$</span> و <span class="math-inline">$f(2) = -1$</span>. عيّن العبارة الجبرية للدالة <span class="math-inline">$f$</span>.</p>
+      <p><span class="method-tag">حلّ:</span> نبحث عن <span class="math-inline">$a$</span> و <span class="math-inline">$b$</span> بحيث <span class="math-inline">$f(x) = ax + b$</span>.<br>
+      • <span class="math-inline">$a = \dfrac{f(2) - f(-3)}{2 - (-3)} = \dfrac{-1 - 4}{5} = -1$</span>، إذن <span class="math-inline">$f(x) = -x + b$</span>.<br>
+      • وبما أن <span class="math-inline">$f(2) = -1$</span> فإن <span class="math-inline">$-2 + b = -1$</span> أي <span class="math-inline">$b = 1$</span>. ومنه <span class="math-inline">$f(x) = -x + 1$</span>.</p>
+      <div class="method-rule-box">
+        <div class="method-rule-label">طريقة</div>
+        <div class="method-rule-body">لتعيين <span class="math-inline">$a$</span> و <span class="math-inline">$b$</span> علما أن <span class="math-inline">$f(x_1) = y_1$</span> و <span class="math-inline">$f(x_2) = y_2$</span>، نحسب <span class="math-inline">$a$</span> بتناسبية التزايدات ثم نحل المعادلة <span class="math-inline">$ax_1 + b = y_1$</span> لإيجاد <span class="math-inline">$b$</span>.</div>
+      </div>
+    </div>
+
+    <div class="method-topic">
+      <div class="method-head">
+        <span class="method-title">• تعيين دالة تآلفية انطلاقا من تمثيلها البياني</span>
+        <span class="method-line"></span>
+      </div>
+      <div class="activity-split" style="grid-template-columns: 1.25fr 0.75fr; align-items:center;">
+        <div>
+          <p><span class="method-tag">تمرين:</span> <span class="math-inline">$(d)$</span> هو التمثيل البياني للدالة التآلفية <span class="math-inline">$f$</span> (الشكل المقابل). عيّن <span class="math-inline">$f(x)$</span>.</p>
+          <p><span class="method-tag">حلّ:</span> لدينا <span class="math-inline">$f(x) = ax + b$</span>:<br>
+          • الترتيب عند المبدأ هو <span class="math-inline">$b = f(0) = 1$</span>.<br>
+          • عند الانتقال بـ <span class="math-inline">$+1$</span> على محور الفواصل، نصعد بـ <span class="math-inline">$+\dfrac{1}{2}$</span>، إذن <span class="math-inline">$a = \dfrac{1}{2}$</span> ومنه <span class="math-inline">$f(x) = \dfrac{1}{2}x + 1$</span>.</p>
+        </div>
+        <!-- Crisp SVG for f(x) = 0.5x + 1 with slope triangle -->
+        <svg viewBox="0 0 130 74" width="100%" aria-label="قراءة a و b من التمثيل البياني">
+          <!-- Origin (56, 54), unit = 20px -->
+          <line x1="10" y1="54" x2="124" y2="54" stroke="#1B1B1A" stroke-width="1"/>
+          <line x1="56" y1="68" x2="56" y2="6" stroke="#1B1B1A" stroke-width="1"/>
+          <!-- y = 0.5x + 1: x=-2.2 -> y=-0.1 (12,56); x=3 -> y=2.5 (116,4) -->
+          <line x1="12" y1="56" x2="116" y2="4" stroke="#2D7A4F" stroke-width="1.6"/>
+          <polyline points="56,34 76,34 76,24" fill="none" stroke="#D86B32" stroke-width="1.1" stroke-dasharray="2 1.5"/>
+          <circle cx="56" cy="34" r="2.2" fill="#1B1B1A"/>
+          <g font-size="7" font-family="serif" fill="#1B1B1A">
+            <text x="48" y="63">0</text><text x="74" y="63">1</text><text x="94" y="63">2</text>
+            <text x="33" y="63">-1</text><text x="14" y="63">-2</text>
+            <text x="48" y="37">1</text><text x="48" y="17">2</text>
+            <text x="64" y="42" fill="#D86B32">1</text>
+            <text x="79" y="31" fill="#D86B32" font-style="italic">a</text>
+            <text x="108" y="16" fill="#2D7A4F" font-style="italic">(d)</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="my-turn-bar">دوري الآن</div>
+      <div class="my-turn-body" style="display:grid; grid-template-columns:1fr 1.25fr; gap:3mm; align-items:center;">
+        <div>
+          <p style="margin:0;"><span class="sub-q-label">1)</span> أنشئ في معلم متعامد ومتجانس المستقيم <span class="math-inline">$(d)$</span> الممثّل للدالة <span class="math-inline">$g(x) = -\dfrac{1}{2}x + 2$</span>.</p>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 34mm; gap:2mm; align-items:center;">
+          <p style="margin:0;"><span class="sub-q-label">2)</span> إليك التمثيل البياني <span class="math-inline">$(d)$</span> لدالة تآلفية <span class="math-inline">$f$</span>. عيّن بيانيا صورة <span class="math-inline">$2$</span> ثم العدد الذي صورته <span class="math-inline">$2$</span>.</p>
+          <svg viewBox="0 0 100 66" width="100%" aria-label="تمثيل دالة تآلفية لقراءة الصورة والسابقة">
+            <!-- Origin (30, 48), unit = 16px; line y = -x + 1 -->
+            <line x1="8" y1="48" x2="94" y2="48" stroke="#1B1B1A" stroke-width="0.9"/>
+            <line x1="30" y1="62" x2="30" y2="6" stroke="#1B1B1A" stroke-width="0.9"/>
+            <line x1="14" y1="16" x2="66" y2="62" stroke="#1D6FA5" stroke-width="1.5"/>
+            <g font-size="6.5" font-family="sans-serif" fill="#1B1B1A">
+              <text x="23" y="55">0</text><text x="45" y="56">1</text><text x="61" y="56">2</text>
+              <text x="22" y="34">1</text><text x="22" y="18">2</text>
+              <text x="38" y="28" font-family="serif" font-style="italic" fill="#1D6FA5">(d)</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="chapter-ribbon">
+      <span class="chapter-ribbon-text">7 - الدالة التآلفية</span>
+      <span class="chapter-ribbon-num">83</span>
+    </div>
+  </section>
+  <aside class="pdf-scan-panel">
+    <span class="pdf-scan-badge">PDF p. 85 · Book p. 83</span>
+    <img src="assets/scans/p83.jpg" alt="الصفحة 83 الأصلية">
+  </aside>
+</div>

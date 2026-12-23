@@ -124,7 +124,12 @@ const BIN = new Set([
   '∈', '∉', '⊂', '∪', '∩', '⇒', '⇔', '→', '⊥', '∥',
 ]);
 const OPGLYPH: Record<string, string> = { '*': '×', '-': '−' };
-const UNITS = /^(km²|km|hm|dam|dm²|dm³|dm|cm²|cm³|cm|mm|m²|m³|m|kg|hg|dag|dg|cg|mg|g|hL|daL|dL|cL|mL|ml|cl|dl|L|min|h|s|DA)(?![A-Za-z])/;
+const COMPOUND_UNITS_SRC =
+  'DA\\/kg|DA\\/m²|DA\\/m|DA\\/L|DA\\/h|km\\/h|m\\/s|m\\/min|cm\\/s|L\\/min|L\\/s|g\\/cm³|kg\\/m³|g\\/L|mol\\/L|rad\\/s';
+const SIMPLE_UNITS_SRC =
+  'km²|km|hm|dam|dm²|dm³|dm|cm²|cm³|cm|mm|m²|m³|m|kg|hg|dag|dg|cg|mg|g|hL|daL|dL|cL|mL|ml|cl|dl|L|min|h|s|DA|ua';
+const UNITS = new RegExp(`^(${COMPOUND_UNITS_SRC}|${SIMPLE_UNITS_SRC})(?![A-Za-z])`);
+const UNIT_TOKEN_EXACT_RE = new RegExp(`^(?:${COMPOUND_UNITS_SRC}|${SIMPLE_UNITS_SRC})$`);
 const SKILL_ID_RE = /^[1-5]A[PMS](?:-[A-Z]{1,3})?-\d{3}$/;
 const TRACK_CODE_RE = /^[1-5]A[PMS](?:-[A-Z]{1,3})?$/;
 
@@ -629,13 +634,11 @@ function segment(rawLine: string): Seg[] {
       return { v: core, c: classify(core), trail };
     });
 
-  // Units like "cm", "m", "L", "DA", "kg" stay attached to the number before them
+  // Units like "cm", "m", "L", "DA", "kg", "DA/kg", "km/h" stay attached to the number before them
   tks.forEach((t, i) => {
     if (
-      t.c !== 'text' ||
-      !/^(km²|km|hm|dam|dm²|dm³|dm|cm²|cm³|cm|mm|m²|m³|m|kg|hg|dag|dg|cg|mg|g|hL|daL|dL|cL|mL|ml|cl|dl|L|min|h|s|DA)$/.test(
-        t.v
-      )
+      (t.c !== 'text' && t.c !== 'math') ||
+      !UNIT_TOKEN_EXACT_RE.test(t.v)
     ) {
       return;
     }

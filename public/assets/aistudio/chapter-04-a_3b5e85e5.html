@@ -1,0 +1,570 @@
+<!-- =========================================================================
+     الباب 4: المعادلات والمتراجحات — الصفحات 43 إلى 48 (طبعة QED التربوية المطابقة للمنهاج)
+     ========================================================================= -->
+
+<!-- ==================== ص 43 — تقديم الباب 4 ==================== -->
+<div class="page-spread" id="page-p43" data-page-label="ص 43 — تقديم الباب 4">
+  <section class="textbook-page opener-page" aria-label="الصفحة 43 — تقديم الباب الرابع">
+    <header class="opener-header">
+      <div class="opener-num-box" style="background:#D96B52;">4</div>
+      <h2 class="opener-title-bar" style="color:#C8543C; font-size:15.5pt;">معادلات ومتراجحات من الدرجة الأولى بمجهول واحد</h2>
+    </header>
+
+    <div class="opener-top-grid">
+      <div class="objectives-box">
+        <div class="objectives-head">سأتعلّم في هذا الباب</div>
+        <ul class="objectives-list">
+          <li>حلّ معادلة يؤول حلّها إلى حلّ «معادلة جداء معدوم».</li>
+          <li>حلّ متراجحة من الدرجة الأولى بمجهول واحد وتمثيل حلولها على مستقيم مدرّج.</li>
+          <li>ترييض وحلّ مشكلات بتوظيف معادلات أو متراجحات من الدرجة الأولى بمجهول واحد.</li>
+        </ul>
+      </div>
+
+      <article class="history-card">
+        <div>
+          <strong>محمد بن موسى الخوارزمي (780–850 م):</strong> عالم رياضيات وفلكي موسوعي، وضع الأسس العلمية لعلم الجبر في كتابه الشهير «المختصر في حساب الجبر والمقابلة». صنّف الخوارزمي المقادير الجبرية إلى ثلاثة أنواع: <strong>الجذر</strong> (<span class="math-inline">$x$</span>)، و<strong>المال</strong> (<span class="math-inline">$x^2$</span>)، و<strong>العدد المفرد</strong>. كما استعمل البراهين الهندسية لإكمال المربع وحلّ معادلات من مثل <span class="math-inline">$x^2 + 8x = 33$</span> بإيجاد جذرها الموجب <span class="math-inline">$3$</span>.
+        </div>
+        <figure class="history-portrait" style="margin:0;">
+          <img src="assets/images/p43-khwarizmi.png" alt="الخوارزمي (780م - 850م)">
+          <figcaption class="history-caption">الخوارزمي (780–850 م)</figcaption>
+        </figure>
+      </article>
+    </div>
+
+    <div class="challenge-box">
+      <div>
+        <div class="challenge-label">تحدّ</div>
+        <p style="margin:0;">
+          في الشكل المقابل، <span class="math-inline">$ABCD$</span> و <span class="math-inline">$AEGF$</span> مربّعان حيث يمثّل <span class="math-inline">$x$</span> طول ضلع المربّع <span class="math-inline">$AEGF$</span>، وطول القطعة <span class="math-inline">$EB$</span> يساوي <span class="math-inline">$5$</span>.<br>
+          عيّن قيمة <span class="math-inline">$x$</span> الموجبة علما أنّ <span class="math-inline">$x^2 + 10x = 56$</span>.
+        </p>
+      </div>
+      <div style="text-align:center; background:#FFFFFF; border-radius:3mm; padding:2mm;">
+        <svg viewBox="0 0 132 132" width="118" aria-label="مربع ABCD مقسم لإكمال المربع x+5">
+          <rect x="20" y="20" width="92" height="92" fill="#FFFFFF" stroke="#1B1B1A" stroke-width="1.4"/>
+          <rect x="20" y="20" width="54" height="54" fill="#FCE9DE" stroke="#1B1B1A" stroke-width="1.2"/>
+          <line x1="74" y1="20" x2="74" y2="112" stroke="#1B1B1A" stroke-width="1.1"/>
+          <line x1="20" y1="74" x2="112" y2="74" stroke="#1B1B1A" stroke-width="1.1"/>
+          <!-- Right angle markers -->
+          <rect x="20" y="20" width="7" height="7" fill="none" stroke="#C8543C" stroke-width="1"/>
+          <rect x="105" y="20" width="7" height="7" fill="none" stroke="#C8543C" stroke-width="1"/>
+          <rect x="20" y="105" width="7" height="7" fill="none" stroke="#C8543C" stroke-width="1"/>
+          <rect x="105" y="105" width="7" height="7" fill="none" stroke="#C8543C" stroke-width="1"/>
+          <!-- Tick marks on x sides -->
+          <line x1="45" y1="16" x2="45" y2="24" stroke="#1B1B1A" stroke-width="1"/>
+          <line x1="49" y1="16" x2="49" y2="24" stroke="#1B1B1A" stroke-width="1"/>
+          <line x1="16" y1="45" x2="24" y2="45" stroke="#1B1B1A" stroke-width="1"/>
+          <line x1="16" y1="49" x2="24" y2="49" stroke="#1B1B1A" stroke-width="1"/>
+          <!-- Labels -->
+          <g font-size="9" font-family="serif" fill="#1B1B1A">
+            <text x="10" y="20">A</text><text x="72" y="15">E</text><text x="115" y="20">B</text>
+            <text x="10" y="77">F</text><text x="77" y="84">G</text><text x="115" y="77">H</text>
+            <text x="10" y="118">D</text><text x="72" y="124">K</text><text x="115" y="118">C</text>
+            <text x="90" y="14" font-weight="700" fill="#C8543C">5</text>
+            <text x="7" y="49" font-style="italic" font-weight="700">x</text>
+            <text x="9" y="96" font-weight="700" fill="#C8543C">5</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="ready-box">
+      <div class="ready-head">
+        <span class="ready-title">أستعدّ</span>
+        <span class="ready-subtitle">أصحيح أم خاطئ؟ برّر إجابتك.</span>
+      </div>
+      <ol class="ready-list">
+        <li><span class="sub-q-label">1)</span> إذا كان <span class="math-inline">$3x - 1 = 0$</span> فإنّ <span class="math-inline">$x = 1$</span>.</li>
+        <li><span class="sub-q-label">2)</span> حلّ المعادلة <span class="math-inline">$3x + 5 = x + 5$</span> هو <span class="math-inline">$0$</span>.</li>
+        <li><span class="sub-q-label">3)</span> نشر الجداء <span class="math-inline">$x(x - 2)$</span> هو <span class="math-inline">$x^2 - 2x$</span>.</li>
+        <li><span class="sub-q-label">4)</span> تحليل المجموع <span class="math-inline">$5x^2 + x$</span> هو <span class="math-inline">$x(5x + 1)$</span>.</li>
+        <li><span class="sub-q-label">5)</span> تحليل العبارة <span class="math-inline">$b^2 + 12b + 36$</span> هو <span class="math-inline">$(b + 6)^2$</span>.</li>
+        <li><span class="sub-q-label">6)</span> إذا كان <span class="math-inline">$18x < 0$</span> فإنّ <span class="math-inline">$x$</span> يمكن أن يساوي <span class="math-inline">$0$</span>.</li>
+        <li><span class="sub-q-label">7)</span> إذا كان <span class="math-inline">$2x - 3 \le 6$</span> فإنّ <span class="math-inline">$x$</span> يمكن أن يساوي <span class="math-inline">$\dfrac{9}{2}$</span>.</li>
+        <li><span class="sub-q-label">8)</span> بطرح العدد <span class="math-inline">$3$</span> من طرفي المتباينة <span class="math-inline">$5x + 3 > -2$</span> نحصل على <span class="math-inline">$5x > -5$</span>.</li>
+        <li><span class="sub-q-label">9)</span> بقسمة طرفي المتباينة <span class="math-inline">$4x < -3$</span> على <span class="math-inline">$4$</span> نحصل على <span class="math-inline">$x < \dfrac{3}{4}$</span>.</li>
+        <li><span class="sub-q-label">10)</span> بقسمة طرفي المتباينة <span class="math-inline">$-3x \ge -2$</span> على <span class="math-inline">$(-3)$</span> نحصل على <span class="math-inline">$x \le \dfrac{2}{3}$</span>.</li>
+        <li><span class="sub-q-label">11)</span> إذا كان <span class="math-inline">$x \le 4$</span> فإنّ <span class="math-inline">$-2x \ge -8$</span>.</li>
+      </ol>
+    </div>
+
+    <div class="qed-layer-strip">
+      <span>طبقة QED البيداغوجية — المهارات المرتبطة بالباب 4:</span>
+      <div class="qed-layer-links">
+        <a class="qed-chip" href="/halmos-lesson?id=4AM-006" target="_blank">Halmos: 4AM-006 (معادلات الجداء المعدوم)</a>
+        <a class="qed-chip" href="/halmos-lesson?id=4AM-007" target="_blank">Halmos: 4AM-007 (المتراجحات وتمثيلها)</a>
+        <a class="qed-chip" href="/decortiqueur?grade=4AM" target="_blank">Decortiqueur 4AM</a>
+      </div>
+    </div>
+
+    <div class="page-num-tab pos-left">43</div>
+  </section>
+  <aside class="pdf-scan-panel">
+    <span class="pdf-scan-badge">PDF p. 45 · Book p. 43</span>
+    <img src="assets/scans/p43.jpg" alt="الصفحة 43 الأصلية">
+  </aside>
+</div>
+
+<!-- ==================== ص 44 — أنشطة (1 و 2) ==================== -->
+<div class="page-spread" id="page-p44" data-page-label="ص 44 — أنشطة (1–2)">
+  <section class="textbook-page ch2-rose" aria-label="الصفحة 44 — أنشطة">
+    <div class="section-tab tab-right tab-rose">أنشطة</div>
+
+    <div class="activity-block" style="margin-top: 3mm;">
+      <div class="activity-head">
+        <span class="activity-num">1</span>
+        <span class="activity-title">المعادلات من الدرجة الأولى بمجهول واحد</span>
+        <span class="activity-rule"></span>
+      </div>
+      <div class="activity-split" style="grid-template-columns: 1.25fr 0.75fr; align-items:center;">
+        <div>
+          <p><span class="sub-q-label">1)</span> تحقّق أنّه عند اختيار العدد <span class="math-inline">$3$</span> في البداية نحصل على النتيجة <span class="math-inline">$28$</span>.</p>
+          <p><span class="sub-q-label">2)</span> بيّن أنّه عند اختيار العدد <span class="math-inline">$x$</span> في البداية نحصل في نهاية البرنامج على العبارة <span class="math-inline">$8x + 4$</span>.</p>
+          <p><span class="sub-q-label">3)</span> اختار أمين عددا وطبّق البرنامج فحصل على <span class="math-inline">$-20$</span>. ما هو العدد الذي اختاره في البداية؟</p>
+          <p><span class="sub-q-label">4)</span> اختارت سارة عددا وطبّقت البرنامج فحصلت على ثلاثة أضعاف العدد الذي اختارته. ما هو هذا العدد؟</p>
+        </div>
+        <div style="background:#FCE9DE; border:1px solid #E39F7E; border-radius:2.5mm; padding:2.5mm 3.5mm; font-size:9pt;">
+          <strong>برنامج حساب:</strong><br>
+          • اختر عددا.<br>
+          • اضربه في <span class="math-inline">$4$</span> ثم اطرح <span class="math-inline">$3$</span>.<br>
+          • اضرب الناتج في <span class="math-inline">$2$</span>.<br>
+          • أضف <span class="math-inline">$10$</span> وأعلن النتيجة.
+        </div>
+      </div>
+    </div>
+
+    <div class="activity-block" style="margin-top: 3mm;">
+      <div class="activity-head">
+        <span class="activity-num">2</span>
+        <span class="activity-title">خاصية الجداء المعدوم</span>
+        <span class="activity-rule"></span>
+      </div>
+
+      <p><strong>الجداء المعدوم:</strong><br>
+      <span class="sub-q-label">1)</span> انقل وأكمل كل مساواة: <span class="math-inline">$5 \times \dots = 0 \text{ ، } \dots \times (-4) = 0 \text{ ، } \dfrac{2}{9} \times \dots = 0 \text{ ، } \dots \times \sqrt{5} = 0$</span>.<br>
+      <span class="sub-q-label">2)</span> <span class="math-inline">$a$</span> و <span class="math-inline">$b$</span> عددان حقيقيان؛ إذا كان <span class="math-inline">$a \times b = 0$</span> فإنّ <span class="math-inline">$a = \dots$</span> أو <span class="math-inline">$b = \dots$</span>.<br>
+      <span class="sub-q-label">3)</span> صُغْ جملة لغوية دقيقة تعبّر عن هذه الخاصية، والتي تُسمّى <strong>خاصية الجداء المعدوم</strong>.</p>
+
+      <div class="activity-subhead">تطبيق أ) حلّ معادلة من الشكل <span class="math-inline">$(ax + b)(cx + d) = 0$</span></div>
+      <p><span class="sub-q-label">1)</span> لاحظ حلّ كل من كريم ومريم للمعادلة <span class="math-inline">$4(x - 3) = 0$</span>، ثم حدّد أيّهما وظّف خاصية الجداء المعدوم واشرح طريقة الآخر:</p>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:4mm; margin:2mm 0;">
+        <div class="cahier-note">
+          <strong>كريم:</strong><br>
+          4(x − 3) = 0<br>
+          4x − 12 = 0<br>
+          4x = 12 &nbsp; ومنه &nbsp; x = 3
+        </div>
+        <div class="cahier-note">
+          <strong>مريم:</strong><br>
+          4(x − 3) = 0<br>
+          بما أن 4 ≠ 0 فإن x − 3 = 0<br>
+          ومنه &nbsp; x = 3
+        </div>
+      </div>
+
+      <p><span class="sub-q-label">2)</span> حلّ المعادلة <span class="math-inline">$-1{,}5(2x + 6) = 0$</span> بطريقة كريم، ثم بطريقة مريم.<br>
+      <span class="sub-q-label">3)</span> حلّ المعادلة <span class="math-inline">$(x - 5)(x + 4) = 0$</span>.</p>
+
+      <div class="activity-subhead">تطبيق ب) حلّ معادلة تؤول إلى الشكل <span class="math-inline">$(ax + b)(cx + d) = 0$</span></div>
+      <p>نعتبر المعادلة <span class="math-inline">$(E) : (2 - 3x)(x + 4) + 5(x + 4) = 0$</span>.<br>
+      <span class="sub-q-label">1)</span> تحقّق أنّ <span class="math-inline">$(2 - 3x)(x + 4) + 5(x + 4) = (x + 4)(7 - 3x)$</span>.<br>
+      <span class="sub-q-label">2)</span> استنتج حلول المعادلة <span class="math-inline">$(E)$</span>.</p>
+    </div>
+
+    <div class="page-num-tab pos-left">44</div>
+  </section>
+  <aside class="pdf-scan-panel">
+    <span class="pdf-scan-badge">PDF p. 46 · Book p. 44</span>
+    <img src="assets/scans/p44.jpg" alt="الصفحة 44 الأصلية">
+  </aside>
+</div>
+
+<!-- ==================== ص 45 — أنشطة (3) ==================== -->
+<div class="page-spread" id="page-p45" data-page-label="ص 45 — أنشطة (3)">
+  <section class="textbook-page page-odd" aria-label="الصفحة 45 — أنشطة">
+    <div class="section-tab tab-left tab-act">أنشطة</div>
+
+    <div class="activity-block" style="margin-top: 3mm;">
+      <div class="activity-head">
+        <span class="activity-num">3</span>
+        <span class="activity-title">المتراجحات من الدرجة الأولى بمجهول واحد</span>
+        <span class="activity-rule"></span>
+      </div>
+
+      <p>لتحضير مطويات مراجعة، تقترح مكتبة حيّ تسعيرة قدرها <span class="math-inline">$4\,\text{DA}$</span> لكل ورقة مطبوعة مضافا إليها <span class="math-inline">$80\,\text{DA}$</span> مقابل التغليف. يملك نسيم مبلغا لا يتجاوز <span class="math-inline">$200\,\text{DA}$</span>.</p>
+      <p><span class="sub-q-label">1)</span> هل يمكن لنسيم طباعة وتغليف: أ) <span class="math-inline">$35$</span> ورقة؟ &nbsp; ب) <span class="math-inline">$30$</span> ورقة؟ &nbsp; جـ) <span class="math-inline">$24$</span> ورقة؟</p>
+      <p><span class="sub-q-label">2)</span> نرمز إلى عدد الأوراق المطبوعة بالرمز <span class="math-inline">$x$</span>.<br>
+      أ) من بين المتباينات الآتية، حدّد المتباينة التي تترجم شرط ميزانية نسيم:</p>
+
+      <div style="display:flex; justify-content:space-around; gap:3mm; margin:2mm 0;">
+        <span style="background:#FCE9DE; border:1px solid #E39F7E; border-radius:2mm; padding:1.2mm 4mm;"><span class="math-inline">$200x + 80 \le 4$</span></span>
+        <span style="background:#FCE9DE; border:1px solid #E39F7E; border-radius:2mm; padding:1.2mm 4mm;"><span class="math-inline">$200x - 80 \le 4$</span></span>
+        <span style="background:#FCE9DE; border:1px solid #E39F7E; border-radius:2mm; padding:1.2mm 4mm;"><span class="math-inline">$4x + 80 \le 200$</span></span>
+      </div>
+
+      <p>ب) اقترح قيمة للعدد <span class="math-inline">$x$</span> توافق ميزانية نسيم، وقيمة أخرى لا توافقها.</p>
+
+      <div style="background:#FBF5DC; border:1px solid #E2C678; border-radius:2mm; padding:1.8mm 3.5mm; margin:2mm 0; font-size:9pt;">
+        • كل متباينة من المتباينات السابقة تُسمّى <strong>متراجحة ذات المجهول <span class="math-inline">$x$</span></strong>.<br>
+        • كل قيمة للمجهول <span class="math-inline">$x$</span> تجعل المتباينة صحيحة تُسمّى <strong>حلاّ لهذه المتراجحة</strong>.
+      </div>
+
+      <p>جـ) هل العدد <span class="math-inline">$12$</span> حلّ للمتراجحة <span class="math-inline">$4x + 80 \le 200$</span>؟ السؤال نفسه من أجل العدد <span class="math-inline">$32$</span>.</p>
+
+      <div class="activity-subhead">حلّ متراجحة وتمثيل حلولها بيانيا</div>
+      <p>نريد حلّ المتراجحة <span class="math-inline">$-2x + 7 \le 15$</span> وتمثيل حلولها على مستقيم مدرّج.<br>
+      <span class="sub-q-label">1)</span> انقل ثم أتمم المخطط المقابل مع تبرير كل خطوة:</p>
+
+      <div style="text-align:center; margin:1.5mm 0;">
+        <svg viewBox="0 0 320 96" width="280" aria-label="مخطط خطوات حل المتراجحة -2x + 7 <= 15">
+          <rect x="20" y="6" width="142" height="22" rx="4" fill="#FCE9DE" stroke="#D97A5C" stroke-width="1.1"/>
+          <text x="91" y="21" text-anchor="middle" font-size="11" font-family="serif" fill="#1B1B1A" direction="ltr">-2x + 7 ≤ 15</text>
+
+          <rect x="20" y="38" width="142" height="22" rx="4" fill="#FCE9DE" stroke="#D97A5C" stroke-width="1.1"/>
+          <text x="91" y="53" text-anchor="middle" font-size="11" font-family="serif" fill="#1B1B1A" direction="ltr">-2x  ...  8</text>
+
+          <rect x="20" y="70" width="142" height="22" rx="4" fill="#FCE9DE" stroke="#D97A5C" stroke-width="1.1"/>
+          <text x="91" y="85" text-anchor="middle" font-size="11" font-family="serif" fill="#1B1B1A" direction="ltr">x  ...  -4</text>
+
+          <!-- Step circles -->
+          <circle cx="188" cy="33" r="12" fill="#FFFFFF" stroke="#D97A5C" stroke-width="1.1"/>
+          <text x="188" y="37" text-anchor="middle" font-size="10" font-family="serif" fill="#1B1B1A">− ...</text>
+          <rect x="212" y="22" width="84" height="20" rx="3" fill="#FFFFFF" stroke="#D97A5C" stroke-width="1"/>
+          <text x="254" y="35" text-anchor="middle" font-size="9.5" font-family="sans-serif" fill="#1B1B1A">الخطوة 1</text>
+
+          <circle cx="188" cy="65" r="12" fill="#FFFFFF" stroke="#D97A5C" stroke-width="1.1"/>
+          <text x="188" y="69" text-anchor="middle" font-size="10" font-family="serif" fill="#1B1B1A">÷ ...</text>
+          <rect x="212" y="54" width="84" height="20" rx="3" fill="#FFFFFF" stroke="#D97A5C" stroke-width="1"/>
+          <text x="254" y="67" text-anchor="middle" font-size="9.5" font-family="sans-serif" fill="#1B1B1A">الخطوة 2</text>
+        </svg>
+      </div>
+
+      <p><span class="sub-q-label">2)</span> نقبل أنّ حلول المتراجحة <span class="math-inline">$-2x + 7 \le 15$</span> هي نفسها حلول المتراجحة <span class="math-inline">$x \ge -4$</span>. اعتمادا على السطرين الأولين من الجدول الآتي، أتمم السطر الأخير:</p>
+
+      <table class="mcq-table" style="font-size:8.6pt; margin-top:1.5mm;">
+        <thead>
+          <tr>
+            <th style="width:22%;">المتراجحة</th>
+            <th style="width:34%;">حلول المتراجحة بجملة لغوية</th>
+            <th style="width:44%;">التمثيل البياني لحلولها</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="text-align:center;"><span class="math-inline">$x < 4$</span></td>
+            <td>كل قيم <span class="math-inline">$x$</span> الأصغر تماما من <span class="math-inline">$4$</span></td>
+            <td style="padding:1.5mm;">
+              <!-- x < 4: red ray LEFT of 4, bracket [ facing RIGHT (away from solutions) -->
+              <svg viewBox="0 0 210 34" width="100%" aria-label="تمثيل x أصغر من 4">
+                <line x1="10" y1="14" x2="105" y2="14" stroke="#D13B2E" stroke-width="2.2"/>
+                <line x1="105" y1="14" x2="196" y2="14" stroke="#1B1B1A" stroke-width="1.4"/>
+                <polygon points="196,11 203,14 196,17" fill="#1B1B1A"/>
+                <!-- Ticks -->
+                <g stroke="#1B1B1A" stroke-width="1">
+                  <line x1="30" y1="10" x2="30" y2="18"/><line x1="55" y1="10" x2="55" y2="18"/>
+                  <line x1="80" y1="10" x2="80" y2="18"/><line x1="130" y1="10" x2="130" y2="18"/>
+                  <line x1="155" y1="10" x2="155" y2="18"/><line x1="180" y1="10" x2="180" y2="18"/>
+                </g>
+                <!-- Bracket [ at x=105 facing right (excluded) -->
+                <polyline points="111,5 105,5 105,23 111,23" fill="none" stroke="#1B1B1A" stroke-width="1.6"/>
+                <text x="105" y="32" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1B1B1A">4</text>
+                <text x="55" y="29" text-anchor="middle" font-size="8.5" font-family="sans-serif" fill="#D13B2E">حلول المتراجحة</text>
+              </svg>
+            </td>
+          </tr>
+          <tr>
+            <td style="text-align:center;"><span class="math-inline">$x \ge -1$</span></td>
+            <td>كل قيم <span class="math-inline">$x$</span> الأكبر من أو تساوي <span class="math-inline">$-1$</span></td>
+            <td style="padding:1.5mm;">
+              <!-- x >= -1: red ray RIGHT of -1, bracket [ facing RIGHT (toward solutions) -->
+              <svg viewBox="0 0 210 34" width="100%" aria-label="تمثيل x أكبر من أو يساوي -1">
+                <line x1="10" y1="14" x2="75" y2="14" stroke="#1B1B1A" stroke-width="1.4"/>
+                <line x1="75" y1="14" x2="196" y2="14" stroke="#D13B2E" stroke-width="2.2"/>
+                <polygon points="196,11 203,14 196,17" fill="#D13B2E"/>
+                <g stroke="#1B1B1A" stroke-width="1">
+                  <line x1="25" y1="10" x2="25" y2="18"/><line x1="50" y1="10" x2="50" y2="18"/>
+                  <line x1="100" y1="10" x2="100" y2="18"/><line x1="125" y1="10" x2="125" y2="18"/>
+                  <line x1="150" y1="10" x2="150" y2="18"/><line x1="175" y1="10" x2="175" y2="18"/>
+                </g>
+                <!-- Bracket [ at x=75 facing right (included) -->
+                <polyline points="81,5 75,5 75,23 81,23" fill="none" stroke="#1B1B1A" stroke-width="1.6"/>
+                <text x="75" y="32" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1B1B1A" direction="ltr">-1</text>
+                <text x="140" y="29" text-anchor="middle" font-size="8.5" font-family="sans-serif" fill="#D13B2E">حلول المتراجحة</text>
+              </svg>
+            </td>
+          </tr>
+          <tr>
+            <td style="text-align:center;"><span class="math-inline">$-2x + 7 \le 15$</span></td>
+            <td style="text-align:center; color:#888;">............................................</td>
+            <td style="text-align:center; color:#888;">............................................</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="chapter-ribbon">
+      <span class="chapter-ribbon-text">4 - المعادلات والمتراجحات</span>
+      <span class="chapter-ribbon-num">45</span>
+    </div>
+  </section>
+  <aside class="pdf-scan-panel">
+    <span class="pdf-scan-badge">PDF p. 47 · Book p. 45</span>
+    <img src="assets/scans/p45.jpg" alt="الصفحة 45 الأصلية">
+  </aside>
+</div>
+
+<!-- ==================== ص 46 — معارف (1 و 2) ==================== -->
+<div class="page-spread" id="page-p46" data-page-label="ص 46 — معارف (1–2)">
+  <section class="textbook-page" aria-label="الصفحة 46 — معارف">
+    <div class="section-tab tab-right tab-know">معارف</div>
+
+    <div class="know-topic" style="margin-top: 3mm;">
+      <div class="know-head">
+        <span class="know-num">1</span>
+        <span class="know-title">المعادلة من الدرجة الأولى بمجهول واحد</span>
+        <span class="know-rule"></span>
+      </div>
+      <div class="know-grid">
+        <div class="know-box">
+          <div class="know-box-label">قاعدة</div>
+          <p style="margin:0;">يؤول حلّ كل معادلة من الدرجة الأولى بمجهول واحد إلى حلّ معادلة من الشكل <span class="math-inline">$ax = b$</span> حيث <span class="math-inline">$a \neq 0$</span>.<br>
+          الحلّ الوحيد لهذه المعادلة هو العدد <span class="math-inline">$\dfrac{b}{a}$</span>.</p>
+        </div>
+        <div class="example-col">
+          <div class="example-label">مثال</div>
+          <p style="margin:0;">نعتبر المعادلة <span class="math-inline">$5x - 4 = 2x + 7$</span>.<br>
+          بطرح <span class="math-inline">$2x$</span> من الطرفين: <span class="math-inline">$3x - 4 = 7$</span>.<br>
+          بإضافة <span class="math-inline">$4$</span> للطرفين: <span class="math-inline">$3x = 11$</span>.<br>
+          بقسمة الطرفين على <span class="math-inline">$3$</span> نجد <span class="math-inline">$x = \dfrac{11}{3}$</span>.<br>
+          إذن <span class="math-inline">$\dfrac{11}{3}$</span> هو الحلّ الوحيد للمعادلة.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="know-topic" style="margin-top: 4mm;">
+      <div class="know-head">
+        <span class="know-num">2</span>
+        <span class="know-title">معادلات جداء معدوم</span>
+        <span class="know-rule"></span>
+      </div>
+
+      <div class="know-grid">
+        <div class="know-box">
+          <div class="know-box-label">تعريف</div>
+          <p style="margin:0;">كل معادلة من الشكل <span class="math-inline">$(ax + b)(cx + d) = 0$</span>، حيث <span class="math-inline">$a$</span> و <span class="math-inline">$b$</span> و <span class="math-inline">$c$</span> و <span class="math-inline">$d$</span> أعداد حقيقية معلومة، تُسمّى <strong>معادلة جداء معدوم</strong>.</p>
+        </div>
+        <div class="example-col">
+          <div class="example-label">مثال 1</div>
+          <p style="margin:0;">المعادلة <span class="math-inline">$(2x - 5)(-3x + 2) = 0$</span> هي معادلة جداء معدوم.</p>
+        </div>
+      </div>
+
+      <div class="know-grid" style="margin-top:3mm;">
+        <div class="know-box">
+          <div class="know-box-label">خاصية الجداء المعدوم</div>
+          <p style="margin:0;">• إذا كان جداء عاملين معدوما فإنّ أحد هذين العاملين على الأقل معدوم.<br>
+          • بعبارة رمزية: إذا كان <span class="math-inline">$a \times b = 0$</span> فإنّ <span class="math-inline">$a = 0$</span> أو <span class="math-inline">$b = 0$</span>.<br>
+          <strong>ملاحظة:</strong> تسمح هذه الخاصية بحلّ معادلات الجداء المعدوم.</p>
+        </div>
+        <div class="example-col">
+          <div class="example-label">مثال 2</div>
+          <p style="margin:0;"><span class="math-inline">$5x = 0$</span> يعني أنّ <span class="math-inline">$x = 0$</span> لأنّ <span class="math-inline">$5 \neq 0$</span>.</p>
+        </div>
+      </div>
+
+      <div class="know-grid" style="margin-top:3mm;">
+        <div class="know-box">
+          <div class="know-box-label">نتيجة</div>
+          <p style="margin:0;">حلول المعادلة <span class="math-inline">$(ax + b)(cx + d) = 0$</span> هي حلول المعادلتين <span class="math-inline">$ax + b = 0$</span> و <span class="math-inline">$cx + d = 0$</span>.</p>
+        </div>
+        <div class="example-col">
+          <div class="example-label">مثال 3</div>
+          <p style="margin:0;">نحلّ المعادلة <span class="math-inline">$(2x - 5)(-3x + 2) = 0$</span>.<br>
+          المعادلة تعني <span class="math-inline">$2x - 5 = 0$</span> أو <span class="math-inline">$-3x + 2 = 0$</span>.<br>
+          • <span class="math-inline">$2x - 5 = 0$</span> تعني <span class="math-inline">$2x = 5$</span> أي <span class="math-inline">$x = \dfrac{5}{2}$</span>.<br>
+          • <span class="math-inline">$-3x + 2 = 0$</span> تعني <span class="math-inline">$-3x = -2$</span> أي <span class="math-inline">$x = \dfrac{2}{3}$</span>.<br>
+          إذن للمعادلة حلّان هما <span class="math-inline">$\dfrac{5}{2}$</span> و <span class="math-inline">$\dfrac{2}{3}$</span>.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-num-tab pos-left">46</div>
+  </section>
+  <aside class="pdf-scan-panel">
+    <span class="pdf-scan-badge">PDF p. 48 · Book p. 46</span>
+    <img src="assets/scans/p46.jpg" alt="الصفحة 46 الأصلية">
+  </aside>
+</div>
+
+<!-- ==================== ص 47 — طرائق (1) ==================== -->
+<div class="page-spread" id="page-p47" data-page-label="ص 47 — طرائق (1)">
+  <section class="textbook-page page-odd" aria-label="الصفحة 47 — طرائق">
+    <div class="section-tab tab-left tab-meth">طرائق</div>
+
+    <div class="method-topic" style="margin-top: 3.5mm;">
+      <div class="method-head">
+        <span class="method-title">• حلّ معادلة من الدرجة الأولى بمجهول واحد</span>
+        <span class="method-line"></span>
+      </div>
+      <p><span class="method-tag">تمرين:</span> حلّ كل معادلة مما يلي: أ) <span class="math-inline">$3x - 7 = 5$</span> &nbsp; ؛ &nbsp; ب) <span class="math-inline">$3{,}4x + 5{,}2 = 1{,}9x - 0{,}8$</span>.</p>
+      <p><span class="method-tag">حلّ:</span><br>
+      أ) نضيف <span class="math-inline">$7$</span> إلى كل طرف في المعادلة <span class="math-inline">$3x - 7 = 5$</span> فنجد <span class="math-inline">$3x = 12$</span>، وبقسمة الطرفين على <span class="math-inline">$3$</span> نحصل على <span class="math-inline">$x = 4$</span>. إذن الحلّ الوحيد هو <span class="math-inline">$4$</span>.<br>
+      ب) نطرح <span class="math-inline">$1{,}9x$</span> من كل طرف فنجد <span class="math-inline">$1{,}5x + 5{,}2 = -0{,}8$</span>.<br>
+      نطرح <span class="math-inline">$5{,}2$</span> من كل طرف فنجد <span class="math-inline">$1{,}5x = -6$</span>، ومنه <span class="math-inline">$x = \dfrac{-6}{1{,}5} = -4$</span>.<br>
+      إذن للمعادلة <span class="math-inline">$3{,}4x + 5{,}2 = 1{,}9x - 0{,}8$</span> حلّ وحيد هو <span class="math-inline">$-4$</span>.</p>
+    </div>
+
+    <div class="method-topic">
+      <div class="method-head">
+        <span class="method-title">• حلّ معادلة من الشكل <span class="math-inline">$(ax + b)(cx + d) = 0$</span></span>
+        <span class="method-line"></span>
+      </div>
+      <p><span class="method-tag">تمرين:</span> لتكن العبارة <span class="math-inline">$G = (3 - 2x)(5x - 2) - 4(5x - 2)$</span>.<br>
+      1) حلّل العبارة <span class="math-inline">$G$</span> إلى جداء عاملين من الدرجة الأولى. &nbsp; 2) حلّ المعادلة <span class="math-inline">$G = 0$</span>.</p>
+      <p><span class="method-tag">حلّ:</span><br>
+      1) العامل المشترك بين الحدّين هو <span class="math-inline">$(5x - 2)$</span>، ومنه:<br>
+      <span class="math-inline">$G = (5x - 2)[(3 - 2x) - 4] = (5x - 2)(-2x - 1)$</span>.<br>
+      2) حلّ المعادلة <span class="math-inline">$G = 0$</span> يؤول إلى حلّ معادلة الجداء المعدوم <span class="math-inline">$(5x - 2)(-2x - 1) = 0$</span>.<br>
+      معناه: <span class="math-inline">$5x - 2 = 0$</span> أو <span class="math-inline">$-2x - 1 = 0$</span>، أي <span class="math-inline">$x = \dfrac{2}{5}$</span> أو <span class="math-inline">$x = -\dfrac{1}{2}$</span>.<br>
+      إذن للمعادلة <span class="math-inline">$G = 0$</span> حلّان هما <span class="math-inline">$\dfrac{2}{5}$</span> و <span class="math-inline">$-\dfrac{1}{2}$</span>.</p>
+
+      <div class="method-rule-box">
+        <div class="method-rule-label">طريقة</div>
+        <div class="method-rule-body">
+          لحلّ معادلة تؤول إلى جداء معدوم، ننقل جميع الحدود إلى طرف واحد ليصبح الطرف الآخر معدوما، ثم نحلّل الطرف الأول إلى جداء عوامل من الدرجة الأولى ونطبّق خاصية الجداء المعدوم.
+        </div>
+      </div>
+
+      <div class="my-turn-bar">دوري الآن</div>
+      <div class="my-turn-body" style="display:grid; grid-template-columns:1fr 1fr; gap:4mm;">
+        <div>
+          <p><span class="sub-q-label">1)</span> حلّ كل معادلة مما يلي:<br>
+          <span class="math-inline">$9 - 3x = 0 \text{ ، } \dfrac{-x + 5}{3} = \dfrac{2x - 1}{4}$</span><br>
+          <span class="math-inline">$3x - \dfrac{1}{2} = \dfrac{x}{4} + 5$</span></p>
+        </div>
+        <div>
+          <p><span class="sub-q-label">2)</span> حلّ كلاّ من المعادلات الآتية:<br>
+          <span class="math-inline">$5x(-x + 2) = 0 \text{ ، } (3x - 2)^2 = 0$</span><br>
+          <span class="math-inline">$9x^2 - 4 = 0 \text{ ، } 16x^2 = 8x$</span></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="chapter-ribbon">
+      <span class="chapter-ribbon-text">4 - المعادلات والمتراجحات</span>
+      <span class="chapter-ribbon-num">47</span>
+    </div>
+  </section>
+  <aside class="pdf-scan-panel">
+    <span class="pdf-scan-badge">PDF p. 49 · Book p. 47</span>
+    <img src="assets/scans/p47.jpg" alt="الصفحة 47 الأصلية">
+  </aside>
+</div>
+
+<!-- ==================== ص 48 — معارف (3 و 4) ==================== -->
+<div class="page-spread" id="page-p48" data-page-label="ص 48 — معارف (3–4)">
+  <section class="textbook-page" aria-label="الصفحة 48 — معارف">
+    <div class="section-tab tab-right tab-know">معارف</div>
+
+    <div class="know-topic" style="margin-top: 3mm;">
+      <div class="know-head">
+        <span class="know-num">3</span>
+        <span class="know-title">المتراجحات من الدرجة الأولى بمجهول واحد</span>
+        <span class="know-rule"></span>
+      </div>
+      <div class="know-grid">
+        <div>
+          <div class="know-box">
+            <div class="know-box-label">تعريف</div>
+            <p style="margin:0;">• المتراجحة بمجهول <span class="math-inline">$x$</span> هي متباينة قد تكون صحيحة أو خاطئة حسب قيم <span class="math-inline">$x$</span>.<br>
+            • حلّ متراجحة يعني إيجاد جميع قيم <span class="math-inline">$x$</span> التي تجعلها صحيحة.<br>
+            • تكون من الدرجة الأولى بمجهول <span class="math-inline">$x$</span> إذا أمكن كتابتها على أحد الأشكال:<br>
+            <span class="math-inline">$ax+b > cx+d \text{ ، } ax+b < cx+d \text{ ، } ax+b \ge cx+d \text{ ، } ax+b \le cx+d$</span>.</p>
+          </div>
+          <div class="know-box" style="margin-top:2mm;">
+            <div class="know-box-label">قواعد الحلّ</div>
+            <p style="margin:0;">• <strong>نحافظ</strong> على اتجاه المتراجحة عند إضافة أو طرح نفس العدد من طرفيها، وعند ضرب أو قسمة طرفيها على <strong>عدد موجب تماما</strong>.<br>
+            • <strong>نغيّر</strong> اتجاه المتراجحة عند ضرب أو قسمة طرفيها على <strong>عدد سالب تماما</strong>.</p>
+          </div>
+        </div>
+        <div class="example-col">
+          <div class="example-label">مثال 1</div>
+          <p><span class="math-inline">$5x > -4$</span> متراجحة ذات المجهول <span class="math-inline">$x$</span>. من أجل <span class="math-inline">$x = -3$</span> نجد <span class="math-inline">$5(-3) = -15$</span> وبما أنّ <span class="math-inline">$-15 > -4$</span> خاطئة فإنّ <span class="math-inline">$-3$</span> ليس حلاّ للمتراجحة.</p>
+          <div class="example-label">مثال 2</div>
+          <p>1) نحلّ <span class="math-inline">$5x - 2 \le x + 5$</span>:<br>
+          نطرح <span class="math-inline">$x$</span> ونضيف <span class="math-inline">$2$</span>: <span class="math-inline">$4x \le 7$</span>، نقسم على <span class="math-inline">$4 > 0$</span> فنجد <span class="math-inline">$x \le \dfrac{7}{4}$</span> (الاتجاه لا يتغيّر).<br>
+          2) نحلّ <span class="math-inline">$-4x + 3 > 19$</span>:<br>
+          نطرح <span class="math-inline">$3$</span>: <span class="math-inline">$-4x > 16$</span>، نقسم على <span class="math-inline">$-4 < 0$</span> فنجد <span class="math-inline">$x < -4$</span> (الاتجاه يتغيّر).</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="know-topic" style="margin-top: 3mm;">
+      <div class="know-head">
+        <span class="know-num">4</span>
+        <span class="know-title">التمثيل البياني لحلول متراجحة</span>
+        <span class="know-rule"></span>
+      </div>
+      <div class="know-box">
+        <p style="margin:0;">تُمثّل مجموعة حلول متراجحة من الدرجة الأولى على مستقيم عددي مدرّج بجزء ملوّن وعارضة (<span class="math-inline">$[$</span> أو <span class="math-inline">$]$</span>) تبيّن انتماء القيمة الحدّية إلى الحلول من عدمه.</p>
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:4mm; margin-top:2mm;">
+        <div class="example-col">
+          <div class="example-label">مثال 1</div>
+          <p style="margin-bottom:1.5mm;">حلّ المتراجحة <span class="math-inline">$4x \le 3$</span> هو <span class="math-inline">$x \le \dfrac{3}{4}$</span> (كل الأعداد الأصغر من أو تساوي <span class="math-inline">$\dfrac{3}{4}$</span>).</p>
+          <!-- x <= 3/4: red ray LEFT of 3/4, bracket ] facing LEFT (toward solutions) -->
+          <svg viewBox="0 0 210 46" width="100%" aria-label="تمثيل حلول x أصغر من أو يساوي 3 على 4">
+            <line x1="8" y1="20" x2="152" y2="20" stroke="#D13B2E" stroke-width="2.2"/>
+            <line x1="152" y1="20" x2="196" y2="20" stroke="#1B1B1A" stroke-width="1.3"/>
+            <polygon points="196,17 203,20 196,23" fill="#1B1B1A"/>
+            <g stroke="#1B1B1A" stroke-width="1">
+              <line x1="28" y1="16" x2="28" y2="24"/><line x1="76" y1="16" x2="76" y2="24"/>
+              <line x1="124" y1="16" x2="124" y2="24"/><line x1="172" y1="16" x2="172" y2="24"/>
+            </g>
+            <!-- Bracket ] at 152 facing left (toward red) -->
+            <polyline points="146,11 152,11 152,29 146,29" fill="none" stroke="#1B1B1A" stroke-width="1.6"/>
+            <g font-size="8.5" font-family="serif" fill="#1B1B1A" text-anchor="middle">
+              <text x="28" y="34" direction="ltr">-2</text><text x="76" y="34" direction="ltr">-1</text>
+              <text x="124" y="34">0</text><text x="172" y="34">1</text>
+              <text x="152" y="42" font-weight="700" fill="#D13B2E">3/4</text>
+            </g>
+            <text x="80" y="10" text-anchor="middle" font-size="8.5" font-family="sans-serif" fill="#D13B2E">حلول المتراجحة</text>
+          </svg>
+          <p style="margin:1mm 0 0; font-size:8.4pt;"><strong>ملاحظة:</strong> العارضة <span class="math-inline">$]$</span> موجّهة نحو الجزء الملوّن لتدلّ على أنّ <span class="math-inline">$\dfrac{3}{4}$</span> حلّ للمتراجحة.</p>
+        </div>
+
+        <div class="example-col">
+          <div class="example-label">مثال 2</div>
+          <p style="margin-bottom:1.5mm;">المتراجحة <span class="math-inline">$-\dfrac{1}{3}x + 1 < -1$</span> تعطي <span class="math-inline">$-\dfrac{1}{3}x < -2$</span>، وبضرب الطرفين في <span class="math-inline">$(-3)$</span> نجد <span class="math-inline">$x > 6$</span>.</p>
+          <!-- x > 6: red ray RIGHT of 6, bracket ] facing LEFT (away from solutions) -->
+          <svg viewBox="0 0 210 46" width="100%" aria-label="تمثيل حلول x أكبر تماما من 6">
+            <line x1="8" y1="20" x2="112" y2="20" stroke="#1B1B1A" stroke-width="1.3"/>
+            <line x1="112" y1="20" x2="196" y2="20" stroke="#D13B2E" stroke-width="2.2"/>
+            <polygon points="196,17 203,20 196,23" fill="#D13B2E"/>
+            <g stroke="#1B1B1A" stroke-width="1">
+              <line x1="40" y1="16" x2="40" y2="24"/><line x1="76" y1="16" x2="76" y2="24"/>
+              <line x1="148" y1="16" x2="148" y2="24"/><line x1="184" y1="16" x2="184" y2="24"/>
+            </g>
+            <!-- Bracket ] at 112 facing left (away from red) -->
+            <polyline points="106,11 112,11 112,29 106,29" fill="none" stroke="#1B1B1A" stroke-width="1.6"/>
+            <g font-size="8.5" font-family="serif" fill="#1B1B1A" text-anchor="middle">
+              <text x="40" y="34">4</text><text x="76" y="34">5</text>
+              <text x="112" y="38" font-weight="700" fill="#D13B2E">6</text>
+              <text x="148" y="34">7</text><text x="184" y="34">8</text>
+            </g>
+            <text x="158" y="10" text-anchor="middle" font-size="8.5" font-family="sans-serif" fill="#D13B2E">حلول المتراجحة</text>
+          </svg>
+          <p style="margin:1mm 0 0; font-size:8.4pt;"><strong>ملاحظة:</strong> العارضة <span class="math-inline">$]$</span> موجّهة عكس الجزء الملوّن لتدلّ على أنّ <span class="math-inline">$6$</span> ليس حلاّ للمتراجحة.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-num-tab pos-left">48</div>
+  </section>
+  <aside class="pdf-scan-panel">
+    <span class="pdf-scan-badge">PDF p. 50 · Book p. 48</span>
+    <img src="assets/scans/p48.jpg" alt="الصفحة 48 الأصلية">
+  </aside>
+</div>

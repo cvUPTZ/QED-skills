@@ -1,0 +1,500 @@
+<!-- =========================================================================
+     الباب 3: الحساب الحرفي — الصفحات 31 إلى 36 (طبعة QED التربوية المطابقة للمنهاج)
+     ========================================================================= -->
+
+<!-- ==================== ص 31 — تقديم الباب 3 ==================== -->
+<div class="page-spread" id="page-p31" data-page-label="ص 31 — تقديم الباب 3">
+  <section class="textbook-page opener-page" aria-label="الصفحة 31 — تقديم الباب الثالث">
+    <header class="opener-header">
+      <div class="opener-num-box" style="background:#D96B52;">3</div>
+      <h2 class="opener-title-bar" style="color:#C8543C;">الحساب الحَرفي</h2>
+    </header>
+
+    <div class="opener-top-grid">
+      <div class="objectives-box">
+        <div class="objectives-head">سأتعلّم في هذا الباب</div>
+        <ul class="objectives-list">
+          <li>معرفة المتطابقات الشهيرة وتوظيفها في الحساب الذهني وفي النشر والتحليل.</li>
+          <li>نشر وتبسيط عبارات جبرية باستعمال الخاصية التوزيعية والمتطابقات.</li>
+          <li>تحليل عبارات جبرية باستخراج عامل مشترك أو بتوظيف المتطابقات الشهيرة.</li>
+        </ul>
+      </div>
+
+      <article class="history-card">
+        <div>
+          <strong>روني ديكارت (<span class="math-inline">$\text{Descartes}$</span>):</strong> فيلسوف ورياضياتي فرنسي من القرن السابع عشر، أسهم في ترسيخ الجسر بين الجبر والهندسة. فلتصوّر مربع عبارة جبرية مثل <span class="math-inline">$(2x + 1)^2$</span>، يمكن تمثيلها بمساحة مربع ضلعه <span class="math-inline">$2x + 1$</span> مقسّم إلى خانات هندسية مجموع مساحاتها يعطي مباشرة النشر: <span class="math-inline">$(2x + 1)^2 = 4x^2 + 4x + 1$</span>.
+        </div>
+        <figure class="history-portrait" style="margin:0;">
+          <img src="assets/images/p31-descartes.png" alt="روني ديكارت">
+          <figcaption class="history-caption">روني ديكارت</figcaption>
+          <table class="descartes-grid" aria-label="جدول مساحة (2x+1) مربع">
+            <tbody>
+              <tr><td></td><td>$x$</td><td>$x$</td><td>$1$</td></tr>
+              <tr><td>$x$</td><td>$x^2$</td><td>$x^2$</td><td>$x$</td></tr>
+              <tr><td>$x$</td><td>$x^2$</td><td>$x^2$</td><td>$x$</td></tr>
+              <tr><td>$1$</td><td>$x$</td><td>$x$</td><td>$1$</td></tr>
+            </tbody>
+          </table>
+        </figure>
+      </article>
+    </div>
+
+    <div class="challenge-box">
+      <div>
+        <div class="challenge-label">تحدّ</div>
+        <p style="margin:0;">
+          نعتبر المثلث <span class="math-inline">$ABC$</span> المقابل حيث أطوال أضلاعه بدلالة العدد الموجب <span class="math-inline">$x$</span> هي: <span class="math-inline">$AB = x + 1$</span>، <span class="math-inline">$AC = x + 2$</span> و <span class="math-inline">$BC = x + 3$</span>. أوجد قيمة <span class="math-inline">$x$</span> التي يكون من أجلها المثلث <span class="math-inline">$ABC$</span> قائما في الرأس <span class="math-inline">$A$</span>.
+        </p>
+      </div>
+      <div style="text-align:center; background:#FFFFFF; border-radius:3mm; padding:2mm;">
+        <svg viewBox="0 0 180 94" width="160" aria-label="مثلث ABC أضلاعه x+1 و x+2 و x+3">
+          <polygon points="48,14 22,78 158,64" fill="none" stroke="#1B1B1A" stroke-width="1.4"/>
+          <g font-size="9.5" font-family="serif" fill="#1B1B1A">
+            <text x="45" y="10">A</text>
+            <text x="10" y="84">B</text>
+            <text x="162" y="67">C</text>
+            <text x="12" y="47" font-style="italic">x + 1</text>
+            <text x="98" y="34" font-style="italic">x + 2</text>
+            <text x="82" y="84" font-style="italic">x + 3</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="ready-box">
+      <div class="ready-head">
+        <span class="ready-title">أستعدّ</span>
+        <span class="ready-subtitle">أصحيح أم خاطئ؟ برّر إجابتك.</span>
+      </div>
+      <ol class="ready-list">
+        <li><span class="sub-q-label">1)</span> من أجل <span class="math-inline">$x = 0$</span> قيمة العبارة <span class="math-inline">$3x - 3$</span> تساوي <span class="math-inline">$0$</span>.</li>
+        <li><span class="sub-q-label">2)</span> من أجل <span class="math-inline">$x = \sqrt{3}$</span> قيمة العبارة <span class="math-inline">$x^2 - 3$</span> تساوي <span class="math-inline">$0$</span>.</li>
+        <li><span class="sub-q-label">3)</span> نشر العبارة <span class="math-inline">$-2(a - 1)$</span> هو <span class="math-inline">$-2a + 2$</span>.</li>
+        <li><span class="sub-q-label">4)</span> نشر العبارة <span class="math-inline">$4(2 - b)$</span> هو <span class="math-inline">$8 - b$</span>.</li>
+        <li><span class="sub-q-label">5)</span> نشر العبارة <span class="math-inline">$(1 + x)(1 + y)$</span> هو <span class="math-inline">$1 + xy$</span>.</li>
+        <li><span class="sub-q-label">6)</span> نشر العبارة <span class="math-inline">$(1 - x)(1 - y)$</span> هو <span class="math-inline">$1 - x - y - xy$</span>.</li>
+        <li><span class="sub-q-label">7)</span> العبارة <span class="math-inline">$3a + \sqrt{3}$</span> تساوي <span class="math-inline">$3\left(a + \dfrac{\sqrt{3}}{3}\right)$</span>.</li>
+        <li><span class="sub-q-label">8)</span> العبارة <span class="math-inline">$16 - \dfrac{1}{2}x$</span> تساوي <span class="math-inline">$\dfrac{1}{2}(8 - x)$</span>.</li>
+        <li><span class="sub-q-label">9)</span> العبارة <span class="math-inline">$x^2 + 3x$</span> تساوي <span class="math-inline">$x(x + 3)$</span>.</li>
+        <li><span class="sub-q-label">10)</span> العبارة <span class="math-inline">$\sqrt{2}x + 2\sqrt{2}$</span> تساوي <span class="math-inline">$3\sqrt{2}x$</span>.</li>
+      </ol>
+    </div>
+
+        <div class="qed-layer-strip">
+      <span>طبقة QED البيداغوجية — المهارات المرتبطة بالباب 3:</span>
+      <div class="qed-layer-links">
+        <a class="qed-chip" href="/#diagnostic/4AM" data-qed-action="diagnostic" data-track="4AM" data-skill-id="4AM-006" data-unit="3">مهارة 4AM-006 (المتطابقات الشهيرة والنشر والتحليل)</a>
+        <a class="qed-chip" href="/#studio" data-qed-action="decortiqueur" data-track="4AM" data-skill-id="4AM-006">التفكيك الذري لـ 4AM</a>
+        <a class="qed-chip" href="/#studio" data-qed-action="skill-map" data-track="4AM" data-skill-id="4AM-006">خريطة المهارات والمسار</a>
+      </div>
+    </div>
+
+    <div class="page-num-tab pos-left">31</div>
+  </section>
+  <aside class="pdf-scan-panel">
+    <span class="pdf-scan-badge">PDF p. 33 · Book p. 31</span>
+    <div class="pdf-scan-missing" data-missing-scan="p31.jpg"><strong>النسخة الممسوحة الأصلية غير مرفوعة بعد</strong><p>المقارنة بالأصل الممسوح متاحة حالياً للصفحات <strong>75 – 174</strong>، بينما هذه الصفحة الرقمية كاملة ومحقّقة بالكامل.</p></div>
+  </aside>
+</div>
+
+<!-- ==================== ص 32 — أنشطة (1 و 2) ==================== -->
+<div class="page-spread" id="page-p32" data-page-label="ص 32 — أنشطة (1–2)">
+  <section class="textbook-page ch2-rose" aria-label="الصفحة 32 — أنشطة">
+    <div class="section-tab tab-right tab-rose">أنشطة</div>
+
+    <div class="activity-block" style="margin-top: 3mm;">
+      <div class="activity-head">
+        <span class="activity-num">1</span>
+        <span class="activity-title">نشر عبارة جبرية</span>
+        <span class="activity-rule"></span>
+      </div>
+      <p><span class="sub-q-label">1)</span> احسب بطريقتين مختلفتين: <span class="math-inline">$4(7 + 3)$</span> و <span class="math-inline">$(5 - 1{,}5)(2 + 0{,}8)$</span>.</p>
+      <p><span class="sub-q-label">2)</span> صنّف العبارات الآتية إلى عبارات مجموع وعبارات جداء:<br>
+      <span class="math-inline">$x(2x + 5) \text{ ، } x + (4 - 3x) \text{ ، } 3x(2 - x) \text{ ، } x(x + 2) - 3 + (x + 2) \text{ ، } (2x - 1)(4 + x)$</span>.</p>
+      <p><span class="sub-q-label">3)</span> انشر وبسّط كل جداء مما سبق مع ذكر الخاصية المستعملة في كل خطوة.</p>
+    </div>
+
+    <div class="activity-block">
+      <div class="activity-head">
+        <span class="activity-num">2</span>
+        <span class="activity-title">المتطابقات الشهيرة</span>
+        <span class="activity-rule"></span>
+      </div>
+
+      <div class="activity-subhead">1) مربع مجموع</div>
+      <p>أ) احسب بطريقتين مختلفتين: <span class="math-inline">$(7 + 3)^2$</span> و <span class="math-inline">$(4 + 0{,}5)^2$</span>.</p>
+      <div class="activity-split" style="grid-template-columns: 1.35fr 0.65fr; align-items:center;">
+        <div>
+          <p>ب) <span class="math-inline">$a$</span> و <span class="math-inline">$b$</span> عددان موجبان.<br>
+          • عبّر عن مساحة المربع <span class="math-inline">$MNPQ$</span> بدلالة ضلعه <span class="math-inline">$a + b$</span>، ثم بمجموع مساحات الرباعيات الأربعة <span class="math-inline">$MRLV$</span>، <span class="math-inline">$RNSL$</span>، <span class="math-inline">$LSPT$</span>، <span class="math-inline">$VLTQ$</span>.<br>
+          • استنتج المساواة المحققة بين العبارتين.</p>
+          <p>جـ) لكل عددين <span class="math-inline">$a$</span> و <span class="math-inline">$b$</span>، أكمل النشر الجبري:<br>
+          <span class="math-inline">$(a + b)^2 = (a + b)(a + b) = \dots + \dots + \dots + \dots$</span>.</p>
+          <p>د) طبّق النتيجة لنشر: <span class="math-inline">$(x + 2)^2$</span> و <span class="math-inline">$(3x + 1)^2$</span>، ثم احسب ذهنيا <span class="math-inline">$21^2$</span> و <span class="math-inline">$52^2$</span>.</p>
+        </div>
+        <!-- Crisp SVG Area Proof for (a+b)^2 -->
+        <svg viewBox="0 0 155 150" width="100%" aria-label="البرهان الهندسي لمتطابقة مربع مجموع">
+          <rect x="26" y="22" width="110" height="110" fill="#FFFFFF" stroke="#1B1B1A" stroke-width="1.4"/>
+          <rect x="26" y="96" width="74" height="36" fill="#FCE5EE"/>
+          <rect x="100" y="96" width="36" height="36" fill="#F3B8CE"/>
+          <line x1="100" y1="22" x2="100" y2="132" stroke="#1B1B1A" stroke-width="1.1" stroke-dasharray="4 3"/>
+          <line x1="26" y1="96" x2="136" y2="96" stroke="#1B1B1A" stroke-width="1.1" stroke-dasharray="4 3"/>
+          <g font-size="9" font-family="serif" fill="#1B1B1A">
+            <text x="18" y="20">M</text><text x="98" y="20">R</text><text x="137" y="20">N</text>
+            <text x="18" y="98">V</text><text x="93" y="93">L</text><text x="138" y="99">S</text>
+            <text x="18" y="141">Q</text><text x="98" y="143">T</text><text x="137" y="141">P</text>
+            <text x="60" y="14" font-style="italic">a</text><text x="116" y="14" font-style="italic">b</text>
+            <text x="12" y="62" font-style="italic">a</text><text x="12" y="116" font-style="italic">b</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="activity-subhead">2) مربع فرق</div>
+      <div class="activity-split" style="grid-template-columns: 1.35fr 0.65fr; align-items:center;">
+        <div>
+          <p>أ) احسب بطريقتين مختلفتين: <span class="math-inline">$(9 - 2)^2$</span> و <span class="math-inline">$(3{,}5 - 2)^2$</span>.</p>
+          <p>ب) <span class="math-inline">$a$</span> و <span class="math-inline">$b$</span> عددان موجبان حيث <span class="math-inline">$a > b$</span>.<br>
+          • عبّر عن مساحة المربع (1) بدلالة ضلعه <span class="math-inline">$a - b$</span>، ثم بطرح مساحات المربع (2) والمستطيلين (1) و(2) من مساحة المربع الكبير <span class="math-inline">$KLMN$</span>.</p>
+        </div>
+        <!-- Crisp SVG Area Proof for (a-b)^2 -->
+        <svg viewBox="0 0 155 150" width="100%" aria-label="البرهان الهندسي لمتطابقة مربع فرق">
+          <rect x="26" y="22" width="110" height="110" fill="#FFFFFF" stroke="#1B1B1A" stroke-width="1.4"/>
+          <rect x="96" y="22" width="40" height="40" fill="#F09CB7"/>
+          <rect x="26" y="92" width="70" height="40" fill="#B97B8E"/>
+          <rect x="96" y="62" width="40" height="70" fill="#F8D8E4"/>
+          <line x1="96" y1="22" x2="96" y2="132" stroke="#1B1B1A" stroke-width="1.1" stroke-dasharray="4 3"/>
+          <line x1="26" y1="92" x2="96" y2="92" stroke="#1B1B1A" stroke-width="1.1" stroke-dasharray="4 3"/>
+          <line x1="96" y1="62" x2="136" y2="62" stroke="#1B1B1A" stroke-width="1.1" stroke-dasharray="4 3"/>
+          <g font-size="8.5" font-family="sans-serif" fill="#1B1B1A" text-anchor="middle">
+            <text x="61" y="60">المربع (1)</text>
+            <text x="116" y="45">المربع (2)</text>
+            <text x="61" y="116" fill="#FFFFFF">المستطيل (1)</text>
+            <text x="116" y="102">المستطيل (2)</text>
+          </g>
+          <g font-size="9" font-family="serif" fill="#1B1B1A">
+            <text x="18" y="20">K</text><text x="137" y="20">L</text>
+            <text x="18" y="142">N</text><text x="137" y="142">M</text>
+            <text x="78" y="14" font-style="italic">a</text><text x="114" y="18" font-style="italic">b</text>
+            <text x="12" y="78" font-style="italic">a</text><text x="142" y="45" font-style="italic">b</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="page-num-tab pos-left">32</div>
+  </section>
+  <aside class="pdf-scan-panel">
+    <span class="pdf-scan-badge">PDF p. 34 · Book p. 32</span>
+    <div class="pdf-scan-missing" data-missing-scan="p32.jpg"><strong>النسخة الممسوحة الأصلية غير مرفوعة بعد</strong><p>المقارنة بالأصل الممسوح متاحة حالياً للصفحات <strong>75 – 174</strong>، بينما هذه الصفحة الرقمية كاملة ومحقّقة بالكامل.</p></div>
+  </aside>
+</div>
+
+<!-- ==================== ص 33 — أنشطة (تتمّة 2 و 3) ==================== -->
+<div class="page-spread" id="page-p33" data-page-label="ص 33 — أنشطة (2–3)">
+  <section class="textbook-page page-odd" aria-label="الصفحة 33 — أنشطة">
+    <div class="section-tab tab-left tab-act">أنشطة</div>
+
+    <div class="activity-block" style="margin-top: 3mm;">
+      <p>• اكتب المساواة الناتجة بين عبارتي المساحة، ثم أكمل النشر الجبري:<br>
+      <span class="math-inline">$(a - b)^2 = (a - b)(a - b) = \dots - \dots - \dots + \dots$</span>.</p>
+      <p>د) انشر باستعمال المتطابقة: <span class="math-inline">$(x - 2)^2$</span> و <span class="math-inline">$(4 - 3x)^2$</span>، ثم احسب ذهنيا <span class="math-inline">$19^2$</span> و <span class="math-inline">$48^2$</span>.</p>
+
+      <div class="activity-subhead">3) جداء مجموع حدّين وفرقهما</div>
+      <div class="activity-split" style="grid-template-columns: 1.35fr 0.65fr; align-items:center;">
+        <div>
+          <p>أ) <span class="math-inline">$a$</span> و <span class="math-inline">$b$</span> عددان موجبان (<span class="math-inline">$a > b$</span>).<br>
+          • عبّر عن مساحة المستطيل (1) بدلالة بعديه <span class="math-inline">$a + b$</span> و <span class="math-inline">$a - b$</span>، ثم بطرح مساحة المستطيل (2) من مساحة المربع <span class="math-inline">$KLMN$</span>.</p>
+          <p>ب) تحقّق جبريا أن لكل عددين <span class="math-inline">$a$</span> و <span class="math-inline">$b$</span>:<br>
+          <span class="math-inline">$(a + b)(a - b) = a^2 - ab + ba - b^2 = a^2 - b^2$</span>.</p>
+          <p>جـ) انشر: <span class="math-inline">$(x - 4)(x + 4)$</span> و <span class="math-inline">$(3x - 2)(3x + 2)$</span>، ثم احسب ذهنيا <span class="math-inline">$95 \times 105$</span> و <span class="math-inline">$97^2 - 3^2$</span>.</p>
+        </div>
+        <!-- Crisp SVG Area Proof for (a+b)(a-b) -->
+        <svg viewBox="0 0 155 150" width="100%" aria-label="البرهان الهندسي لجداء مجموع حدين وفرقهما">
+          <rect x="26" y="22" width="106" height="106" fill="#FFFFFF" stroke="#1B1B1A" stroke-width="1.4"/>
+          <rect x="26" y="22" width="106" height="36" fill="#FBF0C9"/>
+          <line x1="26" y1="58" x2="132" y2="58" stroke="#1B1B1A" stroke-width="1.1" stroke-dasharray="4 3"/>
+          <g font-size="8.5" font-family="sans-serif" fill="#1B1B1A" text-anchor="middle">
+            <text x="79" y="44">المستطيل (1)</text>
+            <text x="79" y="96">المستطيل (2)</text>
+          </g>
+          <g font-size="9" font-family="serif" fill="#1B1B1A">
+            <text x="18" y="20">K</text><text x="134" y="20">L</text>
+            <text x="18" y="138">N</text><text x="134" y="138">M</text>
+            <text x="70" y="14" font-style="italic">a + b</text>
+            <text x="136" y="43" font-style="italic">a - b</text>
+            <text x="138" y="96" font-style="italic">2b</text>
+            <text x="4" y="78" font-style="italic">a + b</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="activity-block" style="margin-top:4mm;">
+      <div class="activity-head">
+        <span class="activity-num">3</span>
+        <span class="activity-title">تحليل عبارة جبرية</span>
+        <span class="activity-rule"></span>
+      </div>
+      <div class="activity-split" style="grid-template-columns: 1.1fr 0.9fr; align-items:center;">
+        <div>
+          <p><span class="sub-q-label">1)</span> لاحظ طريقة الحساب الموضحة في الورقة المقابلة لإيجاد <span class="math-inline">$3{,}5 \times 1{,}7 + 3{,}5 \times 0{,}3$</span>، واشرح الفكرة المستعملة.</p>
+          <p>ب) احسب بنفس الطريقة: <span class="math-inline">$2{,}9 \times 87 + 2{,}9 \times 13$</span> و <span class="math-inline">$4{,}2 \times 135 - 4{,}2 \times 35$</span>.</p>
+        </div>
+        <div class="cahier-note">
+          3,5 × 1,7 + 3,5 × 0,3 = 3,5 × (1,7 + 0,3)<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= 3,5 × 2 = 7
+        </div>
+      </div>
+
+      <p><span class="sub-q-label">2)</span> اكتب على شكل جداء عاملين كل عبارة: <span class="math-inline">$6x + 9 \text{ ، } (x - 3)(x + 5) - 2(x - 3) \text{ ، } (x + 2) + (x + 2)^2$</span>.</p>
+
+      <p style="background:#FCE9DE; border:1px solid #E39F7E; border-radius:2mm; padding:1.5mm 3.5mm; font-weight:700;">
+        تحليل عبارة جبرية يعني كتابتها على شكل جداء عاملين أو أكثر.
+      </p>
+
+      <p><span class="sub-q-label">3)</span> حلّل كل عبارة باستعمال المتطابقة الشهيرة المناسبة:<br>
+      <span class="math-inline">$x^2 + 8x + 16 \text{ ، } x^2 - 6x + 9 \text{ ، } x^2 - 25$</span>.</p>
+    </div>
+
+    <div class="chapter-ribbon">
+      <span class="chapter-ribbon-text">3 - الحساب الحرفي</span>
+      <span class="chapter-ribbon-num">33</span>
+    </div>
+  </section>
+  <aside class="pdf-scan-panel">
+    <span class="pdf-scan-badge">PDF p. 35 · Book p. 33</span>
+    <div class="pdf-scan-missing" data-missing-scan="p33.jpg"><strong>النسخة الممسوحة الأصلية غير مرفوعة بعد</strong><p>المقارنة بالأصل الممسوح متاحة حالياً للصفحات <strong>75 – 174</strong>، بينما هذه الصفحة الرقمية كاملة ومحقّقة بالكامل.</p></div>
+  </aside>
+</div>
+
+<!-- ==================== ص 34 — معارف (1 إلى 3) ==================== -->
+<div class="page-spread" id="page-p34" data-page-label="ص 34 — معارف (1–3)">
+  <section class="textbook-page" aria-label="الصفحة 34 — معارف">
+    <div class="section-tab tab-right tab-know">معارف</div>
+
+    <div class="know-topic" style="margin-top: 3mm;">
+      <div class="know-head">
+        <span class="know-num">1</span>
+        <span class="know-title">النشر</span>
+        <span class="know-rule"></span>
+      </div>
+      <div class="know-box">
+        <div class="know-box-label">تعريف</div>
+        <p style="margin:0;">نشر عبارة جداء يعني كتابتها على شكل مجموع (أو فرق) حدود.</p>
+      </div>
+      <div class="know-grid">
+        <div class="know-box">
+          <div class="know-box-label">خواص</div>
+          <p style="margin:0;"><span class="math-inline">$a$</span> ، <span class="math-inline">$b$</span> ، <span class="math-inline">$c$</span> ، <span class="math-inline">$d$</span> و <span class="math-inline">$k$</span> أعداد حقيقية:<br>
+          • <span class="math-inline">$k(a + b) = ka + kb$</span><br>
+          • <span class="math-inline">$k(a - b) = ka - kb$</span><br>
+          • <span class="math-inline">$(a + b)(c + d) = ac + ad + bc + bd$</span></p>
+        </div>
+        <div class="example-col">
+          <div class="example-label">مثال</div>
+          <p style="margin:0;">
+            <span class="math-inline">$4(x - 2) = 4x - 8$</span><br>
+            <span class="math-inline">$(2x - 1)(x + 3) = 2x^2 + 6x - x - 3 = 2x^2 + 5x - 3$</span>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="know-topic">
+      <div class="know-head">
+        <span class="know-num">2</span>
+        <span class="know-title">المتطابقات الشهيرة</span>
+        <span class="know-rule"></span>
+      </div>
+      <div class="know-box">
+        <div class="know-box-label">تعريف</div>
+        <p style="margin:0;">المتطابقة هي مساواة تبقى صحيحة من أجل جميع القيم الممكنة للحروف الواردة فيها.</p>
+      </div>
+      <div class="know-grid">
+        <div>
+          <div class="know-box">
+            <div class="know-box-label">1) مربع مجموع</div>
+            <p class="math-block" style="margin:0;">$(a + b)^2 = a^2 + 2ab + b^2$</p>
+          </div>
+          <div class="know-box">
+            <div class="know-box-label">2) مربع فرق</div>
+            <p class="math-block" style="margin:0;">$(a - b)^2 = a^2 - 2ab + b^2$</p>
+          </div>
+          <div class="know-box">
+            <div class="know-box-label">3) جداء مجموع حدّين وفرقهما</div>
+            <p class="math-block" style="margin:0;">$(a + b)(a - b) = a^2 - b^2$</p>
+          </div>
+        </div>
+        <div class="example-col">
+          <div class="example-label">أمثلة</div>
+          <p><span class="math-inline">$(3x + 2)^2 = (3x)^2 + 2(3x)(2) + 2^2 = 9x^2 + 12x + 4$</span></p>
+          <p><span class="math-inline">$(5 - 2x)^2 = 5^2 - 2(5)(2x) + (2x)^2 = 25 - 20x + 4x^2$</span></p>
+          <p style="margin:0;"><span class="math-inline">$(4x - 1)(4x + 1) = (4x)^2 - 1^2 = 16x^2 - 1$</span></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="know-topic">
+      <div class="know-head">
+        <span class="know-num">3</span>
+        <span class="know-title">التحليل</span>
+        <span class="know-rule"></span>
+      </div>
+      <div class="know-box">
+        <div class="know-box-label">تعريف</div>
+        <p style="margin:0;">تحليل عبارة مجموع أو فرق هو كتابتها على شكل جداء عوامل.</p>
+      </div>
+      <div class="know-grid">
+        <div class="know-box">
+          <div class="know-box-label">خواص</div>
+          <p style="margin:0;"><strong>• باستخراج عامل مشترك:</strong><br>
+          <span class="math-inline">$ka + kb = k(a + b)$</span> &nbsp; ؛ &nbsp; <span class="math-inline">$ka - kb = k(a - b)$</span><br>
+          <strong>• بالمتطابقات الشهيرة:</strong><br>
+          <span class="math-inline">$a^2 + 2ab + b^2 = (a + b)^2$</span><br>
+          <span class="math-inline">$a^2 - 2ab + b^2 = (a - b)^2$</span><br>
+          <span class="math-inline">$a^2 - b^2 = (a + b)(a - b)$</span></p>
+        </div>
+        <div class="example-col">
+          <div class="example-label">أمثلة</div>
+          <p style="margin:0;">
+            • <span class="math-inline">$6x^2 + 4x = 2x(3x + 2)$</span><br>
+            • <span class="math-inline">$5(x + 1) + 3x(x + 1) = (x + 1)(5 + 3x)$</span><br>
+            • <span class="math-inline">$9x^2 + 6x + 1 = (3x + 1)^2$</span><br>
+            • <span class="math-inline">$4 - 4x + x^2 = (2 - x)^2$</span><br>
+            • <span class="math-inline">$64 - 16x^2 = (8 - 4x)(8 + 4x)$</span>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-num-tab pos-left">34</div>
+  </section>
+  <aside class="pdf-scan-panel">
+    <span class="pdf-scan-badge">PDF p. 36 · Book p. 34</span>
+    <div class="pdf-scan-missing" data-missing-scan="p34.jpg"><strong>النسخة الممسوحة الأصلية غير مرفوعة بعد</strong><p>المقارنة بالأصل الممسوح متاحة حالياً للصفحات <strong>75 – 174</strong>، بينما هذه الصفحة الرقمية كاملة ومحقّقة بالكامل.</p></div>
+  </aside>
+</div>
+
+<!-- ==================== ص 35 — طرائق (1) ==================== -->
+<div class="page-spread" id="page-p35" data-page-label="ص 35 — طرائق (1)">
+  <section class="textbook-page page-odd" aria-label="الصفحة 35 — طرائق">
+    <div class="section-tab tab-left tab-meth">طرائق</div>
+
+    <div class="method-topic" style="margin-top: 4mm;">
+      <div class="method-head">
+        <span class="method-title">• نشر عبارة باستعمال المتطابقات الشهيرة</span>
+        <span class="method-line"></span>
+      </div>
+      <p><span class="method-tag">تمرين:</span> انشر وبسّط: أ) <span class="math-inline">$(3x + 2)^2$</span> ، ب) <span class="math-inline">$(\sqrt{5} - 2x)^2$</span> ، جـ) <span class="math-inline">$(3x - \sqrt{7})(3x + \sqrt{7})$</span>.</p>
+      <p><span class="method-tag">حلّ:</span><br>
+      أ) <span class="math-inline">$(3x + 2)^2 = (3x)^2 + 2(3x)(2) + 2^2 = 9x^2 + 12x + 4$</span>.<br>
+      ب) <span class="math-inline">$(\sqrt{5} - 2x)^2 = (\sqrt{5})^2 - 2\sqrt{5}(2x) + (2x)^2 = 5 - 4\sqrt{5}x + 4x^2$</span>.<br>
+      جـ) <span class="math-inline">$(3x - \sqrt{7})(3x + \sqrt{7}) = (3x)^2 - (\sqrt{7})^2 = 9x^2 - 7$</span>.</p>
+
+      <div class="method-rule-box">
+        <div class="method-rule-label">طريقة</div>
+        <div class="method-rule-body">
+          نحدّد أولا نوع المتطابقة المناسبة (مربع مجموع، مربع فرق، أو جداء مجموع حدين وفرقهما)، ثم نعيّن الحدّين <span class="math-inline">$a$</span> و <span class="math-inline">$b$</span> ونطبّق صيغة النشر.
+        </div>
+      </div>
+    </div>
+
+    <div class="method-topic">
+      <div class="method-head">
+        <span class="method-title">• تحليل عبارة باستخراج عامل مشترك</span>
+        <span class="method-line"></span>
+      </div>
+      <p><span class="method-tag">تمرين:</span> حلّل العبارات: أ) <span class="math-inline">$A = 5x(x + 2) - 15x^2$</span> ، ب) <span class="math-inline">$B = (x - 4)(x + 3) + 2(x - 4)$</span> ، جـ) <span class="math-inline">$C = 4(\sqrt{3}x + 1) - (\sqrt{3}x + 1)(x + \sqrt{3})$</span>.</p>
+      <p><span class="method-tag">حلّ:</span><br>
+      أ) العامل المشترك هو <span class="math-inline">$5x$</span>: <span class="math-inline">$A = 5x[(x + 2) - 3x] = 5x(2 - 2x)$</span>.<br>
+      ب) العامل المشترك هو <span class="math-inline">$(x - 4)$</span>: <span class="math-inline">$B = (x - 4)(x + 3 + 2) = (x - 4)(x + 5)$</span>.<br>
+      جـ) العامل المشترك هو <span class="math-inline">$(\sqrt{3}x + 1)$</span>: <span class="math-inline">$C = (\sqrt{3}x + 1)[4 - (x + \sqrt{3})] = (\sqrt{3}x + 1)(4 - \sqrt{3} - x)$</span>.</p>
+
+      <div class="method-rule-box">
+        <div class="method-rule-label">طريقة</div>
+        <div class="method-rule-body">
+          لتحليل عبارة باستخراج عامل مشترك، نُظهر العامل المشترك <span class="math-inline">$k$</span> في كل حد ثم نطبق الخاصية التوزيعية: <span class="math-inline">$ka + kb = k(a + b)$</span>.
+        </div>
+      </div>
+
+      <div class="my-turn-bar">دوري الآن</div>
+      <div class="my-turn-body" style="display:grid; grid-template-columns:1fr 1fr; gap:4mm;">
+        <div>
+          <p><span class="sub-q-label">1)</span> انشر وبسّط:<br>
+          <span class="math-inline">$(2x - 3)(5x - 1)$</span><br>
+          <span class="math-inline">$(6 - 2x)(x + \sqrt{5}) + (6 + 2x)(x - \sqrt{5})$</span></p>
+        </div>
+        <div>
+          <p><span class="sub-q-label">2)</span> حلّل إلى جداء عاملين:<br>
+          <span class="math-inline">$A = (x - 2)(4x + 1) + (5 + x)(x - 2)$</span><br>
+          <span class="math-inline">$B = (3x - 4)(x + 1) - (x - 1)(x + 1)$</span></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="chapter-ribbon">
+      <span class="chapter-ribbon-text">3 - الحساب الحرفي</span>
+      <span class="chapter-ribbon-num">35</span>
+    </div>
+  </section>
+  <aside class="pdf-scan-panel">
+    <span class="pdf-scan-badge">PDF p. 37 · Book p. 35</span>
+    <div class="pdf-scan-missing" data-missing-scan="p35.jpg"><strong>النسخة الممسوحة الأصلية غير مرفوعة بعد</strong><p>المقارنة بالأصل الممسوح متاحة حالياً للصفحات <strong>75 – 174</strong>، بينما هذه الصفحة الرقمية كاملة ومحقّقة بالكامل.</p></div>
+  </aside>
+</div>
+
+<!-- ==================== ص 36 — طرائق (2) ==================== -->
+<div class="page-spread" id="page-p36" data-page-label="ص 36 — طرائق (2)">
+  <section class="textbook-page" aria-label="الصفحة 36 — طرائق">
+    <div class="section-tab tab-right tab-meth">طرائق</div>
+
+    <div class="method-topic" style="margin-top: 4mm;">
+      <div class="method-head">
+        <span class="method-title">• تحليل عبارة باستعمال المتطابقات الشهيرة</span>
+        <span class="method-line"></span>
+      </div>
+      <p><span class="method-tag">تمرين 1:</span> حلّل العبارات: أ) <span class="math-inline">$A = 16 + 8x + x^2$</span> ، ب) <span class="math-inline">$B = 25x^2 - 10x + 1$</span> ، جـ) <span class="math-inline">$C = (3x - 2)^2 - (x + 5)^2$</span>.</p>
+      <p><span class="method-tag">حلّ:</span><br>
+      أ) <span class="math-inline">$A = 4^2 + 2(4)(x) + x^2 = (4 + x)^2$</span>.<br>
+      ب) <span class="math-inline">$B = (5x)^2 - 2(5x)(1) + 1^2 = (5x - 1)^2$</span>.<br>
+      جـ) <span class="math-inline">$C$</span> فرق مربعين: <span class="math-inline">$C = [(3x - 2) + (x + 5)][(3x - 2) - (x + 5)] = (4x + 3)(2x - 7)$</span>.</p>
+
+      <div class="method-rule-box">
+        <div class="method-rule-label">طريقة</div>
+        <div class="method-rule-body">
+          نحدّد صيغة المتطابقة الشهيرة التي تطابق العبارة المعطاة، نعيّن بدقة <span class="math-inline">$a$</span> و <span class="math-inline">$b$</span> ثم نكتب التحليل مع تبسيط العوامل داخل الأقواس.
+        </div>
+      </div>
+    </div>
+
+    <div class="method-topic">
+      <p><span class="method-tag">تمرين 2:</span> لتكن العبارة <span class="math-inline">$E = (x - 4)^2 + 3(x - 4)$</span>.<br>
+      أ) انشر وبسّط <span class="math-inline">$E$</span> ثم حلّلها إلى جداء عاملين من الدرجة الأولى.<br>
+      ب) احسب <span class="math-inline">$E$</span> من أجل <span class="math-inline">$x = 1$</span>.</p>
+      <p><span class="method-tag">حلّ:</span><br>
+      أ) • النشر: <span class="math-inline">$E = (x^2 - 8x + 16) + (3x - 12) = x^2 - 5x + 4$</span>.<br>
+      • التحليل: نلاحظ العامل المشترك <span class="math-inline">$(x - 4)$</span>، ومنه <span class="math-inline">$E = (x - 4)[(x - 4) + 3] = (x - 4)(x - 1)$</span>.<br>
+      ب) باستعمال الشكل المحلّل، من أجل <span class="math-inline">$x = 1$</span> لدينا <span class="math-inline">$x - 1 = 0$</span> وبالتّالي <span class="math-inline">$E = 0$</span>.</p>
+
+      <div class="my-turn-bar">دوري الآن</div>
+      <div class="my-turn-body" style="display:grid; grid-template-columns:1fr 1fr; gap:4mm;">
+        <div>
+          <p><span class="sub-q-label">1)</span> انشر وبسّط:<br>
+          <span class="math-inline">$A = (x - 3)^2 + 2(2x - 1)(2x + 1)$</span><br>
+          <span class="math-inline">$B = 4x(2x + 1)^2 - x(x - 2)^2$</span></p>
+        </div>
+        <div>
+          <p><span class="sub-q-label">2)</span> حلّل كل عبارة:<br>
+          <span class="math-inline">$E = 100x^2 - 20x + 1$</span><br>
+          <span class="math-inline">$F = (9x^2 - 1) + (6x^2 - 2x)$</span></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-num-tab pos-left">36</div>
+  </section>
+  <aside class="pdf-scan-panel">
+    <span class="pdf-scan-badge">PDF p. 38 · Book p. 36</span>
+    <div class="pdf-scan-missing" data-missing-scan="p36.jpg"><strong>النسخة الممسوحة الأصلية غير مرفوعة بعد</strong><p>المقارنة بالأصل الممسوح متاحة حالياً للصفحات <strong>75 – 174</strong>، بينما هذه الصفحة الرقمية كاملة ومحقّقة بالكامل.</p></div>
+  </aside>
+</div>

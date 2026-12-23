@@ -1,0 +1,751 @@
+<!-- =========================================================================
+     الباب 8: الإحصاء — الصفحات 91 إلى 96 (طبعة QED التربوية المطابقة للمنهاج)
+     ========================================================================= -->
+
+<!-- ==================== ص 91 — تقديم الباب 8 ==================== -->
+<div class="page-spread" id="page-p91" data-page-label="ص 91 — تقديم الباب 8">
+  <section class="textbook-page opener-page" aria-label="الصفحة 91 — تقديم الباب الثامن">
+    <header class="opener-header">
+      <div class="opener-num-box" style="background:#E08245;">8</div>
+      <h2 class="opener-title-bar" style="color:#C8662B;">الإحصاء</h2>
+    </header>
+
+    <div class="opener-top-grid">
+      <div class="objectives-box">
+        <div class="objectives-head">سأتعلّم في هذا الباب</div>
+        <ul class="objectives-list">
+          <li>حساب التكرارات المجمّعة (الصاعدة والنازلة) والتواترات المجمّعة لسلسلة إحصائية.</li>
+          <li>تعيين الوسيط، المتوسط الحسابي المتوازن والمدى لسلسلة إحصائية وتفسيرها.</li>
+          <li>استعمال المجدولات لمعالجة معطيات إحصائية وتمثيلها بيانيا.</li>
+        </ul>
+      </div>
+
+      <article class="history-card">
+        <div>
+          <strong>الإحصاء وجودة الهواء في المدن:</strong> تعتمد هيئات رصد البيئة على سلاسل إحصائية يومية لقياس نسب الغازات المنبعثة من المركبات (مثل أحادي أكسيد الكربون وأكاسيد النيتروجين) في التجمعات الحضرية الكبرى. ومن خلال تلخيص هذه القياسات بمؤشرات كالمتوسط والوسيط والمدى، يمكن للسلطات توجيه سياسات النقل العمومي وتشجيع الصيانة الدورية للسيارات للحد من التلوث وحماية الصحة العامة.
+        </div>
+        <figure class="history-portrait" style="margin:0;">
+          <img src="assets/images/p91-air-quality.png" alt="حركة المرور وجودة الهواء في المدن">
+          <figcaption class="history-caption">جودة الهواء وحركة المرور</figcaption>
+        </figure>
+      </article>
+    </div>
+
+    <div class="challenge-box" style="grid-template-columns: 1fr 78mm;">
+      <div>
+        <div class="challenge-label">تحدّ</div>
+        <p style="margin:0;">
+          يعرض الجدول المقابل نتائج تلاميذ قسمين من السنة الرابعة متوسط في فرض الرياضيات حسب الجنس والمعدل. أيّ القسمين كانت نتائجه الإجمالية أفضل؟ برّر إجابتك حسابيا.
+        </p>
+      </div>
+      <div>
+        <table class="act-table" style="background:#FFFFFF; font-size:8.6pt;">
+          <thead>
+            <tr>
+              <th rowspan="2">القسم</th>
+              <th colspan="2">الذكور</th>
+              <th colspan="2">الإناث</th>
+            </tr>
+            <tr>
+              <th>العدد</th>
+              <th>المعدل</th>
+              <th>العدد</th>
+              <th>المعدل</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>القسم (أ)</strong></td>
+              <td><span class="math-inline">$16$</span></td>
+              <td><span class="math-inline">$11$</span></td>
+              <td><span class="math-inline">$14$</span></td>
+              <td><span class="math-inline">$14$</span></td>
+            </tr>
+            <tr>
+              <td><strong>القسم (ب)</strong></td>
+              <td><span class="math-inline">$12$</span></td>
+              <td><span class="math-inline">$12{,}5$</span></td>
+              <td><span class="math-inline">$18$</span></td>
+              <td><span class="math-inline">$12$</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="ready-box">
+      <div class="ready-head">
+        <span class="ready-title">أستعدّ</span>
+        <span class="ready-subtitle">أصحيح أم خاطئ؟ برّر إجابتك.</span>
+      </div>
+      <ol class="ready-list">
+        <li><span class="sub-q-label">1)</span> متوسط السلسلة الإحصائية: <span class="math-inline">$4 \text{ ، } -2 \text{ ، } 5 \text{ ، } -3 \text{ ، } 6$</span> هو <span class="math-inline">$2$</span>.</li>
+        <li>
+          <div style="display:grid; grid-template-columns:1fr 72mm; gap:3mm; align-items:center;">
+            <span><span class="sub-q-label">2)</span> متوسط السلسلة المعطاة في الجدول المقابل هو <span class="math-inline">$4{,}8$</span>.</span>
+            <table class="act-table" style="font-size:8.4pt;">
+              <tr><th>القيمة</th><td>$2$</td><td>$4$</td><td>$8$</td><td>$12$</td></tr>
+              <tr><th>التكرار</th><td>$4$</td><td>$3$</td><td>$2$</td><td>$1$</td></tr>
+            </table>
+          </div>
+        </li>
+        <li>
+          <div style="display:grid; grid-template-columns:1fr 52mm; gap:3mm; align-items:center;">
+            <div>
+              <span class="sub-q-label">3)</span> المدرج التكراري المقابل يمثّل الجدول أدناه:
+              <table class="act-table" style="font-size:8.2pt; margin-top:1.5mm;">
+                <tr><th>الفئة <span class="math-inline">$a$</span></th><td>$0 \le a &lt; 10$</td><td>$10 \le a &lt; 20$</td><td>$20 \le a \le 30$</td></tr>
+                <tr><th>التكرار</th><td>$5$</td><td>$9$</td><td>$6$</td></tr>
+              </table>
+            </div>
+            <!-- SVG #1: Histogram for Ready Q3 -->
+            <svg viewBox="0 0 175 96" width="100%" aria-label="مدرج تكراري لثلاث فئات بتكرارات 5 و 9 و 6">
+              <line x1="28" y1="80" x2="165" y2="80" stroke="#1B1B1A" stroke-width="1.2"/>
+              <line x1="28" y1="12" x2="28" y2="80" stroke="#1B1B1A" stroke-width="1.2"/>
+              <g stroke="#C8CFD4" stroke-width="0.6">
+                <line x1="28" y1="68" x2="162" y2="68"/>
+                <line x1="28" y1="56" x2="162" y2="56"/>
+                <line x1="28" y1="44" x2="162" y2="44"/>
+                <line x1="28" y1="32" x2="162" y2="32"/>
+                <line x1="28" y1="20" x2="162" y2="20"/>
+              </g>
+              <rect x="34" y="50" width="38" height="30" fill="#A6B7C4" stroke="#1B1B1A" stroke-width="1"/>
+              <rect x="72" y="26" width="38" height="54" fill="#A6B7C4" stroke="#1B1B1A" stroke-width="1"/>
+              <rect x="110" y="44" width="38" height="36" fill="#A6B7C4" stroke="#1B1B1A" stroke-width="1"/>
+              <g font-size="7.2" font-family="sans-serif" fill="#1B1B1A" text-anchor="end">
+                <text x="24" y="83">0</text>
+                <text x="24" y="71">2</text>
+                <text x="24" y="59">4</text>
+                <text x="24" y="47">6</text>
+                <text x="24" y="35">8</text>
+                <text x="24" y="23">10</text>
+              </g>
+              <g font-size="6.8" font-family="sans-serif" fill="#1B1B1A" text-anchor="middle">
+                <text x="28" y="9">التكرار</text>
+                <text x="53" y="90">0≤a&lt;10</text>
+                <text x="91" y="90">10≤a&lt;20</text>
+                <text x="129" y="90">20≤a≤30</text>
+              </g>
+            </svg>
+          </div>
+        </li>
+        <li>
+          <div style="display:grid; grid-template-columns:1fr 52mm; gap:3mm; align-items:center;">
+            <div>
+              <span class="sub-q-label">4)</span> المخطط الدائري المقابل يمثّل الجدول أدناه:
+              <table class="act-table" style="font-size:8.2pt; margin-top:1.5mm;">
+                <tr><th>الفئة <span class="math-inline">$a$</span></th><td>$10 \le a &lt; 20$</td><td>$20 \le a &lt; 30$</td><td>$30 \le a \le 40$</td></tr>
+                <tr><th>التواتر</th><td>$0{,}5$</td><td>$0{,}25$</td><td>$0{,}25$</td></tr>
+              </table>
+            </div>
+            <!-- SVG #2: Pie Chart for Ready Q4 (50%, 25%, 25%) -->
+            <svg viewBox="0 0 175 88" width="100%" aria-label="مخطط دائري لثلاث فئات بنسب 50 و 25 و 25 بالمئة">
+              <!-- Center (50, 44), r=34 -->
+              <!-- Right half (50%): 12 o'clock to 6 o'clock -->
+              <path d="M50,44 L50,10 A34,34 0 0,1 50,78 Z" fill="#F2D13D" stroke="#FFFFFF" stroke-width="1.2"/>
+              <!-- Bottom-left quarter (25%): 6 o'clock to 9 o'clock -->
+              <path d="M50,44 L50,78 A34,34 0 0,1 16,44 Z" fill="#E6864C" stroke="#FFFFFF" stroke-width="1.2"/>
+              <!-- Top-left quarter (25%): 9 o'clock to 12 o'clock -->
+              <path d="M50,44 L16,44 A34,34 0 0,1 50,10 Z" fill="#3279B7" stroke="#FFFFFF" stroke-width="1.2"/>
+              <g font-size="7.5" font-family="sans-serif" font-weight="700" text-anchor="middle">
+                <text x="66" y="47" fill="#1B1B1A">40</text>
+                <text x="36" y="62" fill="#FFFFFF">20</text>
+                <text x="36" y="32" fill="#FFFFFF">20</text>
+              </g>
+              <g font-size="7" font-family="sans-serif" fill="#1B1B1A">
+                <rect x="98" y="20" width="8" height="8" fill="#F2D13D"/>
+                <text x="110" y="27">10 ≤ a &lt; 20</text>
+                <rect x="98" y="38" width="8" height="8" fill="#E6864C"/>
+                <text x="110" y="45">20 ≤ a &lt; 30</text>
+                <rect x="98" y="56" width="8" height="8" fill="#3279B7"/>
+                <text x="110" y="63">30 ≤ a ≤ 40</text>
+              </g>
+            </svg>
+          </div>
+        </li>
+      </ol>
+    </div>
+
+        <div class="qed-layer-strip">
+      <span>طبقة QED البيداغوجية — المهارات المرتبطة بالباب 8:</span>
+      <div class="qed-layer-links">
+        <a class="qed-chip" href="/#diagnostic/4AM" data-qed-action="diagnostic" data-track="4AM" data-skill-id="4AM-015" data-unit="7">مهارة 4AM-015 (التكرار والتواتر المجمع)</a>
+        <a class="qed-chip" href="/#diagnostic/4AM" data-qed-action="diagnostic" data-track="4AM" data-skill-id="4AM-016" data-unit="7">مهارة 4AM-016 (الوسيط والمدى والمتوسط)</a>
+        <a class="qed-chip" href="/#studio" data-qed-action="decortiqueur" data-track="4AM" data-skill-id="4AM-015">التفكيك الذري لـ 4AM</a>
+        <a class="qed-chip" href="/#studio" data-qed-action="skill-map" data-track="4AM" data-skill-id="4AM-015">خريطة المهارات والمسار</a>
+      </div>
+    </div>
+
+    <div class="page-num-tab pos-left">91</div>
+  </section>
+  <aside class="pdf-scan-panel">
+    <span class="pdf-scan-badge">PDF p. 93 · Book p. 91</span>
+    <img src="assets/scans/p091.jpg" alt="الصفحة 91 الأصلية">
+  </aside>
+</div>
+
+<!-- ==================== ص 92 — أنشطة (1 و 2) ==================== -->
+<div class="page-spread" id="page-p92" data-page-label="ص 92 — أنشطة (1–2)">
+  <section class="textbook-page" aria-label="الصفحة 92 — أنشطة">
+    <div class="section-tab tab-right tab-act">أنشطة</div>
+
+    <div class="activity-block" style="margin-top: 3mm;">
+      <div class="activity-head">
+        <span class="activity-num">1</span>
+        <span class="activity-title">التكرار المجمّع</span>
+        <span class="activity-rule"></span>
+      </div>
+      <p>• تمثّل السلسلة الآتية كتل محافظ <span class="math-inline">$20$</span> تلميذا من السنة الرابعة متوسط (بالكيلوغرام):</p>
+      <p style="text-align:center; background:#FAF5F2; border:1px solid #E5C7B8; padding:1.5mm 3mm; font-weight:600; direction:ltr;">
+        3,5 &nbsp; 4 &nbsp; 4,5 &nbsp; 3 &nbsp; 4 &nbsp; 5 &nbsp; 3,5 &nbsp; 4,5 &nbsp; 4 &nbsp; 3<br>
+        4,5 &nbsp; 5 &nbsp; 4 &nbsp; 3,5 &nbsp; 4 &nbsp; 4,5 &nbsp; 3 &nbsp; 4 &nbsp; 3,5 &nbsp; 5
+      </p>
+      <p><span class="sub-q-label">1)</span> رتّب قيم هذه السلسلة ترتيبا تصاعديا.</p>
+      <p><span class="sub-q-label">2)</span> ما عدد التلاميذ الذين كتلة محافظهم <span class="math-inline">$4\,\text{kg}$</span> على الأقل؟</p>
+      <p><span class="sub-q-label">3)</span> ما عدد التلاميذ الذين كتلة محافظهم <span class="math-inline">$4{,}5\,\text{kg}$</span> على الأكثر؟</p>
+      <p><span class="sub-q-label">4)</span> انقل ثم أتمم الجدول الآتي:</p>
+      <table class="act-table" style="margin-bottom:2mm;">
+        <tr>
+          <th style="width:42%;">الكتلة <span class="math-inline">$m$</span> (بالـ <span class="math-inline">$\text{kg}$</span>)</th>
+          <td>$3$</td><td>$3{,}5$</td><td>$4$</td><td>$4{,}5$</td><td>$5$</td>
+        </tr>
+        <tr>
+          <th>التكرار</th>
+          <td>$3$</td><td>$4$</td><td>$\dots$</td><td>$\dots$</td><td>$\dots$</td>
+        </tr>
+        <tr>
+          <th>عدد التلاميذ الذين كتلة محافظهم أصغر من أو تساوي <span class="math-inline">$m$</span></th>
+          <td>$3$</td><td>$7$</td><td>$\dots$</td><td>$\dots$</td><td>$20$</td>
+        </tr>
+      </table>
+      <p style="font-size:9pt; color:#5A2D22; margin-bottom:2mm;">(عدد التلاميذ الذين كتلة محافظهم أصغر من أو تساوي <span class="math-inline">$m$</span> يُسمّى <strong>التكرار المجمّع الصاعد</strong> الموافق للقيمة <span class="math-inline">$m$</span>).</p>
+
+      <p><span class="sub-q-label">5)</span> انقل ثم أتمم الجدول الآتي:</p>
+      <table class="act-table" style="margin-bottom:2mm;">
+        <tr>
+          <th style="width:42%;">الكتلة <span class="math-inline">$m$</span> (بالـ <span class="math-inline">$\text{kg}$</span>)</th>
+          <td>$3$</td><td>$3{,}5$</td><td>$4$</td><td>$4{,}5$</td><td>$5$</td>
+        </tr>
+        <tr>
+          <th>التكرار</th>
+          <td>$3$</td><td>$4$</td><td>$6$</td><td>$4$</td><td>$3$</td>
+        </tr>
+        <tr>
+          <th>عدد التلاميذ الذين كتلة محافظهم أكبر من أو تساوي <span class="math-inline">$m$</span></th>
+          <td>$20$</td><td>$\dots$</td><td>$\dots$</td><td>$7$</td><td>$3$</td>
+        </tr>
+      </table>
+      <p style="font-size:9pt; color:#5A2D22; margin-bottom:2.5mm;">(عدد التلاميذ الذين كتلة محافظهم أكبر من أو تساوي <span class="math-inline">$m$</span> يُسمّى <strong>التكرار المجمّع النازل</strong> الموافق للقيمة <span class="math-inline">$m$</span>).</p>
+
+      <div class="activity-split" style="grid-template-columns: 1.05fr 0.95fr; align-items:center;">
+        <div>
+          <p>• يمثّل المخطط بالأعمدة المقابل توزيع تلاميذ إحدى المتوسطات حسب أعمارهم.<br>
+          عيّن التكرار المجمّع الصاعد الموافق للعمر <span class="math-inline">$12$</span> سنة، والتكرار المجمّع النازل الموافق للعمر <span class="math-inline">$13$</span> سنة.</p>
+        </div>
+        <!-- SVG #3: Bar Chart of Student Ages -->
+        <svg viewBox="0 0 215 110" width="100%" aria-label="مخطط بالأعمدة لتوزيع تلاميذ حسب أعمارهم">
+          <line x1="30" y1="88" x2="205" y2="88" stroke="#1B1B1A" stroke-width="1.2"/>
+          <line x1="30" y1="14" x2="30" y2="88" stroke="#1B1B1A" stroke-width="1.2"/>
+          <g stroke="#CFD5DA" stroke-width="0.6">
+            <line x1="30" y1="70" x2="200" y2="70"/>
+            <line x1="30" y1="52" x2="200" y2="52"/>
+            <line x1="30" y1="34" x2="200" y2="34"/>
+            <line x1="30" y1="16" x2="200" y2="16"/>
+          </g>
+          <!-- Values: 11y=45 (h=40.5), 12y=60 (h=54), 13y=75 (h=67.5), 14y=30 (h=27) -> scale: 80 => 72px (0.9px/unit) -->
+          <rect x="52" y="47.5" width="10" height="40.5" fill="#2C4F6B"/>
+          <rect x="94" y="34" width="10" height="54" fill="#2C4F6B"/>
+          <rect x="136" y="20.5" width="10" height="67.5" fill="#2C4F6B"/>
+          <rect x="178" y="61" width="10" height="27" fill="#2C4F6B"/>
+          <g font-size="7.5" font-family="sans-serif" fill="#1B1B1A" text-anchor="end">
+            <text x="26" y="90">0</text>
+            <text x="26" y="72">20</text>
+            <text x="26" y="54">40</text>
+            <text x="26" y="36">60</text>
+            <text x="26" y="19">80</text>
+          </g>
+          <g font-size="7.2" font-family="sans-serif" fill="#1B1B1A" text-anchor="middle">
+            <text x="32" y="10">عدد التلاميذ</text>
+            <text x="57" y="100">11 سنة</text>
+            <text x="99" y="100">12 سنة</text>
+            <text x="141" y="100">13 سنة</text>
+            <text x="183" y="100">14 سنة</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="activity-block" style="margin-top: 3mm;">
+      <div class="activity-head">
+        <span class="activity-num">2</span>
+        <span class="activity-title">التكرار النسبي المجمّع (التواتر المجمّع)</span>
+        <span class="activity-rule"></span>
+      </div>
+      <p>يبيّن الجدول الآتي توزيع علامات فرض منزلي في الرياضيات لقسم يضم <span class="math-inline">$25$</span> تلميذا:</p>
+      <table class="act-table" style="margin-bottom:2mm;">
+        <tr><th style="width:28%;">العلامة <span class="math-inline">$n$</span></th><td>$8$</td><td>$10$</td><td>$12$</td><td>$14$</td><td>$16$</td><td>$18$</td></tr>
+        <tr><th>عدد التلاميذ</th><td>$2$</td><td>$5$</td><td>$7$</td><td>$6$</td><td>$3$</td><td>$2$</td></tr>
+      </table>
+      <p style="margin-bottom:1.5mm;">• التواتر الموافق للتلاميذ الذين علاماتهم أصغر من أو تساوي <span class="math-inline">$n$</span> يُسمّى <strong>التواتر المجمّع الصاعد</strong> للقيمة <span class="math-inline">$n$</span>.<br>
+      • التواتر الموافق للتلاميذ الذين علاماتهم أكبر من أو تساوي <span class="math-inline">$n$</span> يُسمّى <strong>التواتر المجمّع النازل</strong> للقيمة <span class="math-inline">$n$</span>.<br>
+      انقل ثم أتمم الجدول الآتي:</p>
+      <table class="act-table">
+        <tr><th style="width:38%;">العلامة <span class="math-inline">$n$</span></th><td>$8$</td><td>$10$</td><td>$12$</td><td>$14$</td><td>$16$</td><td>$18$</td></tr>
+        <tr>
+          <th>التواتر المجمّع الصاعد</th>
+          <td>$\dfrac{2}{25}$</td><td>$\dots$</td><td>$\dfrac{14}{25}$</td><td>$\dots$</td><td>$\dots$</td><td>$\dfrac{25}{25}$</td>
+        </tr>
+        <tr>
+          <th>التواتر المجمّع النازل</th>
+          <td>$\dfrac{25}{25}$</td><td>$\dots$</td><td>$\dots$</td><td>$\dfrac{11}{25}$</td><td>$\dots$</td><td>$\dfrac{2}{25}$</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="page-num-tab pos-left">92</div>
+  </section>
+  <aside class="pdf-scan-panel">
+    <span class="pdf-scan-badge">PDF p. 94 · Book p. 92</span>
+    <img src="assets/scans/p092.jpg" alt="الصفحة 92 الأصلية">
+  </aside>
+</div>
+
+<!-- ==================== ص 93 — أنشطة (3 و 4) ==================== -->
+<div class="page-spread" id="page-p93" data-page-label="ص 93 — أنشطة (3–4)">
+  <section class="textbook-page page-odd" aria-label="الصفحة 93 — أنشطة">
+    <div class="section-tab tab-left tab-act">أنشطة</div>
+
+    <div class="activity-block" style="margin-top: 3mm;">
+      <div class="activity-head">
+        <span class="activity-num">3</span>
+        <span class="activity-title">المدى والمتوسط الحسابي لسلسلة إحصائية</span>
+        <span class="activity-rule"></span>
+      </div>
+
+      <div class="activity-split" style="grid-template-columns: 1.05fr 0.95fr; align-items:center; margin-bottom:2.5mm;">
+        <div>
+          <p><span class="sub-q-label">1)</span> يبيّن المخطط بالأعمدة المقابل الأجور الشهرية بالدينار في ورشة تقنية تضم <span class="math-inline">$20$</span> عاملا.<br>
+          ما هو الفرق بين أكبر أجر وأصغر أجر في هذه الورشة؟<br>
+          (يُسمّى هذا الفرق <strong>مدى</strong> سلسلة الأجور).</p>
+        </div>
+        <!-- SVG #4: Bar Chart of Monthly Salaries -->
+        <svg viewBox="0 0 220 112" width="100%" aria-label="مخطط بالأعمدة للأجور الشهرية بالدينار">
+          <line x1="28" y1="88" x2="212" y2="88" stroke="#1B1B1A" stroke-width="1.2"/>
+          <line x1="28" y1="14" x2="28" y2="88" stroke="#1B1B1A" stroke-width="1.2"/>
+          <g stroke="#CFD5DA" stroke-width="0.6">
+            <line x1="28" y1="76" x2="208" y2="76"/>
+            <line x1="28" y1="64" x2="208" y2="64"/>
+            <line x1="28" y1="52" x2="208" y2="52"/>
+            <line x1="28" y1="40" x2="208" y2="40"/>
+            <line x1="28" y1="28" x2="208" y2="28"/>
+            <line x1="28" y1="16" x2="208" y2="16"/>
+          </g>
+          <!-- 1 worker = 12px. Values: 32000(3), 38000(5), 44000(6), 50000(4), 62000(2) -->
+          <rect x="44" y="52" width="10" height="36" fill="#C5523D"/>
+          <rect x="78" y="28" width="10" height="60" fill="#C5523D"/>
+          <rect x="112" y="16" width="10" height="72" fill="#C5523D"/>
+          <rect x="146" y="40" width="10" height="48" fill="#C5523D"/>
+          <rect x="180" y="64" width="10" height="24" fill="#C5523D"/>
+          <g font-size="7.5" font-family="sans-serif" fill="#1B1B1A" text-anchor="end">
+            <text x="24" y="90">0</text><text x="24" y="78">1</text><text x="24" y="66">2</text>
+            <text x="24" y="54">3</text><text x="24" y="42">4</text><text x="24" y="30">5</text>
+            <text x="24" y="18">6</text>
+          </g>
+          <g font-size="6.8" font-family="sans-serif" fill="#1B1B1A" text-anchor="middle">
+            <text x="30" y="10">عدد العمال</text>
+            <text x="49" y="99">32000</text>
+            <text x="83" y="99">38000</text>
+            <text x="117" y="99">44000</text>
+            <text x="151" y="99">50000</text>
+            <text x="185" y="99">62000</text>
+            <text x="202" y="108">الأجر (DA)</text>
+          </g>
+        </svg>
+      </div>
+
+      <p><span class="sub-q-label">2)</span> يبيّن الجدولان الآتيان درجات الحرارة القصوى (<span class="math-inline">$^\circ\text{C}$</span>) المسجّلة في مدينتين (أ) و(ب) خلال <span class="math-inline">$30$</span> يوما من فصل الربيع:</p>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:4mm; margin:2mm 0;">
+        <table class="act-table">
+          <thead><tr><th colspan="5">المدينة (أ)</th></tr></thead>
+          <tbody>
+            <tr><th>درجة الحرارة</th><td>$16$</td><td>$18$</td><td>$20$</td><td>$22$</td></tr>
+            <tr><th>عدد الأيام</th><td>$6$</td><td>$10$</td><td>$8$</td><td>$6$</td></tr>
+          </tbody>
+        </table>
+        <table class="act-table">
+          <thead><tr><th colspan="5">المدينة (ب)</th></tr></thead>
+          <tbody>
+            <tr><th>درجة الحرارة</th><td>$12$</td><td>$18$</td><td>$22$</td><td>$26$</td></tr>
+            <tr><th>عدد الأيام</th><td>$5$</td><td>$12$</td><td>$8$</td><td>$5$</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>أ) عيّن مدى كل سلسلة من السلسلتين وقارن بينهما.<br>
+      ب) احسب المتوسط الحسابي المتوازن لكل سلسلة. أيّ المدينتين كانت أدفأ خلال هذه الفترة؟</p>
+    </div>
+
+    <div class="activity-block" style="margin-top: 4mm;">
+      <div class="activity-head">
+        <span class="activity-num">4</span>
+        <span class="activity-title">وسيط سلسلة إحصائية</span>
+        <span class="activity-rule"></span>
+      </div>
+
+      <p>• إليك نقاط <span class="math-inline">$11$</span> تلميذا في مسابقة للحساب الذهني (من <span class="math-inline">$100$</span>):</p>
+      <table class="act-table" style="margin-bottom:2mm; direction:ltr;">
+        <tr><td>$54$</td><td>$62$</td><td>$70$</td><td>$58$</td><td>$84$</td><td>$66$</td><td>$72$</td><td>$60$</td><td>$78$</td><td>$66$</td><td>$80$</td></tr>
+      </table>
+      <p><span class="sub-q-label">1)</span> رتّب هذه السلسلة ترتيبا تصاعديا.<br>
+      <span class="sub-q-label">2)</span> ما هي النقطة التي تجزّئ هذه السلسلة المرتّبة إلى سلسلتين لهما نفس التكرار؟<br>
+      (تُسمّى هذه القيمة <strong>وسيط</strong> السلسلة الإحصائية، ونرمز له بالرمز <span class="math-inline">$\text{Med}$</span>).</p>
+
+      <p style="margin-top:2.5mm;">• إليك كميات الأمطار اليومية (بالمليمتر) المسجّلة في مدينة قسنطينة خلال عشرة أيام ممطرة:</p>
+      <table class="act-table" style="margin-bottom:2mm; direction:ltr;">
+        <tr><td>$12$</td><td>$8$</td><td>$15$</td><td>$6$</td><td>$19$</td><td>$11$</td><td>$14$</td><td>$9$</td><td>$17$</td><td>$13$</td></tr>
+      </table>
+      <p><span class="sub-q-label">1)</span> احسب مدى ومتوسط هذه السلسلة.<br>
+      <span class="sub-q-label">2)</span> رتّب هذه السلسلة ترتيبا تنازليا ثم أعطِ وسيطها.</p>
+
+      <p style="margin-top:2.5mm;">• يمثّل الجدول الآتي مدة المراجعة الأسبوعية (بالساعات) لـ <span class="math-inline">$40$</span> تلميذا من السنة الرابعة متوسط:</p>
+      <table class="act-table" style="margin-bottom:2mm;">
+        <tr>
+          <th style="width:22%;">المدة <span class="math-inline">$t$</span> (ساعة)</th>
+          <td>$2 \le t &lt; 4$</td><td>$4 \le t &lt; 6$</td><td>$6 \le t &lt; 8$</td><td>$8 \le t &lt; 10$</td><td>$10 \le t \le 12$</td>
+        </tr>
+        <tr>
+          <th>عدد التلاميذ</th>
+          <td>$6$</td><td>$11$</td><td>$13$</td><td>$7$</td><td>$3$</td>
+        </tr>
+      </table>
+      <p>أعطِ تقديرا للمدة المتوسطة للمراجعة باستعمال مراكز الفئات، ثم عيّن الفئة التي تشمل وسيط هذه السلسلة.</p>
+    </div>
+
+    <div class="chapter-ribbon">
+      <span class="chapter-ribbon-text">8 - الإحصاء</span>
+      <span class="chapter-ribbon-num">93</span>
+    </div>
+  </section>
+  <aside class="pdf-scan-panel">
+    <span class="pdf-scan-badge">PDF p. 95 · Book p. 93</span>
+    <img src="assets/scans/p093.jpg" alt="الصفحة 93 الأصلية">
+  </aside>
+</div>
+
+<!-- ==================== ص 94 — معارف (1 و 2) ==================== -->
+<div class="page-spread" id="page-p94" data-page-label="ص 94 — معارف (1–2)">
+  <section class="textbook-page" aria-label="الصفحة 94 — معارف">
+    <div class="section-tab tab-right tab-know">معارف</div>
+
+    <div class="know-topic" style="margin-top: 3mm;">
+      <div class="know-head">
+        <span class="know-num">1</span>
+        <span class="know-title">التكرار المجمّع</span>
+        <span class="know-rule"></span>
+      </div>
+
+      <div class="know-grid">
+        <div>
+          <div class="know-box">
+            <div class="know-box-label">• التكرار المجمّع الصاعد — تعريف</div>
+            <p style="margin:0;">التكرار المجمّع الصاعد لقيمة في سلسلة إحصائية مرتّبة هو مجموع تكرار هذه القيمة وتكرارات جميع القيم الأصغر منها.</p>
+          </div>
+          <div class="know-box alt">
+            <div class="know-box-label">• التكرار المجمّع النازل — تعريف</div>
+            <p style="margin:0;">التكرار المجمّع النازل لقيمة في سلسلة إحصائية مرتّبة هو مجموع تكرار هذه القيمة وتكرارات جميع القيم الأكبر منها.</p>
+          </div>
+        </div>
+
+        <div class="example-col">
+          <div class="example-label">مثال</div>
+          <p style="margin-bottom:1.5mm;">إليك علامات <span class="math-inline">$20$</span> تلميذا في استجواب الرياضيات:<br>
+          <span class="math-inline">$12 \text{ ، } 10 \text{ ، } 14 \text{ ، } 8 \text{ ، } 12 \text{ ، } 10 \text{ ، } 17 \text{ ، } 14 \text{ ، } 12 \text{ ، } 8$</span><br>
+          <span class="math-inline">$10 \text{ ، } 12 \text{ ، } 14 \text{ ، } 10 \text{ ، } 17 \text{ ، } 12 \text{ ، } 8 \text{ ، } 10 \text{ ، } 14 \text{ ، } 12$</span><br>
+          نرتّب القيم تصاعديا وننظمها في الجدول التكراري:</p>
+          <table class="act-table" style="font-size:8.6pt; margin-bottom:2mm;">
+            <tr><th>العلامة</th><td>$8$</td><td>$10$</td><td>$12$</td><td>$14$</td><td>$17$</td></tr>
+            <tr><th>التكرار</th><td>$3$</td><td>$5$</td><td>$6$</td><td>$4$</td><td>$2$</td></tr>
+          </table>
+          <p style="margin-bottom:1.5mm;">• التكرار المجمّع الصاعد للعلامة <span class="math-inline">$12$</span> هو <span class="math-inline">$3 + 5 + 6 = 14$</span>.<br>
+          • التكرار المجمّع النازل للعلامة <span class="math-inline">$10$</span> هو <span class="math-inline">$5 + 6 + 4 + 2 = 17$</span>.</p>
+          <table class="act-table" style="font-size:8.4pt;">
+            <tr><th>العلامة</th><td>$8$</td><td>$10$</td><td>$12$</td><td>$14$</td><td>$17$</td></tr>
+            <tr><th>التكرار</th><td>$3$</td><td>$5$</td><td>$6$</td><td>$4$</td><td>$2$</td></tr>
+            <tr><th>التكرار المجمّع الصاعد</th><td>$3$</td><td>$8$</td><td>$14$</td><td>$18$</td><td>$20$</td></tr>
+            <tr><th>التكرار المجمّع النازل</th><td>$20$</td><td>$17$</td><td>$12$</td><td>$6$</td><td>$2$</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="know-topic" style="margin-top: 3mm;">
+      <div class="know-head">
+        <span class="know-num">2</span>
+        <span class="know-title">التكرار النسبي المجمّع (التواتر المجمّع)</span>
+        <span class="know-rule"></span>
+      </div>
+
+      <div class="know-grid">
+        <div>
+          <div class="know-box">
+            <div class="know-box-label">• التكرار النسبي المجمّع الصاعد — تعريف</div>
+            <p style="margin:0;">التكرار النسبي المجمّع الصاعد لقيمة في سلسلة إحصائية هو مجموع التكرار النسبي لهذه القيمة والتكرارات النسبية لجميع القيم الأصغر منها.</p>
+          </div>
+          <div class="know-box alt">
+            <div class="know-box-label">• التكرار النسبي المجمّع النازل — تعريف</div>
+            <p style="margin:0;">التكرار النسبي المجمّع النازل لقيمة في سلسلة إحصائية هو مجموع التكرار النسبي لهذه القيمة والتكرارات النسبية لجميع القيم الأكبر منها.</p>
+          </div>
+        </div>
+
+        <div class="example-col">
+          <div class="example-label">مثال</div>
+          <p style="margin-bottom:1.5mm;">بالعودة إلى معطيات المثال السابق (التكرار الكلي <span class="math-inline">$N = 20$</span>)، نستنتج جدول التكرارات النسبية المجمّعة:</p>
+          <table class="act-table" style="font-size:8.3pt;">
+            <tr><th>العلامة</th><td>$8$</td><td>$10$</td><td>$12$</td><td>$14$</td><td>$17$</td></tr>
+            <tr><th>التكرار</th><td>$3$</td><td>$5$</td><td>$6$</td><td>$4$</td><td>$2$</td></tr>
+            <tr><th>التواتر</th><td>$\dfrac{3}{20}$</td><td>$\dfrac{5}{20}$</td><td>$\dfrac{6}{20}$</td><td>$\dfrac{4}{20}$</td><td>$\dfrac{2}{20}$</td></tr>
+            <tr><th>التواتر المجمّع الصاعد</th><td>$0{,}15$</td><td>$0{,}40$</td><td>$0{,}70$</td><td>$0{,}90$</td><td>$1$</td></tr>
+            <tr><th>التواتر المجمّع النازل</th><td>$1$</td><td>$0{,}85$</td><td>$0{,}60$</td><td>$0{,}30$</td><td>$0{,}10$</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="know-box" style="margin-top:2mm;">
+        <div class="know-note-label">ملاحظة</div>
+        <p style="margin:0;">يُسمّى كل تكرار نسبي <strong>تواترا</strong>، وعليه نسمّي أيضا التكرار النسبي المجمّع الصاعد بـ<strong>التواتر المجمّع الصاعد</strong>، والتكرار النسبي المجمّع النازل بـ<strong>التواتر المجمّع النازل</strong>. ويمكن التعبير عن التواتر على شكل كسر، عدد عشري، أو نسبة مئوية.</p>
+      </div>
+    </div>
+
+    <div class="page-num-tab pos-left">94</div>
+  </section>
+  <aside class="pdf-scan-panel">
+    <span class="pdf-scan-badge">PDF p. 96 · Book p. 94</span>
+    <img src="assets/scans/p094.jpg" alt="الصفحة 94 الأصلية">
+  </aside>
+</div>
+
+<!-- ==================== ص 95 — طرائق (1) ==================== -->
+<div class="page-spread" id="page-p95" data-page-label="ص 95 — طرائق (1)">
+  <section class="textbook-page page-odd" aria-label="الصفحة 95 — طرائق">
+    <div class="section-tab tab-left tab-meth">طرائق</div>
+
+    <div class="method-topic" style="margin-top: 3.5mm;">
+      <div class="method-head">
+        <span class="method-title">• حساب التكرار المجمّع والتواتر المجمّع</span>
+        <span class="method-line"></span>
+      </div>
+
+      <p><span class="method-tag">تمرين 1:</span> تمثّل السلسلة الآتية درجات الحرارة الصباحية (<span class="math-inline">$^\circ\text{C}$</span>) المسجّلة في مدينة باتنة خلال <span class="math-inline">$16$</span> يوما من شهر جانفي:</p>
+      <table class="act-table" style="margin-bottom:2mm; direction:ltr; font-size:8.6pt;">
+        <tr>
+          <td>$4$</td><td>$5$</td><td>$6$</td><td>$4$</td><td>$7$</td><td>$5$</td><td>$8$</td><td>$6$</td>
+          <td>$5$</td><td>$4$</td><td>$6$</td><td>$7$</td><td>$5$</td><td>$6$</td><td>$8$</td><td>$9$</td>
+        </tr>
+      </table>
+      <p>عيّن التكرار المجمّع الصاعد والتكرار المجمّع النازل لكل قيمة من قيم هذه السلسلة.</p>
+      <p><span class="method-tag">حلّ:</span> نرتّب أولا القيم ترتيبا تصاعديا ونعدّ تكرار كل قيمة، ثم نجمع تدريجيا من اليمين إلى اليسار (صاعد) ومن اليسار إلى اليمين (نازل):</p>
+      <table class="act-table" style="margin-bottom:2mm; font-size:8.6pt;">
+        <tr><th style="width:32%;">درجة الحرارة (<span class="math-inline">$^\circ\text{C}$</span>)</th><td>$4$</td><td>$5$</td><td>$6$</td><td>$7$</td><td>$8$</td><td>$9$</td></tr>
+        <tr><th>التكرار</th><td>$3$</td><td>$4$</td><td>$4$</td><td>$2$</td><td>$2$</td><td>$1$</td></tr>
+        <tr><th>التكرار المجمّع الصاعد</th><td>$3$</td><td>$7$</td><td>$11$</td><td>$13$</td><td>$15$</td><td>$16$</td></tr>
+        <tr><th>التكرار المجمّع النازل</th><td>$16$</td><td>$13$</td><td>$9$</td><td>$5$</td><td>$3$</td><td>$1$</td></tr>
+      </table>
+
+      <div class="method-rule-box">
+        <div class="method-rule-label">طريقة</div>
+        <div class="method-rule-body">
+          • لحساب التكرار المجمّع الصاعد لقيمة، نجمع تكرارها مع تكرارات القيم الأصغر منها.<br>
+          • لحساب التكرار المجمّع النازل لقيمة، نجمع تكرارها مع تكرارات القيم الأكبر منها.
+        </div>
+      </div>
+    </div>
+
+    <div class="method-topic" style="margin-top: 3mm;">
+      <div class="activity-split" style="grid-template-columns: 1.05fr 0.95fr; align-items:center; margin-bottom:2mm;">
+        <div>
+          <p><span class="method-tag">تمرين 2:</span> يمثّل المدرج التكراري المقابل توزيع <span class="math-inline">$200$</span> متسابق في نصف ماراثون حسب أعمارهم <span class="math-inline">$a$</span>.<br>
+          عيّن التواتر المجمّع الصاعد والتواتر المجمّع النازل لكل فئة.<br>
+          <span class="method-tag">حلّ:</span> التكرار الكلي هو <span class="math-inline">$N = 200$</span>. نحسب أولا تواتر كل فئة بقسمة تكرارها على <span class="math-inline">$200$</span>، ثم نلخّص النتائج في الجدول:</p>
+        </div>
+        <!-- SVG #5: Histogram of 200 Marathon Runners by Age -->
+        <svg viewBox="0 0 225 112" width="100%" aria-label="مدرج تكراري لتوزيع 200 متسابق حسب العمر">
+          <line x1="28" y1="88" x2="215" y2="88" stroke="#1B1B1A" stroke-width="1.2"/>
+          <line x1="28" y1="14" x2="28" y2="88" stroke="#1B1B1A" stroke-width="1.2"/>
+          <g stroke="#CFD5DA" stroke-width="0.6">
+            <line x1="28" y1="76" x2="212" y2="76"/>
+            <line x1="28" y1="64" x2="212" y2="64"/>
+            <line x1="28" y1="52" x2="212" y2="52"/>
+            <line x1="28" y1="40" x2="212" y2="40"/>
+            <line x1="28" y1="28" x2="212" y2="28"/>
+            <line x1="28" y1="16" x2="212" y2="16"/>
+          </g>
+          <!-- 10 runners = 12px. Values: [20;25[:20, [25;30[:40, [30;35[:50, [35;40[:40, [40;45[:30, [45;50]:20 -->
+          <rect x="32" y="64" width="28" height="24" fill="#A6B7C4" stroke="#1B1B1A" stroke-width="0.9"/>
+          <rect x="60" y="40" width="28" height="48" fill="#A6B7C4" stroke="#1B1B1A" stroke-width="0.9"/>
+          <rect x="88" y="28" width="28" height="60" fill="#8EA5B8" stroke="#1B1B1A" stroke-width="0.9"/>
+          <rect x="116" y="40" width="28" height="48" fill="#A6B7C4" stroke="#1B1B1A" stroke-width="0.9"/>
+          <rect x="144" y="52" width="28" height="36" fill="#A6B7C4" stroke="#1B1B1A" stroke-width="0.9"/>
+          <rect x="172" y="64" width="28" height="24" fill="#A6B7C4" stroke="#1B1B1A" stroke-width="0.9"/>
+          <g font-size="7.2" font-family="sans-serif" fill="#1B1B1A" text-anchor="end">
+            <text x="24" y="90">0</text><text x="24" y="78">10</text><text x="24" y="66">20</text>
+            <text x="24" y="54">30</text><text x="24" y="42">40</text><text x="24" y="30">50</text>
+            <text x="24" y="18">60</text>
+          </g>
+          <g font-size="7" font-family="sans-serif" fill="#1B1B1A" text-anchor="middle">
+            <text x="28" y="10">التكرار</text>
+            <text x="32" y="99">20</text><text x="60" y="99">25</text><text x="88" y="99">30</text>
+            <text x="116" y="99">35</text><text x="144" y="99">40</text><text x="172" y="99">45</text>
+            <text x="200" y="99">50</text>
+            <text x="210" y="108">العمر</text>
+          </g>
+        </svg>
+      </div>
+
+      <table class="act-table" style="font-size:8.2pt; margin-bottom:2mm;">
+        <tr>
+          <th style="width:22%;">العمر <span class="math-inline">$a$</span></th>
+          <td>$20 \le a &lt; 25$</td><td>$25 \le a &lt; 30$</td><td>$30 \le a &lt; 35$</td>
+          <td>$35 \le a &lt; 40$</td><td>$40 \le a &lt; 45$</td><td>$45 \le a \le 50$</td>
+        </tr>
+        <tr><th>التكرار</th><td>$20$</td><td>$40$</td><td>$50$</td><td>$40$</td><td>$30$</td><td>$20$</td></tr>
+        <tr><th>التواتر</th><td>$0{,}10$</td><td>$0{,}20$</td><td>$0{,}25$</td><td>$0{,}20$</td><td>$0{,}15$</td><td>$0{,}10$</td></tr>
+        <tr><th>التواتر المجمّع الصاعد</th><td>$0{,}10$</td><td>$0{,}30$</td><td>$0{,}55$</td><td>$0{,}75$</td><td>$0{,}90$</td><td>$1$</td></tr>
+        <tr><th>التواتر المجمّع النازل</th><td>$1$</td><td>$0{,}90$</td><td>$0{,}70$</td><td>$0{,}45$</td><td>$0{,}25$</td><td>$0{,}10$</td></tr>
+      </table>
+
+      <div class="method-rule-box">
+        <div class="method-rule-label">طريقة</div>
+        <div class="method-rule-body">
+          • لحساب التواتر المجمّع الصاعد لفئة، نجمع تواترها مع تواترات الفئات التي تسبقها.<br>
+          • لحساب التواتر المجمّع النازل لفئة، نجمع تواترها مع تواترات الفئات التي تليها.
+        </div>
+      </div>
+
+      <div class="my-turn-bar">دوري الآن</div>
+      <div class="my-turn-body">
+        <p style="margin:0;">سجّل علامات زملائك في الفرض الأول للرياضيات، نظّمها في أربع فئات متساوية الطول، ثم احسب التواتر المجمّع الصاعد والتواتر المجمّع النازل لكل فئة.</p>
+      </div>
+    </div>
+
+    <div class="chapter-ribbon">
+      <span class="chapter-ribbon-text">8 - الإحصاء</span>
+      <span class="chapter-ribbon-num">95</span>
+    </div>
+  </section>
+  <aside class="pdf-scan-panel">
+    <span class="pdf-scan-badge">PDF p. 97 · Book p. 95</span>
+    <img src="assets/scans/p095.jpg" alt="الصفحة 95 الأصلية">
+  </aside>
+</div>
+
+<!-- ==================== ص 96 — معارف (3 و 4) ==================== -->
+<div class="page-spread" id="page-p96" data-page-label="ص 96 — معارف (3–4)">
+  <section class="textbook-page" aria-label="الصفحة 96 — معارف">
+    <div class="section-tab tab-right tab-know">معارف</div>
+
+    <div class="know-topic" style="margin-top: 3mm;">
+      <div class="know-head">
+        <span class="know-num">3</span>
+        <span class="know-title">مدى سلسلة إحصائية</span>
+        <span class="know-rule"></span>
+      </div>
+      <div class="know-grid">
+        <div>
+          <div class="know-box">
+            <div class="know-box-label">تعريف</div>
+            <p style="margin:0;"><strong>مدى</strong> سلسلة إحصائية هو الفرق بين أكبر قيمة وأصغر قيمة فيها.</p>
+          </div>
+          <div class="know-box alt">
+            <div class="know-note-label">ملاحظة</div>
+            <p style="margin:0;">يعطي المدى مؤشرا سريعا عن مدى تشتّت قيم السلسلة الإحصائية حول مركزها.</p>
+          </div>
+        </div>
+        <div class="example-col">
+          <div class="example-label">مثال</div>
+          <p style="margin:0;">قاس فلاح كتل خمسة صناديق تمر (بالكيلوغرام) فكانت:<br>
+          <span class="math-inline">$18{,}4 \text{ ، } 19{,}2 \text{ ، } 20{,}5 \text{ ، } 18{,}9 \text{ ، } 21{,}0$</span>.<br>
+          أكبر كتلة هي <span class="math-inline">$21{,}0\,\text{kg}$</span> وأصغر كتلة هي <span class="math-inline">$18{,}4\,\text{kg}$</span>.<br>
+          ومنه مدى هذه السلسلة هو: <span class="math-inline">$21{,}0 - 18{,}4 = 2{,}6\,\text{kg}$</span>.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="know-topic" style="margin-top: 3.5mm;">
+      <div class="know-head">
+        <span class="know-num">4</span>
+        <span class="know-title">وسيط سلسلة إحصائية</span>
+        <span class="know-rule"></span>
+      </div>
+      <div class="know-grid">
+        <div>
+          <div class="know-box">
+            <div class="know-box-label">تعريف</div>
+            <p style="margin:0;"><strong>وسيط</strong> سلسلة إحصائية مرتّبة (تصاعديا أو تنازليا) هو القيمة التي تجزّئ هذه السلسلة إلى سلسلتين لهما نفس التكرار.</p>
+          </div>
+          <div class="know-box alt">
+            <div class="know-note-label">ملاحظات</div>
+            <p style="margin:0;">
+              • ليس بالضرورة أن يكون الوسيط إحدى قيم السلسلة.<br>
+              • يعبّر الوسيط <span class="math-inline">$\text{Med}$</span> عن أن <span class="math-inline">$50\%$</span> على الأقل من القيم أصغر من أو تساوي <span class="math-inline">$\text{Med}$</span>، و<span class="math-inline">$50\%$</span> على الأقل أكبر من أو تساوي <span class="math-inline">$\text{Med}$</span>.<br>
+              • في حالة سلسلة مجمّعة في فئات، نعيّن الفئة التي تضم الوسيط وتُسمّى <strong>الفئة الوسيطية</strong>.<br>
+              • إذا كان التكرار الكلي <span class="math-inline">$N$</span> فرديا فإن الوسيط هو القيمة المركزية ذات الرتبة <span class="math-inline">$\dfrac{N + 1}{2}$</span>.
+            </p>
+          </div>
+        </div>
+
+        <div class="example-col">
+          <div class="example-label">مثال 1</div>
+          <p style="margin-bottom:1mm;">• <strong>حالة تكرار كلي فردي (<span class="math-inline">$N = 9$</span>):</strong></p>
+          <!-- SVG #6: Odd & Even Median Split Diagrams -->
+          <svg viewBox="0 0 230 122" width="100%" aria-label="توضيح تعيين الوسيط في حالتي التكرار الفردي والزوجي">
+            <!-- Odd case -->
+            <g font-size="9.5" font-family="sans-serif" fill="#1B1B1A" text-anchor="middle">
+              <text x="18" y="16">6</text><text x="38" y="16">8</text><text x="58" y="16">10</text><text x="80" y="16">11</text>
+              <circle cx="112" cy="12" r="10" fill="#FCE5DE" stroke="#C5523D" stroke-width="1.1"/>
+              <text x="112" y="16" font-weight="800" fill="#C5523D">14</text>
+              <text x="144" y="16">16</text><text x="166" y="16">19</text><text x="188" y="16">21</text><text x="210" y="16">24</text>
+            </g>
+            <path d="M12,24 Q49,32 86,24" fill="none" stroke="#475285" stroke-width="1"/>
+            <path d="M138,24 Q176,32 215,24" fill="none" stroke="#475285" stroke-width="1"/>
+            <line x1="112" y1="24" x2="112" y2="39" stroke="#C5523D" stroke-width="1.2"/>
+            <g font-size="8" font-family="sans-serif" text-anchor="middle">
+              <text x="49" y="39" fill="#475285">4 قيم</text>
+              <text x="112" y="49" fill="#C5523D" font-weight="700">الوسيط = 14</text>
+              <text x="176" y="39" fill="#475285">4 قيم</text>
+            </g>
+
+            <!-- Even case -->
+            <line x1="8" y1="58" x2="222" y2="58" stroke="#D4D1C7" stroke-dasharray="3 2"/>
+            <g font-size="9.2" font-family="sans-serif" fill="#1B1B1A" text-anchor="middle">
+              <text x="16" y="76">3</text><text x="34" y="76">5</text><text x="52" y="76">7</text><text x="70" y="76">8</text><text x="90" y="76" font-weight="700">10</text>
+              <line x1="112" y1="64" x2="112" y2="96" stroke="#C5523D" stroke-width="1.3" stroke-dasharray="3 2"/>
+              <text x="134" y="76" font-weight="700">13</text><text x="154" y="76">14</text><text x="174" y="76">16</text><text x="194" y="76">18</text><text x="214" y="76">22</text>
+            </g>
+            <path d="M10,83 Q53,91 96,83" fill="none" stroke="#475285" stroke-width="1"/>
+            <path d="M128,83 Q173,91 218,83" fill="none" stroke="#475285" stroke-width="1"/>
+            <g font-size="8" font-family="sans-serif" text-anchor="middle">
+              <text x="53" y="99" fill="#475285">5 قيم</text>
+              <text x="112" y="114" fill="#C5523D" font-weight="700">الوسيط = (10 + 13) ÷ 2 = 11,5</text>
+              <text x="173" y="99" fill="#475285">5 قيم</text>
+            </g>
+          </svg>
+          <p style="margin-bottom:2mm;">• في حالة التكرار الزوجي (<span class="math-inline">$N = 10$</span>)، نأخذ نصف مجموع القيمتين المركزيتين: <span class="math-inline">$\text{Med} = \dfrac{10 + 13}{2} = 11{,}5$</span> (ليس من قيم السلسلة).</p>
+
+          <div class="example-label">مثال 2</div>
+          <p style="margin-bottom:1.5mm;">يمثّل الجدول الآتي أطوال قفزات <span class="math-inline">$25$</span> تلميذا في التربية البدنية (بالمتر):</p>
+          <table class="act-table" style="font-size:8.2pt; margin-bottom:1.5mm;">
+            <tr><th>الطول <span class="math-inline">$d$</span></th><td>$1{,}4 \le d &lt; 1{,}6$</td><td>$1{,}6 \le d &lt; 1{,}8$</td><td>$1{,}8 \le d \le 2{,}0$</td></tr>
+            <tr><th>التكرار</th><td>$5$</td><td>$6$</td><td>$14$</td></tr>
+            <tr><th>التكرار المجمّع الصاعد</th><td>$5$</td><td>$11$</td><td>$25$</td></tr>
+          </table>
+          <p style="margin:0;">بما أن <span class="math-inline">$N = 25$</span> فردي، فإن الوسيط هو القيمة ذات الرتبة <span class="math-inline">$\dfrac{25 + 1}{2} = 13$</span>، وهي تنتمي إلى الفئة <span class="math-inline">$1{,}8 \le d \le 2{,}0$</span> التي تُسمّى <strong>الفئة الوسيطية</strong>.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-num-tab pos-left">96</div>
+  </section>
+  <aside class="pdf-scan-panel">
+    <span class="pdf-scan-badge">PDF p. 98 · Book p. 96</span>
+    <img src="assets/scans/p096.jpg" alt="الصفحة 96 الأصلية">
+  </aside>
+</div>

@@ -13,12 +13,18 @@ import {
   DiagnosticScopeMode,
   EducatorDecisionAction,
   generatePaperDiagnosticPacket,
+  getDatasetPreflightReport,
   getDiagnosticSessionView,
+  getEducatorQAOverview,
   getEducatorRawDiagnosticDataset,
   getPublicDiagnosticCatalog,
   inspectDiagnosticSessionForEducator,
+  PublicationGateStatus,
   RequestedTermCode,
+  updateDiagnosticItemQA,
+  VALID_QA_GATE_STATUSES,
 } from './diagnosticEngine.js';
+import { exportTeacherQaWorkbookToBuffer } from './teacherQaXlsx.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -633,9 +639,10 @@ export function createApiApp(): Express {
           ? body.selectedUnit
           : null;
       const preferExamBacked = body.preferExamBacked !== false;
-      const requestedKbDrafts = body.includeKbDrafts === true;
-      const includeKbDrafts =
-        requestedKbDrafts && isValidEducatorToken(extractBearerToken(req));
+      const requestedUnpublished =
+        body.includeUnpublished === true || body.includeKbDrafts === true;
+      const includeUnpublished =
+        requestedUnpublished && isValidEducatorToken(extractBearerToken(req));
 
       if (!track) {
         res.status(400).json({ error: 'يُرجى اختيار المستوى الدراسي أولاً.' });
@@ -649,7 +656,7 @@ export function createApiApp(): Express {
         term,
         selectedUnit,
         preferExamBacked,
-        includeKbDrafts,
+        includeUnpublished,
       });
       res.status(201).json(view);
     } catch (err: unknown) {
@@ -683,11 +690,12 @@ export function createApiApp(): Express {
         return;
       }
 
-      // SECURITY: Educator answer key, misconception traps, and A6 intervention cards
-      // are strictly gated behind a verified Educator Bearer token.
+      // SECURITY: Educator answer key, misconception traps, A6 intervention cards,
+      // and draft/rejected preview are strictly gated behind a verified Educator Bearer token.
       const isEducator = isValidEducatorToken(extractBearerToken(req));
       const includeEducatorPack = isEducator && body.includeEducatorPack !== false;
-      const includeKbDrafts = isEducator && body.includeKbDrafts === true;
+      const includeUnpublished =
+        isEducator && (body.includeUnpublished === true || body.includeKbDrafts === true);
 
       const packet = generatePaperDiagnosticPacket({
         studentName,
@@ -696,7 +704,7 @@ export function createApiApp(): Express {
         term,
         selectedUnit,
         includeEducatorPack,
-        includeKbDrafts,
+        includeUnpublished,
       });
       res.json(packet);
     } catch (err: unknown) {
@@ -820,6 +828,106 @@ export function createApiApp(): Express {
       res.json(getEducatorRawDiagnosticDataset());
     } catch {
       res.status(503).json({ error: 'تعذّر تحميل بيانات الاستوديو.' });
+    }
+  });
+
+  // --------------------------------------------------------------------------
+  // Educator Teacher QA Review, Pre-Flight Audit & Relational Excel Export
+  // --------------------------------------------------------------------------
+  const VALID_QA_RECORD_ID_RE = /^[A-Za-z0-9_-]{2,80}$/;
+
+  app.get('/api/educator/qa/items', requireEducatorAuth, (req: Request, res: Response) => {
+    try {
+      const track = sanitizePlainString(req.query.track, 24);
+      const qaGate = sanitizePlainString(req.query.qaGate, 32);
+      const recordTypeRaw = sanitizePlainString(req.query.recordType, 16);
+      const recordType: 'step' | 'skill' | 'all' =
+        recordTypeRaw === 'skill' || recordTypeRaw === 'all' ? recordTypeRaw : 'step';
+      const query = sanitizePlainString(req.query.q, 120);
+      const limit = Number(req.query.limit ?? 60);
+      const offset = Number(req.query.offset ?? 0);
+
+      const data = getEducatorQAOverview({
+        track: track || undefined,
+        qaGate: qaGate || undefined,
+        recordType,
+        query: query || undefined,
+        limit: Number.isFinite(limit) ? limit : 60,
+        offset: Number.isFinite(offset) ? offset : 0,
+      });
+      res.setHeader('Cache-Control', 'no-store');
+      res.json(data);
+    } catch {
+      res.status(500).json({ error: 'تعذّر تحميل سجل مراجعة الجودة.' });
+    }
+  });
+
+  app.get('/api/educator/qa/preflight', requireEducatorAuth, (_req: Request, res: Response) => {
+    try {
+      const report = getDatasetPreflightReport();
+      res.setHeader('Cache-Control', 'no-store');
+      res.json(report);
+    } catch {
+      res.status(500).json({ error: 'تعذّر تشغيل فحص ما قبل النشر.' });
+    }
+  });
+
+  app.post('/api/educator/qa/review', requireEducatorAuth, (req: Request, res: Response) => {
+    try {
+      const body = (req.body || {}) as Record<string, unknown>;
+      const recordTypeRaw = sanitizePlainString(body.recordType, 16);
+      const recordType: 'step' | 'skill' | null =
+        recordTypeRaw === 'step' || recordTypeRaw === 'skill' ? recordTypeRaw : null;
+      const recordId = sanitizePlainString(body.recordId, 80);
+      const qaGateRaw = sanitizePlainString(body.qaGate, 32).toLowerCase();
+
+      if (!recordType || !VALID_QA_RECORD_ID_RE.test(recordId)) {
+        res.status(400).json({ error: 'معرّف البند أو نوعه غير صالح.' });
+        return;
+      }
+      if (!VALID_QA_GATE_STATUSES.has(qaGateRaw)) {
+        res.status(400).json({ error: 'حالة بوابة النشر غير صالحة.' });
+        return;
+      }
+
+      const rawChecklist = (body.checklist || {}) as Record<string, unknown>;
+      const result = updateDiagnosticItemQA({
+        recordType,
+        recordId,
+        qaGate: qaGateRaw as PublicationGateStatus,
+        checklist: {
+          math_ok: rawChecklist.math_ok === true,
+          mapping_ok: rawChecklist.mapping_ok === true,
+          rubric_ok: rawChecklist.rubric_ok === true,
+          language_ok: rawChecklist.language_ok === true,
+        },
+        reviewer: sanitizePlainString(body.reviewer, 100),
+        reviewerNotes: sanitizePlainString(body.reviewerNotes, 800),
+        rejectReason: sanitizePlainString(body.rejectReason, 200),
+      });
+      res.json(result);
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : 'تعذّر حفظ قرار المراجعة.';
+      res.status(422).json({ error: message });
+    }
+  });
+
+  app.get('/api/educator/qa/export-xlsx', requireEducatorAuth, async (_req: Request, res: Response) => {
+    try {
+      const dataset = getEducatorRawDiagnosticDataset();
+      const buffer = await exportTeacherQaWorkbookToBuffer(dataset);
+      res.setHeader(
+        'Content-Type',
+        'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+      );
+      res.setHeader(
+        'Content-Disposition',
+        'attachment; filename="QED-Teacher-QA-Review.xlsx"'
+      );
+      res.setHeader('Cache-Control', 'no-store');
+      res.send(buffer);
+    } catch {
+      res.status(500).json({ error: 'تعذّر توليد ملف Excel العلائقي للمراجعة.' });
     }
   });
 

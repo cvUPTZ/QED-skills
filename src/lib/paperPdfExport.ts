@@ -215,7 +215,7 @@ function measureAvoidRanges(sheetEl: HTMLElement, scaleY: number): AvoidRange[] 
 
   collect('.qp-masthead, .qp-exercise, .qp-a6-card', 'exercise');
   collect(
-    '.qp-sub-item, .qp-table, .qp-figure-wrap, .qp-geo-frame, .qp-proof-stage, .qp-euc-academic, .qp-final-line, .qp-edu-table tbody tr, .qv2-sec, .qv2-kpi-grid',
+    '.qp-sub-item, .qp-table, .qp-figure-wrap, .qp-geo-frame, .qp-proof-stages, .qp-proof-stage, .qp-euc-academic, .qp-final-line, .qp-edu-table tbody tr, .qv2-sec, .qv2-kpi-grid',
     'sub'
   );
 

@@ -150,6 +150,21 @@ function parseNum(raw: string): number {
   return Number(cleaned);
 }
 
+/** Formats axis tick / coordinate numbers with true mathematical minus sign (−) for LTR display. */
+function formatAxisNum(n: number): string {
+  const s = Number.isInteger(n) ? String(n) : String(n).replace('.', ',');
+  return s.replace(/-/g, '−');
+}
+
+const GRAPH_READING_RE =
+  /بقراءة\s+بيانية|من\s+(?:البيان|المنحنى|التمثيل\s+البياني)|المنحنى\s+(?:المقابل|المعطى|المرفق)|التمثيل\s+البياني\s+(?:المقابل|المعطى|المرفق)|انطلاقاً\s+من\s+(?:البيان|المنحنى)|الشكل\s+المقابل/;
+
+const CURVE_CONSTRUCTION_RE =
+  /(?:ارسم|أنشئ|انشئ|مثّل\s+بيانياً|مثل\s+بيانياً)\s+[^.\n؛،]{0,45}(?:المنحن|التمثيل\s+البياني|\(?C_?[fgh]?\)?|البيان)/;
+
+const PURE_CONSTRUCTION_RE =
+  /^(?:ارسم|أنشئ|انشئ)\s+(?:قطعة|مثلث|مربع|مستطيل|دائرة|زاوية|متوازي|المستقيم|المثلث)/;
+
 /** Look up a segment length regardless of letter order (AB === BA). */
 function getSegLength(lengths: Record<string, string>, a: string, b: string): string | null {
   if (!a || !b) return null;
@@ -288,7 +303,7 @@ function evalMathExpr(rawExpr: string, xVal: number): number | null {
 function extractFunctions(text: string): Array<{ label: string; expr: string; color: 'ink' | 'blue' }> {
   const found: Array<{ label: string; expr: string; color: 'ink' | 'blue' }> = [];
   const seen = new Set<string>();
-  const re = /\b([fgh])\s*\(\s*x\s*\)\s*=\s*([^\n،؛.:]+?)(?=(?:\s+(?:على|حيث|و\s+[fgh]\(x\)|،|؛|$|\.(?:\s|$))))/g;
+  const re = /\b([fgh])\s*\(\s*x\s*\)\s*=\s*([^\n،؛.:]+?)(?=\s+(?:على|حيث|و\s+[fgh]\(x\))|[،؛]|\.(?:\s|$)|$)/g;
   let m: RegExpExecArray | null;
   while ((m = re.exec(text)) !== null) {
     const label = m[1];
@@ -671,8 +686,13 @@ function extractGeometryMeta(statementAr: string, full: string): {
     return { schematic: 'rectangle_diag', dimensions: dimList.slice(0, 4), meta };
   }
 
-  // K. Square (مربع)
-  if (/مربع[اً]?|مربعة/.test(statementAr) && !/مربع(?:ات|ين)\s+كل\s+مرصوفة/.test(statementAr)) {
+  // K. Square (مربع هندسي فقط — يستثني "مربع العدد" و"متر مربع" و"مربعات المرصوفة")
+  if (
+    /(?:^|[\s،؛:(])(?:مربعاً|مربع\s+[A-Z]{4}|مربع\s+طول\s+ضلعه|مربعة\s+الشكل|قطعة\s+مربعة|أرض\s+مربعة)/.test(
+      statementAr
+    ) &&
+    !/مربع(?:ات|ين)\s+كل\s+مرصوفة|مربع\s+(?:العدد|مجموع|فرق|طول|كل)|متر\s+مربع/.test(statementAr)
+  ) {
     const qm = /\b([A-Z]{4})\b/.exec(statementAr);
     const v = qm
       ? (qm[1].split('') as [string, string, string, string])
@@ -774,22 +794,63 @@ export function detectGeoContext(
     }
   }
 
-  // 3. Extract plottable functions f(x) = ...
-  const functions = extractFunctions(statementAr);
+  // 3. Extract plottable functions f(x) = ... ONLY when the prompt genuinely requires
+  //    reading a given curve — NEVER on purely algebraic tasks or curve-construction prompts!
+  const isCurveConstruction = CURVE_CONSTRUCTION_RE.test(statementAr);
+  const isGraphReading = GRAPH_READING_RE.test(statementAr);
+  const functions =
+    !isCurveConstruction && isGraphReading ? extractFunctions(statementAr) : [];
 
-  // 4. Extract asymptotes if explicitly mentioned
+  // 4. Extract asymptotes if explicitly mentioned alongside a plotted graph
   const verticalAsymptotes: number[] = [];
-  const vaRe = /مقارب\s*عمودي\s*x\s*=\s*([+\-−]?\d+(?:[.,]\d+)?)/g;
-  let mva: RegExpExecArray | null;
-  while ((mva = vaRe.exec(statementAr)) !== null) {
-    const v = parseNum(mva[1]);
-    if (Number.isFinite(v)) verticalAsymptotes.push(v);
+  if (functions.length > 0) {
+    const vaRe = /مقارب\s*عمودي\s*x\s*=\s*([+\-−]?\d+(?:[.,]\d+)?)/g;
+    let mva: RegExpExecArray | null;
+    while ((mva = vaRe.exec(statementAr)) !== null) {
+      const v = parseNum(mva[1]);
+      if (Number.isFinite(v)) verticalAsymptotes.push(v);
+    }
   }
-  const obMatch = /مقارب\s*مائل\s*y\s*=\s*([^\n،؛.]+)/.exec(statementAr);
+  const obMatch = functions.length > 0 ? /مقارب\s*مائل\s*y\s*=\s*([^\n،؛.]+)/.exec(statementAr) : null;
   const obliqueAsymptote = obMatch ? obMatch[1].trim() : null;
 
-  // 5. Extract schematic & rich geometry metadata
-  const { schematic, dimensions, meta } = extractGeometryMeta(statementAr, full);
+  // 5. Extract schematic & rich geometry metadata, suppressing mismatched or construction-spoiler figures
+  const extractedGeo = extractGeometryMeta(statementAr, full);
+  let schematic = extractedGeo.schematic;
+  const dimensions = extractedGeo.dimensions;
+  const meta = extractedGeo.meta;
+
+  // Guard: If the prompt explicitly uses specific geometric vertices (e.g. E, F, G) that do NOT
+  // match a generic fallback schematic (e.g. A, B, C), suppress the mismatched schematic.
+  if (schematic && !['house_facade', 'mosque_compound', 'roof_compound', 'grid_arrays', 'clock_faces', 'fraction_bars', 'solid_3d'].includes(schematic)) {
+    const promptPoints = new Set(
+      (statementAr.match(/\b[A-Z]{2,4}\b/g) || [])
+        .filter((w) => !['DA', 'CM', 'MM', 'KM', 'DM', 'HM', 'ML', 'CL', 'DL', 'HL', 'KG', 'MG', 'PGCD', 'PPCM', 'TVI', 'BAC', 'BEM', 'ONPS', 'COS', 'SIN', 'TAN'].includes(w))
+        .flatMap((w) => w.split(''))
+    );
+    const metaVerts: string[] = [];
+    if (meta.triangle) metaVerts.push(meta.triangle.v1, meta.triangle.v2, meta.triangle.v3);
+    if (meta.quad) metaVerts.push(...meta.quad.v);
+    if (meta.butterfly) metaVerts.push(meta.butterfly.center, meta.butterfly.topLeft, meta.butterfly.botLeft, meta.butterfly.topRight, meta.butterfly.botRight);
+    if (meta.thalesTri) metaVerts.push(meta.thalesTri.apex, meta.thalesTri.baseLeft, meta.thalesTri.baseRight, meta.thalesTri.cutLeft, meta.thalesTri.cutRight);
+    if (meta.circle) metaVerts.push(meta.circle.center, meta.circle.diamA, meta.circle.diamB);
+    if (meta.segment) metaVerts.push(meta.segment.a, meta.segment.b, meta.segment.mid);
+    if (promptPoints.size >= 2 && metaVerts.length > 0) {
+      const matchedCount = metaVerts.filter((v) => promptPoints.has(v)).length;
+      if (matchedCount === 0) {
+        schematic = null;
+      }
+    }
+    // Suppress schematic when the sub-question itself is a pure from-scratch construction
+    // (student draws on PrintableGeoCanvas rather than copying a revealed figure).
+    if (
+      schematic &&
+      PURE_CONSTRUCTION_RE.test(statementAr.trim()) &&
+      !/الشكل\s+المقابل|كما\s+في\s+الشكل|انظر\s+الشكل|احسب|برهن|بيّن|استنتج|أثبت/.test(statementAr)
+    ) {
+      schematic = null;
+    }
+  }
 
   const isGridCopy = /مرصوفة|المرصوفة|تناظر\s+محوري|نظير/.test(full);
   const needsGeoSymbols = domainCode === 'GEO' || GEO_SYMBOLS_RE.test(full);
@@ -880,7 +941,7 @@ const FunctionGraphSvg: React.FC<{
   }, [obliqueAsymptote]);
 
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="w-full max-w-[480px] border border-current/20 bg-[var(--sheet,#fff)]" role="img" aria-label="التمثيل البياني للدالة">
+    <svg viewBox={`0 0 ${W} ${H}`} direction="ltr" style={{ direction: 'ltr', unicodeBidi: 'isolate' }} className="w-full max-w-[480px] border border-current/20 bg-[var(--sheet,#fff)]" role="img" aria-label="التمثيل البياني للدالة">
       {Array.from({ length: xMax - xMin + 1 }).map((_, i) => {
         const gx = xMin + i;
         return (
@@ -913,18 +974,18 @@ const FunctionGraphSvg: React.FC<{
       })}
 
       {[-4, -2, 1, 2, 4].map((tx) => (
-        <text key={`tx-${tx}`} x={toX(tx)} y={toY(0) + 13} fontSize="10" textAnchor="middle" fill="currentColor" opacity={0.7}>
-          {tx}
+        <text key={`tx-${tx}`} x={toX(tx)} y={toY(0) + 13} fontSize="10" textAnchor="middle" fill="currentColor" opacity={0.78} direction="ltr" unicodeBidi="isolate">
+          {formatAxisNum(tx)}
         </text>
       ))}
       {[-4, -2, 1, 2, 4].map((ty) => (
-        <text key={`ty-${ty}`} x={toX(0) - 8} y={toY(ty) + 3.5} fontSize="10" textAnchor="end" fill="currentColor" opacity={0.7}>
-          {ty}
+        <text key={`ty-${ty}`} x={toX(0) - 8} y={toY(ty) + 3.5} fontSize="10" textAnchor="end" fill="currentColor" opacity={0.78} direction="ltr" unicodeBidi="isolate">
+          {formatAxisNum(ty)}
         </text>
       ))}
-      <text x={toX(0) - 7} y={toY(0) + 12} fontSize="10" fontStyle="italic" fill="currentColor">O</text>
-      <text x={W - 12} y={toY(0) - 6} fontSize="11" fontStyle="italic" fill="currentColor">x</text>
-      <text x={toX(0) + 8} y={14} fontSize="11" fontStyle="italic" fill="currentColor">y</text>
+      <text x={toX(0) - 7} y={toY(0) + 12} fontSize="10" fontStyle="italic" fill="currentColor" direction="ltr">O</text>
+      <text x={W - 12} y={toY(0) - 6} fontSize="11" fontStyle="italic" fill="currentColor" direction="ltr">x</text>
+      <text x={toX(0) + 8} y={14} fontSize="11" fontStyle="italic" fill="currentColor" direction="ltr">y</text>
 
       {verticalAsymptotes.map((vx, i) => (
         <line
@@ -991,7 +1052,7 @@ const CoordinatePointsSvg: React.FC<{
   const toY = (y: number) => H - 14 - ((y - yMin) / (yMax - yMin)) * (H - 28);
 
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="w-full max-w-[440px] border border-current/20 bg-[var(--sheet,#fff)]" role="img" aria-label="معلم متعامد ومتجانس">
+    <svg viewBox={`0 0 ${W} ${H}`} direction="ltr" style={{ direction: 'ltr', unicodeBidi: 'isolate' }} className="w-full max-w-[440px] border border-current/20 bg-[var(--sheet,#fff)]" role="img" aria-label="معلم متعامد ومتجانس">
       {Array.from({ length: xMax - xMin + 1 }).map((_, i) => {
         const gx = xMin + i;
         return (
@@ -1022,9 +1083,9 @@ const CoordinatePointsSvg: React.FC<{
           />
         );
       })}
-      <text x={toX(0) - 8} y={toY(0) + 13} fontSize="11" fontStyle="italic" fill="currentColor">O</text>
-      <text x={toX(1)} y={toY(0) + 13} fontSize="10" textAnchor="middle" fill="currentColor" opacity={0.75}>1</text>
-      <text x={toX(0) - 8} y={toY(1) + 4} fontSize="10" textAnchor="end" fill="currentColor" opacity={0.75}>1</text>
+      <text x={toX(0) - 8} y={toY(0) + 13} fontSize="11" fontStyle="italic" fill="currentColor" direction="ltr">O</text>
+      <text x={toX(1)} y={toY(0) + 13} fontSize="10" textAnchor="middle" fill="currentColor" opacity={0.75} direction="ltr">1</text>
+      <text x={toX(0) - 8} y={toY(1) + 4} fontSize="10" textAnchor="end" fill="currentColor" opacity={0.75} direction="ltr">1</text>
       {points.map((pt) => (
         <g key={pt.name}>
           <circle cx={toX(pt.x)} cy={toY(pt.y)} r={4.2} fill={monochrome ? '#000000' : 'var(--teal,#9B27E0)'} />
@@ -1035,8 +1096,10 @@ const CoordinatePointsSvg: React.FC<{
             fontWeight="700"
             fontFamily="'STIX Two Text', serif"
             fill={monochrome ? '#000000' : 'var(--teal,#9B27E0)'}
+            direction="ltr"
+            unicodeBidi="isolate"
           >
-            {pt.name}({pt.x};{pt.y})
+            {pt.name}({formatAxisNum(pt.x)};{formatAxisNum(pt.y)})
           </text>
         </g>
       ))}
@@ -1056,7 +1119,7 @@ const NumberLineSvg: React.FC<{
   const y = 48;
 
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="w-full max-w-[480px] border border-current/20 bg-[var(--sheet,#fff)]" role="img" aria-label="مستقيم مدرّج">
+    <svg viewBox={`0 0 ${W} ${H}`} direction="ltr" style={{ direction: 'ltr', unicodeBidi: 'isolate' }} className="w-full max-w-[480px] border border-current/20 bg-[var(--sheet,#fff)]" role="img" aria-label="مستقيم مدرّج">
       <line x1={14} y1={y} x2={W - 14} y2={y} stroke="currentColor" strokeWidth={1.6} />
       <polygon points={`${W - 10},${y} ${W - 18},${y - 4} ${W - 18},${y + 4}`} fill="currentColor" />
       {Array.from({ length: maxVal - minVal + 1 }).map((_, i) => {
@@ -1064,8 +1127,8 @@ const NumberLineSvg: React.FC<{
         return (
           <g key={v}>
             <line x1={toX(v)} y1={y - 5} x2={toX(v)} y2={y + 5} stroke="currentColor" strokeWidth={v === 0 ? 1.8 : 1} />
-            <text x={toX(v)} y={y + 19} fontSize="11" textAnchor="middle" fill="currentColor" fontFamily="'STIX Two Text',serif">
-              {v}
+            <text x={toX(v)} y={y + 19} fontSize="11" textAnchor="middle" fill="currentColor" fontFamily="'STIX Two Text',serif" direction="ltr" unicodeBidi="isolate">
+              {formatAxisNum(v)}
             </text>
           </g>
         );
@@ -1073,7 +1136,7 @@ const NumberLineSvg: React.FC<{
       {points.map((pt) => (
         <g key={pt.name}>
           <circle cx={toX(pt.x)} cy={y} r={4} fill={monochrome ? '#000000' : 'var(--teal,#9B27E0)'} />
-          <text x={toX(pt.x)} y={y - 12} fontSize="12" fontWeight="700" textAnchor="middle" fill={monochrome ? '#000000' : 'var(--teal,#9B27E0)'} fontFamily="'STIX Two Text',serif">
+          <text x={toX(pt.x)} y={y - 12} fontSize="12" fontWeight="700" textAnchor="middle" fill={monochrome ? '#000000' : 'var(--teal,#9B27E0)'} fontFamily="'STIX Two Text',serif" direction="ltr" unicodeBidi="isolate">
             {pt.name}
           </text>
         </g>

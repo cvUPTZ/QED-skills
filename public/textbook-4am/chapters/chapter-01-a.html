@@ -1,0 +1,646 @@
+<!-- =========================================================================
+     الباب 1: الأعداد الطبيعية والأعداد الناطقة — الصفحات 7 إلى 12
+     ========================================================================= -->
+
+<!-- ==================== ص 7 — تقديم الباب ==================== -->
+<div class="page-spread" id="page-p07" data-page-label="ص 7 — تقديم الباب 1">
+  <section class="textbook-page opener-page" aria-label="الصفحة 7 — تقديم الباب الأول">
+    <header class="opener-header">
+      <div class="opener-num-box">1</div>
+      <h2 class="opener-title-bar">الأعداد الطبيعيّة والأعداد النّاطقة</h2>
+    </header>
+
+    <div class="opener-top-grid">
+      <div class="objectives-box">
+        <div class="objectives-head">سأتعلّم في هذا الباب</div>
+        <ul class="objectives-list">
+          <li>التعرّف على قاسم لعدد طبيعي.</li>
+          <li>تعيين مجموعة قواسم عدد طبيعي.</li>
+          <li>تعيين القاسم المشترك الأكبر لعددين طبيعيين.</li>
+          <li>التعرّف على عددين أوليين فيما بينهما.</li>
+          <li>كتابة كسر على الشكل غير القابل للاختزال.</li>
+        </ul>
+      </div>
+
+      <article class="history-card">
+        <div>
+          <strong>إقليدس</strong> هو رياضياتي إغريقي، عاش في القرن الثالث قبل الميلاد. اشتهر بإصداراته في الرياضيات وخاصة السلسلة المتكوّنة من 13 جزءًا والتي تسمى (كتاب العناصر)؛ نجد في الجزء السابع من هذه السلسلة المبرهنة المتعلقة بالقاسم المشترك الأكبر وآلية حسابه، والتي تعرف اليوم بخوارزمية إقليدس.
+        </div>
+        <figure class="history-portrait" style="margin:0;">
+          <img src="assets/images/p07-euclid.png" alt="إقليدس (325 - 265 ق.م)">
+          <figcaption class="history-caption">إقليدس (325 - 265 ق.م)</figcaption>
+        </figure>
+      </article>
+    </div>
+
+    <div class="challenge-box">
+      <div>
+        <div class="challenge-label">تحدّ</div>
+        <p style="margin:0;">
+          بمناسبة الدخول المدرسي الجديد قرّر رئيس البلدية توزيع حصص من المآزر للإناث والذكور على المدارس الابتدائية الواقعة في إقليم البلدية. لتحقيق هذه العملية اقتنت مصالح البلدية <span class="math-inline">$936$</span> مئزرا ورديا للإناث و<span class="math-inline">$845$</span> مئزرا أزرقا للذكور. اقترح طريقة لتوزيع هذه المآزر بالتساوي على أكبر عدد ممكن من المدارس بحيث تتحصّل كل مدرسة على العدد نفسه من المآزر من كل لون.
+        </p>
+      </div>
+      <div class="challenge-photo">
+        <img src="assets/images/p07-school.png" alt="تلاميذ في ساحة مدرسة ابتدائية">
+      </div>
+    </div>
+
+    <div class="ready-box">
+      <div class="ready-head">
+        <span class="ready-title">أستعدّ</span>
+        <span class="ready-subtitle">أصحيح أم خاطئ؟ برّر إجابتك.</span>
+      </div>
+      <ol class="ready-list">
+        <li><span class="sub-q-label">1)</span> حاصل قسمة <span class="math-inline">$1954$</span> على <span class="math-inline">$4$</span> هو <span class="math-inline">$488$</span>.</li>
+        <li><span class="sub-q-label">2)</span> المساواة <span class="math-inline">$137 = 5 \times 25 + 12$</span> تعبّر عن القسمة الإقليدية للعدد <span class="math-inline">$137$</span> على <span class="math-inline">$5$</span>.</li>
+        <li><span class="sub-q-label">3)</span> المساواة <span class="math-inline">$72 = 24 \times 3$</span> تعبّر عن القسمة الإقليدية للعدد <span class="math-inline">$72$</span> على <span class="math-inline">$24$</span> إذن باقي هذه القسمة هو <span class="math-inline">$3$</span>.</li>
+        <li><span class="sub-q-label">4)</span> العدد <span class="math-inline">$2017$</span> يقبل القسمة على <span class="math-inline">$2$</span> لأن مجموع أرقامه يقبل القسمة على <span class="math-inline">$2$</span>.</li>
+        <li><span class="sub-q-label">5)</span> العدد <span class="math-inline">$2935$</span> يقبل القسمة على <span class="math-inline">$5$</span> لأن رقم وحداته يقبل القسمة على <span class="math-inline">$5$</span>.</li>
+        <li><span class="sub-q-label">6)</span> العدد <span class="math-inline">$70902$</span> يقبل القسمة على <span class="math-inline">$9$</span> لأن مجموع أرقامه يقبل القسمة على <span class="math-inline">$9$</span>.</li>
+        <li><span class="sub-q-label">7)</span> العدد المجهول في المساواة <span class="math-inline">$\dfrac{13}{5} = \dfrac{\dots}{-10}$</span> هو <span class="math-inline">$-26$</span>.</li>
+        <li><span class="sub-q-label">8)</span> الكسر <span class="math-inline">$\dfrac{34}{9}$</span> يساوي <span class="math-inline">$\dfrac{238}{63}$</span>.</li>
+        <li><span class="sub-q-label">9)</span> مقلوب العدد الناطق <span class="math-inline">$\dfrac{-11}{13}$</span> هو <span class="math-inline">$\dfrac{11}{13}$</span> وحاصل القسمة <span class="math-inline">$9 \div \left(-\dfrac{9}{4}\right)$</span> يساوي <span class="math-inline">$-\dfrac{81}{4}$</span>.</li>
+        <li><span class="sub-q-label">10)</span> المجموع <span class="math-inline">$\dfrac{7}{6} + \dfrac{6}{7}$</span> يساوي <span class="math-inline">$1$</span> والمجموع <span class="math-inline">$\dfrac{3}{5} + 1$</span> يساوي <span class="math-inline">$\dfrac{4}{5}$</span>.</li>
+      </ol>
+    </div>
+
+        <div class="qed-layer-strip">
+      <span>طبقة QED البيداغوجية — المهارات المرتبطة بالباب 1:</span>
+      <div class="qed-layer-links">
+        <a class="qed-chip" href="/#diagnostic/4AM" data-qed-action="diagnostic" data-track="4AM" data-skill-id="4AM-001" data-unit="1">تشخيص ومهارة 4AM-001 (PGCD والأعداد الناطقة)</a>
+        <a class="qed-chip" href="/#studio" data-qed-action="decortiqueur" data-track="4AM" data-skill-id="4AM-001">التفكيك الذري لـ 4AM</a>
+        <a class="qed-chip" href="/#studio" data-qed-action="skill-map" data-track="4AM" data-skill-id="4AM-001">خريطة المهارات والمسار</a>
+      </div>
+    </div>
+
+    <div class="page-num-tab pos-left">7</div>
+  </section>
+  <aside class="pdf-scan-panel">
+    <span class="pdf-scan-badge">PDF p. 9 · Book p. 7</span>
+    <div class="pdf-scan-missing" data-missing-scan="p07.jpg"><strong>النسخة الممسوحة الأصلية غير مرفوعة بعد</strong><p>المقارنة بالأصل الممسوح متاحة حالياً للصفحات <strong>75 – 174</strong>، بينما هذه الصفحة الرقمية كاملة ومحقّقة بالكامل.</p></div>
+  </aside>
+</div>
+
+<!-- ==================== ص 8 — أنشطة (1 إلى 5) ==================== -->
+<div class="page-spread" id="page-p08" data-page-label="ص 8 — أنشطة (1–5)">
+  <section class="textbook-page" aria-label="الصفحة 8 — أنشطة">
+    <div class="section-tab tab-right tab-act">أنشطة</div>
+
+    <div class="activity-block" style="margin-top: 3mm;">
+      <div class="activity-head">
+        <span class="activity-num">1</span>
+        <span class="activity-title">التعرّف على قاسم لعدد طبيعي</span>
+        <span class="activity-rule"></span>
+      </div>
+      <p>• أراد صاحب مكتبة ترتيب <span class="math-inline">$420$</span> كتابا في رفوف، بحيث يحتوي كل رفّ على نفس العدد من الكتب، ففكّر في كيفيتين:</p>
+      <p>أ) يضع <span class="math-inline">$26$</span> كتابا في كل رفّ.</p>
+      <p>ب) يضع <span class="math-inline">$28$</span> كتابا في كل رفّ.</p>
+      <p>أي الكيفيتين أنسب؟ اشرح.</p>
+      <p>ماذا يمثّل العدد <span class="math-inline">$28$</span> بالنّسبة إلى العدد <span class="math-inline">$420$</span>؟</p>
+    </div>
+
+    <div class="activity-block">
+      <div class="activity-head">
+        <span class="activity-num">2</span>
+        <span class="activity-title">قواسم عدد طبيعي</span>
+        <span class="activity-rule"></span>
+      </div>
+      <div class="activity-split">
+        <div>
+          <p>أ) نريد تعيين كل قواسم العدد <span class="math-inline">$60$</span>.</p>
+          <p><span class="sub-q-label">1)</span> اكتب العدد <span class="math-inline">$60$</span> على شكل جداء عاملين بكلّ الأشكال الممكنة.</p>
+          <p><span class="sub-q-label">2)</span> استنتج كل قواسم العدد <span class="math-inline">$60$</span>. (يمكنك الاستعانة بالجدول المقابل)</p>
+          <p>ب) عيّن كل قواسم العدد <span class="math-inline">$48$</span>، كذلك بالنّسبة إلى العدد <span class="math-inline">$17$</span>.</p>
+        </div>
+        <table class="act-table">
+          <thead>
+            <tr>
+              <th>كتابة العدد 60 على<br>شكل جداء عاملين</th>
+              <th>قواسم العدد 60</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><span class="math-inline">$60 = 1 \times 60$</span></td><td><span class="math-inline">$1$</span> و <span class="math-inline">$60$</span></td></tr>
+            <tr><td><span class="math-inline">$60 = 2 \times \dots$</span></td><td><span class="math-inline">$\dots$</span> و <span class="math-inline">$\dots$</span></td></tr>
+            <tr><td><span class="math-inline">$60 = \dots \times \dots$</span></td><td><span class="math-inline">$\dots$</span> و <span class="math-inline">$\dots$</span></td></tr>
+            <tr><td>...................</td><td>...................</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="activity-block">
+      <div class="activity-head">
+        <span class="activity-num">3</span>
+        <span class="activity-title">خواص قواسم عدد طبيعي</span>
+        <span class="activity-rule"></span>
+      </div>
+      <p>أ) تحقّق من أنّ <span class="math-inline">$n$</span> يقسم كلا من العددين <span class="math-inline">$a$</span> و <span class="math-inline">$b$</span> في كل حالة من الحالات التالية:</p>
+      <p style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:3mm;">
+        <span>1) <span class="math-inline">$a = 18 \text{ ، } b = 12 \text{ ، } n = 3$</span></span>
+        <span>2) <span class="math-inline">$a = 35 \text{ ، } b = 15 \text{ ، } n = 5$</span></span>
+        <span>3) <span class="math-inline">$a = 56 \text{ ، } b = 21 \text{ ، } n = 7$</span></span>
+      </p>
+      <p>ب) تحقّق في كل حالة، من أن العدد <span class="math-inline">$n$</span> يقسم العدد <span class="math-inline">$a + b$</span> ويقسم العدد <span class="math-inline">$a - b$</span>.</p>
+      <p>• انقل وأكمل التخمين الآتي: (إذا كان العدد <span class="math-inline">$n$</span> ..... كلا من العددين <span class="math-inline">$a$</span> و <span class="math-inline">$b$</span> فإن <span class="math-inline">$n$</span> يقسم ...... و <span class="math-inline">$n$</span> يقسم .....).</p>
+      <p>جـ) تحقّق في كل حالة من أنّ <span class="math-inline">$n$</span> يقسم باقي القسمة الإقليدية للعدد <span class="math-inline">$a$</span> على العدد <span class="math-inline">$b$</span>.</p>
+      <p>• انقل وأكمل التخمين الآتي: (إذا كان العدد <span class="math-inline">$n$</span> ..... كلا من العددين <span class="math-inline">$a$</span> و <span class="math-inline">$b$</span> فإن <span class="math-inline">$n$</span> يقسم باقي القسمة .....).</p>
+    </div>
+
+    <div class="activity-block">
+      <div class="activity-head">
+        <span class="activity-num">4</span>
+        <span class="activity-title">القاسم المشترك الأكبر لعددين طبيعيين</span>
+        <span class="activity-rule"></span>
+      </div>
+      <p>أ) اقتنى بائع الزهور <span class="math-inline">$90$</span> زهرة حمراء و<span class="math-inline">$54$</span> زهرة بيضاء بغرض استعمالها كلّها في تشكيل باقات متماثلة في النوع والعدد.</p>
+      <p><span class="sub-q-label">1)</span> هل يمكنه تشكيل <span class="math-inline">$9$</span> باقات؟ برّر إجابتك.</p>
+      <p><span class="sub-q-label">2)</span> في حالة الإيجاب، حدّد عدد الزهور من كل لون في الباقة الواحدة. ماذا يمثّل العدد <span class="math-inline">$9$</span> بالنسبة إلى العددين <span class="math-inline">$90$</span> و <span class="math-inline">$54$</span>؟</p>
+      <p>ب) <span class="sub-q-label">1)</span> ما هو أكبر عدد ممكن من الباقات المتماثلة التي يمكنه تشكيلها؟</p>
+      <p><span class="sub-q-label">2)</span> حدّد عندئذ عدد الزهور من كل لون في الباقة الواحدة.</p>
+      <p>نسمّي عدد الباقات المحصّل عليه القاسم المشترك الأكبر للعددين <span class="math-inline">$90$</span> و <span class="math-inline">$54$</span> ونرمز له بالرمز <span class="math-inline">$\mathrm{PGCD}(90\,;\,54)$</span>.</p>
+    </div>
+
+    <div class="activity-block">
+      <div class="activity-head">
+        <span class="activity-num">5</span>
+        <span class="activity-title">تعيين القاسم المشترك الأكبر لعددين طبيعيين</span>
+        <span class="activity-rule"></span>
+      </div>
+      <p><span class="sub-q-label">1)</span> أوجد قواسم كلّ من العددين <span class="math-inline">$42$</span> و <span class="math-inline">$60$</span>.</p>
+      <p><span class="sub-q-label">2)</span> أوجد القواسم المشتركة لهذين العددين.</p>
+      <p><span class="sub-q-label">3)</span> ما هو أكبر قاسم مشترك للعددين <span class="math-inline">$42$</span> و <span class="math-inline">$60$</span>؟</p>
+      <p>انقل وأكمل: «العدد ... يسمى القاسم ... ... ... للعددين <span class="math-inline">$42$</span> و <span class="math-inline">$60$</span>». ونكتب <span class="math-inline">$\mathrm{PGCD}(60\,;\,42) = \dots$</span></p>
+    </div>
+
+    <div class="page-num-tab pos-left">8</div>
+  </section>
+  <aside class="pdf-scan-panel">
+    <span class="pdf-scan-badge">PDF p. 10 · Book p. 8</span>
+    <div class="pdf-scan-missing" data-missing-scan="p08.jpg"><strong>النسخة الممسوحة الأصلية غير مرفوعة بعد</strong><p>المقارنة بالأصل الممسوح متاحة حالياً للصفحات <strong>75 – 174</strong>، بينما هذه الصفحة الرقمية كاملة ومحقّقة بالكامل.</p></div>
+  </aside>
+</div>
+
+<!-- ==================== ص 9 — أنشطة (6 إلى 8) ==================== -->
+<div class="page-spread" id="page-p09" data-page-label="ص 9 — أنشطة (6–8)">
+  <section class="textbook-page page-odd" aria-label="الصفحة 9 — أنشطة">
+    <div class="section-tab tab-left tab-act">أنشطة</div>
+
+    <div class="activity-block" style="margin-top: 3mm;">
+      <div class="activity-head">
+        <span class="activity-num">6</span>
+        <span class="activity-title">البحث عن القاسم المشترك الأكبر لعددين طبيعيين</span>
+        <span class="activity-rule"></span>
+      </div>
+      <div class="activity-subhead">أ) باستعمال الفروق المتتابعة</div>
+      <p>نريد تعيين القاسم المشترك الأكبر للعددين <span class="math-inline">$252$</span> و <span class="math-inline">$140$</span>.</p>
+      <p><span class="sub-q-label">1)</span> احسب الفرق <span class="math-inline">$252 - 140$</span> ثم اشرح لماذا <span class="math-inline">$\mathrm{PGCD}(252\,;\,140) = \mathrm{PGCD}(140\,;\,112)$</span>.</p>
+      <div class="activity-split">
+        <div>
+          <p><span class="sub-q-label">2)</span> انقل وأكمل (يمكن البدء بإتمام الجدول المقابل):</p>
+          <p class="math-block" style="text-align:right; font-size:9.5pt;">
+            $\mathrm{PGCD}(252\,;\,140) = \mathrm{PGCD}(140\,;\,112)$<br>
+            $= \mathrm{PGCD}(112\,;\,\dots) = \mathrm{PGCD}(\dots\,;\,28)$<br>
+            $= \mathrm{PGCD}(28\,;\,\dots) = \mathrm{PGCD}(\dots\,;\,\dots)$
+          </p>
+          <p><span class="sub-q-label">3)</span> استنتج القاسم المشترك الأكبر للعددين <span class="math-inline">$252$</span> و <span class="math-inline">$140$</span>.</p>
+          <p><span class="sub-q-label">4)</span> عيّن بطريقة مماثلة لما سبق <span class="math-inline">$\mathrm{PGCD}(378\,;\,315)$</span>.</p>
+        </div>
+        <table class="act-table">
+          <thead>
+            <tr><th colspan="2">العددان</th><th>فرقهما</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>252</td><td>140</td><td>112</td></tr>
+            <tr><td>140</td><td>112</td><td>....</td></tr>
+            <tr><td>112</td><td>....</td><td>....</td></tr>
+            <tr><td>....</td><td>....</td><td>....</td></tr>
+            <tr><td>....</td><td>....</td><td>....</td></tr>
+            <tr><td>....</td><td>....</td><td>....</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="activity-subhead">ب) باستعمال عمليات القسمات المتتابعة (خوارزمية إقليدس)</div>
+      <p>أ) تحقّق من أنّه لتعيين القاسم المشترك الأكبر للعددين <span class="math-inline">$765$</span> و <span class="math-inline">$135$</span> بطريقة الفروق المتتابعة تلزم ثمان خطوات.</p>
+      <p>ب) لتعيين القاسم المشترك الأكبر للعددين <span class="math-inline">$765$</span> و <span class="math-inline">$135$</span> بطريقة القسمة:</p>
+      <p><span class="sub-q-label">1)</span> انقل وأكمل ما يلي: «باقي القسمة الإقليدية للعدد <span class="math-inline">$765$</span> على العدد <span class="math-inline">$135$</span> هو ....»</p>
+      <p><span class="sub-q-label">2)</span> اشرح لماذا <span class="math-inline">$\mathrm{PGCD}(765\,;\,135) = \mathrm{PGCD}(135\,;\,90)$</span>.</p>
+      <div class="activity-split">
+        <div>
+          <p><span class="sub-q-label">3)</span> انقل وأكمل مع تبرير كل خطوة (يمكن البدء بإتمام الجدول المقابل):</p>
+          <p><span class="math-inline">$\mathrm{PGCD}(135\,;\,90) = \mathrm{PGCD}(90\,;\,\dots)$</span> لأنّ ....</p>
+          <p><span class="math-inline">$\mathrm{PGCD}(90\,;\,45) = \mathrm{PGCD}(45\,;\,\dots)$</span> لأنّ ....</p>
+          <p><span class="sub-q-label">4)</span> استنتج القاسم المشترك الأكبر للعددين <span class="math-inline">$765$</span> و <span class="math-inline">$135$</span>.</p>
+          <p><span class="sub-q-label">5)</span> عيّن بطريقة مماثلة لما سبق <span class="math-inline">$\mathrm{PGCD}(3356\,;\,1528)$</span>.</p>
+        </div>
+        <table class="act-table">
+          <thead>
+            <tr><th><span class="math-inline">$a$</span></th><th><span class="math-inline">$b$</span></th><th>باقي قسمة <span class="math-inline">$a$</span> على <span class="math-inline">$b$</span></th></tr>
+          </thead>
+          <tbody>
+            <tr><td>765</td><td>135</td><td>....</td></tr>
+            <tr><td>135</td><td>....</td><td>....</td></tr>
+            <tr><td>....</td><td>....</td><td>....</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="activity-block">
+      <div class="activity-head">
+        <span class="activity-num">7</span>
+        <span class="activity-title">العددان الأوّليّان فيما بينهما</span>
+        <span class="activity-rule"></span>
+      </div>
+      <p>أ) اشرح لماذا القاسم المشترك الأكبر للعددين <span class="math-inline">$17$</span> و <span class="math-inline">$18$</span> هو <span class="math-inline">$1$</span>.<br>
+      نقول إن العددين <span class="math-inline">$17$</span> و <span class="math-inline">$18$</span> أوليان فيما بينهما ونكتب <span class="math-inline">$\mathrm{PGCD}(18\,;\,17) = 1$</span>.</p>
+      <p>ب) أثبت أن <span class="math-inline">$22$</span> و <span class="math-inline">$35$</span> أوليان فيما بينهما.</p>
+      <p>جـ) تقول مريم: «العددان <span class="math-inline">$27$</span> و <span class="math-inline">$36$</span> أوليان فيما بينهما». هل هي على صواب؟ اشرح.</p>
+    </div>
+
+    <div class="activity-block">
+      <div class="activity-head">
+        <span class="activity-num">8</span>
+        <span class="activity-title">اختزال كسر</span>
+        <span class="activity-rule"></span>
+      </div>
+      <div class="activity-split">
+        <div>
+          <p>أ) لاحظ كيف اختزل سمير الكسر <span class="math-inline">$\dfrac{84}{48}$</span> واشرح طريقته.<br>
+          هل يمكن مواصلة اختزال الكسر <span class="math-inline">$\dfrac{7}{4}$</span>؟ لماذا؟<br>
+          نقول إنّ الكسر <span class="math-inline">$\dfrac{7}{4}$</span> غير قابل للاختزال.</p>
+        </div>
+        <!-- Crisp SVG Cahier Grid Diagram matching Book p. 9 -->
+        <svg viewBox="0 0 280 76" width="100%" aria-label="اختزال الكسر 84 على 48 في كراس">
+          <rect x="2" y="2" width="276" height="72" fill="#EEF3F6" stroke="#B7C6CF" stroke-width="1"/>
+          <g stroke="#CFDCE3" stroke-width="0.7">
+            <line x1="2" y1="18" x2="278" y2="18"/><line x1="2" y1="36" x2="278" y2="36"/><line x1="2" y1="54" x2="278" y2="54"/>
+            <line x1="36" y1="2" x2="36" y2="74"/><line x1="70" y1="2" x2="70" y2="74"/><line x1="104" y1="2" x2="104" y2="74"/>
+            <line x1="138" y1="2" x2="138" y2="74"/><line x1="172" y1="2" x2="172" y2="74"/><line x1="206" y1="2" x2="206" y2="74"/>
+            <line x1="240" y1="2" x2="240" y2="74"/>
+          </g>
+          <g font-family="serif" font-size="14" text-anchor="middle" fill="#1C2C3A">
+            <text x="24" y="31">84</text><line x1="12" y1="37" x2="36" y2="37" stroke="#1C2C3A" stroke-width="1.2"/><text x="24" y="54">48</text>
+            <text x="48" y="42">=</text>
+            <text x="82" y="31">84 <tspan fill="#C5523D">÷ 4</tspan></text><line x1="58" y1="37" x2="106" y2="37" stroke="#1C2C3A" stroke-width="1.2"/><text x="82" y="54">48 <tspan fill="#C5523D">÷ 4</tspan></text>
+            <text x="118" y="42">=</text>
+            <text x="142" y="31">21</text><line x1="130" y1="37" x2="154" y2="37" stroke="#1C2C3A" stroke-width="1.2"/><text x="142" y="54">12</text>
+            <text x="166" y="42">=</text>
+            <text x="200" y="31">21 <tspan fill="#C5523D">÷ 3</tspan></text><line x1="176" y1="37" x2="224" y2="37" stroke="#1C2C3A" stroke-width="1.2"/><text x="200" y="54">12 <tspan fill="#C5523D">÷ 3</tspan></text>
+            <text x="236" y="42">=</text>
+            <text x="258" y="31" font-weight="700">7</text><line x1="248" y1="37" x2="268" y2="37" stroke="#1C2C3A" stroke-width="1.2"/><text x="258" y="54" font-weight="700">4</text>
+          </g>
+        </svg>
+      </div>
+      <p>ب) احسب القاسم المشترك الأكبر للعددين <span class="math-inline">$84$</span> و <span class="math-inline">$48$</span>، ثمّ استعمله لاختزال الكسر السابق.</p>
+      <p>جـ) استنتج طريقة تسمح بكتابة كسر على الشكل غير القابل للاختزال.</p>
+      <p>د) هل الكسر <span class="math-inline">$\dfrac{188}{252}$</span> قابل للاختزال؟ إذا كانت الإجابة «نعم»، اكتبه على شكل كسر غير قابل للاختزال.</p>
+    </div>
+
+    <div class="chapter-ribbon">
+      <span class="chapter-ribbon-text">1 - الأعداد الطبيعية والأعداد الناطقة</span>
+      <span class="chapter-ribbon-num">9</span>
+    </div>
+  </section>
+  <aside class="pdf-scan-panel">
+    <span class="pdf-scan-badge">PDF p. 11 · Book p. 9</span>
+    <div class="pdf-scan-missing" data-missing-scan="p09.jpg"><strong>النسخة الممسوحة الأصلية غير مرفوعة بعد</strong><p>المقارنة بالأصل الممسوح متاحة حالياً للصفحات <strong>75 – 174</strong>، بينما هذه الصفحة الرقمية كاملة ومحقّقة بالكامل.</p></div>
+  </aside>
+</div>
+
+<!-- ==================== ص 10 — معارف (1 إلى 3) ==================== -->
+<div class="page-spread" id="page-p10" data-page-label="ص 10 — معارف (1–3)">
+  <section class="textbook-page" aria-label="الصفحة 10 — معارف">
+    <div class="section-tab tab-right tab-know">معارف</div>
+
+    <!-- 1. قواسم عدد طبيعي -->
+    <div class="know-topic" style="margin-top: 3mm;">
+      <div class="know-head">
+        <span class="know-num">1</span>
+        <span class="know-title">قواسم عدد طبيعي</span>
+        <span class="know-rule"></span>
+      </div>
+
+      <div class="know-grid">
+        <div>
+          <div class="know-box">
+            <div class="know-box-label">تعريف</div>
+            <p style="margin:0;"><span class="math-inline">$a$</span> و <span class="math-inline">$b$</span> عددان طبيعيان حيث <span class="math-inline">$b \neq 0$</span>. القول أن <span class="math-inline">$b$</span> قاسم للعدد <span class="math-inline">$a$</span>، معناه أن باقي القسمة الإقليدية لـ <span class="math-inline">$a$</span> على <span class="math-inline">$b$</span> هو <span class="math-inline">$0$</span>.</p>
+          </div>
+          <div class="know-box">
+            <div class="know-box-label">تعريف</div>
+            <p style="margin:0;"><span class="math-inline">$a$</span> و <span class="math-inline">$b$</span> عددان طبيعيان حيث <span class="math-inline">$b \neq 0$</span>. القول أن <span class="math-inline">$b$</span> قاسم للعدد <span class="math-inline">$a$</span>، معناه يوجد عدد طبيعي <span class="math-inline">$q$</span> حيث <span class="math-inline">$a = b \times q$</span>.</p>
+          </div>
+          <div>
+            <div class="know-note-label">ملاحظات</div>
+            <p><span class="sub-q-label">1)</span> كل الجمل الآتية لها نفس المعنى:<br>
+              • <span class="math-inline">$b$</span> قاسم لـ <span class="math-inline">$a$</span>. &nbsp;&nbsp; • <span class="math-inline">$b$</span> يقسم <span class="math-inline">$a$</span>.<br>
+              • <span class="math-inline">$a$</span> يقبل القسمة على <span class="math-inline">$b$</span>. &nbsp;&nbsp; • <span class="math-inline">$a$</span> مضاعف لـ <span class="math-inline">$b$</span>.</p>
+            <p><span class="sub-q-label">2)</span> <span class="math-inline">$1$</span> قاسم لكل عدد طبيعي <span class="math-inline">$a$</span> لأن <span class="math-inline">$a = 1 \times a$</span>.</p>
+            <p><span class="sub-q-label">3)</span> كل عدد طبيعي غير معدوم يقبل القسمة على نفسه ونكتب <span class="math-inline">$a = a \times 1$</span>.</p>
+          </div>
+        </div>
+
+        <div>
+          <div class="example-col">
+            <div class="example-label">مثال</div>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:2mm;">
+              <div>
+                <span class="math-inline">$11$</span> قاسم للعدد <span class="math-inline">$143$</span>.<br>
+                <span class="math-inline">$143$</span> يقبل القسمة على <span class="math-inline">$11$</span>.
+              </div>
+              <div class="euclid-div">
+                <span class="euclid-dividend">143</span><span class="euclid-divisor">11</span>
+                <span class="euclid-rem">0</span><span class="euclid-quot">13</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="example-col">
+            <div class="example-label">مثال</div>
+            <p style="margin:0;"><span class="math-inline">$120 = 6 \times 20$</span> ومنه <span class="math-inline">$6$</span> قاسم للعدد <span class="math-inline">$120$</span> وحاصل القسمة <span class="math-inline">$q = 20$</span> ولدينا أيضا <span class="math-inline">$120 = 20 \times 6$</span> ومنه <span class="math-inline">$20$</span> قاسم للعدد <span class="math-inline">$120$</span> و <span class="math-inline">$q = 6$</span>.</p>
+          </div>
+
+          <div class="example-col">
+            <div class="example-label">مثال</div>
+            <p style="margin:0;">
+              • <span class="math-inline">$6$</span> قاسم للعدد <span class="math-inline">$120$</span>.<br>
+              • <span class="math-inline">$6$</span> يقسم <span class="math-inline">$120$</span>.<br>
+              • <span class="math-inline">$120$</span> يقبل القسمة على <span class="math-inline">$6$</span>.<br>
+              • <span class="math-inline">$120$</span> مضاعف للعدد <span class="math-inline">$6$</span>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. خواص قواسم عدد طبيعي -->
+    <div class="know-topic">
+      <div class="know-head">
+        <span class="know-num">2</span>
+        <span class="know-title">خواص قواسم عدد طبيعي</span>
+        <span class="know-rule"></span>
+      </div>
+      <div class="know-grid">
+        <div>
+          <div class="know-box">
+            <div class="know-box-label">خاصية 1</div>
+            <p style="margin:0;"><span class="math-inline">$a$</span> ، <span class="math-inline">$b$</span> و <span class="math-inline">$n$</span> أعداد طبيعية غير معدومة.<br>
+            • إذا كان <span class="math-inline">$n$</span> يقسم كلا من <span class="math-inline">$a$</span> و <span class="math-inline">$b$</span> فإن <span class="math-inline">$n$</span> يقسم <span class="math-inline">$a + b$</span> و <span class="math-inline">$a - b$</span> (<span class="math-inline">$a \ge b$</span>).<br>
+            • إذا كان <span class="math-inline">$n$</span> يقسم <span class="math-inline">$a$</span> فإن <span class="math-inline">$n$</span> يقسم <span class="math-inline">$k \times a$</span> حيث <span class="math-inline">$k$</span> عدد طبيعي.</p>
+          </div>
+          <div class="know-box">
+            <div class="know-box-label">خاصية 2</div>
+            <p style="margin:0;"><span class="math-inline">$a$</span> ، <span class="math-inline">$b$</span> و <span class="math-inline">$n$</span> أعداد طبيعية غير معدومة حيث <span class="math-inline">$a > b$</span>.<br>
+            إذا كان <span class="math-inline">$n$</span> يقسم كلا من <span class="math-inline">$a$</span> و <span class="math-inline">$b$</span> فإن <span class="math-inline">$n$</span> يقسم باقي القسمة الإقليدية للعدد <span class="math-inline">$a$</span> على <span class="math-inline">$b$</span>.</p>
+          </div>
+        </div>
+
+        <div>
+          <div class="example-col">
+            <div class="example-label">مثال</div>
+            <p style="margin:0;"><span class="math-inline">$9$</span> يقسم <span class="math-inline">$90$</span> و يقسم <span class="math-inline">$900$</span><br>
+            إذن <span class="math-inline">$9$</span> يقسم <span class="math-inline">$900 - 90$</span> أي يقسم <span class="math-inline">$810$</span><br>
+            و <span class="math-inline">$9$</span> يقسم <span class="math-inline">$900 + 90$</span> أي يقسم <span class="math-inline">$990$</span>.</p>
+          </div>
+          <div class="example-col">
+            <div class="example-label">مثال</div>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:2mm;">
+              <div>
+                <span class="math-inline">$5$</span> يقسم كلا من <span class="math-inline">$90$</span> و <span class="math-inline">$25$</span> إذن <span class="math-inline">$5$</span> يقسم باقي القسمة الإقليدية للعدد <span class="math-inline">$90$</span> على <span class="math-inline">$25$</span> أي يقسم <span class="math-inline">$15$</span>.
+              </div>
+              <div class="euclid-div">
+                <span class="euclid-dividend">90</span><span class="euclid-divisor">25</span>
+                <span class="euclid-rem">15</span><span class="euclid-quot">3</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. القواسم المشتركة لعددين طبيعيين -->
+    <div class="know-topic">
+      <div class="know-head">
+        <span class="know-num">3</span>
+        <span class="know-title">القواسم المشتركة لعددين طبيعيين</span>
+        <span class="know-rule"></span>
+      </div>
+      <div class="know-grid">
+        <div class="know-box">
+          <div class="know-box-label">تعريف</div>
+          <p style="margin:0;">القواسم المشتركة لعددين طبيعيين <span class="math-inline">$a$</span> و <span class="math-inline">$b$</span> هي الأعداد الطبيعية غير المعدومة التي تقسم <span class="math-inline">$a$</span> و <span class="math-inline">$b$</span> في آن واحد.</p>
+        </div>
+        <div class="example-col">
+          <div class="example-label">مثال</div>
+          <p style="margin:0;">
+            • <span class="math-inline">$6$</span> قاسم مشترك لـ <span class="math-inline">$12$</span> و <span class="math-inline">$18$</span> لأن: <span class="math-inline">$12 = 2 \times 6$</span> و <span class="math-inline">$18 = 3 \times 6$</span>.<br>
+            • قواسم <span class="math-inline">$12$</span> هي <span class="math-inline">$1$</span> ، <span class="math-inline">$2$</span> ، <span class="math-inline">$3$</span> ، <span class="math-inline">$4$</span> ، <span class="math-inline">$6$</span> و <span class="math-inline">$12$</span>.<br>
+            وقواسم العدد <span class="math-inline">$18$</span> هي: <span class="math-inline">$1$</span> ، <span class="math-inline">$2$</span> ، <span class="math-inline">$3$</span> ، <span class="math-inline">$6$</span> ، <span class="math-inline">$9$</span> و <span class="math-inline">$18$</span>.<br>
+            إذن القواسم المشتركة للعددين <span class="math-inline">$12$</span> و <span class="math-inline">$18$</span> هي <span class="math-inline">$1$</span> ، <span class="math-inline">$2$</span> ، <span class="math-inline">$3$</span> و <span class="math-inline">$6$</span>.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-num-tab pos-left">10</div>
+  </section>
+  <aside class="pdf-scan-panel">
+    <span class="pdf-scan-badge">PDF p. 12 · Book p. 10</span>
+    <div class="pdf-scan-missing" data-missing-scan="p10.jpg"><strong>النسخة الممسوحة الأصلية غير مرفوعة بعد</strong><p>المقارنة بالأصل الممسوح متاحة حالياً للصفحات <strong>75 – 174</strong>، بينما هذه الصفحة الرقمية كاملة ومحقّقة بالكامل.</p></div>
+  </aside>
+</div>
+
+<!-- ==================== ص 11 — طرائق (1) ==================== -->
+<div class="page-spread" id="page-p11" data-page-label="ص 11 — طرائق (1)">
+  <section class="textbook-page page-odd" aria-label="الصفحة 11 — طرائق">
+    <div class="section-tab tab-left tab-meth">طرائق</div>
+
+    <div class="method-topic" style="margin-top: 4mm;">
+      <div class="method-head">
+        <span class="method-title">• تعيين قواسم عدد طبيعي</span>
+        <span class="method-line"></span>
+      </div>
+      <p><span class="method-tag">تمرين:</span> عيّن كل قواسم العدد <span class="math-inline">$105$</span>.</p>
+      <p><span class="method-tag">حلّ:</span> لدينا <span class="math-inline">$105$</span> محصور بين <span class="math-inline">$10^2$</span> و <span class="math-inline">$11^2$</span> ومنه نختبر قابلية قسمة <span class="math-inline">$105$</span> على الأعداد من <span class="math-inline">$1$</span> إلى <span class="math-inline">$10$</span>.<br>
+      نجد <span class="math-inline">$105$</span> يقبل القسمة على كل من الأعداد <span class="math-inline">$1$</span> ، <span class="math-inline">$3$</span> ، <span class="math-inline">$5$</span> و <span class="math-inline">$7$</span>.<br>
+      ومن المساويات: <span class="math-inline">$105 = 1 \times 105 \text{ ، } 105 = 3 \times 35 \text{ ، } 105 = 5 \times 21 \text{ ، } 105 = 7 \times 15$</span>.<br>
+      نجد أن <span class="math-inline">$105$</span> يقبل القسمة على <span class="math-inline">$15$</span> ، <span class="math-inline">$21$</span> ، <span class="math-inline">$35$</span> و <span class="math-inline">$105$</span>.<br>
+      ومنه قواسم <span class="math-inline">$105$</span> هي: <span class="math-inline">$1$</span> ، <span class="math-inline">$3$</span> ، <span class="math-inline">$5$</span> ، <span class="math-inline">$7$</span> ، <span class="math-inline">$15$</span> ، <span class="math-inline">$21$</span> ، <span class="math-inline">$35$</span> و <span class="math-inline">$105$</span>.</p>
+
+      <div class="method-rule-box">
+        <div class="method-rule-label">طريقة</div>
+        <div class="method-rule-body">
+          للبحث عن قواسم عدد طبيعي <span class="math-inline">$a$</span>:<br>
+          نجري القسمة الإقليدية للعدد <span class="math-inline">$a$</span> على الأعداد الطبيعية التي مربع كل منها أصغر من <span class="math-inline">$a$</span> أو يساويه، وفي حالات الباقي المعدوم، فإنّ كلا من المقسوم عليه والناتج هما قاسمان للعدد <span class="math-inline">$a$</span>.<br>
+          • في حالة الأعداد <span class="math-inline">$2$</span> ، <span class="math-inline">$3$</span> ، <span class="math-inline">$4$</span> ، <span class="math-inline">$5$</span> و <span class="math-inline">$9$</span> نطبق قواعد قابلية القسمة.
+        </div>
+      </div>
+    </div>
+
+    <div class="method-topic">
+      <div class="method-head">
+        <span class="method-title">• أتعلّم البرهنة</span>
+        <span class="method-line"></span>
+      </div>
+      <p><strong>«كيف أبرهن صحة خاصية من الشكل «إذا ... فإنّ ...»؟</strong></p>
+      <p><span class="method-tag">تمرين:</span> <span class="math-inline">$a$</span> ، <span class="math-inline">$b$</span> و <span class="math-inline">$n$</span> أعداد طبيعية حيث <span class="math-inline">$n \neq 0$</span>.<br>
+      برهن أنه إذا كان <span class="math-inline">$n$</span> يقسم كلا من <span class="math-inline">$a$</span> و <span class="math-inline">$b$</span> فإنّ <span class="math-inline">$n$</span> يقسم <span class="math-inline">$a + b$</span>.</p>
+      <p><span class="method-tag">حلّ:</span> المعطيات: <span class="math-inline">$a$</span> ، <span class="math-inline">$b$</span> و <span class="math-inline">$n$</span> أعداد طبيعية حيث <span class="math-inline">$n \neq 0$</span>.<br>
+      <span class="math-inline">$n$</span> يقسم كلا من <span class="math-inline">$a$</span> و <span class="math-inline">$b$</span>.<br>
+      المطلوب: <span class="math-inline">$n$</span> يقسم <span class="math-inline">$a + b$</span>.<br>
+      برهان: لكي نبرهن أن <span class="math-inline">$n$</span> يقسم <span class="math-inline">$a + b$</span> يكفي إيجاد عدد طبيعي <span class="math-inline">$k$</span> حيث <span class="math-inline">$a + b = n \times k$</span>.<br>
+      لدينا من المعطيات <span class="math-inline">$n$</span> يقسم كلا من <span class="math-inline">$a$</span> و <span class="math-inline">$b$</span>.<br>
+      إذن يوجد عددان طبيعيان <span class="math-inline">$q$</span> و <span class="math-inline">$q'$</span> حيث <span class="math-inline">$a = n \times q$</span> و <span class="math-inline">$b = n \times q'$</span>.<br>
+      ومنه <span class="math-inline">$a + b = n \times q + n \times q'$</span> وبالتالي <span class="math-inline">$a + b = n(q + q')$</span>.<br>
+      بوضع <span class="math-inline">$q + q' = k$</span> نجد <span class="math-inline">$a + b = n \times k$</span>.<br>
+      بالتالي فإنّ <span class="math-inline">$a + b = n \times k$</span> وهذا يعني أنّ <span class="math-inline">$n$</span> يقسم <span class="math-inline">$a + b$</span>.</p>
+
+      <div class="method-rule-box">
+        <div class="method-rule-label">طريقة</div>
+        <div class="method-rule-body">
+          • لإثبات صحة خاصية من الشكل «إذا ... فإنّ ...» نفرض صحة الشرط ونتأكد من صحة النتيجة.<br>
+          • لإثبات أنّ عددا طبيعيا <span class="math-inline">$d$</span> يقسم عددا آخرا <span class="math-inline">$m$</span> يكفي إيجاد عدد طبيعي <span class="math-inline">$k$</span> حيث <span class="math-inline">$m = d \times k$</span>.
+        </div>
+      </div>
+
+      <div class="my-turn-bar">دوري الآن</div>
+      <div class="my-turn-body">
+        <p><span class="sub-q-label">1)</span> عيّن القواسم المشتركة للعددين <span class="math-inline">$65$</span> و <span class="math-inline">$78$</span>.</p>
+        <p><span class="sub-q-label">2)</span> <span class="math-inline">$a$</span> ، <span class="math-inline">$b$</span> و <span class="math-inline">$n$</span> أعداد طبيعية حيث <span class="math-inline">$a > b$</span> و <span class="math-inline">$n \neq 0$</span>.<br>
+        برهن أنه إذا كان <span class="math-inline">$n$</span> يقسم كلا من <span class="math-inline">$a$</span> و <span class="math-inline">$b$</span> فإن <span class="math-inline">$n$</span> يقسم <span class="math-inline">$a - b$</span>.</p>
+      </div>
+    </div>
+
+    <div class="chapter-ribbon">
+      <span class="chapter-ribbon-text">1 - الأعداد الطبيعية والأعداد الناطقة</span>
+      <span class="chapter-ribbon-num">11</span>
+    </div>
+  </section>
+  <aside class="pdf-scan-panel">
+    <span class="pdf-scan-badge">PDF p. 13 · Book p. 11</span>
+    <div class="pdf-scan-missing" data-missing-scan="p11.jpg"><strong>النسخة الممسوحة الأصلية غير مرفوعة بعد</strong><p>المقارنة بالأصل الممسوح متاحة حالياً للصفحات <strong>75 – 174</strong>، بينما هذه الصفحة الرقمية كاملة ومحقّقة بالكامل.</p></div>
+  </aside>
+</div>
+
+<!-- ==================== ص 12 — معارف (4 إلى 6) ==================== -->
+<div class="page-spread" id="page-p12" data-page-label="ص 12 — معارف (4–6)">
+  <section class="textbook-page" aria-label="الصفحة 12 — معارف">
+    <div class="section-tab tab-right tab-know">معارف</div>
+
+    <!-- 4. القاسم المشترك الأكبر -->
+    <div class="know-topic" style="margin-top: 3mm;">
+      <div class="know-head">
+        <span class="know-num">4</span>
+        <span class="know-title">القاسم المشترك الأكبر</span>
+        <span class="know-rule"></span>
+      </div>
+      <div class="know-grid">
+        <div>
+          <div class="know-box alt">
+            <div class="know-box-label">تعريف</div>
+            <p style="margin:0;">يُسمّى أكبر قاسم مشترك لعددين طبيعيين <span class="math-inline">$a$</span> و <span class="math-inline">$b$</span> القاسم المشترك الأكبر لهذين العددين، ويرمز له بالرمز <span class="math-inline">$\mathrm{PGCD}(a\,;\,b)$</span>.</p>
+          </div>
+          <p><span class="know-note-label">ملاحظة:</span> مجموعة القواسم المشتركة لعددين هي مجموعة قواسم قاسمهما المشترك الأكبر. انظر المثال السابق: قواسم العدد <span class="math-inline">$14$</span> هي: <span class="math-inline">$1$</span> ، <span class="math-inline">$2$</span> ، <span class="math-inline">$7$</span> و <span class="math-inline">$14$</span>.</p>
+          <div class="know-box alt">
+            <div class="know-box-label">نتائج مباشرة</div>
+            <p style="margin:0;"><span class="math-inline">$a$</span> و <span class="math-inline">$b$</span> عددان طبيعيان.<br>
+            • <span class="math-inline">$\mathrm{PGCD}(a\,;\,a) = a$</span>.<br>
+            • <span class="math-inline">$\mathrm{PGCD}(a\,;\,0) = a$</span>.<br>
+            • إذا كان <span class="math-inline">$b$</span> قاسما للعدد <span class="math-inline">$a$</span> فإن <span class="math-inline">$\mathrm{PGCD}(a\,;\,b) = b$</span>.<br>
+            • <span class="math-inline">$\mathrm{PGCD}(a\,;\,b) = \mathrm{PGCD}(b\,;\,a)$</span>.</p>
+          </div>
+          <div class="know-box alt">
+            <div class="know-box-label">خاصيتان</div>
+            <p style="margin:0;"><span class="math-inline">$a$</span> و <span class="math-inline">$b$</span> عددان طبيعيان<br>
+            • <span class="math-inline">$\mathrm{PGCD}(a\,;\,b) = \mathrm{PGCD}(b\,;\,a - b)$</span> مع <span class="math-inline">$a \ge b$</span>.<br>
+            • <span class="math-inline">$\mathrm{PGCD}(a\,;\,b) = \mathrm{PGCD}(b\,;\,r)$</span> مع <span class="math-inline">$r$</span> هو باقي القسمة الإقليدية للعدد <span class="math-inline">$a$</span> على <span class="math-inline">$b$</span>.</p>
+          </div>
+        </div>
+
+        <div>
+          <div class="example-col">
+            <div class="example-label">مثال</div>
+            <p style="margin:0;">
+              • قواسم <span class="math-inline">$28$</span> هي <span class="math-inline">$1$</span> ، <span class="math-inline">$2$</span> ، <span class="math-inline">$4$</span> ، <span class="math-inline">$7$</span> ، <span class="math-inline">$14$</span> و <span class="math-inline">$28$</span><br>
+              وقواسم <span class="math-inline">$42$</span> هي <span class="math-inline">$1$</span> ، <span class="math-inline">$2$</span> ، <span class="math-inline">$3$</span> ، <span class="math-inline">$6$</span> ، <span class="math-inline">$7$</span> ، <span class="math-inline">$14$</span> ، <span class="math-inline">$21$</span> و <span class="math-inline">$42$</span>.<br>
+              • القواسم المشتركة لـ <span class="math-inline">$28$</span> و <span class="math-inline">$42$</span> هي <span class="math-inline">$1$</span> ، <span class="math-inline">$2$</span> ، <span class="math-inline">$7$</span> و <span class="math-inline">$14$</span>.<br>
+              • القاسم المشترك الأكبر لـ <span class="math-inline">$28$</span> و <span class="math-inline">$42$</span> هو <span class="math-inline">$14$</span><br>
+              ونكتب <span class="math-inline">$\mathrm{PGCD}(28\,;\,42) = 14$</span>.
+            </p>
+          </div>
+          <div class="example-col">
+            <div class="example-label">مثال</div>
+            <p style="margin:0;">
+              <span class="math-inline">$\mathrm{PGCD}(28\,;\,28) = 28$</span><br>
+              <span class="math-inline">$\mathrm{PGCD}(7\,;\,0) = 7$</span><br>
+              <span class="math-inline">$\mathrm{PGCD}(40\,;\,8) = 8$</span><br>
+              <span class="math-inline">$\mathrm{PGCD}(8\,;\,40) = \mathrm{PGCD}(40\,;\,8) = 8$</span>
+            </p>
+            <p style="margin-top:3mm; margin-bottom:0;">
+              • <span class="math-inline">$\mathrm{PGCD}(21\,;\,14) = \mathrm{PGCD}(14\,;\,7) = \mathrm{PGCD}(7\,;\,7) = 7$</span>.<br>
+              • <span class="math-inline">$\mathrm{PGCD}(45\,;\,18) = \mathrm{PGCD}(18\,;\,9) = \mathrm{PGCD}(9\,;\,0) = 9$</span>.<br>
+              لأن <span class="math-inline">$45 = 18 \times 2 + 9$</span> و <span class="math-inline">$18 = 9 \times 2 + 0$</span>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. العددان الأوليان فيما بينهما -->
+    <div class="know-topic">
+      <div class="know-head">
+        <span class="know-num">5</span>
+        <span class="know-title">العددان الأوّليّان فيما بينهما</span>
+        <span class="know-rule"></span>
+      </div>
+      <div class="know-grid">
+        <div class="know-box alt">
+          <div class="know-box-label">تعريف</div>
+          <p style="margin:0;">العددان الطبيعيان <span class="math-inline">$a$</span> و <span class="math-inline">$b$</span> أوليان فيما بينهما يعني أنّ قاسمهما المشترك الأكبر يساوي <span class="math-inline">$1$</span>.<br>
+          نكتب <span class="math-inline">$a$</span> و <span class="math-inline">$b$</span> أوليان فيما بينهما يعني <span class="math-inline">$\mathrm{PGCD}(a\,;\,b) = 1$</span>.</p>
+        </div>
+        <div class="example-col">
+          <div class="example-label">مثال</div>
+          <p style="margin:0;">قواسم <span class="math-inline">$22$</span> هي <span class="math-inline">$1$</span> ؛ <span class="math-inline">$2$</span> ؛ <span class="math-inline">$11$</span> ؛ <span class="math-inline">$22$</span><br>
+          وقواسم <span class="math-inline">$15$</span> هي <span class="math-inline">$1$</span> ؛ <span class="math-inline">$3$</span> ؛ <span class="math-inline">$5$</span> ؛ <span class="math-inline">$15$</span>.<br>
+          إذن <span class="math-inline">$\mathrm{PGCD}(15\,;\,22) = 1$</span>.<br>
+          العددان <span class="math-inline">$15$</span> و <span class="math-inline">$22$</span> أوليان فيما بينهما.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. الكسور غير القابلة للاختزال -->
+    <div class="know-topic">
+      <div class="know-head">
+        <span class="know-num">6</span>
+        <span class="know-title">الكسور غير القابلة للاختزال</span>
+        <span class="know-rule"></span>
+      </div>
+      <div class="know-grid">
+        <div>
+          <div class="know-box alt">
+            <div class="know-box-label">تعريف</div>
+            <p style="margin:0;"><span class="math-inline">$a$</span> و <span class="math-inline">$b$</span> عددان طبيعيان حيث <span class="math-inline">$b \neq 0$</span>.<br>
+            الكسر <span class="math-inline">$\dfrac{a}{b}$</span> غير قابل للاختزال يعني <span class="math-inline">$a$</span> و <span class="math-inline">$b$</span> أوليان فيما بينهما.</p>
+          </div>
+          <p><span class="know-note-label">ملاحظة:</span> عندما نقسم كلا من بسط ومقام كسر على قاسمهما المشترك الأكبر نحصل على كسر غير قابل للاختزال.</p>
+        </div>
+        <div class="example-col">
+          <div class="example-label">أمثلة</div>
+          <p style="margin:0;">
+            • الكسر <span class="math-inline">$\dfrac{15}{22}$</span> غير قابل للاختزال لأن <span class="math-inline">$15$</span> و <span class="math-inline">$22$</span> أوليان فيما بينهما أي <span class="math-inline">$\mathrm{PGCD}(22\,;\,15) = 1$</span>.<br>
+            • الكسر <span class="math-inline">$\dfrac{28}{42}$</span> قابل للاختزال لأن <span class="math-inline">$28$</span> و <span class="math-inline">$42$</span> ليسا أوليين فيما بينهما. بالفعل لدينا <span class="math-inline">$\mathrm{PGCD}(28\,;\,42) = 14$</span> إذن <span class="math-inline">$\dfrac{28}{42} = \dfrac{14 \times 2}{14 \times 3} = \dfrac{2}{3}$</span> (أي اختزلنا الكسر <span class="math-inline">$\dfrac{28}{42}$</span> على <span class="math-inline">$14$</span>). بالتالي <span class="math-inline">$\dfrac{28}{42} = \dfrac{2}{3}$</span> والكسر <span class="math-inline">$\dfrac{2}{3}$</span> غير قابل للاختزال.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-num-tab pos-left">12</div>
+  </section>
+  <aside class="pdf-scan-panel">
+    <span class="pdf-scan-badge">PDF p. 14 · Book p. 12</span>
+    <div class="pdf-scan-missing" data-missing-scan="p12.jpg"><strong>النسخة الممسوحة الأصلية غير مرفوعة بعد</strong><p>المقارنة بالأصل الممسوح متاحة حالياً للصفحات <strong>75 – 174</strong>، بينما هذه الصفحة الرقمية كاملة ومحقّقة بالكامل.</p></div>
+  </aside>
+</div>

@@ -208,6 +208,34 @@
   border: 1px solid #FECDCA;
 }
 
+.qp-bar-gate-note {
+  max-width: 980px;
+  margin: 0 auto 8px;
+  padding: 6px 12px;
+  font-size: 12.5px;
+  color: #3D1963;
+  background: #F5EFFB;
+  border: 1px solid #D8C5EE;
+}
+
+.dark .qp-bar-gate-note {
+  color: #E5D4F7;
+  background: #1B1630;
+  border-color: #3C2B63;
+}
+
+.qp-qa-preview-badge {
+  display: inline-block;
+  margin-inline-start: 10px;
+  padding: 1px 7px;
+  font-family: 'Tajawal', system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  color: #000000;
+  border: 1px solid #000000;
+  vertical-align: middle;
+}
+
 /* ==================== A4 ARCHIVAL PAPER STAGE ==================== */
 .qp-stage {
   max-width: 840px;
@@ -246,19 +274,56 @@
   border-color: #2A3150;
 }
 
-/* Early Primary (1AP–2AP): Generous Scholarly Readability */
+/* Age-Tier Adaptation (T1–T4) */
+/* T1: Early Primary (1AP–2AP) — Largest print & widest handwriting rules */
+.qp-sheet.is-tier-t1,
 .qp-sheet.is-primary-early {
-  font-size: 19px;
-  line-height: 2.05;
+  font-size: 18.5px;
+  line-height: 1.98;
 }
 
+.qp-sheet.is-tier-t1 .qp-rule-line,
 .qp-sheet.is-primary-early .qp-rule-line {
-  height: 40px;
+  height: 36px;
+}
+
+/* T2: Upper Primary (3AP–5AP) — Comfortable print & spacious rules */
+.qp-sheet.is-tier-t2 {
+  font-size: 16.5px;
+  line-height: 1.86;
+}
+
+.qp-sheet.is-tier-t2 .qp-rule-line {
+  height: 30px;
+}
+
+/* T3: Middle School (1AM–4AM) — Compact standard exam paper proportion */
+.qp-sheet.is-tier-t3 {
+  font-size: 15.5px;
+  line-height: 1.76;
+}
+
+.qp-sheet.is-tier-t3 .qp-rule-line {
+  height: 23px;
+}
+
+/* T4: High School (1AS–3AS) — Dense scholarly Bac-style proportion + 5mm grid */
+.qp-sheet.is-tier-t4 {
+  font-size: 14.75px;
+  line-height: 1.7;
+}
+
+.qp-sheet.is-tier-t4 .qp-rule-line {
+  height: 21px;
+}
+
+.qp-sheet.is-tier-t4 .qp-exercises {
+  gap: 14px;
 }
 
 /* ==================== MINIMAL ACADEMIC PAPER HEADER ==================== */
 .qp-masthead {
-  margin-bottom: 22px;
+  margin-bottom: 16px;
 }
 
 .qp-head-row {
@@ -328,7 +393,7 @@
 .qp-exercises {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 15px;
 }
 
 .qp-exercise {
@@ -342,14 +407,16 @@
   align-items: baseline;
   justify-content: space-between;
   gap: 16px;
-  padding-bottom: 4px;
-  margin-bottom: 10px;
+  padding-bottom: 3px;
+  margin-bottom: 7px;
   border-bottom: 0.75px solid #000000;
+  break-after: avoid;
+  page-break-after: avoid;
 }
 
 .qp-ex-heading {
   font-family: 'Amiri', Georgia, serif;
-  font-size: 17.5px;
+  font-size: 17px;
   font-weight: 700;
   color: #000000;
   margin: 0;
@@ -378,53 +445,59 @@
 }
 
 .qp-ex-intro {
-  margin-bottom: 8px;
+  margin-bottom: 6px;
   color: #000000;
   text-align: justify;
+  break-after: avoid;
+  page-break-after: avoid;
 }
 
 .qp-isolated-note {
-  margin: 6px 0 10px;
-  padding: 4px 0;
-  border-top: 0.75px dotted #555555;
-  border-bottom: 0.75px dotted #555555;
-  font-size: 14.5px;
-  color: #111111;
+  margin: 4px 0 8px;
+  padding: 3px 0;
+  border-top: 0.75px dotted #444444;
+  border-bottom: 0.75px dotted #444444;
+  font-size: 14px;
+  color: #000000;
 }
 
 .qp-sub-list {
   display: flex;
   flex-direction: column;
-  gap: 13px;
+  gap: 9px;
 }
 
 .qp-sub-item {
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 5px;
   break-inside: avoid;
   page-break-inside: avoid;
 }
 
 .qp-part-heading {
   font-family: 'Amiri', Georgia, serif;
-  font-size: 16px;
+  font-size: 15.5px;
   font-weight: 700;
-  color: #0A0E1A;
-  margin-top: 4px;
+  color: #000000;
+  margin-top: 2px;
+  break-after: avoid;
+  page-break-after: avoid;
 }
 
 .qp-q-stem {
   display: flex;
   align-items: baseline;
   gap: 8px;
-  color: #0A0E1A;
+  color: #000000;
+  break-after: avoid;
+  page-break-after: avoid;
 }
 
 .qp-sub-mark {
   font-family: 'STIX Two Text', Georgia, serif;
   font-weight: 700;
-  color: #0A0E1A;
+  color: #000000;
   flex-shrink: 0;
 }
 
@@ -448,22 +521,24 @@
   margin-top: 2px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
+  break-before: avoid;
+  page-break-before: avoid;
 }
 
 .qp-zone-caption {
   font-size: 13.5px;
   font-weight: 700;
-  color: #292524;
+  color: #000000;
 }
 
 /* Open Ruled Writing Lines (Directly on the Paper — No Enclosing Box) */
 .qp-ruled-area {
-  padding: 2px 4px 2px;
+  padding: 1px 4px 1px;
 }
 
 .qp-rule-line {
-  height: 26px;
+  height: 24px;
   border-bottom: 0.75px dotted #555555;
 }
 
@@ -472,7 +547,7 @@
   display: flex;
   align-items: baseline;
   gap: 10px;
-  padding-top: 5px;
+  padding-top: 4px;
   font-size: 15px;
   break-inside: avoid;
   page-break-inside: avoid;
@@ -487,7 +562,7 @@
 .qp-final-dots {
   flex: 1;
   border-bottom: 1px solid #000000;
-  min-height: 22px;
+  min-height: 20px;
 }
 
 .qp-final-unit {
@@ -498,23 +573,30 @@
 }
 
 .qp-decomp-line {
-  padding: 8px 6px 4px;
+  padding: 6px 6px 4px;
   direction: ltr;
   text-align: center;
-  font-size: 15.5px;
+  font-size: 15px;
   color: #000000;
+  white-space: normal;
+  overflow-wrap: break-word;
+  line-height: 1.9;
+}
+
+.qp-decomp-line .mt-m {
+  white-space: normal;
 }
 
 .qp-op-expr {
-  font-size: 15.5px;
+  font-size: 15px;
   color: #000000;
-  line-height: 1.9;
+  line-height: 1.8;
 }
 
 /* Subtle Academic Scratch Margin (Middle School) */
 .qp-scratch-margin {
   margin-top: 4px;
-  padding: 6px 12px 8px;
+  padding: 5px 10px 6px;
   border-top: 0.75px dashed #555555;
   border-bottom: 0.75px dashed #555555;
 }
@@ -522,15 +604,19 @@
 .qp-scratch-lbl {
   font-size: 12.5px;
   font-style: italic;
-  color: #333333;
+  color: #222222;
 }
 
-/* Classical 3-Stage Academic Proof Structure (Open Numbered Sections) */
+/* Classical 3-Stage Academic Proof Structure (Kept Attached to Its Question) */
 .qp-proof-stages {
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 5px;
   padding-right: 10px;
+  break-before: avoid;
+  page-break-before: avoid;
+  break-inside: avoid;
+  page-break-inside: avoid;
 }
 
 .qp-proof-stage {
@@ -542,7 +628,7 @@
 }
 
 .qp-proof-stage-title {
-  font-size: 14.5px;
+  font-size: 14px;
   font-weight: 700;
   color: #000000;
 }
@@ -1063,6 +1149,7 @@
   .qp-table,
   .qp-figure-wrap,
   .qp-a6-card,
+  .qp-proof-stages,
   .qp-proof-stage,
   .qp-euc-academic,
   .qp-geo-frame,

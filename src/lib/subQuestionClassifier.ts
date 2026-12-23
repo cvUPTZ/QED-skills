@@ -761,7 +761,10 @@ function buildCompareOrOrder(text: string): SelectOrderConfig | null {
     };
   }
 
-  if (/رتّب|رتب\s+(?:تصاعدياً|تنازلياً|الأعداد|الكسور)/.test(text)) {
+  if (
+    /رتّب|رتب\s+(?:تصاعدياً|تنازلياً|الأعداد|الكسور)/.test(text) &&
+    !/احسب|أحسب|مساحة|محيط|جد\s+الكسر|ثم\s+احسب/.test(text)
+  ) {
     const desc = /تنازلي/.test(text);
     const matches =
       text.match(/[−+-]?\d+(?:[.,]\d+)?(?:\s*\/\s*\d+)?/g)?.filter((v, i, a) => a.indexOf(v) === i) ??

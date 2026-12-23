@@ -3,6 +3,7 @@ import {
   AlertCircle,
   ArrowLeft,
   ArrowRight,
+  BookOpen,
   Check,
   CheckCircle2,
   ChevronDown,
@@ -41,6 +42,7 @@ import {
 } from './DiagnosticPrimitives';
 import { PaperDiagnosticPacket, PaperDiagnosticSheet } from './PaperDiagnosticSheet';
 import { exportElementsToA4Pdf, isEmbeddedIframe } from '../lib/paperPdfExport';
+import { inferTextbook4amRefFromText } from '../lib/textbook4amMap';
 
 export const STUDENT_DIAG_TOKEN_KEY = 'qed_student_diag_token_v2';
 
@@ -105,6 +107,8 @@ interface SessionCurrentItem {
   altIndex: number;
   primaryDiagnosticSource?: string;
   isKbDraftStub?: boolean;
+  qaGate?: string;
+  qaBadgeAr?: string;
   feedback: { tone: 'good' | 'warn' | 'info'; message: string } | null;
   modelSolution: {
     expectedAnswerAr: string;
@@ -143,6 +147,14 @@ interface SessionCurrentItem {
   } | null;
 }
 
+interface RemediationLoopPlan {
+  workedExampleAr: string;
+  guidedPracticeHints: string[];
+  independentTransferTaskAr: string;
+  delayedRetentionCheckAr: string;
+  onpsReferenceAr?: string;
+}
+
 interface SanitizedReport {
   studentName: string;
   completedAt: number | null;
@@ -154,8 +166,17 @@ interface SanitizedReport {
     demonstrated: number;
     assisted: number;
     misconception: number;
+    insufficientEvidence?: number;
     prereqGap: number;
   };
+  epistemicLegendAr?: {
+    observedPerformance: string;
+    estimatedMastery: string;
+    suspectedGap: string;
+    misconceptionHypothesis: string;
+    insufficientEvidence: string;
+  };
+  scientificNeutralityAr?: string;
   remediationPlan: Array<{
     stepNumber: number;
     titleAr: string;
@@ -164,9 +185,12 @@ interface SanitizedReport {
     statusCode: string;
     statusLabelAr: string;
     statusTone: string;
+    epistemicCategory?: string;
+    epistemicLabelAr?: string;
     noteAr: string;
     prereqNeededAr: string | null;
     alternativeTipAr: string | null;
+    remediationLoop?: RemediationLoopPlan;
   }>;
   allItems: Array<{
     index: number;
@@ -177,6 +201,8 @@ interface SanitizedReport {
     statusLabelAr: string;
     statusShortAr: string;
     statusTone: string;
+    epistemicCategory?: string;
+    epistemicLabelAr?: string;
     hintsUsed: number;
   }>;
 }
@@ -192,6 +218,13 @@ interface SessionViewResponse {
   totalQuestions: number;
   currentIndex: number;
   progressPips: SessionProgressPip[];
+  publicationGate?: {
+    previewMode: 'student_published_only' | 'educator_preview';
+    totalInScope: number;
+    publishedCount: number;
+    blockedCount: number;
+    noticeAr: string | null;
+  };
   currentItem: SessionCurrentItem | null;
   report: SanitizedReport | null;
 }
@@ -201,6 +234,7 @@ export interface StudentDiagnosticPortalProps {
   darkMode?: boolean;
   onToggleDark?: () => void;
   onNavigateLanding?: () => void;
+  onOpenTextbook4AM?: (pageId?: string) => void;
   educatorToken?: string | null;
   onEducatorAuthenticated?: (token: string) => void;
 }
@@ -285,6 +319,7 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
   darkMode = false,
   onToggleDark,
   onNavigateLanding,
+  onOpenTextbook4AM,
   educatorToken: externalEducatorToken = null,
   onEducatorAuthenticated,
 }) => {
@@ -784,6 +819,18 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
               <span>الصفحة الرئيسية</span>
             </button>
           )}
+
+          {onOpenTextbook4AM && (selectedTrack === '4AM' || session?.track === '4AM') && (
+            <button
+              type="button"
+              className="qv2-top-btn quiet"
+              onClick={() => onOpenTextbook4AM()}
+              title="فتح كتاب الرياضيات الرقمي للسنة الرابعة متوسط (170 صفحة)"
+            >
+              <BookOpen size={14} />
+              <span className="qv2-hide-sm">كتاب 4AM</span>
+            </button>
+          )}
         </div>
 
         {/* Center: Clean Slim Progress Bar + Explicit Arabic Question Counter */}
@@ -1273,27 +1320,49 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
             <div className="qv2-kpi-grid">
               <div className="qv2-kpi">
                 <div className="v qv2-c-brand">{rep.summary.demonstrated}</div>
-                <div className="l">دروس متقنة بمفردك</div>
+                <div className="l">إتقان مقدّر (أداء مستقل)</div>
               </div>
               <div className="qv2-kpi">
                 <div className="v qv2-c-amber">{rep.summary.assisted}</div>
-                <div className="l">للتثبيت بعد مساعدة</div>
+                <div className="l">أداء مرصود بمساعدة (≠ إتقان)</div>
               </div>
               <div className="qv2-kpi">
-                <div className="v qv2-c-red">{needsWorkCount}</div>
-                <div className="l">تحتاج مراجعة</div>
+                <div className="v qv2-c-red">
+                  {needsWorkCount + (rep.summary.insufficientEvidence ?? 0)}
+                </div>
+                <div className="l">فجوات مشتبه بها / مسبار مطلوب</div>
               </div>
             </div>
 
+            {rep.epistemicLegendAr && (
+              <div
+                className="qv2-notice info"
+                style={{ marginTop: 12, fontSize: 12.5, lineHeight: 1.7 }}
+              >
+                <div style={{ fontWeight: 700, marginBottom: 4 }}>
+                  التمييز المنهجي في قراءة التقرير:
+                </div>
+                <div>• {rep.epistemicLegendAr.observedPerformance}</div>
+                <div>• {rep.epistemicLegendAr.estimatedMastery}</div>
+                <div>• {rep.epistemicLegendAr.suspectedGap}</div>
+                <div>• {rep.epistemicLegendAr.misconceptionHypothesis}</div>
+                <div>• {rep.epistemicLegendAr.insufficientEvidence}</div>
+                <div style={{ marginTop: 6, paddingTop: 6, borderTop: '1px dashed var(--border)', opacity: 0.9 }}>
+                  {rep.scientificNeutralityAr ||
+                    'ملاحظة علمية: التحقق الرمزي ومراجعة المحتوى يضمنان السلامة الرياضية والبيداغوجية للمنهاج، ولا يُعدّان بديلاً عن التحقق السيكومتري الميداني.'}
+                </div>
+              </div>
+            )}
+
             <div className="qv2-sec">
-              <h2 className="qv2-h2">ماذا تراجع أولاً؟</h2>
+              <h2 className="qv2-h2">حلقة المعالجة المغلقة — ماذا تراجع أولاً؟</h2>
               {rep.remediationPlan.length === 0 ? (
                 <div className="qv2-notice good">
-                  أحسنت! أجبت عن كل الدروس بشكل مستقل وممتاز. يمكنك الآن تجربة مقطع آخر أو التدرّب
-                  على تمارين إضافية.
+                  أحسنت! أجبت عن كل الدروس بشكل مستقل (0 تلميحات). يُنصح بفحص احتفاظ مؤجّل بعد 5–7
+                  أيام لتأكيد ثبات الإتقان.
                 </div>
               ) : (
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
                   {rep.remediationPlan.map((item) => (
                     <div
                       key={item.stepNumber}
@@ -1310,11 +1379,14 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
                         <strong style={{ fontFamily: "'Alexandria', sans-serif", fontSize: 15 }}>
                           {item.stepNumber}. {item.titleAr}
                         </strong>
-                        <span className="qv2-mini-label">المقطع {item.unit}</span>
+                        <span className="qv2-mini-label">
+                          المقطع {item.unit}
+                          {item.epistemicLabelAr ? ` · ${item.epistemicLabelAr}` : ''}
+                        </span>
                       </div>
                       {item.prereqNeededAr && (
                         <p className="qv2-sm qv2-c-red" style={{ marginTop: 6, fontWeight: 700 }}>
-                          راجع أولاً هذه القاعدة القبلية: {item.prereqNeededAr}
+                          فجوة مشتبه بها — راجع أولاً هذه القاعدة القبلية: {item.prereqNeededAr}
                         </p>
                       )}
                       <p className="qv2-sm" style={{ marginTop: 6 }}>
@@ -1322,8 +1394,92 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
                       </p>
                       {item.alternativeTipAr && (
                         <p className="qv2-muted-sm" style={{ marginTop: 4 }}>
-                          نصيحة: <MathText text={item.alternativeTipAr} />
+                          فرضية بديلة: <MathText text={item.alternativeTipAr} />
                         </p>
+                      )}
+                      {item.remediationLoop && (
+                        <div
+                          style={{
+                            marginTop: 10,
+                            paddingTop: 8,
+                            borderTop: '1px dashed var(--border)',
+                            fontSize: 13,
+                            display: 'flex',
+                            flexDirection: 'column',
+                            gap: 5,
+                          }}
+                        >
+                          <div>
+                            <strong>1) مثال محلول / موجّه: </strong>
+                            <MathText text={item.remediationLoop.workedExampleAr} inlineOnly />
+                          </div>
+                          {item.remediationLoop.guidedPracticeHints.length > 0 && (
+                            <div>
+                              <strong>2) تدريب موجّه بتلميحات متدرّجة: </strong>
+                              <span>
+                                {item.remediationLoop.guidedPracticeHints.slice(0, 2).join(' ← ')}
+                              </span>
+                            </div>
+                          )}
+                          <div>
+                            <strong>3) مهمة انتقال مستقلة (0 تلميحات): </strong>
+                            <MathText
+                              text={item.remediationLoop.independentTransferTaskAr}
+                              inlineOnly
+                            />
+                          </div>
+                          <div>
+                            <strong>4) فحص احتفاظ مؤجّل (5–7 أيام): </strong>
+                            <span>{item.remediationLoop.delayedRetentionCheckAr}</span>
+                          </div>
+                          {(() => {
+                            const tbRef = inferTextbook4amRefFromText(
+                              session?.track,
+                              item.titleAr,
+                              item.unit
+                            );
+                            if (!tbRef) return null;
+                            return (
+                              <div
+                                style={{
+                                  marginTop: 4,
+                                  paddingTop: 6,
+                                  borderTop: '1px dotted var(--border)',
+                                  display: 'flex',
+                                  flexWrap: 'wrap',
+                                  alignItems: 'center',
+                                  gap: 8,
+                                }}
+                              >
+                                <span style={{ fontWeight: 700 }}>
+                                  مرجع كتاب 4AM الرقمي ({tbRef.shortLabelAr}):
+                                </span>
+                                {onOpenTextbook4AM && (
+                                  <>
+                                    <button
+                                      type="button"
+                                      className="qv2-top-btn quiet no-print"
+                                      onClick={() => onOpenTextbook4AM(tbRef.methodsPageId)}
+                                      style={{ fontSize: 12, padding: '3px 9px', minHeight: 28 }}
+                                    >
+                                      <BookOpen size={13} />
+                                      <span>معارف وطرائق (ص {tbRef.methodsPageNumber})</span>
+                                    </button>
+                                    <button
+                                      type="button"
+                                      className="qv2-top-btn quiet no-print"
+                                      onClick={() => onOpenTextbook4AM(tbRef.exercisesPageId)}
+                                      style={{ fontSize: 12, padding: '3px 9px', minHeight: 28 }}
+                                    >
+                                      <BookOpen size={13} />
+                                      <span>أوظّف تعلّماتي (ص {tbRef.exercisesPageNumber})</span>
+                                    </button>
+                                  </>
+                                )}
+                              </div>
+                            );
+                          })()}
+                        </div>
                       )}
                     </div>
                   ))}
@@ -1350,7 +1506,7 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
                         <th>#</th>
                         <th style={{ textAlign: 'right' }}>الدرس</th>
                         <th>المقطع</th>
-                        <th>النتيجة</th>
+                        <th>التصنيف التشخيصي</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -1371,7 +1527,7 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
                                     : ''
                             }
                           >
-                            {row.statusLabelAr}
+                            {row.epistemicLabelAr || row.statusLabelAr}
                           </td>
                         </tr>
                       ))}
@@ -1493,7 +1649,14 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
       {/* Clean Lesson Header (No Floating Pill) */}
       <div className="qv2-lesson-head">
         <h1 className="qv2-skill-title">{currentItem.lessonTitleAr}</h1>
-        {currentItem.isKbDraftStub && (
+        {currentItem.qaGate &&
+          currentItem.qaGate !== 'published' &&
+          currentItem.qaGate !== 'approved' && (
+            <div className="qv2-kb-draft-badge">
+              معاينة الأستاذ — حالة البند: {currentItem.qaBadgeAr || currentItem.qaGate} ({currentItem.qaGate})
+            </div>
+          )}
+        {currentItem.isKbDraftStub && !currentItem.qaGate && (
           <div className="qv2-kb-draft-badge">مسودة مهارة — بانتظار تمرين تطبيقي</div>
         )}
         {phaseNote && <div className={`qv2-phase-note ${phaseNote.tone}`}>{phaseNote.label}</div>}

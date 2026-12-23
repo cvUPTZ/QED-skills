@@ -1,0 +1,758 @@
+<!-- =========================================================================
+     الباب 11: الأشعة والانسحاب — الصفحات 127 إلى 132 (طبعة QED التربوية المطابقة للمنهاج)
+     ========================================================================= -->
+
+<!-- ==================== ص 127 — تقديم الباب 11 ==================== -->
+<div class="page-spread" id="page-p127" data-page-label="ص 127 — تقديم الباب 11">
+  <section class="textbook-page opener-page" aria-label="الصفحة 127 — تقديم الباب الحادي عشر">
+    <header class="opener-header">
+      <div class="opener-num-box" style="background:#D96B52;">11</div>
+      <h2 class="opener-title-bar" style="color:#C8543C;">الأشعة والانسحاب</h2>
+    </header>
+
+    <div class="opener-top-grid">
+      <div class="objectives-box">
+        <div class="objectives-head">سأتعلّم في هذا الباب</div>
+        <ul class="objectives-list">
+          <li>تعريف الشعاع انطلاقاً من الانسحاب وتحديد خصائصه الثلاث (المنحى، الاتجاه، الطويلة).</li>
+          <li>معرفة شروط تساوي شعاعين وتوظيفها مع متوازي الأضلاع ومنتصف قطعة مستقيم.</li>
+          <li>معرفة علاقة شال وقاعدة متوازي الأضلاع لإنشاء مجموع شعاعين وإنجاز براهين هندسية.</li>
+        </ul>
+      </div>
+
+      <article class="history-card">
+        <div>
+          <strong>ميشال شال (<span class="math-inline">$\text{Michel Chasles}$</span>، 1793–1880):</strong> رياضياتي فرنسي أسهم في تطوير الهندسة التحويلية والحساب الشعاعي. وبعد أن قدّم غيوستو بيلافيتس سنة 1832 مفهوم «القطع المتسايرة»، ترسّخ الرمز <span class="math-inline">$\overrightarrow{AB}$</span> في التعليم مطلع القرن العشرين. وارتبط اسم شال بالمساواة الأساسية لجمع الأشعة: <span class="math-inline">$\overrightarrow{AB} + \overrightarrow{BC} = \overrightarrow{AC}$</span>.
+        </div>
+        <figure class="history-portrait" style="margin:0;">
+          <img src="assets/images/p127-chasles.png" alt="ميشال شال">
+          <figcaption class="history-caption">ميشال شال (1793–1880)</figcaption>
+        </figure>
+      </article>
+    </div>
+
+    <div class="challenge-box">
+      <div>
+        <div class="challenge-label">تحدّ</div>
+        <p style="margin:0;">
+          ينطلق سبّاح من الموضع <span class="math-inline">$A$</span> على ضفة نهر مستقيم لبلوغ الموضع <span class="math-inline">$B$</span> المقابل له تماماً، بحيث يكون المسار <span class="math-inline">$[AB]$</span> عمودياً على الضفتين المتوازيتين. تبلغ سرعة تيار الماء <span class="math-inline">$2\,\text{km/h}$</span> وسرعة السبّاح في الماء الراكد <span class="math-inline">$4\,\text{km/h}$</span>. بأي اتجاه يجب أن يسبح حتى يبلغ النقطة <span class="math-inline">$B$</span> دون انحراف؟
+        </p>
+      </div>
+      <div style="text-align:center; background:#FFFFFF; border-radius:3mm; padding:2mm;">
+        <svg viewBox="0 0 150 96" width="142" aria-label="تحدي عبور النهر بين الضفتين A و B">
+          <defs>
+            <marker id="arr-p127" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#C8543C"/>
+            </marker>
+          </defs>
+          <!-- Banks -->
+          <rect x="6" y="4" width="138" height="18" fill="#D9ECD0"/>
+          <rect x="6" y="22" width="138" height="52" fill="#BCE3F7"/>
+          <rect x="6" y="74" width="138" height="18" fill="#D9ECD0"/>
+          <line x1="6" y1="22" x2="144" y2="22" stroke="#1B1B1A" stroke-width="1"/>
+          <line x1="6" y1="74" x2="144" y2="74" stroke="#1B1B1A" stroke-width="1"/>
+          <!-- Perpendicular path AB -->
+          <line x1="110" y1="16" x2="110" y2="80" stroke="#1B1B1A" stroke-width="1.1" stroke-dasharray="3 2"/>
+          <!-- Water current arrow -->
+          <line x1="36" y1="48" x2="86" y2="48" stroke="#C8543C" stroke-width="1.8" marker-end="url(#arr-p127)"/>
+          <!-- Points A and B -->
+          <circle cx="110" cy="16" r="2.5" fill="#1B1B1A"/>
+          <circle cx="110" cy="80" r="2.5" fill="#1B1B1A"/>
+          <g font-size="9.5" font-family="serif" fill="#1B1B1A">
+            <text x="116" y="18">B</text>
+            <text x="116" y="84">A</text>
+          </g>
+          <text x="40" y="41" font-size="8" font-family="sans-serif" fill="#C8543C">تيار الماء</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="ready-box">
+      <div class="ready-head">
+        <span class="ready-title">أستعدّ</span>
+        <span class="ready-subtitle">أصحيح أم خاطئ؟ برّر إجابتك.</span>
+      </div>
+      <ol class="ready-list">
+        <li><span class="sub-q-label">1)</span> الرباعي <span class="math-inline">$ABCD$</span> متوازي أضلاع يعني أنّ قطريه <span class="math-inline">$[AC]$</span> و <span class="math-inline">$[BD]$</span> يتقاطعان في منتصفيهما.</li>
+        <li><span class="sub-q-label">2)</span> إذا كان في رباعي <span class="math-inline">$ABCD$</span> الضلعان <span class="math-inline">$(AB)$</span> و <span class="math-inline">$(CD)$</span> متوازيين، فإنّ <span class="math-inline">$ABCD$</span> متوازي أضلاع حتماً.</li>
+        <li>
+          <span class="sub-q-label">3)</span> في متوازي الأضلاع <span class="math-inline">$ABCD$</span> ذي المركز <span class="math-inline">$O$</span>، المثلثان <span class="math-inline">$ABC$</span> و <span class="math-inline">$CDA$</span> متناظران بالنسبة إلى <span class="math-inline">$O$</span>.
+          <div style="text-align:center; margin-top:1mm;">
+            <svg viewBox="0 0 150 56" width="132" aria-label="متوازي الأضلاع ABCD وقطراه">
+              <polygon points="34,10 132,10 112,46 14,46" fill="none" stroke="#1B1B1A" stroke-width="1.2"/>
+              <line x1="34" y1="10" x2="112" y2="46" stroke="#1E6B7B" stroke-width="0.9"/>
+              <line x1="132" y1="10" x2="14" y2="46" stroke="#1E6B7B" stroke-width="0.9"/>
+              <circle cx="73" cy="28" r="1.8" fill="#C8543C"/>
+              <g font-size="8.5" font-family="serif" fill="#1B1B1A">
+                <text x="27" y="9">A</text><text x="134" y="10">B</text>
+                <text x="115" y="52">C</text><text x="6" y="52">D</text>
+                <text x="70" y="38">O</text>
+              </g>
+            </svg>
+          </div>
+        </li>
+        <li>
+          <span class="sub-q-label">4)</span> النقط <span class="math-inline">$A, B, C, D$</span> في استقامة واحدة بالترتيب المبيّن حيث <span class="math-inline">$AC = BD$</span>؛ إذن للقطعتين <span class="math-inline">$[AD]$</span> و <span class="math-inline">$[BC]$</span> نفس المنتصف.
+          <div style="text-align:center; margin-top:1mm;">
+            <svg viewBox="0 0 190 24" width="165" aria-label="أربع نقط على استقامة واحدة">
+              <line x1="8" y1="10" x2="182" y2="10" stroke="#C8543C" stroke-width="1.1"/>
+              <circle cx="24" cy="10" r="2" fill="#1B1B1A"/>
+              <circle cx="72" cy="10" r="2" fill="#1B1B1A"/>
+              <circle cx="118" cy="10" r="2" fill="#1B1B1A"/>
+              <circle cx="166" cy="10" r="2" fill="#1B1B1A"/>
+              <g font-size="8.5" font-family="serif" fill="#1B1B1A" text-anchor="middle">
+                <text x="24" y="21">A</text><text x="72" y="21">B</text>
+                <text x="118" y="21">C</text><text x="166" y="21">D</text>
+              </g>
+            </svg>
+          </div>
+        </li>
+        <li><span class="sub-q-label">5)</span> إذا كان <span class="math-inline">$ABCD$</span> متوازي أضلاع، فإنّ <span class="math-inline">$C$</span> هي صورة <span class="math-inline">$D$</span> بالانسحاب الذي يحوّل <span class="math-inline">$A$</span> إلى <span class="math-inline">$B$</span>.</li>
+        <li><span class="sub-q-label">6)</span> إذا كانت <span class="math-inline">$D$</span> صورة <span class="math-inline">$C$</span> بالانسحاب الذي يحوّل <span class="math-inline">$B$</span> إلى <span class="math-inline">$A$</span>، فإنّ القطعتين <span class="math-inline">$[AB]$</span> و <span class="math-inline">$[CD]$</span> متقايستان.</li>
+        <li><span class="sub-q-label">7)</span> في متوازي الأضلاع <span class="math-inline">$MNPQ$</span> ذي المركز <span class="math-inline">$I$</span>: <span class="math-inline">$M$</span> نظيرة <span class="math-inline">$P$</span> بالنسبة إلى <span class="math-inline">$I$</span>، و <span class="math-inline">$N$</span> نظيرة <span class="math-inline">$Q$</span> بالنسبة إلى <span class="math-inline">$(MP)$</span>.</li>
+      </ol>
+    </div>
+
+        <div class="qed-layer-strip">
+      <span>طبقة QED البيداغوجية — المهارات المرتبطة بالباب 11:</span>
+      <div class="qed-layer-links">
+        <a class="qed-chip" href="/#diagnostic/4AM" data-qed-action="diagnostic" data-track="4AM" data-skill-id="4AM-008" data-unit="4">مهارة 4AM-008 (الأشعة والانسحاب وعلاقة شال)</a>
+        <a class="qed-chip" href="/#studio" data-qed-action="decortiqueur" data-track="4AM" data-skill-id="4AM-008">التفكيك الذري لـ 4AM</a>
+        <a class="qed-chip" href="/#studio" data-qed-action="skill-map" data-track="4AM" data-skill-id="4AM-008">خريطة المهارات والمسار</a>
+      </div>
+    </div>
+
+    <div class="page-num-tab pos-left">127</div>
+  </section>
+  <aside class="pdf-scan-panel">
+    <span class="pdf-scan-badge">PDF p. 129 · Book p. 127</span>
+    <img src="assets/scans/p127.jpg" alt="الصفحة 127 الأصلية">
+  </aside>
+</div>
+
+<!-- ==================== ص 128 — أنشطة (1 و 2) ==================== -->
+<div class="page-spread" id="page-p128" data-page-label="ص 128 — أنشطة (1–2)">
+  <section class="textbook-page ch2-rose" aria-label="الصفحة 128 — أنشطة">
+    <div class="section-tab tab-right tab-rose">أنشطة</div>
+
+    <div class="activity-block" style="margin-top: 3mm;">
+      <div class="activity-head">
+        <span class="activity-num">1</span>
+        <span class="activity-title">الانسحاب ومفهوم الشعاع</span>
+        <span class="activity-rule"></span>
+      </div>
+
+      <div class="activity-split" style="grid-template-columns: 1.38fr 0.62fr; align-items:start;">
+        <div>
+          <p><span class="sub-q-label">1)</span> تأمّل المرصوفة المقابلة المكوّنة من مثلثات متقايسة:<br>
+          أ) عيّن صورة المثلث <span class="math-inline">$ABC$</span> بالانسحاب الذي يحوّل:<br>
+          • <span class="math-inline">$A$</span> إلى <span class="math-inline">$G$</span> &nbsp; ؛ &nbsp; • <span class="math-inline">$C$</span> إلى <span class="math-inline">$R$</span> &nbsp; ؛ &nbsp; • <span class="math-inline">$A$</span> إلى <span class="math-inline">$M$</span>.<br>
+          ب) المستقيمان <span class="math-inline">$(AG)$</span> و <span class="math-inline">$(CE)$</span> متوازيان؛ نقول إنّ لهما <strong>نفس المنحى</strong>. تحقّق أنّ للمستقيمات <span class="math-inline">$(AG)$</span>، <span class="math-inline">$(CE)$</span>، <span class="math-inline">$(KH)$</span> و <span class="math-inline">$(AM)$</span> نفس المنحى.<br>
+          جـ) قارن بين اتجاهات أنصاف المستقيمات <span class="math-inline">$[AG)$</span>، <span class="math-inline">$[CE)$</span>، <span class="math-inline">$[KH)$</span> و <span class="math-inline">$[AM)$</span>.<br>
+          د) قارن الطولين <span class="math-inline">$AG$</span> و <span class="math-inline">$CE$</span>، ثم قارن <span class="math-inline">$AG$</span> و <span class="math-inline">$KH$</span>.</p>
+
+          <p><span class="sub-q-label">2)</span> أ) عيّن صورة المثلث <span class="math-inline">$ABC$</span> بالانسحاب الذي يحوّل: <span class="math-inline">$A$</span> إلى <span class="math-inline">$A'$</span>، ثم <span class="math-inline">$C$</span> إلى <span class="math-inline">$D$</span>، ثم <span class="math-inline">$K$</span> إلى <span class="math-inline">$H$</span>.<br>
+          ب) فسّر لماذا يُعدّ الانسحاب الذي يحوّل <span class="math-inline">$A$</span> إلى <span class="math-inline">$A'$</span> هو نفسه الذي يحوّل <span class="math-inline">$C$</span> إلى <span class="math-inline">$D$</span> ويحوّل <span class="math-inline">$K$</span> إلى <span class="math-inline">$H$</span>.<br>
+          جـ) هل يوجد انسحاب آخر يعطي نفس الصورة للمثلث <span class="math-inline">$ABC$</span>؟</p>
+
+          <p style="background:#FCE9DE; border:1px solid #E39F7E; border-radius:2mm; padding:1.5mm 3mm;">
+            الثنائيات <span class="math-inline">$(A\,;\,A')$</span>، <span class="math-inline">$(C\,;\,D)$</span>، <span class="math-inline">$(K\,;\,H)$</span> المتكوّنة من نقطة وصورتها بهذا الانسحاب تُعرّف <strong>شعاعاً</strong> <span class="math-inline">$\vec{u}$</span> نكتبه: <span class="math-inline">$\vec{u} = \overrightarrow{AA'} = \overrightarrow{CD} = \overrightarrow{KH} = \dots$</span>.<br>
+            كلّ من <span class="math-inline">$\overrightarrow{AA'}$</span> و <span class="math-inline">$\overrightarrow{CD}$</span> و <span class="math-inline">$\overrightarrow{KH}$</span> هو <strong>ممثّل</strong> للشعاع <span class="math-inline">$\vec{u}$</span>.
+          </p>
+
+          <p>د) هل <span class="math-inline">$\overrightarrow{GL} = \overrightarrow{EF}$</span>؟ وهل <span class="math-inline">$\overrightarrow{RP} = \overrightarrow{EF}$</span>؟ علّل.<br>
+          هـ) استخرج من الشكل ممثّلين مختلفين للشعاع <span class="math-inline">$\overrightarrow{NM}$</span>.</p>
+        </div>
+
+        <!-- Crisp SVG Tiled Congruent Triangles Column -->
+        <svg viewBox="0 0 116 250" width="100%" aria-label="شبكة مثلثات متقايسة لتقديم الانسحاب والشعاع">
+          <!-- Outer vertical guides -->
+          <line x1="16" y1="22" x2="16" y2="240" stroke="#94A3B8" stroke-width="0.9"/>
+          <line x1="48" y1="10" x2="48" y2="240" stroke="#94A3B8" stroke-width="0.9"/>
+          <line x1="92" y1="10" x2="92" y2="240" stroke="#94A3B8" stroke-width="0.9"/>
+          <line x1="16" y1="240" x2="92" y2="240" stroke="#1B1B1A" stroke-width="0.9"/>
+          <line x1="48" y1="10" x2="92" y2="10" stroke="#1B1B1A" stroke-width="0.9"/>
+
+          <!-- Shaded translated triangles -->
+          <polygon points="16,44 48,58 48,104" fill="#A6DCE8" stroke="#1B1B1A" stroke-width="1.1"/>
+          <polygon points="16,88 48,104 48,148" fill="#A6DCE8" stroke="#1B1B1A" stroke-width="1.1"/>
+          <polygon points="48,104 92,126 92,170" fill="#BFE7F0" stroke="#1B1B1A" stroke-width="1.1"/>
+          <polygon points="16,134 48,148 48,194" fill="#A6DCE8" stroke="#1B1B1A" stroke-width="1.1"/>
+          <polygon points="16,180 48,194 48,240" fill="#A6DCE8" stroke="#1B1B1A" stroke-width="1.1"/>
+          <!-- Upper diagonal line F-G -->
+          <line x1="16" y1="44" x2="48" y2="10" stroke="#1B1B1A" stroke-width="0.9"/>
+          <!-- Segment KH -->
+          <line x1="70" y1="158" x2="70" y2="218" stroke="#C8543C" stroke-width="1.3"/>
+          <circle cx="70" cy="158" r="2" fill="#C8543C"/>
+          <circle cx="70" cy="218" r="2" fill="#C8543C"/>
+
+          <!-- Key dots -->
+          <g fill="#1B1B1A">
+            <circle cx="48" cy="10" r="2"/><circle cx="48" cy="34" r="2"/>
+            <circle cx="48" cy="58" r="2"/><circle cx="16" cy="44" r="2"/>
+            <circle cx="16" cy="88" r="2"/><circle cx="48" cy="104" r="2"/>
+            <circle cx="92" cy="126" r="2"/><circle cx="48" cy="134" r="2"/>
+            <circle cx="16" cy="134" r="2"/><circle cx="48" cy="148" r="2"/>
+            <circle cx="92" cy="170" r="2"/><circle cx="16" cy="180" r="2"/>
+            <circle cx="48" cy="194" r="2"/><circle cx="48" cy="240" r="2"/>
+          </g>
+          <g font-size="8.5" font-family="serif" fill="#1B1B1A">
+            <text x="52" y="13">F</text><text x="52" y="37">L</text>
+            <text x="52" y="61">E</text><text x="4" y="46">G</text>
+            <text x="4" y="90">A'</text><text x="52" y="102">D</text>
+            <text x="96" y="129">R</text><text x="52" y="136">C'</text>
+            <text x="5" y="136">A</text><text x="52" y="152">C</text>
+            <text x="96" y="173">P</text><text x="3" y="182">M</text>
+            <text x="52" y="198">B</text><text x="52" y="246">N</text>
+            <text x="73" y="160" fill="#C8543C">H</text>
+            <text x="73" y="222" fill="#C8543C">K</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="activity-block" style="margin-top: 2mm;">
+      <div class="activity-head">
+        <span class="activity-num">2</span>
+        <span class="activity-title">تساوي شعاعين</span>
+        <span class="activity-rule"></span>
+      </div>
+      <div class="activity-split" style="grid-template-columns: 1.35fr 0.65fr; align-items:center;">
+        <div>
+          <p><strong>أ)</strong> نعتبر المثلث الكيفي <span class="math-inline">$ABC$</span> المقابل.<br>
+          <span class="sub-q-label">1)</span> انقل الشكل ثم أنشئ النقطة <span class="math-inline">$D$</span> بحيث يكون الرباعي <span class="math-inline">$ABCD$</span> متوازي أضلاع.<br>
+          <span class="sub-q-label">2)</span> قارن بين الشعاعين <span class="math-inline">$\overrightarrow{AB}$</span> و <span class="math-inline">$\overrightarrow{DC}$</span> (المنحى، الاتجاه، الطول)، ثم استنتج العلاقة بينهما.<br>
+          • اذكر شعاعين آخرين متساويين في الشكل الناتج.</p>
+        </div>
+        <svg viewBox="0 0 130 82" width="100%" aria-label="مثلث كيفي ABC">
+          <polygon points="18,16 108,24 78,70" fill="none" stroke="#1B1B1A" stroke-width="1.3"/>
+          <g font-size="9.5" font-family="serif" fill="#1B1B1A">
+            <text x="8" y="16">A</text>
+            <text x="112" y="26">B</text>
+            <text x="77" y="80">C</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="page-num-tab pos-left">128</div>
+  </section>
+  <aside class="pdf-scan-panel">
+    <span class="pdf-scan-badge">PDF p. 130 · Book p. 128</span>
+    <img src="assets/scans/p128.jpg" alt="الصفحة 128 الأصلية">
+  </aside>
+</div>
+
+<!-- ==================== ص 129 — أنشطة (تتمّة 2، 3 و 4) ==================== -->
+<div class="page-spread" id="page-p129" data-page-label="ص 129 — أنشطة (2–4)">
+  <section class="textbook-page page-odd" aria-label="الصفحة 129 — أنشطة">
+    <div class="section-tab tab-left tab-act">أنشطة</div>
+
+    <div class="activity-block" style="margin-top: 3mm;">
+      <p><strong>ب)</strong> <span class="math-inline">$C, A, O, D, B$</span> خمس نقط من المستقيم <span class="math-inline">$(d)$</span> كما في الشكل:</p>
+      <div style="text-align:center; margin:1.5mm 0;">
+        <svg viewBox="0 0 280 34" width="250" aria-label="خمس نقط C A O D B على مستقيم d">
+          <line x1="12" y1="20" x2="268" y2="20" stroke="#1B1B1A" stroke-width="1.2"/>
+          <g stroke="#C8543C" stroke-width="1.1">
+            <!-- ticks showing CA = DB and AO = OD -->
+            <line x1="56" y1="16" x2="60" y2="24"/>
+            <line x1="208" y1="16" x2="212" y2="24"/>
+            <line x1="112" y1="16" x2="116" y2="24"/><line x1="116" y1="16" x2="120" y2="24"/>
+            <line x1="152" y1="16" x2="156" y2="24"/><line x1="156" y1="16" x2="160" y2="24"/>
+          </g>
+          <g fill="#1B1B1A">
+            <circle cx="32" cy="20" r="2.2"/><circle cx="94" cy="20" r="2.2"/>
+            <circle cx="136" cy="20" r="2.2"/><circle cx="178" cy="20" r="2.2"/>
+            <circle cx="240" cy="20" r="2.2"/>
+          </g>
+          <g font-size="9" font-family="serif" fill="#1B1B1A" text-anchor="middle">
+            <text x="14" y="13">(d)</text>
+            <text x="32" y="12">C</text><text x="94" y="12">A</text>
+            <text x="136" y="12">O</text><text x="178" y="12">D</text>
+            <text x="240" y="12">B</text>
+          </g>
+        </svg>
+      </div>
+      <p><span class="sub-q-label">1)</span> تحقّق أنّ للقطعتين <span class="math-inline">$[BC]$</span> و <span class="math-inline">$[AD]$</span> نفس المنتصف <span class="math-inline">$O$</span>، ثم استنتج العلاقة بين <span class="math-inline">$\overrightarrow{AB}$</span> و <span class="math-inline">$\overrightarrow{CD}$</span>.<br>
+      <span class="sub-q-label">2)</span> قارن بين الشعاعين <span class="math-inline">$\overrightarrow{AC}$</span> و <span class="math-inline">$\overrightarrow{DB}$</span>.</p>
+    </div>
+
+    <div class="activity-block" style="margin-top: 2mm;">
+      <div class="activity-head">
+        <span class="activity-num">3</span>
+        <span class="activity-title">مجموع شعاعين</span>
+        <span class="activity-rule"></span>
+      </div>
+      <div class="activity-split" style="grid-template-columns: 1.32fr 0.68fr; align-items:center;">
+        <div>
+          <p><span class="sub-q-label">1)</span> انقل الشكل المقابل على ورقة مرصوفة حيث <span class="math-inline">$ABC$</span> مثلث و <span class="math-inline">$M$</span> نقطة من المستوي.<br>
+          <span class="sub-q-label">2)</span> أنشئ <span class="math-inline">$M'$</span> صورة <span class="math-inline">$M$</span> بالانسحاب الذي شعاعه <span class="math-inline">$\overrightarrow{AB}$</span>.<br>
+          <span class="sub-q-label">3)</span> أنشئ <span class="math-inline">$M''$</span> صورة <span class="math-inline">$M'$</span> بالانسحاب الذي شعاعه <span class="math-inline">$\overrightarrow{BC}$</span>.<br>
+          <span class="sub-q-label">4)</span> ما طبيعة كل من الرباعيين <span class="math-inline">$AMM'B$</span> و <span class="math-inline">$BM'M''C$</span>؟<br>
+          <span class="sub-q-label">5)</span> برهن أنّ الرباعي <span class="math-inline">$ACM''M$</span> متوازي أضلاع، ثم عيّن صورة <span class="math-inline">$M$</span> بالانسحاب الذي شعاعه <span class="math-inline">$\overrightarrow{AC}$</span>.<br>
+          <span class="sub-q-label">6)</span> بتطبيق الانسحاب الذي شعاعه <span class="math-inline">$\overrightarrow{AB}$</span> متبوعاً بالانسحاب الذي شعاعه <span class="math-inline">$\overrightarrow{BC}$</span>، ما الانسحاب المحصّل؟</p>
+          <p style="background:#FCE9DE; border:1px solid #E39F7E; border-radius:2mm; padding:1.5mm 3mm; margin-bottom:1.5mm;">
+            نلخّص هذه النتيجة بالمساواة: <span class="math-inline">$\overrightarrow{AB} + \overrightarrow{BC} = \overrightarrow{AC}$</span> وتُسمّى <strong>علاقة شال</strong>.
+          </p>
+          <p><span class="sub-q-label">7)</span> أكمل: «مجموع الشعاعين <span class="math-inline">$\dots$</span> و <span class="math-inline">$\dots$</span> يساوي الشعاع <span class="math-inline">$\dots$</span>».</p>
+        </div>
+
+        <!-- Crisp Grid SVG for Activity 3 -->
+        <svg viewBox="0 0 144 132" width="100%" aria-label="مرصوفة عليها المثلث ABC والنقطة M">
+          <g stroke="#D9E2EC" stroke-width="0.7">
+            <path d="M12,12 H132 M12,24 H132 M12,36 H132 M12,48 H132 M12,60 H132 M12,72 H132 M12,84 H132 M12,96 H132 M12,108 H132 M12,120 H132"/>
+            <path d="M12,12 V120 M24,12 V120 M36,12 V120 M48,12 V120 M60,12 V120 M72,12 V120 M84,12 V120 M96,12 V120 M108,12 V120 M120,12 V120 M132,12 V120"/>
+          </g>
+          <rect x="12" y="12" width="120" height="108" fill="none" stroke="#94A3B8" stroke-width="0.9"/>
+          <polygon points="36,24 24,84 60,108" fill="none" stroke="#1B1B1A" stroke-width="1.3"/>
+          <circle cx="96" cy="36" r="2.2" fill="#C8543C"/>
+          <g font-size="9" font-family="serif" fill="#1B1B1A">
+            <text x="33" y="20">A</text><text x="15" y="88">B</text>
+            <text x="58" y="118">C</text><text x="100" y="34" fill="#C8543C">M</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="activity-block" style="margin-top: 2mm;">
+      <div class="activity-head">
+        <span class="activity-num">4</span>
+        <span class="activity-title">إنشاء ممثّل لمجموع شعاعين</span>
+        <span class="activity-rule"></span>
+      </div>
+      <div class="activity-split" style="grid-template-columns: 1.38fr 0.62fr; align-items:center;">
+        <div>
+          <p><span class="math-inline">$A, B, C$</span> ثلاث نقط ليست على استقامة واحدة.<br>
+          <span class="sub-q-label">1)</span> أنشئ ممثّلاً للشعاع <span class="math-inline">$\overrightarrow{AB} + \overrightarrow{BC}$</span>.<br>
+          <span class="sub-q-label">2)</span> أنشئ النقطة <span class="math-inline">$D$</span> بحيث يكون الرباعي <span class="math-inline">$ABCD$</span> متوازي أضلاع.<br>
+          <span class="sub-q-label">3)</span> أنشئ ممثّلاً للشعاع <span class="math-inline">$\overrightarrow{AB} + \overrightarrow{AD}$</span>.<br>
+          <span class="sub-q-label">4)</span> عيّن ممثّلاً لكلّ من <span class="math-inline">$\overrightarrow{AB} + \overrightarrow{BA}$</span> و <span class="math-inline">$\overrightarrow{BA} + \overrightarrow{AB}$</span>.<br>
+          • كلّ من <span class="math-inline">$\overrightarrow{AA}$</span> و <span class="math-inline">$\overrightarrow{BB}$</span> هو <strong>الشعاع المعدوم</strong> ونرمز له بـ <span class="math-inline">$\overrightarrow{0}$</span>.<br>
+          <span class="sub-q-label">5)</span> قارن بين <span class="math-inline">$\overrightarrow{AB}$</span> و <span class="math-inline">$\overrightarrow{BA}$</span>. نقول إنّهما <strong>متعاكسان</strong> ونكتب <span class="math-inline">$\overrightarrow{BA} = -\overrightarrow{AB}$</span>.</p>
+        </div>
+        <svg viewBox="0 0 120 82" width="100%" aria-label="ثلاث نقط A و B و C ليست على استقامة واحدة">
+          <circle cx="18" cy="64" r="2.3" fill="#C8543C"/>
+          <circle cx="52" cy="24" r="2.3" fill="#C8543C"/>
+          <circle cx="102" cy="28" r="2.3" fill="#C8543C"/>
+          <g font-size="9.5" font-family="serif" fill="#1B1B1A">
+            <text x="10" y="67">A</text>
+            <text x="49" y="18">B</text>
+            <text x="100" y="21">C</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="chapter-ribbon">
+      <span class="chapter-ribbon-text">11 - الأشعة والانسحاب</span>
+      <span class="chapter-ribbon-num">129</span>
+    </div>
+  </section>
+  <aside class="pdf-scan-panel">
+    <span class="pdf-scan-badge">PDF p. 131 · Book p. 129</span>
+    <img src="assets/scans/p129.jpg" alt="الصفحة 129 الأصلية">
+  </aside>
+</div>
+
+<!-- ==================== ص 130 — معارف (1 و 2) ==================== -->
+<div class="page-spread" id="page-p130" data-page-label="ص 130 — معارف (1–2)">
+  <section class="textbook-page" aria-label="الصفحة 130 — معارف">
+    <div class="section-tab tab-right tab-know">معارف</div>
+
+    <div class="know-topic" style="margin-top: 3mm;">
+      <div class="know-head">
+        <span class="know-num">1</span>
+        <span class="know-title">الانسحاب ومفهوم الشعاع</span>
+        <span class="know-rule"></span>
+      </div>
+
+      <p style="margin:0 0 1.5mm;"><strong>1) المنحى والاتجاه:</strong></p>
+      <div class="know-grid" style="grid-template-columns:1.35fr 0.65fr; align-items:center;">
+        <div class="know-box">
+          <p style="margin:0;">• عندما يكون مستقيمان <span class="math-inline">$(d)$</span> و <span class="math-inline">$(d')$</span> متوازيين، نقول إنّ لهما <strong>نفس المنحى</strong>.<br>
+          • النقطتان المتمايزتان <span class="math-inline">$A$</span> و <span class="math-inline">$B$</span> تعيّنان على المستقيم <span class="math-inline">$(AB)$</span> <strong>اتجاهين متعاكسين</strong>: من <span class="math-inline">$A$</span> نحو <span class="math-inline">$B$</span> ومن <span class="math-inline">$B$</span> نحو <span class="math-inline">$A$</span>.</p>
+        </div>
+        <div style="text-align:center;">
+          <svg viewBox="0 0 140 74" width="134" aria-label="مستقيمان متوازيان لهما نفس المنحى واتجاهان على AB">
+            <defs>
+              <marker id="arr-p130a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#C8543C"/>
+              </marker>
+            </defs>
+            <line x1="14" y1="20" x2="112" y2="6" stroke="#C8543C" stroke-width="1.2"/>
+            <line x1="24" y1="32" x2="122" y2="18" stroke="#C8543C" stroke-width="1.2"/>
+            <text x="6" y="25" font-size="8" font-family="serif">(d)</text>
+            <text x="16" y="38" font-size="8" font-family="serif">(d')</text>
+            <!-- Direction A->B and B->A -->
+            <line x1="12" y1="50" x2="66" y2="50" stroke="#1B1B1A" stroke-width="1"/>
+            <line x1="20" y1="56" x2="58" y2="56" stroke="#C8543C" stroke-width="1.2" marker-end="url(#arr-p130a)"/>
+            <text x="20" y="47" font-size="7.5" font-family="serif">A</text><text x="56" y="47" font-size="7.5" font-family="serif">B</text>
+            <text x="16" y="68" font-size="7" font-family="sans-serif">من A نحو B</text>
+
+            <line x1="76" y1="50" x2="130" y2="50" stroke="#1B1B1A" stroke-width="1"/>
+            <line x1="122" y1="56" x2="84" y2="56" stroke="#C8543C" stroke-width="1.2" marker-end="url(#arr-p130a)"/>
+            <text x="84" y="47" font-size="7.5" font-family="serif">A</text><text x="120" y="47" font-size="7.5" font-family="serif">B</text>
+            <text x="80" y="68" font-size="7" font-family="sans-serif">من B نحو A</text>
+          </svg>
+        </div>
+      </div>
+
+      <p style="margin:2mm 0 1.5mm;"><strong>2) الانسحاب ومفهوم الشعاع:</strong></p>
+      <div class="know-grid" style="grid-template-columns:1.35fr 0.65fr; align-items:center;">
+        <div class="know-box">
+          <p style="margin:0;">الانسحاب الذي يحوّل <span class="math-inline">$A$</span> إلى <span class="math-inline">$B$</span> ويحوّل <span class="math-inline">$C$</span> إلى <span class="math-inline">$D$</span> و <span class="math-inline">$E$</span> إلى <span class="math-inline">$F$</span> يعرّف <strong>شعاعاً</strong> <span class="math-inline">$\vec{u}$</span> يتميّز بثلاث خصائص:<br>
+          • <strong>منحاه</strong> هو منحى المستقيم <span class="math-inline">$(AB)$</span>؛<br>
+          • <strong>اتجاهه</strong> هو من <span class="math-inline">$A$</span> نحو <span class="math-inline">$B$</span>؛<br>
+          • <strong>طويلته</strong> (طوله) هي طول القطعة <span class="math-inline">$[AB]$</span>.<br>
+          نرمز له بـ <span class="math-inline">$\overrightarrow{AB}$</span> (مبدؤه <span class="math-inline">$A$</span> ونهايته <span class="math-inline">$B$</span>)، وكلّ من <span class="math-inline">$\overrightarrow{AB}$</span> و <span class="math-inline">$\overrightarrow{CD}$</span> و <span class="math-inline">$\overrightarrow{EF}$</span> ممثّل للشعاع <span class="math-inline">$\vec{u}$</span>.</p>
+        </div>
+        <svg viewBox="0 0 130 96" width="100%" aria-label="ممثلات متعددة لنفس الشعاع u على مرصوفة">
+          <defs>
+            <marker id="arr-p130b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+              <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#1B1B1A"/>
+            </marker>
+          </defs>
+          <g stroke="#E2E8F0" stroke-width="0.7">
+            <path d="M10,12 H120 M10,28 H120 M10,44 H120 M10,60 H120 M10,76 H120 M10,92 H120"/>
+            <path d="M10,12 V92 M28,12 V92 M46,12 V92 M64,12 V92 M82,12 V92 M100,12 V92 M118,12 V92"/>
+          </g>
+          <g stroke="#1B1B1A" stroke-width="1.4" marker-end="url(#arr-p130b)">
+            <line x1="16" y1="60" x2="36" y2="20"/>
+            <line x1="34" y1="84" x2="54" y2="44"/>
+            <line x1="66" y1="68" x2="86" y2="28"/>
+            <line x1="94" y1="68" x2="114" y2="28"/>
+          </g>
+          <g font-size="8" font-family="serif" fill="#1B1B1A">
+            <text x="10" y="64">A</text><text x="36" y="18">B</text>
+            <text x="27" y="88">E</text><text x="55" y="42">F</text>
+            <text x="60" y="72">C</text><text x="86" y="25">D</text>
+            <text x="88" y="72">M</text><text x="113" y="25">N</text>
+            <text x="16" y="38" font-style="italic" fill="#C8543C">u⃗</text>
+            <text x="67" y="46" font-style="italic" fill="#C8543C">u⃗</text>
+          </g>
+        </svg>
+      </div>
+
+      <p style="margin:2mm 0 1.5mm;"><strong>3) تساوي شعاعين:</strong></p>
+      <div class="know-grid" style="grid-template-columns:1.35fr 0.65fr; align-items:center;">
+        <div class="know-box">
+          <div class="know-box-label">تعريف</div>
+          <p style="margin:0;">القول عن شعاعين <span class="math-inline">$\overrightarrow{AB}$</span> و <span class="math-inline">$\overrightarrow{CD}$</span> إنّهما <strong>متساويان</strong> (<span class="math-inline">$\overrightarrow{AB} = \overrightarrow{CD}$</span>) يعني أنّ لهما نفس المنحى، نفس الاتجاه، ونفس الطويلة (أي الانسحاب الذي يحوّل <span class="math-inline">$A$</span> إلى <span class="math-inline">$B$</span> يحوّل أيضاً <span class="math-inline">$C$</span> إلى <span class="math-inline">$D$</span>).</p>
+        </div>
+        <svg viewBox="0 0 130 76" width="100%" aria-label="شعاعان متساويان AB و CD">
+          <defs>
+            <marker id="arr-p130c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+              <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#1E6B7B"/>
+            </marker>
+          </defs>
+          <g stroke="#E2E8F0" stroke-width="0.7">
+            <path d="M10,12 H120 M10,28 H120 M10,44 H120 M10,60 H120"/>
+            <path d="M10,12 V72 M32,12 V72 M54,12 V72 M76,12 V72 M98,12 V72 M120,12 V72"/>
+          </g>
+          <line x1="18" y1="62" x2="58" y2="20" stroke="#1E6B7B" stroke-width="1.5" marker-end="url(#arr-p130c)"/>
+          <line x1="68" y1="66" x2="108" y2="24" stroke="#1E6B7B" stroke-width="1.5" marker-end="url(#arr-p130c)"/>
+          <g font-size="8.5" font-family="serif" fill="#1B1B1A">
+            <text x="10" y="66">A</text><text x="60" y="19">B</text>
+            <text x="60" y="70">C</text><text x="110" y="23">D</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="know-topic" style="margin-top: 2mm;">
+      <div class="know-head">
+        <span class="know-num">2</span>
+        <span class="know-title">الشعاعان المتساويان ومتوازي الأضلاع</span>
+        <span class="know-rule"></span>
+      </div>
+
+      <div class="know-grid" style="grid-template-columns:1.35fr 0.65fr; align-items:center;">
+        <div class="know-box">
+          <div class="know-box-label">خاصية</div>
+          <p style="margin:0;"><span class="math-inline">$A, B, C, D$</span> أربع نقط بحيث كل ثلاث منها ليست على استقامة واحدة:<br>
+          <span class="math-inline">$\overrightarrow{AB} = \overrightarrow{DC}$</span> تعني أنّ الرباعي <span class="math-inline">$ABCD$</span> <strong>متوازي أضلاع</strong>.<br>
+          <strong>ملاحظات:</strong> لكل أربع نقط <span class="math-inline">$A, B, C, D$</span>:<br>
+          • <span class="math-inline">$\overrightarrow{AB} = \overrightarrow{DC}$</span> يعني أنّ للقطعتين <span class="math-inline">$[AC]$</span> و <span class="math-inline">$[BD]$</span> نفس المنتصف.<br>
+          • إذا كان <span class="math-inline">$\overrightarrow{AB} = \overrightarrow{DC}$</span> فإنّ <span class="math-inline">$\overrightarrow{AD} = \overrightarrow{BC}$</span>.</p>
+        </div>
+        <svg viewBox="0 0 130 74" width="100%" aria-label="متوازي الأضلاع ABCD وتساوي الشعاعين AB و DC">
+          <defs>
+            <marker id="arr-p130d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+              <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#C8543C"/>
+            </marker>
+          </defs>
+          <polygon points="34,14 114,14 96,60 16,60" fill="#FCE9DE" fill-opacity="0.35" stroke="#1B1B1A" stroke-width="1.1"/>
+          <line x1="34" y1="14" x2="114" y2="14" stroke="#C8543C" stroke-width="1.6" marker-end="url(#arr-p130d)"/>
+          <line x1="16" y1="60" x2="96" y2="60" stroke="#C8543C" stroke-width="1.6" marker-end="url(#arr-p130d)"/>
+          <line x1="34" y1="14" x2="96" y2="60" stroke="#1B1B1A" stroke-width="0.9" stroke-dasharray="3 2"/>
+          <line x1="114" y1="14" x2="16" y2="60" stroke="#1B1B1A" stroke-width="0.9" stroke-dasharray="3 2"/>
+          <g font-size="8.5" font-family="serif" fill="#1B1B1A">
+            <text x="27" y="12">A</text><text x="116" y="13">B</text>
+            <text x="98" y="67">C</text><text x="8" y="67">D</text>
+          </g>
+        </svg>
+      </div>
+
+      <div style="display:flex; align-items:center; gap:3mm; margin-top:2mm; font-size:8.6pt;">
+        <strong style="color:#C8543C; white-space:nowrap;">حالة خاصة (نقط في استقامة واحدة):</strong>
+        <svg viewBox="0 0 240 24" width="210" aria-label="تساوي شعاعين على استقامة واحدة">
+          <defs>
+            <marker id="arr-p130e" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+              <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#C8543C"/>
+            </marker>
+          </defs>
+          <line x1="8" y1="16" x2="232" y2="16" stroke="#1B1B1A" stroke-width="0.9"/>
+          <line x1="18" y1="16" x2="92" y2="16" stroke="#C8543C" stroke-width="1.6" marker-end="url(#arr-p130e)"/>
+          <line x1="140" y1="16" x2="214" y2="16" stroke="#C8543C" stroke-width="1.6" marker-end="url(#arr-p130e)"/>
+          <g fill="#1B1B1A">
+            <circle cx="18" cy="16" r="2"/><circle cx="94" cy="16" r="2"/>
+            <circle cx="117" cy="16" r="2"/><circle cx="140" cy="16" r="2"/>
+            <circle cx="216" cy="16" r="2"/>
+          </g>
+          <g font-size="8.5" font-family="serif" fill="#1B1B1A" text-anchor="middle">
+            <text x="18" y="10">A</text><text x="94" y="10">B</text>
+            <text x="117" y="10">E</text><text x="140" y="10">D</text>
+            <text x="216" y="10">C</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="page-num-tab pos-left">130</div>
+  </section>
+  <aside class="pdf-scan-panel">
+    <span class="pdf-scan-badge">PDF p. 132 · Book p. 130</span>
+    <img src="assets/scans/p130.jpg" alt="الصفحة 130 الأصلية">
+  </aside>
+</div>
+
+<!-- ==================== ص 131 — طرائق (1) ==================== -->
+<div class="page-spread" id="page-p131" data-page-label="ص 131 — طرائق (1)">
+  <section class="textbook-page page-odd" aria-label="الصفحة 131 — طرائق">
+    <div class="section-tab tab-left tab-meth">طرائق</div>
+
+    <div class="method-topic" style="margin-top: 3.5mm;">
+      <div class="method-head">
+        <span class="method-title">• إنشاء صورة نقطة بانسحاب عُلم شعاعه</span>
+        <span class="method-line"></span>
+      </div>
+      <p><span class="method-tag">تمرين:</span> <span class="sub-q-label">1)</span> أنشئ مثلثاً <span class="math-inline">$ABC$</span> ثم النقطة <span class="math-inline">$D$</span> صورة <span class="math-inline">$C$</span> بالانسحاب الذي شعاعه <span class="math-inline">$\overrightarrow{AB}$</span>.<br>
+      <span class="sub-q-label">2)</span> أنشئ النقطة <span class="math-inline">$E$</span> بحيث يكون <span class="math-inline">$\overrightarrow{EB} = \overrightarrow{AC}$</span>.</p>
+
+      <div class="activity-split" style="grid-template-columns: 1.38fr 0.62fr; align-items:center;">
+        <div>
+          <p><span class="method-tag">حلّ:</span><br>
+          <span class="sub-q-label">1)</span> القول إنّ <span class="math-inline">$D$</span> صورة <span class="math-inline">$C$</span> بالانسحاب الذي شعاعه <span class="math-inline">$\overrightarrow{AB}$</span> يعني <span class="math-inline">$\overrightarrow{CD} = \overrightarrow{AB}$</span>، ومنه الرباعي <span class="math-inline">$ABDC$</span> متوازي أضلاع قطراه <span class="math-inline">$[AD]$</span> و <span class="math-inline">$[BC]$</span> يتقاطعان في منتصفهما <span class="math-inline">$I$</span>؛ أي <span class="math-inline">$D$</span> هي نظيرة <span class="math-inline">$A$</span> بالنسبة إلى <span class="math-inline">$I$</span> منتصف <span class="math-inline">$[BC]$</span>.<br>
+          <span class="sub-q-label">2)</span> من متوازي الأضلاع <span class="math-inline">$ABDC$</span> لدينا <span class="math-inline">$\overrightarrow{AC} = \overrightarrow{BD}$</span>، وبما أنّ <span class="math-inline">$\overrightarrow{EB} = \overrightarrow{AC}$</span> فإنّ <span class="math-inline">$\overrightarrow{EB} = \overrightarrow{BD}$</span>؛ أي <span class="math-inline">$B$</span> منتصف القطعة <span class="math-inline">$[ED]$</span>، ومنه <span class="math-inline">$E$</span> هي نظيرة <span class="math-inline">$D$</span> بالنسبة إلى <span class="math-inline">$B$</span>.</p>
+        </div>
+        <svg viewBox="0 0 132 104" width="100%" aria-label="إنشاء النقطتين D و E من المثلث ABC">
+          <!-- Parallelogram ABDC: A(48,14), B(52,58), C(86,38), D(90,82), I(69,48), E(14,34) -->
+          <polygon points="48,14 52,58 90,82 86,38" fill="#E8F3F5" fill-opacity="0.45" stroke="#1B1B1A" stroke-width="1.2"/>
+          <line x1="48" y1="14" x2="90" y2="82" stroke="#1E6B7B" stroke-width="0.9" stroke-dasharray="3 2"/>
+          <line x1="52" y1="58" x2="86" y2="38" stroke="#1E6B7B" stroke-width="0.9" stroke-dasharray="3 2"/>
+          <line x1="14" y1="34" x2="90" y2="82" stroke="#C8543C" stroke-width="1.1"/>
+          <circle cx="69" cy="48" r="1.8" fill="#1E6B7B"/>
+          <circle cx="14" cy="34" r="2" fill="#C8543C"/>
+          <g font-size="8.5" font-family="serif" fill="#1B1B1A">
+            <text x="45" y="10">A</text><text x="42" y="66">B</text>
+            <text x="89" y="38">C</text><text x="92" y="90">D</text>
+            <text x="72" y="45" fill="#1E6B7B">I</text>
+            <text x="6" y="34" fill="#C8543C">E</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="method-topic" style="margin-top: 2mm;">
+      <div class="method-head">
+        <span class="method-title">• إثبات تساوي شعاعين</span>
+        <span class="method-line"></span>
+      </div>
+      <p><span class="method-tag">تمرين:</span> <span class="math-inline">$OAB$</span> مثلث كيفي. نسمّي <span class="math-inline">$C$</span> نظيرة <span class="math-inline">$O$</span> بالنسبة إلى <span class="math-inline">$A$</span>، و <span class="math-inline">$D$</span> النقطة بحيث <span class="math-inline">$\overrightarrow{AD} = \overrightarrow{BA}$</span>. برهن أنّ <span class="math-inline">$\overrightarrow{OD} = \overrightarrow{BC}$</span>.</p>
+
+      <div class="activity-split" style="grid-template-columns: 1.32fr 0.68fr; align-items:center;">
+        <div>
+          <p><span class="method-tag">حلّ:</span><br>
+          بما أنّ <span class="math-inline">$C$</span> نظيرة <span class="math-inline">$O$</span> بالنسبة إلى <span class="math-inline">$A$</span>، فإنّ <span class="math-inline">$A$</span> منتصف <span class="math-inline">$[OC]$</span>.<br>
+          وبما أنّ <span class="math-inline">$\overrightarrow{BA} = \overrightarrow{AD}$</span>، فإنّ <span class="math-inline">$A$</span> منتصف <span class="math-inline">$[BD]$</span>.<br>
+          إذن في الرباعي <span class="math-inline">$OBCD$</span> القطران <span class="math-inline">$[OC]$</span> و <span class="math-inline">$[BD]$</span> لهما نفس المنتصف <span class="math-inline">$A$</span>، فهو متوازي أضلاع؛ ومنه <span class="math-inline">$\overrightarrow{OD} = \overrightarrow{BC}$</span>.</p>
+        </div>
+        <svg viewBox="0 0 142 84" width="100%" aria-label="برهان تساوي الشعاعين OD و BC عبر متوازي الأضلاع OBCD">
+          <polygon points="14,44 48,14 126,44 92,74" fill="#FCE9DE" fill-opacity="0.3" stroke="#1B1B1A" stroke-width="1.1"/>
+          <line x1="14" y1="44" x2="126" y2="44" stroke="#C8543C" stroke-width="1"/>
+          <line x1="48" y1="14" x2="92" y2="74" stroke="#1E6B7B" stroke-width="1"/>
+          <circle cx="70" cy="44" r="2" fill="#1B1B1A"/>
+          <g font-size="8.5" font-family="serif" fill="#1B1B1A">
+            <text x="5" y="47">O</text><text x="45" y="11">B</text>
+            <text x="129" y="47">C</text><text x="92" y="82">D</text>
+            <text x="68" y="55">A</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="method-rule-box">
+        <div class="method-rule-label">طريقة</div>
+        <div class="method-rule-body">
+          لإثبات تساوي شعاعين <span class="math-inline">$\overrightarrow{AB}$</span> و <span class="math-inline">$\overrightarrow{DC}$</span> نعتمد إمّا على إثبات أنّ <span class="math-inline">$ABCD$</span> متوازي أضلاع (بتقاطع قطريه في منتصفيهما)، وإمّا على التفسير بالانسحاب.
+        </div>
+      </div>
+
+      <div class="my-turn-bar">دوري الآن</div>
+      <div class="my-turn-body">
+        <p style="margin:0;">أنشئ مثلثاً <span class="math-inline">$FHG$</span>، ثم أنشئ النقطة <span class="math-inline">$E$</span> حيث <span class="math-inline">$\overrightarrow{FH} = \overrightarrow{HE}$</span> والنقطة <span class="math-inline">$K$</span> حيث <span class="math-inline">$\overrightarrow{KH} = \overrightarrow{HG}$</span>. أثبت أنّ المستقيمين <span class="math-inline">$(EG)$</span> و <span class="math-inline">$(FK)$</span> متوازيان.</p>
+      </div>
+    </div>
+
+    <div class="chapter-ribbon">
+      <span class="chapter-ribbon-text">11 - الأشعة والانسحاب</span>
+      <span class="chapter-ribbon-num">131</span>
+    </div>
+  </section>
+  <aside class="pdf-scan-panel">
+    <span class="pdf-scan-badge">PDF p. 133 · Book p. 131</span>
+    <img src="assets/scans/p131.jpg" alt="الصفحة 131 الأصلية">
+  </aside>
+</div>
+
+<!-- ==================== ص 132 — معارف (3 إلى 6) ==================== -->
+<div class="page-spread" id="page-p132" data-page-label="ص 132 — معارف (3–6)">
+  <section class="textbook-page" aria-label="الصفحة 132 — معارف">
+    <div class="section-tab tab-right tab-know">معارف</div>
+
+    <div class="know-topic" style="margin-top: 2.5mm;">
+      <div class="know-head">
+        <span class="know-num">3</span>
+        <span class="know-title">الشعاعان المتساويان ومفهوم منتصف قطعة</span>
+        <span class="know-rule"></span>
+      </div>
+      <div class="know-grid" style="grid-template-columns:1.35fr 0.65fr; align-items:center;">
+        <div class="know-box">
+          <div class="know-box-label">خاصية</div>
+          <p style="margin:0;"><span class="math-inline">$A, B, I$</span> ثلاث نقط من المستوي:<br>
+          • إذا كانت <span class="math-inline">$I$</span> منتصف <span class="math-inline">$[AB]$</span> فإنّ <span class="math-inline">$\overrightarrow{AI} = \overrightarrow{IB}$</span>.<br>
+          • وعكسياً، إذا كان <span class="math-inline">$\overrightarrow{AI} = \overrightarrow{IB}$</span> فإنّ <span class="math-inline">$I$</span> منتصف <span class="math-inline">$[AB]$</span>.</p>
+        </div>
+        <svg viewBox="0 0 140 34" width="100%" aria-label="منتصف قطعة I يحقق AI = IB">
+          <defs>
+            <marker id="arr-p132a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+              <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#C8543C"/>
+            </marker>
+          </defs>
+          <line x1="16" y1="20" x2="68" y2="20" stroke="#C8543C" stroke-width="1.5" marker-end="url(#arr-p132a)"/>
+          <line x1="70" y1="20" x2="122" y2="20" stroke="#C8543C" stroke-width="1.5" marker-end="url(#arr-p132a)"/>
+          <line x1="40" y1="16" x2="40" y2="24" stroke="#1B1B1A" stroke-width="1"/><line x1="44" y1="16" x2="44" y2="24" stroke="#1B1B1A" stroke-width="1"/>
+          <line x1="94" y1="16" x2="94" y2="24" stroke="#1B1B1A" stroke-width="1"/><line x1="98" y1="16" x2="98" y2="24" stroke="#1B1B1A" stroke-width="1"/>
+          <g font-size="8.5" font-family="serif" fill="#1B1B1A" text-anchor="middle">
+            <text x="16" y="12">A</text><text x="70" y="12">I</text><text x="124" y="12">B</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="know-topic" style="margin-top: 2mm;">
+      <div class="know-head">
+        <span class="know-num">4</span>
+        <span class="know-title">مجموع شعاعين (علاقة شال)</span>
+        <span class="know-rule"></span>
+      </div>
+      <div class="know-grid" style="grid-template-columns:1.35fr 0.65fr; align-items:center;">
+        <div class="know-box">
+          <p style="margin:0;"><strong>1) تركيب انسحابين متتابعين:</strong> إذا كانت <span class="math-inline">$M'$</span> صورة <span class="math-inline">$M$</span> بالانسحاب الذي شعاعه <span class="math-inline">$\overrightarrow{AB}$</span>، و <span class="math-inline">$M''$</span> صورة <span class="math-inline">$M'$</span> بالانسحاب الذي شعاعه <span class="math-inline">$\overrightarrow{BC}$</span>، فإنّ <span class="math-inline">$M''$</span> هي صورة <span class="math-inline">$M$</span> بالانسحاب الذي شعاعه <span class="math-inline">$\overrightarrow{AC}$</span>.<br>
+          <strong>2) علاقة شال:</strong> من أجل كل ثلاث نقط <span class="math-inline">$A, B, C$</span>:<br>
+          <span class="math-inline">$\overrightarrow{AB} + \overrightarrow{BC} = \overrightarrow{AC}$</span> &nbsp; (نهاية الأول هي مبدأ الثاني).<br>
+          <strong>حالة خاصة:</strong> <span class="math-inline">$\overrightarrow{AA} = \overrightarrow{BB} = \overrightarrow{0}$</span> (الشعاع المعدوم).</p>
+        </div>
+        <svg viewBox="0 0 132 82" width="100%" aria-label="مثلث علاقة شال AB + BC = AC">
+          <defs>
+            <marker id="arr-p132b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+              <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#1E6B7B"/>
+            </marker>
+            <marker id="arr-p132c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+              <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#C8543C"/>
+            </marker>
+          </defs>
+          <line x1="16" y1="64" x2="64" y2="16" stroke="#1E6B7B" stroke-width="1.6" marker-end="url(#arr-p132b)"/>
+          <line x1="66" y1="14" x2="114" y2="62" stroke="#1E6B7B" stroke-width="1.6" marker-end="url(#arr-p132b)"/>
+          <line x1="16" y1="64" x2="112" y2="64" stroke="#C8543C" stroke-width="1.8" marker-end="url(#arr-p132c)"/>
+          <g font-size="8.5" font-family="serif" fill="#1B1B1A">
+            <text x="6" y="68">A</text><text x="62" y="10">B</text><text x="118" y="68">C</text>
+            <text x="26" y="34" fill="#1E6B7B">AB⃗</text>
+            <text x="92" y="34" fill="#1E6B7B">BC⃗</text>
+            <text x="58" y="76" fill="#C8543C">AC⃗</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="know-topic" style="margin-top: 2mm;">
+      <div class="know-head">
+        <span class="know-num">5</span>
+        <span class="know-title">الشعاعان المتعاكسان</span>
+        <span class="know-rule"></span>
+      </div>
+      <div class="know-grid" style="grid-template-columns:1.35fr 0.65fr; align-items:center;">
+        <div class="know-box">
+          <p style="margin:0;">من أجل كل نقطتين <span class="math-inline">$A$</span> و <span class="math-inline">$B$</span> لدينا <span class="math-inline">$\overrightarrow{AB} + \overrightarrow{BA} = \overrightarrow{0}$</span>.<br>
+          نقول إنّ <span class="math-inline">$\overrightarrow{AB}$</span> و <span class="math-inline">$\overrightarrow{BA}$</span> <strong>متعاكسان</strong> ونكتب <span class="math-inline">$\overrightarrow{BA} = -\overrightarrow{AB}$</span>.<br>
+          للشعاعين المتعاكسين نفس الطويلة ونفس المنحى واتجاهان متعاكسان.</p>
+        </div>
+        <svg viewBox="0 0 132 54" width="100%" aria-label="شعاعان متعاكسان u و v=-u">
+          <defs>
+            <marker id="arr-p132d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+              <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#1B1B1A"/>
+            </marker>
+          </defs>
+          <g stroke="#E2E8F0" stroke-width="0.7">
+            <path d="M12,10 H120 M12,24 H120 M12,38 H120 M12,50 H120"/>
+            <path d="M12,10 V50 M30,10 V50 M48,10 V50 M66,10 V50 M84,10 V50 M102,10 V50 M120,10 V50"/>
+          </g>
+          <line x1="24" y1="18" x2="102" y2="18" stroke="#1B1B1A" stroke-width="1.5" marker-end="url(#arr-p132d)"/>
+          <line x1="102" y1="36" x2="24" y2="36" stroke="#C8543C" stroke-width="1.5" marker-end="url(#arr-p132d)"/>
+          <text x="60" y="14" font-size="8.5" font-family="serif" font-style="italic">u⃗</text>
+          <text x="50" y="48" font-size="8.5" font-family="serif" font-style="italic" fill="#C8543C">v⃗ = -u⃗</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="know-topic" style="margin-top: 2mm;">
+      <div class="know-head">
+        <span class="know-num">6</span>
+        <span class="know-title">قاعدة متوازي الأضلاع</span>
+        <span class="know-rule"></span>
+      </div>
+      <div class="know-grid" style="grid-template-columns:1.35fr 0.65fr; align-items:center;">
+        <div class="know-box">
+          <div class="know-box-label">خاصية</div>
+          <p style="margin:0;"><span class="math-inline">$A, B, C$</span> ثلاث نقط ليست على استقامة واحدة:<br>
+          <span class="math-inline">$\overrightarrow{AB} + \overrightarrow{AC} = \overrightarrow{AD}$</span> يعني أنّ الرباعي <span class="math-inline">$ABDC$</span> <strong>متوازي أضلاع</strong>.<br>
+          <strong>ملاحظة:</strong> <span class="math-inline">$D$</span> هي نظيرة <span class="math-inline">$A$</span> بالنسبة إلى <span class="math-inline">$I$</span> منتصف القطر <span class="math-inline">$[BC]$</span>.</p>
+        </div>
+        <svg viewBox="0 0 132 70" width="100%" aria-label="قاعدة متوازي الأضلاع AB + AC = AD">
+          <defs>
+            <marker id="arr-p132e" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+              <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#1B1B1A"/>
+            </marker>
+            <marker id="arr-p132f" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+              <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#C8543C"/>
+            </marker>
+          </defs>
+          <polygon points="14,54 88,54 114,16 40,16" fill="#FCE9DE" fill-opacity="0.35" stroke="#94A3B8" stroke-width="0.9" stroke-dasharray="3 2"/>
+          <line x1="14" y1="54" x2="86" y2="54" stroke="#1B1B1A" stroke-width="1.5" marker-end="url(#arr-p132e)"/>
+          <line x1="14" y1="54" x2="39" y2="18" stroke="#1B1B1A" stroke-width="1.5" marker-end="url(#arr-p132e)"/>
+          <line x1="14" y1="54" x2="112" y2="17" stroke="#C8543C" stroke-width="1.8" marker-end="url(#arr-p132f)"/>
+          <g font-size="8.5" font-family="serif" fill="#1B1B1A">
+            <text x="5" y="58">A</text><text x="90" y="61">B</text>
+            <text x="34" y="12">C</text><text x="116" y="16">D</text>
+            <text x="48" y="34" fill="#C8543C" font-size="7.5">AB⃗ + AC⃗</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="page-num-tab pos-left">132</div>
+  </section>
+  <aside class="pdf-scan-panel">
+    <span class="pdf-scan-badge">PDF p. 134 · Book p. 132</span>
+    <img src="assets/scans/p132.jpg" alt="الصفحة 132 الأصلية">
+  </aside>
+</div>

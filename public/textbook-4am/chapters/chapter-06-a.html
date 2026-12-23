@@ -1,0 +1,715 @@
+<!-- =========================================================================
+     الباب 6: الدالة الخطية والتناسبية — الصفحات 65 إلى 70 (طبعة QED التربوية المطابقة للمنهاج)
+     ========================================================================= -->
+
+<!-- ==================== ص 65 — تقديم الباب 6 ==================== -->
+<div class="page-spread" id="page-p65" data-page-label="ص 65 — تقديم الباب 6">
+  <section class="textbook-page opener-page" aria-label="الصفحة 65 — تقديم الباب السادس">
+    <header class="opener-header">
+      <div class="opener-num-box" style="background:#D96B52;">6</div>
+      <h2 class="opener-title-bar" style="color:#C8543C;">الدّالة الخطّية والتّناسبية</h2>
+    </header>
+
+    <div class="opener-top-grid">
+      <div class="objectives-box">
+        <div class="objectives-head">سأتعلّم في هذا الباب</div>
+        <ul class="objectives-list">
+          <li>معرفة الترميز <span class="math-inline">$x \mapsto ax$</span> وتعيين صورة عدد بدالة خطية.</li>
+          <li>تعيين عدد عُلمت صورته بدالة خطية.</li>
+          <li>تعيين دالة خطية انطلاقا من عدد غير معدوم وصورته.</li>
+          <li>تمثيل دالة خطية بيانيا في معلم.</li>
+          <li>قراءة التمثيل البياني لدالة خطية وحساب معاملها انطلاقا من تمثيلها البياني.</li>
+          <li>تمثيل وقراءة وترجمة وضعية يتدخل فيها مقدار معطى بدلالة مقدار آخر.</li>
+          <li>حلّ مشكلات تتدخل فيها النسبة المئوية أو المقادير المركّبة.</li>
+        </ul>
+      </div>
+
+      <article class="history-card">
+        <div>
+          <strong>السرعة والزمن — تناسبية في السلامة المرورية:</strong>
+          عندما تسير مركبة بسرعة ثابتة قدرها <span class="math-inline">$120\,\text{km/h}$</span> بدلا من <span class="math-inline">$90\,\text{km/h}$</span> على مسافة <span class="math-inline">$90\,\text{km}$</span>، فإن الربح في الزمن لا يتجاوز <span class="math-inline">$15\,\text{min}$</span> فقط، بينما تتضاعف مسافة التوقف وخطر الحوادث بشكل حاد. وتُظهر تقارير السلامة المرورية في الجزائر أن الإفراط في السرعة وعدم احترام مسافة الأمان يمثّلان السبب الرئيس لأغلب الحوادث.
+        </div>
+        <figure class="history-portrait" style="margin:0;">
+          <svg viewBox="0 0 110 110" width="96" height="96" aria-label="مؤشر السرعة والسلامة المرورية" style="display:block; margin:0 auto 1.5mm;">
+            <circle cx="55" cy="55" r="50" fill="#F4F8FA" stroke="#C8543C" stroke-width="5"/>
+            <circle cx="55" cy="55" r="41" fill="#FFFFFF" stroke="#D96B52" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <path d="M 24 72 A 36 36 0 1 1 86 72" fill="none" stroke="#2D6A7B" stroke-width="4" stroke-linecap="round"/>
+            <path d="M 74 30 A 36 36 0 0 1 86 72" fill="none" stroke="#C8543C" stroke-width="4.5" stroke-linecap="round"/>
+            <line x1="55" y1="58" x2="77" y2="39" stroke="#C8543C" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="55" cy="58" r="5" fill="#1B1B1A"/>
+            <text x="55" y="84" text-anchor="middle" font-size="11" font-family="sans-serif" font-weight="800" fill="#1B1B1A">km/h</text>
+          </svg>
+          <figcaption class="history-caption">المسافة والسرعة والزمن</figcaption>
+        </figure>
+      </article>
+    </div>
+
+    <div class="challenge-box">
+      <div>
+        <div class="challenge-label">تحدّ</div>
+        <p style="margin:0;">
+          يمثّل البيان المقابل المسافات التي قطعتها مركبتان <span class="math-inline">$A$</span> و <span class="math-inline">$B$</span> انطلقتا معا خلال مدة <span class="math-inline">$3\,\text{h}$</span>. احسب السرعة المتوسطة لكل مركبة خلال كامل الرحلة، ثم قارن بين طبيعة حركة كل منهما. اشرح إجابتك.
+        </p>
+      </div>
+      <div style="text-align:center; background:#FFFFFF; border-radius:3mm; padding:1.5mm;">
+        <svg viewBox="0 0 190 128" width="176" aria-label="التمثيل البياني لمسافة مركبتين A و B بدلالة الزمن">
+          <g stroke="#E3E8EC" stroke-width="0.7">
+            <line x1="30" y1="20" x2="174" y2="20"/>
+            <line x1="30" y1="42" x2="174" y2="42"/>
+            <line x1="30" y1="64" x2="174" y2="64"/>
+            <line x1="30" y1="86" x2="174" y2="86"/>
+            <line x1="74" y1="16" x2="74" y2="108"/>
+            <line x1="118" y1="16" x2="118" y2="108"/>
+            <line x1="162" y1="16" x2="162" y2="108"/>
+          </g>
+          <line x1="30" y1="108" x2="178" y2="108" stroke="#1B1B1A" stroke-width="1.2"/>
+          <line x1="30" y1="108" x2="30" y2="12" stroke="#1B1B1A" stroke-width="1.2"/>
+          <polygon points="178,108 173,105.5 173,110.5" fill="#1B1B1A"/>
+          <polygon points="30,12 27.5,17 32.5,17" fill="#1B1B1A"/>
+          <!-- Vehicle A: uniform 80 km/h: (0,0) -> (3, 240) -->
+          <line x1="30" y1="108" x2="162" y2="20" stroke="#26648E" stroke-width="1.8"/>
+          <!-- Vehicle B: piecewise (0,0)->(1,100)->(2,140)->(3,240) -->
+          <polyline points="30,108 74,71.3 118,56.7 162,20" fill="none" stroke="#C8543C" stroke-width="1.8" stroke-dasharray="4 2"/>
+          <g fill="#26648E">
+            <circle cx="74" cy="78.7" r="2.2"/><circle cx="118" cy="49.3" r="2.2"/><circle cx="162" cy="20" r="2.4"/>
+          </g>
+          <g fill="#C8543C">
+            <circle cx="74" cy="71.3" r="2.2"/><circle cx="118" cy="56.7" r="2.2"/>
+          </g>
+          <g font-size="7.5" font-family="sans-serif" fill="#1B1B1A">
+            <text x="24" y="117">0</text>
+            <text x="72" y="117">1</text>
+            <text x="116" y="117">2</text>
+            <text x="160" y="117">3</text>
+            <text x="168" y="125" font-weight="700">المدة (h)</text>
+            <text x="26" y="89" text-anchor="end">60</text>
+            <text x="26" y="67" text-anchor="end">120</text>
+            <text x="26" y="45" text-anchor="end">180</text>
+            <text x="26" y="23" text-anchor="end">240</text>
+            <text x="34" y="13" font-weight="700">المسافة (km)</text>
+            <text x="48" y="34" fill="#26648E" font-weight="700">— المركبة A</text>
+            <text x="48" y="45" fill="#C8543C" font-weight="700">-- المركبة B</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="ready-box">
+      <div class="ready-head">
+        <span class="ready-title">أستعدّ</span>
+        <span class="ready-subtitle">أصحيح أم خاطئ؟ برّر إجابتك.</span>
+      </div>
+      <ol class="ready-list">
+        <li><span class="sub-q-label">1)</span> إذا كان <span class="math-inline">$x = 4$</span> فإن <span class="math-inline">$-2x - 1 = -9$</span>.</li>
+        <li><span class="sub-q-label">2)</span> إذا كان <span class="math-inline">$x - 6 = -18$</span> فإن <span class="math-inline">$x = -24$</span>.</li>
+        <li><span class="sub-q-label">3)</span> إذا كان <span class="math-inline">$-4x = 28$</span> فإن <span class="math-inline">$x = -7$</span>.</li>
+        <li><span class="sub-q-label">4)</span> العدد الناقص في جدول التناسبية <span class="math-inline">$(-3 \text{ يقابله } 12 \text{ ؛ } 5 \text{ يقابله } \dots)$</span> هو <span class="math-inline">$-20$</span>.</li>
+        <li><span class="sub-q-label">5)</span> في متوسطة <span class="math-inline">$240$</span> تلميذا يمثّلون <span class="math-inline">$60\%$</span> من العدد الإجمالي؛ إذن عدد تلاميذ المتوسطة هو <span class="math-inline">$400$</span>.</li>
+        <li><span class="sub-q-label">6)</span> أخذ <span class="math-inline">$4\%$</span> من <span class="math-inline">$250\,\text{DA}$</span> معناه أخذ <span class="math-inline">$10\,\text{DA}$</span>.</li>
+        <li><span class="sub-q-label">7)</span> سعر جهاز هو <span class="math-inline">$10\,000\,\text{DA}$</span>؛ بعد زيادة بنسبة <span class="math-inline">$12\%$</span> يصبح سعره <span class="math-inline">$11\,200\,\text{DA}$</span>.</li>
+        <li><span class="sub-q-label">8)</span> تخفيض بنسبة <span class="math-inline">$20\%$</span> على سلعة سعرها <span class="math-inline">$4\,500\,\text{DA}$</span> يقدّر بـ <span class="math-inline">$950\,\text{DA}$</span>.</li>
+        <li><span class="sub-q-label">9)</span> قطع درّاج مسافة <span class="math-inline">$36\,\text{km}$</span> في مدة <span class="math-inline">$1\,\text{h}\,30\,\text{min}$</span>؛ إذن سرعته المتوسطة تساوي <span class="math-inline">$24\,\text{km/h}$</span>.</li>
+      </ol>
+    </div>
+
+        <div class="qed-layer-strip">
+      <span>طبقة QED البيداغوجية — المهارات المرتبطة بالباب 6:</span>
+      <div class="qed-layer-links">
+        <a class="qed-chip" href="/#diagnostic/4AM" data-qed-action="diagnostic" data-track="4AM" data-skill-id="4AM-011" data-unit="5">مهارة 4AM-011 (الدالة الخطية والتناسبية والنسبة المئوية)</a>
+        <a class="qed-chip" href="/#studio" data-qed-action="decortiqueur" data-track="4AM" data-skill-id="4AM-011">التفكيك الذري لـ 4AM</a>
+        <a class="qed-chip" href="/#studio" data-qed-action="skill-map" data-track="4AM" data-skill-id="4AM-011">خريطة المهارات والمسار</a>
+      </div>
+    </div>
+
+    <div class="page-num-tab pos-left">65</div>
+  </section>
+  <aside class="pdf-scan-panel">
+    <span class="pdf-scan-badge">PDF p. 67 · Book p. 65</span>
+    <div class="pdf-scan-missing" data-missing-scan="p65.jpg"><strong>النسخة الممسوحة الأصلية غير مرفوعة بعد</strong><p>المقارنة بالأصل الممسوح متاحة حالياً للصفحات <strong>75 – 174</strong>، بينما هذه الصفحة الرقمية كاملة ومحقّقة بالكامل.</p></div>
+  </aside>
+</div>
+
+<!-- ==================== ص 66 — أنشطة (1 إلى 3) ==================== -->
+<div class="page-spread" id="page-p66" data-page-label="ص 66 — أنشطة (1–3)">
+  <section class="textbook-page" aria-label="الصفحة 66 — أنشطة">
+    <div class="section-tab tab-right tab-act">أنشطة</div>
+
+    <div class="activity-block" style="margin-top: 3mm;">
+      <div class="activity-head">
+        <span class="activity-num">1</span>
+        <span class="activity-title">تعيين دالة خطّية</span>
+        <span class="activity-rule"></span>
+      </div>
+      <div class="activity-split" style="grid-template-columns: 1.05fr 0.95fr; align-items:center;">
+        <div>
+          <p>• قرّرت مكتبة تخفيض أسعار كتبها بنسبة <span class="math-inline">$5\%$</span> بمناسبة معرض الكتاب المدرسي.</p>
+          <p><span class="sub-q-label">1)</span> انقل الجدول المقابل وأتممه، ثم بيّن أنه جدول تناسبية وعيّن معامل التناسبية.</p>
+        </div>
+        <table class="act-table" aria-label="جدول السعر قبل وبعد التخفيض">
+          <tbody>
+            <tr><th>السعر قبل التخفيض (<span class="math-inline">$\text{DA}$</span>)</th><td>$100$</td><td>$200$</td><td>$300$</td><td>$400$</td></tr>
+            <tr><th>السعر بعد التخفيض (<span class="math-inline">$\text{DA}$</span>)</th><td>$\dots$</td><td>$\dots$</td><td>$\dots$</td><td>$\dots$</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><span class="sub-q-label">2)</span> نرمز بـ <span class="math-inline">$x$</span> للسعر قبل التخفيض وبـ <span class="math-inline">$f(x)$</span> للسعر بعد التخفيض.<br>
+      • احسب <span class="math-inline">$f(160)$</span>، ثم عيّن العدد <span class="math-inline">$x$</span> في كل من الحالتين: <span class="math-inline">$f(x) = 95$</span> و <span class="math-inline">$f(x) = 28{,}5$</span>.<br>
+      نقول إننا عرّفنا دالة ترفق بكل عدد <span class="math-inline">$x$</span> العدد <span class="math-inline">$f(x)$</span> ونرمز لها بـ <span class="math-inline">$f : x \mapsto f(x)$</span>.</p>
+      <p><span class="sub-q-label">3)</span> تحقّق أن عبارة <span class="math-inline">$f(x)$</span> بدلالة <span class="math-inline">$x$</span> تُكتب على الشكل <span class="math-inline">$f(x) = ax$</span> حيث <span class="math-inline">$a$</span> عدد ثابت يطلب تعيينه.</p>
+      <p style="background:#FCE9DE; border:1px solid #E39F7E; border-radius:2mm; padding:1.4mm 3.5mm; font-weight:700;">
+        نسمّي دالة <span class="math-inline">$f$</span> من الشكل <span class="math-inline">$f(x) = ax$</span> (حيث <span class="math-inline">$a$</span> عدد معلوم) دالة خطّية معاملها <span class="math-inline">$a$</span>.
+      </p>
+    </div>
+
+    <div class="activity-block">
+      <div class="activity-head">
+        <span class="activity-num">2</span>
+        <span class="activity-title">تمييز دوال خطّية</span>
+        <span class="activity-rule"></span>
+      </div>
+      <p><span class="sub-q-label">1)</span> أرفق كل جدول من الجداول الآتية بالعبارة الموافقة له من بين:
+      أ) <span class="math-inline">$x \mapsto x^2$</span> &nbsp;؛&nbsp; ب) <span class="math-inline">$x \mapsto -2x$</span> &nbsp;؛&nbsp; جـ) <span class="math-inline">$x \mapsto 3x - 2$</span>.</p>
+      <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:3mm; margin:2mm 0;">
+        <div>
+          <div style="text-align:center; font-weight:800; color:var(--act-accent); font-size:9pt; margin-bottom:1mm;">الجدول (1)</div>
+          <table class="act-table">
+            <tbody>
+              <tr><td>$-1$</td><td>$1$</td><td>$2$</td><td>$4$</td></tr>
+              <tr><td>$-5$</td><td>$1$</td><td>$4$</td><td>$10$</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div>
+          <div style="text-align:center; font-weight:800; color:var(--act-accent); font-size:9pt; margin-bottom:1mm;">الجدول (2)</div>
+          <table class="act-table">
+            <tbody>
+              <tr><td>$-2$</td><td>$0{,}5$</td><td>$2$</td><td>$3{,}5$</td></tr>
+              <tr><td>$4$</td><td>$-1$</td><td>$-4$</td><td>$-7$</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div>
+          <div style="text-align:center; font-weight:800; color:var(--act-accent); font-size:9pt; margin-bottom:1mm;">الجدول (3)</div>
+          <table class="act-table">
+            <tbody>
+              <tr><td>$-3$</td><td>$0$</td><td>$2$</td><td>$3$</td></tr>
+              <tr><td>$9$</td><td>$0$</td><td>$4$</td><td>$9$</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <p><span class="sub-q-label">2)</span> تحقّق أن الجداول التي تمثّل وضعيات تناسبية فقط تكون مرتبطة بدوال خطّية.</p>
+      <p><span class="sub-q-label">3)</span> استنتج الدالة الخطّية الوحيدة من بين الدوال الثلاث المقترحة.</p>
+    </div>
+
+    <div class="activity-block">
+      <div class="activity-head">
+        <span class="activity-num">3</span>
+        <span class="activity-title">تمثيل دالة خطّية بيانيا</span>
+        <span class="activity-rule"></span>
+      </div>
+      <p>نعتبر الدالة الخطّية <span class="math-inline">$f : x \mapsto 1{,}5x$</span> في مستو مزوّد بمعلم متعامد ومتجانس مبدؤه <span class="math-inline">$O$</span>.</p>
+      <div class="activity-split" style="grid-template-columns: 1.35fr 0.65fr; align-items:center;">
+        <div>
+          <p><span class="sub-q-label">1)</span> أ) انقل ثم أكمل الجدول المقابل.<br>
+          ب) علّم النقطتين <span class="math-inline">$A(2\,;\,f(2))$</span> و <span class="math-inline">$B(4\,;\,f(4))$</span>. ماذا تقول عن استقامية النقط <span class="math-inline">$O$</span> و <span class="math-inline">$A$</span> و <span class="math-inline">$B$</span>؟ برّر جوابك.</p>
+        </div>
+        <table class="act-table" aria-label="جدول قيم الدالة الخطية">
+          <tbody>
+            <tr><th>$x$</th><td>$0$</td><td>$2$</td><td>$4$</td></tr>
+            <tr><th>$f(x)$</th><td>$\dots$</td><td>$\dots$</td><td>$\dots$</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><span class="sub-q-label">2)</span> أ) عيّن على المستقيم <span class="math-inline">$(OA)$</span> النقطة <span class="math-inline">$C$</span> ذات الفاصلة <span class="math-inline">$-2$</span>، ثم اقرأ بيانيا ترتيبها وقارنه بـ <span class="math-inline">$f(-2)$</span>.<br>
+      ب) لتكن <span class="math-inline">$M(x\,;\,y)$</span> نقطة من المستقيم <span class="math-inline">$(OA)$</span>؛ عبّر عن <span class="math-inline">$y$</span> بدلالة <span class="math-inline">$x$</span>.<br>
+      <strong>خلاصة:</strong> التمثيل البياني للدالة الخطّية <span class="math-inline">$f : x \mapsto 1{,}5x$</span> هو المستقيم <span class="math-inline">$(OA)$</span>.</p>
+    </div>
+
+    <div class="page-num-tab pos-left">66</div>
+  </section>
+  <aside class="pdf-scan-panel">
+    <span class="pdf-scan-badge">PDF p. 68 · Book p. 66</span>
+    <div class="pdf-scan-missing" data-missing-scan="p66.jpg"><strong>النسخة الممسوحة الأصلية غير مرفوعة بعد</strong><p>المقارنة بالأصل الممسوح متاحة حالياً للصفحات <strong>75 – 174</strong>، بينما هذه الصفحة الرقمية كاملة ومحقّقة بالكامل.</p></div>
+  </aside>
+</div>
+
+<!-- ==================== ص 67 — أنشطة (4 إلى 6) ==================== -->
+<div class="page-spread" id="page-p67" data-page-label="ص 67 — أنشطة (4–6)">
+  <section class="textbook-page page-odd" aria-label="الصفحة 67 — أنشطة">
+    <div class="section-tab tab-left tab-act">أنشطة</div>
+
+    <div class="activity-block" style="margin-top: 3mm;">
+      <div class="activity-head">
+        <span class="activity-num">4</span>
+        <span class="activity-title">تمثيل وضعيات يُعطى فيها مقدار بدلالة مقدار آخر وقراءتها</span>
+        <span class="activity-rule"></span>
+      </div>
+      <p>من بين التمثيلات البيانية الثلاثة الآتية، ما هو التمثيل الذي يعبّر عن وضعية تناسبية؟ عيّن عندئذ معامل التناسبية <span class="math-inline">$a$</span>، وأعطِ تفسيرا هندسيا للعدد <span class="math-inline">$a$</span>.</p>
+      <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:2.5mm; margin-top:1.5mm;">
+        <!-- Graph 1: Proportional (Oranges mass vs Price) -->
+        <div style="border:1px solid #D9B7AB; background:#FFFFFF; padding:1.5mm;">
+          <svg viewBox="0 0 140 120" width="100%" aria-label="تمثيل السعر بدلالة كتلة البرتقال">
+            <g stroke="#E9ECEF" stroke-width="0.7">
+              <line x1="28" y1="22" x2="128" y2="22"/><line x1="28" y1="42" x2="128" y2="42"/>
+              <line x1="28" y1="62" x2="128" y2="62"/><line x1="28" y1="82" x2="128" y2="82"/>
+              <line x1="53" y1="16" x2="53" y2="102"/><line x1="78" y1="16" x2="78" y2="102"/>
+              <line x1="103" y1="16" x2="103" y2="102"/><line x1="128" y1="16" x2="128" y2="102"/>
+            </g>
+            <line x1="28" y1="102" x2="132" y2="102" stroke="#1B1B1A" stroke-width="1.1"/>
+            <line x1="28" y1="102" x2="28" y2="12" stroke="#1B1B1A" stroke-width="1.1"/>
+            <line x1="28" y1="102" x2="128" y2="22" stroke="#C8543C" stroke-width="1.4" stroke-dasharray="3 2"/>
+            <g fill="#C8543C">
+              <circle cx="53" cy="82" r="2.3"/><circle cx="78" cy="62" r="2.3"/>
+              <circle cx="103" cy="42" r="2.3"/><circle cx="128" cy="22" r="2.3"/>
+            </g>
+            <g font-size="7.2" font-family="sans-serif" fill="#1B1B1A">
+              <text x="32" y="12" font-weight="700">السعر (DA)</text>
+              <text x="24" y="84" text-anchor="end">120</text>
+              <text x="24" y="105" text-anchor="end">0</text>
+              <text x="51" y="111">1</text>
+              <text x="72" y="118" font-weight="700">الكتلة (kg)</text>
+            </g>
+          </svg>
+        </div>
+        <!-- Graph 2: Non-proportional affine (Rectangle perimeter vs width) -->
+        <div style="border:1px solid #D9B7AB; background:#FFFFFF; padding:1.5mm;">
+          <svg viewBox="0 0 140 120" width="100%" aria-label="تمثيل محيط مستطيل بدلالة عرضه">
+            <g stroke="#E9ECEF" stroke-width="0.7">
+              <line x1="28" y1="22" x2="128" y2="22"/><line x1="28" y1="42" x2="128" y2="42"/>
+              <line x1="28" y1="62" x2="128" y2="62"/><line x1="28" y1="82" x2="128" y2="82"/>
+              <line x1="53" y1="16" x2="53" y2="102"/><line x1="78" y1="16" x2="78" y2="102"/>
+              <line x1="103" y1="16" x2="103" y2="102"/><line x1="128" y1="16" x2="128" y2="102"/>
+            </g>
+            <line x1="28" y1="102" x2="132" y2="102" stroke="#1B1B1A" stroke-width="1.1"/>
+            <line x1="28" y1="102" x2="28" y2="12" stroke="#1B1B1A" stroke-width="1.1"/>
+            <line x1="28" y1="62" x2="128" y2="22" stroke="#26648E" stroke-width="1.5" stroke-dasharray="3 2"/>
+            <g fill="#26648E">
+              <circle cx="53" cy="52" r="2.3"/><circle cx="78" cy="42" r="2.3"/>
+              <circle cx="103" cy="32" r="2.3"/><circle cx="128" cy="22" r="2.3"/>
+            </g>
+            <g font-size="7.2" font-family="sans-serif" fill="#1B1B1A">
+              <text x="32" y="12" font-weight="700">المحيط (m)</text>
+              <text x="24" y="65" text-anchor="end">8</text>
+              <text x="24" y="105" text-anchor="end">0</text>
+              <text x="51" y="111">1</text>
+              <text x="68" y="118" font-weight="700">العرض (m)</text>
+            </g>
+          </svg>
+        </div>
+        <!-- Graph 3: Non-proportional quadratic (Square area vs side) -->
+        <div style="border:1px solid #D9B7AB; background:#FFFFFF; padding:1.5mm;">
+          <svg viewBox="0 0 140 120" width="100%" aria-label="تمثيل مساحة مربع بدلالة طول ضلعه">
+            <g stroke="#E9ECEF" stroke-width="0.7">
+              <line x1="28" y1="22" x2="128" y2="22"/><line x1="28" y1="42" x2="128" y2="42"/>
+              <line x1="28" y1="62" x2="128" y2="62"/><line x1="28" y1="82" x2="128" y2="82"/>
+              <line x1="53" y1="16" x2="53" y2="102"/><line x1="78" y1="16" x2="78" y2="102"/>
+              <line x1="103" y1="16" x2="103" y2="102"/><line x1="128" y1="16" x2="128" y2="102"/>
+            </g>
+            <line x1="28" y1="102" x2="132" y2="102" stroke="#1B1B1A" stroke-width="1.1"/>
+            <line x1="28" y1="102" x2="28" y2="12" stroke="#1B1B1A" stroke-width="1.1"/>
+            <path d="M 28 102 Q 78 96 120 22" fill="none" stroke="#2D7D5F" stroke-width="1.6" stroke-dasharray="3 2"/>
+            <g fill="#2D7D5F">
+              <circle cx="53" cy="97" r="2.2"/><circle cx="78" cy="82" r="2.2"/><circle cx="103" cy="57" r="2.2"/>
+            </g>
+            <g font-size="7.2" font-family="sans-serif" fill="#1B1B1A">
+              <text x="32" y="12" font-weight="700">المساحة (m²)</text>
+              <text x="24" y="85" text-anchor="end">4</text>
+              <text x="24" y="105" text-anchor="end">0</text>
+              <text x="76" y="111">2</text>
+              <text x="64" y="118" font-weight="700">طول الضلع (m)</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="activity-block">
+      <div class="activity-head">
+        <span class="activity-num">5</span>
+        <span class="activity-title">استعمال النسبة المئوية</span>
+        <span class="activity-rule"></span>
+      </div>
+      <p>• إليك توزيع تلاميذ متوسطة حسب المستوى ونسبة المنخرطين في النادي العلمي:</p>
+      <table class="act-table" style="margin-bottom:2mm;" aria-label="جدول توزيع التلاميذ والنسب المئوية">
+        <thead>
+          <tr><th>المستوى</th><th>السنة الأولى</th><th>السنة الثانية</th><th>السنة الثالثة</th><th>السنة الرابعة</th></tr>
+        </thead>
+        <tbody>
+          <tr><th>عدد التلاميذ</th><td>$120$</td><td>$100$</td><td>$100$</td><td>$80$</td></tr>
+          <tr><th>نسبة المنخرطين</th><td>$40\%$</td><td>$50\%$</td><td>$60\%$</td><td>$75\%$</td></tr>
+        </tbody>
+      </table>
+      <p>احسب النسبة المئوية الإجمالية للمنخرطين في النادي العلمي بهذه المتوسطة.</p>
+      <p>• تستهلك سيارة <span class="math-inline">$7{,}5\,\text{L}$</span> من الوقود لكل <span class="math-inline">$100\,\text{km}$</span>. بعد صيانة المحرّك، انخفض استهلاكها إلى <span class="math-inline">$6{,}6\,\text{L}$</span> لكل <span class="math-inline">$100\,\text{km}$</span>. عبّر عن هذا الانخفاض بنسبة مئوية.</p>
+      <p>• رفع تاجر سعر منتوج بنسبة <span class="math-inline">$8\%$</span>.<br>
+      أ) إذا كان سعر المنتوج قبل الزيادة هو <span class="math-inline">$1\,500\,\text{DA}$</span>، فما سعره بعد الزيادة؟<br>
+      ب) عبّر عن السعر الجديد <span class="math-inline">$y$</span> بدلالة السعر القديم <span class="math-inline">$x$</span>.</p>
+    </div>
+
+    <div class="activity-block">
+      <div class="activity-head">
+        <span class="activity-num">6</span>
+        <span class="activity-title">المقادير المركّبة</span>
+        <span class="activity-rule"></span>
+      </div>
+      <div class="activity-split" style="grid-template-columns: 1.45fr 0.55fr; align-items:center;">
+        <div>
+          <p>• تسير سيارة بسرعة متوسطة قدرها <span class="math-inline">$20\,\text{m/s}$</span> على طريق حُدّدت السرعة القصوى فيه بـ <span class="math-inline">$80\,\text{km/h}$</span>. هل ارتكب السائق مخالفة؟</p>
+          <p>• تضخّ محطة تحلية مياه <span class="math-inline">$5\,400\,000\,\text{L}$</span> في الساعة. عبّر عن تدفّق المحطة بوحدة <span class="math-inline">$\text{m}^3/\text{s}$</span>.</p>
+          <p>• تزن قطعة حديد حجمها <span class="math-inline">$5\,\text{cm}^3$</span> كتلة قدرها <span class="math-inline">$39\,\text{g}$</span>، وتزن قطعة ألمنيوم حجمها <span class="math-inline">$8\,\text{cm}^3$</span> كتلة قدرها <span class="math-inline">$21{,}6\,\text{g}$</span>، أما <span class="math-inline">$4\,\text{cm}^3$</span> من النحاس فتزن <span class="math-inline">$35{,}6\,\text{g}$</span>. ما هو المعدن الأثقل؟</p>
+        </div>
+        <div style="text-align:center;">
+          <svg viewBox="0 0 110 118" width="96" aria-label="إشارة تحديد السرعة 80 كلم في الساعة">
+            <rect x="52" y="84" width="6" height="30" fill="#6D7A82"/>
+            <circle cx="55" cy="46" r="38" fill="#FFFFFF" stroke="#C83228" stroke-width="9"/>
+            <text x="55" y="57" text-anchor="middle" font-size="30" font-family="sans-serif" font-weight="900" fill="#1B1B1A">80</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="chapter-ribbon">
+      <span class="chapter-ribbon-text">6 - الدالة الخطية والتناسبية</span>
+      <span class="chapter-ribbon-num">67</span>
+    </div>
+  </section>
+  <aside class="pdf-scan-panel">
+    <span class="pdf-scan-badge">PDF p. 69 · Book p. 67</span>
+    <div class="pdf-scan-missing" data-missing-scan="p67.jpg"><strong>النسخة الممسوحة الأصلية غير مرفوعة بعد</strong><p>المقارنة بالأصل الممسوح متاحة حالياً للصفحات <strong>75 – 174</strong>، بينما هذه الصفحة الرقمية كاملة ومحقّقة بالكامل.</p></div>
+  </aside>
+</div>
+
+<!-- ==================== ص 68 — معارف (1 إلى 3) ==================== -->
+<div class="page-spread" id="page-p68" data-page-label="ص 68 — معارف (1–3)">
+  <section class="textbook-page" aria-label="الصفحة 68 — معارف">
+    <div class="section-tab tab-right tab-know">معارف</div>
+
+    <div class="know-topic" style="margin-top: 3mm;">
+      <div class="know-head">
+        <span class="know-num">1</span>
+        <span class="know-title">الدّالة الخطّية</span>
+        <span class="know-rule"></span>
+      </div>
+      <div class="know-box">
+        <div class="know-box-label">تعريف</div>
+        <p style="margin:0;"><span class="math-inline">$a$</span> عدد حقيقي معطى.<br>
+        عندما نرفق بكل عدد <span class="math-inline">$x$</span> الجداء <span class="math-inline">$ax$</span>، نقول إننا عرّفنا <strong>دالة خطّية</strong> <span class="math-inline">$f$</span> معاملها <span class="math-inline">$a$</span>.<br>
+        • العدد <span class="math-inline">$ax$</span> يسمّى <strong>صورة</strong> <span class="math-inline">$x$</span> بالدالة <span class="math-inline">$f$</span>، ونرمز لها بالرمز <span class="math-inline">$f(x)$</span> ونكتب <span class="math-inline">$f(x) = ax$</span>.<br>
+        • نرمز لهذه الدالة بالكتابة <span class="math-inline">$f : x \mapsto ax$</span>.</p>
+      </div>
+      <div class="example-col">
+        <div class="example-label">مثال</div>
+        <p style="margin:0;">• الدالة <span class="math-inline">$f : x \mapsto 45x$</span> هي دالة خطّية معاملها <span class="math-inline">$a = 45$</span>.<br>
+        • كلّ من <span class="math-inline">$g : x \mapsto 5x + 2$</span> و <span class="math-inline">$h : x \mapsto x^2$</span> ليستا دالتين خطّيتين.</p>
+      </div>
+    </div>
+
+    <div class="know-topic">
+      <div class="know-head">
+        <span class="know-num">2</span>
+        <span class="know-title">الدّالة الخطّية والتّناسبية</span>
+        <span class="know-rule"></span>
+      </div>
+      <div class="know-box">
+        <div class="know-box-label">تعريف وخاصية</div>
+        <p style="margin:0;">• جدول قيم دالة خطّية هو جدول فيه أعداد السطر الثاني هي صور أعداد السطر الأول بهذه الدالة.<br>
+        • <strong>جدول قيم دالة خطّية هو جدول تناسبية</strong>، ومعامل الدالة الخطّية هو معامل التناسبية لهذا الجدول.</p>
+      </div>
+      <div class="example-col">
+        <div class="example-label">مثال</div>
+        <p style="margin:0 0 1.5mm;">لتكن الدالة الخطّية المعرّفة بالشكل <span class="math-inline">$f(x) = -2x$</span>. جدول القيم الآتي هو جدول تناسبية معامله <span class="math-inline">$-2$</span>:</p>
+        <div style="display:flex; align-items:center; gap:3mm;">
+          <table class="act-table" style="max-width:125mm;" aria-label="جدول قيم الدالة f(x) = -2x">
+            <tbody>
+              <tr><th>$x$</th><td>$-3$</td><td>$-1{,}5$</td><td>$0$</td><td>$1$</td><td>$2{,}5$</td></tr>
+              <tr><th>$f(x)$</th><td>$6$</td><td>$3$</td><td>$0$</td><td>$-2$</td><td>$-5$</td></tr>
+            </tbody>
+          </table>
+          <span class="side-callout" style="margin:0; font-size:8.5pt;">$\times (-2)$</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="know-topic">
+      <div class="know-head">
+        <span class="know-num">3</span>
+        <span class="know-title">التّمثيل البياني لدالة خطّية</span>
+        <span class="know-rule"></span>
+      </div>
+      <div class="know-box">
+        <div class="know-box-label">خاصية</div>
+        <p style="margin:0;">في معلم، التمثيل البياني لدالة خطّية معاملها <span class="math-inline">$a$</span> هو <strong>مستقيم يشمل المبدأ <span class="math-inline">$O$</span></strong>.<br>
+        نقول إن <span class="math-inline">$y = ax$</span> هي معادلة لهذا المستقيم، ويُسمّى العدد <span class="math-inline">$a$</span> <strong>معامل توجيه</strong> المستقيم.</p>
+      </div>
+      <div class="know-grid" style="grid-template-columns: 1.2fr 0.8fr; align-items:center;">
+        <div class="example-col" style="margin:0;">
+          <div class="example-label">مثال وملاحظة</div>
+          <p style="margin:0 0 1.5mm;">التمثيل البياني للدالة الخطّية <span class="math-inline">$f : x \mapsto -2x$</span> هو المستقيم <span class="math-inline">$(D)$</span> الذي يشمل المبدأ <span class="math-inline">$O$</span> والنقطة <span class="math-inline">$A(1\,;\,-2)$</span>.<br>
+          المستقيم <span class="math-inline">$(D')$</span> هو التمثيل البياني للدالة <span class="math-inline">$g : x \mapsto 2x$</span> ويشمل <span class="math-inline">$O$</span> و <span class="math-inline">$B(1\,;\,2)$</span>.</p>
+          <p style="margin:0;"><strong style="color:var(--know-label);">ملاحظة:</strong> يعيّن المعامل <span class="math-inline">$a$</span> اتجاه المستقيم <span class="math-inline">$(D)$</span>:<br>
+          • إذا كان <span class="math-inline">$a > 0$</span> فإن <span class="math-inline">$(D)$</span> يصعد من اليسار إلى اليمين.<br>
+          • إذا كان <span class="math-inline">$a < 0$</span> فإن <span class="math-inline">$(D)$</span> ينزل من اليسار إلى اليمين.</p>
+        </div>
+        <!-- Crisp SVG Cartesian graph: y = 2x and y = -2x -->
+        <div style="text-align:center;">
+          <svg viewBox="0 0 156 156" width="144" aria-label="التمثيل البياني للدالتين y=2x و y=-2x">
+            <g stroke="#E5EAEE" stroke-width="0.7">
+              <line x1="22" y1="22" x2="134" y2="22"/><line x1="22" y1="50" x2="134" y2="50"/>
+              <line x1="22" y1="106" x2="134" y2="106"/><line x1="22" y1="134" x2="134" y2="134"/>
+              <line x1="22" y1="22" x2="22" y2="134"/><line x1="50" y1="22" x2="50" y2="134"/>
+              <line x1="106" y1="22" x2="106" y2="134"/><line x1="134" y1="22" x2="134" y2="134"/>
+            </g>
+            <!-- Axes -->
+            <line x1="14" y1="78" x2="144" y2="78" stroke="#1B1B1A" stroke-width="1.2"/>
+            <line x1="78" y1="144" x2="78" y2="12" stroke="#1B1B1A" stroke-width="1.2"/>
+            <polygon points="144,78 139,75.5 139,80.5" fill="#1B1B1A"/>
+            <polygon points="78,12 75.5,17 80.5,17" fill="#1B1B1A"/>
+            <!-- Projection dashed lines for A(1,-2) and B(1,2) -->
+            <line x1="106" y1="22" x2="106" y2="134" stroke="#8C99A2" stroke-width="0.9" stroke-dasharray="3 2"/>
+            <line x1="78" y1="22" x2="106" y2="22" stroke="#8C99A2" stroke-width="0.9" stroke-dasharray="3 2"/>
+            <line x1="78" y1="134" x2="106" y2="134" stroke="#8C99A2" stroke-width="0.9" stroke-dasharray="3 2"/>
+            <!-- (D): y = -2x -->
+            <line x1="50" y1="22" x2="106" y2="134" stroke="#2D7D5F" stroke-width="1.8"/>
+            <!-- (D'): y = 2x -->
+            <line x1="50" y1="134" x2="106" y2="22" stroke="#C8543C" stroke-width="1.8"/>
+            <circle cx="78" cy="78" r="2.2" fill="#1B1B1A"/>
+            <circle cx="106" cy="134" r="2.6" fill="#2D7D5F"/>
+            <circle cx="106" cy="22" r="2.6" fill="#C8543C"/>
+            <g font-size="8.5" font-family="serif" fill="#1B1B1A">
+              <text x="69" y="88">O</text>
+              <text x="104" y="88">1</text>
+              <text x="45" y="88">-1</text>
+              <text x="69" y="53">1</text>
+              <text x="69" y="25">2</text>
+              <text x="65" y="109">-1</text>
+              <text x="65" y="137">-2</text>
+              <text x="111" y="137" fill="#2D7D5F" font-weight="700">A</text>
+              <text x="111" y="24" fill="#C8543C" font-weight="700">B</text>
+              <text x="36" y="34" fill="#2D7D5F" font-weight="700">(D)</text>
+              <text x="33" y="126" fill="#C8543C" font-weight="700">(D')</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-num-tab pos-left">68</div>
+  </section>
+  <aside class="pdf-scan-panel">
+    <span class="pdf-scan-badge">PDF p. 70 · Book p. 68</span>
+    <div class="pdf-scan-missing" data-missing-scan="p68.jpg"><strong>النسخة الممسوحة الأصلية غير مرفوعة بعد</strong><p>المقارنة بالأصل الممسوح متاحة حالياً للصفحات <strong>75 – 174</strong>، بينما هذه الصفحة الرقمية كاملة ومحقّقة بالكامل.</p></div>
+  </aside>
+</div>
+
+<!-- ==================== ص 69 — طرائق (1) ==================== -->
+<div class="page-spread" id="page-p69" data-page-label="ص 69 — طرائق (1)">
+  <section class="textbook-page page-odd" aria-label="الصفحة 69 — طرائق">
+    <div class="section-tab tab-left tab-meth">طرائق</div>
+
+    <div class="method-topic" style="margin-top: 3.5mm;">
+      <div class="method-head">
+        <span class="method-title">• تعيين دالة خطّية انطلاقا من عدد وصورته</span>
+        <span class="method-line"></span>
+      </div>
+      <p><span class="method-tag">تمرين:</span> عيّن الدالة الخطّية <span class="math-inline">$g$</span> إذا علمت أن <span class="math-inline">$g(-3) = 12$</span>.</p>
+      <p><span class="method-tag">حلّ:</span> الدالة <span class="math-inline">$g$</span> خطّية فهي من الشكل <span class="math-inline">$g(x) = ax$</span>. بما أن <span class="math-inline">$g(-3) = 12$</span> فإن <span class="math-inline">$-3a = 12$</span>، أي <span class="math-inline">$a = \dfrac{12}{-3} = -4$</span>، وبالتالي <span class="math-inline">$g(x) = -4x$</span>.</p>
+      <div class="method-rule-box">
+        <div class="method-rule-label">طريقة</div>
+        <div class="method-rule-body">
+          لتعيين دالة خطّية <span class="math-inline">$g$</span> علما أن <span class="math-inline">$g(m) = n$</span> (مع <span class="math-inline">$m \neq 0$</span>)، نحلّ المعادلة <span class="math-inline">$am = n$</span> ذات المجهول <span class="math-inline">$a$</span> فنجد <span class="math-inline">$a = \dfrac{n}{m}$</span>.
+        </div>
+      </div>
+    </div>
+
+    <div class="method-topic">
+      <div class="method-head">
+        <span class="method-title">• قراءة تمثيل بياني لدالة خطّية</span>
+        <span class="method-line"></span>
+      </div>
+      <div style="display:grid; grid-template-columns:1.1fr 0.9fr; gap:4mm; align-items:center;">
+        <div>
+          <p><span class="method-tag">تمرين:</span> المستقيم <span class="math-inline">$(D)$</span> يمثّل بيانيا دالة خطّية <span class="math-inline">$f$</span>.<br>
+          بقراءة بيانية عيّن: أ) صورة العدد <span class="math-inline">$4$</span>.<br>
+          ب) العدد الذي صورته <span class="math-inline">$3{,}5$</span>.</p>
+          <p><span class="method-tag">حلّ:</span><br>
+          أ) صورة <span class="math-inline">$4$</span> هي <span class="math-inline">$2$</span>؛ إذن <span class="math-inline">$f(4) = 2$</span>.<br>
+          ب) العدد الذي صورته <span class="math-inline">$3{,}5$</span> هو <span class="math-inline">$7$</span>؛ إذن <span class="math-inline">$f(7) = 3{,}5$</span>.</p>
+        </div>
+        <!-- Crisp SVG Cartesian Grid: y = 0.5x -->
+        <div style="text-align:center;">
+          <svg viewBox="0 0 185 112" width="174" aria-label="قراءة تمثيل بياني للدالة f(x) = 0.5x">
+            <g stroke="#E6B8B0" stroke-width="0.6">
+              <line x1="22" y1="16" x2="174" y2="16"/><line x1="22" y1="34" x2="174" y2="34"/>
+              <line x1="22" y1="52" x2="174" y2="52"/><line x1="22" y1="70" x2="174" y2="70"/>
+              <line x1="22" y1="88" x2="174" y2="88"/>
+              <line x1="40" y1="12" x2="40" y2="96"/><line x1="58" y1="12" x2="58" y2="96"/>
+              <line x1="76" y1="12" x2="76" y2="96"/><line x1="94" y1="12" x2="94" y2="96"/>
+              <line x1="112" y1="12" x2="112" y2="96"/><line x1="130" y1="12" x2="130" y2="96"/>
+              <line x1="148" y1="12" x2="148" y2="96"/><line x1="166" y1="12" x2="166" y2="96"/>
+            </g>
+            <!-- Axes (Origin at 22, 88; 1 unit = 18px) -->
+            <line x1="14" y1="88" x2="178" y2="88" stroke="#1B1B1A" stroke-width="1.2"/>
+            <line x1="22" y1="98" x2="22" y2="8" stroke="#1B1B1A" stroke-width="1.2"/>
+            <!-- Projections for (4, 2) and (7, 3.5) -->
+            <line x1="94" y1="88" x2="94" y2="52" stroke="#26648E" stroke-width="1" stroke-dasharray="3 2"/>
+            <line x1="22" y1="52" x2="94" y2="52" stroke="#26648E" stroke-width="1" stroke-dasharray="3 2"/>
+            <line x1="148" y1="88" x2="148" y2="25" stroke="#2D7D5F" stroke-width="1" stroke-dasharray="3 2"/>
+            <line x1="22" y1="25" x2="148" y2="25" stroke="#2D7D5F" stroke-width="1" stroke-dasharray="3 2"/>
+            <!-- Line (D): y = 0.5x -->
+            <line x1="14" y1="92" x2="174" y2="12" stroke="#C8543C" stroke-width="1.8"/>
+            <circle cx="94" cy="52" r="2.4" fill="#26648E"/>
+            <circle cx="148" cy="25" r="2.4" fill="#2D7D5F"/>
+            <g font-size="7.5" font-family="sans-serif" fill="#1B1B1A">
+              <text x="15" y="96">0</text><text x="38" y="97">1</text><text x="56" y="97">2</text>
+              <text x="74" y="97">3</text><text x="92" y="97" fill="#26648E" font-weight="700">4</text>
+              <text x="110" y="97">5</text><text x="128" y="97">6</text>
+              <text x="146" y="97" fill="#2D7D5F" font-weight="700">7</text>
+              <text x="13" y="73">1</text><text x="13" y="55" fill="#26648E" font-weight="700">2</text>
+              <text x="13" y="37">3</text><text x="13" y="19">4</text>
+              <text x="52" y="64" fill="#C8543C" font-weight="700">(D)</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <div class="method-rule-box">
+        <div class="method-rule-label">طريقة</div>
+        <div class="method-rule-body">
+          • لتعيين صورة عدد <span class="math-inline">$x$</span>، نقرأ ترتيب النقطة من المستقيم التي فاصلتها <span class="math-inline">$x$</span>.<br>
+          • لتعيين عدد صورته معلومة <span class="math-inline">$b$</span>، نقرأ فاصلة النقطة من المستقيم التي ترتيبها <span class="math-inline">$b$</span>.
+        </div>
+      </div>
+    </div>
+
+    <div class="method-topic">
+      <div class="method-head">
+        <span class="method-title">• تمثيل دالة خطّية بيانيا</span>
+        <span class="method-line"></span>
+      </div>
+      <div style="display:grid; grid-template-columns:1.15fr 0.85fr; gap:4mm; align-items:center;">
+        <div>
+          <p><span class="method-tag">تمرين:</span> في معلم مبدؤه <span class="math-inline">$O$</span>، ارسم المستقيم <span class="math-inline">$(d)$</span> الذي يمثّل الدالة الخطّية <span class="math-inline">$f(x) = 1{,}5x$</span>.</p>
+          <p><span class="method-tag">حلّ:</span> المستقيم <span class="math-inline">$(d)$</span> يشمل المبدأ <span class="math-inline">$O(0\,;\,0)$</span>. ومن أجل <span class="math-inline">$x = 2$</span> نجد <span class="math-inline">$f(2) = 1{,}5 \times 2 = 3$</span>، إذن <span class="math-inline">$(d)$</span> يشمل النقطة <span class="math-inline">$A(2\,;\,3)$</span>. نرسم المستقيم <span class="math-inline">$(OA)$</span>.</p>
+        </div>
+        <!-- Crisp SVG for y = 1.5x -->
+        <div style="text-align:center;">
+          <svg viewBox="0 0 136 108" width="128" aria-label="التمثيل البياني للدالة f(x) = 1.5x">
+            <g stroke="#E6B8B0" stroke-width="0.6">
+              <line x1="20" y1="16" x2="120" y2="16"/><line x1="20" y1="36" x2="120" y2="36"/>
+              <line x1="20" y1="56" x2="120" y2="56"/><line x1="20" y1="76" x2="120" y2="76"/>
+              <line x1="40" y1="12" x2="40" y2="96"/><line x1="60" y1="12" x2="60" y2="96"/>
+              <line x1="80" y1="12" x2="80" y2="96"/><line x1="100" y1="12" x2="100" y2="96"/>
+            </g>
+            <!-- Origin at (40, 76), 1 unit = 20px -->
+            <line x1="16" y1="76" x2="126" y2="76" stroke="#1B1B1A" stroke-width="1.2"/>
+            <line x1="40" y1="98" x2="40" y2="8" stroke="#1B1B1A" stroke-width="1.2"/>
+            <line x1="80" y1="76" x2="80" y2="16" stroke="#26648E" stroke-width="0.9" stroke-dasharray="3 2"/>
+            <line x1="40" y1="16" x2="80" y2="16" stroke="#26648E" stroke-width="0.9" stroke-dasharray="3 2"/>
+            <line x1="27" y1="95.5" x2="85" y2="8.5" stroke="#26648E" stroke-width="1.8"/>
+            <circle cx="40" cy="76" r="2.2" fill="#1B1B1A"/>
+            <circle cx="80" cy="16" r="2.5" fill="#C8543C"/>
+            <g font-size="8" font-family="sans-serif" fill="#1B1B1A">
+              <text x="31" y="85">0</text><text x="58" y="86">1</text><text x="78" y="86">2</text>
+              <text x="31" y="59">1</text><text x="31" y="39">2</text><text x="31" y="19">3</text>
+              <text x="85" y="19" fill="#C8543C" font-weight="700">A(2;3)</text>
+              <text x="90" y="34" fill="#26648E" font-weight="700">(d)</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <div class="method-rule-box">
+        <div class="method-rule-label">طريقة</div>
+        <div class="method-rule-body">
+          بما أن التمثيل البياني لدالة خطّية هو مستقيم يشمل المبدأ <span class="math-inline">$O$</span>، فلإنشائه يكفي تعيين إحداثيي نقطة واحدة أخرى منه.
+        </div>
+      </div>
+
+      <div class="my-turn-bar">دوري الآن</div>
+      <div class="my-turn-body">
+        <p style="margin:0;">جِد العبارة الجبرية للدالة الخطّية التي تمثيلها البياني <span class="math-inline">$(D)$</span> يشمل النقطة <span class="math-inline">$A\left(-\dfrac{3}{4}\,;\,\dfrac{9}{8}\right)$</span>، ثم مثّلها بيانيا. هل النقطة <span class="math-inline">$B(\sqrt{8}\,;\,-\sqrt{18})$</span> تنتمي إلى <span class="math-inline">$(D)$</span>؟ برّر إجابتك.</p>
+      </div>
+    </div>
+
+    <div class="chapter-ribbon">
+      <span class="chapter-ribbon-text">6 - الدالة الخطية والتناسبية</span>
+      <span class="chapter-ribbon-num">69</span>
+    </div>
+  </section>
+  <aside class="pdf-scan-panel">
+    <span class="pdf-scan-badge">PDF p. 71 · Book p. 69</span>
+    <div class="pdf-scan-missing" data-missing-scan="p69.jpg"><strong>النسخة الممسوحة الأصلية غير مرفوعة بعد</strong><p>المقارنة بالأصل الممسوح متاحة حالياً للصفحات <strong>75 – 174</strong>، بينما هذه الصفحة الرقمية كاملة ومحقّقة بالكامل.</p></div>
+  </aside>
+</div>
+
+<!-- ==================== ص 70 — معارف (4: تطبيقات التناسبية) ==================== -->
+<div class="page-spread" id="page-p70" data-page-label="ص 70 — معارف (4)">
+  <section class="textbook-page" aria-label="الصفحة 70 — معارف">
+    <div class="section-tab tab-right tab-know">معارف</div>
+
+    <div class="know-topic" style="margin-top: 3mm;">
+      <div class="know-head">
+        <span class="know-num">4</span>
+        <span class="know-title">تطبيقات التّناسبية</span>
+        <span class="know-rule"></span>
+      </div>
+
+      <div class="know-box-label" style="font-size:10.5pt; margin-bottom:1.5mm;">الدوال الخطّية والنسب المئوية</div>
+      <table class="act-table" style="margin-bottom:2.5mm;" aria-label="جدول الدوال الخطية والنسب المئوية">
+        <thead>
+          <tr>
+            <th style="width:22%;">العملية</th>
+            <th>أخذ <span class="math-inline">$p\%$</span> من <span class="math-inline">$x$</span><br><small>يعني ضرب <span class="math-inline">$x$</span> في <span class="math-inline">$\dfrac{p}{100}$</span></small></th>
+            <th>زيادة <span class="math-inline">$x$</span> بـ <span class="math-inline">$p\%$</span><br><small>يعني ضرب <span class="math-inline">$x$</span> في <span class="math-inline">$1 + \dfrac{p}{100}$</span></small></th>
+            <th>تخفيض <span class="math-inline">$x$</span> بـ <span class="math-inline">$p\%$</span><br><small>يعني ضرب <span class="math-inline">$x$</span> في <span class="math-inline">$1 - \dfrac{p}{100}$</span></small></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th>الدالة الخطّية المرفقة</th>
+            <td><span class="math-inline">$x \mapsto \dfrac{p}{100}x$</span></td>
+            <td><span class="math-inline">$x \mapsto \left(1 + \dfrac{p}{100}\right)x$</span></td>
+            <td><span class="math-inline">$x \mapsto \left(1 - \dfrac{p}{100}\right)x$</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="example-col">
+        <div class="example-label">أمثلة</div>
+        <p style="margin:0;">• أخذ <span class="math-inline">$12\%$</span> من <span class="math-inline">$x$</span> يعني ضرب <span class="math-inline">$x$</span> في <span class="math-inline">$0{,}12$</span>، والدالة الخطّية المرفقة هي <span class="math-inline">$x \mapsto 0{,}12x$</span>.<br>
+        • زيادة <span class="math-inline">$x$</span> بـ <span class="math-inline">$12\%$</span> يعني ضرب <span class="math-inline">$x$</span> في <span class="math-inline">$1{,}12$</span>، والدالة الخطّية المرفقة هي <span class="math-inline">$x \mapsto 1{,}12x$</span>.<br>
+        • تخفيض <span class="math-inline">$x$</span> بـ <span class="math-inline">$12\%$</span> يعني ضرب <span class="math-inline">$x$</span> في <span class="math-inline">$0{,}88$</span>، والدالة الخطّية المرفقة هي <span class="math-inline">$x \mapsto 0{,}88x$</span>.</p>
+      </div>
+    </div>
+
+    <div class="know-topic">
+      <div class="know-box">
+        <div class="know-box-label">المقادير المركّبة — مقدار الجداء</div>
+        <p style="margin:0;">عندما نحسب جداء مقدارين نحصل على <strong>مقدار جداء</strong> وحدته هي جداء وحدتَي المقدارين.</p>
+      </div>
+      <div class="example-col">
+        <div class="example-label">أمثلة</div>
+        <p style="margin:0 0 1.5mm;"><strong>• مساحة مستطيل:</strong> مستطيل طوله <span class="math-inline">$9\,\text{cm}$</span> وعرضه <span class="math-inline">$4\,\text{cm}$</span> مساحته هي <span class="math-inline">$(9 \times 4)\,\text{cm}^2 = 36\,\text{cm}^2$</span>. العلاقة <span class="math-inline">$\mathcal{A} = L \times \ell$</span> تعرّف مقدار جداء.</p>
+        <p style="margin:0;"><strong>• الطاقة الكهربائية:</strong> يستهلك جهاز استطاعته <span class="math-inline">$P = 1{,}5\,\text{kW}$</span> خلال مدة <span class="math-inline">$t = 4\,\text{h}$</span> طاقة قدرها <span class="math-inline">$E = 1{,}5 \times 4 = 6\,\text{kWh}$</span>. العلاقة <span class="math-inline">$E = P \times t$</span> تعرّف مقدار جداء.</p>
+      </div>
+    </div>
+
+    <div class="know-topic">
+      <div class="know-box alt">
+        <div class="know-box-label">مقدار حاصل القسمة</div>
+        <p style="margin:0;">عندما نحسب حاصل قسمة مقدارين نحصل على <strong>مقدار حاصل قسمة</strong> وحدته هي حاصل قسمة وحدتيهما.</p>
+      </div>
+      <div class="example-col">
+        <div class="example-label">أمثلة</div>
+        <p style="margin:0 0 1.5mm;"><strong>• السرعة المتوسطة:</strong> هي حاصل قسمة المسافة المقطوعة على المدة الزمنية: <span class="math-inline">$v\,(\text{km/h}) = \dfrac{d\,(\text{km})}{t\,(\text{h})}$</span> أو <span class="math-inline">$v\,(\text{m/s}) = \dfrac{d\,(\text{m})}{t\,(\text{s})}$</span>.<br>
+        إذا قطعت دراجة مسافة <span class="math-inline">$54\,\text{km}$</span> في <span class="math-inline">$1{,}5\,\text{h}$</span> فإن سرعتها المتوسطة هي <span class="math-inline">$\dfrac{54}{1{,}5} = 36\,\text{km/h}$</span>.</p>
+        <p style="margin:0;"><strong>• الكتلة الحجمية:</strong> هي حاصل قسمة كتلة جسم على حجمه: <span class="math-inline">$\rho\,(\text{kg/m}^3) = \dfrac{m\,(\text{kg})}{V\,(\text{m}^3)}$</span>.<br>
+        جسم كتلته <span class="math-inline">$3{,}6\,\text{kg}$</span> وحجمه <span class="math-inline">$0{,}004\,\text{m}^3$</span> كتلته الحجمية هي <span class="math-inline">$\dfrac{3{,}6}{0{,}004} = 900\,\text{kg/m}^3$</span>.</p>
+      </div>
+    </div>
+
+    <div class="page-num-tab pos-left">70</div>
+  </section>
+  <aside class="pdf-scan-panel">
+    <span class="pdf-scan-badge">PDF p. 72 · Book p. 70</span>
+    <div class="pdf-scan-missing" data-missing-scan="p70.jpg"><strong>النسخة الممسوحة الأصلية غير مرفوعة بعد</strong><p>المقارنة بالأصل الممسوح متاحة حالياً للصفحات <strong>75 – 174</strong>، بينما هذه الصفحة الرقمية كاملة ومحقّقة بالكامل.</p></div>
+  </aside>
+</div>

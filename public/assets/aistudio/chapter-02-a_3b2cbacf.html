@@ -1,0 +1,571 @@
+<!-- =========================================================================
+     الباب 2: الحساب على الجذور — الصفحات 19 إلى 24
+     ========================================================================= -->
+
+<!-- ==================== ص 19 — تقديم الباب 2 ==================== -->
+<div class="page-spread" id="page-p19" data-page-label="ص 19 — تقديم الباب 2">
+  <section class="textbook-page opener-page" aria-label="الصفحة 19 — تقديم الباب الثاني">
+    <header class="opener-header">
+      <div class="opener-num-box" style="background:#D96B52;">2</div>
+      <h2 class="opener-title-bar" style="color:#C8543C;">الحساب على الجذور</h2>
+    </header>
+
+    <div class="opener-top-grid">
+      <div class="objectives-box">
+        <div class="objectives-head">سأتعلّم في هذا الباب</div>
+        <ul class="objectives-list">
+          <li>تعريف الجذر التربيعي لعدد موجب.</li>
+          <li>معرفة قواعد الحساب على الجذور التربيعية واستعمالها لتبسيط عبارات تتضمن جذورا تربيعية.</li>
+        </ul>
+      </div>
+
+      <article class="history-card">
+        <div>
+          <strong>أسرار العدد الذهبي:</strong> العدد الذهبي الذي يرمز له عادة بالرمز <span class="math-inline">$\varphi$</span>، يساوي <span class="math-inline">$\dfrac{1 + \sqrt{5}}{2}$</span> وقيمته بالتقريب إلى الجزء من <span class="math-inline">$1000$</span> هي <span class="math-inline">$1{,}618$</span>.<br>
+          لتفسير هذا العدد هندسيا، نعتبر مستطيلا طوله <span class="math-inline">$L$</span> وعرضه <span class="math-inline">$\ell$</span>، حيث يتميز هذا المستطيل بتناسب ضلعيه وفق العدد الذهبي. يستعمل هذا التناسب في اللوحات الفنية التشكيلية مما يضفي عليها طابعا جماليا مميزا. يعتقد أن الإغريق قد اكتشفوا هذا العدد في القرن السادس عشر قبل الميلاد، حيث نجد أن المبنى العريق المسمى «البارثينون» (<span class="math-inline">$\text{Parthénon}$</span>) الذي أنجزه المهندس المعماري <span class="math-inline">$\text{Phidias}$</span> في القرن الخامس قبل الميلاد، يتشكل من مستطيلات بعداها <span class="math-inline">$L$</span> و <span class="math-inline">$\ell$</span> يحققان <span class="math-inline">$\dfrac{L}{\ell} = \varphi$</span>.
+        </div>
+        <figure class="history-portrait" style="margin:0;">
+          <img src="assets/images/p19-parthenon.png" alt="البارثينون في أثينا — النسبة الذهبية 1.618">
+          <figcaption class="history-caption">البارثينون في أثينا (1.618)</figcaption>
+        </figure>
+      </article>
+    </div>
+
+    <div class="challenge-box">
+      <div>
+        <div class="challenge-label">تحدّ</div>
+        <p style="margin:0;">
+          أراد فلّاح بناء خزان ماء على شكل متوازي مستطيلات قاعدته مربعة، ارتفاعه <span class="math-inline">$1{,}80\,\text{m}$</span> وسعته <span class="math-inline">$36\,\text{m}^3$</span>. ساعد هذا الفلّاح على إيجاد طول ضلع قاعدة الخزان. (تعطى النتيجة مدوّرة إلى <span class="math-inline">$1\,\text{cm}$</span>)
+        </p>
+      </div>
+      <div style="text-align:center;">
+        <!-- Crisp SVG Isometric Water Tank (Square Base Prism) -->
+        <svg viewBox="0 0 150 96" width="128" aria-label="خزان ماء على شكل متوازي مستطيلات قاعدته مربعة">
+          <polygon points="18,40 102,40 102,84 18,84" fill="#D5B8AE" stroke="#222" stroke-width="1.5"/>
+          <polygon points="18,40 48,14 132,14 102,40" fill="#EAD7CE" stroke="#222" stroke-width="1.5"/>
+          <polygon points="102,40 132,14 132,58 102,84" fill="#B9968B" stroke="#222" stroke-width="1.5"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="ready-box">
+      <div class="ready-head">
+        <span class="ready-title">أستعدّ</span>
+        <span class="ready-subtitle">أصحيح أم خاطئ؟ برّر إجابتك.</span>
+      </div>
+      <ol class="ready-list">
+        <li><span class="sub-q-label">1)</span> مربع العدد <span class="math-inline">$4$</span> هو <span class="math-inline">$8$</span>.</li>
+        <li><span class="sub-q-label">2)</span> مربع العدد <span class="math-inline">$-5$</span> هو <span class="math-inline">$-25$</span>.</li>
+        <li><span class="sub-q-label">3)</span> العدد <span class="math-inline">$36$</span> هو مربع العدد الوحيد <span class="math-inline">$6$</span>.</li>
+        <li><span class="sub-q-label">4)</span> إذا حجزنا على الآلة الحاسبة: <span class="calc-key">√</span> <span class="math-inline">$9$</span>، يظهر على الشاشة العدد <span class="math-inline">$81$</span>.</li>
+        <li><span class="sub-q-label">5)</span> <span class="math-inline">$a$</span> و <span class="math-inline">$b$</span> عددان. العدد <span class="math-inline">$(ab)^2$</span> يساوي <span class="math-inline">$a^2 \times b^2$</span>.</li>
+        <li><span class="sub-q-label">6)</span> <span class="math-inline">$a$</span> و <span class="math-inline">$b$</span> عددان حيث <span class="math-inline">$b \neq 0$</span>. العدد <span class="math-inline">$\left(\dfrac{a}{b}\right)^2$</span> يساوي <span class="math-inline">$\dfrac{a^2}{b}$</span>.</li>
+        <li><span class="sub-q-label">7)</span> <span class="math-inline">$a$</span> و <span class="math-inline">$b$</span> عددان. العدد <span class="math-inline">$(a + b)(a + b)$</span> يُنشر على الشكل <span class="math-inline">$a^2 + b^2$</span>.</li>
+        <li><span class="sub-q-label">8)</span> <span class="math-inline">$a$</span> و <span class="math-inline">$b$</span> عددان. العدد <span class="math-inline">$(a - b)(a - b)$</span> ينشر على الشكل <span class="math-inline">$a^2 - 2ab + b^2$</span>.</li>
+        <li><span class="sub-q-label">9)</span> <span class="math-inline">$a$</span> و <span class="math-inline">$b$</span> عددان. العدد <span class="math-inline">$(a + b)(a - b)$</span> ينشر على الشكل <span class="math-inline">$a^2 - b^2$</span>.</li>
+        <li><span class="sub-q-label">10)</span> <span class="math-inline">$ABC$</span> مثلث حيث <span class="math-inline">$AB = 4\,\text{cm}$</span> ، <span class="math-inline">$AC = 3\,\text{cm}$</span> و <span class="math-inline">$BC = 5\,\text{cm}$</span> إذن المثلث <span class="math-inline">$ABC$</span> قائم في <span class="math-inline">$A$</span>.</li>
+      </ol>
+    </div>
+
+    <div class="qed-layer-strip">
+      <span>طبقة QED البيداغوجية — المهارات المرتبطة بالباب 2:</span>
+      <div class="qed-layer-links">
+        <a class="qed-chip" href="/halmos-lesson?id=4AM-002" target="_blank">Halmos: 4AM-002 (√a)</a>
+        <a class="qed-chip" href="/halmos-lesson?id=4AM-003" target="_blank">Halmos: 4AM-003 (a√b)</a>
+        <a class="qed-chip" href="/decortiqueur?grade=4AM" target="_blank">Decortiqueur 4AM</a>
+      </div>
+    </div>
+
+    <div class="page-num-tab pos-left">19</div>
+  </section>
+  <aside class="pdf-scan-panel">
+    <span class="pdf-scan-badge">PDF p. 21 · Book p. 19</span>
+    <img src="assets/scans/p19.jpg" alt="الصفحة 19 الأصلية">
+  </aside>
+</div>
+
+<!-- ==================== ص 20 — أنشطة (1 إلى 3) ==================== -->
+<div class="page-spread" id="page-p20" data-page-label="ص 20 — أنشطة (1–3)">
+  <section class="textbook-page ch2-rose" aria-label="الصفحة 20 — أنشطة">
+    <div class="section-tab tab-right tab-rose">أنشطة</div>
+
+    <div class="activity-block" style="margin-top: 3mm;">
+      <div class="activity-head">
+        <span class="activity-num">1</span>
+        <span class="activity-title">الجذر التربيعي لعدد موجب</span>
+        <span class="activity-rule"></span>
+      </div>
+      <div class="activity-split" style="grid-template-columns: 1.55fr 0.45fr;">
+        <div>
+          <p>وحدة الطول هي السنتيمتر. والشكل ليس بالأطوال الحقيقية.</p>
+          <p><span class="sub-q-label">1) أ)</span> أُحسب، باستعمال خاصية فيثاغورس، <span class="math-inline">$BC^2$</span>.</p>
+          <p><span class="sub-q-label">ب)</span> انقل وأكمل: الطول <span class="math-inline">$BC$</span> هو العدد الموجب الذي مربعه ....</p>
+          <p><span class="sub-q-label">2)</span> تعطى اللمسة <span class="calc-key">√</span> في الحاسبة القيمة المضبوطة أو قيمة مقربة لعدد عُلِمَ مربّعه.</p>
+          <p><span class="sub-q-label">أ)</span> تأكد أنّه عند استعمال الحاسبة لإيجاد الطول <span class="math-inline">$BC$</span> تظهر على الشاشة القيمة <span class="math-inline">$2{,}236067978$</span>.</p>
+          <p><span class="sub-q-label">ب)</span> تقول إيمان: «إنّ <span class="math-inline">$2{,}236067978$</span> ليست القيمة المضبوطة للعدد الذي مربّعه <span class="math-inline">$5$</span>». هل توافقها؟ اشرح.</p>
+        </div>
+        <div style="text-align:center;">
+          <!-- Crisp SVG Right Triangle ABC (AC=2, AB=1) -->
+          <svg viewBox="0 0 110 135" width="96" aria-label="مثلث ABC قائم في A حيث AC=2 و AB=1">
+            <polygon points="24,18 24,114 84,114" fill="none" stroke="#1B1B1A" stroke-width="1.5"/>
+            <polyline points="24,102 36,102 36,114" fill="none" stroke="#1B1B1A" stroke-width="1.2"/>
+            <text x="18" y="13" font-size="11" font-family="serif" fill="#1B1B1A">C</text>
+            <text x="15" y="126" font-size="11" font-family="serif" fill="#1B1B1A">A</text>
+            <text x="86" y="124" font-size="11" font-family="serif" fill="#1B1B1A">B</text>
+            <text x="11" y="70" font-size="11" font-family="serif" fill="#1B1B1A">2</text>
+            <text x="52" y="128" font-size="11" font-family="serif" fill="#1B1B1A">1</text>
+          </svg>
+        </div>
+      </div>
+
+      <p style="background:#FBE6F0; padding:1.5mm 3mm; border-right:3px solid #C43A78; font-weight:700;">
+        نرمز بـ <span class="math-inline">$\sqrt{5}$</span> للقيمة المضبوطة للعدد الموجب الذي مربعه <span class="math-inline">$5$</span>، ونقرأ: الجذر التربيعي للعدد <span class="math-inline">$5$</span>.
+      </p>
+      <p><span class="sub-q-label">3)</span> أُكتب، باستعمال الرمز <span class="math-inline">$\sqrt{\phantom{a}}$</span>، الجذر التربيعي لكل من الأعداد <span class="math-inline">$36$</span>، <span class="math-inline">$81$</span>، <span class="math-inline">$0{,}49$</span>، أعط الناتج ذهنيا.</p>
+      <p><span class="sub-q-label">4)</span> أُنقل وأتمم ما يلي: أ) <span class="math-inline">$\sqrt{2^2} = \dots \text{ ، } \sqrt{3^2} = \dots \text{ ، } \sqrt{5^2} = \dots \text{ ، } (\sqrt{5})^2 = \dots$</span></p>
+      <p><span class="sub-q-label">ب)</span> <span class="math-inline">$\sqrt{a^2} = \dots$</span> و <span class="math-inline">$(\sqrt{a})^2 = \dots$</span> (علما أنّ <span class="math-inline">$a$</span> عدد موجب).</p>
+    </div>
+
+    <div class="activity-block">
+      <div class="activity-head">
+        <span class="activity-num">2</span>
+        <span class="activity-title">الأعداد الناطقة والأعداد غير الناطقة</span>
+        <span class="activity-rule"></span>
+      </div>
+      <p>تم تصنيف الأعداد <span class="math-inline">$\sqrt{100} \text{ ، } \sqrt{7} \text{ ، } \sqrt{13} \text{ ، } \sqrt{9} \text{ ، } \sqrt{\dfrac{25}{9}} \text{ ، } \sqrt{\dfrac{16}{13}} \text{ ، } \sqrt{0{,}25} \text{ ، } \sqrt{6}$</span> كما يلي:</p>
+      <p><strong>الصنف الأول:</strong> <span class="math-inline">$\sqrt{100} \text{ ، } \sqrt{9} \text{ ، } \sqrt{\dfrac{25}{9}} \text{ ، } \sqrt{0{,}25}$</span>. &nbsp; <strong>الصنف الثاني:</strong> <span class="math-inline">$\sqrt{7} \text{ ، } \sqrt{13} \text{ ، } \sqrt{\dfrac{16}{13}} \text{ ، } \sqrt{6}$</span>.</p>
+      <p>أ) إلى أي الصنفين ينتمي العدد <span class="math-inline">$\sqrt{169}$</span>؟ برّر إجابتك.</p>
+      <p>ب) ما هي معايير التصنيف السابق؟</p>
+    </div>
+
+    <div class="activity-block">
+      <div class="activity-head">
+        <span class="activity-num">3</span>
+        <span class="activity-title">المعادلات من الشكل <span class="math-inline">$x^2 = a$</span></span>
+        <span class="activity-rule"></span>
+      </div>
+      <div class="activity-split" style="grid-template-columns: 0.75fr 1.25fr; align-items:center;">
+        <p><span class="sub-q-label">1) أ)</span> أُنقل وأتمم الجدول الآتي:</p>
+        <table class="act-table" dir="ltr">
+          <tbody>
+            <tr>
+              <th><span class="math-inline">$x$</span></th>
+              <td><span class="math-inline">$-\dfrac{3}{2}$</span></td>
+              <td><span class="math-inline">$-1$</span></td>
+              <td><span class="math-inline">$0$</span></td>
+              <td><span class="math-inline">$1$</span></td>
+              <td><span class="math-inline">$\dfrac{3}{2}$</span></td>
+              <td><span class="math-inline">$2$</span></td>
+            </tr>
+            <tr>
+              <th><span class="math-inline">$x^2$</span></th>
+              <td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>ب) ضع تخمينا حول مربعي عددين متعاكسين.</p>
+      <p>جـ) أثبت صحة التخمين الذي وضعته من أجل كل عددين <span class="math-inline">$b$</span> و <span class="math-inline">$-b$</span>.</p>
+      <p><span class="sub-q-label">2) أ)</span> لحل المعادلة <span class="math-inline">$x^2 = 9$</span>، قال مراد: «إنّ حل المعادلة <span class="math-inline">$x^2 = 9$</span> هو <span class="math-inline">$3$</span>، لأنّ <span class="math-inline">$3^2 = 9$</span>». وقال عمر: «لقد نسي مراد حلا آخر». هل توافقه؟ اشرح.</p>
+      <p>ب) حل، إن أمكن، كلا من المعادلات الآتية:<br>
+      <span class="math-inline">$x^2 = 25 \text{ ، } x^2 = 3 \text{ ، } x^2 = 0 \text{ ، } x^2 = 0{,}04 \text{ ، } x^2 = -9$</span>.</p>
+      <p><span class="sub-q-label">3)</span> أُكتب معادلة من الشكل <span class="math-inline">$x^2 = a$</span> في كل حالة مما يلي:<br>
+      أ) حلّاها هما: <span class="math-inline">$7$</span> و <span class="math-inline">$-7$</span>. &nbsp;&nbsp; ب) حلّاها هما: <span class="math-inline">$\dfrac{2}{3}$</span> و <span class="math-inline">$-\dfrac{2}{3}$</span>. &nbsp;&nbsp; جـ) حلّاها هما: <span class="math-inline">$0{,}5$</span> و <span class="math-inline">$-0{,}5$</span>.<br>
+      ماذا تستنتج؟</p>
+    </div>
+
+    <div class="page-num-tab pos-left">20</div>
+  </section>
+  <aside class="pdf-scan-panel">
+    <span class="pdf-scan-badge">PDF p. 22 · Book p. 20</span>
+    <img src="assets/scans/p20.jpg" alt="الصفحة 20 الأصلية">
+  </aside>
+</div>
+
+<!-- ==================== ص 21 — أنشطة (4) ==================== -->
+<div class="page-spread" id="page-p21" data-page-label="ص 21 — أنشطة (4)">
+  <section class="textbook-page page-odd ch2-rose" aria-label="الصفحة 21 — أنشطة">
+    <div class="section-tab tab-left tab-rose">أنشطة</div>
+
+    <div class="activity-block" style="margin-top: 3mm;">
+      <div class="activity-head">
+        <span class="activity-num">4</span>
+        <span class="activity-title">العمليات على الجذور التربيعية</span>
+        <span class="activity-rule"></span>
+      </div>
+
+      <div class="activity-subhead">• جداء جذرين تربيعيين</div>
+      <p><span class="sub-q-label">1)</span> انقل وأكمل الجدول الآتي:</p>
+      <table class="act-table" dir="ltr" style="margin-bottom:2.5mm;">
+        <thead>
+          <tr>
+            <th><span class="math-inline">$a$</span></th>
+            <th><span class="math-inline">$b$</span></th>
+            <th><span class="math-inline">$\sqrt{a}$</span></th>
+            <th><span class="math-inline">$\sqrt{b}$</span></th>
+            <th><span class="math-inline">$\sqrt{a} \times \sqrt{b}$</span></th>
+            <th><span class="math-inline">$a \times b$</span></th>
+            <th><span class="math-inline">$\sqrt{a \times b}$</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>4</td><td>36</td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>9</td><td>25</td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>0,16</td><td>49</td><td></td><td></td><td></td><td></td><td></td></tr>
+        </tbody>
+      </table>
+      <p><span class="sub-q-label">2)</span> ضع تخمينا حول العلاقة بين <span class="math-inline">$\sqrt{a} \times \sqrt{b}$</span> و <span class="math-inline">$\sqrt{a \times b}$</span>.</p>
+      <p><span class="sub-q-label">3)</span> لإثبات صحة التخمين الذي وجدناه في السؤال (2) من أجل كل عددين موجبين <span class="math-inline">$a$</span> و <span class="math-inline">$b$</span>:<br>
+      أ) برّر أنّ كلا من العددين <span class="math-inline">$\sqrt{a} \times \sqrt{b}$</span> و <span class="math-inline">$\sqrt{a \times b}$</span> موجب.<br>
+      ب) انقل وأتمم ما يلي <span class="math-inline">$(\sqrt{a \times b})^2 = \dots$</span> و <span class="math-inline">$(\sqrt{a} \times \sqrt{b})^2 = (\dots)^2 \times (\dots)^2 = \dots \times \dots$</span>.<br>
+      جـ) استنتج العلاقة بين <span class="math-inline">$\sqrt{a} \times \sqrt{b}$</span> و <span class="math-inline">$\sqrt{a \times b}$</span>.</p>
+
+      <div class="activity-subhead" style="margin-top:4mm;">• حاصل قسمة جذرين تربيعيين</div>
+      <p><span class="sub-q-label">1)</span> انقل وأكمل الجدول الآتي:</p>
+      <table class="act-table" dir="ltr" style="margin-bottom:2.5mm;">
+        <thead>
+          <tr>
+            <th><span class="math-inline">$a$</span></th>
+            <th><span class="math-inline">$b$</span></th>
+            <th><span class="math-inline">$\sqrt{a}$</span></th>
+            <th><span class="math-inline">$\sqrt{b}$</span></th>
+            <th><span class="math-inline">$\dfrac{\sqrt{a}}{\sqrt{b}}$</span></th>
+            <th><span class="math-inline">$\dfrac{a}{b}$</span></th>
+            <th><span class="math-inline">$\sqrt{\dfrac{a}{b}}$</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>36</td><td>4</td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>25</td><td>100</td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>0,09</td><td>0,81</td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>-25</td><td>-100</td><td></td><td></td><td></td><td></td><td></td></tr>
+        </tbody>
+      </table>
+      <p><span class="sub-q-label">2)</span> ضع تخمينا حول العلاقة بين <span class="math-inline">$\dfrac{\sqrt{a}}{\sqrt{b}}$</span> و <span class="math-inline">$\sqrt{\dfrac{a}{b}}$</span>.</p>
+      <p><span class="sub-q-label">3)</span> لإثبات صحة التخمين الذي وجدناه في السؤال (2) من أجل كل عددين موجبين <span class="math-inline">$a$</span> و <span class="math-inline">$b$</span> و <span class="math-inline">$b \neq 0$</span>:<br>
+      أ) برّر أنّ كلا من العددين <span class="math-inline">$\dfrac{\sqrt{a}}{\sqrt{b}}$</span> و <span class="math-inline">$\sqrt{\dfrac{a}{b}}$</span> موجب.<br>
+      ب) انقل وأتمم ما يلي <span class="math-inline">$\left(\sqrt{\dfrac{a}{b}}\right)^2 = \dots$</span> و <span class="math-inline">$\left(\dfrac{\sqrt{a}}{\sqrt{b}}\right)^2 = \dfrac{(\dots)^2}{(\dots)^2} = \dots$</span>.<br>
+      جـ) استنتج العلاقة بين <span class="math-inline">$\dfrac{\sqrt{a}}{\sqrt{b}}$</span> و <span class="math-inline">$\sqrt{\dfrac{a}{b}}$</span>.</p>
+
+      <div class="activity-subhead" style="margin-top:4mm;">• مجموع جذرين تربيعيين وفرقهما</div>
+      <p>أ) احسب كلا من العددين <span class="math-inline">$\sqrt{16 + 9}$</span> و <span class="math-inline">$\sqrt{16} + \sqrt{9}$</span>. ماذا تستنتج؟<br>
+      احسب كلا من العددين <span class="math-inline">$\sqrt{100 - 36}$</span> و <span class="math-inline">$\sqrt{100} - \sqrt{36}$</span>. ماذا تستنتج؟</p>
+      <p>ب) <span class="math-inline">$a$</span> و <span class="math-inline">$b$</span> عددان موجبان حيث <span class="math-inline">$a \ge b$</span>.<br>
+      هل يمكن أن يكون <span class="math-inline">$\sqrt{a + b} = \sqrt{a} + \sqrt{b}$</span>؟ علّل إجابتك. نفس السؤال بالنسبة إلى العددين <span class="math-inline">$\sqrt{a - b}$</span> و <span class="math-inline">$\sqrt{a} - \sqrt{b}$</span>؟</p>
+    </div>
+
+    <div class="chapter-ribbon">
+      <span class="chapter-ribbon-text">2 - الحساب على الجذور التربيعية</span>
+      <span class="chapter-ribbon-num">21</span>
+    </div>
+  </section>
+  <aside class="pdf-scan-panel">
+    <span class="pdf-scan-badge">PDF p. 23 · Book p. 21</span>
+    <img src="assets/scans/p21.jpg" alt="الصفحة 21 الأصلية">
+  </aside>
+</div>
+
+<!-- ==================== ص 22 — معارف (1 إلى 3) ==================== -->
+<div class="page-spread" id="page-p22" data-page-label="ص 22 — معارف (1–3)">
+  <section class="textbook-page ch2-rose" aria-label="الصفحة 22 — معارف">
+    <div class="section-tab tab-right tab-rose">معارف</div>
+
+    <div class="know-topic" style="margin-top: 3mm;">
+      <div class="know-head">
+        <span class="know-num">1</span>
+        <span class="know-title">الجذر التربيعي لعدد موجب</span>
+        <span class="know-rule"></span>
+      </div>
+      <div class="know-grid">
+        <div>
+          <div class="know-box">
+            <div class="know-box-label">تعريف</div>
+            <p style="margin:0;"><span class="math-inline">$a$</span> عدد موجب.<br>
+            الجذر التربيعي للعدد <span class="math-inline">$a$</span> هو العدد الموجب الذي مربعه يساوي <span class="math-inline">$a$</span>.<br>
+            نرمز للجذر التربيعي للعدد <span class="math-inline">$a$</span> بالرمز <span class="math-inline">$\sqrt{a}$</span> ونقرأ: «الجذر التربيعي لـ <span class="math-inline">$a$</span>».</p>
+          </div>
+          <div class="know-box">
+            <div class="know-box-label">خواص</div>
+            <p style="margin:0;"><span class="math-inline">$a$</span> عدد موجب.<br>
+            • <span class="math-inline">$\sqrt{a}$</span> هو العدد الموجب الذي مربعه <span class="math-inline">$a$</span>. أي <span class="math-inline">$(\sqrt{a})^2 = a$</span>.<br>
+            • <span class="math-inline">$\sqrt{a^2}$</span> هو العدد الموجب الذي مربعه <span class="math-inline">$a^2$</span>. أي <span class="math-inline">$\sqrt{a^2} = a$</span>.</p>
+          </div>
+        </div>
+
+        <div>
+          <div class="example-col">
+            <div class="example-label">مثال</div>
+            <p style="margin:0;">
+              • <span class="math-inline">$\sqrt{4} = 2$</span> لأن <span class="math-inline">$4$</span> عدد موجب و <span class="math-inline">$2^2 = 4$</span>.<br>
+              كذلك <span class="math-inline">$\sqrt{25} = 5 \text{ ، } \sqrt{0} = 0 \text{ ، } \sqrt{1} = 1$</span>.<br>
+              • <span class="math-inline">$\sqrt{\dfrac{25}{9}} = \dfrac{5}{3}$</span> لأن <span class="math-inline">$\dfrac{5}{3}$</span> عدد موجب و <span class="math-inline">$\left(\dfrac{5}{3}\right)^2 = \dfrac{25}{9}$</span>.<br>
+              • <span class="math-inline">$\sqrt{0{,}04} = 0{,}2$</span> لأن <span class="math-inline">$0{,}2$</span> عدد موجب و <span class="math-inline">$(0{,}2)^2 = 0{,}04$</span>.<br>
+              • <span class="math-inline">$\sqrt{7}$</span> هو العدد الموجب الذي مربعه <span class="math-inline">$7$</span>.<br>
+              <span class="math-inline">$\sqrt{7}$</span> ليس عددا ناطقا، لأنه لا يوجد عدد ناطق مربعه <span class="math-inline">$7$</span>.
+            </p>
+          </div>
+          <div class="example-col">
+            <div class="example-label">مثال</div>
+            <p style="margin:0;">
+              • <span class="math-inline">$(\sqrt{5})^2 = 5 \text{ ، } (\sqrt{1{,}7})^2 = 1{,}7 \text{ ، } \left(\sqrt{\dfrac{1}{3}}\right)^2 = \dfrac{1}{3}$</span>.<br>
+              • <span class="math-inline">$\sqrt{3^2} = 3 \text{ ، } \sqrt{21{,}6^2} = 21{,}6 \text{ ، } \sqrt{\left(\dfrac{4}{7}\right)^2} = \dfrac{4}{7}$</span>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="know-topic">
+      <div class="know-head">
+        <span class="know-num">2</span>
+        <span class="know-title">الأعداد الناطقة والأعداد غير الناطقة</span>
+        <span class="know-rule"></span>
+      </div>
+      <div class="know-grid">
+        <div class="know-box">
+          <p style="margin:0;"><span class="math-inline">$a$</span> عدد ناطق موجب.<br>
+          • في حالة <span class="math-inline">$a$</span> مربعا لعدد ناطق، يكون <span class="math-inline">$\sqrt{a}$</span> عددا ناطقا.<br>
+          • في حالة <span class="math-inline">$a$</span> ليس مربعا لعدد ناطق، فإنّ <span class="math-inline">$\sqrt{a}$</span> ليس عددا ناطقا.</p>
+        </div>
+        <div class="example-col">
+          <div class="example-label">مثال</div>
+          <p style="margin:0;">
+            • نعلم أن <span class="math-inline">$\dfrac{25}{9} = \left(\dfrac{5}{3}\right)^2$</span> إذن <span class="math-inline">$\sqrt{\dfrac{25}{9}}$</span> عدد ناطق، ولدينا <span class="math-inline">$\sqrt{\dfrac{25}{9}} = \dfrac{5}{3}$</span>.<br>
+            • نعلم أنه لا يوجد عدد ناطق مربعه <span class="math-inline">$6$</span>. إذن <span class="math-inline">$\sqrt{6}$</span> عدد غير ناطق.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="know-topic">
+      <div class="know-head">
+        <span class="know-num">3</span>
+        <span class="know-title">المعادلات من الشكل <span class="math-inline">$x^2 = a$</span></span>
+        <span class="know-rule"></span>
+      </div>
+      <div class="know-grid">
+        <div>
+          <div class="know-box">
+            <div class="know-box-label">خاصية 1</div>
+            <p style="margin:0;"><span class="math-inline">$a$</span> عدد موجب.<br>
+            • يوجد عددان متعاكسان هما <span class="math-inline">$\sqrt{a}$</span> و <span class="math-inline">$-\sqrt{a}$</span> مربع كل منهما يساوي <span class="math-inline">$a$</span>.</p>
+          </div>
+          <p><span class="know-note-label">ملاحظة:</span> مربع أي عدد هو دائما عدد موجب.</p>
+          <div class="know-box">
+            <div class="know-box-label">خاصية 2</div>
+            <p style="margin:0;"><span class="math-inline">$a$</span> عدد كيفي.<br>
+            • إذا كان <span class="math-inline">$a > 0$</span> فإن المعادلة <span class="math-inline">$x^2 = a$</span> تقبل حلين متعاكسين هما <span class="math-inline">$\sqrt{a}$</span> و <span class="math-inline">$-\sqrt{a}$</span>.<br>
+            • إذا كان <span class="math-inline">$a = 0$</span> فإن المعادلة <span class="math-inline">$x^2 = a$</span> تقبل حلا واحدا وهو العدد <span class="math-inline">$0$</span>.<br>
+            • إذا كان <span class="math-inline">$a < 0$</span> فإن المعادلة <span class="math-inline">$x^2 = a$</span> لا تقبل أي حل.</p>
+          </div>
+        </div>
+
+        <div>
+          <div class="example-col">
+            <div class="example-label">ملاحظة</div>
+            <p style="margin:0;">
+              <span class="math-inline">$\sqrt{a} \times \sqrt{a} = (\sqrt{a})^2 = a$</span><br>
+              <span class="math-inline">$(-\sqrt{a}) \times (-\sqrt{a}) = (-\sqrt{a})^2 = a$</span><br>
+              العدد <span class="math-inline">$-\sqrt{a}$</span> هو معاكس العدد الموجب <span class="math-inline">$\sqrt{a}$</span>
+            </p>
+          </div>
+          <div class="example-col">
+            <div class="example-label">مثال</div>
+            <p style="margin:0;">
+              <span class="math-inline">$5^2 = 5 \times 5 = 25$</span><br>
+              <span class="math-inline">$\left(-\dfrac{2}{3}\right)^2 = \left(-\dfrac{2}{3}\right) \times \left(-\dfrac{2}{3}\right) = \dfrac{4}{9}$</span>
+            </p>
+          </div>
+          <div class="example-col">
+            <div class="example-label">مثال</div>
+            <p style="margin:0;">
+              • المعادلة <span class="math-inline">$x^2 = 9$</span> تقبل حلين هما <span class="math-inline">$-3$</span> و <span class="math-inline">$3$</span>.<br>
+              • المعادلة <span class="math-inline">$x^2 = 5$</span> تقبل حلين هما <span class="math-inline">$\sqrt{5}$</span> و <span class="math-inline">$-\sqrt{5}$</span>.<br>
+              • المعادلة <span class="math-inline">$x^2 = -1$</span> لا تقبل أي حل.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-num-tab pos-left">22</div>
+  </section>
+  <aside class="pdf-scan-panel">
+    <span class="pdf-scan-badge">PDF p. 24 · Book p. 22</span>
+    <img src="assets/scans/p22.jpg" alt="الصفحة 22 الأصلية">
+  </aside>
+</div>
+
+<!-- ==================== ص 23 — طرائق (1) ==================== -->
+<div class="page-spread" id="page-p23" data-page-label="ص 23 — طرائق (1)">
+  <section class="textbook-page page-odd" aria-label="الصفحة 23 — طرائق">
+    <div class="section-tab tab-left tab-meth">طرائق</div>
+
+    <div class="method-topic" style="margin-top: 4mm;">
+      <div class="method-head">
+        <span class="method-title">• حل معادلة من الشكل <span class="math-inline">$x^2 = a$</span> حيث <span class="math-inline">$a$</span> عدد معطى</span>
+        <span class="method-line"></span>
+      </div>
+      <p><span class="method-tag">تمرين:</span> حل كل معادلة من المعادلات الآتية:<br>
+      أ) <span class="math-inline">$x^2 = 5$</span> &nbsp;&nbsp;&nbsp; ب) <span class="math-inline">$x^2 = \dfrac{1}{4}$</span> &nbsp;&nbsp;&nbsp; جـ) <span class="math-inline">$x^2 = -9$</span>.</p>
+      <p><span class="method-tag">حلّ:</span><br>
+      أ) حل المعادلة <span class="math-inline">$x^2 = 5$</span>: <span class="math-inline">$x^2 = 5$</span> يعني <span class="math-inline">$x^2 = (\sqrt{5})^2$</span> بالتالي <span class="math-inline">$x = \sqrt{5}$</span> أو <span class="math-inline">$x = -\sqrt{5}$</span>.<br>
+      ب) حل المعادلة <span class="math-inline">$x^2 = \dfrac{1}{4}$</span>: <span class="math-inline">$x^2 = \dfrac{1}{4}$</span> يعني <span class="math-inline">$x^2 = \left(\dfrac{1}{2}\right)^2$</span> بالتالي <span class="math-inline">$x = \dfrac{1}{2}$</span> أو <span class="math-inline">$x = -\dfrac{1}{2}$</span>.<br>
+      جـ) حل المعادلة <span class="math-inline">$x^2 = -9$</span>: من أجل كل عدد <span class="math-inline">$x$</span> ، <span class="math-inline">$x^2 \ge 0$</span> و <span class="math-inline">$-9 < 0$</span> بالتالي لا يوجد أي عدد <span class="math-inline">$x$</span> يحقق <span class="math-inline">$x^2 = -9$</span>. إذن المعادلة <span class="math-inline">$x^2 = -9$</span> لا تقبل أي حل.</p>
+
+      <div class="method-rule-box">
+        <div class="method-rule-label">طريقة</div>
+        <div class="method-rule-body">
+          لحل معادلة من الشكل <span class="math-inline">$x^2 = a$</span> حيث <span class="math-inline">$a$</span> عدد معطى، نحدد إشارة العدد <span class="math-inline">$a$</span>.<br>
+          إذا كان <span class="math-inline">$a > 0$</span>، نكتب المعادلة <span class="math-inline">$x^2 = a$</span> على الشكل <span class="math-inline">$x^2 = (\sqrt{a})^2$</span> ثم نعيّن حلي المعادلة <span class="math-inline">$x^2 = a$</span>.
+        </div>
+      </div>
+    </div>
+
+    <div class="method-topic">
+      <div class="method-head">
+        <span class="method-title">• استعمال تعريف الجذر التربيعي لإنجاز حساب</span>
+        <span class="method-line"></span>
+      </div>
+      <p><span class="method-tag">تمرين:</span> احسب ما يلي:<br>
+      أ) <span class="math-inline">$1 - 4b^2 + \sqrt{16b^4}$</span> (<span class="math-inline">$b$</span> عدد كيفي)<br>
+      ب) <span class="math-inline">$\sqrt{0{,}81} \times \sqrt{(-0{,}03)^2}$</span><br>
+      جـ) <span class="math-inline">$\sqrt{(1 - \sqrt{2})^2} + 1$</span></p>
+
+      <div style="display:grid; grid-template-columns: 1.45fr 0.55fr; gap:3mm; align-items:start;">
+        <div>
+          <p><span class="method-tag">حلّ:</span> أ) لدينا <span class="math-inline">$\sqrt{16b^4} = \sqrt{(4b^2)^2} = 4b^2$</span> لأن <span class="math-inline">$4b^2$</span> هو دائما عدد موجب.<br>
+          إذن <span class="math-inline">$1 - 4b^2 + \sqrt{16b^4} = 1 - 4b^2 + 4b^2 = 1$</span>.</p>
+          <p>ب) لدينا <span class="math-inline">$(-0{,}03)^2 = (0{,}03)^2$</span> و <span class="math-inline">$0{,}81 = 0{,}9^2$</span><br>
+          إذن <span class="math-inline">$\sqrt{0{,}81} \times \sqrt{(-0{,}03)^2} = \sqrt{0{,}9^2} \times \sqrt{0{,}03^2} = 0{,}9 \times 0{,}03 = 0{,}027$</span>.</p>
+          <p>جـ) لاحظ أنّ <span class="math-inline">$\sqrt{(1 - \sqrt{2})^2}$</span> لا يساوي <span class="math-inline">$1 - \sqrt{2}$</span> لأن العدد <span class="math-inline">$1 - \sqrt{2}$</span> سالب.<br>
+          لدينا <span class="math-inline">$1 - \sqrt{2} = -(\sqrt{2} - 1)$</span> و <span class="math-inline">$(1 - \sqrt{2})^2 = [-(\sqrt{2} - 1)]^2$</span>.<br>
+          إذن <span class="math-inline">$\sqrt{(1 - \sqrt{2})^2} = \sqrt{(\sqrt{2} - 1)^2} = \sqrt{2} - 1$</span> لأن العدد <span class="math-inline">$\sqrt{2} - 1$</span> موجب.<br>
+          ونستنتج أن <span class="math-inline">$\sqrt{(1 - \sqrt{2})^2} + 1 = (\sqrt{2} - 1) + 1 = \sqrt{2}$</span>.</p>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:10mm; padding-top:3mm;">
+          <div class="side-callout"><span class="math-inline">$\sqrt{a^2} = a$</span> عندما <span class="math-inline">$a \ge 0$</span>.</div>
+          <div class="side-callout"><span class="math-inline">$b^2 = (-b)^2$</span> من أجل كل عدد <span class="math-inline">$b$</span></div>
+        </div>
+      </div>
+
+      <div class="my-turn-bar">دوري الآن</div>
+      <div class="my-turn-body" style="display:grid; grid-template-columns:1fr 1fr; gap:4mm;">
+        <div>
+          <p><span class="sub-q-label">1)</span> احسب ما يلي:<br>
+          <span class="math-inline">$\sqrt{(3{,}301 - \pi)^2} + \sqrt{(3{,}141 - \pi)^2}$</span>.</p>
+        </div>
+        <div>
+          <p><span class="sub-q-label">2)</span> حل كل معادلة مما يلي:<br>
+          <span class="math-inline">$-x^2 = 2 \text{ ، } 2x^2 - 6 = 0 \text{ ، } x + 1 - x^2 = x$</span></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="chapter-ribbon">
+      <span class="chapter-ribbon-text">2 - الحساب على الجذور التربيعية</span>
+      <span class="chapter-ribbon-num">23</span>
+    </div>
+  </section>
+  <aside class="pdf-scan-panel">
+    <span class="pdf-scan-badge">PDF p. 25 · Book p. 23</span>
+    <img src="assets/scans/p23.jpg" alt="الصفحة 23 الأصلية">
+  </aside>
+</div>
+
+<!-- ==================== ص 24 — معارف (4) ==================== -->
+<div class="page-spread" id="page-p24" data-page-label="ص 24 — معارف (4)">
+  <section class="textbook-page ch2-rose" aria-label="الصفحة 24 — معارف">
+    <div class="section-tab tab-right tab-rose">معارف</div>
+
+    <div class="know-topic" style="margin-top: 3mm;">
+      <div class="know-head">
+        <span class="know-num">4</span>
+        <span class="know-title">العمليات على الجذور التربيعية</span>
+        <span class="know-rule"></span>
+      </div>
+
+      <div class="know-grid">
+        <div>
+          <div class="know-box">
+            <div class="know-box-label">خاصية 1</div>
+            <p style="margin:0;">من أجل كل عددين موجبين <span class="math-inline">$a$</span> و <span class="math-inline">$b$</span>:<br>
+            <span class="math-block">$\sqrt{a \times b} = \sqrt{a} \times \sqrt{b}$</span></p>
+          </div>
+
+          <div style="margin-bottom:4mm;">
+            <div class="know-note-label">ملاحظة 1</div>
+            <p>1) تسمح الخاصية 1 بالانتقال من الكتابة <span class="math-inline">$\sqrt{a \times b}$</span> إلى الكتابة <span class="math-inline">$\sqrt{a} \times \sqrt{b}$</span> والعكس.</p>
+            <p>2) من أجل كل عددين موجبين <span class="math-inline">$a$</span> و <span class="math-inline">$b$</span>:<br>
+            <span class="math-block">$\sqrt{a^2 b} = \sqrt{a^2} \times \sqrt{b} = a\sqrt{b}$</span></p>
+            <p>3) في حالة <span class="math-inline">$a$</span> و <span class="math-inline">$b$</span> عددين سالبين فإنّ <span class="math-inline">$\sqrt{a \times b}$</span> موجود مع أنّ كلا من <span class="math-inline">$\sqrt{a}$</span> و <span class="math-inline">$\sqrt{b}$</span> لا معنى له.</p>
+          </div>
+
+          <div class="know-box">
+            <div class="know-box-label">خاصية 2</div>
+            <p style="margin:0;">من أجل كل عددين موجبين <span class="math-inline">$a$</span> و <span class="math-inline">$b$</span> حيث <span class="math-inline">$b \neq 0$</span>:<br>
+            <span class="math-block">$\sqrt{\dfrac{a}{b}} = \dfrac{\sqrt{a}}{\sqrt{b}}$</span></p>
+          </div>
+
+          <div style="margin-bottom:4mm;">
+            <div class="know-note-label">ملاحظة 2</div>
+            <p>في حالة <span class="math-inline">$a$</span> و <span class="math-inline">$b$</span> عددين سالبين فإنّ <span class="math-inline">$\sqrt{\dfrac{a}{b}}$</span> موجود مع أنّ كلا من <span class="math-inline">$\sqrt{a}$</span> و <span class="math-inline">$\sqrt{b}$</span> لا معنى له.</p>
+          </div>
+
+          <div>
+            <div class="know-note-label">ملاحظة 3</div>
+            <p>المساواة غير محقّقة في كل من الجمع والطرح على الجذور التربيعية، أي: <span class="math-inline">$a$</span> و <span class="math-inline">$b$</span> عددان موجبان تماما.</p>
+            <p>• <span class="math-inline">$\sqrt{a + b} \neq \sqrt{a} + \sqrt{b}$</span>.</p>
+            <p>• <span class="math-inline">$\sqrt{a - b} \neq \sqrt{a} - \sqrt{b}$</span> حيث (<span class="math-inline">$a > b$</span>).</p>
+          </div>
+        </div>
+
+        <div>
+          <div class="example-col">
+            <div class="example-label">مثال</div>
+            <p style="margin:0;">
+              • <span class="math-inline">$\sqrt{12} \times \sqrt{3} = \sqrt{12 \times 3} = \sqrt{36} = 6$</span>.<br>
+              • <span class="math-inline">$\sqrt{28} = \sqrt{4 \times 7} = \sqrt{4} \times \sqrt{7} = 2\sqrt{7}$</span>.<br>
+              • <span class="math-inline">$\sqrt{0{,}9} \times \sqrt{0{,}4} = \sqrt{0{,}9 \times 0{,}4} = \sqrt{0{,}36} = 0{,}6$</span>.
+            </p>
+          </div>
+
+          <div class="example-col">
+            <div class="example-label">مثال</div>
+            <p style="margin:0;">
+              • لدينا <span class="math-inline">$63 = 9 \times 7 = 3^2 \times 7$</span><br>
+              إذن <span class="math-inline">$\sqrt{63} = \sqrt{9 \times 7} = \sqrt{3^2 \times 7} = 3\sqrt{7}$</span>.<br>
+              • لدينا <span class="math-inline">$\sqrt{(-9) \times (-4)} = \sqrt{36} = 6$</span>.
+            </p>
+          </div>
+
+          <div class="example-col">
+            <div class="example-label">مثال</div>
+            <p style="margin:0;">
+              • <span class="math-inline">$\dfrac{\sqrt{60}}{\sqrt{15}} = \sqrt{\dfrac{60}{15}} = \sqrt{4} = 2$</span>.<br>
+              • <span class="math-inline">$\sqrt{\dfrac{25}{9}} = \dfrac{\sqrt{25}}{\sqrt{9}} = \dfrac{5}{3}$</span>.<br>
+              • <span class="math-inline">$\sqrt{\dfrac{7}{36}} = \dfrac{\sqrt{7}}{\sqrt{36}} = \dfrac{\sqrt{7}}{6}$</span>.<br>
+              • لدينا <span class="math-inline">$\sqrt{\dfrac{-36}{-4}} = \sqrt{9} = 3$</span>.
+            </p>
+          </div>
+
+          <div class="example-col">
+            <div class="example-label">مثال</div>
+            <p style="margin:0;">
+              • <span class="math-inline">$\sqrt{16 + 9} \neq \sqrt{16} + \sqrt{9}$</span><br>
+              لأن <span class="math-inline">$\sqrt{16 + 9} = \sqrt{25} = 5$</span> و <span class="math-inline">$\sqrt{16} + \sqrt{9} = 4 + 3 = 7$</span>.<br><br>
+              • <span class="math-inline">$\sqrt{100 - 36} \neq \sqrt{100} - \sqrt{36}$</span><br>
+              لأن <span class="math-inline">$\sqrt{100 - 36} = \sqrt{64} = 8$</span> و <span class="math-inline">$\sqrt{100} - \sqrt{36} = 10 - 6 = 4$</span>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-num-tab pos-left">24</div>
+  </section>
+  <aside class="pdf-scan-panel">
+    <span class="pdf-scan-badge">PDF p. 26 · Book p. 24</span>
+    <img src="assets/scans/p24.jpg" alt="الصفحة 24 الأصلية">
+  </aside>
+</div>

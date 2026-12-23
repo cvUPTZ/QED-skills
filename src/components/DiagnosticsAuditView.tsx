@@ -528,7 +528,7 @@ export const DiagnosticsAuditView: React.FC<DiagnosticsAuditViewProps> = ({
                   </span>
                 </div>
                 <p className="mt-1 text-xs text-[#444444]">
-                  قرينة خطأ أولية وليست حكماً نهائياً؛ يُؤكَّد بمسبار إضافي قبل توجيه المعالجة.
+                  قرينة خطأ أولية وليست حكماً نهائياً؛ يُؤكَّد بمسبار إضافي قبل توجيه المعالجة. والتحقق الرمزي ومراجعة المحتوى لا يُعدّان بديلاً عن التحقق السيكومتري الميداني.
                 </p>
               </header>
 
@@ -613,6 +613,9 @@ export const DiagnosticsAuditView: React.FC<DiagnosticsAuditViewProps> = ({
                 {PRIMARY_AUDIT_SUMMARY.explicitErrorsCount} أخطاء صريحة في التصحيحات النموذجية والنصوص
               </strong>{' '}
               إضافةً إلى غياب سلّم التنقيط الرسمي في {PRIMARY_AUDIT_SUMMARY.missingRubricDocs} من أصل 10 مواضيع.
+            </p>
+            <p className="mt-2 text-xs text-[#64606E] dark:text-[#9CA3AF]">
+              ملاحظة علمية: التحقق الرمزي ومراجعة المحتوى يضمنان السلامة الرياضية والبيداغوجية للمنهاج، ولا يُعدّان بديلاً عن التحقق السيكومتري الميداني.
             </p>
 
             {/* Interactive Symbolic Verification Comparator for 4AP Errata */}

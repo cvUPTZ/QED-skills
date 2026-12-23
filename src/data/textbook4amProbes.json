@@ -1,0 +1,2501 @@
+{
+  "version": "1.0.0",
+  "source": "كتاب الرياضيات الرقمي · السنة الرابعة متوسط — فقرات أؤكّد تعلّماتي (الأبواب 1–14)",
+  "totalProbes": 105,
+  "chaptersCovered": 14,
+  "probes": [
+    {
+      "id": "C1Q1",
+      "chapterNumber": 1,
+      "chapterTitleAr": "الأعداد الطبيعية والأعداد الناطقة",
+      "questionNumber": 1,
+      "skillId": "4AM-001",
+      "checkPageNumber": 16,
+      "returnPages": [
+        10
+      ],
+      "primaryReturnPage": 10,
+      "primaryReturnPageId": "page-p10",
+      "questionHtml": "في القسمة الإقليدية للعدد <span class=\"math-inline\">$72$</span> على <span class=\"math-inline\">$5$</span> ...",
+      "optionsHtml": [
+        "حاصل القسمة يساوي <span class=\"math-inline\">$14$</span> والباقي <span class=\"math-inline\">$2$</span>",
+        "حاصل القسمة هو <span class=\"math-inline\">$2$</span> والباقي <span class=\"math-inline\">$14$</span>",
+        "حاصل القسمة هو <span class=\"math-inline\">$72$</span> والباقي <span class=\"math-inline\">$5$</span>"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "explanationAr": "لأن $72 = 5 \\times 14 + 2$ مع الشرط $0 \\le 2 < 5$."
+    },
+    {
+      "id": "C1Q2",
+      "chapterNumber": 1,
+      "chapterTitleAr": "الأعداد الطبيعية والأعداد الناطقة",
+      "questionNumber": 2,
+      "skillId": "4AM-001",
+      "checkPageNumber": 16,
+      "returnPages": [
+        10
+      ],
+      "primaryReturnPage": 10,
+      "primaryReturnPageId": "page-p10",
+      "questionHtml": "في القسمة الإقليدية للعدد <span class=\"math-inline\">$84$</span> على <span class=\"math-inline\">$12$</span>...",
+      "optionsHtml": [
+        "حاصل القسمة هو <span class=\"math-inline\">$7$</span> والباقي <span class=\"math-inline\">$12$</span>",
+        "حاصل القسمة هو <span class=\"math-inline\">$7$</span> والباقي <span class=\"math-inline\">$0$</span>",
+        "حاصل القسمة هو <span class=\"math-inline\">$7$</span> والباقي <span class=\"math-inline\">$10$</span>"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "explanationAr": "لأن $84 = 12 \\times 7 + 0$؛ والباقي يجب أن يكون أصغر تماماً من القاسم $12$."
+    },
+    {
+      "id": "C1Q3",
+      "chapterNumber": 1,
+      "chapterTitleAr": "الأعداد الطبيعية والأعداد الناطقة",
+      "questionNumber": 3,
+      "skillId": "4AM-001",
+      "checkPageNumber": 16,
+      "returnPages": [
+        10,
+        11
+      ],
+      "primaryReturnPage": 10,
+      "primaryReturnPageId": "page-p10",
+      "questionHtml": "قواسم العدد <span class=\"math-inline\">$121$</span> هي...",
+      "optionsHtml": [
+        "<span class=\"math-inline\">$11 \\;;\\; 121$</span>",
+        "<span class=\"math-inline\">$1 \\;;\\; 11$</span>",
+        "<span class=\"math-inline\">$1 \\;;\\; 11 \\;;\\; 121$</span>"
+      ],
+      "correctIndices": [
+        2
+      ],
+      "explanationAr": "قواسم $121 = 11^2$ تشمل دائماً $1$ والعدد نفسه: $1 \\text{ ، } 11 \\text{ ، } 121$."
+    },
+    {
+      "id": "C1Q4",
+      "chapterNumber": 1,
+      "chapterTitleAr": "الأعداد الطبيعية والأعداد الناطقة",
+      "questionNumber": 4,
+      "skillId": "4AM-001",
+      "checkPageNumber": 16,
+      "returnPages": [
+        10,
+        11
+      ],
+      "primaryReturnPage": 10,
+      "primaryReturnPageId": "page-p10",
+      "questionHtml": "قواسم العدد <span class=\"math-inline\">$34$</span> هي...",
+      "optionsHtml": [
+        "<span class=\"math-inline\">$1 \\;;\\; 2 \\;;\\; 17 \\;;\\; 34$</span>",
+        "<span class=\"math-inline\">$2 \\;;\\; 17$</span>",
+        "<span class=\"math-inline\">$1 \\;;\\; 2 \\;;\\; 17$</span>"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "explanationAr": "$34 = 2 \\times 17$ إذن قواسمه هي $1 \\text{ ، } 2 \\text{ ، } 17 \\text{ ، } 34$."
+    },
+    {
+      "id": "C1Q5",
+      "chapterNumber": 1,
+      "chapterTitleAr": "الأعداد الطبيعية والأعداد الناطقة",
+      "questionNumber": 5,
+      "skillId": "4AM-001",
+      "checkPageNumber": 16,
+      "returnPages": [
+        10,
+        11
+      ],
+      "primaryReturnPage": 10,
+      "primaryReturnPageId": "page-p10",
+      "questionHtml": "قواسم العدد <span class=\"math-inline\">$2^3 \\times 7$</span> هي...",
+      "optionsHtml": [
+        "<span class=\"math-inline\">$2 \\;;\\; 7$</span>",
+        "<span class=\"math-inline\">$1 \\;;\\; 2 \\;;\\; 4 \\;;\\; 8 \\;;\\; 7$</span><br><span class=\"math-inline\">$14 \\;;\\; 28 \\;;\\; 56$</span>",
+        "<span class=\"math-inline\">$8 \\;;\\; 7$</span>"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "explanationAr": "$2^3 \\times 7 = 56$ وله $(3+1)(1+1)=8$ قواسم: $1,2,4,7,8,14,28,56$."
+    },
+    {
+      "id": "C1Q6",
+      "chapterNumber": 1,
+      "chapterTitleAr": "الأعداد الطبيعية والأعداد الناطقة",
+      "questionNumber": 6,
+      "skillId": "4AM-001",
+      "checkPageNumber": 16,
+      "returnPages": [
+        10
+      ],
+      "primaryReturnPage": 10,
+      "primaryReturnPageId": "page-p10",
+      "questionHtml": "القواسم المشتركة للعددين <span class=\"math-inline\">$15$</span> و <span class=\"math-inline\">$28$</span> هي...",
+      "optionsHtml": [
+        "<span class=\"math-inline\">$1$</span>",
+        "<span class=\"math-inline\">$1 \\;;\\; 15 \\;;\\; 28$</span>",
+        "<span class=\"math-inline\">$1 \\;;\\; 2 \\;;\\; 3 \\;;\\; 5 \\;;\\; 7$</span>"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "explanationAr": "$15=3\\times 5$ و $28=2^2\\times 7$ عددان أوليان فيما بينهما، فقاسمهما المشترك الوحيد هو $1$."
+    },
+    {
+      "id": "C1Q7",
+      "chapterNumber": 1,
+      "chapterTitleAr": "الأعداد الطبيعية والأعداد الناطقة",
+      "questionNumber": 7,
+      "skillId": "4AM-001",
+      "checkPageNumber": 16,
+      "returnPages": [
+        10
+      ],
+      "primaryReturnPage": 10,
+      "primaryReturnPageId": "page-p10",
+      "questionHtml": "القواسم المشتركة للعددين <span class=\"math-inline\">$2^3 \\times 3$</span> و <span class=\"math-inline\">$2 \\times 3^3$</span> هي...",
+      "optionsHtml": [
+        "<span class=\"math-inline\">$1 \\;;\\; 2 \\;;\\; 3 \\;;\\; 6$</span>",
+        "<span class=\"math-inline\">$2 \\;;\\; 3$</span>",
+        "<span class=\"math-inline\">$8 \\;;\\; 27$</span>"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "explanationAr": "القاسم المشترك الأكبر هو $2\\times 3 = 6$، وقواسمه هي $1 \\text{ ، } 2 \\text{ ، } 3 \\text{ ، } 6$."
+    },
+    {
+      "id": "C1Q8",
+      "chapterNumber": 1,
+      "chapterTitleAr": "الأعداد الطبيعية والأعداد الناطقة",
+      "questionNumber": 8,
+      "skillId": "4AM-001",
+      "checkPageNumber": 16,
+      "returnPages": [
+        12,
+        13
+      ],
+      "primaryReturnPage": 12,
+      "primaryReturnPageId": "page-p12",
+      "questionHtml": "القاسم المشترك الأكبر للعددين <span class=\"math-inline\">$29$</span> و <span class=\"math-inline\">$39$</span> هو...",
+      "optionsHtml": [
+        "<span class=\"math-inline\">$1$</span>",
+        "<span class=\"math-inline\">$10$</span>",
+        "<span class=\"math-inline\">$29$</span>"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "explanationAr": "$29$ عدد أولي لا يقسم $39$، إذن $\\mathrm{PGCD}(29;39)=1$."
+    },
+    {
+      "id": "C1Q9",
+      "chapterNumber": 1,
+      "chapterTitleAr": "الأعداد الطبيعية والأعداد الناطقة",
+      "questionNumber": 9,
+      "skillId": "4AM-001",
+      "checkPageNumber": 16,
+      "returnPages": [
+        12,
+        13
+      ],
+      "primaryReturnPage": 12,
+      "primaryReturnPageId": "page-p12",
+      "questionHtml": "من المساواة <span class=\"math-inline\">$125 = 75 \\times 1 + 50$</span> ينتج أن...",
+      "optionsHtml": [
+        "<span class=\"math-inline\">$\\mathrm{PGCD}(125;75) = 1$</span>",
+        "<span class=\"math-inline\">$\\mathrm{PGCD}(125;75) = \\mathrm{PGCD}(75;50)$</span>",
+        "<span class=\"math-inline\">$\\mathrm{PGCD}(125;75) = 50$</span>"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "explanationAr": "حسب خاصية خوارزمية إقليدس: $\\mathrm{PGCD}(a;b)=\\mathrm{PGCD}(b;r)$ ومنه $\\mathrm{PGCD}(125;75)=\\mathrm{PGCD}(75;50)$."
+    },
+    {
+      "id": "C2Q1",
+      "chapterNumber": 2,
+      "chapterTitleAr": "الحساب على الجذور",
+      "questionNumber": 1,
+      "skillId": "4AM-002",
+      "checkPageNumber": 28,
+      "returnPages": [
+        22
+      ],
+      "primaryReturnPage": 22,
+      "primaryReturnPageId": "page-p22",
+      "questionHtml": "الجذر التربيعي للعدد <span class=\"math-inline\">$0{,}25$</span> هو .......",
+      "optionsHtml": [
+        "<span class=\"math-inline\">$0{,}5$</span>",
+        "<span class=\"math-inline\">$-0{,}5$</span>",
+        "<span class=\"math-inline\">$0{,}05$</span>"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "explanationAr": "الجذر التربيعي لعدد موجب يكون دائماً موجباً: $\\sqrt{0{,}25} = 0{,}5$."
+    },
+    {
+      "id": "C2Q2",
+      "chapterNumber": 2,
+      "chapterTitleAr": "الحساب على الجذور",
+      "questionNumber": 2,
+      "skillId": "4AM-002",
+      "checkPageNumber": 28,
+      "returnPages": [
+        22
+      ],
+      "primaryReturnPage": 22,
+      "primaryReturnPageId": "page-p22",
+      "questionHtml": "<span class=\"math-inline\">$\\sqrt{3^2}$</span> يساوي ................",
+      "optionsHtml": [
+        "<span class=\"math-inline\">$\\sqrt{3}$</span>",
+        "<span class=\"math-inline\">$3$</span>",
+        "<span class=\"math-inline\">$2\\sqrt{3}$</span>"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "explanationAr": "لأن $3 \\ge 0$ فإن $\\sqrt{3^2} = 3$."
+    },
+    {
+      "id": "C2Q3",
+      "chapterNumber": 2,
+      "chapterTitleAr": "الحساب على الجذور",
+      "questionNumber": 3,
+      "skillId": "4AM-002",
+      "checkPageNumber": 28,
+      "returnPages": [
+        22
+      ],
+      "primaryReturnPage": 22,
+      "primaryReturnPageId": "page-p22",
+      "questionHtml": "<span class=\"math-inline\">$\\sqrt{(-2)^2}$</span> يساوي ................",
+      "optionsHtml": [
+        "<span class=\"math-inline\">$-2$</span>",
+        "<span class=\"math-inline\">$2$</span>",
+        "<span class=\"math-inline\">$4$</span>"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "explanationAr": "انتبه للتصوّر الخاطئ الشائع: $\\sqrt{(-2)^2} = \\sqrt{4} = 2$ وليس $-2$ لأن الجذر التربيعي غير سالب."
+    },
+    {
+      "id": "C2Q4",
+      "chapterNumber": 2,
+      "chapterTitleAr": "الحساب على الجذور",
+      "questionNumber": 4,
+      "skillId": "4AM-002",
+      "checkPageNumber": 28,
+      "returnPages": [
+        22,
+        23
+      ],
+      "primaryReturnPage": 22,
+      "primaryReturnPageId": "page-p22",
+      "questionHtml": "المعادلة <span class=\"math-inline\">$x^2 = 0{,}25$</span> ................",
+      "optionsHtml": [
+        "تقبل حلين هما <span class=\"math-inline\">$-0{,}5$</span> و <span class=\"math-inline\">$0{,}5$</span>",
+        "تقبل حلين هما <span class=\"math-inline\">$-5$</span> و <span class=\"math-inline\">$5$</span>",
+        "لا تقبل أي حل"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "explanationAr": "بما أن $0{,}25 > 0$ للمعادلة $x^2 = 0{,}25$ حلان متعاكسان هما $-0{,}5$ و $0{,}5$."
+    },
+    {
+      "id": "C2Q5",
+      "chapterNumber": 2,
+      "chapterTitleAr": "الحساب على الجذور",
+      "questionNumber": 5,
+      "skillId": "4AM-002",
+      "checkPageNumber": 28,
+      "returnPages": [
+        22,
+        23
+      ],
+      "primaryReturnPage": 22,
+      "primaryReturnPageId": "page-p22",
+      "questionHtml": "المعادلة <span class=\"math-inline\">$x^2 = (-1)^2$</span> ................",
+      "optionsHtml": [
+        "تقبل حلين هما <span class=\"math-inline\">$-1$</span> و <span class=\"math-inline\">$1$</span>",
+        "تقبل حلا واحدا هو <span class=\"math-inline\">$1$</span>",
+        "لا تقبل أي حل"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "explanationAr": "$(-1)^2 = 1 > 0$، إذن $x^2 = 1$ تقبل حلين هما $-1$ و $1$."
+    },
+    {
+      "id": "C2Q6",
+      "chapterNumber": 2,
+      "chapterTitleAr": "الحساب على الجذور",
+      "questionNumber": 6,
+      "skillId": "4AM-002",
+      "checkPageNumber": 28,
+      "returnPages": [
+        22,
+        23
+      ],
+      "primaryReturnPage": 22,
+      "primaryReturnPageId": "page-p22",
+      "questionHtml": "المعادلة <span class=\"math-inline\">$x^2 = -\\sqrt{3}$</span> ................",
+      "optionsHtml": [
+        "تقبل حلين هما <span class=\"math-inline\">$-3$</span> و <span class=\"math-inline\">$3$</span>",
+        "تقبل حلا واحدا هو <span class=\"math-inline\">$3$</span>",
+        "لا تقبل أي حل"
+      ],
+      "correctIndices": [
+        2
+      ],
+      "explanationAr": "المربع $x^2 \\ge 0$ دائماً بينما $-\\sqrt{3} < 0$، إذن لا تقبل أي حل حقيقي."
+    },
+    {
+      "id": "C2Q7",
+      "chapterNumber": 2,
+      "chapterTitleAr": "الحساب على الجذور",
+      "questionNumber": 7,
+      "skillId": "4AM-003",
+      "checkPageNumber": 28,
+      "returnPages": [
+        24,
+        25
+      ],
+      "primaryReturnPage": 24,
+      "primaryReturnPageId": "page-p24",
+      "questionHtml": "العدد <span class=\"math-inline\">$\\sqrt{3^2 \\times 7}$</span> يكتب على الشكل .....",
+      "optionsHtml": [
+        "<span class=\"math-inline\">$3\\sqrt{7}$</span>",
+        "<span class=\"math-inline\">$3 \\times 7$</span>",
+        "<span class=\"math-inline\">$3^2 \\times 7^2$</span>"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "explanationAr": "$\\sqrt{3^2 \\times 7} = \\sqrt{3^2} \\times \\sqrt{7} = 3\\sqrt{7}$."
+    },
+    {
+      "id": "C2Q8",
+      "chapterNumber": 2,
+      "chapterTitleAr": "الحساب على الجذور",
+      "questionNumber": 8,
+      "skillId": "4AM-003",
+      "checkPageNumber": 28,
+      "returnPages": [
+        24,
+        25
+      ],
+      "primaryReturnPage": 24,
+      "primaryReturnPageId": "page-p24",
+      "questionHtml": "العدد <span class=\"math-inline\">$\\sqrt{\\dfrac{9}{25}}$</span> يبسط على الشكل ......",
+      "optionsHtml": [
+        "<span class=\"math-inline\">$\\dfrac{81}{625}$</span>",
+        "<span class=\"math-inline\">$\\dfrac{3}{5}$</span>",
+        "<span class=\"math-inline\">$\\dfrac{5}{3}$</span>"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "explanationAr": "$\\sqrt{\\dfrac{9}{25}} = \\dfrac{\\sqrt{9}}{\\sqrt{25}} = \\dfrac{3}{5}$."
+    },
+    {
+      "id": "C2Q9",
+      "chapterNumber": 2,
+      "chapterTitleAr": "الحساب على الجذور",
+      "questionNumber": 9,
+      "skillId": "4AM-003",
+      "checkPageNumber": 28,
+      "returnPages": [
+        24,
+        25
+      ],
+      "primaryReturnPage": 24,
+      "primaryReturnPageId": "page-p24",
+      "questionHtml": "العدد <span class=\"math-inline\">$\\sqrt{\\dfrac{1}{28}}$</span> يكتب .........",
+      "optionsHtml": [
+        "<span class=\"math-inline\">$\\dfrac{1}{\\sqrt{28}}$</span>",
+        "<span class=\"math-inline\">$\\sqrt{28}$</span>",
+        "<span class=\"math-inline\">$\\dfrac{1}{2\\sqrt{7}}$</span>"
+      ],
+      "correctIndices": [
+        0,
+        2
+      ],
+      "explanationAr": "كلتا الكتابتين صحيحتان: $\\sqrt{\\dfrac{1}{28}} = \\dfrac{1}{\\sqrt{28}} = \\dfrac{1}{2\\sqrt{7}}$ (والأخيرة هي الأبسط)."
+    },
+    {
+      "id": "C2Q10",
+      "chapterNumber": 2,
+      "chapterTitleAr": "الحساب على الجذور",
+      "questionNumber": 10,
+      "skillId": "4AM-002",
+      "checkPageNumber": 28,
+      "returnPages": [
+        22,
+        23
+      ],
+      "primaryReturnPage": 22,
+      "primaryReturnPageId": "page-p22",
+      "questionHtml": "المعادلة <span class=\"math-inline\">$x^2 - 7 = 0$</span> ................",
+      "optionsHtml": [
+        "تقبل حلا واحدا هو <span class=\"math-inline\">$\\dfrac{7}{2}$</span>",
+        "تقبل حلين هما <span class=\"math-inline\">$-\\sqrt{7}$</span> و <span class=\"math-inline\">$\\sqrt{7}$</span>",
+        "تقبل حلا واحدا هو <span class=\"math-inline\">$14$</span>"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "explanationAr": "$x^2 - 7 = 0 \\iff x^2 = 7$، ومنه الحلان هما $-\\sqrt{7}$ و $\\sqrt{7}$."
+    },
+    {
+      "id": "C2Q11",
+      "chapterNumber": 2,
+      "chapterTitleAr": "الحساب على الجذور",
+      "questionNumber": 11,
+      "skillId": "4AM-002",
+      "checkPageNumber": 28,
+      "returnPages": [
+        22,
+        23
+      ],
+      "primaryReturnPage": 22,
+      "primaryReturnPageId": "page-p22",
+      "questionHtml": "المعادلة <span class=\"math-inline\">$-x^2 - 16 = 0$</span> ................",
+      "optionsHtml": [
+        "تقبل حلا واحدا هو <span class=\"math-inline\">$4$</span>",
+        "تقبل حلين هما <span class=\"math-inline\">$-4$</span> و <span class=\"math-inline\">$4$</span>",
+        "لا تقبل أي حل"
+      ],
+      "correctIndices": [
+        2
+      ],
+      "explanationAr": "$-x^2 - 16 = 0 \\iff x^2 = -16 < 0$، إذن المعادلة لا تقبل أي حل."
+    },
+    {
+      "id": "C3Q1",
+      "chapterNumber": 3,
+      "chapterTitleAr": "الحساب الحرفي",
+      "questionNumber": 1,
+      "skillId": "4AM-006",
+      "checkPageNumber": 40,
+      "returnPages": [
+        34
+      ],
+      "primaryReturnPage": 34,
+      "primaryReturnPageId": "page-p34",
+      "questionHtml": "نشر الجداء <span class=\"math-inline\">$2x(x + 2)$</span> هو ...",
+      "optionsHtml": [
+        "$2x^2 + 2x$",
+        "$2x^2 + 4x$",
+        "$2x + 4x$"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "explanationAr": "بتوزيع $2x$ على الحدين: $2x \\cdot x + 2x \\cdot 2 = 2x^2 + 4x$."
+    },
+    {
+      "id": "C3Q2",
+      "chapterNumber": 3,
+      "chapterTitleAr": "الحساب الحرفي",
+      "questionNumber": 2,
+      "skillId": "4AM-006",
+      "checkPageNumber": 40,
+      "returnPages": [
+        34
+      ],
+      "primaryReturnPage": 34,
+      "primaryReturnPageId": "page-p34",
+      "questionHtml": "نشر الجداء <span class=\"math-inline\">$(-x)(1 - x)$</span> هو ...",
+      "optionsHtml": [
+        "$x^2 - x$",
+        "$x + x^2$",
+        "$1 - x^2$"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "explanationAr": "$(-x)(1) + (-x)(-x) = -x + x^2 = x^2 - x$."
+    },
+    {
+      "id": "C3Q3",
+      "chapterNumber": 3,
+      "chapterTitleAr": "الحساب الحرفي",
+      "questionNumber": 3,
+      "skillId": "4AM-006",
+      "checkPageNumber": 40,
+      "returnPages": [
+        34
+      ],
+      "primaryReturnPage": 34,
+      "primaryReturnPageId": "page-p34",
+      "questionHtml": "نشر الجداء <span class=\"math-inline\">$(1 - x)(4 + x)$</span> هو ...",
+      "optionsHtml": [
+        "$4 - x^2$",
+        "$4 - 3x - x^2$",
+        "$5 - x^2$"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "explanationAr": "$(1-x)(4+x) = 4 + x - 4x - x^2 = 4 - 3x - x^2$."
+    },
+    {
+      "id": "C3Q4",
+      "chapterNumber": 3,
+      "chapterTitleAr": "الحساب الحرفي",
+      "questionNumber": 4,
+      "skillId": "4AM-006",
+      "checkPageNumber": 40,
+      "returnPages": [
+        34
+      ],
+      "primaryReturnPage": 34,
+      "primaryReturnPageId": "page-p34",
+      "questionHtml": "تحليل العبارة <span class=\"math-inline\">$ab + b$</span> هو ...",
+      "optionsHtml": [
+        "$ab^2$",
+        "$(a + 1)b$",
+        "$2ab$"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "explanationAr": "نستخرج العامل المشترك $b$: $ab + b = ab + 1\\cdot b = (a+1)b$."
+    },
+    {
+      "id": "C3Q5",
+      "chapterNumber": 3,
+      "chapterTitleAr": "الحساب الحرفي",
+      "questionNumber": 5,
+      "skillId": "4AM-006",
+      "checkPageNumber": 40,
+      "returnPages": [
+        34,
+        35
+      ],
+      "primaryReturnPage": 34,
+      "primaryReturnPageId": "page-p34",
+      "questionHtml": "تحليل العبارة <span class=\"math-inline\">$\\sqrt{2}x + 2$</span> هو ...",
+      "optionsHtml": [
+        "$\\sqrt{2}(x + \\sqrt{2})$",
+        "$2\\sqrt{2}x$",
+        "$2(\\frac{\\sqrt{2}}{2}x + 1)$"
+      ],
+      "correctIndices": [
+        0,
+        2
+      ],
+      "explanationAr": "$\\sqrt{2}x + 2 = \\sqrt{2}(x + \\sqrt{2})$ (التحليل الطبيعي)، وتكافئها أيضاً $2(\\frac{\\sqrt{2}}{2}x+1)$."
+    },
+    {
+      "id": "C3Q6",
+      "chapterNumber": 3,
+      "chapterTitleAr": "الحساب الحرفي",
+      "questionNumber": 6,
+      "skillId": "4AM-006",
+      "checkPageNumber": 40,
+      "returnPages": [
+        34,
+        35
+      ],
+      "primaryReturnPage": 34,
+      "primaryReturnPageId": "page-p34",
+      "questionHtml": "تحليل العبارة <span class=\"math-inline\">$a - ab$</span> هو ...",
+      "optionsHtml": [
+        "$a(1 - b)$",
+        "$b(a - 1)$",
+        "$-a^2 b$"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "explanationAr": "نستخرج العامل المشترك $a$: $a - ab = a(1 - b)$."
+    },
+    {
+      "id": "C3Q7",
+      "chapterNumber": 3,
+      "chapterTitleAr": "الحساب الحرفي",
+      "questionNumber": 7,
+      "skillId": "4AM-006",
+      "checkPageNumber": 40,
+      "returnPages": [
+        34,
+        35
+      ],
+      "primaryReturnPage": 34,
+      "primaryReturnPageId": "page-p34",
+      "questionHtml": "نشر العبارة <span class=\"math-inline\">$(\\sqrt{3} + x)^2$</span> هو ...",
+      "optionsHtml": [
+        "$3 + x^2$",
+        "$\\sqrt{3} + x^2$",
+        "$3 + 2\\sqrt{3}x + x^2$"
+      ],
+      "correctIndices": [
+        2
+      ],
+      "explanationAr": "لا تنسَ ضعف الجداء $2ab$: $(\\sqrt{3}+x)^2 = 3 + 2\\sqrt{3}x + x^2$."
+    },
+    {
+      "id": "C3Q8",
+      "chapterNumber": 3,
+      "chapterTitleAr": "الحساب الحرفي",
+      "questionNumber": 8,
+      "skillId": "4AM-006",
+      "checkPageNumber": 40,
+      "returnPages": [
+        34,
+        35
+      ],
+      "primaryReturnPage": 34,
+      "primaryReturnPageId": "page-p34",
+      "questionHtml": "نشر العبارة <span class=\"math-inline\">$(1 - \\sqrt{2}x)^2$</span> هو ...",
+      "optionsHtml": [
+        "$1 - 2x^2$",
+        "$1 - 2\\sqrt{2}x + 2x^2$",
+        "$-2x^2$"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "explanationAr": "حسب $(a-b)^2 = a^2 - 2ab + b^2$: $1 - 2\\sqrt{2}x + 2x^2$."
+    },
+    {
+      "id": "C3Q9",
+      "chapterNumber": 3,
+      "chapterTitleAr": "الحساب الحرفي",
+      "questionNumber": 9,
+      "skillId": "4AM-006",
+      "checkPageNumber": 40,
+      "returnPages": [
+        34,
+        35
+      ],
+      "primaryReturnPage": 34,
+      "primaryReturnPageId": "page-p34",
+      "questionHtml": "العبارة <span class=\"math-inline\">$x^2 + 25$</span> تحلّل على الشكل",
+      "optionsHtml": [
+        "$(x + 5)^2$",
+        "$x^2 + 5^2$",
+        "لا تقبل تحليلا"
+      ],
+      "correctIndices": [
+        2
+      ],
+      "explanationAr": "مجموع مربعين $x^2 + 25$ لا يُحلّل في مجموعة الأعداد الحقيقية (انتبه: $(x+5)^2 = x^2+10x+25$)."
+    },
+    {
+      "id": "C3Q10",
+      "chapterNumber": 3,
+      "chapterTitleAr": "الحساب الحرفي",
+      "questionNumber": 10,
+      "skillId": "4AM-006",
+      "checkPageNumber": 40,
+      "returnPages": [
+        34,
+        36
+      ],
+      "primaryReturnPage": 34,
+      "primaryReturnPageId": "page-p34",
+      "questionHtml": "العبارة <span class=\"math-inline\">$x^2 + 10x + 25$</span> تحلّل على الشكل",
+      "optionsHtml": [
+        "$(x + 5)^2$",
+        "$x^2 + 5^2$",
+        "لا تقبل تحليلا"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "explanationAr": "متطابقة شهيرة أولى: $x^2 + 2(x)(5) + 5^2 = (x+5)^2$."
+    },
+    {
+      "id": "C3Q11",
+      "chapterNumber": 3,
+      "chapterTitleAr": "الحساب الحرفي",
+      "questionNumber": 11,
+      "skillId": "4AM-006",
+      "checkPageNumber": 40,
+      "returnPages": [
+        34,
+        36
+      ],
+      "primaryReturnPage": 34,
+      "primaryReturnPageId": "page-p34",
+      "questionHtml": "العبارة <span class=\"math-inline\">$x^2 - 25$</span> تحلّل على الشكل",
+      "optionsHtml": [
+        "$(x - 5)^2$",
+        "$(x - 5)(x + 5)$",
+        "لا تقبل تحليلا"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "explanationAr": "فرق مربعين: $x^2 - 5^2 = (x-5)(x+5)$."
+    },
+    {
+      "id": "C3Q12",
+      "chapterNumber": 3,
+      "chapterTitleAr": "الحساب الحرفي",
+      "questionNumber": 12,
+      "skillId": "4AM-006",
+      "checkPageNumber": 40,
+      "returnPages": [
+        34,
+        36
+      ],
+      "primaryReturnPage": 34,
+      "primaryReturnPageId": "page-p34",
+      "questionHtml": "العبارة <span class=\"math-inline\">$x^2 - 10x + 25$</span> تحلّل على الشكل",
+      "optionsHtml": [
+        "$(x - 5)(x + 5)$",
+        "$(x - 5)^2$",
+        "لا تقبل تحليلا"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "explanationAr": "متطابقة شهيرة ثانية: $x^2 - 2(x)(5) + 5^2 = (x-5)^2$."
+    },
+    {
+      "id": "C3Q13",
+      "chapterNumber": 3,
+      "chapterTitleAr": "الحساب الحرفي",
+      "questionNumber": 13,
+      "skillId": "4AM-006",
+      "checkPageNumber": 40,
+      "returnPages": [
+        34,
+        36
+      ],
+      "primaryReturnPage": 34,
+      "primaryReturnPageId": "page-p34",
+      "questionHtml": "الجداء <span class=\"math-inline\">$19 \\times 21$</span> يساوي",
+      "optionsHtml": [
+        "$399$",
+        "$401$",
+        "$309$"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "explanationAr": "$19 \\times 21 = (20-1)(20+1) = 20^2 - 1^2 = 400 - 1 = 399$."
+    },
+    {
+      "id": "C4Q1",
+      "chapterNumber": 4,
+      "chapterTitleAr": "المعادلات والمتراجحات من الدرجة الأولى",
+      "questionNumber": 1,
+      "skillId": "4AM-007",
+      "checkPageNumber": 52,
+      "returnPages": [
+        46,
+        47
+      ],
+      "primaryReturnPage": 46,
+      "primaryReturnPageId": "page-p46",
+      "questionHtml": "حلّ المعادلة <span class=\"math-inline\">$-3 + x = 6$</span> هو ...",
+      "optionsHtml": [
+        "$3$",
+        "$9$",
+        "$-9$"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "explanationAr": "نضيف $3$ للطرفين: $x = 6 + 3 = 9$."
+    },
+    {
+      "id": "C4Q2",
+      "chapterNumber": 4,
+      "chapterTitleAr": "المعادلات والمتراجحات من الدرجة الأولى",
+      "questionNumber": 2,
+      "skillId": "4AM-007",
+      "checkPageNumber": 52,
+      "returnPages": [
+        46,
+        47
+      ],
+      "primaryReturnPage": 46,
+      "primaryReturnPageId": "page-p46",
+      "questionHtml": "حلّ المعادلة <span class=\"math-inline\">$3x = 7x$</span> هو ...",
+      "optionsHtml": [
+        "$\\dfrac{7}{3}$",
+        "$0$",
+        "$\\dfrac{3}{7}$"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "explanationAr": "$3x = 7x \\iff 3x - 7x = 0 \\iff -4x = 0 \\iff x = 0$."
+    },
+    {
+      "id": "C4Q3",
+      "chapterNumber": 4,
+      "chapterTitleAr": "المعادلات والمتراجحات من الدرجة الأولى",
+      "questionNumber": 3,
+      "skillId": "4AM-007",
+      "checkPageNumber": 52,
+      "returnPages": [
+        46,
+        47
+      ],
+      "primaryReturnPage": 46,
+      "primaryReturnPageId": "page-p46",
+      "questionHtml": "المعادلة <span class=\"math-inline\">$(x - 4)(3x + 6) = 0$</span> تقبل ...",
+      "optionsHtml": [
+        "حلاّ واحدا هو $4$",
+        "حلاّ واحدا هو $-2$",
+        "حلّين هما $4$ و $-2$"
+      ],
+      "correctIndices": [
+        2
+      ],
+      "explanationAr": "معادلة جداء معدوم: $x-4=0$ يعطي $x=4$ أو $3x+6=0$ يعطي $x=-2$."
+    },
+    {
+      "id": "C4Q4",
+      "chapterNumber": 4,
+      "chapterTitleAr": "المعادلات والمتراجحات من الدرجة الأولى",
+      "questionNumber": 4,
+      "skillId": "4AM-007",
+      "checkPageNumber": 52,
+      "returnPages": [
+        46,
+        47
+      ],
+      "primaryReturnPage": 46,
+      "primaryReturnPageId": "page-p46",
+      "questionHtml": "المعادلة <span class=\"math-inline\">$x^2 - 4 = 0$</span> تقبل ...",
+      "optionsHtml": [
+        "حلّين هما $2$ و $-2$",
+        "حلاّ واحدا هو $2$",
+        "حلاّ واحدا هو $-2$"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "explanationAr": "$x^2 - 4 = (x-2)(x+2) = 0$ تقبل حلين هما $2$ و $-2$."
+    },
+    {
+      "id": "C4Q5",
+      "chapterNumber": 4,
+      "chapterTitleAr": "المعادلات والمتراجحات من الدرجة الأولى",
+      "questionNumber": 5,
+      "skillId": "4AM-007",
+      "checkPageNumber": 52,
+      "returnPages": [
+        48,
+        49
+      ],
+      "primaryReturnPage": 48,
+      "primaryReturnPageId": "page-p48",
+      "questionHtml": "إذا كان <span class=\"math-inline\">$x \\ge -2$</span> فإنّ ...",
+      "optionsHtml": [
+        "$2x + 4 \\ge 0$",
+        "$2x - 4 < 0$",
+        "$2x \\ge -2$"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "explanationAr": "من $x \\ge -2$ نضرب في $2 > 0$ فنجد $2x \\ge -4$ ومنه $2x + 4 \\ge 0$."
+    },
+    {
+      "id": "C4Q6",
+      "chapterNumber": 4,
+      "chapterTitleAr": "المعادلات والمتراجحات من الدرجة الأولى",
+      "questionNumber": 6,
+      "skillId": "4AM-007",
+      "checkPageNumber": 52,
+      "returnPages": [
+        48,
+        49
+      ],
+      "primaryReturnPage": 48,
+      "primaryReturnPageId": "page-p48",
+      "questionHtml": "التمثيل على مستقيم مدرّج للأعداد <span class=\"math-inline\">$x$</span> حيث <span class=\"math-inline\">$x > -2$</span> هو ...",
+      "optionsHtml": [
+        "<svg viewBox=\"0 0 88 24\" width=\"76\" aria-label=\"تمثيل x أكبر من -2\">\n              <line x1=\"6\" y1=\"10\" x2=\"40\" y2=\"10\" stroke=\"#1B1B1A\" stroke-width=\"1.2\"/>\n              <line x1=\"40\" y1=\"10\" x2=\"78\" y2=\"10\" stroke=\"#D13B2E\" stroke-width=\"2\"/>\n              <polygon points=\"78,7.5 84,10 78,12.5\" fill=\"#D13B2E\"/>\n              <polyline points=\"35,4 40,4 40,16 35,16\" fill=\"none\" stroke=\"#1B1B1A\" stroke-width=\"1.3\"/>\n              <text x=\"40\" y=\"23\" text-anchor=\"middle\" font-size=\"8\" font-family=\"serif\" direction=\"ltr\">-2</text>\n            </svg>",
+        "<svg viewBox=\"0 0 88 24\" width=\"76\" aria-label=\"تمثيل x أصغر من أو يساوي -2\">\n              <line x1=\"6\" y1=\"10\" x2=\"48\" y2=\"10\" stroke=\"#D13B2E\" stroke-width=\"2\"/>\n              <line x1=\"48\" y1=\"10\" x2=\"78\" y2=\"10\" stroke=\"#1B1B1A\" stroke-width=\"1.2\"/>\n              <polygon points=\"78,7.5 84,10 78,12.5\" fill=\"#1B1B1A\"/>\n              <polyline points=\"43,4 48,4 48,16 43,16\" fill=\"none\" stroke=\"#1B1B1A\" stroke-width=\"1.3\"/>\n              <text x=\"48\" y=\"23\" text-anchor=\"middle\" font-size=\"8\" font-family=\"serif\" direction=\"ltr\">-2</text>\n            </svg>",
+        "<svg viewBox=\"0 0 88 24\" width=\"76\" aria-label=\"تمثيل x أكبر من أو يساوي 0\">\n              <line x1=\"6\" y1=\"10\" x2=\"40\" y2=\"10\" stroke=\"#1B1B1A\" stroke-width=\"1.2\"/>\n              <line x1=\"40\" y1=\"10\" x2=\"78\" y2=\"10\" stroke=\"#D13B2E\" stroke-width=\"2\"/>\n              <polygon points=\"78,7.5 84,10 78,12.5\" fill=\"#D13B2E\"/>\n              <polyline points=\"45,4 40,4 40,16 45,16\" fill=\"none\" stroke=\"#1B1B1A\" stroke-width=\"1.3\"/>\n              <text x=\"40\" y=\"23\" text-anchor=\"middle\" font-size=\"8\" font-family=\"serif\">0</text>\n            </svg>"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "explanationAr": "الأعداد الأكبر تماماً من $-2$ تقع على يمين $-2$ والعارضة موجهة للجهة المشطوبة (لا تشمل $-2$)."
+    },
+    {
+      "id": "C4Q7",
+      "chapterNumber": 4,
+      "chapterTitleAr": "المعادلات والمتراجحات من الدرجة الأولى",
+      "questionNumber": 7,
+      "skillId": "4AM-007",
+      "checkPageNumber": 52,
+      "returnPages": [
+        48,
+        49
+      ],
+      "primaryReturnPage": 48,
+      "primaryReturnPageId": "page-p48",
+      "questionHtml": "العدد <span class=\"math-inline\">$-2$</span> هو حلّ للمتراجحة ...",
+      "optionsHtml": [
+        "$3x < -7$",
+        "$2x + 3 < 0$",
+        "$-x + 1 < 0$"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "explanationAr": "نعوض $x=-2$: $2(-2)+3 = -1 < 0$ محقّقة، بينما $3(-2)=-6 \\not< -7$ و $-(-2)+1=3 \\not< 0$."
+    },
+    {
+      "id": "C4Q8",
+      "chapterNumber": 4,
+      "chapterTitleAr": "المعادلات والمتراجحات من الدرجة الأولى",
+      "questionNumber": 8,
+      "skillId": "4AM-007",
+      "checkPageNumber": 52,
+      "returnPages": [
+        48,
+        49
+      ],
+      "primaryReturnPage": 48,
+      "primaryReturnPageId": "page-p48",
+      "questionHtml": "حلول المتراجحة <span class=\"math-inline\">$-\\dfrac{1}{4}x > 1$</span> هي الأعداد <span class=\"math-inline\">$x$</span> حيث ...",
+      "optionsHtml": [
+        "$x > 4$",
+        "$x < -4$",
+        "$x > -4$"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "explanationAr": "عند الضرب في العدد السالب $-4$ نعكس اتجاه المتراجحة: $x < -4$."
+    },
+    {
+      "id": "C4Q9",
+      "chapterNumber": 4,
+      "chapterTitleAr": "المعادلات والمتراجحات من الدرجة الأولى",
+      "questionNumber": 9,
+      "skillId": "4AM-007",
+      "checkPageNumber": 52,
+      "returnPages": [
+        48,
+        49
+      ],
+      "primaryReturnPage": 48,
+      "primaryReturnPageId": "page-p48",
+      "questionHtml": "التمثيل البياني لحلول المتراجحة <span class=\"math-inline\">$x + 2 > -1$</span> هو ...",
+      "optionsHtml": [
+        "<svg viewBox=\"0 0 88 24\" width=\"76\" aria-label=\"تمثيل x أكبر تماما من -3\">\n              <line x1=\"6\" y1=\"10\" x2=\"40\" y2=\"10\" stroke=\"#1B1B1A\" stroke-width=\"1.2\"/>\n              <line x1=\"40\" y1=\"10\" x2=\"78\" y2=\"10\" stroke=\"#D13B2E\" stroke-width=\"2\"/>\n              <polygon points=\"78,7.5 84,10 78,12.5\" fill=\"#D13B2E\"/>\n              <polyline points=\"35,4 40,4 40,16 35,16\" fill=\"none\" stroke=\"#1B1B1A\" stroke-width=\"1.3\"/>\n              <text x=\"40\" y=\"23\" text-anchor=\"middle\" font-size=\"8\" font-family=\"serif\" direction=\"ltr\">-3</text>\n            </svg>",
+        "<svg viewBox=\"0 0 88 24\" width=\"76\" aria-label=\"تمثيل x أكبر من أو يساوي -3\">\n              <line x1=\"6\" y1=\"10\" x2=\"40\" y2=\"10\" stroke=\"#1B1B1A\" stroke-width=\"1.2\"/>\n              <line x1=\"40\" y1=\"10\" x2=\"78\" y2=\"10\" stroke=\"#D13B2E\" stroke-width=\"2\"/>\n              <polygon points=\"78,7.5 84,10 78,12.5\" fill=\"#D13B2E\"/>\n              <polyline points=\"45,4 40,4 40,16 45,16\" fill=\"none\" stroke=\"#1B1B1A\" stroke-width=\"1.3\"/>\n              <text x=\"40\" y=\"23\" text-anchor=\"middle\" font-size=\"8\" font-family=\"serif\" direction=\"ltr\">-3</text>\n            </svg>",
+        "<svg viewBox=\"0 0 88 24\" width=\"76\" aria-label=\"تمثيل x أصغر من -3\">\n              <line x1=\"6\" y1=\"10\" x2=\"48\" y2=\"10\" stroke=\"#D13B2E\" stroke-width=\"2\"/>\n              <line x1=\"48\" y1=\"10\" x2=\"78\" y2=\"10\" stroke=\"#1B1B1A\" stroke-width=\"1.2\"/>\n              <polygon points=\"78,7.5 84,10 78,12.5\" fill=\"#1B1B1A\"/>\n              <polyline points=\"53,4 48,4 48,16 53,16\" fill=\"none\" stroke=\"#1B1B1A\" stroke-width=\"1.3\"/>\n              <text x=\"48\" y=\"23\" text-anchor=\"middle\" font-size=\"8\" font-family=\"serif\" direction=\"ltr\">-3</text>\n            </svg>"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "explanationAr": "$x + 2 > -1 \\iff x > -3$: يمين $-3$ مع عارضة مستثنية للعدد $-3$."
+    },
+    {
+      "id": "C5Q1",
+      "chapterNumber": 5,
+      "chapterTitleAr": "جمل معادلتين من الدرجة الأولى بمجهولين",
+      "questionNumber": 1,
+      "skillId": "4AM-010",
+      "checkPageNumber": 62,
+      "returnPages": [
+        58
+      ],
+      "primaryReturnPage": 58,
+      "primaryReturnPageId": "page-p58",
+      "questionHtml": "المعادلة <span class=\"math-inline\">$5x - 2 = y$</span> هي معادلة من الدرجة الأولى ...",
+      "optionsHtml": [
+        "ذات المجهول <span class=\"math-inline\">$x$</span>",
+        "ذات المجهولين <span class=\"math-inline\">$x$</span> و <span class=\"math-inline\">$y$</span>",
+        "ذات المجهول <span class=\"math-inline\">$y$</span>"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "explanationAr": "تتضمن مجهولين $x$ و $y$ مرفوعين للأس $1$ فهي معادلة من الدرجة الأولى بمجهولين."
+    },
+    {
+      "id": "C5Q2",
+      "chapterNumber": 5,
+      "chapterTitleAr": "جمل معادلتين من الدرجة الأولى بمجهولين",
+      "questionNumber": 2,
+      "skillId": "4AM-010",
+      "checkPageNumber": 62,
+      "returnPages": [
+        58
+      ],
+      "primaryReturnPage": 58,
+      "primaryReturnPageId": "page-p58",
+      "questionHtml": "الثنائية <span class=\"math-inline\">$(0 \\,;\\, 0)$</span> هي حلّ للمعادلة ...",
+      "optionsHtml": [
+        "$4x - y = 0$",
+        "$x - 2y = 1$",
+        "$\\dfrac{1}{2}x - y = 2$"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "explanationAr": "بالتعويض: $4(0) - 0 = 0$ محقّقة."
+    },
+    {
+      "id": "C5Q3",
+      "chapterNumber": 5,
+      "chapterTitleAr": "جمل معادلتين من الدرجة الأولى بمجهولين",
+      "questionNumber": 3,
+      "skillId": "4AM-010",
+      "checkPageNumber": 62,
+      "returnPages": [
+        58
+      ],
+      "primaryReturnPage": 58,
+      "primaryReturnPageId": "page-p58",
+      "questionHtml": "الثنائية <span class=\"math-inline\">$\\left(\\dfrac{1}{2} \\,;\\, -\\dfrac{1}{2}\\right)$</span> هي حلّ للمعادلة ...",
+      "optionsHtml": [
+        "$x + y = 0$",
+        "$2x - y = 0$",
+        "$\\dfrac{1}{2}x + y = 1$"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "explanationAr": "بالتعويض: $\\dfrac{1}{2} + \\left(-\\dfrac{1}{2}\\right) = 0$ محقّقة."
+    },
+    {
+      "id": "C5Q4",
+      "chapterNumber": 5,
+      "chapterTitleAr": "جمل معادلتين من الدرجة الأولى بمجهولين",
+      "questionNumber": 4,
+      "skillId": "4AM-010",
+      "checkPageNumber": 62,
+      "returnPages": [
+        58
+      ],
+      "primaryReturnPage": 58,
+      "primaryReturnPageId": "page-p58",
+      "questionHtml": "الجملة <span class=\"math-inline\">$\\begin{cases} 3a - b = 4 \\\\ a + 2b = -1 \\end{cases}$</span> هي ...",
+      "optionsHtml": [
+        "جملة معادلتين بمجهول واحد",
+        "ليست من الدرجة الأولى",
+        "جملة معادلتين من الدرجة الأولى بمجهولين <span class=\"math-inline\">$a$</span> و <span class=\"math-inline\">$b$</span>"
+      ],
+      "correctIndices": [
+        2
+      ],
+      "explanationAr": "جملة معادلتين من الدرجة الأولى بمجهولين $a$ و $b$."
+    },
+    {
+      "id": "C5Q5",
+      "chapterNumber": 5,
+      "chapterTitleAr": "جمل معادلتين من الدرجة الأولى بمجهولين",
+      "questionNumber": 5,
+      "skillId": "4AM-010",
+      "checkPageNumber": 62,
+      "returnPages": [
+        59
+      ],
+      "primaryReturnPage": 59,
+      "primaryReturnPageId": "page-p59",
+      "questionHtml": "حلّ الجملة <span class=\"math-inline\">$\\begin{cases} 2x - y = 1 \\\\ 2x + y = 7 \\end{cases}$</span> هو ...",
+      "optionsHtml": [
+        "$(2 \\,;\\, 3)$",
+        "$(3 \\,;\\, 2)$",
+        "$(1 \\,;\\, 5)$"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "explanationAr": "بالجمع طرفاً لطرف: $4x = 8 \\implies x = 2$، وبالتعويض $y = 3$؛ إذن الحل $(2\\,;\\,3)$."
+    },
+    {
+      "id": "C5Q6",
+      "chapterNumber": 5,
+      "chapterTitleAr": "جمل معادلتين من الدرجة الأولى بمجهولين",
+      "questionNumber": 6,
+      "skillId": "4AM-010",
+      "checkPageNumber": 62,
+      "returnPages": [
+        58
+      ],
+      "primaryReturnPage": 58,
+      "primaryReturnPageId": "page-p58",
+      "questionHtml": "من المعادلة <span class=\"math-inline\">$4x - y = 3$</span> ينتج أنّ ...",
+      "optionsHtml": [
+        "$y = 4x - 3$",
+        "$x = \\dfrac{y - 3}{4}$",
+        "$4x = 3 - y$"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "explanationAr": "من $4x - y = 3$ ننقل $y$ و $3$ فنجد $y = 4x - 3$."
+    },
+    {
+      "id": "C5Q7",
+      "chapterNumber": 5,
+      "chapterTitleAr": "جمل معادلتين من الدرجة الأولى بمجهولين",
+      "questionNumber": 7,
+      "skillId": "4AM-010",
+      "checkPageNumber": 62,
+      "returnPages": [
+        58,
+        59
+      ],
+      "primaryReturnPage": 58,
+      "primaryReturnPageId": "page-p58",
+      "questionHtml": "<span class=\"math-inline\">$x$</span> و <span class=\"math-inline\">$y$</span> قيسا زاويتين متكاملتين حيث يزيد <span class=\"math-inline\">$x$</span> عن <span class=\"math-inline\">$y$</span> بـ <span class=\"math-inline\">$20^\\circ$</span>. لإيجاد <span class=\"math-inline\">$x$</span> و <span class=\"math-inline\">$y$</span> نحلّ الجملة:",
+      "optionsHtml": [
+        "$\\begin{cases} x + y = 180 \\\\ x = y + 20 \\end{cases}$",
+        "$\\begin{cases} x + y = 90 \\\\ x = y + 20 \\end{cases}$",
+        "$\\begin{cases} x + y = 180 \\\\ y = x + 20 \\end{cases}$"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "explanationAr": "متكاملتان تعني $x + y = 180$، ويزيد $x$ عن $y$ بـ $20^\\circ$ تعني $x = y + 20$."
+    },
+    {
+      "id": "C6Q1",
+      "chapterNumber": 6,
+      "chapterTitleAr": "الدالة الخطية والتناسبية",
+      "questionNumber": 1,
+      "skillId": "4AM-011",
+      "checkPageNumber": 74,
+      "returnPages": [
+        68
+      ],
+      "primaryReturnPage": 68,
+      "primaryReturnPageId": "page-p68",
+      "questionHtml": "معامل الدالة الخطّية التي يشمل بيانها <span class=\"math-inline\">$A(4\\,;\\,10)$</span> هو:",
+      "optionsHtml": [
+        "$4$",
+        "$2{,}5$",
+        "$0{,}4$"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "explanationAr": "معامل الدالة الخطية هو $a = \\dfrac{y_A}{x_A} = \\dfrac{10}{4} = 2{,}5$."
+    },
+    {
+      "id": "C6Q2",
+      "chapterNumber": 6,
+      "chapterTitleAr": "الدالة الخطية والتناسبية",
+      "questionNumber": 2,
+      "skillId": "4AM-011",
+      "checkPageNumber": 74,
+      "returnPages": [
+        69
+      ],
+      "primaryReturnPage": 69,
+      "primaryReturnPageId": "page-p69",
+      "questionHtml": "<span class=\"math-inline\">$-12$</span> هي صورة <span class=\"math-inline\">$-8$</span> بالدالة الخطّية:",
+      "optionsHtml": [
+        "$f: x \\mapsto \\dfrac{8}{12}x$",
+        "$g: x \\mapsto 1{,}5x$",
+        "$h: x \\mapsto -1{,}5x$"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "explanationAr": "المعامل $a = \\dfrac{-12}{-8} = 1{,}5$، إذن $g(x) = 1{,}5x$."
+    },
+    {
+      "id": "C6Q3",
+      "chapterNumber": 6,
+      "chapterTitleAr": "الدالة الخطية والتناسبية",
+      "questionNumber": 3,
+      "skillId": "4AM-011",
+      "checkPageNumber": 74,
+      "returnPages": [
+        69
+      ],
+      "primaryReturnPage": 69,
+      "primaryReturnPageId": "page-p69",
+      "questionHtml": "<span class=\"math-inline\">$6$</span> هو العدد الذي صورته <span class=\"math-inline\">$15$</span> بالدالة الخطّية:",
+      "optionsHtml": [
+        "$f: x \\mapsto 2{,}5x$",
+        "$g: x \\mapsto \\dfrac{6}{15}x$",
+        "$h: x \\mapsto 0{,}4x$"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "explanationAr": "$f(6) = 15 \\implies a = \\dfrac{15}{6} = 2{,}5$، إذن $f(x) = 2{,}5x$."
+    },
+    {
+      "id": "C6Q4",
+      "chapterNumber": 6,
+      "chapterTitleAr": "الدالة الخطية والتناسبية",
+      "questionNumber": 4,
+      "skillId": "4AM-011",
+      "checkPageNumber": 74,
+      "returnPages": [
+        68,
+        69
+      ],
+      "primaryReturnPage": 68,
+      "primaryReturnPageId": "page-p68",
+      "questionHtml": "المستقيم <span class=\"math-inline\">$(D)$</span> أدناه يمثّل الدالة:\n            <svg viewBox=\"0 0 116 38\" width=\"108\" style=\"display:block; margin-top:1mm;\" aria-label=\"مستقيم يمر بالمبدأ وبـ (2, 0.5)\">\n              <line x1=\"8\" y1=\"28\" x2=\"108\" y2=\"28\" stroke=\"#1B1B1A\" stroke-width=\"0.9\"/>\n              <line x1=\"34\" y1=\"35\" x2=\"34\" y2=\"4\" stroke=\"#1B1B1A\" stroke-width=\"0.9\"/>\n              <line x1=\"12\" y1=\"33.5\" x2=\"104\" y2=\"10.5\" stroke=\"#C8543C\" stroke-width=\"1.4\"/>\n              <circle cx=\"84\" cy=\"15.5\" r=\"1.8\" fill=\"#26648E\"/>\n              <g font-size=\"6.5\" font-family=\"sans-serif\" fill=\"#1B1B1A\">\n                <text x=\"27\" y=\"34\">0</text><text x=\"82\" y=\"35\">2</text><text x=\"17\" y=\"18\">0,5</text>\n              </g>\n            </svg>",
+      "optionsHtml": [
+        "$f: x \\mapsto x + 0{,}25$",
+        "$g: x \\mapsto 0{,}5x$",
+        "$h: x \\mapsto 0{,}25x$"
+      ],
+      "correctIndices": [
+        2
+      ],
+      "explanationAr": "المستقيم يشمل المبدأ والنقطة $(2\\,;\\,0{,}5)$، إذن $a = \\dfrac{0{,}5}{2} = 0{,}25$."
+    },
+    {
+      "id": "C6Q5",
+      "chapterNumber": 6,
+      "chapterTitleAr": "الدالة الخطية والتناسبية",
+      "questionNumber": 5,
+      "skillId": "4AM-011",
+      "checkPageNumber": 74,
+      "returnPages": [
+        68,
+        69
+      ],
+      "primaryReturnPage": 68,
+      "primaryReturnPageId": "page-p68",
+      "questionHtml": "<span class=\"math-inline\">$f$</span> دالة خطّية حيث <span class=\"math-inline\">$f(m) = n$</span> (<span class=\"math-inline\">$m \\neq 0$</span>)، معاملها هو:",
+      "optionsHtml": [
+        "$\\dfrac{n}{m}$",
+        "$mn$",
+        "$\\dfrac{m}{n}$"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "explanationAr": "من $f(m) = am = n$ ($m\\neq 0$) نستنتج $a = \\dfrac{n}{m}$."
+    },
+    {
+      "id": "C6Q6",
+      "chapterNumber": 6,
+      "chapterTitleAr": "الدالة الخطية والتناسبية",
+      "questionNumber": 6,
+      "skillId": "4AM-011",
+      "checkPageNumber": 74,
+      "returnPages": [
+        68
+      ],
+      "primaryReturnPage": 68,
+      "primaryReturnPageId": "page-p68",
+      "questionHtml": "معامل الدالة الخطّية <span class=\"math-inline\">$f$</span> للجدول <span class=\"math-inline\">$(x: -5, 15, 25 \\text{ ؛ } f(x): 2, -6, -10)$</span> هو:",
+      "optionsHtml": [
+        "$-\\dfrac{5}{2}$",
+        "$-0{,}4$",
+        "$0{,}4$"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "explanationAr": "$a = \\dfrac{f(-5)}{-5} = \\dfrac{2}{-5} = -0{,}4$ (ونتحقق: $-0{,}4\\times 15=-6$)."
+    },
+    {
+      "id": "C6Q7",
+      "chapterNumber": 6,
+      "chapterTitleAr": "الدالة الخطية والتناسبية",
+      "questionNumber": 7,
+      "skillId": "4AM-011",
+      "checkPageNumber": 74,
+      "returnPages": [
+        70,
+        71
+      ],
+      "primaryReturnPage": 70,
+      "primaryReturnPageId": "page-p70",
+      "questionHtml": "<span class=\"math-inline\">$5\\,\\text{cm}^3$</span> من الفضة تزن <span class=\"math-inline\">$52{,}5\\,\\text{g}$</span>؛ إذن الكتلة الحجمية للفضة هي:",
+      "optionsHtml": [
+        "$10\\,500\\,\\text{kg/m}^3$",
+        "$10{,}5\\,\\text{kg/L}$",
+        "$10{,}5\\,\\text{g/cm}^3$"
+      ],
+      "correctIndices": [
+        0,
+        1,
+        2
+      ],
+      "explanationAr": "$\\rho = \\dfrac{52{,}5}{5} = 10{,}5\\,\\text{g/cm}^3 = 10{,}5\\,\\text{kg/L} = 10\\,500\\,\\text{kg/m}^3$ — جميع الإجابات الثلاث صحيحة ومتكافئة!"
+    },
+    {
+      "id": "C6Q8",
+      "chapterNumber": 6,
+      "chapterTitleAr": "الدالة الخطية والتناسبية",
+      "questionNumber": 8,
+      "skillId": "4AM-011",
+      "checkPageNumber": 74,
+      "returnPages": [
+        70,
+        71
+      ],
+      "primaryReturnPage": 70,
+      "primaryReturnPageId": "page-p70",
+      "questionHtml": "يُترجم تخفيض مقدار بنسبة <span class=\"math-inline\">$15\\%$</span> بالدالة الخطّية:",
+      "optionsHtml": [
+        "$f: x \\mapsto 0{,}85x$",
+        "$g: x \\mapsto x - 15$",
+        "$h: x \\mapsto 0{,}15x$"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "explanationAr": "تخفيض بنسبة $15\\%$ يوافق الضرب في $\\left(1 - \\dfrac{15}{100}\\right) = 0{,}85$."
+    },
+    {
+      "id": "C7Q1",
+      "chapterNumber": 7,
+      "chapterTitleAr": "الدالة التآلفية",
+      "questionNumber": 1,
+      "skillId": "4AM-012",
+      "checkPageNumber": 88,
+      "returnPages": [
+        80
+      ],
+      "primaryReturnPage": 80,
+      "primaryReturnPageId": "page-p80",
+      "questionHtml": "الدالة <span class=\"math-inline\">$x \\mapsto (4x + 2) - 2(x + 1)$</span> هي ...",
+      "optionsHtml": [
+        "دالة خطية",
+        "دالة تآلفية",
+        "ليست تآلفية"
+      ],
+      "correctIndices": [
+        0,
+        1
+      ],
+      "explanationAr": "بعد التبسيط نجد $2x$: فهي دالة خطية (وكل دالة خطية هي حالة خاصة من الدالة التآلفية حيث $b=0$)."
+    },
+    {
+      "id": "C7Q2",
+      "chapterNumber": 7,
+      "chapterTitleAr": "الدالة التآلفية",
+      "questionNumber": 2,
+      "skillId": "4AM-012",
+      "checkPageNumber": 88,
+      "returnPages": [
+        80
+      ],
+      "primaryReturnPage": 80,
+      "primaryReturnPageId": "page-p80",
+      "questionHtml": "معاملا الدالة <span class=\"math-inline\">$f(x) = 5x - 3$</span> هما ...",
+      "optionsHtml": [
+        "$a = 5$ و $b = -3$",
+        "$a = -3$ و $b = 5$",
+        "لا يمكن تعيينهما"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "explanationAr": "في $f(x) = ax + b$: معامل التوجيه $a = 5$ والترتيب إلى المبدأ $b = -3$."
+    },
+    {
+      "id": "C7Q3",
+      "chapterNumber": 7,
+      "chapterTitleAr": "الدالة التآلفية",
+      "questionNumber": 3,
+      "skillId": "4AM-012",
+      "checkPageNumber": 88,
+      "returnPages": [
+        80,
+        81
+      ],
+      "primaryReturnPage": 80,
+      "primaryReturnPageId": "page-p80",
+      "questionHtml": "<span class=\"math-inline\">$f(x) = \\sqrt{3}x - 2$</span>؛ صورة <span class=\"math-inline\">$\\sqrt{3}$</span> هي ...",
+      "optionsHtml": [
+        "$1$",
+        "$\\sqrt{3} - 2$",
+        "$0$"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "explanationAr": "$f(\\sqrt{3}) = \\sqrt{3}\\times\\sqrt{3} - 2 = 3 - 2 = 1$."
+    },
+    {
+      "id": "C7Q4",
+      "chapterNumber": 7,
+      "chapterTitleAr": "الدالة التآلفية",
+      "questionNumber": 4,
+      "skillId": "4AM-012",
+      "checkPageNumber": 88,
+      "returnPages": [
+        80,
+        81
+      ],
+      "primaryReturnPage": 80,
+      "primaryReturnPageId": "page-p80",
+      "questionHtml": "<span class=\"math-inline\">$g(x) = \\dfrac{1}{2}x - 3$</span>؛ العدد الذي صورته <span class=\"math-inline\">$-1$</span> هو ...",
+      "optionsHtml": [
+        "$-4$",
+        "$4$",
+        "$2$"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "explanationAr": "نحل $\\dfrac{1}{2}x - 3 = -1 \\implies \\dfrac{1}{2}x = 2 \\implies x = 4$."
+    },
+    {
+      "id": "C7Q5",
+      "chapterNumber": 7,
+      "chapterTitleAr": "الدالة التآلفية",
+      "questionNumber": 5,
+      "skillId": "4AM-012",
+      "checkPageNumber": 88,
+      "returnPages": [
+        81,
+        83
+      ],
+      "primaryReturnPage": 81,
+      "primaryReturnPageId": "page-p81",
+      "questionHtml": "<span class=\"math-inline\">$(d)$</span> التمثيل البياني لدالة تآلفية.\n            <div style=\"text-align:center; margin-top:1mm;\">\n              \n              <svg viewBox=\"0 0 92 52\" width=\"84\" aria-label=\"مستقيم يمر بـ (0;2) و (2;0)\">\n                <line x1=\"8\" y1=\"42\" x2=\"86\" y2=\"42\" stroke=\"#1B1B1A\" stroke-width=\"0.9\"/>\n                <line x1=\"26\" y1=\"49\" x2=\"26\" y2=\"4\" stroke=\"#1B1B1A\" stroke-width=\"0.9\"/>\n                <line x1=\"16\" y1=\"8\" x2=\"66\" y2=\"48\" stroke=\"#D86B32\" stroke-width=\"1.4\"/>\n                <g font-size=\"6.5\" font-family=\"sans-serif\" fill=\"#1B1B1A\">\n                  <text x=\"19\" y=\"49\">0</text><text x=\"41\" y=\"49\">1</text><text x=\"57\" y=\"49\">2</text>\n                  <text x=\"18\" y=\"31\">1</text><text x=\"18\" y=\"18\">2</text>\n                </g>\n              </svg>\n            </div>",
+      "optionsHtml": [
+        "صورة $-1$ هي $3$<br>والعدد الذي صورته $1$ هو $1$",
+        "صورة $1$ هي $-1$<br>والعدد الذي صورته $0$ هو $3$",
+        "لا يمكن قراءة صورة $-1$"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "explanationAr": "من البيان ($y = -x + 2$): صورة $-1$ هي $3$، والعدد الذي صورته $1$ هو $1$."
+    },
+    {
+      "id": "C7Q6",
+      "chapterNumber": 7,
+      "chapterTitleAr": "الدالة التآلفية",
+      "questionNumber": 6,
+      "skillId": "4AM-012",
+      "checkPageNumber": 88,
+      "returnPages": [
+        83
+      ],
+      "primaryReturnPage": 83,
+      "primaryReturnPageId": "page-p83",
+      "questionHtml": "<span class=\"math-inline\">$f(x) = ax + b$</span> حيث <span class=\"math-inline\">$f(3) = -1$</span> و <span class=\"math-inline\">$f(-1) = 3$</span> إذن ...",
+      "optionsHtml": [
+        "$a = -1$",
+        "$a = 1$",
+        "لا يمكن حساب $a$"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "explanationAr": "$a = \\dfrac{f(3)-f(-1)}{3-(-1)} = \\dfrac{-1-3}{4} = -1$."
+    },
+    {
+      "id": "C7Q7",
+      "chapterNumber": 7,
+      "chapterTitleAr": "الدالة التآلفية",
+      "questionNumber": 7,
+      "skillId": "4AM-012",
+      "checkPageNumber": 88,
+      "returnPages": [
+        83
+      ],
+      "primaryReturnPage": 83,
+      "primaryReturnPageId": "page-p83",
+      "questionHtml": "<span class=\"math-inline\">$g$</span> دالة تآلفية حيث <span class=\"math-inline\">$g(2) = 3$</span> و <span class=\"math-inline\">$g(-3) = -2$</span> إذن ...",
+      "optionsHtml": [
+        "$g(x) = x + 1$",
+        "$g(x) = x - 1$",
+        "$g(x) = -x + 1$"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "explanationAr": "$a = \\dfrac{3-(-2)}{2-(-3)} = 1$ ثم $b = g(2)-2 = 1$، إذن $g(x) = x + 1$."
+    },
+    {
+      "id": "C8Q1",
+      "chapterNumber": 8,
+      "chapterTitleAr": "الإحصاء",
+      "questionNumber": 1,
+      "skillId": "4AM-015",
+      "checkPageNumber": 100,
+      "returnPages": [
+        94,
+        95
+      ],
+      "primaryReturnPage": 94,
+      "primaryReturnPageId": "page-p94",
+      "questionHtml": "في الجدول الإحصائي أدناه:\n            <table class=\"act-table\" style=\"font-size:7.6pt; margin:1mm 0;\">\n              <tr><th>القيمة</th><td>$6$</td><td>$10$</td><td>$15$</td><td>$24$</td></tr>\n              <tr><th>التكرار</th><td>$5$</td><td>$9$</td><td>$4$</td><td>$2$</td></tr>\n            </table>\n            التكرار المجمّع الصاعد للقيمة <span class=\"math-inline\">$15$</span> هو:",
+      "optionsHtml": [
+        "$14$",
+        "$18$",
+        "$20$"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "explanationAr": "التكرار المجمّع الصاعد للقيمة $15$ هو مجموع التكرارات حتى $15$: $5 + 9 + 4 = 18$."
+    },
+    {
+      "id": "C8Q2",
+      "chapterNumber": 8,
+      "chapterTitleAr": "الإحصاء",
+      "questionNumber": 2,
+      "skillId": "4AM-015",
+      "checkPageNumber": 100,
+      "returnPages": [
+        94,
+        95
+      ],
+      "primaryReturnPage": 94,
+      "primaryReturnPageId": "page-p94",
+      "questionHtml": "في الجدول الإحصائي أدناه:\n            <table class=\"act-table\" style=\"font-size:7.6pt; margin:1mm 0;\">\n              <tr><th>القيمة</th><td>$10$</td><td>$20$</td><td>$30$</td><td>$40$</td></tr>\n              <tr><th>التكرار</th><td>$40$</td><td>$50$</td><td>$60$</td><td>$70$</td></tr>\n            </table>\n            التكرار المجمّع النازل للقيمة <span class=\"math-inline\">$30$</span> هو:",
+      "optionsHtml": [
+        "$60$",
+        "$130$",
+        "$220$"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "explanationAr": "التكرار المجمّع النازل للقيمة $30$ هو مجموع التكرارات بدءاً من $30$: $60 + 70 = 130$."
+    },
+    {
+      "id": "C8Q3",
+      "chapterNumber": 8,
+      "chapterTitleAr": "الإحصاء",
+      "questionNumber": 3,
+      "skillId": "4AM-016",
+      "checkPageNumber": 100,
+      "returnPages": [
+        96,
+        97
+      ],
+      "primaryReturnPage": 96,
+      "primaryReturnPageId": "page-p96",
+      "questionHtml": "وسيط السلسلة المرتّبة: <span class=\"math-inline\">$6 \\text{ ، } 18 \\text{ ، } 34 \\text{ ، } 50$</span> هو:",
+      "optionsHtml": [
+        "$26$",
+        "$18$",
+        "$34$"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "explanationAr": "عدد القيم $4$ زوجي، فالوسيط هو متوسط القيمتين الوسطيين: $\\dfrac{18+34}{2} = 26$."
+    },
+    {
+      "id": "C8Q4",
+      "chapterNumber": 8,
+      "chapterTitleAr": "الإحصاء",
+      "questionNumber": 4,
+      "skillId": "4AM-016",
+      "checkPageNumber": 100,
+      "returnPages": [
+        96,
+        97
+      ],
+      "primaryReturnPage": 96,
+      "primaryReturnPageId": "page-p96",
+      "questionHtml": "مدى السلسلة: <span class=\"math-inline\">$2{,}4 \\text{ ، } 3{,}5 \\text{ ، } 6{,}2 \\text{ ، } 8{,}7$</span> هو:",
+      "optionsHtml": [
+        "$6{,}3$",
+        "$5{,}2$",
+        "$5{,}55$"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "explanationAr": "المدى هو الفرق بين أكبر قيمة وأصغر قيمة: $8{,}7 - 2{,}4 = 6{,}3$."
+    },
+    {
+      "id": "C8Q5",
+      "chapterNumber": 8,
+      "chapterTitleAr": "الإحصاء",
+      "questionNumber": 5,
+      "skillId": "4AM-016",
+      "checkPageNumber": 100,
+      "returnPages": [
+        96,
+        97
+      ],
+      "primaryReturnPage": 96,
+      "primaryReturnPageId": "page-p96",
+      "questionHtml": "سلسلة إحصائية مرتّبة تكرارها الكلي <span class=\"math-inline\">$85$</span>. وسيطها هو القيمة التي رتبتها:",
+      "optionsHtml": [
+        "$42$",
+        "$43$",
+        "$44$"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "explanationAr": "$N = 85$ فردي، إذن رتبة الوسيط هي $\\dfrac{85 + 1}{2} = 43$."
+    },
+    {
+      "id": "C8Q6",
+      "chapterNumber": 8,
+      "chapterTitleAr": "الإحصاء",
+      "questionNumber": 6,
+      "skillId": "4AM-016",
+      "checkPageNumber": 100,
+      "returnPages": [
+        97
+      ],
+      "primaryReturnPage": 97,
+      "primaryReturnPageId": "page-p97",
+      "questionHtml": "متوسط السلسلة: <span class=\"math-inline\">$2 \\text{ ، } 4 \\text{ ، } 5 \\text{ ، } 11 \\text{ ، } 18$</span>:",
+      "optionsHtml": [
+        "أصغر من وسيطها",
+        "أكبر من وسيطها",
+        "يساوي وسيطها"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "explanationAr": "المتوسط $\\dfrac{2+4+5+11+18}{5} = 8$ بينما الوسيط هو $5$؛ إذن المتوسط أكبر من الوسيط."
+    },
+    {
+      "id": "C9Q1",
+      "chapterNumber": 9,
+      "chapterTitleAr": "خاصية طالس",
+      "questionNumber": 1,
+      "skillId": "4AM-004",
+      "checkPageNumber": 112,
+      "returnPages": [
+        106,
+        107
+      ],
+      "primaryReturnPage": 106,
+      "primaryReturnPageId": "page-p106",
+      "questionHtml": "في الشكل حيث <span class=\"math-inline\">$(IJ) \\parallel (BC)$</span> ينتج:\n            <div style=\"text-align:center;\">\n              <svg viewBox=\"0 0 112 52\" width=\"100\" aria-label=\"سؤال 1: مثلث ABC و IJ يوازي BC\">\n                <polygon points=\"48,6 16,46 96,46\" fill=\"none\" stroke=\"#1B1B1A\" stroke-width=\"1.1\"/>\n                <line x1=\"29\" y1=\"30\" x2=\"77\" y2=\"30\" stroke=\"#C8553D\" stroke-width=\"1.1\"/>\n                <g font-size=\"7.5\" font-family=\"serif\"><text x=\"45\" y=\"6\">A</text><text x=\"8\" y=\"48\">B</text><text x=\"98\" y=\"48\">C</text><text x=\"20\" y=\"31\">I</text><text x=\"80\" y=\"31\">J</text>\n                <text x=\"31\" y=\"18\">3</text><text x=\"15\" y=\"40\">2</text><text x=\"64\" y=\"18\">4,5</text><text x=\"86\" y=\"40\" font-style=\"italic\">x</text><text x=\"49\" y=\"28\" font-style=\"italic\">y</text><text x=\"52\" y=\"52\">10</text></g>\n              </svg>\n            </div>",
+      "optionsHtml": [
+        "$x = 3$<br>$y = 6$",
+        "$x = 2$<br>$y = 4{,}5$",
+        "$x = 1{,}5$<br>$y = 5$"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "explanationAr": "حسب طالس: $\\dfrac{3}{3+2} = \\dfrac{4{,}5}{4{,}5+x} = \\dfrac{y}{10}$ ومنه $x = 3$ و $y = 6$."
+    },
+    {
+      "id": "C9Q2",
+      "chapterNumber": 9,
+      "chapterTitleAr": "خاصية طالس",
+      "questionNumber": 2,
+      "skillId": "4AM-004",
+      "checkPageNumber": 112,
+      "returnPages": [
+        106,
+        107
+      ],
+      "primaryReturnPage": 106,
+      "primaryReturnPageId": "page-p106",
+      "questionHtml": "في الشكل حيث <span class=\"math-inline\">$(LM) \\parallel (BC)$</span> ينتج:\n            <div style=\"text-align:center;\">\n              <svg viewBox=\"0 0 112 48\" width=\"100\" aria-label=\"سؤال 2: وضعية فراشة\">\n                <polygon points=\"64,24 16,8 16,42\" fill=\"none\" stroke=\"#1B1B1A\" stroke-width=\"1.1\"/>\n                <polygon points=\"64,24 94,14 94,34\" fill=\"none\" stroke=\"#1B1B1A\" stroke-width=\"1.1\"/>\n                <g font-size=\"7.5\" font-family=\"serif\"><text x=\"62\" y=\"35\">A</text><text x=\"8\" y=\"10\">B</text><text x=\"8\" y=\"44\">C</text><text x=\"96\" y=\"14\">L</text><text x=\"96\" y=\"36\">M</text>\n                <text x=\"6\" y=\"27\">4</text><text x=\"38\" y=\"14\">6</text><text x=\"38\" y=\"40\" font-style=\"italic\">x</text><text x=\"76\" y=\"16\">2</text><text x=\"76\" y=\"35\">3</text><text x=\"98\" y=\"26\" font-style=\"italic\">y</text></g>\n              </svg>\n            </div>",
+      "optionsHtml": [
+        "$x = 4$<br>$y = 2$",
+        "$x = 6$<br>$y = 3$",
+        "$x = 8$<br>$y = 1{,}5$"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "explanationAr": "في وضعية الفراشة: $\\dfrac{AM}{AB}=\\dfrac{3}{6}=\\dfrac{1}{2}$، إذن $x = 2\\times 2 = 4$ و $y = \\dfrac{4}{2} = 2$."
+    },
+    {
+      "id": "C9Q3",
+      "chapterNumber": 9,
+      "chapterTitleAr": "خاصية طالس",
+      "questionNumber": 3,
+      "skillId": "4AM-004",
+      "checkPageNumber": 112,
+      "returnPages": [
+        108,
+        109
+      ],
+      "primaryReturnPage": 108,
+      "primaryReturnPageId": "page-p108",
+      "questionHtml": "في الشكل الآتي (<span class=\"math-inline\">$AB = 8, BE = 12, AC = 10, CF = 16$</span>) ينتج:\n            <div style=\"text-align:center;\">\n              <svg viewBox=\"0 0 112 46\" width=\"100\" aria-label=\"سؤال 3: اختبار توازي BC و EF\">\n                <polygon points=\"10,38 56,8 102,38\" fill=\"none\" stroke=\"#1B1B1A\" stroke-width=\"1.1\"/>\n                <line x1=\"28\" y1=\"26\" x2=\"46\" y2=\"38\" stroke=\"#2D6A9F\" stroke-width=\"1.1\"/>\n                <g font-size=\"7.5\" font-family=\"serif\"><text x=\"2\" y=\"42\">A</text><text x=\"54\" y=\"7\">E</text><text x=\"104\" y=\"42\">F</text><text x=\"22\" y=\"22\">B</text><text x=\"44\" y=\"45\">C</text></g>\n              </svg>\n            </div>",
+      "optionsHtml": [
+        "$(BC)$ لا يوازي $(EF)$",
+        "$(BC) \\parallel (EF)$",
+        "$BC = \\dfrac{1}{2}EF$"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "explanationAr": "$\\dfrac{AB}{BE}=\\dfrac{8}{12}=\\dfrac{2}{3}$ بينما $\\dfrac{AC}{CF}=\\dfrac{10}{16}=\\dfrac{5}{8} \\neq \\dfrac{2}{3}$، إذن $(BC)$ لا يوازي $(EF)$."
+    },
+    {
+      "id": "C9Q4",
+      "chapterNumber": 9,
+      "chapterTitleAr": "خاصية طالس",
+      "questionNumber": 4,
+      "skillId": "4AM-004",
+      "checkPageNumber": 112,
+      "returnPages": [
+        106,
+        107
+      ],
+      "primaryReturnPage": 106,
+      "primaryReturnPageId": "page-p106",
+      "questionHtml": "نختار تدريجا منتظما على <span class=\"math-inline\">$[AB]$</span> (5 أجزاء) ونرسم موازيات لـ <span class=\"math-inline\">$(BC)$</span>، ينتج:\n            <div style=\"text-align:center;\">\n              <svg viewBox=\"0 0 116 44\" width=\"104\" aria-label=\"سؤال 4: تقسيم قطعة إلى 5 أجزاء\">\n                <polygon points=\"10,36 106,36 106,8\" fill=\"none\" stroke=\"#1B1B1A\" stroke-width=\"1.1\"/>\n                <line x1=\"29\" y1=\"36\" x2=\"29\" y2=\"30\" stroke=\"#9B8E85\" stroke-width=\"0.9\"/>\n                <line x1=\"48\" y1=\"36\" x2=\"48\" y2=\"25\" stroke=\"#9B8E85\" stroke-width=\"0.9\"/>\n                <line x1=\"68\" y1=\"36\" x2=\"68\" y2=\"19\" stroke=\"#C8553D\" stroke-width=\"1.2\"/>\n                <line x1=\"87\" y1=\"36\" x2=\"87\" y2=\"14\" stroke=\"#9B8E85\" stroke-width=\"0.9\"/>\n                <g font-size=\"7.5\" font-family=\"serif\"><text x=\"2\" y=\"40\">A</text><text x=\"108\" y=\"40\">B</text><text x=\"108\" y=\"10\">C</text><text x=\"65\" y=\"43\" fill=\"#C8553D\">M</text><text x=\"62\" y=\"16\" fill=\"#C8553D\">N</text></g>\n              </svg>\n            </div>",
+      "optionsHtml": [
+        "$\\dfrac{AN}{AC} = \\dfrac{AM}{AB} = \\dfrac{3}{5}$",
+        "$\\dfrac{AM}{AB} = \\dfrac{MN}{BC} = \\dfrac{3}{5}$",
+        "$5 \\times MN = 3 \\times BC$"
+      ],
+      "correctIndices": [
+        0,
+        1,
+        2
+      ],
+      "explanationAr": "بما أن $\\dfrac{AM}{AB}=\\dfrac{3}{5}$ فإن جميع المساويات الثلاث صحيحة حسب خاصية طالس وجداء الطرفين والوسطين!"
+    },
+    {
+      "id": "C10Q1",
+      "chapterNumber": 10,
+      "chapterTitleAr": "حساب المثلثات في المثلث القائم",
+      "questionNumber": 1,
+      "skillId": "4AM-005",
+      "checkPageNumber": 124,
+      "returnPages": [
+        118,
+        119
+      ],
+      "primaryReturnPage": 118,
+      "primaryReturnPageId": "page-p118",
+      "questionHtml": "<div style=\"display:flex; align-items:center; justify-content:space-between; gap:2mm;\">\n              <span><strong>1</strong> في المثلث <span class=\"math-inline\">$MOB$</span> القائم في <span class=\"math-inline\">$O$</span>:</span>\n              \n              <svg viewBox=\"0 0 76 38\" width=\"66\" aria-label=\"مثلث MOB قائم في O\">\n                <polygon points=\"8,32 64,32 64,8\" fill=\"none\" stroke=\"#1B1B1A\" stroke-width=\"1.1\"/>\n                <polyline points=\"58,32 58,26 64,26\" fill=\"none\" stroke=\"#1B1B1A\" stroke-width=\"0.8\"/>\n                <g font-size=\"7.5\" font-family=\"serif\"><text x=\"1\" y=\"34\">M</text><text x=\"66\" y=\"34\">O</text><text x=\"65\" y=\"8\">B</text></g>\n              </svg>\n            </div>",
+      "optionsHtml": [
+        "$\\cos \\widehat{M} = \\dfrac{OM}{OB}$",
+        "$\\cos \\widehat{M} = \\dfrac{OM}{MB}$",
+        "$\\cos \\widehat{M} = \\dfrac{OB}{MB}$"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "explanationAr": "الوتر هو $MB$ والضلع المجاور للزاوية $\\widehat{M}$ هو $OM$، إذن $\\cos\\widehat{M}=\\dfrac{OM}{MB}$."
+    },
+    {
+      "id": "C10Q2",
+      "chapterNumber": 10,
+      "chapterTitleAr": "حساب المثلثات في المثلث القائم",
+      "questionNumber": 2,
+      "skillId": "4AM-005",
+      "checkPageNumber": 124,
+      "returnPages": [
+        118,
+        119
+      ],
+      "primaryReturnPage": 118,
+      "primaryReturnPageId": "page-p118",
+      "questionHtml": "<div style=\"display:flex; align-items:center; justify-content:space-between; gap:2mm;\">\n              <span><strong>2</strong> في المثلث <span class=\"math-inline\">$LMN$</span> القائم في <span class=\"math-inline\">$M$</span>:</span>\n              \n              <svg viewBox=\"0 0 76 38\" width=\"66\" aria-label=\"مثلث LMN قائم في M\">\n                <polygon points=\"10,8 10,32 68,32\" fill=\"none\" stroke=\"#1B1B1A\" stroke-width=\"1.1\"/>\n                <polyline points=\"10,26 16,26 16,32\" fill=\"none\" stroke=\"#1B1B1A\" stroke-width=\"0.8\"/>\n                <g font-size=\"7.5\" font-family=\"serif\"><text x=\"4\" y=\"8\">L</text><text x=\"2\" y=\"34\">M</text><text x=\"70\" y=\"34\">N</text></g>\n              </svg>\n            </div>",
+      "optionsHtml": [
+        "$\\sin \\widehat{L} = \\dfrac{MN}{LN}$",
+        "$\\sin \\widehat{L} = \\dfrac{LM}{LN}$",
+        "$\\sin \\widehat{L} = \\dfrac{MN}{LM}$"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "explanationAr": "الوتر هو $LN$ والضلع المقابل للزاوية $\\widehat{L}$ هو $MN$، إذن $\\sin\\widehat{L}=\\dfrac{MN}{LN}$."
+    },
+    {
+      "id": "C10Q3",
+      "chapterNumber": 10,
+      "chapterTitleAr": "حساب المثلثات في المثلث القائم",
+      "questionNumber": 3,
+      "skillId": "4AM-005",
+      "checkPageNumber": 124,
+      "returnPages": [
+        118,
+        119
+      ],
+      "primaryReturnPage": 118,
+      "primaryReturnPageId": "page-p118",
+      "questionHtml": "<div style=\"display:flex; align-items:center; justify-content:space-between; gap:2mm;\">\n              <span><strong>3</strong> في المثلث <span class=\"math-inline\">$ABC$</span> القائم في <span class=\"math-inline\">$B$</span>:</span>\n              \n              <svg viewBox=\"0 0 78 40\" width=\"68\" aria-label=\"مثلث ABC قائم في B\">\n                <polygon points=\"14,8 14,34 68,34\" fill=\"none\" stroke=\"#1B1B1A\" stroke-width=\"1.1\"/>\n                <polyline points=\"14,28 20,28 20,34\" fill=\"none\" stroke=\"#1B1B1A\" stroke-width=\"0.8\"/>\n                <g font-size=\"7\" font-family=\"serif\"><text x=\"7\" y=\"9\">A</text><text x=\"7\" y=\"36\">B</text><text x=\"70\" y=\"36\">C</text>\n                <text x=\"5\" y=\"24\" font-family=\"sans-serif\">7</text><text x=\"45\" y=\"31\" font-family=\"sans-serif\" fill=\"#C84336\">35°</text></g>\n              </svg>\n            </div>",
+      "optionsHtml": [
+        "$\\sin 35^\\circ = \\dfrac{7}{AC}$",
+        "$\\sin 35^\\circ = \\dfrac{AC}{7}$",
+        "$\\sin 35^\\circ \\times AC = 7$"
+      ],
+      "correctIndices": [
+        0,
+        2
+      ],
+      "explanationAr": "$\\sin 35^\\circ = \\dfrac{AB}{AC} = \\dfrac{7}{AC}$ وتكافئها تماماً $\\sin 35^\\circ \\times AC = 7$."
+    },
+    {
+      "id": "C10Q4",
+      "chapterNumber": 10,
+      "chapterTitleAr": "حساب المثلثات في المثلث القائم",
+      "questionNumber": 4,
+      "skillId": "4AM-005",
+      "checkPageNumber": 124,
+      "returnPages": [
+        118,
+        119
+      ],
+      "primaryReturnPage": 118,
+      "primaryReturnPageId": "page-p118",
+      "questionHtml": "إذا كان <span class=\"math-inline\">$\\cos 65^\\circ = \\dfrac{3}{MN}$</span> فإن:",
+      "optionsHtml": [
+        "$MN = 3 \\times \\cos 65^\\circ$",
+        "$MN = \\dfrac{\\cos 65^\\circ}{3}$",
+        "$MN = \\dfrac{3}{\\cos 65^\\circ}$"
+      ],
+      "correctIndices": [
+        2
+      ],
+      "explanationAr": "من $\\cos 65^\\circ = \\dfrac{3}{MN}$ نبدّل بين $MN$ و $\\cos 65^\\circ$ فنجد $MN = \\dfrac{3}{\\cos 65^\\circ}$."
+    },
+    {
+      "id": "C10Q5",
+      "chapterNumber": 10,
+      "chapterTitleAr": "حساب المثلثات في المثلث القائم",
+      "questionNumber": 5,
+      "skillId": "4AM-005",
+      "checkPageNumber": 124,
+      "returnPages": [
+        118,
+        119
+      ],
+      "primaryReturnPage": 118,
+      "primaryReturnPageId": "page-p118",
+      "questionHtml": "<div style=\"display:flex; align-items:center; justify-content:space-between; gap:2mm;\">\n              <span><strong>5</strong> في الشكل المقابل (<span class=\"math-inline\">$LI = 6\\,\\text{cm}$</span>):</span>\n              \n              <svg viewBox=\"0 0 78 40\" width=\"68\" aria-label=\"مثلث LIE قائم في I\">\n                <polygon points=\"14,8 14,34 68,34\" fill=\"none\" stroke=\"#1B1B1A\" stroke-width=\"1.1\"/>\n                <polyline points=\"14,28 20,28 20,34\" fill=\"none\" stroke=\"#1B1B1A\" stroke-width=\"0.8\"/>\n                <g font-size=\"7\" font-family=\"serif\"><text x=\"8\" y=\"9\">L</text><text x=\"8\" y=\"36\">I</text><text x=\"70\" y=\"36\">E</text>\n                <text x=\"5\" y=\"24\" font-family=\"sans-serif\">6</text><text x=\"19\" y=\"21\" font-family=\"sans-serif\" fill=\"#C84336\">50°</text></g>\n              </svg>\n            </div>",
+      "optionsHtml": [
+        "$IE = \\dfrac{6}{\\tan 50^\\circ}$",
+        "$IE = 6 \\times \\tan 50^\\circ$<br>$EL = \\dfrac{6}{\\cos 50^\\circ}$",
+        "$IE = 6 \\times \\sin 50^\\circ$"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "explanationAr": "$\\tan 50^\\circ = \\dfrac{IE}{6} \\implies IE = 6\\tan 50^\\circ$ و $\\cos 50^\\circ = \\dfrac{6}{EL} \\implies EL = \\dfrac{6}{\\cos 50^\\circ}$."
+    },
+    {
+      "id": "C10Q6",
+      "chapterNumber": 10,
+      "chapterTitleAr": "حساب المثلثات في المثلث القائم",
+      "questionNumber": 6,
+      "skillId": "4AM-005",
+      "checkPageNumber": 124,
+      "returnPages": [
+        120,
+        121
+      ],
+      "primaryReturnPage": 120,
+      "primaryReturnPageId": "page-p120",
+      "questionHtml": "لكل قيس زاوية حادة <span class=\"math-inline\">$x$</span> في مثلث قائم:",
+      "optionsHtml": [
+        "$\\cos^2 x = \\sin^2 x - 1$",
+        "$\\cos^2 x = 1 - \\sin^2 x$",
+        "$\\cos x = 1 - \\sin x$"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "explanationAr": "من العلاقة الأساسية $\\cos^2 x + \\sin^2 x = 1$ نجد $\\cos^2 x = 1 - \\sin^2 x$."
+    },
+    {
+      "id": "C11Q1",
+      "chapterNumber": 11,
+      "chapterTitleAr": "الأشعة والانسحاب",
+      "questionNumber": 1,
+      "skillId": "4AM-008",
+      "checkPageNumber": 136,
+      "returnPages": [
+        130
+      ],
+      "primaryReturnPage": 130,
+      "primaryReturnPageId": "page-p130",
+      "questionHtml": "في الشكل الآتي، الشعاعان اللذان لهما نفس المنحى ونفس الاتجاه ونفس الطول هما:\n            <div style=\"text-align:center; margin-top:1mm;\">\n              <svg viewBox=\"0 0 130 46\" width=\"116\" aria-label=\"أشعة للمقارنة في السؤال 1\">\n                <defs>\n                  <marker id=\"arr-p136a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto\">\n                    <path d=\"M 0 1.5 L 10 5 L 0 8.5 z\" fill=\"#1B1B1A\"/>\n                  </marker>\n                </defs>\n                <line x1=\"76\" y1=\"8\" x2=\"36\" y2=\"8\" stroke=\"#1B1B1A\" stroke-width=\"1.2\" marker-end=\"url(#arr-p136a)\"/>\n                <line x1=\"16\" y1=\"24\" x2=\"56\" y2=\"24\" stroke=\"#1B1B1A\" stroke-width=\"1.2\" marker-end=\"url(#arr-p136a)\"/>\n                <line x1=\"36\" y1=\"38\" x2=\"76\" y2=\"38\" stroke=\"#1B1B1A\" stroke-width=\"1.2\" marker-end=\"url(#arr-p136a)\"/>\n                <line x1=\"78\" y1=\"16\" x2=\"108\" y2=\"38\" stroke=\"#1B1B1A\" stroke-width=\"1.2\" marker-end=\"url(#arr-p136a)\"/>\n                <g font-size=\"7.5\" font-family=\"serif\" fill=\"#1B1B1A\">\n                  <text x=\"78\" y=\"10\">M</text><text x=\"27\" y=\"10\">N</text>\n                  <text x=\"7\" y=\"26\">G</text><text x=\"58\" y=\"26\">H</text>\n                  <text x=\"28\" y=\"40\">E</text><text x=\"78\" y=\"40\">F</text>\n                  <text x=\"70\" y=\"18\">A</text><text x=\"110\" y=\"40\">D</text>\n                </g>\n              </svg>\n            </div>",
+      "optionsHtml": [
+        "$\\overrightarrow{MN}$ و $\\overrightarrow{GH}$",
+        "$\\overrightarrow{AD}$ و $\\overrightarrow{GH}$",
+        "$\\overrightarrow{GH}$ و $\\overrightarrow{EF}$"
+      ],
+      "correctIndices": [
+        2
+      ],
+      "explanationAr": "الشعاعان $\\overrightarrow{GH}$ و $\\overrightarrow{EF}$ متوازيان ولهما نفس الاتجاه (نحو اليمين) ونفس الطول."
+    },
+    {
+      "id": "C11Q2",
+      "chapterNumber": 11,
+      "chapterTitleAr": "الأشعة والانسحاب",
+      "questionNumber": 2,
+      "skillId": "4AM-008",
+      "checkPageNumber": 136,
+      "returnPages": [
+        130,
+        131
+      ],
+      "primaryReturnPage": 130,
+      "primaryReturnPageId": "page-p130",
+      "questionHtml": "إذا كانت <span class=\"math-inline\">$T$</span> صورة <span class=\"math-inline\">$S$</span> بالانسحاب الذي شعاعه <span class=\"math-inline\">$\\overrightarrow{AB}$</span> فإنّ...",
+      "optionsHtml": [
+        "$\\overrightarrow{TS} = \\overrightarrow{AB}$",
+        "$\\overrightarrow{TS} = \\overrightarrow{BA}$",
+        "$\\overrightarrow{ST} = \\overrightarrow{AB}$"
+      ],
+      "correctIndices": [
+        1,
+        2
+      ],
+      "explanationAr": "$T$ صورة $S$ بالانسحاب $\\overrightarrow{AB}$ تكافئ $\\overrightarrow{ST}=\\overrightarrow{AB}$ وتكافئ أيضاً $\\overrightarrow{TS}=\\overrightarrow{BA}$."
+    },
+    {
+      "id": "C11Q3",
+      "chapterNumber": 11,
+      "chapterTitleAr": "الأشعة والانسحاب",
+      "questionNumber": 3,
+      "skillId": "4AM-008",
+      "checkPageNumber": 136,
+      "returnPages": [
+        130,
+        132
+      ],
+      "primaryReturnPage": 130,
+      "primaryReturnPageId": "page-p130",
+      "questionHtml": "في الشكل الآتي لدينا...\n            <div style=\"text-align:center; margin-top:1mm;\">\n              <svg viewBox=\"0 0 120 44\" width=\"108\" aria-label=\"أشعة متعاكسة في السؤال 3\">\n                <defs>\n                  <marker id=\"arr-p136b\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto\">\n                    <path d=\"M 0 1.5 L 10 5 L 0 8.5 z\" fill=\"#1B1B1A\"/>\n                  </marker>\n                </defs>\n                <line x1=\"78\" y1=\"8\" x2=\"26\" y2=\"8\" stroke=\"#1B1B1A\" stroke-width=\"1.2\" marker-end=\"url(#arr-p136b)\"/>\n                <line x1=\"22\" y1=\"22\" x2=\"74\" y2=\"22\" stroke=\"#1B1B1A\" stroke-width=\"1.2\" marker-end=\"url(#arr-p136b)\"/>\n                <line x1=\"48\" y1=\"36\" x2=\"96\" y2=\"36\" stroke=\"#1B1B1A\" stroke-width=\"1.2\" marker-end=\"url(#arr-p136b)\"/>\n                <line x1=\"100\" y1=\"10\" x2=\"100\" y2=\"34\" stroke=\"#1B1B1A\" stroke-width=\"1.2\" marker-end=\"url(#arr-p136b)\"/>\n                <g font-size=\"7.5\" font-family=\"serif\" fill=\"#1B1B1A\">\n                  <text x=\"17\" y=\"10\">B</text><text x=\"80\" y=\"10\">A</text>\n                  <text x=\"13\" y=\"24\">C</text><text x=\"76\" y=\"24\">D</text>\n                  <text x=\"40\" y=\"38\">G</text><text x=\"98\" y=\"42\">H</text><text x=\"103\" y=\"12\">E</text>\n                </g>\n              </svg>\n            </div>",
+      "optionsHtml": [
+        "$\\overrightarrow{AB}$ و $\\overrightarrow{CD}$ متعاكسان",
+        "$\\overrightarrow{AB}$ و $\\overrightarrow{GH}$ متعاكسان",
+        "$\\overrightarrow{GH}$ و $\\overrightarrow{EH}$ متعاكسان"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "explanationAr": "$\\overrightarrow{AB}$ و $\\overrightarrow{CD}$ لهما نفس المنحى ونفس الطول واتجاهان متعاكسان."
+    },
+    {
+      "id": "C11Q4",
+      "chapterNumber": 11,
+      "chapterTitleAr": "الأشعة والانسحاب",
+      "questionNumber": 4,
+      "skillId": "4AM-008",
+      "checkPageNumber": 136,
+      "returnPages": [
+        132,
+        133
+      ],
+      "primaryReturnPage": 132,
+      "primaryReturnPageId": "page-p132",
+      "questionHtml": "<span class=\"math-inline\">$A, B, C$</span> ثلاث نقط ليست في استقامة واحدة. ممثّل الشعاع <span class=\"math-inline\">$\\overrightarrow{AB} + \\overrightarrow{AC}$</span> هو...",
+      "optionsHtml": [
+        "<svg viewBox=\"0 0 60 40\" width=\"54\" aria-label=\"خيار 1\">\n              <defs><marker id=\"arr-q4a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto\"><path d=\"M0 1.5L10 5L0 8.5z\" fill=\"#1B1B1A\"/></marker></defs>\n              <circle cx=\"14\" cy=\"10\" r=\"1.5\" fill=\"#1B1B1A\"/>\n              <line x1=\"48\" y1=\"10\" x2=\"16\" y2=\"34\" stroke=\"#1B1B1A\" stroke-width=\"1.2\" marker-end=\"url(#arr-q4a)\"/>\n              <text x=\"6\" y=\"11\" font-size=\"7.5\" font-family=\"serif\">A</text><text x=\"50\" y=\"12\" font-size=\"7.5\" font-family=\"serif\">C</text><text x=\"8\" y=\"36\" font-size=\"7.5\" font-family=\"serif\">B</text>\n            </svg><br>$\\overrightarrow{CB}$",
+        "<svg viewBox=\"0 0 60 40\" width=\"54\" aria-label=\"خيار 2\">\n              <defs><marker id=\"arr-q4b\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto\"><path d=\"M0 1.5L10 5L0 8.5z\" fill=\"#1B1B1A\"/></marker></defs>\n              <circle cx=\"14\" cy=\"10\" r=\"1.5\" fill=\"#1B1B1A\"/>\n              <line x1=\"16\" y1=\"34\" x2=\"48\" y2=\"10\" stroke=\"#1B1B1A\" stroke-width=\"1.2\" marker-end=\"url(#arr-q4b)\"/>\n              <text x=\"6\" y=\"11\" font-size=\"7.5\" font-family=\"serif\">A</text><text x=\"50\" y=\"12\" font-size=\"7.5\" font-family=\"serif\">C</text><text x=\"8\" y=\"36\" font-size=\"7.5\" font-family=\"serif\">B</text>\n            </svg><br>$\\overrightarrow{BC}$",
+        "<svg viewBox=\"0 0 60 40\" width=\"54\" aria-label=\"خيار 3\">\n              <defs><marker id=\"arr-q4c\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto\"><path d=\"M0 1.5L10 5L0 8.5z\" fill=\"#C8543C\"/></marker></defs>\n              <circle cx=\"14\" cy=\"34\" r=\"1.5\" fill=\"#1B1B1A\"/><circle cx=\"48\" cy=\"10\" r=\"1.5\" fill=\"#1B1B1A\"/>\n              <line x1=\"14\" y1=\"10\" x2=\"48\" y2=\"34\" stroke=\"#C8543C\" stroke-width=\"1.3\" marker-end=\"url(#arr-q4c)\"/>\n              <text x=\"6\" y=\"11\" font-size=\"7.5\" font-family=\"serif\">A</text><text x=\"50\" y=\"12\" font-size=\"7.5\" font-family=\"serif\">C</text><text x=\"6\" y=\"36\" font-size=\"7.5\" font-family=\"serif\">B</text><text x=\"50\" y=\"38\" font-size=\"7.5\" font-family=\"serif\" fill=\"#C8543C\">E</text>\n            </svg><br>$\\overrightarrow{AE}$"
+      ],
+      "correctIndices": [
+        2
+      ],
+      "explanationAr": "حسب قاعدة متوازي الأضلاع: $\\overrightarrow{AB} + \\overrightarrow{AC} = \\overrightarrow{AE}$ حيث $ABEC$ متوازي أضلاع."
+    },
+    {
+      "id": "C11Q5",
+      "chapterNumber": 11,
+      "chapterTitleAr": "الأشعة والانسحاب",
+      "questionNumber": 5,
+      "skillId": "4AM-008",
+      "checkPageNumber": 136,
+      "returnPages": [
+        132
+      ],
+      "primaryReturnPage": 132,
+      "primaryReturnPageId": "page-p132",
+      "questionHtml": "<span class=\"math-inline\">$ABC$</span> مثلث قائم في <span class=\"math-inline\">$A$</span> حيث <span class=\"math-inline\">$AB = 4$</span> و <span class=\"math-inline\">$AC = 3$</span>. طويلة الشعاع <span class=\"math-inline\">$\\overrightarrow{AB} + \\overrightarrow{AC}$</span> هي...",
+      "optionsHtml": [
+        "$7$",
+        "$\\sqrt{7}$",
+        "$5$"
+      ],
+      "correctIndices": [
+        2
+      ],
+      "explanationAr": "مجموع الشعاعين هو قطر المستطيل الذي بعداه $4$ و $3$، فطويلته $\\sqrt{4^2+3^2} = 5$ (وليس $4+3=7$!)."
+    },
+    {
+      "id": "C11Q6",
+      "chapterNumber": 11,
+      "chapterTitleAr": "الأشعة والانسحاب",
+      "questionNumber": 6,
+      "skillId": "4AM-008",
+      "checkPageNumber": 136,
+      "returnPages": [
+        131,
+        132
+      ],
+      "primaryReturnPage": 131,
+      "primaryReturnPageId": "page-p131",
+      "questionHtml": "<span class=\"math-inline\">$A, B, C$</span> ثلاث نقط بحيث <span class=\"math-inline\">$\\overrightarrow{AB} = \\overrightarrow{CA}$</span>. إذن...",
+      "optionsHtml": [
+        "$B$ و $C$ متناظرتان بالنسبة إلى $A$",
+        "$A$ و $B$ متناظرتان بالنسبة إلى $C$",
+        "$A$ و $C$ متناظرتان بالنسبة إلى $B$"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "explanationAr": "$\\overrightarrow{AB}=\\overrightarrow{CA}$ تعني أن $A$ منتصف $[BC]$، أي $B$ و $C$ متناظرتان بالنسبة إلى $A$."
+    },
+    {
+      "id": "C11Q7",
+      "chapterNumber": 11,
+      "chapterTitleAr": "الأشعة والانسحاب",
+      "questionNumber": 7,
+      "skillId": "4AM-008",
+      "checkPageNumber": 136,
+      "returnPages": [
+        132
+      ],
+      "primaryReturnPage": 132,
+      "primaryReturnPageId": "page-p132",
+      "questionHtml": "الشعاع <span class=\"math-inline\">$\\overrightarrow{MN} + \\overrightarrow{NP}$</span> يساوي الشعاع...",
+      "optionsHtml": [
+        "$\\overrightarrow{0}$",
+        "$\\overrightarrow{MP}$",
+        "$\\overrightarrow{PM}$"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "explanationAr": "حسب علاقة شال: $\\overrightarrow{MN} + \\overrightarrow{NP} = \\overrightarrow{MP}$."
+    },
+    {
+      "id": "C12Q1",
+      "chapterNumber": 12,
+      "chapterTitleAr": "الأشعة في معلم",
+      "questionNumber": 1,
+      "skillId": "4AM-009",
+      "checkPageNumber": 148,
+      "returnPages": [
+        142
+      ],
+      "primaryReturnPage": 142,
+      "primaryReturnPageId": "page-p142",
+      "questionHtml": "<div style=\"display:grid; grid-template-columns: 1fr 28mm; gap:1.5mm; align-items:center;\">\n              <div>في الشكل المقابل، مركبتا الشعاع <span class=\"math-inline\">$\\overrightarrow{AB}$</span> هما...</div>\n              <svg viewBox=\"0 0 96 68\" width=\"100%\" aria-label=\"الشعاع AB من A(3,2) إلى B(-2,-2)\">\n                <defs>\n                  <marker id=\"arr-p148-q1-ax\" viewBox=\"0 0 8 8\" refX=\"7\" refY=\"4\" markerWidth=\"4\" markerHeight=\"4\" orient=\"auto\">\n                    <path d=\"M 0 1 L 8 4 L 0 7 z\" fill=\"#1B1B1A\"/>\n                  </marker>\n                  <marker id=\"arr-p148-q1-v\" viewBox=\"0 0 8 8\" refX=\"7\" refY=\"4\" markerWidth=\"4.5\" markerHeight=\"4.5\" orient=\"auto\">\n                    <path d=\"M 0 1 L 8 4 L 0 7 z\" fill=\"#C8543C\"/>\n                  </marker>\n                </defs>\n                \n                <line x1=\"6\" y1=\"36\" x2=\"90\" y2=\"36\" stroke=\"#1B1B1A\" stroke-width=\"0.9\" marker-end=\"url(#arr-p148-q1-ax)\"/>\n                <line x1=\"42\" y1=\"66\" x2=\"42\" y2=\"4\" stroke=\"#1B1B1A\" stroke-width=\"0.9\" marker-end=\"url(#arr-p148-q1-ax)\"/>\n                <line x1=\"78\" y1=\"12\" x2=\"20\" y2=\"58\" stroke=\"#C8543C\" stroke-width=\"1.4\" marker-end=\"url(#arr-p148-q1-v)\"/>\n                <text x=\"80\" y=\"13\" font-size=\"8\" font-family=\"serif\">A</text>\n                <text x=\"8\" y=\"63\" font-size=\"8\" font-family=\"serif\">B</text>\n              </svg>\n            </div>",
+      "optionsHtml": [
+        "$(-5\\,;\\,-4)$",
+        "$(-5\\,;\\,3)$",
+        "$(5\\,;\\,-3)$"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "explanationAr": "من $A(3\\,;\\,2)$ إلى $B(-2\\,;\\,-2)$: المركبتان $(-2-3\\,;\\,-2-2) = (-5\\,;\\,-4)$."
+    },
+    {
+      "id": "C12Q2",
+      "chapterNumber": 12,
+      "chapterTitleAr": "الأشعة في معلم",
+      "questionNumber": 2,
+      "skillId": "4AM-009",
+      "checkPageNumber": 148,
+      "returnPages": [
+        144
+      ],
+      "primaryReturnPage": 144,
+      "primaryReturnPageId": "page-p144",
+      "questionHtml": "<span class=\"math-inline\">$A(-2\\,;\\,-1)$</span> و <span class=\"math-inline\">$B(-1\\,;\\,1)$</span> نقطتان في معلم. إحداثيتا <span class=\"math-inline\">$I$</span> منتصف <span class=\"math-inline\">$[AB]$</span> هما...",
+      "optionsHtml": [
+        "$\\left(-\\dfrac{3}{2}\\,;\\,0\\right)$",
+        "$\\left(\\dfrac{3}{2}\\,;\\,0\\right)$",
+        "$\\left(0\\,;\\,-\\dfrac{3}{2}\\right)$"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "explanationAr": "إحداثيتا المنتصف: $\\left(\\dfrac{-2+(-1)}{2}\\,;\\,\\dfrac{-1+1}{2}\\right) = \\left(-\\dfrac{3}{2}\\,;\\,0\\right)$."
+    },
+    {
+      "id": "C12Q3",
+      "chapterNumber": 12,
+      "chapterTitleAr": "الأشعة في معلم",
+      "questionNumber": 3,
+      "skillId": "4AM-009",
+      "checkPageNumber": 148,
+      "returnPages": [
+        144,
+        145
+      ],
+      "primaryReturnPage": 144,
+      "primaryReturnPageId": "page-p144",
+      "questionHtml": "<span class=\"math-inline\">$A(4\\,;\\,3)$</span> نقطة في معلم متعامد ومتجانس مبدؤه <span class=\"math-inline\">$O$</span>. الطول <span class=\"math-inline\">$OA$</span> يساوي...",
+      "optionsHtml": [
+        "$5$",
+        "$3{,}5$",
+        "$7$"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "explanationAr": "$OA = \\sqrt{4^2 + 3^2} = \\sqrt{25} = 5$."
+    },
+    {
+      "id": "C12Q4",
+      "chapterNumber": 12,
+      "chapterTitleAr": "الأشعة في معلم",
+      "questionNumber": 4,
+      "skillId": "4AM-009",
+      "checkPageNumber": 148,
+      "returnPages": [
+        144,
+        145
+      ],
+      "primaryReturnPage": 144,
+      "primaryReturnPageId": "page-p144",
+      "questionHtml": "<div style=\"display:grid; grid-template-columns: 1fr 28mm; gap:1.5mm; align-items:center;\">\n              <div>في المعلم المتعامد والمتجانس المقابل، المسافة <span class=\"math-inline\">$AB$</span> تساوي...</div>\n              <svg viewBox=\"0 0 96 68\" width=\"100%\" aria-label=\"النقطتان A(3,3) و B(0,-3)\">\n                <defs>\n                  <marker id=\"arr-p148-q4-ax\" viewBox=\"0 0 8 8\" refX=\"7\" refY=\"4\" markerWidth=\"4\" markerHeight=\"4\" orient=\"auto\">\n                    <path d=\"M 0 1 L 8 4 L 0 7 z\" fill=\"#1B1B1A\"/>\n                  </marker>\n                </defs>\n                \n                <line x1=\"6\" y1=\"36\" x2=\"90\" y2=\"36\" stroke=\"#1B1B1A\" stroke-width=\"0.9\" marker-end=\"url(#arr-p148-q4-ax)\"/>\n                <line x1=\"38\" y1=\"66\" x2=\"38\" y2=\"4\" stroke=\"#1B1B1A\" stroke-width=\"0.9\" marker-end=\"url(#arr-p148-q4-ax)\"/>\n                <circle cx=\"65\" cy=\"9\" r=\"2.2\" fill=\"#C8543C\"/>\n                <circle cx=\"11\" cy=\"63\" r=\"2.2\" fill=\"#1D5B8C\"/>\n                <text x=\"69\" y=\"13\" font-size=\"8\" font-family=\"serif\">A</text>\n                <text x=\"15\" y=\"64\" font-size=\"8\" font-family=\"serif\">B</text>\n              </svg>\n            </div>",
+      "optionsHtml": [
+        "$9$",
+        "$6\\sqrt{2}$",
+        "$\\sqrt{72}$"
+      ],
+      "correctIndices": [
+        1,
+        2
+      ],
+      "explanationAr": "$AB = \\sqrt{6^2 + 6^2} = \\sqrt{72} = 6\\sqrt{2}$ — كلتا الكتابتين صحيحتان ومتساويتان."
+    },
+    {
+      "id": "C12Q5",
+      "chapterNumber": 12,
+      "chapterTitleAr": "الأشعة في معلم",
+      "questionNumber": 5,
+      "skillId": "4AM-009",
+      "checkPageNumber": 148,
+      "returnPages": [
+        144,
+        145
+      ],
+      "primaryReturnPage": 144,
+      "primaryReturnPageId": "page-p144",
+      "questionHtml": "<span class=\"math-inline\">$A(2\\,;\\,3)$</span> و <span class=\"math-inline\">$B(4\\,;\\,1)$</span> نقطتان في معلم متعامد ومتجانس. الطول <span class=\"math-inline\">$AB$</span> يساوي...",
+      "optionsHtml": [
+        "$\\sqrt{8}$",
+        "$2\\sqrt{2}$",
+        "$0$"
+      ],
+      "correctIndices": [
+        0,
+        1
+      ],
+      "explanationAr": "$AB = \\sqrt{(4-2)^2 + (1-3)^2} = \\sqrt{4+4} = \\sqrt{8} = 2\\sqrt{2}$ — كلتا الكتابتين صحيحتان."
+    },
+    {
+      "id": "C13Q1",
+      "chapterNumber": 13,
+      "chapterTitleAr": "الدوران — الزوايا والمضلعات المنتظمة",
+      "questionNumber": 1,
+      "skillId": "4AM-013",
+      "checkPageNumber": 160,
+      "returnPages": [
+        154,
+        155
+      ],
+      "primaryReturnPage": 154,
+      "primaryReturnPageId": "page-p154",
+      "questionHtml": "في المستطيل <span class=\"math-inline\">$ABCD$</span> ذي المركز <span class=\"math-inline\">$O$</span> و <span class=\"math-inline\">$\\widehat{BOC} = 60^\\circ$</span>، بالدوران <span class=\"math-inline\">$(O, 60^\\circ, +)$</span>: صورة <span class=\"math-inline\">$A$</span> هي ...\n            <svg viewBox=\"0 0 96 42\" width=\"84\" style=\"display:block; margin:1mm auto 0;\" aria-label=\"مستطيل ABCD قطراه يتقاطعان في O بزاوية 60\">\n              <rect x=\"12\" y=\"6\" width=\"72\" height=\"30\" fill=\"none\" stroke=\"#1B1B1A\" stroke-width=\"1\"/>\n              <line x1=\"12\" y1=\"6\" x2=\"84\" y2=\"36\" stroke=\"#1B1B1A\" stroke-width=\"0.9\"/>\n              <line x1=\"84\" y1=\"6\" x2=\"12\" y2=\"36\" stroke=\"#1B1B1A\" stroke-width=\"0.9\"/>\n              <g font-size=\"7\" font-family=\"serif\" fill=\"#1B1B1A\">\n                <text x=\"4\" y=\"9\">B</text><text x=\"86\" y=\"9\">A</text>\n                <text x=\"4\" y=\"38\">C</text><text x=\"86\" y=\"38\">D</text>\n                <text x=\"45\" y=\"16\">O</text><text x=\"20\" y=\"24\" fill=\"#C8543C\">60°</text>\n              </g>\n            </svg>",
+      "optionsHtml": [
+        "$B$",
+        "$C$",
+        "$D$"
+      ],
+      "correctIndices": [
+        2
+      ],
+      "explanationAr": "في المستطيل $\\widehat{AOD} = \\widehat{BOC} = 60^\\circ$ و $OA = OD$، فالزاوية المحصورة بين $A$ و $D$ هي $60^\\circ$ (مع ملاحظة أن الانتقال $A\\to D$ يتم باتجاه عقارب الساعة)."
+    },
+    {
+      "id": "C13Q2",
+      "chapterNumber": 13,
+      "chapterTitleAr": "الدوران — الزوايا والمضلعات المنتظمة",
+      "questionNumber": 2,
+      "skillId": "4AM-013",
+      "checkPageNumber": 160,
+      "returnPages": [
+        154,
+        155
+      ],
+      "primaryReturnPage": 154,
+      "primaryReturnPageId": "page-p154",
+      "questionHtml": "في نفس الشكل والدوران السابق: صورة <span class=\"math-inline\">$D$</span> هي ...",
+      "optionsHtml": [
+        "$B$",
+        "$C$",
+        "$A$"
+      ],
+      "correctIndices": [
+        2
+      ],
+      "explanationAr": "من $D$ بزاوية $60^\\circ$ في الاتجاه الموجب (عكس عقارب الساعة) حول المركز $O$ نصل إلى $A$."
+    },
+    {
+      "id": "C13Q3",
+      "chapterNumber": 13,
+      "chapterTitleAr": "الدوران — الزوايا والمضلعات المنتظمة",
+      "questionNumber": 3,
+      "skillId": "4AM-013",
+      "checkPageNumber": 160,
+      "returnPages": [
+        154
+      ],
+      "primaryReturnPage": 154,
+      "primaryReturnPageId": "page-p154",
+      "questionHtml": "في نفس الشكل والدوران السابق: صورة <span class=\"math-inline\">$O$</span> هي ...",
+      "optionsHtml": [
+        "$A$",
+        "$O$",
+        "$C$"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "explanationAr": "مركز الدوران $O$ نقطة صامدة: صورته هي نفسه $O$."
+    },
+    {
+      "id": "C13Q4",
+      "chapterNumber": 13,
+      "chapterTitleAr": "الدوران — الزوايا والمضلعات المنتظمة",
+      "questionNumber": 4,
+      "skillId": "4AM-013",
+      "checkPageNumber": 160,
+      "returnPages": [
+        156
+      ],
+      "primaryReturnPage": 156,
+      "primaryReturnPageId": "page-p156",
+      "questionHtml": "في الدائرة ذات المركز <span class=\"math-inline\">$O$</span> المقابلة:\n            <svg viewBox=\"0 0 96 58\" width=\"84\" style=\"display:block; margin:1mm auto 0;\" aria-label=\"دائرة مركزها O ونقط A B C D\">\n              <circle cx=\"46\" cy=\"29\" r=\"24\" fill=\"none\" stroke=\"#1B1B1A\" stroke-width=\"1\"/>\n              <polyline points=\"22,29 52,6 52,52 22,29\" fill=\"none\" stroke=\"#2D6A9F\" stroke-width=\"1\"/>\n              <polyline points=\"52,6 46,29 52,52\" fill=\"none\" stroke=\"#C8543C\" stroke-width=\"1\"/>\n              <polyline points=\"52,6 84,29 52,52\" fill=\"none\" stroke=\"#1B1B1A\" stroke-width=\"0.9\"/>\n              <circle cx=\"46\" cy=\"29\" r=\"1.5\" fill=\"#C8543C\"/>\n              <g font-size=\"7\" font-family=\"serif\" fill=\"#1B1B1A\">\n                <text x=\"14\" y=\"31\">A</text><text x=\"50\" y=\"57\">B</text>\n                <text x=\"50\" y=\"5\">C</text><text x=\"86\" y=\"31\">D</text><text x=\"38\" y=\"32\" fill=\"#C8543C\">O</text>\n              </g>\n            </svg>",
+      "optionsHtml": [
+        "$\\widehat{BAC}$ محيطية و $\\widehat{BOC}$ مركزية مرفقة بها",
+        "$\\widehat{BDC}$ محيطية و $\\widehat{BEC}$ مركزية",
+        "$\\widehat{BDC}$ محيطية و $\\widehat{BAC}$ مركزية"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "explanationAr": "رأس $\\widehat{BAC}$ على الدائرة فهي محيطية، ورأس $\\widehat{BOC}$ هو المركز $O$ وتحصران نفس القوس."
+    },
+    {
+      "id": "C13Q5",
+      "chapterNumber": 13,
+      "chapterTitleAr": "الدوران — الزوايا والمضلعات المنتظمة",
+      "questionNumber": 5,
+      "skillId": "4AM-013",
+      "checkPageNumber": 160,
+      "returnPages": [
+        156
+      ],
+      "primaryReturnPage": 156,
+      "primaryReturnPageId": "page-p156",
+      "questionHtml": "في الدائرة التي مركزها <span class=\"math-inline\">$O$</span> و <span class=\"math-inline\">$A, B, C$</span> منها (تحصران نفس القوس <span class=\"math-inline\">$\\wideparen{BC}$</span>):",
+      "optionsHtml": [
+        "$\\widehat{BAC} = \\dfrac{1}{2}\\widehat{BOC}$",
+        "$\\widehat{BAC} = 2\\widehat{BOC}$",
+        "$\\widehat{ABC} = \\widehat{ACB}$"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "explanationAr": "قيس الزاوية المحيطية يساوي نصف قيس الزاوية المركزية التي تحصر معها نفس القوس."
+    },
+    {
+      "id": "C13Q6",
+      "chapterNumber": 13,
+      "chapterTitleAr": "الدوران — الزوايا والمضلعات المنتظمة",
+      "questionNumber": 6,
+      "skillId": "4AM-013",
+      "checkPageNumber": 160,
+      "returnPages": [
+        156
+      ],
+      "primaryReturnPage": 156,
+      "primaryReturnPageId": "page-p156",
+      "questionHtml": "المضلع <span class=\"math-inline\">$ABCDE$</span> المقابل (أضلاعه متقايسة وزاويتا <span class=\"math-inline\">$A, E$</span> قائمتان) هو:\n            <svg viewBox=\"0 0 88 46\" width=\"76\" style=\"display:block; margin:1mm auto 0;\" aria-label=\"خماسي غير منتظم ABCDE\">\n              <polygon points=\"18,10 52,10 74,23 52,36 18,36\" fill=\"none\" stroke=\"#1B1B1A\" stroke-width=\"1.1\"/>\n              <polyline points=\"18,16 24,16 24,10\" fill=\"none\" stroke=\"#C8543C\" stroke-width=\"0.9\"/>\n              <polyline points=\"18,30 24,30 24,36\" fill=\"none\" stroke=\"#C8543C\" stroke-width=\"0.9\"/>\n              <g font-size=\"7\" font-family=\"serif\" fill=\"#1B1B1A\">\n                <text x=\"10\" y=\"10\">A</text><text x=\"52\" y=\"8\">B</text><text x=\"77\" y=\"25\">C</text>\n                <text x=\"52\" y=\"44\">D</text><text x=\"10\" y=\"42\">E</text>\n              </g>\n            </svg>",
+      "optionsHtml": [
+        "خماسي منتظم",
+        "خماسي غير منتظم",
+        "ليس خماسياً"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "explanationAr": "تقايس الأضلاع وحده لا يكفي: زوايا الخماسي المنتظم كلها $108^\\circ$، ووجود زاويتين قائمتين ($90^\\circ$) يجعله غير منتظم."
+    },
+    {
+      "id": "C14Q1",
+      "chapterNumber": 14,
+      "chapterTitleAr": "الهندسة في الفضاء",
+      "questionNumber": 1,
+      "skillId": "4AM-014",
+      "checkPageNumber": 174,
+      "returnPages": [
+        166
+      ],
+      "primaryReturnPage": 166,
+      "primaryReturnPageId": "page-p166",
+      "questionHtml": "مساحة سطح كرة نصف قطرها <span class=\"math-inline\">$2\\,\\text{cm}$</span> هي ...",
+      "optionsHtml": [
+        "$16\\pi\\,\\text{cm}^2$",
+        "$8\\pi\\,\\text{cm}^2$",
+        "$32\\pi\\,\\text{cm}^2$"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "explanationAr": "مساحة الكرة $A = 4\\pi R^2 = 4\\pi (2^2) = 16\\pi\\,\\text{cm}^2$."
+    },
+    {
+      "id": "C14Q2",
+      "chapterNumber": 14,
+      "chapterTitleAr": "الهندسة في الفضاء",
+      "questionNumber": 2,
+      "skillId": "4AM-014",
+      "checkPageNumber": 174,
+      "returnPages": [
+        166
+      ],
+      "primaryReturnPage": 166,
+      "primaryReturnPageId": "page-p166",
+      "questionHtml": "حجم جلّة نصف قطرها <span class=\"math-inline\">$2\\,\\text{cm}$</span> هو ...",
+      "optionsHtml": [
+        "$36\\pi\\,\\text{cm}^3$",
+        "$108\\pi\\,\\text{cm}^3$",
+        "$\\dfrac{32}{3}\\pi\\,\\text{cm}^3$"
+      ],
+      "correctIndices": [
+        2
+      ],
+      "explanationAr": "حجم الجلّة $V = \\dfrac{4}{3}\\pi R^3 = \\dfrac{4}{3}\\pi (8) = \\dfrac{32}{3}\\pi\\,\\text{cm}^3$."
+    },
+    {
+      "id": "C14Q3",
+      "chapterNumber": 14,
+      "chapterTitleAr": "الهندسة في الفضاء",
+      "questionNumber": 3,
+      "skillId": "4AM-014",
+      "checkPageNumber": 174,
+      "returnPages": [
+        168,
+        169
+      ],
+      "primaryReturnPage": 168,
+      "primaryReturnPageId": "page-p168",
+      "questionHtml": "مقطع كرة نصف قطرها <span class=\"math-inline\">$5\\,\\text{cm}$</span> بمستوٍ يشمل مركزها <span class=\"math-inline\">$O$</span> هو ...",
+      "optionsHtml": [
+        "دائرة نصف قطرها $5\\,\\text{cm}$",
+        "دائرة قطرها $10\\,\\text{cm}$",
+        "قرص نصف قطره $5\\,\\text{cm}$"
+      ],
+      "correctIndices": [
+        0,
+        1
+      ],
+      "explanationAr": "مقطع كرة (سطح) هو دائرة نصف قطرها $5\\,\\text{cm}$ أي قطرها $10\\,\\text{cm}$ (وليس قرصاً؛ القرص لمقطع الجلّة)."
+    },
+    {
+      "id": "C14Q4",
+      "chapterNumber": 14,
+      "chapterTitleAr": "الهندسة في الفضاء",
+      "questionNumber": 4,
+      "skillId": "4AM-014",
+      "checkPageNumber": 174,
+      "returnPages": [
+        168,
+        169
+      ],
+      "primaryReturnPage": 168,
+      "primaryReturnPageId": "page-p168",
+      "questionHtml": "مقطع جلّة نصف قطرها <span class=\"math-inline\">$4\\,\\text{cm}$</span> بمستوٍ يبعد عن مركزها بـ <span class=\"math-inline\">$2\\,\\text{cm}$</span> هو قرص نصف قطره ...",
+      "optionsHtml": [
+        "$2\\sqrt{3}\\,\\text{cm}$",
+        "$3\\sqrt{2}\\,\\text{cm}$",
+        "$12\\,\\text{cm}$"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "explanationAr": "حسب فيثاغورس: $r = \\sqrt{R^2 - d^2} = \\sqrt{4^2 - 2^2} = \\sqrt{12} = 2\\sqrt{3}\\,\\text{cm}$."
+    },
+    {
+      "id": "C14Q5",
+      "chapterNumber": 14,
+      "chapterTitleAr": "الهندسة في الفضاء",
+      "questionNumber": 5,
+      "skillId": "4AM-014",
+      "checkPageNumber": 174,
+      "returnPages": [
+        168,
+        169
+      ],
+      "primaryReturnPage": 168,
+      "primaryReturnPageId": "page-p168",
+      "questionHtml": "مقطع أسطوانة دوران بمستوٍ يوازي محورها هو ...",
+      "optionsHtml": [
+        "مستطيل",
+        "دائرة",
+        "ليس مستطيلا ولا دائرة"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "explanationAr": "مقطع أسطوانة دوران بمستوٍ يوازي محورها هو دائماً مستطيل."
+    },
+    {
+      "id": "C14Q6",
+      "chapterNumber": 14,
+      "chapterTitleAr": "الهندسة في الفضاء",
+      "questionNumber": 6,
+      "skillId": "4AM-014",
+      "checkPageNumber": 174,
+      "returnPages": [
+        170
+      ],
+      "primaryReturnPage": 170,
+      "primaryReturnPageId": "page-p170",
+      "questionHtml": "كرة نصف قطرها <span class=\"math-inline\">$3\\,\\text{cm}$</span>؛ إذا ضربنا نصف قطرها في <span class=\"math-inline\">$\\dfrac{1}{3}$</span> فإنّ ...",
+      "optionsHtml": [
+        "مساحتها تُضرب في $9$",
+        "مساحتها تُضرب في $\\dfrac{1}{9}$",
+        "مساحتها تُضرب في $\\dfrac{1}{3}$"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "explanationAr": "عند ضرب الأبعاد في $k = \\dfrac{1}{3}$ تُضرب المساحة في $k^2 = \\left(\\dfrac{1}{3}\\right)^2 = \\dfrac{1}{9}$."
+    },
+    {
+      "id": "C14Q7",
+      "chapterNumber": 14,
+      "chapterTitleAr": "الهندسة في الفضاء",
+      "questionNumber": 7,
+      "skillId": "4AM-014",
+      "checkPageNumber": 174,
+      "returnPages": [
+        170
+      ],
+      "primaryReturnPage": 170,
+      "primaryReturnPageId": "page-p170",
+      "questionHtml": "لتكبير مكعب بنسبة <span class=\"math-inline\">$50\\%$</span> يكفي ضرب حرفه في ...",
+      "optionsHtml": [
+        "$\\dfrac{1}{2}$",
+        "$50\\%$",
+        "$\\dfrac{15}{10}$"
+      ],
+      "correctIndices": [
+        2
+      ],
+      "explanationAr": "تكبير بنسبة $50\\%$ يعني معامل التكبير $k = 1 + 0{,}5 = 1{,}5 = \\dfrac{15}{10}$."
+    }
+  ]
+}

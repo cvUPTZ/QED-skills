@@ -1,0 +1,532 @@
+<!-- =========================================================================
+     الباب 1: الأعداد الطبيعية والأعداد الناطقة — الصفحات 13 إلى 18
+     ========================================================================= -->
+
+<!-- ==================== ص 13 — طرائق (2) ==================== -->
+<div class="page-spread" id="page-p13" data-page-label="ص 13 — طرائق (2)">
+  <section class="textbook-page page-odd" aria-label="الصفحة 13 — طرائق">
+    <div class="section-tab tab-left tab-meth">طرائق</div>
+
+    <div class="method-topic" style="margin-top: 4mm;">
+      <div class="method-head">
+        <span class="method-title">• البحث عن القاسم المشترك الأكبر لعددين</span>
+        <span class="method-line"></span>
+      </div>
+
+      <p><span class="method-tag">أ) باستعمال خوارزمية الفروق المتتابعة</span></p>
+      <p><span class="method-tag">تمرين:</span> احسب القاسم المشترك الأكبر للعددين <span class="math-inline">$117$</span> و <span class="math-inline">$91$</span>.</p>
+      <p><span class="method-tag">حلّ:</span> بتطبيق الخاصية <span class="math-inline">$\mathrm{PGCD}(a\,;\,b) = \mathrm{PGCD}(b\,;\,a - b)$</span> حيث (<span class="math-inline">$a > b$</span>) نكتب:<br>
+      لدينا <span class="math-inline">$117 - 91 = 26$</span> إذن <span class="math-inline">$\mathrm{PGCD}(117\,;\,91) = \mathrm{PGCD}(91\,;\,26)$</span><br>
+      و <span class="math-inline">$91 - 26 = 65$</span> إذن <span class="math-inline">$\mathrm{PGCD}(91\,;\,26) = \mathrm{PGCD}(65\,;\,26)$</span><br>
+      و <span class="math-inline">$65 - 26 = 39$</span> إذن <span class="math-inline">$\mathrm{PGCD}(65\,;\,26) = \mathrm{PGCD}(39\,;\,26)$</span><br>
+      و <span class="math-inline">$39 - 26 = 13$</span> إذن <span class="math-inline">$\mathrm{PGCD}(39\,;\,26) = \mathrm{PGCD}(26\,;\,13)$</span><br>
+      و <span class="math-inline">$26 - 13 = 13$</span> إذن <span class="math-inline">$\mathrm{PGCD}(26\,;\,13) = \mathrm{PGCD}(13\,;\,13)$</span><br>
+      و <span class="math-inline">$13 - 13 = 0$</span> إذن <span class="math-inline">$\mathrm{PGCD}(13\,;\,13) = 13$</span><br>
+      أخيرا <span class="math-inline">$\mathrm{PGCD}(117\,;\,91) = 13$</span></p>
+      <p><span class="method-tag">ملاحظة:</span> يمكن الاكتفاء بحساب الفروق فقط، والقاسم المشترك الأكبر هو آخر فرق غير معدوم.</p>
+
+      <p><span class="method-tag">ب) باستعمال خوارزمية عمليات القسمات المتتابعة (خوارزمية إقليدس)</span></p>
+      <p><span class="method-tag">تمرين:</span> احسب القاسم المشترك الأكبر للعددين <span class="math-inline">$836$</span> و <span class="math-inline">$1938$</span>.</p>
+      <p><span class="method-tag">حلّ:</span> نجري قسمات إقليدية متتابعة، ونوظّف الخاصية <span class="math-inline">$\mathrm{PGCD}(a\,;\,b) = \mathrm{PGCD}(b\,;\,r)$</span> حيث <span class="math-inline">$r$</span> هو باقي القسمة الإقليدية لـ <span class="math-inline">$a$</span> على <span class="math-inline">$b$</span>، نكتب: لدينا <span class="math-inline">$1938 = 836 \times 2 + 266$</span> إذن <span class="math-inline">$\mathrm{PGCD}(1938\,;\,836) = \mathrm{PGCD}(836\,;\,266)$</span><br>
+      و <span class="math-inline">$836 = 266 \times 3 + 38$</span> إذن <span class="math-inline">$\mathrm{PGCD}(836\,;\,266) = \mathrm{PGCD}(266\,;\,38)$</span><br>
+      و <span class="math-inline">$266 = 38 \times 7 + 0$</span> إذن <span class="math-inline">$\mathrm{PGCD}(266\,;\,38) = 38$</span><br>
+      ومنه <span class="math-inline">$\mathrm{PGCD}(1938\,;\,836) = 38$</span>.</p>
+      <p><span class="method-tag">ملاحظة:</span> يمكن الاكتفاء بإنجاز عمليات القسمات الإقليدية المتتابعة، والقاسم المشترك الأكبر هو آخر باقٍ غير معدوم.</p>
+
+      <div class="method-rule-box">
+        <div class="method-rule-label">طريقة</div>
+        <div class="method-rule-body">
+          لتعيين القاسم المشترك الأكبر لعددين طبيعيين، يمكن استعمال خوارزمية الفروق المتتابعة أو خوارزمية إقليدس.
+        </div>
+      </div>
+    </div>
+
+    <div class="method-topic">
+      <div class="method-head">
+        <span class="method-title">• استعمل القاسم المشترك الأكبر لكتابة كسر على الشكل غير القابل للاختزال</span>
+        <span class="method-line"></span>
+      </div>
+      <p><span class="method-tag">تمرين:</span> اكتب الكسر <span class="math-inline">$\dfrac{595}{560}$</span> على شكل غير قابل للاختزال.</p>
+      <p><span class="method-tag">حلّ:</span> حساب <span class="math-inline">$\mathrm{PGCD}(595\,;\,560)$</span>. لذلك نستعمل خوارزمية إقليدس.<br>
+      لدينا <span class="math-inline">$595 = 560 \times 1 + 35$</span> ؛ <span class="math-inline">$560 = 35 \times 16 + 0$</span> إذن <span class="math-inline">$\mathrm{PGCD}(595\,;\,560) = 35$</span>.<br>
+      بالتالي <span class="math-inline">$\dfrac{595}{560} = \dfrac{595 \div 35}{560 \div 35} = \dfrac{17}{16}$</span> أي <span class="math-inline">$\dfrac{595}{560} = \dfrac{17}{16}$</span>.</p>
+
+      <div class="method-rule-box">
+        <div class="method-rule-label">طريقة</div>
+        <div class="method-rule-body">
+          لكتابة كسر على الشكل غير القابل للاختزال، نقسم كلا من بسطه ومقامه على القاسم المشترك الأكبر لهما.
+        </div>
+      </div>
+
+      <div class="my-turn-bar">دوري الآن</div>
+      <div class="my-turn-body">
+        <p><span class="sub-q-label">1)</span> احسب <span class="math-inline">$\mathrm{PGCD}(285\,;\,45)$</span> ، <span class="sub-q-label">2)</span> اجعل الكسر <span class="math-inline">$\dfrac{915}{372}$</span> على شكل كسر غير قابل للاختزال.</p>
+      </div>
+    </div>
+
+    <div class="chapter-ribbon">
+      <span class="chapter-ribbon-text">1 - الأعداد الطبيعية والأعداد الناطقة</span>
+      <span class="chapter-ribbon-num">13</span>
+    </div>
+  </section>
+  <aside class="pdf-scan-panel">
+    <span class="pdf-scan-badge">PDF p. 15 · Book p. 13</span>
+    <div class="pdf-scan-missing" data-missing-scan="p13.jpg"><strong>النسخة الممسوحة الأصلية غير مرفوعة بعد</strong><p>المقارنة بالأصل الممسوح متاحة حالياً للصفحات <strong>75 – 174</strong>، بينما هذه الصفحة الرقمية كاملة ومحقّقة بالكامل.</p></div>
+  </aside>
+</div>
+
+<!-- ==================== ص 14 — أوظّف تعلّماتي (1 إلى 21) ==================== -->
+<div class="page-spread" id="page-p14" data-page-label="ص 14 — أوظّف تعلّماتي (1–21)">
+  <section class="textbook-page" aria-label="الصفحة 14 — أوظّف تعلّماتي">
+    <div class="section-tab tab-right tab-ex">أوظّف تعلّماتي</div>
+
+    <div class="ex-two-col" style="margin-top: 2.5mm;">
+      <!-- العمود الأيمن: تمارين 1 إلى 12 -->
+      <div class="ex-col divider-left">
+        <div class="ex-subhead">قواسم عدد طبيعي</div>
+
+        <div class="ex-item striped"><span class="ex-num">1</span> اكتب المساواة التي تعبّر عن القسمة الإقليدية للعدد <span class="math-inline">$1512$</span> على العدد <span class="math-inline">$21$</span>. حدّد عندئذ حاصل وباقي هذه القسمة.</div>
+        <div class="ex-item"><span class="ex-num">2</span> إليك الأعداد الطبيعية الآتية: <span class="math-inline">$80$</span> ، <span class="math-inline">$120$</span> ، <span class="math-inline">$295$</span> ، <span class="math-inline">$132$</span>. من بين هذه الأعداد، ما هي الأعداد التي تقبل القسمة على <span class="math-inline">$6$</span>؟</div>
+        <div class="ex-item striped"><span class="ex-num">3</span> عيّن كل قواسم العدد <span class="math-inline">$84$</span>.</div>
+        <div class="ex-item"><span class="ex-num">4</span> عيّن جميع قواسم كل من الأعداد التالية: <span class="math-inline">$910$</span> ، <span class="math-inline">$1000$</span> و <span class="math-inline">$5 \times 11$</span>.</div>
+        <div class="ex-item striped"><span class="ex-num">5</span> أجب بصحيح أو خطأ.<br>
+          <span class="math-inline">$8$</span> يقسم <span class="math-inline">$4$</span>، <span class="math-inline">$360$</span> يقبل القسمة على <span class="math-inline">$180$</span> ،<br>
+          <span class="math-inline">$9$</span> يقسم <span class="math-inline">$2 \times 3^{10} \times 5 \times 7$</span>.</div>
+        <div class="ex-item"><span class="ex-num">6</span> عيّن رقم الوحدات <span class="math-inline">$u$</span> ورقم العشرات <span class="math-inline">$d$</span> في العدد <span class="math-inline">$1956du$</span> كي يصبح قابلا للقسمة على <span class="math-inline">$5$</span> و <span class="math-inline">$9$</span> في آن واحد. (اذكر كل الحالات الممكنة)</div>
+        <div class="ex-item striped"><span class="ex-num">7</span> خزان ماء شكله متوازي مستطيلات ارتفاعه <span class="math-inline">$1\,\text{m}$</span> وحجمه <span class="math-inline">$30\,\text{m}^3$</span>. (الوحدة <span class="math-inline">$1\,\text{m}$</span>)<br>
+          جد كل الحالات الممكنة لبُعدي قاعدة هذا الخزان مع العلم أنهما عددان طبيعيان.</div>
+        <div class="ex-item"><span class="ex-num">8</span> ما هي قيم العدد الطبيعي <span class="math-inline">$a$</span> التي من أجلها يكون <span class="math-inline">$\dfrac{18}{a}$</span> عددا طبيعيا؟</div>
+        <div class="ex-item striped"><span class="ex-num">9</span> ما هي قيم العدد الطبيعي <span class="math-inline">$a$</span> التي من أجلها يكون <span class="math-inline">$\dfrac{24}{a + 7}$</span> عددا طبيعيا؟</div>
+        <div class="ex-item"><span class="ex-num">10</span> عيّن قائمة قواسم كل من العددين <span class="math-inline">$155$</span> و <span class="math-inline">$141$</span>. ما هو أكبر قاسم مشترك لهما؟ ما هو أصغر قاسم لهما؟</div>
+        <div class="ex-item striped"><span class="ex-num">11</span> عيّن كل الأعداد الطبيعية التي تتكون من ثلاثة أرقام وتقبل القسمة على <span class="math-inline">$3$</span> وعلى <span class="math-inline">$5$</span> في آن واحد علما أن رقم العشرات فيها يساوي <span class="math-inline">$7$</span>.</div>
+        <div class="ex-item"><span class="ex-num">12</span> <span class="math-inline">$a$</span> و <span class="math-inline">$b$</span> عددان طبيعيان حيث <span class="math-inline">$a = 471$</span> و <span class="math-inline">$b = 192$</span>.<br>
+          1) تحقّق من أنّ كلا من <span class="math-inline">$a$</span> و <span class="math-inline">$b$</span> يقبل القسمة على <span class="math-inline">$3$</span>.<br>
+          2) ماذا تستنتج بالنسبة إلى قسمة كل من <span class="math-inline">$a - b$</span> و <span class="math-inline">$a + b$</span> على <span class="math-inline">$3$</span>؟</div>
+      </div>
+
+      <!-- العمود الأيسر: تمارين 13 إلى 21 -->
+      <div class="ex-col">
+        <div class="ex-item striped"><span class="ex-num">13</span> بيّن أنّ <span class="math-inline">$11$</span> من قواسم <span class="math-inline">$14\,300$</span>.<br>استنتج أن <span class="math-inline">$11$</span> من قواسم <span class="math-inline">$14\,322$</span>.</div>
+        <div class="ex-item"><span class="ex-num">14</span> بيّن أنّ <span class="math-inline">$7$</span> من قواسم <span class="math-inline">$217$</span>.<br>استنتج أن <span class="math-inline">$7$</span> من قواسم <span class="math-inline">$21\,700\,000$</span>.</div>
+        <div class="ex-item striped"><span class="ex-num">15</span> <span class="math-inline">$n$</span> عدد طبيعي كيفي و <span class="math-inline">$d$</span> قاسم مشترك للعددين <span class="math-inline">$a$</span> و <span class="math-inline">$b$</span> حيث <span class="math-inline">$a = n + 19$</span> و <span class="math-inline">$b = n + 1$</span>.<br>
+          1) احسب <span class="math-inline">$a - b$</span>.<br>
+          2) استعمل خواص قواعد الأعداد الطبيعية لتبيّن أنّ <span class="math-inline">$d$</span> من قواسم <span class="math-inline">$18$</span>.<br>
+          3) عيّن كل الأعداد الطبيعية التي يمكن أن تكون قواسم مشتركة للعددين <span class="math-inline">$a$</span> و <span class="math-inline">$b$</span>.</div>
+        <div class="ex-item"><span class="ex-num">16</span> <span class="math-inline">$n$</span> عدد طبيعي كيفي.<br>عيّن كل الأعداد الطبيعية التي يمكن أن تكون قواسم مشتركة للعددين <span class="math-inline">$n + 2$</span> و <span class="math-inline">$n + 32$</span>.</div>
+
+        <div class="ex-subhead">القاسم المشترك الأكبر</div>
+
+        <div class="ex-item striped"><span class="ex-num">17</span> جد في كل حالة من الحالات الآتية القواسم المشتركة للعددين <span class="math-inline">$a$</span> و <span class="math-inline">$b$</span> ثم استنتج القاسم المشترك الأكبر لهما.<br>
+          أ) <span class="math-inline">$a = 18$</span> و <span class="math-inline">$b = 30$</span> ؛ ب) <span class="math-inline">$a = 27$</span> و <span class="math-inline">$b = 36$</span><br>
+          جـ) <span class="math-inline">$a = 57$</span> و <span class="math-inline">$b = 95$</span>.</div>
+        <div class="ex-item"><span class="ex-num">18</span> عيّن القاسم المشترك الأكبر للعددين <span class="math-inline">$112$</span> و <span class="math-inline">$120$</span> ثم للعددين <span class="math-inline">$120$</span> و <span class="math-inline">$88$</span>.<br>
+          نسمي <span class="math-inline">$d$</span> القاسم المشترك الأكبر للعددين <span class="math-inline">$112$</span> و <span class="math-inline">$120$</span>. احسب القاسم المشترك الأكبر للعددين <span class="math-inline">$d$</span> و <span class="math-inline">$88$</span>.</div>
+        <div class="ex-item striped"><span class="ex-num">19</span> باستعمال الفوارق المتتالية، جد في كل حالة من الحالات الآتية القاسم المشترك الأكبر للعددين:<br>
+          أ) <span class="math-inline">$a = 437$</span> و <span class="math-inline">$b = 1035$</span><br>
+          ب) <span class="math-inline">$a = 3906$</span> و <span class="math-inline">$b = 7914$</span><br>
+          جـ) <span class="math-inline">$a = 943$</span> و <span class="math-inline">$b = 861$</span><br>
+          د) <span class="math-inline">$a = 1111$</span> و <span class="math-inline">$b = 111111$</span></div>
+        <div class="ex-item"><span class="ex-num">20</span> احسب القاسم المشترك الأكبر للعددين الطبيعيين <span class="math-inline">$5858$</span> و <span class="math-inline">$6767$</span>.</div>
+        <div class="ex-item striped"><span class="ex-num">21</span> احسب <span class="math-inline">$\mathrm{PGCD}(21957\,;\,43351)$</span>.</div>
+      </div>
+    </div>
+
+    <div class="page-num-tab pos-left">14</div>
+  </section>
+  <aside class="pdf-scan-panel">
+    <span class="pdf-scan-badge">PDF p. 16 · Book p. 14</span>
+    <div class="pdf-scan-missing" data-missing-scan="p14.jpg"><strong>النسخة الممسوحة الأصلية غير مرفوعة بعد</strong><p>المقارنة بالأصل الممسوح متاحة حالياً للصفحات <strong>75 – 174</strong>، بينما هذه الصفحة الرقمية كاملة ومحقّقة بالكامل.</p></div>
+  </aside>
+</div>
+
+<!-- ==================== ص 15 — أوظّف تعلّماتي (22 إلى 40) ==================== -->
+<div class="page-spread" id="page-p15" data-page-label="ص 15 — أوظّف تعلّماتي (22–40)">
+  <section class="textbook-page page-odd" aria-label="الصفحة 15 — أوظّف تعلّماتي">
+    <div class="section-tab tab-left tab-ex">أوظّف تعلّماتي</div>
+
+    <div class="ex-two-col" style="margin-top: 2.5mm;">
+      <!-- العمود الأيمن: تمارين 22 إلى 32 -->
+      <div class="ex-col divider-left">
+        <div class="ex-item"><span class="ex-num">22</span> عيّن العدد الطبيعي <span class="math-inline">$a$</span> المحصور بين <span class="math-inline">$40$</span> و <span class="math-inline">$55$</span> والذي يحقّق <span class="math-inline">$\mathrm{PGCD}(a\,;\,15) = 5$</span>.</div>
+
+        <div class="ex-subhead">العددان الأوليان فيما بينهما</div>
+        <div class="ex-item striped"><span class="ex-num">23</span> بيّن أن العددين <span class="math-inline">$143$</span> و <span class="math-inline">$153$</span> أوليان فيما بينهما.</div>
+        <div class="ex-item"><span class="ex-num">24</span> هل العددان <span class="math-inline">$104$</span> و <span class="math-inline">$147$</span> أوليان فيما بينهما؟</div>
+        <div class="ex-item striped"><span class="ex-num">25</span> بيّن أن العددين الطبيعيين <span class="math-inline">$56$</span> و <span class="math-inline">$65$</span> أوليان فيما بينهما.</div>
+        <div class="ex-item"><span class="ex-num">26</span> 1) بيّن أن العددين الطبيعيين <span class="math-inline">$23$</span> و <span class="math-inline">$29$</span> أوليان فيما بينهما.<br>
+          2) برهن أن <span class="math-inline">$\dfrac{207}{261} = \dfrac{23}{29}$</span>.<br>
+          3) عيّن العدد الطبيعي <span class="math-inline">$a$</span> حيث <span class="math-inline">$\dfrac{207}{261} = \dfrac{161}{161 + a}$</span>.</div>
+        <div class="ex-item striped"><span class="ex-num">27</span> بيّن بدون إجراء أي حساب، في كل حالة من الحالات الآتية، أن العددين <span class="math-inline">$a$</span> و <span class="math-inline">$b$</span> ليسا أوليين فيما بينهما.<br>
+          أ) <span class="math-inline">$a = 152$</span> و <span class="math-inline">$b = 250$</span> &nbsp; ب) <span class="math-inline">$a = 18$</span> و <span class="math-inline">$b = 135$</span><br>
+          جـ) <span class="math-inline">$a = 235$</span> و <span class="math-inline">$b = 1840$</span> &nbsp; د) <span class="math-inline">$a = 87$</span> و <span class="math-inline">$b = 84$</span><br>
+          هـ) <span class="math-inline">$a = 12345$</span> و <span class="math-inline">$b = 67895$</span>.</div>
+
+        <div class="ex-subhead">الكسور غير القابلة للاختزال</div>
+        <div class="ex-item"><span class="ex-num">28</span> اكتب كل كسر من الكسور التالية على شكل كسر غير قابل للاختزال.<br>
+          <span class="math-block">$\dfrac{529}{69}\; ; \;\dfrac{91}{28}\; ; \;\dfrac{707}{909}\; ; \;\dfrac{1111}{1919}$</span>
+          <span class="math-block">$\dfrac{20418}{12190}\; ; \;\dfrac{42354}{10080}\; ; \;\dfrac{312054}{21870}$</span>
+        </div>
+        <div class="ex-item striped"><span class="ex-num">29</span> نضع <span class="math-inline">$A = \dfrac{n + 7}{n + 1}$</span> حيث <span class="math-inline">$n$</span> عدد طبيعي كيفي.<br>
+          1) عيّن، في كل حالة من الحالات الآتية، الكسر غير القابل للاختزال الذي يساوي <span class="math-inline">$A$</span>: <span class="math-inline">$n = 13 \;;\; n = 11 \;;\; n = 9$</span>.<br>
+          2) بيّن أن <span class="math-inline">$A = 1 + \dfrac{6}{n + 1}$</span>.<br>
+          3) استنتج قيم <span class="math-inline">$n$</span> التي يكون من أجلها <span class="math-inline">$A$</span> عددا طبيعيا.</div>
+        <div class="ex-item"><span class="ex-num">30</span> <span class="math-inline">$n$</span> عدد طبيعي كيفي. هل الكسر <span class="math-inline">$\dfrac{n}{n + 1}$</span> غير قابل للاختزال؟ علّل.</div>
+        <div class="ex-item striped"><span class="ex-num">31</span> هل الكسر <span class="math-inline">$\dfrac{35n + 7}{55n + 11}$</span> غير قابل للاختزال من أجل كل عدد طبيعي <span class="math-inline">$n$</span>؟ علّل.</div>
+        <div class="ex-item"><span class="ex-num">32</span> احسب وأعط النتيجة على شكل كسر غير قابل للاختزال:<br>
+          <span class="math-block">$A = \dfrac{2}{7} - \dfrac{3}{7} \times \dfrac{8}{21}\; ; \;B = \left(\dfrac{7}{6} - \dfrac{3}{4}\right) \times \dfrac{4}{5}$</span>
+        </div>
+      </div>
+
+      <!-- العمود الأيسر: تمارين 33 إلى 40 -->
+      <div class="ex-col">
+        <div class="ex-item">
+          <span class="math-block">$C = 10 \div \left(\dfrac{7}{3} - \dfrac{3}{7}\right)\; ; \;D = \dfrac{2}{3} - \dfrac{14}{3} \div \dfrac{5}{24}$</span>
+        </div>
+        <div class="ex-item striped"><span class="ex-num">33</span> احسب وأعط النتيجة على شكل كسر غير قابل للاختزال:<br>
+          <span class="math-block">$A = \dfrac{1 + \frac{1}{2}}{1 + \frac{1}{1 + \frac{1}{3}}}\; ; \;B = \dfrac{24}{25} \times \dfrac{\frac{5}{8} - \frac{5}{6}}{\frac{1}{3} + \frac{3}{4}}$</span>
+        </div>
+        <div class="ex-item"><span class="ex-num">34</span> 1) هل العددان <span class="math-inline">$1005$</span> و <span class="math-inline">$315$</span> أوليان فيما بينهما؟ علّل.<br>
+          2) إذا كانت الإجابة «لا»، احسب عندئذ القاسم المشترك الأكبر لهما.<br>
+          3) اكتب الكسر <span class="math-inline">$\dfrac{1005}{315}$</span> على شكل كسر غير قابل للاختزال.</div>
+        <div class="ex-item striped"><span class="ex-num">35</span> 1) احسب القاسم المشترك الأكبر للعددين <span class="math-inline">$210$</span> و <span class="math-inline">$441$</span>.<br>
+          2) اكتب الكسر <span class="math-inline">$\dfrac{441}{210}$</span> على شكل كسر غير قابل للاختزال.</div>
+        <div class="ex-item"><span class="ex-num">36</span> 1) احسب القاسم المشترك الأكبر للعددين <span class="math-inline">$496$</span> و <span class="math-inline">$806$</span>.<br>
+          2) اكتب الكسر <span class="math-inline">$\dfrac{496}{806}$</span> على شكل كسر غير قابل للاختزال.<br>
+          3) احسب الفرق <span class="math-inline">$\dfrac{496}{806} - \dfrac{3}{26}$</span> ثم اكتب النتيجة على شكل كسر غير قابل للاختزال.</div>
+        <div class="ex-item striped"><span class="ex-num">37</span> <span class="math-inline">$a$</span> و <span class="math-inline">$b$</span> عددان طبيعيان غير معدومين حيث <span class="math-inline">$162a = 45b$</span>.<br>
+          1) عيّن القاسم المشترك الأكبر للعددين <span class="math-inline">$45$</span> و <span class="math-inline">$162$</span>.<br>
+          2) اكتب الكسر <span class="math-inline">$\dfrac{a}{b}$</span> على الشكل كسر غير قابل للاختزال.</div>
+        <div class="ex-item"><span class="ex-num">38</span> إليك العدد <span class="math-inline">$A$</span> حيث <span class="math-inline">$A = \dfrac{5175}{3825} + \dfrac{19}{17}$</span>.<br>
+          1) احسب <span class="math-inline">$\mathrm{PGCD}(5175\,;\,3825)$</span>.<br>
+          2) اكتب الكسر <span class="math-inline">$\dfrac{5175}{3825}$</span> على الشكل غير القابل للاختزال.<br>
+          3) استنتج كتابة للعدد <span class="math-inline">$A$</span> على الشكل <span class="math-inline">$b + \dfrac{c}{d}$</span> حيث <span class="math-inline">$b$</span> ، <span class="math-inline">$c$</span> و <span class="math-inline">$d$</span> أعداد طبيعية مع <span class="math-inline">$b$</span> أكبر ما يمكن و <span class="math-inline">$c$</span> أصغر ما يمكن.</div>
+        <div class="ex-item striped"><span class="ex-num">39</span> اختبرت ليلى قواعد قابلية القسمة على <span class="math-inline">$2$</span> ، <span class="math-inline">$3$</span> ، <span class="math-inline">$4$</span> ، <span class="math-inline">$5$</span> ، <span class="math-inline">$9$</span> و <span class="math-inline">$10$</span> فلاحظت أن كلا من العددين <span class="math-inline">$253$</span> و <span class="math-inline">$407$</span> لا يقبلان القسمة على هذه الأعداد.<br>
+          عندئذ، استنتجت أن العددين <span class="math-inline">$253$</span> و <span class="math-inline">$407$</span> أوليان فيما بينهما. هل توافقها؟ علّل. إذا كانت الإجابة «لا»، اقترح طريقة مناسبة لذلك.</div>
+        <div class="ex-item"><span class="ex-num">40</span> 1) احسب <span class="math-inline">$\mathrm{PGCD}(19251\,;\,22816)$</span>.<br>
+          2) اكتب الكسر <span class="math-inline">$\dfrac{22816}{19251}$</span> على شكل كسر غير قابل للاختزال.</div>
+      </div>
+    </div>
+
+    <div class="chapter-ribbon">
+      <span class="chapter-ribbon-text">1 - الأعداد الطبيعية والأعداد الناطقة</span>
+      <span class="chapter-ribbon-num">15</span>
+    </div>
+  </section>
+  <aside class="pdf-scan-panel">
+    <span class="pdf-scan-badge">PDF p. 17 · Book p. 15</span>
+    <div class="pdf-scan-missing" data-missing-scan="p15.jpg"><strong>النسخة الممسوحة الأصلية غير مرفوعة بعد</strong><p>المقارنة بالأصل الممسوح متاحة حالياً للصفحات <strong>75 – 174</strong>، بينما هذه الصفحة الرقمية كاملة ومحقّقة بالكامل.</p></div>
+  </aside>
+</div>
+
+<!-- ==================== ص 16 — أؤكّد تعلّماتي + أدمج تعلّماتي ==================== -->
+<div class="page-spread" id="page-p16" data-page-label="ص 16 — أؤكّد وأدمج تعلّماتي">
+  <section class="textbook-page" aria-label="الصفحة 16 — أؤكّد تعلّماتي وأدمج تعلّماتي">
+    <div class="section-tab tab-right tab-assess">أؤكّد تعلّماتي</div>
+
+    <p style="margin-top: 2mm; font-weight:700;">في كل حالة مما يلي اختر الإجابة أو الإجابات الصحيحة، وبرّر اختيارك.</p>
+
+    <table class="mcq-table">
+      <thead>
+        <tr>
+          <th rowspan="2" style="width:34%;">الأسئلة</th>
+          <th colspan="3">الإجابات</th>
+          <th rowspan="2" style="width:13%;">عند الحاجة أعود إلى الصفحة</th>
+        </tr>
+        <tr>
+          <th class="mcq-c1">(1)</th>
+          <th class="mcq-c2">(2)</th>
+          <th class="mcq-c3">(3)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="mcq-q-cell"><strong>1</strong> في القسمة الإقليدية للعدد <span class="math-inline">$72$</span> على <span class="math-inline">$5$</span> ...</td>
+          <td class="mcq-c1">حاصل القسمة يساوي <span class="math-inline">$14$</span> والباقي <span class="math-inline">$2$</span></td>
+          <td class="mcq-c2">حاصل القسمة هو <span class="math-inline">$2$</span> والباقي <span class="math-inline">$14$</span></td>
+          <td class="mcq-c3">حاصل القسمة هو <span class="math-inline">$72$</span> والباقي <span class="math-inline">$5$</span></td>
+          <td class="mcq-ref">10</td>
+        </tr>
+        <tr>
+          <td class="mcq-q-cell"><strong>2</strong> في القسمة الإقليدية للعدد <span class="math-inline">$84$</span> على <span class="math-inline">$12$</span>...</td>
+          <td class="mcq-c1">حاصل القسمة هو <span class="math-inline">$7$</span> والباقي <span class="math-inline">$12$</span></td>
+          <td class="mcq-c2">حاصل القسمة هو <span class="math-inline">$7$</span> والباقي <span class="math-inline">$0$</span></td>
+          <td class="mcq-c3">حاصل القسمة هو <span class="math-inline">$7$</span> والباقي <span class="math-inline">$10$</span></td>
+          <td class="mcq-ref">10</td>
+        </tr>
+        <tr>
+          <td class="mcq-q-cell"><strong>3</strong> قواسم العدد <span class="math-inline">$121$</span> هي...</td>
+          <td class="mcq-c1"><span class="math-inline">$11 \;;\; 121$</span></td>
+          <td class="mcq-c2"><span class="math-inline">$1 \;;\; 11$</span></td>
+          <td class="mcq-c3"><span class="math-inline">$1 \;;\; 11 \;;\; 121$</span></td>
+          <td class="mcq-ref">10 و 11</td>
+        </tr>
+        <tr>
+          <td class="mcq-q-cell"><strong>4</strong> قواسم العدد <span class="math-inline">$34$</span> هي...</td>
+          <td class="mcq-c1"><span class="math-inline">$1 \;;\; 2 \;;\; 17 \;;\; 34$</span></td>
+          <td class="mcq-c2"><span class="math-inline">$2 \;;\; 17$</span></td>
+          <td class="mcq-c3"><span class="math-inline">$1 \;;\; 2 \;;\; 17$</span></td>
+          <td class="mcq-ref">10 و 11</td>
+        </tr>
+        <tr>
+          <td class="mcq-q-cell"><strong>5</strong> قواسم العدد <span class="math-inline">$2^3 \times 7$</span> هي...</td>
+          <td class="mcq-c1"><span class="math-inline">$2 \;;\; 7$</span></td>
+          <td class="mcq-c2"><span class="math-inline">$1 \;;\; 2 \;;\; 4 \;;\; 8 \;;\; 7$</span><br><span class="math-inline">$14 \;;\; 28 \;;\; 56$</span></td>
+          <td class="mcq-c3"><span class="math-inline">$8 \;;\; 7$</span></td>
+          <td class="mcq-ref">10 و 11</td>
+        </tr>
+        <tr>
+          <td class="mcq-q-cell"><strong>6</strong> القواسم المشتركة للعددين <span class="math-inline">$15$</span> و <span class="math-inline">$28$</span> هي...</td>
+          <td class="mcq-c1"><span class="math-inline">$1$</span></td>
+          <td class="mcq-c2"><span class="math-inline">$1 \;;\; 15 \;;\; 28$</span></td>
+          <td class="mcq-c3"><span class="math-inline">$1 \;;\; 2 \;;\; 3 \;;\; 5 \;;\; 7$</span></td>
+          <td class="mcq-ref">10</td>
+        </tr>
+        <tr>
+          <td class="mcq-q-cell"><strong>7</strong> القواسم المشتركة للعددين <span class="math-inline">$2^3 \times 3$</span> و <span class="math-inline">$2 \times 3^3$</span> هي...</td>
+          <td class="mcq-c1"><span class="math-inline">$1 \;;\; 2 \;;\; 3 \;;\; 6$</span></td>
+          <td class="mcq-c2"><span class="math-inline">$2 \;;\; 3$</span></td>
+          <td class="mcq-c3"><span class="math-inline">$8 \;;\; 27$</span></td>
+          <td class="mcq-ref">10</td>
+        </tr>
+        <tr>
+          <td class="mcq-q-cell"><strong>8</strong> القاسم المشترك الأكبر للعددين <span class="math-inline">$29$</span> و <span class="math-inline">$39$</span> هو...</td>
+          <td class="mcq-c1"><span class="math-inline">$1$</span></td>
+          <td class="mcq-c2"><span class="math-inline">$10$</span></td>
+          <td class="mcq-c3"><span class="math-inline">$29$</span></td>
+          <td class="mcq-ref">12 و 13</td>
+        </tr>
+        <tr>
+          <td class="mcq-q-cell"><strong>9</strong> من المساواة <span class="math-inline">$125 = 75 \times 1 + 50$</span> ينتج أن...</td>
+          <td class="mcq-c1"><span class="math-inline">$\mathrm{PGCD}(125;75) = 1$</span></td>
+          <td class="mcq-c2"><span class="math-inline">$\mathrm{PGCD}(125;75) = \mathrm{PGCD}(75;50)$</span></td>
+          <td class="mcq-c3"><span class="math-inline">$\mathrm{PGCD}(125;75) = 50$</span></td>
+          <td class="mcq-ref">12 و 13</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="integration-panel">
+      <div class="integ-head">أدمج تعلّماتي</div>
+      <div style="font-weight:800; margin-bottom:1.5mm;">وضعية</div>
+      <div class="integ-story">
+        <div>
+          تحصّل خبير على مشروع ترميم واجهة مَعْلَم تاريخي.<br>
+          تتمثّل الأعمال التي طُلِبَ من هذا الخبير إنجازها في تغطية واجهة هذا المَعْلَم باستعمال قِطَع خزفية متماثلة، عددها لا يفوق <span class="math-inline">$2443$</span> حيث رقما العشرات والمئات متساويان ويساويان ضعف رقم الآلاف.<br>
+          إذا قسّم هذا الخبير الكمية الإجمالية على <span class="math-inline">$4$</span> أو <span class="math-inline">$8$</span> أو <span class="math-inline">$10$</span> حِرَفيّين في فن الخزف لا تبقى عنده أية قطعة. ما هو عدد القطع الخزفية التي سيستعملها هذا الخبير لتغطية الواجهة؟<br>
+          <strong style="color:#B44B38;">مساعدة:</strong> كل عدد مضاعف للعدد <span class="math-inline">$10$</span> رقم آحاده <span class="math-inline">$0$</span>.
+        </div>
+        <div class="integ-photo">
+          <img src="assets/images/p16-qasr-rais.png" alt="قصر الريّاس">
+          <div class="integ-photo-cap">قصر الريّاس</div>
+        </div>
+      </div>
+
+      <div style="font-weight:800; margin-bottom:1mm;">تحليل الوضعية</div>
+      <p><strong style="color:#B44B38;">قراءة الوضعية وفهمها:</strong> المطلوب البحث عن عدد أصغر من <span class="math-inline">$2443$</span>، مضاعف للأعداد <span class="math-inline">$4$</span> ، <span class="math-inline">$8$</span> ، <span class="math-inline">$10$</span> ، رقما عشراته ومئاته متساويان وكلاهما مضاعف لرقم آلاف هذا العدد.</p>
+      <p><strong style="color:#B44B38;">تحليل الوضعية واختيار استراتيجية حل مناسبة:</strong> العدد من رتبة الآلاف (مشكّل من أربعة أرقام)، استعمال قابلية القسمة على <span class="math-inline">$10$</span> (ماذا يميّز الأعداد التي تقبل القسمة على <span class="math-inline">$10$</span>؟)، التجريب على أعداد، الترميز لأرقام هذا العدد بحروف، ...</p>
+      <p style="margin-bottom:0;"><strong style="color:#B44B38;">تنفيذ استراتيجية الحل:</strong> • التجريب على أعداد مشكّلة من أربع مراتب وتقبل القسمة على كل من <span class="math-inline">$8$</span> ، <span class="math-inline">$10$</span> وأصغر من <span class="math-inline">$2443$</span>.<br>
+      • كتابة العدد المطلوب على الشكل <span class="math-inline">$1000a + 100b + 10c + d$</span> وتطوير الفكرة باستغلال باقي المعطيات.</p>
+    </div>
+
+    <div class="page-num-tab pos-left">16</div>
+  </section>
+  <aside class="pdf-scan-panel">
+    <span class="pdf-scan-badge">PDF p. 18 · Book p. 16</span>
+    <div class="pdf-scan-missing" data-missing-scan="p16.jpg"><strong>النسخة الممسوحة الأصلية غير مرفوعة بعد</strong><p>المقارنة بالأصل الممسوح متاحة حالياً للصفحات <strong>75 – 174</strong>، بينما هذه الصفحة الرقمية كاملة ومحقّقة بالكامل.</p></div>
+  </aside>
+</div>
+
+<!-- ==================== ص 17 — أتعمّق (41 إلى 55) ==================== -->
+<div class="page-spread" id="page-p17" data-page-label="ص 17 — أتعمّق (41–55)">
+  <section class="textbook-page page-odd" aria-label="الصفحة 17 — أتعمّق">
+    <div class="section-tab tab-left tab-deep">أتعمّق</div>
+
+    <div class="ex-two-col" style="margin-top: 2.5mm;">
+      <!-- العمود الأيمن: تمارين 41 إلى 47 -->
+      <div class="ex-col divider-left">
+        <div class="ex-item deep-striped"><span class="ex-num deep">41</span> أ) تحقق أن كل عدد من الأعداد <span class="math-inline">$111$</span>، <span class="math-inline">$222$</span>، <span class="math-inline">$333$</span> يقبل القسمة على <span class="math-inline">$37$</span>.<br>
+          ب) نريد فيما يلي إثبات أن كل عدد مكتوب على الشكل <span class="math-inline">$\overline{aaa}$</span> يقبل القسمة على <span class="math-inline">$37$</span>.<br>
+          • أثبت أنّ <span class="math-inline">$\overline{aaa} = 111a$</span>.<br>
+          • استنتج أن <span class="math-inline">$\overline{aaa}$</span> يقبل القسمة على <span class="math-inline">$37$</span>.</div>
+
+        <div class="ex-item"><span class="ex-num deep">42</span> يحتوي فندقان على <span class="math-inline">$105$</span> غرفة و <span class="math-inline">$84$</span> غرفة على الترتيب. يحتوي كل طابق من طوابق الفندقين معا على نفس عدد الغرف. ما هو أكبر عدد ممكن من الغرف التي يمكن أن يحتوي عليها كل طابق؟ في هذه الحالة، احسب عدد طوابق كل فندق من الفندقين.</div>
+
+        <div class="ex-item deep-striped"><span class="ex-num deep">43</span> لحساب <span class="math-inline">$a = 3 \times 17 - \dfrac{5}{7}$</span> بحاسبة:<br>
+          • نحجز <span class="math-inline">$3 \times 17$</span> ونضغط على <span class="calc-key">=</span> ثم على <span class="calc-key">M+</span> لإضافة الناتج لمحتوى الذاكرة.<br>
+          • نضغط على <span class="calc-key">CE/C</span> لمحو الشاشة.<br>
+          • نحجز <span class="math-inline">$\dfrac{5}{7}$</span> ونضغط على <span class="calc-key">=</span> ثم على <span class="calc-key">M-</span> لطرح <span class="math-inline">$\dfrac{5}{7}$</span> من محتوى الذاكرة.<br>
+          • نضغط على <span class="calc-key">MRC</span> (أو <span class="calc-key">MR</span>) لإظهار محتوى الذاكرة أي قيمة <span class="math-inline">$a$</span>.<br>
+          استعمل حاسبة لحساب <span class="math-inline">$7 \times 11 + (15 + 17) - \dfrac{3}{8} + \dfrac{5}{4}$</span>.</div>
+
+        <div class="ex-item"><span class="ex-num deep">44</span> نعتبر العددين: <span class="math-inline">$A = \dfrac{6}{7} - \dfrac{4}{7} \times \dfrac{5}{2}$</span> و <span class="math-inline">$B = \dfrac{\frac{3}{4} - 4}{\frac{3}{4} + \frac{1}{3}}$</span>.<br>
+          1) اكتب <span class="math-inline">$A$</span> على شكل كسر غير قابل للاختزال.<br>
+          2) اكتب <span class="math-inline">$B$</span> على شكل عدد نسبي صحيح.</div>
+
+        <div class="ex-item deep-striped"><span class="ex-num deep">45</span> استعمل حاسبة لحساب المجموع <span class="math-inline">$7 + \dfrac{1}{999999999}$</span>. وماذا تستنتج؟</div>
+
+        <div class="ex-item"><span class="ex-num deep">46</span> <strong>من امتحان شهادة التعليم المتوسط</strong><br>
+          1) احسب القاسم المشترك الأكبر للعددين <span class="math-inline">$140$</span> و <span class="math-inline">$220$</span>.<br>
+          2) صفيحة زجاجية مستطيلة الشكل بعداها <span class="math-inline">$1{,}40\,\text{m}$</span> و <span class="math-inline">$2{,}20\,\text{m}$</span> جُزّئت إلى مربعات متساوية بأكبر ضلع دون ضياع.<br>
+          أ) ما هو طول ضلع كل مربع؟<br>
+          ب) ما هو عدد المربعات الناتجة؟</div>
+
+        <div class="ex-item deep-striped"><span class="ex-num deep">47</span> فاز تلميذ في مسابقة وتحصّل على <span class="math-inline">$62$</span> حبة حلوى بنكهة الليمون و <span class="math-inline">$93$</span> حبة حلوى بنكهة الفراولة، وكونه سخيا جدّا قام بتوزيعها على كل تلاميذ قسمه بحيث تحصّل كل تلميذ على العدد نفسه من الحلويات من كل نوع.<br>
+          احسب عدد تلاميذ هذا القسم وحصة كل تلميذ.</div>
+      </div>
+
+      <!-- العمود الأيسر: تمارين 48 إلى 55 -->
+      <div class="ex-col">
+        <div class="ex-item deep-striped"><span class="ex-num deep">48</span> عندما نقسم العدد الطبيعي <span class="math-inline">$a$</span> على <span class="math-inline">$6$</span> نجد الباقي يساوي حاصل القسمة. عيّن كل قيم <span class="math-inline">$a$</span>.</div>
+
+        <div class="ex-item"><span class="ex-num deep">49</span> مساحة قطعة قماش مستطيلة الشكل هي <span class="math-inline">$60\,\text{cm}^2$</span>. ما هما بُعداها، علمًا أنهما عددان طبيعيان أوليان فيما بينهما؟</div>
+
+        <div class="ex-item deep-striped"><span class="ex-num deep">50</span> 1) أ) اختبر قابلية قسمة الأعداد <span class="math-inline">$1845$</span>، <span class="math-inline">$234$</span>، <span class="math-inline">$308$</span> على كل من: <span class="math-inline">$2$</span> ؛ <span class="math-inline">$3$</span> ؛ <span class="math-inline">$5$</span> ؛ <span class="math-inline">$9$</span>.<br>
+          ب) استنادا إلى نتائج السؤال السابق، هل الكسرين <span class="math-inline">$\dfrac{234}{1845}$</span> ، <span class="math-inline">$\dfrac{308}{234}$</span> غير قابلين للاختزال؟ برّر جوابك.<br>
+          2) أ) استنادا إلى نتائج السؤال 1) أ)، هل يمكن القول إنّ الكسر <span class="math-inline">$\dfrac{308}{1845}$</span> غير قابل للاختزال؟<br>
+          ب) احسب القاسم المشترك الأكبر للعددين <span class="math-inline">$308$</span> و <span class="math-inline">$1845$</span>.<br>
+          جـ) هل الكسر <span class="math-inline">$\dfrac{308}{1845}$</span> غير قابل للاختزال؟</div>
+
+        <div class="ex-item"><span class="ex-num deep">51</span> <span class="math-inline">$a$</span> عدد طبيعي، عيّن <span class="math-inline">$a$</span> إذا علمت أن <span class="math-inline">$\mathrm{PGCD}(a + 24\,;\,a) = 12$</span>.</div>
+
+        <div class="ex-item deep-striped"><span class="ex-num deep">52</span> 1) هل العددان <span class="math-inline">$105$</span> و <span class="math-inline">$130$</span> أوليان فيما بينهما؟ برّر جوابك.<br>
+          2) احسب القاسم المشترك الأكبر للعددين <span class="math-inline">$105$</span> و <span class="math-inline">$130$</span>.<br>
+          3) اكتب <span class="math-inline">$\dfrac{105}{130}$</span> على شكل كسر غير قابل للاختزال.</div>
+
+        <div class="ex-item"><span class="ex-num deep">53</span> حقل مستطيل الشكل طوله <span class="math-inline">$102\,\text{m}$</span> وعرضه <span class="math-inline">$78\,\text{m}$</span>. أراد صاحبه وضع أعمدة وتثبيت سياج حوله، بحيث تكون المسافة التي تفصل كل عمودين متتاليين ثابتة.<br>
+          1) ما هي أكبر مسافة يختارها صاحب الحقل بين كل عمودين متتاليين؟<br>
+          2) ما هو عدد هذه الأعمدة؟</div>
+
+        <div class="ex-item deep-striped">
+          <div class="ex-photo-float">
+            <img src="assets/images/p17-hamma.png" alt="حديقة التجارب بالحامة">
+            <div class="ex-photo-cap">حديقة التجارب بالحامة</div>
+          </div>
+          <span class="ex-num deep">54</span> بمناسبة نهاية الاختبارات الفصلية، نظمت متوسطة رحلة سياحية واستكشافية إلى حديقة التجارب الواقعة في الحامة، بمدينة الجزائر العاصمة. قبل التنقل إلى هذا المكان، تمّ إحصاء <span class="math-inline">$208$</span> تلاميذ من بينهم <span class="math-inline">$88$</span> ولدا ثمّ شُكّلت أفواج متجانسة بها أصغر عدد من التلاميذ، ويرافق كل فوج أستاذ واحد.<br>
+          1) ما هو عدد الأساتذة اللازم لتأطير هذه الرحلة؟<br>
+          2) جد عدد تلاميذ كل فوج.
+        </div>
+
+        <div class="ex-item"><span class="ex-num deep">55</span> طلب مقاول من حِرَفيّ في الرخام أن يحضّر له صفيحة رخامية مستطيلة الشكل طولها <span class="math-inline">$4{,}95\,\text{m}$</span> وعرضها <span class="math-inline">$3{,}15\,\text{m}$</span> ثم كلّفه بتقسيمها إلى مربعات متماثلة ذات أكبر ضلع ممكن وبدون ضياع أية قطعة من الصفيحة.<br>
+          1) ما هو طول ضلع كل قطعة مربعة؟<br>
+          2) ما هو عدد المربعات المحصّل عليها؟</div>
+      </div>
+    </div>
+
+    <div class="chapter-ribbon">
+      <span class="chapter-ribbon-text">1 - الأعداد الطبيعية والأعداد الناطقة</span>
+      <span class="chapter-ribbon-num">17</span>
+    </div>
+  </section>
+  <aside class="pdf-scan-panel">
+    <span class="pdf-scan-badge">PDF p. 19 · Book p. 17</span>
+    <div class="pdf-scan-missing" data-missing-scan="p17.jpg"><strong>النسخة الممسوحة الأصلية غير مرفوعة بعد</strong><p>المقارنة بالأصل الممسوح متاحة حالياً للصفحات <strong>75 – 174</strong>، بينما هذه الصفحة الرقمية كاملة ومحقّقة بالكامل.</p></div>
+  </aside>
+</div>
+
+<!-- ==================== ص 18 — أوظّف تكنولوجيات الإعلام والاتصال ==================== -->
+<div class="page-spread" id="page-p18" data-page-label="ص 18 — تكنولوجيات الإعلام والاتصال">
+  <section class="textbook-page" aria-label="الصفحة 18 — أوظّف تكنولوجيات الإعلام والاتصال">
+    <div class="section-tab tab-right tab-wide tab-ict">أوظّف تكنولوجيات الإعلام والاتصال</div>
+
+    <div class="ict-banner" style="margin-top: 4mm;">استعمال مجدول لحساب القاسم المشترك الأكبر لعددين</div>
+
+    <p>
+      <strong style="color:#B44332;">نشاط:</strong> استعمال مجدول لحساب القاسم المشترك الأكبر للعددين <span class="math-inline">$273$</span> ، <span class="math-inline">$195$</span> بتوظيف:<br>
+      أ) خوارزمية الفروق المتتابعة. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ب) خوارزمية إقليدس (القسمات المتتابعة).
+    </p>
+
+    <table class="ict-table">
+      <thead>
+        <tr>
+          <th style="width: 58%;">توجيهات</th>
+          <th style="width: 42%;">تعاليق</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <p>أ) 1) افتح المجدول (إكسال)، وحضّر ورقة حساب مثل الموالية:</p>
+            <table class="sheet-grid" dir="ltr">
+              <thead>
+                <tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr>
+              </thead>
+              <tbody>
+                <tr><th>1</th><td colspan="5" dir="rtl" style="font-weight:700;">حساب القاسم المشترك الأكبر للعددين a و b باستعمال عمليات الطرح المتتالية</td></tr>
+                <tr><th>2</th><td><em>a</em></td><td><em>b</em></td><td dir="rtl">الفرق (a - b)</td><td></td><td></td></tr>
+                <tr><th>3</th><td>273</td><td>195</td><td></td><td></td><td></td></tr>
+              </tbody>
+            </table>
+
+            <p>2) احجز الطلبيات الآتية:<br>
+            في الخلية <span class="math-inline">$\text{C3}$</span> الطلبية <code class="ltr">= A3 - B3</code><br>
+            في الخلية <span class="math-inline">$\text{A4}$</span> الطلبية <code class="ltr">=MAX(B3;C3)</code><br>
+            في الخلية <span class="math-inline">$\text{B4}$</span> الطلبية <code class="ltr">=MIN(B3;C3)</code><br>
+            في الخلية <span class="math-inline">$\text{C4}$</span> الطلبية <code class="ltr">= A4 - B4</code> فيظهر:</p>
+
+            <table class="sheet-grid" dir="ltr">
+              <thead>
+                <tr><th></th><th class="sheet-col-hl">A</th><th class="sheet-col-hl">B</th><th class="sheet-col-hl">C</th><th>D</th><th>E</th></tr>
+              </thead>
+              <tbody>
+                <tr><th>1</th><td colspan="5" dir="rtl" style="font-weight:700;">حساب القاسم المشترك الأكبر للعددين a و b باستعمال عمليات الطرح المتتالية</td></tr>
+                <tr><th>2</th><td><em>a</em></td><td><em>b</em></td><td dir="rtl">الفرق (a - b)</td><td></td><td></td></tr>
+                <tr><th>3</th><td>273</td><td>195</td><td>78</td><td></td><td></td></tr>
+                <tr class="sheet-row-hl"><th>4</th><td>195</td><td>78</td><td>117</td><td></td><td></td></tr>
+              </tbody>
+            </table>
+
+            <p>3) انقل محتوى الخلايا <span class="math-inline">$\text{A4}$</span> ، <span class="math-inline">$\text{B4}$</span> ، <span class="math-inline">$\text{C4}$</span> بالسحب نحو الأسفل سطرا بعد سطر حتى تحصل على صفر في العمود <span class="math-inline">$\text{C}$</span>.<br>
+            4) أكمل ما يأتي <span class="math-inline">$\mathrm{PGCD}(273\,;\,195) = \dots\dots\dots$</span></p>
+          </td>
+          <td>
+            <p>• يستدعي تطبيق هذه الخوارزمية <span class="math-inline">$a > b$</span>.</p>
+            <p>• الطلبية <code class="ltr">= MAX(B3 ; C3)</code> تعني أكبر العددين المحجوزين في الخليتين <span class="math-inline">$\text{B3}$</span> و <span class="math-inline">$\text{C3}$</span>.</p>
+            <p>• الطلبية <code class="ltr">= MIN(B3 ; C3)</code> تعني أصغر العددين المحجوزين في الخليتين <span class="math-inline">$\text{B3}$</span> و <span class="math-inline">$\text{C3}$</span>.</p>
+            <p>• لنَقْل محتوى خلايا في مجدول: نحدّد الخلية أو الخلايا المراد نقل محتواها، ثمّ نحرّك المؤشر على الرأس الأيمن السفلي من إطار حيز التحديد حتى يتحول إلى <code class="ltr">+</code> ثم نضغط على يسار الفأرة مع السحب حتى الخانة المستهدفة.</p>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <p>ب) 1) حضّر ورقة حساب بحجز الطلبية الآتية:<br>
+            في الخلية <span class="math-inline">$\text{C3}$</span> الطلبية <code class="ltr">=MOD(A3;B3)</code><br>
+            في الخلية <span class="math-inline">$\text{A4}$</span> الطلبية <code class="ltr">=A3</code><br>
+            في الخلية <span class="math-inline">$\text{B4}$</span> الطلبية <code class="ltr">=B3</code><br>
+            في الخلية <span class="math-inline">$\text{C4}$</span> الطلبية <code class="ltr">=MOD(A4;B4)</code> فيظهر:</p>
+
+            <table class="sheet-grid" dir="ltr">
+              <thead>
+                <tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr>
+              </thead>
+              <tbody>
+                <tr><th>1</th><td colspan="5" dir="rtl" style="font-weight:700;">حساب القاسم المشترك الأكبر للعددين a و b باستعمال عمليات القسمة المتتالية</td></tr>
+                <tr><th>2</th><td><em>a</em></td><td><em>b</em></td><td dir="rtl">باقي قسمة a على b</td><td></td><td></td></tr>
+                <tr><th>3</th><td>273</td><td>195</td><td>78</td><td></td><td></td></tr>
+                <tr><th>4</th><td>195</td><td>78</td><td>39</td><td></td><td></td></tr>
+              </tbody>
+            </table>
+
+            <p>2) انقل محتوى الخلايا <span class="math-inline">$\text{A4}$</span> ، <span class="math-inline">$\text{B4}$</span> ، <span class="math-inline">$\text{C4}$</span> بالسحب نحو الأسفل سطرا بعد سطر حتى تحصل على صفر في العمود <span class="math-inline">$\text{C}$</span>.<br>
+            3) أكمل ما يأتي <span class="math-inline">$\mathrm{PGCD}(273\,;\,195) = \dots\dots\dots$</span></p>
+          </td>
+          <td>
+            <p>• الطلبية <code class="ltr">= MOD(A3 ; B3)</code> تعني باقي القسمة الإقليدية للعدد المحجوز في الخلية <span class="math-inline">$\text{A3}$</span> على العدد المحجوز في الخلية <span class="math-inline">$\text{B3}$</span>.</p>
+            <p>• الطلبية <code class="ltr">= A3</code> إظهار القيمة المحجوزة في الخلية <span class="math-inline">$\text{A3}$</span>.</p>
+            <p>لاحظ ما يحدث عند حجز <span class="math-inline">$195$</span> في الخلية <span class="math-inline">$\text{A3}$</span> و <span class="math-inline">$273$</span> في الخلية <span class="math-inline">$\text{B3}$</span>.</p>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="my-turn-bar" style="background: var(--ict-head-bg); color: #5C2C3C;">دوري الآن</div>
+    <div class="my-turn-body" style="border-top-color: var(--ict-head-bg);">
+      <p><span class="sub-q-label">1)</span> استعمل مجدولا لحساب القاسم المشترك الأكبر للعددين <span class="math-inline">$702$</span> ، <span class="math-inline">$534$</span> مرّة بتوظيف خوارزمية الفروق المتتابعة، ومرّة أخرى خوارزمية إقليدس (القسمات المتتابعة).</p>
+      <p><span class="sub-q-label">2)</span> قارن بين عدد خطوات كل خوارزمية.</p>
+    </div>
+
+    <div class="page-num-tab pos-left">18</div>
+  </section>
+  <aside class="pdf-scan-panel">
+    <span class="pdf-scan-badge">PDF p. 20 · Book p. 18</span>
+    <div class="pdf-scan-missing" data-missing-scan="p18.jpg"><strong>النسخة الممسوحة الأصلية غير مرفوعة بعد</strong><p>المقارنة بالأصل الممسوح متاحة حالياً للصفحات <strong>75 – 174</strong>، بينما هذه الصفحة الرقمية كاملة ومحقّقة بالكامل.</p></div>
+  </aside>
+</div>

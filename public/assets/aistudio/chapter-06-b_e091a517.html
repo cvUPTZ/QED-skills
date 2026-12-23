@@ -1,0 +1,622 @@
+<!-- =========================================================================
+     الباب 6: الدالة الخطية والتناسبية — الصفحات 71 إلى 76 (طبعة QED التربوية المطابقة للمنهاج)
+     ========================================================================= -->
+
+<!-- ==================== ص 71 — طرائق (2) ==================== -->
+<div class="page-spread" id="page-p71" data-page-label="ص 71 — طرائق (2)">
+  <section class="textbook-page page-odd" aria-label="الصفحة 71 — طرائق">
+    <div class="section-tab tab-left tab-meth">طرائق</div>
+
+    <div class="method-topic" style="margin-top: 3mm;">
+      <div class="method-head">
+        <span class="method-title">• تمثيل وقراءة وترجمة وضعية يُعطى فيها مقدار بدلالة مقدار آخر</span>
+        <span class="method-line"></span>
+      </div>
+      <div style="display:grid; grid-template-columns:1.3fr 0.7fr; gap:3.5mm; align-items:center;">
+        <div>
+          <p><span class="method-tag">تمرين:</span> يستطيل نابض بشكل متناسب مع الكتلة المعلّقة به. نعلّق جسما كتلته <span class="math-inline">$x$</span> (بالغرام) ونسجّل الاستطالة <span class="math-inline">$y$</span> (بالسنتيمتر).<br>
+          1) انقل وأتمم الجدول ثم مثّله بيانيا وعبّر عن <span class="math-inline">$y$</span> بدلالة <span class="math-inline">$x$</span>.<br>
+          2) أ) عيّن استطالة النابض من أجل كتلة قدرها <span class="math-inline">$10\,\text{g}$</span>.<br>
+          ب) ما الكتلة التي تُحدث استطالة قدرها <span class="math-inline">$2{,}8\,\text{cm}$</span>؟</p>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:2mm; align-items:center;">
+          <!-- Crisp SVG of Spring Extension -->
+          <svg viewBox="0 0 110 74" width="102" aria-label="استطالة نابض معلق به جسم كتلته x">
+            <line x1="12" y1="6" x2="98" y2="6" stroke="#1B1B1A" stroke-width="2"/>
+            <!-- Unstretched spring -->
+            <polyline points="28,6 28,12 22,15 34,19 22,23 34,27 22,31 28,34 28,39" fill="none" stroke="#1B1B1A" stroke-width="1.2"/>
+            <!-- Stretched spring -->
+            <polyline points="72,6 72,12 66,17 78,23 66,29 78,35 66,41 78,47 72,52 72,56" fill="none" stroke="#26648E" stroke-width="1.3"/>
+            <polygon points="72,56 61,72 83,72" fill="#F4C7B8" stroke="#C8543C" stroke-width="1.1"/>
+            <text x="72" y="69" text-anchor="middle" font-size="8.5" font-family="serif" font-style="italic" fill="#1B1B1A">x</text>
+            <!-- Extension arrow y -->
+            <line x1="48" y1="39" x2="48" y2="56" stroke="#C8543C" stroke-width="1.1"/>
+            <text x="41" y="51" font-size="9" font-family="serif" font-style="italic" fill="#C8543C">y</text>
+          </svg>
+          <table class="act-table" style="font-size:8.4pt;" aria-label="جدول استطالة النابض">
+            <tbody>
+              <tr><th>$x\,(\text{g})$</th><td>$2$</td><td>$\dots$</td><td>$4$</td><td>$\dots$</td></tr>
+              <tr><th>$y\,(\text{cm})$</th><td>$0{,}8$</td><td>$1{,}2$</td><td>$\dots$</td><td>$2$</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:1.15fr 0.85fr; gap:3.5mm; align-items:center; margin-top:1.5mm;">
+        <div>
+          <p><span class="method-tag">حلّ:</span> 1) الجدول جدول تناسبية معامله <span class="math-inline">$\dfrac{0{,}8}{2} = 0{,}4$</span>؛ إذن نكمل القيم: <span class="math-inline">$x \in \{2; 3; 4; 5\}$</span> و <span class="math-inline">$y \in \{0{,}8; 1{,}2; 1{,}6; 2\}$</span>، ونستنتج <span class="math-inline">$y = 0{,}4x$</span>.<br>
+          2) أ) من أجل <span class="math-inline">$x = 10$</span> نجد <span class="math-inline">$y = 0{,}4 \times 10 = 4\,\text{cm}$</span>.<br>
+          ب) من <span class="math-inline">$0{,}4x = 2{,}8$</span> نجد <span class="math-inline">$x = \dfrac{2{,}8}{0{,}4} = 7\,\text{g}$</span>.</p>
+        </div>
+        <!-- Crisp SVG Cartesian Graph for y = 0.4x -->
+        <div style="text-align:center;">
+          <svg viewBox="0 0 165 104" width="156" aria-label="التمثيل البياني للاستطالة y = 0.4x">
+            <g stroke="#E6B8B0" stroke-width="0.6">
+              <line x1="24" y1="16" x2="152" y2="16"/><line x1="24" y1="34" x2="152" y2="34"/>
+              <line x1="24" y1="52" x2="152" y2="52"/><line x1="24" y1="70" x2="152" y2="70"/>
+              <line x1="48" y1="12" x2="48" y2="88"/><line x1="72" y1="12" x2="72" y2="88"/>
+              <line x1="96" y1="12" x2="96" y2="88"/><line x1="120" y1="12" x2="120" y2="88"/>
+              <line x1="144" y1="12" x2="144" y2="88"/>
+            </g>
+            <!-- Origin at (24, 88); x: 24px/unit, y: 36px/unit -->
+            <line x1="16" y1="88" x2="158" y2="88" stroke="#1B1B1A" stroke-width="1.2"/>
+            <line x1="24" y1="94" x2="24" y2="8" stroke="#1B1B1A" stroke-width="1.2"/>
+            <line x1="24" y1="88" x2="144" y2="16" stroke="#C8543C" stroke-width="1.8"/>
+            <g fill="#26648E">
+              <circle cx="72" cy="59.2" r="2.2"/><circle cx="96" cy="44.8" r="2.2"/>
+              <circle cx="120" cy="30.4" r="2.2"/><circle cx="144" cy="16" r="2.2"/>
+            </g>
+            <g font-size="7.5" font-family="sans-serif" fill="#1B1B1A">
+              <text x="17" y="96">0</text><text x="46" y="97">1</text><text x="70" y="97">2</text>
+              <text x="94" y="97">3</text><text x="118" y="97">4</text><text x="142" y="97">5</text>
+              <text x="155" y="97" font-style="italic">x</text>
+              <text x="15" y="55">1</text><text x="15" y="19">2</text><text x="15" y="10" font-style="italic">y</text>
+              <text x="75" y="67" fill="#26648E" font-weight="700">A</text>
+              <text x="99" y="52" fill="#26648E" font-weight="700">B</text>
+              <text x="123" y="38" fill="#26648E" font-weight="700">C</text>
+              <text x="146" y="14" fill="#26648E" font-weight="700">D</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <div class="method-rule-box">
+        <div class="method-rule-label">طريقة</div>
+        <div class="method-rule-body">لحساب مقدار بدلالة مقدار آخر في وضعية تناسبية، نعيّن معامل التناسبية انطلاقا من ثنائية معطاة ثم نكتب العلاقة الخطّية <span class="math-inline">$y = ax$</span>.</div>
+      </div>
+    </div>
+
+    <div class="method-topic">
+      <div class="method-head">
+        <span class="method-title">• استعمال النسب المئوية المتتابعة</span>
+        <span class="method-line"></span>
+      </div>
+      <p><span class="method-tag">تمرين:</span> خزّان ماء مملوء سعته <span class="math-inline">$40\,\text{m}^3$</span>. أفرغنا <span class="math-inline">$25\%$</span> منه، ثم أضفنا <span class="math-inline">$20\%$</span> مما تبقّى فيه. كم أصبح حجم الماء في الخزّان؟</p>
+      <p><span class="method-tag">حلّ:</span> يصبح حجم الماء <span class="math-inline">$36\,\text{m}^3$</span> لأن: <span class="math-inline">$40 \times \left(1 - \dfrac{25}{100}\right) \times \left(1 + \dfrac{20}{100}\right) = 40 \times 0{,}75 \times 1{,}20 = 36$</span>.</p>
+      <div class="method-rule-box">
+        <div class="method-rule-label">طريقة</div>
+        <div class="method-rule-body">تخفيض <span class="math-inline">$x$</span> بـ <span class="math-inline">$p\%$</span> ثم زيادة الناتج بـ <span class="math-inline">$p'\%$</span> يعني ضرب <span class="math-inline">$x$</span> في الجداء <span class="math-inline">$\left(1 - \dfrac{p}{100}\right)\left(1 + \dfrac{p'}{100}\right)$</span>.</div>
+      </div>
+    </div>
+
+    <div class="method-topic">
+      <div class="method-head">
+        <span class="method-title">• استعمال المقادير المركّبة</span>
+        <span class="method-line"></span>
+      </div>
+      <p><span class="method-tag">تمرين:</span> تبلغ مساحة إحدى الولايات <span class="math-inline">$4\,200\,\text{km}^2$</span> وعدد سكانها <span class="math-inline">$840\,000$</span> نسمة. ما هي الكثافة السكانية فيها؟</p>
+      <p><span class="method-tag">حلّ:</span> الكثافة السكانية هي <span class="math-inline">$\dfrac{840\,000}{4\,200} = 200$</span> نسمة في الكيلومتر المربع (<span class="math-inline">$200\,\text{hab/km}^2$</span>).</p>
+
+      <div class="my-turn-bar">دوري الآن</div>
+      <div class="my-turn-body">
+        <p style="margin:0;">سعر حاسوب محمول هو <span class="math-inline">$95\,000\,\text{DA}$</span>. ارتفع سعره بنسبة <span class="math-inline">$4\%$</span> ثم انخفض بـ <span class="math-inline">$5\%$</span> ثم انخفض مجدّدا بـ <span class="math-inline">$2\%$</span>. في أي عدد وحيد يجب ضرب <span class="math-inline">$95\,000$</span> لإيجاد السعر الجديد؟</p>
+      </div>
+    </div>
+
+    <div class="chapter-ribbon">
+      <span class="chapter-ribbon-text">6 - الدالة الخطية والتناسبية</span>
+      <span class="chapter-ribbon-num">71</span>
+    </div>
+  </section>
+  <aside class="pdf-scan-panel">
+    <span class="pdf-scan-badge">PDF p. 73 · Book p. 71</span>
+    <img src="assets/scans/p71.jpg" alt="الصفحة 71 الأصلية">
+  </aside>
+</div>
+
+<!-- ==================== ص 72 — أوظّف تعلّماتي (1 إلى 12) ==================== -->
+<div class="page-spread" id="page-p72" data-page-label="ص 72 — أوظّف تعلّماتي (1–12)">
+  <section class="textbook-page" aria-label="الصفحة 72 — أوظّف تعلّماتي">
+    <div class="section-tab tab-right tab-ex">أوظّف تعلّماتي</div>
+
+    <div class="ex-two-col" style="margin-top: 2.5mm;">
+      <div class="ex-col divider-left">
+        <div class="ex-subhead">تعيين دالة خطّية</div>
+        <div class="ex-item striped"><span class="ex-num">1</span> سعر معطف هو <span class="math-inline">$3\,200\,\text{DA}$</span>، وأصبح بعد التخفيض <span class="math-inline">$2\,880\,\text{DA}$</span>. عيّن الدالة الخطّية التي تنمذج هذه الوضعية، ثم استنتج نسبة التخفيض.</div>
+
+        <div class="ex-item"><span class="ex-num">2</span> عيّن الدالة الخطّية التي تمثيلها البياني <span class="math-inline">$(D)$</span> يشمل النقطة <span class="math-inline">$A(1\,;\,\sqrt{5} - \sqrt{3})$</span>. هل النقطة <span class="math-inline">$A'(\sqrt{5} + \sqrt{3}\,;\,2)$</span> تنتمي إلى <span class="math-inline">$(D)$</span>؟</div>
+
+        <div class="ex-item striped"><span class="ex-num">3</span> خفّض تاجر سعر بضاعته بنسبة <span class="math-inline">$8\%$</span>.<br>
+          1) عبّر عن السعر الجديد <span class="math-inline">$y$</span> بدلالة السعر القديم <span class="math-inline">$x$</span>.<br>
+          2) إذا كان السعر قبل التخفيض <span class="math-inline">$1\,500\,\text{DA}$</span>، فما سعره بعد التخفيض؟<br>
+          3) إذا كان السعر بعد التخفيض <span class="math-inline">$2\,300\,\text{DA}$</span>، فما سعره قبل التخفيض؟</div>
+
+        <div class="ex-item"><span class="ex-num">4</span> ارتفع سعر دراجة من <span class="math-inline">$4\,000\,\text{DA}$</span> إلى <span class="math-inline">$4\,480\,\text{DA}$</span>.<br>
+          1) ما معامل الدالة الخطّية التي تنمذج هذه الوضعية؟<br>
+          2) استنتج النسبة المئوية لهذه الزيادة.</div>
+
+        <div class="ex-item striped"><span class="ex-num">5</span> عندما يتجمّد الماء يزداد حجمه بنسبة <span class="math-inline">$9\%$</span>.<br>
+          1) في أي عدد يجب ضرب حجم الماء للحصول على حجم الجليد؟<br>
+          2) نسمّي <span class="math-inline">$f$</span> الدالة التي ترفق بكل <span class="math-inline">$x\,\text{cm}^3$</span> من الماء حجم الجليد الناتج <span class="math-inline">$f(x)$</span>. هل <span class="math-inline">$f$</span> دالة خطّية؟ عيّن معاملها.</div>
+
+        <div class="ex-item"><span class="ex-num">6</span> عيّن الدالة الخطّية <span class="math-inline">$g$</span> إذا علمت أن <span class="math-inline">$g\left(-\dfrac{3}{4}\right) = -\dfrac{6}{5}$</span>.</div>
+
+        <div class="ex-item striped"><span class="ex-num">7</span> هل الدوال الآتية خطّية؟ في حالة الإيجاب عيّن المعامل:<br>
+          <span class="math-inline">$f : x \mapsto 2\pi x \text{ ، } g : x \mapsto 4x - \sqrt{5} \text{ ، } h : x \mapsto x^2$</span>.</div>
+      </div>
+
+      <div class="ex-col">
+        <div class="ex-subhead">تعيين صورة عدد وتعيين عدد صورته معلومة</div>
+        <div class="ex-item"><span class="ex-num">8</span> لتكن <span class="math-inline">$f$</span> الدالة الخطّية المعرّفة بـ <span class="math-inline">$f(x) = -\dfrac{\sqrt{2}}{2}x$</span>.<br>
+          1) احسب <span class="math-inline">$f(4)$</span> ، <span class="math-inline">$f(-2)$</span> ، <span class="math-inline">$f\left(\dfrac{3\sqrt{2}}{2}\right)$</span>.<br>
+          2) عيّن صور الأعداد <span class="math-inline">$0$</span> ، <span class="math-inline">$6$</span> ، <span class="math-inline">$-10$</span>.<br>
+          3) عيّن العدد الذي صورته <span class="math-inline">$\sqrt{2}$</span>، ثم العدد الذي صورته <span class="math-inline">$\sqrt{18}$</span>.</div>
+
+        <div class="ex-item striped"><span class="ex-num">9</span> <span class="math-inline">$f$</span> دالة خطّية معاملها <span class="math-inline">$1{,}5$</span>. انقل وأتمم الجدول:
+          <table class="act-table" style="margin-top:1.5mm; font-size:8.4pt;">
+            <tbody>
+              <tr><th>$x$</th><td>$-4$</td><td>$\dots$</td><td>$\dots$</td><td>$\dots$</td></tr>
+              <tr><th>$f(x)$</th><td>$\dots$</td><td>$0$</td><td>$10{,}5$</td><td>$-1{,}5$</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="ex-item"><span class="ex-num">10</span> النقطة <span class="math-inline">$M\left(\dfrac{3}{5}\,;\,-\dfrac{1}{2}\right)$</span> تنتمي إلى التمثيل البياني للدالة الخطّية <span class="math-inline">$f$</span>. انقل وأتمم:
+          <table class="act-table" style="margin-top:1.5mm; font-size:8.4pt;">
+            <tbody>
+              <tr><th>$x$</th><td>$6$</td><td>$\dots$</td><td>$0$</td><td>$12$</td></tr>
+              <tr><th>$f(x)$</th><td>$\dots$</td><td>$-2{,}5$</td><td>$\dots$</td><td>$\dots$</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="ex-subhead">تمثيل دالة خطّية وقراءة تمثيل بياني</div>
+        <div class="ex-item striped"><span class="ex-num">11</span> المستقيم <span class="math-inline">$(D)$</span> أدناه هو التمثيل البياني للدالة <span class="math-inline">$f$</span>.
+          <div style="text-align:center; margin:1.2mm 0;">
+            <svg viewBox="0 0 175 62" width="160" aria-label="المستقيم D يشمل O و (500,100)">
+              <line x1="18" y1="48" x2="165" y2="48" stroke="#1B1B1A" stroke-width="1.1"/>
+              <line x1="34" y1="56" x2="34" y2="6" stroke="#1B1B1A" stroke-width="1.1"/>
+              <line x1="34" y1="20" x2="134" y2="20" stroke="#7A8A94" stroke-width="0.9" stroke-dasharray="3 2"/>
+              <line x1="134" y1="20" x2="134" y2="48" stroke="#7A8A94" stroke-width="0.9" stroke-dasharray="3 2"/>
+              <line x1="20" y1="51.9" x2="154" y2="14.4" stroke="#26648E" stroke-width="1.7"/>
+              <circle cx="134" cy="20" r="2.2" fill="#C8543C"/>
+              <g font-size="7.5" font-family="sans-serif" fill="#1B1B1A">
+                <text x="27" y="56">0</text><text x="126" y="57">500</text><text x="12" y="23">100</text>
+                <text x="142" y="13" fill="#26648E" font-weight="700">(D)</text>
+              </g>
+            </svg>
+          </div>
+          1) احسب <span class="math-inline">$f(2025)$</span> و <span class="math-inline">$f(1954)$</span>.<br>
+          2) عيّن العدد الذي صورته <span class="math-inline">$1\,240$</span>.</div>
+
+        <div class="ex-item"><span class="ex-num">12</span> يمثّل البيان أدناه سعر نوع من التفاح (<span class="math-inline">$\text{DA}$</span>) بدلالة كتلته (<span class="math-inline">$\text{kg}$</span>).<br>
+          ما سعر <span class="math-inline">$2{,}5\,\text{kg}$</span>؟ ودفع زبون <span class="math-inline">$160\,\text{DA}$</span>، ما الكتلة التي اشتراها؟
+          <div style="text-align:center; margin-top:1mm;">
+            <svg viewBox="0 0 170 86" width="156" aria-label="تمثيل سعر التفاح بدلالة الكتلة">
+              <g stroke="#E6EBEF" stroke-width="0.6">
+                <line x1="26" y1="14" x2="156" y2="14"/><line x1="26" y1="30" x2="156" y2="30"/>
+                <line x1="26" y1="46" x2="156" y2="46"/><line x1="26" y1="62" x2="156" y2="62"/>
+                <line x1="66" y1="10" x2="66" y2="74"/><line x1="106" y1="10" x2="106" y2="74"/>
+                <line x1="146" y1="10" x2="146" y2="74"/>
+              </g>
+              <line x1="26" y1="74" x2="160" y2="74" stroke="#1B1B1A" stroke-width="1.1"/>
+              <line x1="26" y1="74" x2="26" y2="8" stroke="#1B1B1A" stroke-width="1.1"/>
+              <!-- slope 80 DA/kg: (0,0)->(3, 240). Here 1kg = 40px, 80DA = 16px -->
+              <line x1="26" y1="74" x2="146" y2="26" stroke="#C8543C" stroke-width="1.7"/>
+              <g font-size="7" font-family="sans-serif" fill="#1B1B1A">
+                <text x="20" y="81">0</text><text x="64" y="82">1</text><text x="104" y="82">2</text><text x="144" y="82">3</text>
+                <text x="23" y="61" text-anchor="end">80</text><text x="23" y="45" text-anchor="end">160</text><text x="23" y="29" text-anchor="end">240</text>
+                <text x="30" y="10" font-weight="700">السعر (DA)</text>
+                <text x="128" y="85" font-weight="700">الكتلة (kg)</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-num-tab pos-left">72</div>
+  </section>
+  <aside class="pdf-scan-panel">
+    <span class="pdf-scan-badge">PDF p. 74 · Book p. 72</span>
+    <img src="assets/scans/p72.jpg" alt="الصفحة 72 الأصلية">
+  </aside>
+</div>
+
+<!-- ==================== ص 73 — أوظّف تعلّماتي (13 إلى 27) ==================== -->
+<div class="page-spread" id="page-p73" data-page-label="ص 73 — أوظّف تعلّماتي (13–27)">
+  <section class="textbook-page page-odd" aria-label="الصفحة 73 — أوظّف تعلّماتي">
+    <div class="section-tab tab-left tab-ex">أوظّف تعلّماتي</div>
+
+    <div class="ex-two-col" style="margin-top: 2.5mm;">
+      <div class="ex-col divider-left">
+        <div class="ex-item striped"><span class="ex-num">13</span> مثّل بيانيا في معلم واحد الدوال الخطّية الآتية:<br>
+          <span class="math-inline">$f : x \mapsto -\dfrac{3}{2}x \text{ ، } g : x \mapsto \dfrac{4}{3}x \text{ ، } h : x \mapsto -\dfrac{2}{5}x$</span>.</div>
+
+        <div class="ex-item"><span class="ex-num">14</span> <span class="math-inline">$(D)$</span> هو التمثيل البياني للدالة <span class="math-inline">$f : x \mapsto -2{,}5x$</span>. هل النقط <span class="math-inline">$A(2\,;\,-5)$</span> ، <span class="math-inline">$B(-4\,;\,10)$</span> ، <span class="math-inline">$C(6\,;\,-14)$</span> تنتمي إلى <span class="math-inline">$(D)$</span>؟ اشرح.</div>
+
+        <div class="ex-item striped"><span class="ex-num">15</span> نعتبر الدالة الخطّية <span class="math-inline">$h$</span> حيث <span class="math-inline">$h(-2) = 5$</span>.<br>
+          1) مثّل بيانيا الدالة <span class="math-inline">$h$</span>. &nbsp; 2) ما معامل الدالة <span class="math-inline">$h$</span>؟<br>
+          3) عيّن العدد الذي صورته <span class="math-inline">$-7{,}5$</span>.</div>
+
+        <div class="ex-subhead">التعرّف على وضعية تناسبية</div>
+        <div class="ex-item"><span class="ex-num">16</span> عيّن العدد <span class="math-inline">$b$</span> إذا علمت أن الجدول الآتي جدول تناسبية:
+          <table class="act-table" style="width:48%; margin:1.2mm auto 0; font-size:8.5pt;">
+            <tbody>
+              <tr><td>$b - 2$</td><td>$5$</td></tr>
+              <tr><td>$-15$</td><td>$2 - b$</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="ex-item striped"><span class="ex-num">17</span> نعتبر قرصا نصف قطره <span class="math-inline">$r$</span>، محيطه <span class="math-inline">$P$</span> ومساحته <span class="math-inline">$A$</span>.<br>
+          <table class="act-table" style="margin:1.2mm 0; font-size:8.2pt;">
+            <tbody>
+              <tr><th>$r\,(\text{m})$</th><td>$2$</td><td>$3{,}5$</td><td>$5$</td><td>$8$</td></tr>
+              <tr><th>$P\,(\text{m})$</th><td>$4\pi$</td><td>$\dots$</td><td>$\dots$</td><td>$\dots$</td></tr>
+              <tr><th>$A\,(\text{m}^2)$</th><td>$\dots$</td><td>$\dots$</td><td>$\dots$</td><td>$64\pi$</td></tr>
+            </tbody>
+          </table>
+          1) أتمم الجدول. 2) هل <span class="math-inline">$P$</span> و <span class="math-inline">$r$</span> متناسبان؟ عيّن معامل التناسبية. 3) هل <span class="math-inline">$A$</span> و <span class="math-inline">$r$</span> متناسبان؟</div>
+
+        <div class="ex-item"><span class="ex-num">18</span> أيّ التمثيلين البيانيين أدناه يمثّل وضعية تناسبية؟ وما معاملها؟
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:2mm; margin-top:1.2mm;">
+            <svg viewBox="0 0 110 84" width="100%" aria-label="البيان الأول يمر بالمبدأ">
+              <g stroke="#E9ECEF" stroke-width="0.6">
+                <line x1="20" y1="16" x2="100" y2="16"/><line x1="20" y1="36" x2="100" y2="36"/><line x1="20" y1="56" x2="100" y2="56"/>
+                <line x1="45" y1="10" x2="45" y2="74"/><line x1="70" y1="10" x2="70" y2="74"/><line x1="95" y1="10" x2="95" y2="74"/>
+              </g>
+              <line x1="12" y1="74" x2="104" y2="74" stroke="#1B1B1A" stroke-width="1"/>
+              <line x1="20" y1="80" x2="20" y2="8" stroke="#1B1B1A" stroke-width="1"/>
+              <line x1="20" y1="74" x2="70" y2="14" stroke="#2D7D5F" stroke-width="1.6"/>
+              <g font-size="7" font-family="sans-serif" fill="#1B1B1A">
+                <text x="13" y="81">0</text><text x="43" y="82">1</text><text x="68" y="82">2</text>
+                <text x="12" y="59">1</text><text x="12" y="39">2</text><text x="12" y="19">3</text>
+              </g>
+            </svg>
+            <svg viewBox="0 0 110 84" width="100%" aria-label="البيان الثاني لا يمر بالمبدأ">
+              <g stroke="#E9ECEF" stroke-width="0.6">
+                <line x1="20" y1="16" x2="100" y2="16"/><line x1="20" y1="36" x2="100" y2="36"/><line x1="20" y1="56" x2="100" y2="56"/>
+                <line x1="45" y1="10" x2="45" y2="74"/><line x1="70" y1="10" x2="70" y2="74"/><line x1="95" y1="10" x2="95" y2="74"/>
+              </g>
+              <line x1="12" y1="74" x2="104" y2="74" stroke="#1B1B1A" stroke-width="1"/>
+              <line x1="20" y1="80" x2="20" y2="8" stroke="#1B1B1A" stroke-width="1"/>
+              <line x1="20" y1="56" x2="80" y2="16" stroke="#C8543C" stroke-width="1.6"/>
+              <g font-size="7" font-family="sans-serif" fill="#1B1B1A">
+                <text x="13" y="81">0</text><text x="43" y="82">1</text><text x="68" y="82">2</text>
+                <text x="12" y="59">1</text><text x="12" y="39">2</text><text x="12" y="19">3</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <div class="ex-subhead">استعمال النسب المئوية</div>
+        <div class="ex-item striped"><span class="ex-num">19</span> 1) اكتب عبارة الدالة الخطّية التي تترجم أخذ <span class="math-inline">$p\%$</span> من مقدار <span class="math-inline">$x$</span>.<br>
+          2) يوجد في سلّة <span class="math-inline">$25$</span> برتقالة و <span class="math-inline">$20$</span> تفاحة. أخذ كريم <span class="math-inline">$20\%$</span> من البرتقالات وأخذت سارة <span class="math-inline">$25\%$</span> من التفاحات. كم فاكهة بقيت في السلّة؟</div>
+      </div>
+
+      <div class="ex-col">
+        <div class="ex-item"><span class="ex-num">20</span> سعر معجم هو <span class="math-inline">$650\,\text{DA}$</span>. خُفّض سعره بنسبة <span class="math-inline">$10\%$</span>. ما سعره الجديد؟</div>
+
+        <div class="ex-item striped"><span class="ex-num">21</span> 1) اكتب عبارة الدالة الخطّية التي تترجم انخفاض مقدار <span class="math-inline">$x$</span> بنسبة <span class="math-inline">$12\%$</span>.<br>
+          2) انخفض عدد شجيرات مشتلة مكوّنة من <span class="math-inline">$50$</span> شجيرة بنسبة <span class="math-inline">$12\%$</span>. كم شجيرة بقيت؟</div>
+
+        <div class="ex-item"><span class="ex-num">22</span> 1) ميّز الدالة التي تعبّر عن زيادة <span class="math-inline">$6\%$</span> في مقدار <span class="math-inline">$x$</span>:<br>
+          أ) <span class="math-inline">$f : x \mapsto 0{,}06x$</span> &nbsp; ب) <span class="math-inline">$g : x \mapsto 1{,}06x$</span> &nbsp; جـ) <span class="math-inline">$h : x \mapsto 0{,}94x$</span>.<br>
+          2) راتب عامل هو <span class="math-inline">$32\,000\,\text{DA}$</span> شهريا، واستفاد من زيادة قدرها <span class="math-inline">$6\%$</span>. ما راتبه الجديد؟</div>
+
+        <div class="ex-item striped"><span class="ex-num">23</span> سعر سترة قبل التخفيض <span class="math-inline">$5\,000\,\text{DA}$</span> وبعد التخفيض <span class="math-inline">$4\,350\,\text{DA}$</span>. ما نسبة هذا التخفيض؟</div>
+
+        <div class="ex-item"><span class="ex-num">24</span> تُباع غسّالة بسعر <span class="math-inline">$50\,000\,\text{DA}$</span>، وخضعت لتخفيضين متتابعين قدرهما <span class="math-inline">$5\%$</span> ثم <span class="math-inline">$4\%$</span>.<br>
+          1) ما السعر الجديد للغسّالة؟<br>
+          2) ما النسبة المئوية الكلّية للتخفيض؟</div>
+
+        <div class="ex-subhead">المقادير المركّبة</div>
+        <div class="ex-item striped"><span class="ex-num">25</span> يمثّل الماء <span class="math-inline">$70\%$</span> من كتلة جسم الإنسان.<br>
+          1) ما كتلة الماء وحجمه لشخص يزن <span class="math-inline">$60\,\text{kg}$</span> علما أن الكتلة الحجمية للماء <span class="math-inline">$1\,\text{g/cm}^3$</span>؟<br>
+          2) عيّن كتلة شخص إذا كان حجم الماء في جسمه <span class="math-inline">$49\,\text{L}$</span>.</div>
+
+        <div class="ex-item"><span class="ex-num">26</span> الكتلة الحجمية للزئبق تساوي <span class="math-inline">$13\,600\,\text{kg/m}^3$</span>. احسب بالسنتيمتر المكعب حجم كيلوغرام واحد من الزئبق (بالتدوير إلى الوحدة).</div>
+
+        <div class="ex-item striped"><span class="ex-num">27</span> يبلغ متوسط تدفّق نهر <span class="math-inline">$1\,800\,\text{m}^3/\text{s}$</span>. عبّر عن هذا التدفّق باللتر في الدقيقة (<span class="math-inline">$\text{L/min}$</span>).</div>
+      </div>
+    </div>
+
+    <div class="chapter-ribbon">
+      <span class="chapter-ribbon-text">6 - الدالة الخطية والتناسبية</span>
+      <span class="chapter-ribbon-num">73</span>
+    </div>
+  </section>
+  <aside class="pdf-scan-panel">
+    <span class="pdf-scan-badge">PDF p. 75 · Book p. 73</span>
+    <img src="assets/scans/p73.jpg" alt="الصفحة 73 الأصلية">
+  </aside>
+</div>
+
+<!-- ==================== ص 74 — أؤكّد تعلّماتي + أدمج تعلّماتي ==================== -->
+<div class="page-spread" id="page-p74" data-page-label="ص 74 — أؤكّد وأدمج تعلّماتي">
+  <section class="textbook-page" aria-label="الصفحة 74 — أؤكّد تعلّماتي وأدمج تعلّماتي">
+    <div class="section-tab tab-right tab-assess">أؤكّد تعلّماتي</div>
+
+    <p style="margin-top: 2mm; font-weight:700;">في كل حالة مما يلي اختر الإجابة أو الإجابات الصحيحة، وبرّر اختيارك.</p>
+
+    <table class="mcq-table" style="font-size:8.4pt;">
+      <thead>
+        <tr>
+          <th rowspan="2" style="width:36%;">الأسئلة</th>
+          <th colspan="3">الإجابات</th>
+          <th rowspan="2" style="width:12%;">العودة إلى ص</th>
+        </tr>
+        <tr>
+          <th class="mcq-c1">(1)</th>
+          <th class="mcq-c2">(2)</th>
+          <th class="mcq-c3">(3)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="mcq-q-cell"><strong>1</strong> معامل الدالة الخطّية التي يشمل بيانها <span class="math-inline">$A(4\,;\,10)$</span> هو:</td><td class="mcq-c1">$4$</td><td class="mcq-c2">$2{,}5$</td><td class="mcq-c3">$0{,}4$</td><td class="mcq-ref">68</td></tr>
+        <tr><td class="mcq-q-cell"><strong>2</strong> <span class="math-inline">$-12$</span> هي صورة <span class="math-inline">$-8$</span> بالدالة الخطّية:</td><td class="mcq-c1">$f: x \mapsto \dfrac{8}{12}x$</td><td class="mcq-c2">$g: x \mapsto 1{,}5x$</td><td class="mcq-c3">$h: x \mapsto -1{,}5x$</td><td class="mcq-ref">69</td></tr>
+        <tr><td class="mcq-q-cell"><strong>3</strong> <span class="math-inline">$6$</span> هو العدد الذي صورته <span class="math-inline">$15$</span> بالدالة الخطّية:</td><td class="mcq-c1">$f: x \mapsto 2{,}5x$</td><td class="mcq-c2">$g: x \mapsto \dfrac{6}{15}x$</td><td class="mcq-c3">$h: x \mapsto 0{,}4x$</td><td class="mcq-ref">69</td></tr>
+        <tr>
+          <td class="mcq-q-cell"><strong>4</strong> المستقيم <span class="math-inline">$(D)$</span> أدناه يمثّل الدالة:
+            <svg viewBox="0 0 116 38" width="108" style="display:block; margin-top:1mm;" aria-label="مستقيم يمر بالمبدأ وبـ (2, 0.5)">
+              <line x1="8" y1="28" x2="108" y2="28" stroke="#1B1B1A" stroke-width="0.9"/>
+              <line x1="34" y1="35" x2="34" y2="4" stroke="#1B1B1A" stroke-width="0.9"/>
+              <line x1="12" y1="33.5" x2="104" y2="10.5" stroke="#C8543C" stroke-width="1.4"/>
+              <circle cx="84" cy="15.5" r="1.8" fill="#26648E"/>
+              <g font-size="6.5" font-family="sans-serif" fill="#1B1B1A">
+                <text x="27" y="34">0</text><text x="82" y="35">2</text><text x="17" y="18">0,5</text>
+              </g>
+            </svg>
+          </td>
+          <td class="mcq-c1">$f: x \mapsto x + 0{,}25$</td>
+          <td class="mcq-c2">$g: x \mapsto 0{,}5x$</td>
+          <td class="mcq-c3">$h: x \mapsto 0{,}25x$</td>
+          <td class="mcq-ref">68 و 69</td>
+        </tr>
+        <tr><td class="mcq-q-cell"><strong>5</strong> <span class="math-inline">$f$</span> دالة خطّية حيث <span class="math-inline">$f(m) = n$</span> (<span class="math-inline">$m \neq 0$</span>)، معاملها هو:</td><td class="mcq-c1">$\dfrac{n}{m}$</td><td class="mcq-c2">$mn$</td><td class="mcq-c3">$\dfrac{m}{n}$</td><td class="mcq-ref">68 و 69</td></tr>
+        <tr>
+          <td class="mcq-q-cell"><strong>6</strong> معامل الدالة الخطّية <span class="math-inline">$f$</span> للجدول <span class="math-inline">$(x: -5, 15, 25 \text{ ؛ } f(x): 2, -6, -10)$</span> هو:</td>
+          <td class="mcq-c1">$-\dfrac{5}{2}$</td>
+          <td class="mcq-c2">$-0{,}4$</td>
+          <td class="mcq-c3">$0{,}4$</td>
+          <td class="mcq-ref">68</td>
+        </tr>
+        <tr><td class="mcq-q-cell"><strong>7</strong> <span class="math-inline">$5\,\text{cm}^3$</span> من الفضة تزن <span class="math-inline">$52{,}5\,\text{g}$</span>؛ إذن الكتلة الحجمية للفضة هي:</td><td class="mcq-c1">$10\,500\,\text{kg/m}^3$</td><td class="mcq-c2">$10{,}5\,\text{kg/L}$</td><td class="mcq-c3">$10{,}5\,\text{g/cm}^3$</td><td class="mcq-ref">70 و 71</td></tr>
+        <tr><td class="mcq-q-cell"><strong>8</strong> يُترجم تخفيض مقدار بنسبة <span class="math-inline">$15\%$</span> بالدالة الخطّية:</td><td class="mcq-c1">$f: x \mapsto 0{,}85x$</td><td class="mcq-c2">$g: x \mapsto x - 15$</td><td class="mcq-c3">$h: x \mapsto 0{,}15x$</td><td class="mcq-ref">70 و 71</td></tr>
+      </tbody>
+    </table>
+
+    <div class="integration-panel">
+      <div class="integ-head">أدمج تعلّماتي</div>
+      <div class="integ-story" style="grid-template-columns: 1fr 48mm;">
+        <div>
+          <strong>وضعية:</strong> ينطلق مصعد هوائي (تلفريك) من محطة ارتفاعها <span class="math-inline">$800\,\text{m}$</span> ليصل إلى قمة ارتفاعها <span class="math-inline">$1\,400\,\text{m}$</span> (الشكل).<br>
+          1) ما المدة الزمنية (بالدقائق والثواني) لصعود واحد إذا كانت سرعة المصعد <span class="math-inline">$6\,\text{m/s}$</span>؟<br>
+          2) ليكن <span class="math-inline">$x$</span> سعر تذكرة شخص بالغ (ذهابا وإيابا).<br>
+          أ) عبّر عن تكلفة الرحلة بدلالة <span class="math-inline">$x$</span> لعائلة من شخصين بالغين و <span class="math-inline">$3$</span> أطفال، علما أن كل طفل يستفيد من تخفيض قدره <span class="math-inline">$40\%$</span>.<br>
+          ب) ما أكبر سعر لتذكرة البالغ يسمح للعائلة بدفع التكلفة ضمن ميزانية <span class="math-inline">$1\,900\,\text{DA}$</span>؟
+        </div>
+        <!-- Crisp SVG Mountain Cable Car Right Triangle ABH -->
+        <svg viewBox="0 0 154 102" width="100%" aria-label="رسم تخطيطي للمصعد الهوائي والمثلث القائم ABH">
+          <rect x="0" y="0" width="154" height="102" rx="4" fill="#EBF6FC"/>
+          <polygon points="10,88 124,20 154,28 154,88" fill="#C7E3CE"/>
+          <!-- Right triangle ABH -->
+          <line x1="16" y1="84" x2="124" y2="84" stroke="#1B1B1A" stroke-width="1.2" stroke-dasharray="3 2"/>
+          <line x1="124" y1="84" x2="124" y2="22" stroke="#1B1B1A" stroke-width="1.2" stroke-dasharray="3 2"/>
+          <polyline points="117,84 117,77 124,77" fill="none" stroke="#1B1B1A" stroke-width="1"/>
+          <line x1="16" y1="84" x2="124" y2="22" stroke="#26648E" stroke-width="1.8"/>
+          <!-- Cable car cabin -->
+          <line x1="70" y1="53" x2="70" y2="61" stroke="#1B1B1A" stroke-width="1.2"/>
+          <rect x="61" y="61" width="18" height="12" rx="2" fill="#D96B52" stroke="#1B1B1A" stroke-width="1"/>
+          <rect x="64" y="63.5" width="5" height="4.5" fill="#EBF6FC"/>
+          <rect x="71" y="63.5" width="5" height="4.5" fill="#EBF6FC"/>
+          <g font-size="8" font-family="sans-serif" font-weight="700" fill="#1B1B1A">
+            <text x="8" y="87">A</text><text x="120" y="17">B</text><text x="128" y="87">H</text>
+            <text x="56" y="96">2400 m</text>
+            <text x="127" y="55" font-size="7.2" fill="#2D7D5F">600 m</text>
+          </g>
+        </svg>
+      </div>
+      <p style="margin:0; font-size:8.9pt;"><strong style="color:#B44B38;">تحليل الوضعية ومنهجية الحل:</strong> نعيّن أولا فرق الارتفاع <span class="math-inline">$BH = 1\,400 - 800 = 600\,\text{m}$</span> ثم نطبّق مبرهنة فيتاغورس في المثلث القائم <span class="math-inline">$ABH$</span> لإيجاد المسافة <span class="math-inline">$AB$</span> والمدة <span class="math-inline">$t = \dfrac{AB}{v}$</span>. في الجزء الثاني ننمذج التكلفة بدالة خطّية <span class="math-inline">$T(x) = 2x + 3(0{,}6x) = 3{,}8x$</span> ثم نحلّ المتراجحة <span class="math-inline">$3{,}8x \le 1\,900$</span>.</p>
+    </div>
+
+    <div class="page-num-tab pos-left">74</div>
+  </section>
+  <aside class="pdf-scan-panel">
+    <span class="pdf-scan-badge">PDF p. 76 · Book p. 74</span>
+    <img src="assets/scans/p74.jpg" alt="الصفحة 74 الأصلية">
+  </aside>
+</div>
+
+<!-- ==================== ص 75 — أتعمّق (28 إلى 39) ==================== -->
+<div class="page-spread" id="page-p75" data-page-label="ص 75 — أتعمّق (28–39)">
+  <section class="textbook-page page-odd" aria-label="الصفحة 75 — أتعمّق">
+    <div class="section-tab tab-left tab-deep">أتعمّق</div>
+
+    <div class="ex-two-col" style="margin-top: 2.5mm;">
+      <div class="ex-col divider-left">
+        <div class="ex-item deep-striped">
+          <span class="ex-num deep">28</span> إليك التمثيل البياني للمسافة المقطوعة لدرّاج بدلالة المدة الزمنية المستغرقة:
+          <div style="text-align:center; margin:1.2mm 0;">
+            <svg viewBox="0 0 185 114" width="176" aria-label="بيان مسافة دراج عبر 4 مراحل">
+              <g stroke="#E6EBEF" stroke-width="0.6">
+                <line x1="28" y1="16" x2="172" y2="16"/><line x1="28" y1="36" x2="172" y2="36"/>
+                <line x1="28" y1="56" x2="172" y2="56"/><line x1="28" y1="76" x2="172" y2="76"/>
+                <line x1="64" y1="12" x2="64" y2="96"/><line x1="100" y1="12" x2="100" y2="96"/>
+                <line x1="136" y1="12" x2="136" y2="96"/><line x1="172" y1="12" x2="172" y2="96"/>
+              </g>
+              <!-- Origin (28, 96); x: 36px/h, y: 20px per 40km -->
+              <line x1="28" y1="96" x2="176" y2="96" stroke="#1B1B1A" stroke-width="1.1"/>
+              <line x1="28" y1="96" x2="28" y2="10" stroke="#1B1B1A" stroke-width="1.1"/>
+              <!-- Stages: (0,0)->(1,40)->(2,70)->(3,120)->(4,160) -->
+              <polyline points="28,96 64,76 100,61 136,36 172,16" fill="none" stroke="#C8543C" stroke-width="1.8"/>
+              <g fill="#26648E">
+                <circle cx="64" cy="76" r="2.2"/><circle cx="100" cy="61" r="2.2"/>
+                <circle cx="136" cy="36" r="2.2"/><circle cx="172" cy="16" r="2.2"/>
+              </g>
+              <g font-size="7" font-family="sans-serif" fill="#1B1B1A">
+                <text x="22" y="104">0</text><text x="62" y="104">1</text><text x="98" y="104">2</text>
+                <text x="134" y="104">3</text><text x="170" y="104">4</text>
+                <text x="148" y="112" font-weight="700">الزمن (h)</text>
+                <text x="24" y="79" text-anchor="end">40</text><text x="24" y="59" text-anchor="end">80</text>
+                <text x="24" y="39" text-anchor="end">120</text><text x="24" y="19" text-anchor="end">160</text>
+                <text x="32" y="12" font-weight="700">المسافة (km)</text>
+                <text x="36" y="78" font-size="6.4" fill="#26648E">م1</text>
+                <text x="78" y="61" font-size="6.4" fill="#26648E">م2</text>
+                <text x="111" y="42" font-size="6.4" fill="#26648E">م3</text>
+                <text x="147" y="21" font-size="6.4" fill="#26648E">م4</text>
+              </g>
+            </svg>
+          </div>
+          بقراءة بيانية أجب:<br>
+          أ) ما المسافة الكلّية المقطوعة؟<br>
+          ب) ما المدة المستغرقة لقطع <span class="math-inline">$120\,\text{km}$</span> الأولى؟<br>
+          جـ) ما المسافة المقطوعة خلال نصف الساعة الأخيرة؟<br>
+          د) عيّن سرعة الدرّاج في المرحلة الأولى.
+        </div>
+
+        <div class="ex-item"><span class="ex-num deep">29</span> كان سعر منتوج <span class="math-inline">$x$</span> دينارا. بعد زيادة بـ <span class="math-inline">$p\%$</span> متبوعة بتخفيض قدره <span class="math-inline">$p\%$</span>، أصبح السعر الجديد <span class="math-inline">$y$</span>. عبّر عن <span class="math-inline">$y$</span> بدلالة <span class="math-inline">$x$</span> و <span class="math-inline">$p$</span>، وهل عاد السعر إلى قيمته الأصلية؟</div>
+
+        <div class="ex-item deep-striped"><span class="ex-num deep">30</span> عيّن ثم مثّل بيانيا الدالة الخطّية <span class="math-inline">$f$</span> التي تحقّق: <span class="math-inline">$f(x + \sqrt{3}) - f(x - \sqrt{3}) = 6$</span>.</div>
+
+        <div class="ex-item"><span class="ex-num deep">31</span> تقترح شركة نقل تسعيرتين لمسافة تصل إلى <span class="math-inline">$400\,\text{km}$</span>:<br>
+          • التسعيرة الأولى: <span class="math-inline">$25\,\text{DA}$</span> للكيلومتر الواحد.<br>
+          • التسعيرة الثانية: مبلغ ثابت قدره <span class="math-inline">$5\,000\,\text{DA}$</span>.<br>
+          استعمل تمثيلا بيانيا لتحديد التسعيرة الأفضل حسب المسافة.</div>
+
+        <div class="ex-item deep-striped"><span class="ex-num deep">32</span> هل الدالة <span class="math-inline">$g$</span> المعرّفة بالدستور <span class="math-inline">$g(x) = x\sqrt{12}\left(\dfrac{1}{3} - x\sqrt{3}\right) + 6x^2$</span> دالة خطّية؟ عيّن معاملها إن أمكن.</div>
+
+        <div class="ex-item"><span class="ex-num deep">33</span> 1) حلّ بيانيا ثم جبريا المعادلة <span class="math-inline">$-\dfrac{3}{2}x = 6$</span>.<br>
+          2) حلّ بيانيا ثم جبريا المتراجحة <span class="math-inline">$-\dfrac{3}{2}x \le 3$</span>.</div>
+      </div>
+
+      <div class="ex-col">
+        <div class="ex-item deep-striped">
+          <span class="ex-num deep">34</span> قدّم متجر إلكترونيات العرض الترويجي الآتي:
+          <div style="background:#FFFFFF; border:1.5px solid #2D7D5F; border-radius:2mm; padding:1.5mm 2.5mm; text-align:center; margin:1.2mm 0; font-size:8.6pt;">
+            <strong style="color:#C8543C;">تخفيض <span class="math-inline">$15\,\text{DA}$</span> لكل شراء قدره <span class="math-inline">$1\,000\,\text{DA}$</span></strong>
+          </div>
+          اشترى أمين لوحة إلكترونية بـ <span class="math-inline">$42\,000\,\text{DA}$</span> وملحقات بـ <span class="math-inline">$6\,000\,\text{DA}$</span>. ما المبلغ الذي دفعه؟
+        </div>
+
+        <div class="ex-item"><span class="ex-num deep">35</span> بلغ مخزون سدّ <span class="math-inline">$15\,000\,000\,\text{m}^3$</span> من المياه. ارتفع المخزون في السنة الأولى بـ <span class="math-inline">$12\%$</span> ثم انخفض في السنة الموالية بـ <span class="math-inline">$10\%$</span>. ما حجم المياه المخزّنة في نهاية السنة الثانية؟</div>
+
+        <div class="ex-item deep-striped"><span class="ex-num deep">36</span> في قسم مكوّن من <span class="math-inline">$32$</span> تلميذا، <span class="math-inline">$20$</span> منهم في نادي الفيزياء و <span class="math-inline">$12$</span> في نادي الرياضيات. يمارس <span class="math-inline">$60\%$</span> من نادي الفيزياء و <span class="math-inline">$75\%$</span> من نادي الرياضيات لعبة الشطرنج. ما النسبة المئوية لتلاميذ القسم الذين يمارسون الشطرنج؟</div>
+
+        <div class="ex-item"><span class="ex-num deep">37</span> يجب ألا تتجاوز الكتلة الحجمية للنترات في مياه الشرب <span class="math-inline">$50\,\text{mg/L}$</span>. كأس سعته <span class="math-inline">$20\,\text{cL}$</span> يحتوي عند ملئه على <span class="math-inline">$9\,\text{mg}$</span> من النترات. هل هذا الماء صالح للشرب؟</div>
+
+        <div class="ex-item deep-striped"><span class="ex-num deep">38</span> هل صحيح أنه إذا لم يصوّت خُمس (<span class="math-inline">$\dfrac{1}{5}$</span>) عدد الناخبين في استفتاء، فإنه يمكن القول إن <span class="math-inline">$80\%$</span> منهم قد صوّتوا؟ برّر إجابتك.</div>
+
+        <div class="ex-item"><span class="ex-num deep">39</span> يحتوي <span class="math-inline">$400\,\text{mL}$</span> من عصير البرتقال على <span class="math-inline">$36\,\text{g}$</span> من السكر. أضافت نسرين <span class="math-inline">$50\,\text{mL}$</span> من الماء لتخفيفه. ما هو تركيز السكر (بـ <span class="math-inline">$\text{g/L}$</span>) في المشروب الجديد؟</div>
+      </div>
+    </div>
+
+    <div class="chapter-ribbon">
+      <span class="chapter-ribbon-text">6 - الدالة الخطية والتناسبية</span>
+      <span class="chapter-ribbon-num">75</span>
+    </div>
+  </section>
+  <aside class="pdf-scan-panel">
+    <span class="pdf-scan-badge">PDF p. 77 · Book p. 75</span>
+    <img src="assets/scans/p75.jpg" alt="الصفحة 75 الأصلية">
+  </aside>
+</div>
+
+<!-- ==================== ص 76 — أوظّف تكنولوجيات الإعلام والاتصال ==================== -->
+<div class="page-spread" id="page-p76" data-page-label="ص 76 — تكنولوجيات الإعلام والاتصال">
+  <section class="textbook-page" aria-label="الصفحة 76 — أوظّف تكنولوجيات الإعلام والاتصال">
+    <div class="section-tab tab-right tab-wide tab-ict">أوظّف تكنولوجيات الإعلام والاتصال</div>
+
+    <div class="ict-banner" style="margin-top: 3.5mm;">1) تمثيل جدول قيم مساعدة باستعمال برمجية جيوجبرا (Tableur)</div>
+
+    <div style="display:grid; grid-template-columns:1.15fr 0.85fr; gap:4mm; align-items:center; margin-bottom:2.5mm;">
+      <div>
+        <p style="margin:0 0 1.5mm;">استعمل برمجية «جيوجبرا» لتمثيل جدول القيم المقابل بيانيا:</p>
+        <p style="margin:0 0 1.2mm;"><strong>أ) فتح المجدول وحجز الجدول:</strong><br>
+        • انقر على <span class="geogebra-icon">Affichage</span> ثم اختر <span class="geogebra-icon">Tableur</span>.<br>
+        • احجز قيم <span class="math-inline">$t$</span> في السطر 1 وقيم <span class="math-inline">$f(t)$</span> في السطر 2.</p>
+        <p style="margin:0;"><strong>ب) تمثيل الجدول:</strong><br>
+        حدّد الخلايا <code class="ltr">B1:D2</code> واضغط بالزر الأيمن ثم اختر <span class="geogebra-icon">Créer</span> ← <span class="geogebra-icon">Liste de points</span>.<br>
+        <em>ملاحظة:</em> ماذا يظهر إذا اخترت <span class="geogebra-icon">Ligne brisée</span> بدل <span class="geogebra-icon">Liste de points</span>؟</p>
+      </div>
+      <div>
+        <table class="act-table" style="margin-bottom:2mm; font-size:8.6pt;" aria-label="جدول القيم المراد تمثيله">
+          <tbody>
+            <tr><th>$t$</th><td>$1$</td><td>$2$</td><td>$3$</td></tr>
+            <tr><th>$f(t)$</th><td>$3$</td><td>$6$</td><td>$9$</td></tr>
+          </tbody>
+        </table>
+        <table class="sheet-grid" dir="ltr" aria-label="نافذة المجدول في جيوجبرا">
+          <thead>
+            <tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th></tr>
+          </thead>
+          <tbody>
+            <tr><th>1</th><td>t</td><td class="sheet-row-hl">1</td><td class="sheet-row-hl">2</td><td class="sheet-row-hl">3</td></tr>
+            <tr><th>2</th><td>f(t)</td><td class="sheet-row-hl">3</td><td class="sheet-row-hl">6</td><td class="sheet-row-hl">9</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="ict-banner">2) تمثيل دالة خطّية ودراسة تأثير المعامل <span class="math-inline">$a$</span> باستعمال الزالق (Curseur)</div>
+
+    <div style="display:grid; grid-template-columns:1.15fr 0.85fr; gap:4mm; align-items:center; margin-bottom:3mm;">
+      <div>
+        <p style="margin:0 0 1.5mm;"><strong>أ) تمثيل الدالة <span class="math-inline">$f : x \mapsto 0{,}5x$</span>:</strong><br>
+        • احجز في شريط الأوامر أسفل النافذة <span class="geogebra-icon">Saisie: 0.5x</span> ثم اضغط <span class="enter-key">Enter</span>.</p>
+        <p style="margin:0 0 1.5mm;"><strong>ب) كيف يتحرّك المستقيم عند تغيّر المعامل <span class="math-inline">$a$</span>؟</strong><br>
+        • انقر على أداة الزالق <span class="geogebra-icon">a=2 Curseur</span> ثم انقر في ورقة العمل.<br>
+        • اختر الاسم <code class="ltr">a</code> والمجال من <code class="ltr">-5</code> إلى <code class="ltr">5</code> ثم اضغط <span class="geogebra-icon">OK</span>.<br>
+        • احجز في شريط الأوامر <span class="geogebra-icon">Saisie: a*x</span> واضغط <span class="enter-key">Enter</span>.<br>
+        • حرّك الزالق بالفأرة؛ ماذا تلاحظ عندما <span class="math-inline">$a > 0$</span>، وعندما <span class="math-inline">$a < 0$</span>، وعندما <span class="math-inline">$a = 0$</span>؟</p>
+      </div>
+      <!-- Crisp SVG showing dynamic family of lines y = ax with slider a -->
+      <div style="text-align:center; border:1px solid #C6D0D8; background:#FFFFFF; padding:2mm; border-radius:2mm;">
+        <svg viewBox="0 0 165 112" width="154" aria-label="تأثير الزالق a على ميل المستقيم y = ax">
+          <g stroke="#EDF1F5" stroke-width="0.6">
+            <line x1="15" y1="22" x2="150" y2="22"/><line x1="15" y1="42" x2="150" y2="42"/>
+            <line x1="15" y1="82" x2="150" y2="82"/><line x1="15" y1="102" x2="150" y2="102"/>
+            <line x1="42" y1="12" x2="42" y2="106"/><line x1="62" y1="12" x2="62" y2="106"/>
+            <line x1="102" y1="12" x2="102" y2="106"/><line x1="122" y1="12" x2="122" y2="106"/>
+          </g>
+          <line x1="12" y1="62" x2="154" y2="62" stroke="#1B1B1A" stroke-width="1.1"/>
+          <line x1="82" y1="108" x2="82" y2="10" stroke="#1B1B1A" stroke-width="1.1"/>
+          <!-- a > 0 -->
+          <line x1="32" y1="95" x2="132" y2="29" stroke="#2D7D5F" stroke-width="1.6"/>
+          <!-- a < 0 -->
+          <line x1="36" y1="24" x2="128" y2="100" stroke="#C8543C" stroke-width="1.5" stroke-dasharray="4 2"/>
+          <!-- Slider widget top-left -->
+          <line x1="18" y1="18" x2="62" y2="18" stroke="#4D5B66" stroke-width="1.5"/>
+          <circle cx="48" cy="18" r="3.2" fill="#26648E"/>
+          <g font-size="7.2" font-family="sans-serif" fill="#1B1B1A">
+            <text x="18" y="13" font-weight="700" fill="#26648E">a = 1.5</text>
+            <text x="116" y="25" fill="#2D7D5F" font-weight="700">a &gt; 0</text>
+            <text x="116" y="102" fill="#C8543C" font-weight="700">a &lt; 0</text>
+            <text x="74" y="71">O</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="my-turn-bar" style="background: var(--ict-head-bg); color: #2B203B;">دوري الآن</div>
+    <div class="my-turn-body" style="border-top-color: var(--ict-head-bg);">
+      <p style="margin:0;">استعمل المجدول (<strong>Excel</strong> أو <strong>LibreOffice Calc</strong>) لتمثيل جدول القيم السابق بيانيا باختيار <span class="geogebra-icon">Insertion</span> ← <span class="geogebra-icon">Nuage de points</span>، ثم تحقّق أن النقط تقع على استقامة واحدة مع المبدأ <span class="math-inline">$O(0\,;\,0)$</span> بإضافة مستقيم الاتجاه.</p>
+    </div>
+
+    <div class="page-num-tab pos-left">76</div>
+  </section>
+  <aside class="pdf-scan-panel">
+    <span class="pdf-scan-badge">PDF p. 78 · Book p. 76</span>
+    <img src="assets/scans/p76.jpg" alt="الصفحة 76 الأصلية">
+  </aside>
+</div>

@@ -1,0 +1,822 @@
+<!-- =========================================================================
+     الباب 12: الأشعة في معلم — الصفحات 139 إلى 144 (طبعة QED التربوية المطابقة للمنهاج)
+     ========================================================================= -->
+
+<!-- ==================== ص 139 — تقديم الباب 12 ==================== -->
+<div class="page-spread" id="page-p139" data-page-label="ص 139 — تقديم الباب 12">
+  <section class="textbook-page opener-page" aria-label="الصفحة 139 — تقديم الباب الثاني عشر">
+    <header class="opener-header">
+      <div class="opener-num-box" style="background:#D96B52;">12</div>
+      <h2 class="opener-title-bar" style="color:#C8543C;">الأشعة في معلم</h2>
+    </header>
+
+    <div class="opener-top-grid">
+      <div class="objectives-box">
+        <div class="objectives-head">سأتعلّم في هذا الباب</div>
+        <ul class="objectives-list">
+          <li>قراءة مركبتي شعاع في معلم وتمثيل شعاع بمعرفة مركبتيه.</li>
+          <li>حساب مركبتي شعاع بمعرفة إحداثيتي مبدئه ونهايته وتوظيف تساوي شعاعين.</li>
+          <li>حساب إحداثيتي منتصف قطعة مستقيم بمعرفة إحداثيتي طرفيها.</li>
+          <li>حساب المسافة بين نقطتين في معلم متعامد ومتجانس وتوظيفها في البراهين.</li>
+        </ul>
+      </div>
+
+      <article class="history-card">
+        <div>
+          <strong>بيار فيرما (<span class="math-inline">$1601\text{–}1665$</span>) وروني ديكارت (<span class="math-inline">$1596\text{–}1650$</span>):</strong> أسّس العالمان الفرنسيان الهندسة التحليلية في القرن السابع عشر، حين ربطا كل نقطة من المستوي بثنائية أعداد حقيقية تُسمّى إحداثيتيها بالنسبة إلى معلم. وبفضل هذا الجسر بين الجبر والهندسة، أمكن تحويل مسائل التوازي والمنتصف والأطوال إلى حسابات جبرية دقيقة على المركبات والإحداثيات.
+        </div>
+        <figure class="history-portrait" style="margin:0;">
+          <img src="assets/images/p139-fermat-descartes.png" alt="بيار فيرما وروني ديكارت">
+          <figcaption class="history-caption">بيار فيرما وروني ديكارت</figcaption>
+        </figure>
+      </article>
+    </div>
+
+    <div class="challenge-box">
+      <div>
+        <div class="challenge-label">تحدّ</div>
+        <p style="margin:0;">
+          المستوي مزوّد بمعلم متعامد ومتجانس مبدؤه <span class="math-inline">$O$</span> (الوحدة <span class="math-inline">$1\,\text{cm}$</span>). نعتبر النقطتين <span class="math-inline">$A\left(\dfrac{3}{2}\,;\,-2\right)$</span> و <span class="math-inline">$B\left(-2\,;\,\dfrac{3}{2}\right)$</span>.<br>
+          احسب القيمة المضبوطة للمسافة <span class="math-inline">$AB$</span>، ثم أعطِ قياسها المدوّر إلى <span class="math-inline">$10^{-1}$</span>.
+        </p>
+      </div>
+      <div style="text-align:center; background:#FFFFFF; border-radius:3mm; padding:2mm;">
+        <svg viewBox="0 0 165 104" width="156" aria-label="تحدي حساب المسافة بين نقطتين A و B في معلم متعامد ومتجانس">
+          <defs>
+            <marker id="arr-p139-chal" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="4.5" markerHeight="4.5" orient="auto">
+              <path d="M 0 1 L 8 4 L 0 7 z" fill="#1B1B1A"/>
+            </marker>
+          </defs>
+          <!-- Grid -->
+          <g stroke="#DCE8F2" stroke-width="0.6">
+            <line x1="25" y1="8" x2="25" y2="96"/><line x1="45" y1="8" x2="45" y2="96"/>
+            <line x1="65" y1="8" x2="65" y2="96"/><line x1="85" y1="8" x2="85" y2="96"/>
+            <line x1="105" y1="8" x2="105" y2="96"/><line x1="125" y1="8" x2="125" y2="96"/>
+            <line x1="145" y1="8" x2="145" y2="96"/>
+            <line x1="12" y1="16" x2="156" y2="16"/><line x1="12" y1="36" x2="156" y2="36"/>
+            <line x1="12" y1="56" x2="156" y2="56"/><line x1="12" y1="76" x2="156" y2="76"/>
+            <line x1="12" y1="96" x2="156" y2="96"/>
+          </g>
+          <!-- Axes: origin at (85,56), 1 unit = 20px -->
+          <line x1="14" y1="56" x2="155" y2="56" stroke="#1B1B1A" stroke-width="1.1" marker-end="url(#arr-p139-chal)"/>
+          <line x1="85" y1="95" x2="85" y2="9" stroke="#1B1B1A" stroke-width="1.1" marker-end="url(#arr-p139-chal)"/>
+          <!-- Ticks -->
+          <line x1="105" y1="53" x2="105" y2="59" stroke="#1B1B1A" stroke-width="1"/>
+          <line x1="125" y1="53" x2="125" y2="59" stroke="#1B1B1A" stroke-width="1"/>
+          <line x1="65" y1="53" x2="65" y2="59" stroke="#1B1B1A" stroke-width="1"/>
+          <line x1="82" y1="36" x2="88" y2="36" stroke="#1B1B1A" stroke-width="1"/>
+          <line x1="82" y1="76" x2="88" y2="76" stroke="#1B1B1A" stroke-width="1"/>
+          <!-- Points A(1.5,-2)->(115,96? shift origin to (85,52), scale 18px: A(1.5,-2)=(112,88), B(-2,1.5)=(49,25)) -->
+          <circle cx="115" cy="92" r="2.6" fill="#C8543C"/>
+          <circle cx="45" cy="26" r="2.6" fill="#1D5B8C"/>
+          <line x1="45" y1="26" x2="115" y2="92" stroke="#C8543C" stroke-width="1" stroke-dasharray="3 2"/>
+          <g font-size="8.5" font-family="serif" fill="#1B1B1A">
+            <text x="76" y="65">O</text>
+            <text x="103" y="66">1</text><text x="123" y="66">2</text><text x="58" y="66">-1</text>
+            <text x="74" y="39">1</text><text x="71" y="79">-1</text>
+            <text x="120" y="94" font-weight="700" fill="#C8543C">A</text>
+            <text x="34" y="24" font-weight="700" fill="#1D5B8C">B</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="ready-box">
+      <div class="ready-head">
+        <span class="ready-title">أستعدّ</span>
+        <span class="ready-subtitle">أصحيح أم خاطئ؟ برّر إجابتك.</span>
+      </div>
+      <div style="display:grid; grid-template-columns: 1.25fr 0.75fr; gap:3mm; align-items:center; margin-bottom:2mm;">
+        <ol class="ready-list" style="margin:0;">
+          <li><span class="sub-q-label">1)</span> في المعلم المقابل:<br>
+            • إحداثيتا <span class="math-inline">$A$</span> هما <span class="math-inline">$(2\,;\,3)$</span>.<br>
+            • إحداثيتا <span class="math-inline">$B$</span> هما <span class="math-inline">$(-3\,;\,3)$</span>.<br>
+            • إحداثيتا منتصف القطعة <span class="math-inline">$[DC]$</span> هما <span class="math-inline">$(0\,;\,0)$</span>.<br>
+            • المسافة بين <span class="math-inline">$D$</span> و <span class="math-inline">$C$</span> تساوي <span class="math-inline">$6$</span>.
+          </li>
+        </ol>
+        <!-- Crisp SVG for Ready Q1 -->
+        <svg viewBox="0 0 164 106" width="100%" aria-label="معلم متعامد ومتجانس يحتوي على النقط A و B و C و D">
+          <defs>
+            <marker id="arr-p139-r1" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="4.5" markerHeight="4.5" orient="auto">
+              <path d="M 0 1 L 8 4 L 0 7 z" fill="#1B1B1A"/>
+            </marker>
+          </defs>
+          <!-- Origin at (82, 82), 1 unit = 18px -->
+          <line x1="12" y1="82" x2="156" y2="82" stroke="#1B1B1A" stroke-width="1.2" marker-end="url(#arr-p139-r1)"/>
+          <line x1="82" y1="98" x2="82" y2="10" stroke="#1B1B1A" stroke-width="1.2" marker-end="url(#arr-p139-r1)"/>
+          <!-- Dashed projections: A(2,3)->(118,28), B(-3,3)->(28,28), C(3,0)->(136,82), D(-3,0)->(28,82) -->
+          <g stroke="#555" stroke-width="0.9" stroke-dasharray="3 2">
+            <line x1="28" y1="28" x2="118" y2="28"/>
+            <line x1="118" y1="28" x2="118" y2="82"/>
+            <line x1="28" y1="28" x2="28" y2="82"/>
+          </g>
+          <!-- Ticks -->
+          <line x1="100" y1="79" x2="100" y2="85" stroke="#1B1B1A" stroke-width="1"/>
+          <line x1="79" y1="64" x2="85" y2="64" stroke="#1B1B1A" stroke-width="1"/>
+          <!-- Points -->
+          <circle cx="118" cy="28" r="2.4" fill="#C8543C"/>
+          <circle cx="28" cy="28" r="2.4" fill="#C8543C"/>
+          <circle cx="136" cy="82" r="2.4" fill="#1D5B8C"/>
+          <circle cx="28" cy="82" r="2.4" fill="#1D5B8C"/>
+          <g font-size="8.5" font-family="serif" fill="#1B1B1A">
+            <text x="74" y="92">O</text>
+            <text x="98" y="93">1</text><text x="72" y="67">1</text>
+            <text x="121" y="25" font-weight="700">A</text>
+            <text x="19" y="25" font-weight="700">B</text>
+            <text x="134" y="94" font-weight="700">C</text>
+            <text x="24" y="94" font-weight="700">D</text>
+          </g>
+        </svg>
+      </div>
+      <ol class="ready-list" style="margin-top:0;">
+        <li><span class="sub-q-label">2)</span> في معلم للمستوي، النقطتان <span class="math-inline">$M(0\,;\,1)$</span> و <span class="math-inline">$N(1\,;\,0)$</span> تنتميان معا إلى محور الفواصل.</li>
+        <li><span class="sub-q-label">3)</span> <span class="math-inline">$ABCD$</span> متوازي أضلاع، إذن <span class="math-inline">$\overrightarrow{AB} = \overrightarrow{DC}$</span>.</li>
+        <li><span class="sub-q-label">4)</span> <span class="math-inline">$ABCD$</span> متوازي أضلاع، إذن الانسحاب الذي يحوّل <span class="math-inline">$D$</span> إلى <span class="math-inline">$C$</span> يحوّل أيضا <span class="math-inline">$A$</span> إلى <span class="math-inline">$B$</span>.</li>
+        <li><span class="sub-q-label">5)</span> <span class="math-inline">$M$</span> و <span class="math-inline">$N$</span> نقطتان و <span class="math-inline">$J$</span> منتصف <span class="math-inline">$[MN]$</span>، إذن <span class="math-inline">$\overrightarrow{MJ} = \overrightarrow{JN}$</span>.</li>
+        <li><span class="sub-q-label">6)</span> <span class="math-inline">$ABCD$</span> متوازي أضلاع، إذن <span class="math-inline">$\overrightarrow{AD} = \overrightarrow{BC}$</span>.</li>
+      </ol>
+    </div>
+
+    <div class="qed-layer-strip">
+      <span>طبقة QED البيداغوجية — المهارات المرتبطة بالباب 12:</span>
+      <div class="qed-layer-links">
+        <a class="qed-chip" href="/halmos-lesson?id=4AM-012" target="_blank">Halmos: 4AM-012 (الأشعة في معلم)</a>
+        <a class="qed-chip" href="/silent-draft?grade=4AM&topic=vectors-coords" target="_blank">المسودة الصامتة: الإحداثيات</a>
+        <a class="qed-chip" href="/decortiqueur?grade=4AM" target="_blank">Decortiqueur 4AM</a>
+      </div>
+    </div>
+
+    <div class="page-num-tab pos-left">139</div>
+  </section>
+  <aside class="pdf-scan-panel">
+    <span class="pdf-scan-badge">PDF p. 141 · Book p. 139</span>
+    <img src="assets/scans/p139.jpg" alt="الصفحة 139 الأصلية">
+  </aside>
+</div>
+
+<!-- ==================== ص 140 — أنشطة (1 و 2) ==================== -->
+<div class="page-spread" id="page-p140" data-page-label="ص 140 — أنشطة (1–2)">
+  <section class="textbook-page ch2-rose" aria-label="الصفحة 140 — أنشطة">
+    <div class="section-tab tab-right tab-rose">أنشطة</div>
+
+    <div class="activity-block" style="margin-top: 3mm;">
+      <div class="activity-head">
+        <span class="activity-num">1</span>
+        <span class="activity-title">قراءة مركبتي شعاع</span>
+        <span class="activity-rule"></span>
+      </div>
+      <div class="activity-split" style="grid-template-columns: 1.15fr 0.85fr; align-items:start;">
+        <div>
+          <p>المستوي مزوّد بمعلم متعامد ومتجانس <span class="math-inline">$(O\,;\,I,\,J)$</span>، أي <span class="math-inline">$OI = OJ = 1$</span> و <span class="math-inline">$(OI) \perp (OJ)$</span>.</p>
+          <p><span class="sub-q-label">1)</span> اقرأ من الشكل إحداثيتي كل نقطة من النقط <span class="math-inline">$A$</span>، <span class="math-inline">$B$</span> و <span class="math-inline">$C$</span>.</p>
+          <p><span class="sub-q-label">2)</span> النقطة <span class="math-inline">$C$</span> هي صورة <span class="math-inline">$A$</span> بالانسحاب الذي شعاعه <span class="math-inline">$\overrightarrow{AC}$</span>. حدّد منحى هذا الشعاع، اتجاهه وطويلته.<br>
+          النقطة <span class="math-inline">$B$</span> هي صورة <span class="math-inline">$C$</span> بانسحاب: ما شعاعه؟ حدّد منحاه، اتجاهه وطويلته.</p>
+          <p><span class="sub-q-label">3)</span> ننتقل من <span class="math-inline">$A$</span> إلى <span class="math-inline">$C$</span> بموازاة <span class="math-inline">$(OI)$</span> نحو اليمين بـ <span class="math-inline">$7$</span> وحدات، ثم من <span class="math-inline">$C$</span> إلى <span class="math-inline">$B$</span> بموازاة <span class="math-inline">$(OJ)$</span> نحو الأسفل بوحدتين. نقول إن <span class="math-inline">$7$</span> و <span class="math-inline">$-2$</span> هما <strong>مركبتا الشعاع</strong> <span class="math-inline">$\overrightarrow{AB}$</span> ونكتب <span class="math-inline">$\overrightarrow{AB}\dbinom{7}{-2}$</span>.</p>
+        </div>
+        <!-- Crisp SVG Grid for Activity 1: A(-2,4), C(5,4), B(5,2) -->
+        <svg viewBox="0 0 186 146" width="100%" aria-label="قراءة مركبتي الشعاع AB على معلم متعامد ومتجانس">
+          <defs>
+            <marker id="arr-p140-a1-ax" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="4.5" markerHeight="4.5" orient="auto">
+              <path d="M 0 1 L 8 4 L 0 7 z" fill="#1B1B1A"/>
+            </marker>
+            <marker id="arr-p140-a1-v" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+              <path d="M 0 1 L 8 4 L 0 7 z" fill="#C8543C"/>
+            </marker>
+          </defs>
+          <!-- Grid: 1 unit = 16px, origin at (66, 102) -->
+          <g stroke="#E7C9C0" stroke-width="0.6">
+            <line x1="18" y1="14" x2="18" y2="134"/><line x1="34" y1="14" x2="34" y2="134"/>
+            <line x1="50" y1="14" x2="50" y2="134"/><line x1="66" y1="14" x2="66" y2="134"/>
+            <line x1="82" y1="14" x2="82" y2="134"/><line x1="98" y1="14" x2="98" y2="134"/>
+            <line x1="114" y1="14" x2="114" y2="134"/><line x1="130" y1="14" x2="130" y2="134"/>
+            <line x1="146" y1="14" x2="146" y2="134"/><line x1="162" y1="14" x2="162" y2="134"/>
+            <line x1="10" y1="22" x2="176" y2="22"/><line x1="10" y1="38" x2="176" y2="38"/>
+            <line x1="10" y1="54" x2="176" y2="54"/><line x1="10" y1="70" x2="176" y2="70"/>
+            <line x1="10" y1="86" x2="176" y2="86"/><line x1="10" y1="102" x2="176" y2="102"/>
+            <line x1="10" y1="118" x2="176" y2="118"/><line x1="10" y1="134" x2="176" y2="134"/>
+          </g>
+          <!-- Axes -->
+          <line x1="12" y1="102" x2="176" y2="102" stroke="#1B1B1A" stroke-width="1.2" marker-end="url(#arr-p140-a1-ax)"/>
+          <line x1="66" y1="136" x2="66" y2="12" stroke="#1B1B1A" stroke-width="1.2" marker-end="url(#arr-p140-a1-ax)"/>
+          <!-- Unit ticks -->
+          <line x1="82" y1="99" x2="82" y2="105" stroke="#1B1B1A" stroke-width="1.1"/>
+          <line x1="63" y1="86" x2="69" y2="86" stroke="#1B1B1A" stroke-width="1.1"/>
+          <!-- Vectors: A(-2,4)=(34,38), C(5,4)=(146,38), B(5,2)=(146,70) -->
+          <line x1="34" y1="38" x2="144" y2="38" stroke="#C8543C" stroke-width="1.4" stroke-dasharray="4 2" marker-end="url(#arr-p140-a1-v)"/>
+          <line x1="146" y1="38" x2="146" y2="68" stroke="#C8543C" stroke-width="1.4" stroke-dasharray="4 2" marker-end="url(#arr-p140-a1-v)"/>
+          <line x1="34" y1="38" x2="144" y2="69" stroke="#1D5B8C" stroke-width="1.8" marker-end="url(#arr-p140-a1-v)"/>
+          <circle cx="34" cy="38" r="2.5" fill="#1B1B1A"/>
+          <circle cx="146" cy="38" r="2.5" fill="#1B1B1A"/>
+          <circle cx="146" cy="70" r="2.5" fill="#1B1B1A"/>
+          <g font-size="8.5" font-family="serif" fill="#1B1B1A">
+            <text x="57" y="112">O</text>
+            <text x="80" y="113">I</text><text x="56" y="89">J</text>
+            <text x="23" y="34" font-weight="700">A</text>
+            <text x="150" y="36" font-weight="700">C</text>
+            <text x="150" y="75" font-weight="700">B</text>
+            <text x="90" y="33" fill="#C8543C" font-weight="700">+7</text>
+            <text x="151" y="57" fill="#C8543C" font-weight="700">-2</text>
+          </g>
+        </svg>
+      </div>
+      <p><span class="sub-q-label">4)</span> لتكن النقطة <span class="math-inline">$D(2\,;\,-1)$</span>. باستعمال نفس الانتقال الموازي للمحورين، استنتج مركبتي الشعاع <span class="math-inline">$\overrightarrow{BD}$</span>.</p>
+      <p><span class="sub-q-label">5)</span> عيّن مركبتي كل شعاع من الأشعة: <span class="math-inline">$\overrightarrow{OA}$</span>، <span class="math-inline">$\overrightarrow{OB}$</span>، <span class="math-inline">$\overrightarrow{OC}$</span> و <span class="math-inline">$\overrightarrow{OD}$</span>.<br>
+      انقل وأتمم: «إذا كانت <span class="math-inline">$M$</span> نقطة إحداثيتاها <span class="math-inline">$(x\,;\,y)$</span> في معلم مبدؤه <span class="math-inline">$O$</span>، فإن مركبتي الشعاع <span class="math-inline">$\overrightarrow{OM}$</span> هما <span class="math-inline">$\dots$</span> و <span class="math-inline">$\dots$</span>».</p>
+    </div>
+
+    <div class="activity-block" style="margin-top:3mm;">
+      <div class="activity-head">
+        <span class="activity-num">2</span>
+        <span class="activity-title">مركبتا شعاع عُلمت إحداثيتا مبدئه ونهايته</span>
+        <span class="activity-rule"></span>
+      </div>
+      <div class="activity-split" style="grid-template-columns: 1.15fr 0.85fr; align-items:start;">
+        <div>
+          <p>المستوي مزوّد بمعلم مبدؤه <span class="math-inline">$O$</span>.</p>
+          <p><strong>أ)</strong> <span class="math-inline">$C$</span> و <span class="math-inline">$D$</span> نقطتان ممثّلتان في الشكل المقابل.<br>
+          <span class="sub-q-label">1)</span> اقرأ إحداثيتي كل من النقطتين <span class="math-inline">$C$</span> و <span class="math-inline">$D$</span>.<br>
+          <span class="sub-q-label">2)</span> ما هما مركبتا الشعاع <span class="math-inline">$\overrightarrow{CD}$</span>؟<br>
+          <span class="sub-q-label">3)</span> <span class="math-inline">$E$</span> نقطة بحيث مركبتا الشعاع <span class="math-inline">$\overrightarrow{DE}$</span> هما <span class="math-inline">$3$</span> و <span class="math-inline">$4$</span>. عيّن إحداثيتي النقطة <span class="math-inline">$E$</span>.</p>
+          <p><strong>ب)</strong> نفرض الآن أن <span class="math-inline">$A(x_A\,;\,y_A)$</span> و <span class="math-inline">$B(x_B\,;\,y_B)$</span>، ومركبتا الشعاع <span class="math-inline">$\overrightarrow{AB}$</span> هما <span class="math-inline">$a$</span> و <span class="math-inline">$b$</span>.<br>
+          <span class="sub-q-label">1)</span> عبّر عن <span class="math-inline">$a$</span> بدلالة <span class="math-inline">$x_A$</span> و <span class="math-inline">$x_B$</span>، وعن <span class="math-inline">$b$</span> بدلالة <span class="math-inline">$y_A$</span> و <span class="math-inline">$y_B$</span>.<br>
+          <span class="sub-q-label">2)</span> لتكن <span class="math-inline">$F(5\,;\,5)$</span> نقطة من المستوي. احسب مركبتي الشعاع <span class="math-inline">$\overrightarrow{CF}$</span>، ثم قارنهما بمركبتي <span class="math-inline">$\overrightarrow{DE}$</span>. ماذا تستنتج حول الشعاعين <span class="math-inline">$\overrightarrow{DE}$</span> و <span class="math-inline">$\overrightarrow{CF}$</span>؟</p>
+        </div>
+        <!-- Crisp SVG Grid for Activity 2: C(2,1), D(1,-3) -->
+        <svg viewBox="0 0 176 144" width="100%" aria-label="النقطتان C و D في معلم لحساب مركبتي الشعاع CD">
+          <defs>
+            <marker id="arr-p140-a2-ax" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="4.5" markerHeight="4.5" orient="auto">
+              <path d="M 0 1 L 8 4 L 0 7 z" fill="#1B1B1A"/>
+            </marker>
+          </defs>
+          <!-- Grid: 1 unit = 16px, origin at (66, 62) -->
+          <g stroke="#E7C9C0" stroke-width="0.6">
+            <line x1="18" y1="14" x2="18" y2="134"/><line x1="34" y1="14" x2="34" y2="134"/>
+            <line x1="50" y1="14" x2="50" y2="134"/><line x1="66" y1="14" x2="66" y2="134"/>
+            <line x1="82" y1="14" x2="82" y2="134"/><line x1="98" y1="14" x2="98" y2="134"/>
+            <line x1="114" y1="14" x2="114" y2="134"/><line x1="130" y1="14" x2="130" y2="134"/>
+            <line x1="146" y1="14" x2="146" y2="134"/>
+            <line x1="12" y1="14" x2="160" y2="14"/><line x1="12" y1="30" x2="160" y2="30"/>
+            <line x1="12" y1="46" x2="160" y2="46"/><line x1="12" y1="62" x2="160" y2="62"/>
+            <line x1="12" y1="78" x2="160" y2="78"/><line x1="12" y1="94" x2="160" y2="94"/>
+            <line x1="12" y1="110" x2="160" y2="110"/><line x1="12" y1="126" x2="160" y2="126"/>
+          </g>
+          <line x1="14" y1="62" x2="162" y2="62" stroke="#1B1B1A" stroke-width="1.2" marker-end="url(#arr-p140-a2-ax)"/>
+          <line x1="66" y1="134" x2="66" y2="12" stroke="#1B1B1A" stroke-width="1.2" marker-end="url(#arr-p140-a2-ax)"/>
+          <line x1="82" y1="59" x2="82" y2="65" stroke="#1B1B1A" stroke-width="1"/>
+          <line x1="63" y1="46" x2="69" y2="46" stroke="#1B1B1A" stroke-width="1"/>
+          <!-- C(2,1)=(98,46), D(1,-3)=(82,110) -->
+          <circle cx="98" cy="46" r="2.6" fill="#C8543C"/>
+          <circle cx="82" cy="110" r="2.6" fill="#1D5B8C"/>
+          <g font-size="8.5" font-family="serif" fill="#1B1B1A">
+            <text x="57" y="72">O</text>
+            <text x="80" y="73">1</text><text x="56" y="49">1</text>
+            <text x="102" y="43" font-weight="700" fill="#C8543C">C</text>
+            <text x="86" y="114" font-weight="700" fill="#1D5B8C">D</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="page-num-tab pos-left">140</div>
+  </section>
+  <aside class="pdf-scan-panel">
+    <span class="pdf-scan-badge">PDF p. 142 · Book p. 140</span>
+    <img src="assets/scans/p140.jpg" alt="الصفحة 140 الأصلية">
+  </aside>
+</div>
+
+<!-- ==================== ص 141 — أنشطة (3 و 4) ==================== -->
+<div class="page-spread" id="page-p141" data-page-label="ص 141 — أنشطة (3–4)">
+  <section class="textbook-page page-odd" aria-label="الصفحة 141 — أنشطة">
+    <div class="section-tab tab-left tab-act">أنشطة</div>
+
+    <div class="activity-block" style="margin-top: 3mm;">
+      <div class="activity-head">
+        <span class="activity-num">3</span>
+        <span class="activity-title">إحداثيتا منتصف قطعة مستقيم</span>
+        <span class="activity-rule"></span>
+      </div>
+      <p>المستوي مزوّد بمعلم متعامد ومتجانس مبدؤه <span class="math-inline">$O$</span>.</p>
+      <p><span class="sub-q-label">1)</span> علّم النقطتين <span class="math-inline">$K(4\,;\,3)$</span> و <span class="math-inline">$L(-2\,;\,1)$</span>، ثم عيّن <span class="math-inline">$J$</span> منتصف القطعة <span class="math-inline">$[KL]$</span>.<br>
+      اقرأ إحداثيتي <span class="math-inline">$J$</span>، ثم احسب مركبتي كل من الشعاعين <span class="math-inline">$\overrightarrow{KJ}$</span> و <span class="math-inline">$\overrightarrow{JL}$</span>. ماذا تلاحظ؟</p>
+      <p><span class="sub-q-label">2)</span> نبحث الآن عن صيغة عامة لإحداثيتي منتصف قطعة مستقيم. نعتبر <span class="math-inline">$A(x_A\,;\,y_A)$</span>، <span class="math-inline">$B(x_B\,;\,y_B)$</span> و <span class="math-inline">$I(x_I\,;\,y_I)$</span> منتصف القطعة <span class="math-inline">$[AB]$</span>.<br>
+      أ) علّل لماذا <span class="math-inline">$\overrightarrow{AI} = \overrightarrow{IB}$</span>.<br>
+      ب) عبّر عن مركبتي <span class="math-inline">$\overrightarrow{AI}$</span> ثم مركبتي <span class="math-inline">$\overrightarrow{IB}$</span> بدلالة إحداثيات النقط <span class="math-inline">$A$</span> و <span class="math-inline">$B$</span> و <span class="math-inline">$I$</span>.<br>
+      جـ) استنتج معادلة لإيجاد <span class="math-inline">$x_I$</span> بدلالة <span class="math-inline">$x_A$</span> و <span class="math-inline">$x_B$</span>، وأخرى لإيجاد <span class="math-inline">$y_I$</span> بدلالة <span class="math-inline">$y_A$</span> و <span class="math-inline">$y_B$</span>.</p>
+      <p style="background:#FCE9DE; border:1px solid #E39F7E; border-radius:2mm; padding:1.5mm 3.5mm; font-weight:700;">
+        انقل وأتمم: إذا كانت <span class="math-inline">$A(x_A\,;\,y_A)$</span> و <span class="math-inline">$B(x_B\,;\,y_B)$</span> نقطتين، فإن إحداثيتي <span class="math-inline">$I$</span> منتصف <span class="math-inline">$[AB]$</span> هما: <span class="math-inline">$x_I = \dots$</span> و <span class="math-inline">$y_I = \dots$</span>.
+      </p>
+    </div>
+
+    <div class="activity-block" style="margin-top: 3mm;">
+      <div class="activity-head">
+        <span class="activity-num">4</span>
+        <span class="activity-title">المسافة بين نقطتين</span>
+        <span class="activity-rule"></span>
+      </div>
+      <div class="activity-split" style="grid-template-columns: 1.15fr 0.85fr; align-items:center;">
+        <div>
+          <p><strong>أ)</strong> المعلم متعامد ومتجانس مبدؤه <span class="math-inline">$O$</span>.<br>
+          <span class="sub-q-label">1)</span> اقرأ من الشكل المقابل إحداثيتي كل نقطة من النقط <span class="math-inline">$K$</span>، <span class="math-inline">$L$</span> و <span class="math-inline">$M$</span>.<br>
+          <span class="sub-q-label">2)</span> ما نوع المثلث <span class="math-inline">$KLM$</span>؟ احسب الطولين <span class="math-inline">$KM$</span> و <span class="math-inline">$LM$</span>، ثم استنتج الطول <span class="math-inline">$KL$</span> باستعمال خاصية فيثاغورس.</p>
+        </div>
+        <!-- Crisp SVG Grid for Activity 4a: K(4,1), L(1,-2), M(4,-2) -> 3-3 right triangle or K(5,1), L(1,-2), M(5,-2) -> 4-3-5 triangle! -->
+        <svg viewBox="0 0 176 112" width="100%" aria-label="مثلث KLM قائم في M على معلم متعامد ومتجانس">
+          <defs>
+            <marker id="arr-p141-a4a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="4.5" markerHeight="4.5" orient="auto">
+              <path d="M 0 1 L 8 4 L 0 7 z" fill="#1B1B1A"/>
+            </marker>
+          </defs>
+          <!-- Grid: 1 unit = 16px, origin at (56, 62) -->
+          <g stroke="#DCE8F2" stroke-width="0.6">
+            <line x1="24" y1="14" x2="24" y2="106"/><line x1="40" y1="14" x2="40" y2="106"/>
+            <line x1="56" y1="14" x2="56" y2="106"/><line x1="72" y1="14" x2="72" y2="106"/>
+            <line x1="88" y1="14" x2="88" y2="106"/><line x1="104" y1="14" x2="104" y2="106"/>
+            <line x1="120" y1="14" x2="120" y2="106"/><line x1="136" y1="14" x2="136" y2="106"/>
+            <line x1="152" y1="14" x2="152" y2="106"/>
+            <line x1="16" y1="14" x2="162" y2="14"/><line x1="16" y1="30" x2="162" y2="30"/>
+            <line x1="16" y1="46" x2="162" y2="46"/><line x1="16" y1="62" x2="162" y2="62"/>
+            <line x1="16" y1="78" x2="162" y2="78"/><line x1="16" y1="94" x2="162" y2="94"/>
+          </g>
+          <line x1="16" y1="62" x2="164" y2="62" stroke="#1B1B1A" stroke-width="1.2" marker-end="url(#arr-p141-a4a)"/>
+          <line x1="56" y1="106" x2="56" y2="10" stroke="#1B1B1A" stroke-width="1.2" marker-end="url(#arr-p141-a4a)"/>
+          <line x1="72" y1="59" x2="72" y2="65" stroke="#1B1B1A" stroke-width="1"/>
+          <line x1="53" y1="46" x2="59" y2="46" stroke="#1B1B1A" stroke-width="1"/>
+          <!-- K(5,1)=(136,46), L(1,-2)=(72,94), M(5,-2)=(136,94) -->
+          <polygon points="136,46 72,94 136,94" fill="#FCE9DE" fill-opacity="0.45" stroke="#C8543C" stroke-width="1.3"/>
+          <polyline points="128,94 128,86 136,86" fill="none" stroke="#C8543C" stroke-width="1"/>
+          <circle cx="136" cy="46" r="2.4" fill="#1B1B1A"/>
+          <circle cx="72" cy="94" r="2.4" fill="#1B1B1A"/>
+          <circle cx="136" cy="94" r="2.4" fill="#1B1B1A"/>
+          <g font-size="8.5" font-family="serif" fill="#1B1B1A">
+            <text x="47" y="72">O</text>
+            <text x="70" y="73">1</text><text x="46" y="49">1</text>
+            <text x="140" y="45" font-weight="700">K</text>
+            <text x="64" y="103" font-weight="700">L</text>
+            <text x="140" y="103" font-weight="700">M</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="activity-split" style="grid-template-columns: 1.15fr 0.85fr; align-items:center; margin-top:2mm;">
+        <div>
+          <p><strong>ب)</strong> نعتبر النقطتين <span class="math-inline">$A(x_A\,;\,y_A)$</span> و <span class="math-inline">$B(x_B\,;\,y_B)$</span>، والنقطة <span class="math-inline">$C(x_B\,;\,y_A)$</span> بحيث يكون المثلث <span class="math-inline">$ABC$</span> قائما في <span class="math-inline">$C$</span>.<br>
+          <span class="sub-q-label">1)</span> عبّر عن <span class="math-inline">$AC^2$</span> بدلالة <span class="math-inline">$x_A$</span> و <span class="math-inline">$x_B$</span>، وعن <span class="math-inline">$BC^2$</span> بدلالة <span class="math-inline">$y_A$</span> و <span class="math-inline">$y_B$</span>.<br>
+          <span class="sub-q-label">2)</span> استنتج عبارة <span class="math-inline">$AB^2$</span> ثم عبارة الطول <span class="math-inline">$AB$</span> بدلالة <span class="math-inline">$x_A, y_A, x_B, y_B$</span>.<br>
+          <span class="sub-q-label">3)</span> طبّق العبارة المحصّل عليها لإعادة حساب <span class="math-inline">$KL$</span> من الجزء (أ) وقارن النتيجتين.</p>
+        </div>
+        <!-- Crisp SVG Proof of Distance Formula -->
+        <svg viewBox="0 0 176 112" width="100%" aria-label="برهان صيغة المسافة بين نقطتين باستعمال خاصية فيثاغورس">
+          <defs>
+            <marker id="arr-p141-a4b" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="4.5" markerHeight="4.5" orient="auto">
+              <path d="M 0 1 L 8 4 L 0 7 z" fill="#1B1B1A"/>
+            </marker>
+          </defs>
+          <line x1="20" y1="92" x2="164" y2="92" stroke="#1B1B1A" stroke-width="1.2" marker-end="url(#arr-p141-a4b)"/>
+          <line x1="30" y1="102" x2="30" y2="10" stroke="#1B1B1A" stroke-width="1.2" marker-end="url(#arr-p141-a4b)"/>
+          <!-- A(xA, yA) at (136, 66), B(xB, yB) at (78, 26), C(xB, yA) at (78, 66) -->
+          <g stroke="#777" stroke-width="0.9" stroke-dasharray="3 2">
+            <line x1="30" y1="26" x2="78" y2="26"/>
+            <line x1="30" y1="66" x2="78" y2="66"/>
+            <line x1="78" y1="66" x2="78" y2="92"/>
+            <line x1="136" y1="66" x2="136" y2="92"/>
+          </g>
+          <polygon points="136,66 78,26 78,66" fill="#E8F2FA" fill-opacity="0.55" stroke="#1D5B8C" stroke-width="1.3"/>
+          <polyline points="78,58 86,58 86,66" fill="none" stroke="#1D5B8C" stroke-width="1"/>
+          <circle cx="136" cy="66" r="2.3" fill="#C8543C"/>
+          <circle cx="78" cy="26" r="2.3" fill="#C8543C"/>
+          <circle cx="78" cy="66" r="2.1" fill="#1D5B8C"/>
+          <g font-size="8.5" font-family="serif" fill="#1B1B1A">
+            <text x="20" y="102">O</text>
+            <text x="140" y="69" font-weight="700">A</text>
+            <text x="76" y="21" font-weight="700">B</text>
+            <text x="68" y="75" font-weight="700">C</text>
+            <text x="14" y="29" font-style="italic">yB</text>
+            <text x="14" y="69" font-style="italic">yA</text>
+            <text x="73" y="103" font-style="italic">xB</text>
+            <text x="131" y="103" font-style="italic">xA</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="chapter-ribbon">
+      <span class="chapter-ribbon-text">12 - الأشعة في معلم</span>
+      <span class="chapter-ribbon-num">141</span>
+    </div>
+  </section>
+  <aside class="pdf-scan-panel">
+    <span class="pdf-scan-badge">PDF p. 143 · Book p. 141</span>
+    <img src="assets/scans/p141.jpg" alt="الصفحة 141 الأصلية">
+  </aside>
+</div>
+
+<!-- ==================== ص 142 — معارف (1 إلى 3) ==================== -->
+<div class="page-spread" id="page-p142" data-page-label="ص 142 — معارف (1–3)">
+  <section class="textbook-page" aria-label="الصفحة 142 — معارف">
+    <div class="section-tab tab-right tab-know">معارف</div>
+
+    <div class="know-topic" style="margin-top: 2.5mm;">
+      <div class="know-head">
+        <span class="know-num">1</span>
+        <span class="know-title">مركبتا شعاع</span>
+        <span class="know-rule"></span>
+      </div>
+      <div class="know-grid" style="grid-template-columns: 1.15fr 0.85fr; align-items:center;">
+        <div class="know-box">
+          <div class="know-box-label">تعريف</div>
+          <p style="margin:0;">في المستوي المزوّد بمعلم <span class="math-inline">$(O\,;\,I,\,J)$</span>، إذا كانت <span class="math-inline">$M$</span> نقطة إحداثيتاها <span class="math-inline">$(x\,;\,y)$</span>، فإن مركبتي الشعاع <span class="math-inline">$\overrightarrow{OM}$</span> هما <span class="math-inline">$x$</span> و <span class="math-inline">$y$</span>، ونكتب: <span class="math-inline">$\overrightarrow{OM}\dbinom{x}{y}$</span>.<br>
+          <strong>مثال:</strong> للنقطة <span class="math-inline">$B(-3\,;\,4)$</span> يكون الشعاع <span class="math-inline">$\overrightarrow{OB}\dbinom{-3}{4}$</span>.</p>
+        </div>
+        <!-- Crisp SVG for Know 1 -->
+        <svg viewBox="0 0 164 102" width="100%" aria-label="تمثيل الشعاعين OM و OB في معلم">
+          <defs>
+            <marker id="arr-p142-k1-ax" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="4.5" markerHeight="4.5" orient="auto">
+              <path d="M 0 1 L 8 4 L 0 7 z" fill="#1B1B1A"/>
+            </marker>
+            <marker id="arr-p142-k1-v" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+              <path d="M 0 1 L 8 4 L 0 7 z" fill="#C8543C"/>
+            </marker>
+          </defs>
+          <!-- Origin at (86, 80), 1 unit = 16px -->
+          <line x1="14" y1="80" x2="156" y2="80" stroke="#1B1B1A" stroke-width="1.1" marker-end="url(#arr-p142-k1-ax)"/>
+          <line x1="86" y1="96" x2="86" y2="8" stroke="#1B1B1A" stroke-width="1.1" marker-end="url(#arr-p142-k1-ax)"/>
+          <!-- B(-3,4)=(38,16), M(3,2.5)=(134,40) -->
+          <g stroke="#888" stroke-width="0.8" stroke-dasharray="3 2">
+            <line x1="38" y1="16" x2="86" y2="16"/><line x1="38" y1="16" x2="38" y2="80"/>
+            <line x1="134" y1="40" x2="86" y2="40"/><line x1="134" y1="40" x2="134" y2="80"/>
+          </g>
+          <line x1="86" y1="80" x2="40" y2="18" stroke="#C8543C" stroke-width="1.6" marker-end="url(#arr-p142-k1-v)"/>
+          <line x1="86" y1="80" x2="132" y2="42" stroke="#1D5B8C" stroke-width="1.6" marker-end="url(#arr-p142-k1-v)"/>
+          <g font-size="8.5" font-family="serif" fill="#1B1B1A">
+            <text x="77" y="90">O</text>
+            <text x="100" y="90">1</text><text x="76" y="67">1</text>
+            <text x="32" y="91">-3</text><text x="90" y="19">4</text>
+            <text x="27" y="15" font-weight="700" fill="#C8543C">B</text>
+            <text x="137" y="39" font-weight="700" fill="#1D5B8C">M</text>
+            <text x="131" y="91" font-style="italic">x</text><text x="76" y="43" font-style="italic">y</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="know-topic">
+      <div class="know-head">
+        <span class="know-num">2</span>
+        <span class="know-title">أنواع المعالم</span>
+        <span class="know-rule"></span>
+      </div>
+      <p style="margin:0 0 1.5mm;">للنقطة <span class="math-inline">$A(3\,;\,2)$</span> يكون <span class="math-inline">$\overrightarrow{OA}\dbinom{3}{2}$</span> في جميع أنواع المعالم الأربعة الآتية:</p>
+      <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:2mm; text-align:center; font-size:7.6pt;">
+        <!-- 1: Orthonormal -->
+        <div style="border:1px solid #D9CFC2; border-radius:2mm; padding:1.5mm;">
+          <strong>معلم متعامد متجانس</strong>
+          <svg viewBox="0 0 88 68" width="100%" aria-label="معلم متعامد متجانس">
+            <line x1="8" y1="54" x2="82" y2="54" stroke="#1B1B1A" stroke-width="1"/>
+            <line x1="22" y1="64" x2="22" y2="8" stroke="#1B1B1A" stroke-width="1"/>
+            <line x1="22" y1="22" x2="70" y2="22" stroke="#999" stroke-dasharray="2 2"/>
+            <line x1="70" y1="22" x2="70" y2="54" stroke="#999" stroke-dasharray="2 2"/>
+            <circle cx="70" cy="22" r="2" fill="#C8543C"/>
+            <text x="73" y="21" font-size="8" font-family="serif">A</text>
+            <text x="13" y="62" font-size="7.5" font-family="serif">O</text>
+          </svg>
+          <div><span class="math-inline">$OI = OJ$</span><br><span class="math-inline">$(OI) \perp (OJ)$</span></div>
+        </div>
+        <!-- 2: Orthogonal -->
+        <div style="border:1px solid #D9CFC2; border-radius:2mm; padding:1.5mm;">
+          <strong>معلم متعامد</strong>
+          <svg viewBox="0 0 88 68" width="100%" aria-label="معلم متعامد">
+            <line x1="8" y1="54" x2="82" y2="54" stroke="#1B1B1A" stroke-width="1"/>
+            <line x1="22" y1="64" x2="22" y2="8" stroke="#1B1B1A" stroke-width="1"/>
+            <line x1="22" y1="30" x2="74" y2="30" stroke="#999" stroke-dasharray="2 2"/>
+            <line x1="74" y1="30" x2="74" y2="54" stroke="#999" stroke-dasharray="2 2"/>
+            <circle cx="74" cy="30" r="2" fill="#C8543C"/>
+            <text x="77" y="29" font-size="8" font-family="serif">A</text>
+            <text x="13" y="62" font-size="7.5" font-family="serif">O</text>
+          </svg>
+          <div><span class="math-inline">$OI \neq OJ$</span><br><span class="math-inline">$(OI) \perp (OJ)$</span></div>
+        </div>
+        <!-- 3: Normed oblique -->
+        <div style="border:1px solid #D9CFC2; border-radius:2mm; padding:1.5mm;">
+          <strong>معلم متجانس</strong>
+          <svg viewBox="0 0 88 68" width="100%" aria-label="معلم متجانس غير متعامد">
+            <line x1="8" y1="54" x2="82" y2="54" stroke="#1B1B1A" stroke-width="1"/>
+            <line x1="16" y1="64" x2="36" y2="8" stroke="#1B1B1A" stroke-width="1"/>
+            <line x1="28" y1="26" x2="74" y2="26" stroke="#999" stroke-dasharray="2 2"/>
+            <line x1="74" y1="26" x2="64" y2="54" stroke="#999" stroke-dasharray="2 2"/>
+            <circle cx="74" cy="26" r="2" fill="#C8543C"/>
+            <text x="77" y="25" font-size="8" font-family="serif">A</text>
+            <text x="11" y="62" font-size="7.5" font-family="serif">O</text>
+          </svg>
+          <div><span class="math-inline">$OI = OJ$</span><br>غير متعامدين</div>
+        </div>
+        <!-- 4: General oblique -->
+        <div style="border:1px solid #D9CFC2; border-radius:2mm; padding:1.5mm;">
+          <strong>معلم كيفي</strong>
+          <svg viewBox="0 0 88 68" width="100%" aria-label="معلم كيفي">
+            <line x1="8" y1="54" x2="82" y2="54" stroke="#1B1B1A" stroke-width="1"/>
+            <line x1="14" y1="64" x2="40" y2="10" stroke="#1B1B1A" stroke-width="1"/>
+            <line x1="29" y1="32" x2="72" y2="32" stroke="#999" stroke-dasharray="2 2"/>
+            <line x1="72" y1="32" x2="61" y2="54" stroke="#999" stroke-dasharray="2 2"/>
+            <circle cx="72" cy="32" r="2" fill="#C8543C"/>
+            <text x="75" y="31" font-size="8" font-family="serif">A</text>
+            <text x="10" y="62" font-size="7.5" font-family="serif">O</text>
+          </svg>
+          <div><span class="math-inline">$OI \neq OJ$</span><br>غير متعامدين</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="know-topic">
+      <div class="know-head">
+        <span class="know-num">3</span>
+        <span class="know-title">مركبتا شعاع عُلمت إحداثيتا مبدئه ونهايته</span>
+        <span class="know-rule"></span>
+      </div>
+      <div class="know-grid" style="grid-template-columns: 1.15fr 0.85fr; align-items:center;">
+        <div>
+          <p style="margin:0 0 1.5mm;"><strong>أ) القراءة البيانية:</strong> لقراءة مركبتي <span class="math-inline">$\overrightarrow{AB}$</span> نتتبّع الانتقال الموازي لمحور الفواصل ثم الموازي لمحور التراتيب:<br>
+          • من <span class="math-inline">$A$</span> إلى <span class="math-inline">$B$</span>: <span class="math-inline">$+6$</span> يمينا ثم <span class="math-inline">$+3$</span> أعلى، إذن <span class="math-inline">$\overrightarrow{AB}\dbinom{6}{3}$</span>.<br>
+          • من <span class="math-inline">$C$</span> إلى <span class="math-inline">$D$</span>: <span class="math-inline">$-4$</span> يسارا ثم <span class="math-inline">$+1$</span> أعلى، إذن <span class="math-inline">$\overrightarrow{CD}\dbinom{-4}{1}$</span>.</p>
+        </div>
+        <!-- Crisp SVG for Know 3a -->
+        <svg viewBox="0 0 170 108" width="100%" aria-label="القراءة البيانية لمركبتي الشعاعين AB و CD">
+          <defs>
+            <marker id="arr-p142-k3-ax" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="4.5" markerHeight="4.5" orient="auto">
+              <path d="M 0 1 L 8 4 L 0 7 z" fill="#1B1B1A"/>
+            </marker>
+            <marker id="arr-p142-k3-v" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+              <path d="M 0 1 L 8 4 L 0 7 z" fill="#C8543C"/>
+            </marker>
+          </defs>
+          <!-- Origin (84, 70), 1 unit = 14px -->
+          <line x1="10" y1="70" x2="160" y2="70" stroke="#1B1B1A" stroke-width="1.1" marker-end="url(#arr-p142-k3-ax)"/>
+          <line x1="84" y1="104" x2="84" y2="8" stroke="#1B1B1A" stroke-width="1.1" marker-end="url(#arr-p142-k3-ax)"/>
+          <!-- A(-3,1)=(42,56) to B(3,4)=(126,14) -->
+          <line x1="42" y1="56" x2="126" y2="56" stroke="#C8543C" stroke-width="1" stroke-dasharray="3 2"/>
+          <line x1="126" y1="56" x2="126" y2="14" stroke="#C8543C" stroke-width="1" stroke-dasharray="3 2"/>
+          <line x1="42" y1="56" x2="124" y2="15" stroke="#1D5B8C" stroke-width="1.6" marker-end="url(#arr-p142-k3-v)"/>
+          <!-- C(1,-2)=(98,98) to D(-3,-1)=(42,84) -->
+          <line x1="98" y1="98" x2="42" y2="98" stroke="#C8543C" stroke-width="1" stroke-dasharray="3 2"/>
+          <line x1="42" y1="98" x2="42" y2="84" stroke="#C8543C" stroke-width="1" stroke-dasharray="3 2"/>
+          <line x1="98" y1="98" x2="44" y2="85" stroke="#1D5B8C" stroke-width="1.6" marker-end="url(#arr-p142-k3-v)"/>
+          <g font-size="8" font-family="serif" fill="#1B1B1A">
+            <text x="76" y="79">O</text>
+            <text x="33" y="56" font-weight="700">A</text><text x="130" y="16" font-weight="700">B</text>
+            <text x="102" y="102" font-weight="700">C</text><text x="31" y="85" font-weight="700">D</text>
+            <text x="90" y="52" fill="#C8543C" font-weight="700">+6</text><text x="130" y="38" fill="#C8543C" font-weight="700">+3</text>
+            <text x="64" y="106" fill="#C8543C" font-weight="700">-4</text><text x="27" y="96" fill="#C8543C" font-weight="700">+1</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="know-grid" style="margin-top:2mm;">
+        <div class="know-box">
+          <div class="know-box-label">ب) خاصية الحساب</div>
+          <p style="margin:0;">إذا كانت <span class="math-inline">$A(x_A\,;\,y_A)$</span> و <span class="math-inline">$B(x_B\,;\,y_B)$</span> نقطتين في معلم، فإن مركبتي الشعاع <span class="math-inline">$\overrightarrow{AB}$</span> هما:<br>
+          <span class="math-block" style="margin:1mm 0 0;">$\overrightarrow{AB}\dbinom{x_B - x_A}{y_B - y_A}$</span></p>
+        </div>
+        <div class="example-col">
+          <div class="example-label">مثال</div>
+          <p style="margin:0;">نعتبر <span class="math-inline">$A(-2{,}5\,;\,4)$</span> و <span class="math-inline">$B(1\,;\,-1)$</span>.<br>
+          لدينا <span class="math-inline">$x_B - x_A = 1 - (-2{,}5) = 3{,}5$</span><br>
+          و <span class="math-inline">$y_B - y_A = -1 - 4 = -5$</span>.<br>
+          إذن: <span class="math-inline">$\overrightarrow{AB}\dbinom{3{,}5}{-5}$</span>.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-num-tab pos-left">142</div>
+  </section>
+  <aside class="pdf-scan-panel">
+    <span class="pdf-scan-badge">PDF p. 144 · Book p. 142</span>
+    <img src="assets/scans/p142.jpg" alt="الصفحة 142 الأصلية">
+  </aside>
+</div>
+
+<!-- ==================== ص 143 — طرائق (1) ==================== -->
+<div class="page-spread" id="page-p143" data-page-label="ص 143 — طرائق (1)">
+  <section class="textbook-page page-odd" aria-label="الصفحة 143 — طرائق">
+    <div class="section-tab tab-left tab-meth">طرائق</div>
+
+    <div class="method-topic" style="margin-top: 3mm;">
+      <div class="method-head">
+        <span class="method-title">• تمثيل شعاع عُلمت مركبتاه</span>
+        <span class="method-line"></span>
+      </div>
+      <div class="activity-split" style="grid-template-columns: 1.25fr 0.75fr; align-items:center;">
+        <div>
+          <p><span class="method-tag">تمرين:</span> في معلم متعامد ومتجانس مبدؤه <span class="math-inline">$O$</span>:<br>
+          1) أنشئ ممثّلا <span class="math-inline">$\overrightarrow{AB}$</span> للشعاع <span class="math-inline">$\vec{u}\dbinom{3}{-4}$</span>.<br>
+          2) أنشئ ممثّلا آخر <span class="math-inline">$\overrightarrow{EF}$</span> لنفس الشعاع <span class="math-inline">$\vec{u}$</span>.</p>
+          <p><span class="method-tag">حلّ:</span><br>
+          1) نختار مبدأ اختياريا مثل <span class="math-inline">$A(-2\,;\,1)$</span>. نزيح <span class="math-inline">$A$</span> أفقيا بـ <span class="math-inline">$3$</span> وحدات يمينا إلى <span class="math-inline">$A_1(1\,;\,1)$</span>، ثم عموديا بـ <span class="math-inline">$4$</span> وحدات أسفل فنصل إلى <span class="math-inline">$B(1\,;\,-3)$</span>. الشعاع <span class="math-inline">$\overrightarrow{AB}$</span> يمثّل <span class="math-inline">$\vec{u}$</span>.<br>
+          2) نختار <span class="math-inline">$E(0\,;\,4)$</span> وبنفس الانتقال نحصل على <span class="math-inline">$F(3\,;\,0)$</span>، فيكون <span class="math-inline">$\overrightarrow{EF} = \overrightarrow{AB} = \vec{u}$</span>.</p>
+        </div>
+        <!-- Crisp SVG for Method 1 -->
+        <svg viewBox="0 0 156 142" width="100%" aria-label="تمثيل الشعاع u(3,-4) بممثلين AB و EF">
+          <defs>
+            <marker id="arr-p143-m1-ax" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="4.5" markerHeight="4.5" orient="auto">
+              <path d="M 0 1 L 8 4 L 0 7 z" fill="#1B1B1A"/>
+            </marker>
+            <marker id="arr-p143-m1-v" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+              <path d="M 0 1 L 8 4 L 0 7 z" fill="#2E7D5B"/>
+            </marker>
+          </defs>
+          <!-- Origin (62, 82), 1 unit = 16px -->
+          <g stroke="#DCE8E2" stroke-width="0.6">
+            <line x1="14" y1="10" x2="14" y2="136"/><line x1="30" y1="10" x2="30" y2="136"/>
+            <line x1="46" y1="10" x2="46" y2="136"/><line x1="62" y1="10" x2="62" y2="136"/>
+            <line x1="78" y1="10" x2="78" y2="136"/><line x1="94" y1="10" x2="94" y2="136"/>
+            <line x1="110" y1="10" x2="110" y2="136"/><line x1="126" y1="10" x2="126" y2="136"/>
+            <line x1="142" y1="10" x2="142" y2="136"/>
+            <line x1="10" y1="18" x2="146" y2="18"/><line x1="10" y1="34" x2="146" y2="34"/>
+            <line x1="10" y1="50" x2="146" y2="50"/><line x1="10" y1="66" x2="146" y2="66"/>
+            <line x1="10" y1="82" x2="146" y2="82"/><line x1="10" y1="98" x2="146" y2="98"/>
+            <line x1="10" y1="114" x2="146" y2="114"/><line x1="10" y1="130" x2="146" y2="130"/>
+          </g>
+          <line x1="12" y1="82" x2="148" y2="82" stroke="#1B1B1A" stroke-width="1.1" marker-end="url(#arr-p143-m1-ax)"/>
+          <line x1="62" y1="136" x2="62" y2="8" stroke="#1B1B1A" stroke-width="1.1" marker-end="url(#arr-p143-m1-ax)"/>
+          <!-- A(-2,1)=(30,66), A1(1,1)=(78,66), B(1,-3)=(78,130) -->
+          <polyline points="30,66 78,66 78,130" fill="none" stroke="#C8543C" stroke-width="1" stroke-dasharray="3 2"/>
+          <line x1="30" y1="66" x2="77" y2="128" stroke="#2E7D5B" stroke-width="1.7" marker-end="url(#arr-p143-m1-v)"/>
+          <!-- E(0,4)=(62,18), F(3,0)=(110,82) -->
+          <line x1="62" y1="18" x2="109" y2="80" stroke="#2E7D5B" stroke-width="1.7" marker-end="url(#arr-p143-m1-v)"/>
+          <g font-size="8.5" font-family="serif" fill="#1B1B1A">
+            <text x="53" y="92">O</text>
+            <text x="20" y="64" font-weight="700">A</text><text x="81" y="64">A₁</text>
+            <text x="82" y="133" font-weight="700">B</text>
+            <text x="52" y="20" font-weight="700">E</text><text x="113" y="79" font-weight="700">F</text>
+          </g>
+        </svg>
+      </div>
+      <div class="method-rule-box">
+        <div class="method-rule-label">طريقة</div>
+        <div class="method-rule-body">
+          لتمثيل شعاع مركبتاه <span class="math-inline">$\dbinom{a}{b}$</span>، نختار نقطة مبدأ ثم ننتقل أفقيا بمقدار <span class="math-inline">$a$</span> (يمينا إذا كان <span class="math-inline">$a>0$</span> ويسارا إذا كان <span class="math-inline">$a<0$</span>)، ثم عموديا بمقدار <span class="math-inline">$b$</span> (أعلى إذا كان <span class="math-inline">$b>0$</span> وأسفل إذا كان <span class="math-inline">$b<0$</span>) للحصول على النهاية.
+        </div>
+      </div>
+    </div>
+
+    <div class="method-topic" style="margin-top:2.5mm;">
+      <div class="method-head">
+        <span class="method-title">• حساب مركبتي شعاع والتحقّق من تساوي شعاعين</span>
+        <span class="method-line"></span>
+      </div>
+      <div class="activity-split" style="grid-template-columns: 1.25fr 0.75fr; align-items:center;">
+        <div>
+          <p><span class="method-tag">تمرين:</span> في معلم متعامد ومتجانس، نعتبر <span class="math-inline">$A(1\,;\,0)$</span>، <span class="math-inline">$B(0\,;\,3)$</span>، <span class="math-inline">$C(-3\,;\,0)$</span> و <span class="math-inline">$D(-2\,;\,-3)$</span>.<br>
+          1) علّم النقط <span class="math-inline">$A, B, C, D$</span>.<br>
+          2) احسب مركبتي <span class="math-inline">$\overrightarrow{AB}$</span> و <span class="math-inline">$\overrightarrow{DC}$</span>. ماذا تستنتج؟</p>
+          <p><span class="method-tag">حلّ:</span><br>
+          • <span class="math-inline">$x_B - x_A = 0 - 1 = -1$</span> و <span class="math-inline">$y_B - y_A = 3 - 0 = 3$</span>، إذن <span class="math-inline">$\overrightarrow{AB}\dbinom{-1}{3}$</span>.<br>
+          • <span class="math-inline">$x_C - x_D = -3 - (-2) = -1$</span> و <span class="math-inline">$y_C - y_D = 0 - (-3) = 3$</span>، إذن <span class="math-inline">$\overrightarrow{DC}\dbinom{-1}{3}$</span>.<br>
+          للشعاعين نفس المركبتين، إذن <span class="math-inline">$\overrightarrow{AB} = \overrightarrow{DC}$</span> (الرباعي <span class="math-inline">$ABCD$</span> متوازي أضلاع).</p>
+        </div>
+        <!-- Crisp SVG for Method 2 -->
+        <svg viewBox="0 0 156 126" width="100%" aria-label="تمثيل الشعاعين المتساويين AB و DC">
+          <defs>
+            <marker id="arr-p143-m2-ax" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="4.5" markerHeight="4.5" orient="auto">
+              <path d="M 0 1 L 8 4 L 0 7 z" fill="#1B1B1A"/>
+            </marker>
+            <marker id="arr-p143-m2-v" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+              <path d="M 0 1 L 8 4 L 0 7 z" fill="#C8543C"/>
+            </marker>
+          </defs>
+          <!-- Origin (94, 64), 1 unit = 16px -->
+          <line x1="16" y1="64" x2="144" y2="64" stroke="#1B1B1A" stroke-width="1.1" marker-end="url(#arr-p143-m2-ax)"/>
+          <line x1="94" y1="120" x2="94" y2="8" stroke="#1B1B1A" stroke-width="1.1" marker-end="url(#arr-p143-m2-ax)"/>
+          <!-- A(1,0)=(110,64), B(0,3)=(94,16), C(-3,0)=(46,64), D(-2,-3)=(62,112) -->
+          <line x1="110" y1="64" x2="95" y2="18" stroke="#C8543C" stroke-width="1.7" marker-end="url(#arr-p143-m2-v)"/>
+          <line x1="62" y1="112" x2="47" y2="66" stroke="#C8543C" stroke-width="1.7" marker-end="url(#arr-p143-m2-v)"/>
+          <line x1="94" y1="16" x2="46" y2="64" stroke="#1D5B8C" stroke-width="0.9" stroke-dasharray="3 2"/>
+          <line x1="110" y1="64" x2="62" y2="112" stroke="#1D5B8C" stroke-width="0.9" stroke-dasharray="3 2"/>
+          <g font-size="8.5" font-family="serif" fill="#1B1B1A">
+            <text x="85" y="74">O</text>
+            <text x="112" y="75" font-weight="700">A</text><text x="98" y="18" font-weight="700">B</text>
+            <text x="36" y="61" font-weight="700">C</text><text x="65" y="118" font-weight="700">D</text>
+          </g>
+        </svg>
+      </div>
+      <div class="method-rule-box">
+        <div class="method-rule-label">طريقة</div>
+        <div class="method-rule-body">
+          للتحقّق من تساوي شعاعين في معلم، نحسب مركبتي كل منهما ونتحقّق من تساوي المركبة الأولى مع الأولى والثانية مع الثانية.
+        </div>
+      </div>
+
+      <div class="my-turn-bar">دوري الآن</div>
+      <div class="my-turn-body" style="display:grid; grid-template-columns:1fr 1fr; gap:4mm;">
+        <div>
+          <p><span class="sub-q-label">1)</span> في معلم متعامد ومتجانس مبدؤه <span class="math-inline">$O$</span>، أنشئ ممثّلا لكل من الشعاعين <span class="math-inline">$\vec{u}\dbinom{2}{4}$</span> و <span class="math-inline">$\vec{v}\dbinom{-2}{3}$</span>.</p>
+        </div>
+        <div>
+          <p><span class="sub-q-label">2)</span> نعتبر النقط <span class="math-inline">$A(2\,;\,3)$</span>، <span class="math-inline">$B(-4\,;\,5)$</span>، <span class="math-inline">$C(1\,;\,0)$</span> و <span class="math-inline">$D(-1\,;\,1)$</span>. احسب مركبتي كل من الأشعة <span class="math-inline">$\overrightarrow{AB}$</span>، <span class="math-inline">$\overrightarrow{BC}$</span> و <span class="math-inline">$\overrightarrow{DA}$</span>.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="chapter-ribbon">
+      <span class="chapter-ribbon-text">12 - الأشعة في معلم</span>
+      <span class="chapter-ribbon-num">143</span>
+    </div>
+  </section>
+  <aside class="pdf-scan-panel">
+    <span class="pdf-scan-badge">PDF p. 145 · Book p. 143</span>
+    <img src="assets/scans/p143.jpg" alt="الصفحة 143 الأصلية">
+  </aside>
+</div>
+
+<!-- ==================== ص 144 — معارف (تتمّة) ==================== -->
+<div class="page-spread" id="page-p144" data-page-label="ص 144 — معارف (تتمّة)">
+  <section class="textbook-page" aria-label="الصفحة 144 — معارف (تتمّة)">
+    <div class="section-tab tab-right tab-know">معارف</div>
+
+    <div class="know-topic" style="margin-top: 3mm;">
+      <div class="know-grid">
+        <div class="know-box">
+          <div class="know-box-label">نتيجة</div>
+          <p style="margin:0;">في مستوٍ منسوب إلى معلم مبدؤه <span class="math-inline">$O$</span>، إذا كانت <span class="math-inline">$M(x\,;\,y)$</span> فإن مركبتي <span class="math-inline">$\overrightarrow{OM}$</span> هما <span class="math-inline">$x$</span> و <span class="math-inline">$y$</span> ونكتب <span class="math-inline">$\overrightarrow{OM}\dbinom{x}{y}$</span>.<br>
+          <strong>ملاحظة:</strong> لتمثيل <span class="math-inline">$\overrightarrow{OM}$</span> انطلاقا من المبدأ، يكفي تعليم النقطة <span class="math-inline">$M$</span>.</p>
+        </div>
+        <div class="example-col">
+          <div class="example-label">مثال</div>
+          <p style="margin:0;">إحداثيتا النقطة <span class="math-inline">$A$</span> هما <span class="math-inline">$(-3\,;\,2{,}5)$</span>، إذن مركبتا الشعاع <span class="math-inline">$\overrightarrow{OA}$</span> هما <span class="math-inline">$-3$</span> و <span class="math-inline">$2{,}5$</span> ونكتب <span class="math-inline">$\overrightarrow{OA}\dbinom{-3}{2{,}5}$</span>.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="know-topic">
+      <div class="know-head">
+        <span class="know-num">جـ</span>
+        <span class="know-title">الشعاعان المتساويان</span>
+        <span class="know-rule"></span>
+      </div>
+      <div class="know-grid">
+        <div class="know-box">
+          <div class="know-box-label">خاصية</div>
+          <p style="margin:0;"><span class="math-inline">$\overrightarrow{AB}\dbinom{x}{y}$</span> و <span class="math-inline">$\overrightarrow{CD}\dbinom{x'}{y'}$</span> شعاعان في معلم.<br>
+          يكون الشعاعان <span class="math-inline">$\overrightarrow{AB}$</span> و <span class="math-inline">$\overrightarrow{CD}$</span> متساويين إذا وفقط إذا كان لهما نفس المركبتين:<br>
+          <span class="math-block" style="margin:1.5mm 0 0;">$\overrightarrow{AB} = \overrightarrow{CD} \iff x = x' \text{ و } y = y'$</span></p>
+        </div>
+        <div class="example-col">
+          <div class="example-label">مثال</div>
+          <p style="margin:0;">لتكن <span class="math-inline">$A(-4\,;\,-1)$</span>، <span class="math-inline">$B(3\,;\,-1)$</span>، <span class="math-inline">$C(-3\,;\,2)$</span> و <span class="math-inline">$D(4\,;\,2)$</span>.<br>
+          • <span class="math-inline">$\overrightarrow{AB}\dbinom{3 - (-4)}{-1 - (-1)} = \overrightarrow{AB}\dbinom{7}{0}$</span>.<br>
+          • <span class="math-inline">$\overrightarrow{CD}\dbinom{4 - (-3)}{2 - 2} = \overrightarrow{CD}\dbinom{7}{0}$</span>.<br>
+          للشعاعين نفس المركبتين، إذن <span class="math-inline">$\overrightarrow{AB} = \overrightarrow{CD}$</span>.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="know-topic">
+      <div class="know-head">
+        <span class="know-num">د</span>
+        <span class="know-title">إحداثيتا منتصف قطعة مستقيم</span>
+        <span class="know-rule"></span>
+      </div>
+      <div class="know-grid">
+        <div class="know-box">
+          <div class="know-box-label">خاصية</div>
+          <p style="margin:0;">في معلم للمستوي، إذا كانت <span class="math-inline">$A(x_A\,;\,y_A)$</span> و <span class="math-inline">$B(x_B\,;\,y_B)$</span> وكانت <span class="math-inline">$I(x_I\,;\,y_I)$</span> منتصف القطعة <span class="math-inline">$[AB]$</span>، فإن:<br>
+          <span class="math-block" style="margin:1.5mm 0 0;">$x_I = \dfrac{x_A + x_B}{2} \quad \text{و} \quad y_I = \dfrac{y_A + y_B}{2}$</span></p>
+        </div>
+        <div class="example-col">
+          <div class="example-label">مثال</div>
+          <p style="margin:0;">لتكن <span class="math-inline">$A(3\,;\,-4)$</span> و <span class="math-inline">$B(-4\,;\,3)$</span>، و <span class="math-inline">$I$</span> منتصف <span class="math-inline">$[AB]$</span>.<br>
+          <span class="math-inline">$x_I = \dfrac{3 + (-4)}{2} = -\dfrac{1}{2}$</span><br>
+          <span class="math-inline">$y_I = \dfrac{-4 + 3}{2} = -\dfrac{1}{2}$</span>.<br>
+          إذن <span class="math-inline">$I\left(-\dfrac{1}{2}\,;\,-\dfrac{1}{2}\right)$</span>.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="know-topic">
+      <div class="know-head">
+        <span class="know-num">هـ</span>
+        <span class="know-title">المسافة بين نقطتين</span>
+        <span class="know-rule"></span>
+      </div>
+      <div class="know-grid">
+        <div class="know-box">
+          <div class="know-box-label">خاصية</div>
+          <p style="margin:0;">في مستوٍ مزوّد بمعلم <strong>متعامد ومتجانس</strong> مبدؤه <span class="math-inline">$O$</span>، إذا كانت <span class="math-inline">$A(x_A\,;\,y_A)$</span> و <span class="math-inline">$B(x_B\,;\,y_B)$</span> فإن المسافة بين <span class="math-inline">$A$</span> و <span class="math-inline">$B$</span> هي:<br>
+          <span class="math-block" style="margin:1.5mm 0 0;">$AB = \sqrt{(x_B - x_A)^2 + (y_B - y_A)^2}$</span></p>
+        </div>
+        <div class="example-col">
+          <div class="example-label">مثال</div>
+          <p style="margin:0;">لتكن <span class="math-inline">$A(2\,;\,5)$</span> و <span class="math-inline">$B(-1\,;\,1)$</span> (الوحدة <span class="math-inline">$1\,\text{cm}$</span>).<br>
+          <span class="math-inline">$x_B - x_A = -1 - 2 = -3$</span> و <span class="math-inline">$y_B - y_A = 1 - 5 = -4$</span>.<br>
+          <span class="math-inline">$AB = \sqrt{(-3)^2 + (-4)^2} = \sqrt{9 + 16} = \sqrt{25} = 5\,\text{cm}$</span>.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-num-tab pos-left">144</div>
+  </section>
+  <aside class="pdf-scan-panel">
+    <span class="pdf-scan-badge">PDF p. 146 · Book p. 144</span>
+    <img src="assets/scans/p144.jpg" alt="الصفحة 144 الأصلية">
+  </aside>
+</div>

@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { ArrowLeft, Check, Contrast, Copy } from 'lucide-react';
+import { ArrowLeft, BookOpen, Check, Contrast, Copy } from 'lucide-react';
 import { QEDMonogramV2 } from './QEDBrandMark';
 import { MathExpr } from './MathText';
 import { keypadLevelForTrack, MathAnswerInput } from './MathAnswerInput';
@@ -8,6 +8,7 @@ import { STUDENT_DIAG_TOKEN_KEY } from './StudentDiagnosticPortal';
 interface LandingPortalViewProps {
   onStartStudentDiagnostic: (trackId?: string) => void;
   onEnterStudio: (educatorToken: string) => void;
+  onOpenTextbook4AM?: (pageId?: string) => void;
   darkMode: boolean;
   onToggleDark: () => void;
 }
@@ -307,6 +308,7 @@ const CSS = `
 export const LandingPortalView: React.FC<LandingPortalViewProps> = ({
   onStartStudentDiagnostic,
   onEnterStudio,
+  onOpenTextbook4AM,
   darkMode,
   onToggleDark,
 }) => {
@@ -474,6 +476,17 @@ export const LandingPortalView: React.FC<LandingPortalViewProps> = ({
             <a href="#how">كيف يعمل</a>
             <a href="#try">جرّب الكتابة</a>
             <a href="#faq">أسئلة سريعة</a>
+            {onOpenTextbook4AM && (
+              <a
+                href="#textbook-4am"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onOpenTextbook4AM();
+                }}
+              >
+                كتاب 4AM الرقمي
+              </a>
+            )}
           </nav>
 
           <button
@@ -538,6 +551,17 @@ export const LandingPortalView: React.FC<LandingPortalViewProps> = ({
                       <span>ابدأ اختبار {activeTrackObj.shortLabelAr}</span>
                       <ArrowLeft size={17} />
                     </button>
+
+                    {selectedTrack === '4AM' && onOpenTextbook4AM && (
+                      <button
+                        type="button"
+                        className="ql-btn ghost"
+                        onClick={() => onOpenTextbook4AM()}
+                      >
+                        <BookOpen size={16} />
+                        <span>كتاب 4AM الرقمي (170 صفحة)</span>
+                      </button>
+                    )}
 
                     {hasSavedStudentSession && (
                       <button

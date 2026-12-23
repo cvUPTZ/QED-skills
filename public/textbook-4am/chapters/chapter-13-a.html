@@ -1,0 +1,778 @@
+<!-- =========================================================================
+     الباب 13: الدوران - الزوايا - المضلعات المنتظمة — الصفحات 151 إلى 156 (طبعة QED التربوية المطابقة للمنهاج)
+     ========================================================================= -->
+
+<!-- ==================== ص 151 — تقديم الباب 13 ==================== -->
+<div class="page-spread" id="page-p151" data-page-label="ص 151 — تقديم الباب 13">
+  <section class="textbook-page opener-page" aria-label="الصفحة 151 — تقديم الباب الثالث عشر">
+    <header class="opener-header">
+      <div class="opener-num-box" style="background:#D96B52;">13</div>
+      <h2 class="opener-title-bar" style="color:#C8543C;">الدوران - الزوايا - المضلعات المنتظمة</h2>
+    </header>
+
+    <div class="opener-top-grid">
+      <div class="objectives-box">
+        <div class="objectives-head">سأتعلّم في هذا الباب</div>
+        <ul class="objectives-list">
+          <li>إنشاء صورة نقطة، قطعة مستقيم، مستقيم، نصف مستقيم ودائرة بدوران عُلم مركزه وزاويته واتجاهه.</li>
+          <li>معرفة خواص الدوران وتوظيفها في البراهين والإنشاءات الهندسية.</li>
+          <li>التعرّف على الزاوية المركزية والزاوية المحيطية في دائرة، وتوظيف العلاقة بينهما عندما تحصران نفس القوس.</li>
+          <li>إنشاء مضلعات منتظمة (مثلث متقايس الأضلاع، مربع، خماسي، سداسي منتظم) وحساب أقياس زواياها.</li>
+        </ul>
+      </div>
+
+      <article class="history-card">
+        <div>
+          <strong>المضلعات المنتظمة في الطبيعة:</strong> لا تقتصر الدقة الهندسية على كتب الرياضيات، بل تتجلّى بوضوح في العالم الطبيعي؛ فالمثلث المتقايس الأضلاع يظهر في بنية بعض الطحالب البحرية المجهرية، وتتشكل بلورات الملح على هيئة مكعبات أوجهها مربعات منتظمة، بينما نجد الخماسي المنتظم بوضوح في توزيع أذرع <strong>نجمة البحر</strong> ذات التناظر الدوراني بزاوية <span class="math-inline">$72^\circ$</span>.
+        </div>
+        <figure class="history-portrait" style="margin:0;">
+          <img src="assets/images/p151-starfish.png" alt="نجمة البحر ذات التناظر الدوراني الخماسي">
+          <figcaption class="history-caption">نجمة البحر (تناظر خماسي)</figcaption>
+        </figure>
+      </article>
+    </div>
+
+    <div class="challenge-box">
+      <div>
+        <div class="challenge-label">تحدّ</div>
+        <p style="margin:0;">
+          انطلاقاً من إنشاء خماسي منتظم على ورقة غير مرصوفة، اقترح خطة هندسية بالمدور والمنقلة لتصميم نجمة العلم الوطني الجزائري بحيث تكون المسافة بين كل رأسين متتاليين من رؤوس النجمة تساوي <span class="math-inline">$10\,\text{cm}$</span>.
+        </p>
+      </div>
+      <div style="text-align:center; background:#FFFFFF; border-radius:3mm; padding:2mm;">
+        <svg viewBox="0 0 150 94" width="144" aria-label="العلم الوطني الجزائري ونجمته الخماسية">
+          <rect x="6" y="6" width="69" height="82" fill="#006233"/>
+          <rect x="75" y="6" width="69" height="82" fill="#FFFFFF"/>
+          <rect x="6" y="6" width="138" height="82" fill="none" stroke="#1B1B1A" stroke-width="1"/>
+          <!-- Crescent -->
+          <path d="M 90,28 A 23,23 0 1,0 90,66 A 18.5,18.5 0 1,1 90,28 Z" fill="#D21034"/>
+          <!-- 5-pointed regular star -->
+          <polygon points="88,36 90.8,43.8 99,43.8 92.4,48.5 94.9,56.2 88,51.5 81.1,56.2 83.6,48.5 77,43.8 85.2,43.8" fill="#D21034"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="ready-box">
+      <div class="ready-head">
+        <span class="ready-title">أستعدّ</span>
+        <span class="ready-subtitle">أصحيح أم خاطئ؟ برّر إجابتك في كل حالة.</span>
+      </div>
+      <ol class="ready-list" style="grid-template-columns: 1fr 1fr; gap: 2mm 4mm;">
+        <li>
+          <span class="sub-q-label">1)</span> المثلث <span class="math-inline">$ABC$</span> المقابل متقايس الأضلاع.
+          <div style="text-align:center; margin-top:1mm;">
+            <svg viewBox="0 0 120 68" width="108" aria-label="مثلث ABC زاويتاه B و C تساويان 60 درجة">
+              <polygon points="60,58 22,12 98,12" fill="none" stroke="#1B1B1A" stroke-width="1.2"/>
+              <path d="M 33,12 A 11,11 0 0,1 29,21" fill="none" stroke="#C8543C" stroke-width="1"/>
+              <path d="M 87,12 A 11,11 0 0,0 91,21" fill="none" stroke="#C8543C" stroke-width="1"/>
+              <g font-size="8.5" font-family="serif" fill="#1B1B1A">
+                <text x="58" y="66">A</text><text x="100" y="14">B</text><text x="12" y="14">C</text>
+                <text x="34" y="25" font-size="7.5" fill="#C8543C">60°</text>
+                <text x="72" y="25" font-size="7.5" fill="#C8543C">60°</text>
+              </g>
+            </svg>
+          </div>
+        </li>
+        <li>
+          <span class="sub-q-label">2)</span> المثلث <span class="math-inline">$ABC$</span> المقابل متقايس الأضلاع حتماً.
+          <div style="text-align:center; margin-top:1mm;">
+            <svg viewBox="0 0 120 68" width="108" aria-label="مثلث ABC متساوي الساقين في A">
+              <polygon points="60,12 20,56 100,56" fill="none" stroke="#1B1B1A" stroke-width="1.2"/>
+              <line x1="37" y1="31" x2="43" y2="37" stroke="#C8543C" stroke-width="1.2"/>
+              <line x1="83" y1="31" x2="77" y2="37" stroke="#C8543C" stroke-width="1.2"/>
+              <g font-size="8.5" font-family="serif" fill="#1B1B1A">
+                <text x="57" y="9">A</text><text x="11" y="59">B</text><text x="103" y="59">C</text>
+              </g>
+            </svg>
+          </div>
+        </li>
+        <li>
+          <span class="sub-q-label">3)</span> في الشكل المقابل، قيس الزاوية <span class="math-inline">$\widehat{zOy}$</span> هو <span class="math-inline">$55^\circ$</span>.
+          <div style="text-align:center; margin-top:1mm;">
+            <svg viewBox="0 0 140 52" width="128" aria-label="زاويتان متكاملتان xOy و zOy">
+              <line x1="12" y1="42" x2="128" y2="42" stroke="#1B1B1A" stroke-width="1.2"/>
+              <line x1="68" y1="42" x2="112" y2="12" stroke="#1B1B1A" stroke-width="1.2"/>
+              <path d="M 48,42 A 20,20 0 0,1 85,30" fill="#FCE5EE" stroke="#C8543C" stroke-width="1"/>
+              <g font-size="8.5" font-family="serif" fill="#1B1B1A">
+                <text x="6" y="40">x</text><text x="65" y="51">O</text><text x="130" y="44">z</text><text x="114" y="13">y</text>
+                <text x="42" y="24" font-size="7.8" fill="#C8543C">145°</text>
+              </g>
+            </svg>
+          </div>
+        </li>
+        <li>
+          <span class="sub-q-label">4)</span> في الشكل: <span class="math-inline">$(\mathcal{E})$</span> محيطة بالمثلث <span class="math-inline">$ABD$</span>، ومحيطة بالمثلث <span class="math-inline">$BCD$</span>.
+          <div style="text-align:center; margin-top:1mm;">
+            <svg viewBox="0 0 110 66" width="96" aria-label="رباعي ABCD مرسوم داخل دائرة E">
+              <circle cx="55" cy="33" r="27" fill="none" stroke="#2D6A9F" stroke-width="1.1"/>
+              <polygon points="30,44 45,8 78,19 67,57" fill="none" stroke="#1B1B1A" stroke-width="1.2"/>
+              <line x1="45" y1="8" x2="67" y2="57" stroke="#1B1B1A" stroke-width="1" stroke-dasharray="3 2"/>
+              <g font-size="8" font-family="serif" fill="#1B1B1A">
+                <text x="20" y="48">A</text><text x="69" y="64">B</text>
+                <text x="80" y="18">C</text><text x="38" y="8">D</text>
+                <text x="86" y="42" fill="#2D6A9F">(E)</text>
+              </g>
+            </svg>
+          </div>
+        </li>
+        <li style="grid-column: span 2;">
+          <span class="sub-q-label">5)</span> في الدائرة <span class="math-inline">$(\mathcal{E})$</span> التي مركزها <span class="math-inline">$O$</span>: أ) <span class="math-inline">$(\mathcal{E})$</span> محيطة بالمثلث <span class="math-inline">$MNP$</span>. &nbsp; ب) <span class="math-inline">$(\mathcal{E})$</span> محيطة بالمثلث <span class="math-inline">$ONM$</span>.
+          <div style="text-align:center; margin-top:1mm;">
+            <svg viewBox="0 0 120 68" width="96" aria-label="دائرة E مركزها O وتشمل M و N و P">
+              <circle cx="60" cy="34" r="27" fill="none" stroke="#2D6A9F" stroke-width="1.1"/>
+              <polygon points="48,10 85,24 38,50" fill="none" stroke="#1B1B1A" stroke-width="1.2"/>
+              <line x1="48" y1="10" x2="60" y2="34" stroke="#C8543C" stroke-width="1"/>
+              <line x1="85" y1="24" x2="60" y2="34" stroke="#C8543C" stroke-width="1"/>
+              <circle cx="60" cy="34" r="1.8" fill="#1B1B1A"/>
+              <g font-size="8" font-family="serif" fill="#1B1B1A">
+                <text x="41" y="9">M</text><text x="88" y="24">N</text>
+                <text x="29" y="55">P</text><text x="62" y="43">O</text>
+                <text x="90" y="54" fill="#2D6A9F">(E)</text>
+              </g>
+            </svg>
+          </div>
+        </li>
+      </ol>
+    </div>
+
+        <div class="qed-layer-strip">
+      <span>طبقة QED البيداغوجية — المهارات المرتبطة بالباب 13:</span>
+      <div class="qed-layer-links">
+        <a class="qed-chip" href="/#diagnostic/4AM" data-qed-action="diagnostic" data-track="4AM" data-skill-id="4AM-013" data-unit="6">مهارة 4AM-013 (الدوران والزوايا والمضلعات المنتظمة)</a>
+        <a class="qed-chip" href="/#studio" data-qed-action="decortiqueur" data-track="4AM" data-skill-id="4AM-013">التفكيك الذري لـ 4AM</a>
+        <a class="qed-chip" href="/#studio" data-qed-action="skill-map" data-track="4AM" data-skill-id="4AM-013">خريطة المهارات والمسار</a>
+      </div>
+    </div>
+
+    <div class="page-num-tab pos-left">151</div>
+  </section>
+  <aside class="pdf-scan-panel">
+    <span class="pdf-scan-badge">PDF p. 153 · Book p. 151</span>
+    <img src="assets/scans/p151.jpg" alt="الصفحة 151 الأصلية">
+  </aside>
+</div>
+
+<!-- ==================== ص 152 — أنشطة (1 إلى 3) ==================== -->
+<div class="page-spread" id="page-p152" data-page-label="ص 152 — أنشطة (1–3)">
+  <section class="textbook-page ch2-rose" aria-label="الصفحة 152 — أنشطة">
+    <div class="section-tab tab-right tab-rose">أنشطة</div>
+
+    <div class="activity-block" style="margin-top: 2.5mm;">
+      <div class="activity-head">
+        <span class="activity-num">1</span>
+        <span class="activity-title">مقاربة تجريبية للدوران</span>
+        <span class="activity-rule"></span>
+      </div>
+      <div class="activity-split" style="grid-template-columns: 1.25fr 0.75fr; align-items:center;">
+        <div>
+          <p>تأمّل الأشكال الثلاثة <span class="math-inline">$(F)$</span>، <span class="math-inline">$(F_1)$</span> و <span class="math-inline">$(F')$</span> المرسومة على الشبكة المقابلة.<br>
+          <span class="sub-q-label">1)</span> أ) كيف نحصل على <span class="math-inline">$(F_1)$</span> انطلاقاً من <span class="math-inline">$(F)$</span>؟<br>
+          ب) كيف نحصل على <span class="math-inline">$(F')$</span> انطلاقاً من <span class="math-inline">$(F_1)$</span>؟<br>
+          جـ) هل يكفي انسحاب أو تناظر محوري واحد للانتقال من <span class="math-inline">$(F)$</span> إلى <span class="math-inline">$(F')$</span>؟ برّر.</p>
+          <p><span class="sub-q-label">2)</span> انسخ <span class="math-inline">$(F)$</span> والنقطة <span class="math-inline">$O$</span> على ورق شفاف، ثبّت رأس المدور في <span class="math-inline">$O$</span> وأدر الورق الشفاف في اتجاه عقارب الساعة حتى ينطبق <span class="math-inline">$(F)$</span> على <span class="math-inline">$(F')$</span>.<br>
+          • ما صور الرؤوس <span class="math-inline">$A$</span>، <span class="math-inline">$B$</span>، <span class="math-inline">$C$</span>؟<br>
+          • قارن بين <span class="math-inline">$OA$</span> و <span class="math-inline">$OA'$</span>، بين <span class="math-inline">$OB$</span> و <span class="math-inline">$OB'$</span>، وبين <span class="math-inline">$OC$</span> و <span class="math-inline">$OC'$</span>.<br>
+          • تحقّق بالمنقلة أنّ: <span class="math-inline">$\widehat{AOA'} = \widehat{BOB'} = \widehat{COC'} = 90^\circ$</span>.</p>
+        </div>
+        <svg viewBox="0 0 165 135" width="100%" aria-label="شبكة مرصوفة عليها الأشكال F و F1 و F' حول المركز O">
+          <defs>
+            <pattern id="grid-p152" width="12" height="12" patternUnits="userSpaceOnUse">
+              <path d="M 12 0 L 0 0 0 12" fill="none" stroke="#D8D8D4" stroke-width="0.6"/>
+            </pattern>
+          </defs>
+          <rect x="6" y="6" width="150" height="120" fill="url(#grid-p152)" stroke="#B8B8B2" stroke-width="0.8"/>
+          <!-- Shape (F): A(54,78), B(54,30), C(18,30) -->
+          <polygon points="54,78 54,30 18,30" fill="#FCE5EE" fill-opacity="0.7" stroke="#C8543C" stroke-width="1.3"/>
+          <!-- Shape (F1): A1(78,78), B1(78,30), C1(114,30) -->
+          <polygon points="78,78 78,30 114,30" fill="#E3F2FA" fill-opacity="0.7" stroke="#2D6A9F" stroke-width="1.3"/>
+          <!-- Shape (F'): rotated 90 deg CW around O(66,102) -> A'(90,90), B'(138,90), C'(138,54) -->
+          <polygon points="90,90 138,90 138,54" fill="#E6F4EA" fill-opacity="0.75" stroke="#2E7D32" stroke-width="1.3"/>
+          <circle cx="66" cy="102" r="2.2" fill="#1B1B1A"/>
+          <g font-size="8.2" font-family="serif" fill="#1B1B1A">
+            <text x="36" y="47">(F)</text><text x="86" y="47">(F₁)</text><text x="116" y="82">(F')</text>
+            <text x="54" y="87">A</text><text x="56" y="28">B</text><text x="11" y="28">C</text>
+            <text x="76" y="88">A₁</text><text x="72" y="27">B₁</text><text x="115" y="28">C₁</text>
+            <text x="85" y="100">A'</text><text x="139" y="100">B'</text><text x="139" y="52">C'</text>
+            <text x="56" y="108" font-weight="700">O</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="activity-block">
+      <div class="activity-head">
+        <span class="activity-num">2</span>
+        <span class="activity-title">إنشاء صورة نقطة بدوران</span>
+        <span class="activity-rule"></span>
+      </div>
+      <p>يوضّح الشريط الآتي مراحل إنشاء <span class="math-inline">$A'$</span> صورة النقطة <span class="math-inline">$A$</span> بالدوران الذي مركزه <span class="math-inline">$O$</span> وزاويته <span class="math-inline">$70^\circ$</span> في الاتجاه المبيّن بالسهم:</p>
+      <div style="text-align:center; margin:1.5mm 0;">
+        <svg viewBox="0 0 460 108" width="100%" aria-label="مراحل إنشاء صورة نقطة A بدوران مركزه O وزاويته 70 درجة">
+          <defs>
+            <marker id="arr-rot-p152" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+              <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#C8543C"/>
+            </marker>
+          </defs>
+          <!-- 4 frames RTL order: (1) rightmost to (4) leftmost -->
+          <rect x="4" y="4" width="452" height="88" fill="#FFFFFF" stroke="#C8543C" stroke-width="1"/>
+          <line x1="117" y1="4" x2="117" y2="92" stroke="#C8543C" stroke-width="0.9"/>
+          <line x1="230" y1="4" x2="230" y2="92" stroke="#C8543C" stroke-width="0.9"/>
+          <line x1="343" y1="4" x2="343" y2="92" stroke="#C8543C" stroke-width="0.9"/>
+          <!-- Panel (1) rightmost: O, A, sense arrow -->
+          <circle cx="388" cy="58" r="2" fill="#1B1B1A"/><text x="378" y="64" font-size="8.5" font-family="serif">O</text>
+          <circle cx="416" cy="40" r="2" fill="#1B1B1A"/><text x="419" y="39" font-size="8.5" font-family="serif">A</text>
+          <path d="M 434,42 A 28,28 0 0,0 416,18" fill="none" stroke="#C8543C" stroke-width="1.2" marker-end="url(#arr-rot-p152)"/>
+          <!-- Panel (2): circle centered at O through A -->
+          <circle cx="282" cy="58" r="28" fill="none" stroke="#2D6A9F" stroke-width="1.1"/>
+          <circle cx="282" cy="58" r="2" fill="#1B1B1A"/><text x="272" y="65" font-size="8.5" font-family="serif">O</text>
+          <circle cx="305" cy="42" r="2" fill="#1B1B1A"/><text x="309" y="42" font-size="8.5" font-family="serif">A</text>
+          <path d="M 322,42 A 34,34 0 0,0 306,18" fill="none" stroke="#C8543C" stroke-width="1.2" marker-end="url(#arr-rot-p152)"/>
+          <!-- Panel (3): protractor measuring 70 deg -->
+          <circle cx="170" cy="58" r="28" fill="none" stroke="#2D6A9F" stroke-width="1.1"/>
+          <path d="M 192,43 A 27,27 0 0,0 148,73" fill="#BCE3F7" fill-opacity="0.45" stroke="#2D6A9F" stroke-width="0.9"/>
+          <line x1="170" y1="58" x2="193" y2="42" stroke="#1B1B1A" stroke-width="1.1"/>
+          <line x1="170" y1="58" x2="152" y2="20" stroke="#C8543C" stroke-width="1" stroke-dasharray="3 2"/>
+          <circle cx="170" cy="58" r="2" fill="#1B1B1A"/><text x="160" y="66" font-size="8.5" font-family="serif">O</text>
+          <circle cx="193" cy="42" r="2" fill="#1B1B1A"/><text x="196" y="42" font-size="8.5" font-family="serif">A</text>
+          <text x="134" y="20" font-size="8" font-family="sans-serif" fill="#C8543C" font-weight="700">70°</text>
+          <!-- Panel (4) leftmost: final A' -->
+          <circle cx="58" cy="58" r="28" fill="none" stroke="#2D6A9F" stroke-width="1.1"/>
+          <line x1="58" y1="58" x2="81" y2="42" stroke="#1B1B1A" stroke-width="1.2"/>
+          <line x1="58" y1="58" x2="52" y2="30" stroke="#1B1B1A" stroke-width="1.2"/>
+          <path d="M 70,50 A 15,15 0 0,0 55,43" fill="none" stroke="#C8543C" stroke-width="1.2"/>
+          <circle cx="58" cy="58" r="2" fill="#1B1B1A"/><text x="48" y="66" font-size="8.5" font-family="serif">O</text>
+          <circle cx="81" cy="42" r="2" fill="#1B1B1A"/><text x="84" y="42" font-size="8.5" font-family="serif">A</text>
+          <circle cx="52" cy="30" r="2" fill="#C8543C"/><text x="41" y="27" font-size="8.5" font-family="serif" fill="#C8543C">A'</text>
+          <text x="58" y="42" font-size="7.5" font-family="sans-serif" fill="#C8543C">70°</text>
+          <g font-size="8.5" font-family="sans-serif" fill="#1B1B1A" text-anchor="middle">
+            <text x="400" y="104">(1)</text><text x="286" y="104">(2)</text>
+            <text x="174" y="104">(3)</text><text x="60" y="104">(4)</text>
+          </g>
+        </svg>
+      </div>
+      <p><span class="sub-q-label">1)</span> صف خطوات الإنشاء في كل مرحلة. &nbsp; <span class="sub-q-label">2)</span> نفّذ البرنامج على كراسك، ثم عيّن نقطة <span class="math-inline">$B \neq O$</span> وأنشئ صورتها <span class="math-inline">$B'$</span> بنفس الدوران.</p>
+    </div>
+
+    <div class="activity-block">
+      <div class="activity-head">
+        <span class="activity-num">3</span>
+        <span class="activity-title">صور بعض الأشكال الهندسية بدوران</span>
+        <span class="activity-rule"></span>
+      </div>
+      <p>في كل ما يلي، نعتبر الدوران الذي مركزه <span class="math-inline">$O$</span> وزاويته <span class="math-inline">$72^\circ$</span> في الاتجاه المباشر (عكس عقارب الساعة).</p>
+      <div class="activity-split" style="grid-template-columns: 1.35fr 0.65fr; align-items:center;">
+        <div>
+          <p><strong>أ) صورة قطعة مستقيم:</strong> <span class="math-inline">$[AB]$</span> قطعة مستقيم. أنشئ <span class="math-inline">$A'$</span> و <span class="math-inline">$B'$</span> صورتي <span class="math-inline">$A$</span> و <span class="math-inline">$B$</span> بهذا الدوران. ما طبيعة صورة <span class="math-inline">$[AB]$</span>؟ قارن <span class="math-inline">$AB$</span> و <span class="math-inline">$A'B'$</span>.</p>
+          <p><strong>ب) صورة مستقيم:</strong> <span class="math-inline">$(d)$</span> مستقيم و <span class="math-inline">$A$</span> نقطة منه تختلف عن <span class="math-inline">$O$</span>.<br>
+          • <em>الحالة 1:</em> <span class="math-inline">$O \in (d)$</span>. عيّن <span class="math-inline">$O'$</span> و <span class="math-inline">$A'$</span> صورتي <span class="math-inline">$O$</span> و <span class="math-inline">$A$</span> ثم استنتج صورة <span class="math-inline">$(d)$</span>.</p>
+        </div>
+        <svg viewBox="0 0 155 102" width="100%" aria-label="قطعة مستقيم AB ومستقيم d يشمل O">
+          <defs>
+            <marker id="arr-p152b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto">
+              <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#C8543C"/>
+            </marker>
+          </defs>
+          <!-- Segment AB + O -->
+          <line x1="18" y1="22" x2="112" y2="22" stroke="#1B1B1A" stroke-width="1.3"/>
+          <circle cx="18" cy="22" r="2" fill="#1B1B1A"/><circle cx="112" cy="22" r="2" fill="#1B1B1A"/>
+          <circle cx="72" cy="44" r="2" fill="#C8543C"/>
+          <path d="M 122,34 A 20,20 0 0,0 122,12" fill="none" stroke="#C8543C" stroke-width="1.1" marker-end="url(#arr-p152b)"/>
+          <g font-size="8.5" font-family="serif" fill="#1B1B1A">
+            <text x="12" y="16">A</text><text x="110" y="16">B</text><text x="69" y="54" fill="#C8543C">O</text>
+          </g>
+          <!-- Line (d) through O -->
+          <line x1="22" y1="90" x2="128" y2="66" stroke="#2D6A9F" stroke-width="1.3"/>
+          <circle cx="48" cy="84" r="2" fill="#1B1B1A"/><circle cx="78" cy="77" r="2" fill="#C8543C"/>
+          <path d="M 134,82 A 18,18 0 0,0 134,62" fill="none" stroke="#C8543C" stroke-width="1.1" marker-end="url(#arr-p152b)"/>
+          <g font-size="8.5" font-family="serif" fill="#1B1B1A">
+            <text x="42" y="79">A</text><text x="74" y="72" fill="#C8543C">O</text><text x="112" y="64" fill="#2D6A9F">(d)</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="page-num-tab pos-left">152</div>
+  </section>
+  <aside class="pdf-scan-panel">
+    <span class="pdf-scan-badge">PDF p. 154 · Book p. 152</span>
+    <img src="assets/scans/p152.jpg" alt="الصفحة 152 الأصلية">
+  </aside>
+</div>
+
+<!-- ==================== ص 153 — أنشطة (تتمّة 3، 4 و 5) ==================== -->
+<div class="page-spread" id="page-p153" data-page-label="ص 153 — أنشطة (3–5)">
+  <section class="textbook-page page-odd" aria-label="الصفحة 153 — أنشطة">
+    <div class="section-tab tab-left tab-act">أنشطة</div>
+
+    <div class="activity-block" style="margin-top: 2.5mm;">
+      <div class="activity-split" style="grid-template-columns: 1.35fr 0.65fr; align-items:center;">
+        <div>
+          <p>• <em>الحالة 2:</em> <span class="math-inline">$O \notin (d)$</span>. لتعيين صورة <span class="math-inline">$(d)$</span>، تقترح تلميذة إنشاء صورتي نقطتين متمايزتين <span class="math-inline">$A$</span> و <span class="math-inline">$B$</span> من <span class="math-inline">$(d)$</span> ثم رسم المستقيم <span class="math-inline">$(A'B')$</span>. هل توافقها؟ أنشئ <span class="math-inline">$A'$</span> و <span class="math-inline">$B'$</span> ثم استنتج صورة <span class="math-inline">$(d)$</span>.</p>
+          <p><strong>جـ) صورة نصف مستقيم:</strong> <span class="math-inline">$[Ax)$</span> نصف مستقيم و <span class="math-inline">$B \in [Ax)$</span>. أنشئ <span class="math-inline">$A'$</span> و <span class="math-inline">$B'$</span> ثم استنتج صورة <span class="math-inline">$[Ax)$</span>.</p>
+          <p><strong>د) صورة دائرة:</strong> <span class="math-inline">$(\mathcal{C})$</span> دائرة مركزها <span class="math-inline">$W$</span> وتشمل <span class="math-inline">$A$</span>. أنشئ <span class="math-inline">$W'$</span> و <span class="math-inline">$A'$</span> صورتي <span class="math-inline">$W$</span> و <span class="math-inline">$A$</span> ثم استنتج <span class="math-inline">$(\mathcal{C}')$</span> صورة <span class="math-inline">$(\mathcal{C})$</span>.</p>
+        </div>
+        <svg viewBox="0 0 155 128" width="100%" aria-label="مستقيم ونصف مستقيم ودائرة وصورها بدوران">
+          <!-- Line (d) with O not on it -->
+          <line x1="16" y1="30" x2="128" y2="12" stroke="#1B1B1A" stroke-width="1.2"/>
+          <circle cx="46" cy="25" r="2" fill="#1B1B1A"/><circle cx="84" cy="19" r="2" fill="#1B1B1A"/>
+          <circle cx="72" cy="40" r="2" fill="#C8543C"/>
+          <g font-size="8" font-family="serif" fill="#1B1B1A">
+            <text x="41" y="20">A</text><text x="80" y="14">B</text><text x="116" y="10">(d)</text>
+            <text x="75" y="44" fill="#C8543C">O</text>
+          </g>
+          <!-- Circle (C) center W, point A, rotation center O -->
+          <circle cx="62" cy="90" r="26" fill="none" stroke="#2D6A9F" stroke-width="1.2"/>
+          <circle cx="62" cy="90" r="2" fill="#1B1B1A"/><circle cx="62" cy="64" r="2" fill="#1B1B1A"/>
+          <circle cx="118" cy="108" r="2" fill="#C8543C"/>
+          <g font-size="8" font-family="serif" fill="#1B1B1A">
+            <text x="58" y="101">W</text><text x="65" y="62">A</text>
+            <text x="20" y="114" fill="#2D6A9F">(C)</text><text x="122" y="112" fill="#C8543C">O</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="activity-block">
+      <div class="activity-head">
+        <span class="activity-num">4</span>
+        <span class="activity-title">الزاوية المركزية والزاوية المحيطية</span>
+        <span class="activity-rule"></span>
+      </div>
+      <div class="activity-split" style="grid-template-columns: 1.35fr 0.65fr; align-items:center;">
+        <div>
+          <p><span class="math-inline">$(\mathcal{C})$</span> دائرة مركزها <span class="math-inline">$O$</span>، و <span class="math-inline">$A, B$</span> نقطتان منها، و <span class="math-inline">$D$</span> نقطة من <span class="math-inline">$(\mathcal{C})$</span> خارج القوس <span class="math-inline">$\wideparen{AB}$</span>.<br>
+          • الزاوية <span class="math-inline">$\widehat{AOB}$</span> رأسها المركز <span class="math-inline">$O$</span> فتسمّى <strong>زاوية مركزية</strong>، والزاوية <span class="math-inline">$\widehat{ADB}$</span> رأسها <span class="math-inline">$D \in (\mathcal{C})$</span> فتسمّى <strong>زاوية محيطية</strong>، وهما تحصران نفس القوس <span class="math-inline">$\wideparen{AB}$</span>.</p>
+          <p><span class="sub-q-label">1)</span> في حالة <span class="math-inline">$[AD]$</span> قطر في <span class="math-inline">$(\mathcal{C})$</span>:<br>
+          أ) برّر لماذا المثلث <span class="math-inline">$OAB$</span> متساوي الساقين ثم تحقّق أنّ <span class="math-inline">$\widehat{AOB} + 2\widehat{BAD} = 180^\circ$</span> و <span class="math-inline">$\widehat{BAD} + \widehat{ADB} = 90^\circ$</span>.<br>
+          ب) استنتج أنّ <span class="math-inline">$\widehat{AOB} = 2\widehat{ADB}$</span>.</p>
+          <p><span class="sub-q-label">2)</span> هل تبقى العلاقة <span class="math-inline">$\widehat{AOB} = 2\widehat{ADB}$</span> صحيحة عندما يكون <span class="math-inline">$[AD]$</span> و <span class="math-inline">$[BD]$</span> وترين كيفيين؟ (استعن بالقطر <span class="math-inline">$[DD']$</span>).</p>
+        </div>
+        <svg viewBox="0 0 140 132" width="100%" aria-label="دائرة C مركزها O وزاوية مركزية AOB ومحيطية ADB">
+          <circle cx="70" cy="66" r="48" fill="none" stroke="#1B1B1A" stroke-width="1.2"/>
+          <!-- Highlighted arc AB -->
+          <path d="M 36,32 A 48,48 0 0,1 112,44" fill="none" stroke="#C8543C" stroke-width="2.2"/>
+          <!-- Central angle AOB -->
+          <line x1="70" y1="66" x2="36" y2="32" stroke="#2D6A9F" stroke-width="1.1"/>
+          <line x1="70" y1="66" x2="112" y2="44" stroke="#2D6A9F" stroke-width="1.1"/>
+          <!-- Inscribed angle ADB with D at bottom-right -->
+          <line x1="104" y1="100" x2="36" y2="32" stroke="#1B1B1A" stroke-width="1" stroke-dasharray="3 2"/>
+          <line x1="104" y1="100" x2="112" y2="44" stroke="#1B1B1A" stroke-width="1" stroke-dasharray="3 2"/>
+          <circle cx="70" cy="66" r="2" fill="#1B1B1A"/>
+          <circle cx="36" cy="32" r="2.2" fill="#C8543C"/>
+          <circle cx="112" cy="44" r="2.2" fill="#C8543C"/>
+          <circle cx="104" cy="100" r="2.2" fill="#1B1B1A"/>
+          <g font-size="8.5" font-family="serif" fill="#1B1B1A">
+            <text x="26" y="29">A</text><text x="116" y="44">B</text>
+            <text x="64" y="79">O</text><text x="108" y="109">D</text>
+            <text x="14" y="74">(C)</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="activity-block">
+      <div class="activity-head">
+        <span class="activity-num">5</span>
+        <span class="activity-title">المضلعات المنتظمة</span>
+        <span class="activity-rule"></span>
+      </div>
+      <div class="activity-split" style="grid-template-columns: 1.35fr 0.65fr; align-items:center;">
+        <div>
+          <p>انقل المثلث المتقايس الأضلاع <span class="math-inline">$MPN$</span> والدائرة <span class="math-inline">$(\mathcal{C})$</span> المحيطة به ذات المركز <span class="math-inline">$O$</span>.<br>
+          أ) ارسم الزاوية المركزية التي تحصر مع الزاوية المحيطية <span class="math-inline">$\widehat{NMP}$</span> نفس القوس <span class="math-inline">$\wideparen{NP}$</span>، وعيّن قيسها.<br>
+          ب) أعد نفس العمل مع كل من الزاويتين <span class="math-inline">$\widehat{MNP}$</span> و <span class="math-inline">$\widehat{MPN}$</span>.<br>
+          جـ) حدّد مركز وزاوية واتجاه الدوران الذي يحوّل <span class="math-inline">$P$</span> إلى <span class="math-inline">$M$</span>، ثم عيّن صورة كل من <span class="math-inline">$M$</span> و <span class="math-inline">$N$</span> بهذا الدوران.</p>
+        </div>
+        <svg viewBox="0 0 130 116" width="100%" aria-label="مثلث متقايس الأضلاع MPN مرسوم في دائرة مركزها O">
+          <circle cx="65" cy="58" r="44" fill="none" stroke="#2D6A9F" stroke-width="1.1"/>
+          <polygon points="65,14 103,80 27,80" fill="#FCE5EE" fill-opacity="0.35" stroke="#1B1B1A" stroke-width="1.3"/>
+          <circle cx="65" cy="58" r="2" fill="#C8543C"/>
+          <g font-size="8.5" font-family="serif" fill="#1B1B1A">
+            <text x="61" y="10">M</text><text x="106" y="85">P</text><text x="16" y="85">N</text>
+            <text x="68" y="56" fill="#C8543C">O</text><text x="14" y="106" fill="#2D6A9F">(C)</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="chapter-ribbon">
+      <span class="chapter-ribbon-text">13 - الدوران - الزوايا - المضلعات المنتظمة</span>
+      <span class="chapter-ribbon-num">153</span>
+    </div>
+  </section>
+  <aside class="pdf-scan-panel">
+    <span class="pdf-scan-badge">PDF p. 155 · Book p. 153</span>
+    <img src="assets/scans/p153.jpg" alt="الصفحة 153 الأصلية">
+  </aside>
+</div>
+
+<!-- ==================== ص 154 — معارف (1 إلى 3) ==================== -->
+<div class="page-spread" id="page-p154" data-page-label="ص 154 — معارف (1–3)">
+  <section class="textbook-page" aria-label="الصفحة 154 — معارف">
+    <div class="section-tab tab-right tab-know">معارف</div>
+
+    <div class="know-topic" style="margin-top: 2.5mm;">
+      <div class="know-head">
+        <span class="know-num">1</span>
+        <span class="know-title">الدوران</span>
+        <span class="know-rule"></span>
+      </div>
+      <div class="know-grid">
+        <div>
+          <div class="know-box">
+            <div class="know-box-label">تعريف</div>
+            <p style="margin:0;">تحويل شكل بدوران هو تدويره بزاوية معيّنة حول نقطة ثابتة تُسمّى <strong>مركز الدوران</strong> وفي اتجاه معيّن.</p>
+          </div>
+          <div class="know-box">
+            <div class="know-box-label">اصطلاح الاتجاه</div>
+            <p style="margin:0;">• يُسمّى الاتجاه المعاكس لحركة عقارب الساعة <strong>الاتجاه المباشر</strong> (أو الموجب <span class="math-inline">$+$</span>).<br>
+            • يُسمّى اتجاه حركة عقارب الساعة <strong>الاتجاه غير المباشر</strong> (أو السالب <span class="math-inline">$-$</span>).</p>
+          </div>
+        </div>
+        <div class="example-col">
+          <div class="example-label">مثال وتوضيح الاتجاهين</div>
+          <svg viewBox="0 0 185 112" width="100%" aria-label="توضيح الاتجاه المباشر وغير المباشر ودوران بزاوية 90 درجة">
+            <defs>
+              <marker id="arr-p154" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto">
+                <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#C8543C"/>
+              </marker>
+            </defs>
+            <!-- Clock 1: Direct (+) CCW -->
+            <circle cx="136" cy="54" r="24" fill="#FFFFFF" stroke="#1B1B1A" stroke-width="1.1"/>
+            <line x1="136" y1="54" x2="136" y2="38" stroke="#1B1B1A" stroke-width="1.3"/>
+            <line x1="136" y1="54" x2="149" y2="54" stroke="#1B1B1A" stroke-width="1.1"/>
+            <path d="M 156,36 A 29,29 0 0,0 116,36" fill="none" stroke="#C8543C" stroke-width="1.3" marker-end="url(#arr-p154)"/>
+            <text x="158" y="29" font-size="11" font-weight="700" fill="#C8543C">+</text>
+            <text x="136" y="92" font-size="8" font-family="sans-serif" text-anchor="middle" fill="#1B1B1A">الاتجاه المباشر</text>
+            <!-- Clock 2: Indirect (-) CW -->
+            <circle cx="48" cy="54" r="24" fill="#FFFFFF" stroke="#1B1B1A" stroke-width="1.1"/>
+            <line x1="48" y1="54" x2="48" y2="38" stroke="#1B1B1A" stroke-width="1.3"/>
+            <line x1="48" y1="54" x2="61" y2="54" stroke="#1B1B1A" stroke-width="1.1"/>
+            <path d="M 28,36 A 29,29 0 0,1 68,36" fill="none" stroke="#2D6A9F" stroke-width="1.3" marker-end="url(#arr-p154)"/>
+            <text x="70" y="29" font-size="11" font-weight="700" fill="#2D6A9F">−</text>
+            <text x="48" y="92" font-size="8" font-family="sans-serif" text-anchor="middle" fill="#1B1B1A">الاتجاه غير المباشر</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="know-topic">
+      <div class="know-head">
+        <span class="know-num">2</span>
+        <span class="know-title">صورة نقطة بدوران عُلم مركزه وقيس زاويته</span>
+        <span class="know-rule"></span>
+      </div>
+      <div class="know-grid">
+        <div>
+          <div class="know-box">
+            <div class="know-box-label">تعريف</div>
+            <p style="margin:0;">لتكن <span class="math-inline">$O$</span> نقطة معلومة و <span class="math-inline">$\alpha$</span> قيس زاوية.<br>
+            صورة نقطة <span class="math-inline">$M \neq O$</span> بالدوران الذي مركزه <span class="math-inline">$O$</span> وزاويته <span class="math-inline">$\alpha$</span> في اتجاه معيّن هي النقطة <span class="math-inline">$M'$</span> حيث:<br>
+            <span class="math-inline">$OM' = OM$</span> و <span class="math-inline">$\widehat{MOM'} = \alpha$</span> (في ذلك الاتجاه).</p>
+          </div>
+          <div class="know-box">
+            <div class="know-box-label">ملاحظة وحالة خاصة</div>
+            <p style="margin:0;">• صورة المركز <span class="math-inline">$O$</span> بدوران مركزه <span class="math-inline">$O$</span> هي النقطة <span class="math-inline">$O$</span> نفسها.<br>
+            • الدوران الذي مركزه <span class="math-inline">$O$</span> وزاويته <span class="math-inline">$180^\circ$</span> هو <strong>التناظر المركزي</strong> الذي مركزه <span class="math-inline">$O$</span>.</p>
+          </div>
+        </div>
+        <div class="example-col">
+          <div class="example-label">مثالان</div>
+          <svg viewBox="0 0 185 112" width="100%" aria-label="صورة نقطة بدوران 35 درجة ودوران 180 درجة">
+            <!-- Top: 35 deg direct rotation -->
+            <line x1="22" y1="54" x2="112" y2="54" stroke="#1B1B1A" stroke-width="1.2"/>
+            <line x1="22" y1="54" x2="96" y2="14" stroke="#1B1B1A" stroke-width="1.2"/>
+            <path d="M 62,54 A 40,40 0 0,0 57,35" fill="none" stroke="#C8543C" stroke-width="1.1"/>
+            <circle cx="22" cy="54" r="2" fill="#1B1B1A"/><circle cx="112" cy="54" r="2" fill="#1B1B1A"/><circle cx="96" cy="14" r="2" fill="#C8543C"/>
+            <g font-size="8" font-family="serif" fill="#1B1B1A">
+              <text x="12" y="57">O</text><text x="115" y="57">A</text><text x="98" y="13" fill="#C8543C">A'</text>
+              <text x="66" y="45" fill="#C8543C">35°</text>
+            </g>
+            <!-- Bottom: 180 deg central symmetry -->
+            <line x1="20" y1="92" x2="165" y2="92" stroke="#1B1B1A" stroke-width="1.2"/>
+            <path d="M 110,92 A 18,18 0 0,0 74,92" fill="none" stroke="#2D6A9F" stroke-width="1.1"/>
+            <circle cx="20" cy="92" r="2" fill="#C8543C"/><circle cx="92" cy="92" r="2" fill="#1B1B1A"/><circle cx="165" cy="92" r="2" fill="#1B1B1A"/>
+            <line x1="54" y1="88" x2="58" y2="96" stroke="#1B1B1A" stroke-width="1"/>
+            <line x1="126" y1="88" x2="130" y2="96" stroke="#1B1B1A" stroke-width="1"/>
+            <g font-size="8" font-family="serif" fill="#1B1B1A">
+              <text x="14" y="84" fill="#C8543C">M'</text><text x="89" y="104">O</text><text x="160" y="84">M</text>
+              <text x="84" y="71" fill="#2D6A9F">180°</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="know-topic">
+      <div class="know-head">
+        <span class="know-num">3</span>
+        <span class="know-title">خواص الدوران</span>
+        <span class="know-rule"></span>
+      </div>
+      <div class="know-grid">
+        <div class="know-box">
+          <div class="know-box-label">خاصية</div>
+          <p style="margin:0;">الدوران يحافظ على:<br>
+          • <strong>الأطوال</strong> (صورة قطعة هي قطعة تقايسها)؛<br>
+          • <strong>استقامية النقط</strong> (صورة مستقيم هي مستقيم)؛<br>
+          • <strong>أقياس الزوايا</strong>؛<br>
+          • <strong>المساحات</strong> (صورة دائرة هي دائرة لها نفس نصف القطر).</p>
+        </div>
+        <div class="example-col">
+          <div class="example-label">مثال</div>
+          <svg viewBox="0 0 185 72" width="100%" aria-label="حفظ الاستقامية والأطوال بدوران 20 درجة">
+            <line x1="18" y1="36" x2="148" y2="58" stroke="#1B1B1A" stroke-width="1.2"/>
+            <line x1="18" y1="36" x2="148" y2="14" stroke="#C8543C" stroke-width="1.2"/>
+            <path d="M 60,43 A 42,42 0 0,0 60,29" fill="none" stroke="#2D6A9F" stroke-width="1"/>
+            <circle cx="18" cy="36" r="2" fill="#1B1B1A"/>
+            <circle cx="72" cy="45" r="2" fill="#1B1B1A"/><circle cx="106" cy="51" r="2" fill="#1B1B1A"/><circle cx="136" cy="56" r="2" fill="#1B1B1A"/>
+            <circle cx="72" cy="27" r="2" fill="#C8543C"/><circle cx="106" cy="21" r="2" fill="#C8543C"/><circle cx="136" cy="16" r="2" fill="#C8543C"/>
+            <g font-size="8" font-family="serif" fill="#1B1B1A">
+              <text x="8" y="39">O</text>
+              <text x="69" y="56">A</text><text x="103" y="62">B</text><text x="133" y="67">C</text>
+              <text x="68" y="21" fill="#C8543C">A'</text><text x="102" y="15" fill="#C8543C">B'</text><text x="132" y="10" fill="#C8543C">C'</text>
+              <text x="45" y="39" font-size="7.5" fill="#2D6A9F">20°</text>
+            </g>
+          </svg>
+          <p style="margin:1mm 0 0;">إذا كان <span class="math-inline">$AB = 2\,\text{cm}$</span> فإنّ <span class="math-inline">$A'B' = 2\,\text{cm}$</span>، وتبقى <span class="math-inline">$A', B', C'$</span> على استقامة واحدة.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-num-tab pos-left">154</div>
+  </section>
+  <aside class="pdf-scan-panel">
+    <span class="pdf-scan-badge">PDF p. 156 · Book p. 154</span>
+    <img src="assets/scans/p154.jpg" alt="الصفحة 154 الأصلية">
+  </aside>
+</div>
+
+<!-- ==================== ص 155 — طرائق (الدوران) ==================== -->
+<div class="page-spread" id="page-p155" data-page-label="ص 155 — طرائق (الدوران)">
+  <section class="textbook-page page-odd" aria-label="الصفحة 155 — طرائق">
+    <div class="section-tab tab-left tab-meth">طرائق</div>
+
+    <div class="method-topic" style="margin-top: 3mm;">
+      <div class="method-head">
+        <span class="method-title">• إنشاء صور أشكال هندسية بدوران</span>
+        <span class="method-line"></span>
+      </div>
+      <div class="activity-split" style="grid-template-columns: 1.35fr 0.65fr; align-items:center;">
+        <div>
+          <p><span class="method-tag">تمرين 1:</span> <span class="math-inline">$O$</span> و <span class="math-inline">$A$</span> نقطتان متمايزتان. أنشئ <span class="math-inline">$A'$</span> صورة <span class="math-inline">$A$</span> بالدوران الذي مركزه <span class="math-inline">$O$</span> وزاويته <span class="math-inline">$50^\circ$</span> في الاتجاه المباشر.</p>
+          <p><span class="method-tag">حلّ:</span> نرسم نصف المستقيم <span class="math-inline">$[OA)$</span>، ثم بالمنقلة ننشئ <span class="math-inline">$[Ox)$</span> بحيث <span class="math-inline">$\widehat{AOx} = 50^\circ$</span> في الاتجاه المباشر، وأخيراً نعيّن بالمدور <span class="math-inline">$A' \in [Ox)$</span> بحيث <span class="math-inline">$OA' = OA$</span>.</p>
+        </div>
+        <svg viewBox="0 0 130 82" width="100%" aria-label="إنشاء صورة نقطة A بدوران 50 درجة">
+          <line x1="18" y1="66" x2="108" y2="66" stroke="#1B1B1A" stroke-width="1.2"/>
+          <line x1="18" y1="66" x2="76" y2="12" stroke="#1B1B1A" stroke-width="1.2"/>
+          <path d="M 90,66 A 72,72 0 0,0 64,23" fill="none" stroke="#C8543C" stroke-width="1.1" stroke-dasharray="3 2"/>
+          <path d="M 42,66 A 24,24 0 0,0 35,49" fill="none" stroke="#2D6A9F" stroke-width="1.1"/>
+          <circle cx="18" cy="66" r="2" fill="#1B1B1A"/><circle cx="90" cy="66" r="2" fill="#1B1B1A"/><circle cx="64" cy="23" r="2" fill="#C8543C"/>
+          <g font-size="8.5" font-family="serif" fill="#1B1B1A">
+            <text x="10" y="74">O</text><text x="89" y="77">A</text><text x="53" y="21" fill="#C8543C">A'</text>
+            <text x="44" y="56" font-size="7.8" fill="#2D6A9F">50°</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="activity-split" style="grid-template-columns: 1.35fr 0.65fr; align-items:center; margin-top:2mm;">
+        <div>
+          <p><span class="method-tag">تمرين 2:</span> أنشئ صورة القطعة <span class="math-inline">$[AB]$</span> بالدوران الذي مركزه <span class="math-inline">$O$</span> وزاويته <span class="math-inline">$40^\circ$</span> في الاتجاه غير المباشر.</p>
+          <p><span class="method-tag">حلّ:</span> ننشئ <span class="math-inline">$A'$</span> صورة <span class="math-inline">$A$</span> و <span class="math-inline">$B'$</span> صورة <span class="math-inline">$B$</span> بالدوران الذي مركزه <span class="math-inline">$O$</span> وزاويته <span class="math-inline">$40^\circ$</span> في الاتجاه السالب، ثم نرسم القطعة <span class="math-inline">$[A'B']$</span>.</p>
+        </div>
+        <svg viewBox="0 0 140 94" width="100%" aria-label="إنشاء صورة قطعة مستقيم AB بدوران 40 درجة غير مباشر">
+          <line x1="16" y1="46" x2="62" y2="16" stroke="#888" stroke-width="0.9" stroke-dasharray="3 2"/>
+          <line x1="16" y1="46" x2="72" y2="52" stroke="#888" stroke-width="0.9" stroke-dasharray="3 2"/>
+          <line x1="16" y1="46" x2="112" y2="18" stroke="#888" stroke-width="0.9" stroke-dasharray="3 2"/>
+          <line x1="16" y1="46" x2="108" y2="82" stroke="#888" stroke-width="0.9" stroke-dasharray="3 2"/>
+          <line x1="62" y1="16" x2="112" y2="18" stroke="#1B1B1A" stroke-width="1.4"/>
+          <line x1="72" y1="52" x2="108" y2="82" stroke="#C8543C" stroke-width="1.5"/>
+          <path d="M 62,16 A 55,55 0 0,1 72,52" fill="none" stroke="#2D6A9F" stroke-width="0.9" stroke-dasharray="2 2"/>
+          <path d="M 112,18 A 100,100 0 0,1 108,82" fill="none" stroke="#2D6A9F" stroke-width="0.9" stroke-dasharray="2 2"/>
+          <circle cx="16" cy="46" r="2" fill="#1B1B1A"/>
+          <g font-size="8" font-family="serif" fill="#1B1B1A">
+            <text x="7" y="49">O</text><text x="56" y="12">A</text><text x="114" y="16">B</text>
+            <text x="69" y="64" fill="#C8543C">A'</text><text x="110" y="88" fill="#C8543C">B'</text>
+            <text x="42" y="39" font-size="7.2" fill="#C8543C">40°</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="method-rule-box">
+        <div class="method-rule-label">طريقة</div>
+        <div class="method-rule-body">لإنشاء صورة قطعة مستقيم بدوران، يكفي إنشاء صورتي طرفيها ثم رسم القطعة المحدّدة بهاتين الصورتين.</div>
+      </div>
+    </div>
+
+    <div class="method-topic">
+      <div class="method-head">
+        <span class="method-title">• استعمال خواص الدوران في البراهين</span>
+        <span class="method-line"></span>
+      </div>
+      <div class="activity-split" style="grid-template-columns: 1.35fr 0.65fr; align-items:center;">
+        <div>
+          <p><span class="method-tag">تمرين:</span> <span class="math-inline">$OAB$</span> و <span class="math-inline">$OCD$</span> مثلثان قائمان ومتساويا الساقين في <span class="math-inline">$O$</span> كما في الشكل.<br>
+          • بيّن أنّ <span class="math-inline">$[BD]$</span> صورة <span class="math-inline">$[AC]$</span> بدوران يُطلب تعيين مركزه وزاويته، ثم استنتج أنّ <span class="math-inline">$AC = BD$</span> و <span class="math-inline">$(AC) \perp (BD)$</span>.</p>
+          <p><span class="method-tag">حلّ:</span> بما أنّ <span class="math-inline">$OAB$</span> قائم ومتساوي الساقين في <span class="math-inline">$O$</span>، فإنّ <span class="math-inline">$B$</span> صورة <span class="math-inline">$A$</span> بالدوران الذي مركزه <span class="math-inline">$O$</span> وزاويته <span class="math-inline">$90^\circ$</span> (الاتجاه المباشر)، وبالمثل <span class="math-inline">$D$</span> صورة <span class="math-inline">$C$</span> بنفس الدوران. ومنه <span class="math-inline">$[BD]$</span> صورة <span class="math-inline">$[AC]$</span> بهذا الدوران، فحسب خواص الدوران نستنتج أنّ <span class="math-inline">$AC = BD$</span> و <span class="math-inline">$(AC) \perp (BD)$</span>.</p>
+        </div>
+        <svg viewBox="0 0 135 110" width="100%" aria-label="مثلثان OAB و OCD قائمان ومتساويا الساقين في O">
+          <polygon points="55,66 112,92 81,9" fill="none" stroke="#1B1B1A" stroke-width="1.2"/>
+          <polygon points="55,66 36,34 23,85" fill="none" stroke="#1B1B1A" stroke-width="1.2"/>
+          <line x1="112" y1="92" x2="36" y2="34" stroke="#C8543C" stroke-width="1.3"/>
+          <line x1="81" y1="9" x2="23" y2="85" stroke="#2D6A9F" stroke-width="1.3"/>
+          <circle cx="55" cy="66" r="2" fill="#1B1B1A"/>
+          <g font-size="8.5" font-family="serif" fill="#1B1B1A">
+            <text x="53" y="78">O</text><text x="115" y="96">A</text><text x="84" y="10">B</text>
+            <text x="31" y="30">C</text><text x="13" y="92">D</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="my-turn-bar">دوري الآن</div>
+      <div class="my-turn-body" style="display:grid; grid-template-columns:1.35fr 0.65fr; gap:3mm; align-items:center;">
+        <p style="margin:0;"><span class="math-inline">$\widehat{AOB}$</span> زاوية قيسها <span class="math-inline">$45^\circ$</span> و <span class="math-inline">$K$</span> نقطة خارجها. أنشئ صورة هذه الزاوية بالدوران الذي مركزه <span class="math-inline">$K$</span> وزاويته <span class="math-inline">$60^\circ$</span> في الاتجاه المباشر، وما قيس الزاوية الناتجة؟</p>
+        <svg viewBox="0 0 120 62" width="100%" aria-label="زاوية AOB قيسها 45 درجة ونقطة K">
+          <line x1="18" y1="42" x2="96" y2="42" stroke="#1B1B1A" stroke-width="1.2"/>
+          <line x1="18" y1="42" x2="54" y2="10" stroke="#1B1B1A" stroke-width="1.2"/>
+          <path d="M 38,42 A 20,20 0 0,0 32,29" fill="none" stroke="#C8543C" stroke-width="1"/>
+          <circle cx="56" cy="54" r="2" fill="#C8543C"/>
+          <g font-size="8" font-family="serif" fill="#1B1B1A">
+            <text x="10" y="45">O</text><text x="56" y="10">A</text><text x="98" y="45">B</text>
+            <text x="61" y="57" fill="#C8543C">K</text><text x="39" y="35" font-size="7.5" fill="#C8543C">45°</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="chapter-ribbon">
+      <span class="chapter-ribbon-text">13 - الدوران - الزوايا - المضلعات المنتظمة</span>
+      <span class="chapter-ribbon-num">155</span>
+    </div>
+  </section>
+  <aside class="pdf-scan-panel">
+    <span class="pdf-scan-badge">PDF p. 157 · Book p. 155</span>
+    <img src="assets/scans/p155.jpg" alt="الصفحة 155 الأصلية">
+  </aside>
+</div>
+
+<!-- ==================== ص 156 — معارف (4 و 5) ==================== -->
+<div class="page-spread" id="page-p156" data-page-label="ص 156 — معارف (4–5)">
+  <section class="textbook-page" aria-label="الصفحة 156 — معارف">
+    <div class="section-tab tab-right tab-know">معارف</div>
+
+    <div class="know-topic" style="margin-top: 2.5mm;">
+      <div class="know-head">
+        <span class="know-num">4</span>
+        <span class="know-title">الزاوية المحيطية والزاوية المركزية في دائرة</span>
+        <span class="know-rule"></span>
+      </div>
+      <div class="know-grid">
+        <div>
+          <div class="know-box">
+            <div class="know-box-label">تعريف</div>
+            <p style="margin:0;"><span class="math-inline">$(\mathcal{C})$</span> دائرة مركزها <span class="math-inline">$O$</span>.<br>
+            • نسمّي <strong>زاوية مركزية</strong> كل زاوية رأسها المركز <span class="math-inline">$O$</span>.<br>
+            • نسمّي <strong>زاوية محيطية</strong> كل زاوية رأسها ينتمي إلى <span class="math-inline">$(\mathcal{C})$</span> وضلعاها يقطعان <span class="math-inline">$(\mathcal{C})$</span>.</p>
+          </div>
+          <div class="know-box">
+            <div class="know-box-label">خاصية 1 (العلاقة بين المحيطية والمركزية)</div>
+            <p style="margin:0;">قيس الزاوية المحيطية في دائرة يساوي <strong>نصف</strong> قيس الزاوية المركزية التي تحصر معها نفس القوس:<br>
+            <span class="math-inline">$\widehat{AMB} = \dfrac{1}{2}\widehat{AOB}$</span>.</p>
+          </div>
+          <div class="know-box">
+            <div class="know-box-label">خاصية 2 (زاويتان محيطيتان)</div>
+            <p style="margin:0;">إذا حصرت زاويتان محيطيتان في دائرة نفس القوس، فهما متقايستان: <span class="math-inline">$\widehat{AMB} = \widehat{ANB}$</span>.</p>
+          </div>
+        </div>
+        <div class="example-col">
+          <div class="example-label">أمثلة توضيحية</div>
+          <svg viewBox="0 0 185 152" width="100%" aria-label="الزاوية المركزية والمحيطية وزاويتان محيطيتان تحصران نفس القوس">
+            <!-- Circle 1: Central AOB + Inscribed AMB -->
+            <circle cx="48" cy="44" r="34" fill="none" stroke="#1B1B1A" stroke-width="1.1"/>
+            <path d="M 24,68 A 34,34 0 0,0 72,68" fill="none" stroke="#C8543C" stroke-width="2.2"/>
+            <polyline points="24,68 48,44 72,68" fill="none" stroke="#C8543C" stroke-width="1.2"/>
+            <polyline points="24,68 32,14 72,68" fill="none" stroke="#2D6A9F" stroke-width="1.2"/>
+            <circle cx="48" cy="44" r="1.8" fill="#1B1B1A"/>
+            <g font-size="8" font-family="serif" fill="#1B1B1A">
+              <text x="14" y="75">A</text><text x="74" y="75">B</text>
+              <text x="45" y="39">O</text><text x="27" y="10" fill="#2D6A9F">M</text>
+            </g>
+            <!-- Circle 2: Two inscribed angles AMB and ANB -->
+            <circle cx="138" cy="44" r="34" fill="none" stroke="#1B1B1A" stroke-width="1.1"/>
+            <path d="M 114,68 A 34,34 0 0,0 162,68" fill="none" stroke="#C8543C" stroke-width="2.2"/>
+            <polyline points="114,68 118,16 162,68" fill="none" stroke="#2D6A9F" stroke-width="1.2"/>
+            <polyline points="114,68 152,13 162,68" fill="none" stroke="#2E7D32" stroke-width="1.2"/>
+            <circle cx="138" cy="44" r="1.6" fill="#1B1B1A"/>
+            <g font-size="8" font-family="serif" fill="#1B1B1A">
+              <text x="104" y="75">A</text><text x="164" y="75">B</text>
+              <text x="112" y="13" fill="#2D6A9F">M</text><text x="154" y="11" fill="#2E7D32">N</text>
+            </g>
+            <!-- Formulas caption inside SVG -->
+            <text x="48" y="96" font-size="8" font-family="sans-serif" text-anchor="middle" fill="#C8543C">AMB = ½ AOB</text>
+            <text x="138" y="96" font-size="8" font-family="sans-serif" text-anchor="middle" fill="#2E7D32">AMB = ANB</text>
+            <text x="92" y="118" font-size="7.8" font-family="sans-serif" text-anchor="middle" fill="#1B1B1A">الزاويتان تحصران نفس القوس AB</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="know-topic">
+      <div class="know-head">
+        <span class="know-num">5</span>
+        <span class="know-title">المضلعات المنتظمة</span>
+        <span class="know-rule"></span>
+      </div>
+      <div class="know-grid">
+        <div>
+          <div class="know-box">
+            <div class="know-box-label">تعريف</div>
+            <p style="margin:0;">نسمّي <strong>مضلعاً منتظماً</strong> كل مضلع أضلاعه كلّها لها نفس الطول وزواياه كلّها متقايسة.</p>
+          </div>
+          <div class="know-box">
+            <div class="know-box-label">خواص المضلعات المنتظمة</div>
+            <p style="margin:0;"><strong>1)</strong> توجد دائرة تشمل كل رؤوس المضلع المنتظم تسمّى <em>الدائرة المحيطة</em> به، ومركزها <span class="math-inline">$O$</span> هو مركز المضلع.<br>
+            <strong>2)</strong> الزوايا المركزية التي تحصر أضلاع مضلع منتظم ذي <span class="math-inline">$n$</span> ضلعاً متقايسة وقيس كل منها:<br>
+            <span class="math-inline">$\widehat{AOB} = \dfrac{360^\circ}{n}$</span>.<br>
+            <strong>3)</strong> صورة مضلع منتظم بالدوران الذي مركزه <span class="math-inline">$O$</span> وزاويته <span class="math-inline">$\dfrac{360^\circ}{n}$</span> هي المضلع نفسه.</p>
+          </div>
+        </div>
+        <div class="example-col">
+          <div class="example-label">أمثلة شهيرة</div>
+          <svg viewBox="0 0 185 162" width="100%" aria-label="مثلث متقايس الأضلاع ومربع وسداسي منتظم داخل دوائر محيطة">
+            <!-- Equilateral Triangle (n=3, 120 deg) -->
+            <circle cx="44" cy="40" r="30" fill="none" stroke="#2D6A9F" stroke-width="1"/>
+            <polygon points="44,10 70,55 18,55" fill="none" stroke="#1B1B1A" stroke-width="1.2"/>
+            <line x1="44" y1="40" x2="70" y2="55" stroke="#C8543C" stroke-width="0.9"/>
+            <line x1="44" y1="40" x2="18" y2="55" stroke="#C8543C" stroke-width="0.9"/>
+            <circle cx="44" cy="40" r="1.6" fill="#C8543C"/>
+            <text x="44" y="51" font-size="7" text-anchor="middle" fill="#C8543C">120°</text>
+            <text x="44" y="81" font-size="7.5" font-family="sans-serif" text-anchor="middle" fill="#1B1B1A">مثلث (n=3)</text>
+            <!-- Square (n=4, 90 deg) -->
+            <circle cx="136" cy="40" r="30" fill="none" stroke="#2D6A9F" stroke-width="1"/>
+            <polygon points="136,10 166,40 136,70 106,40" fill="none" stroke="#1B1B1A" stroke-width="1.2"/>
+            <line x1="136" y1="40" x2="136" y2="10" stroke="#C8543C" stroke-width="0.9"/>
+            <line x1="136" y1="40" x2="166" y2="40" stroke="#C8543C" stroke-width="0.9"/>
+            <polyline points="136,33 143,33 143,40" fill="none" stroke="#C8543C" stroke-width="0.9"/>
+            <circle cx="136" cy="40" r="1.6" fill="#C8543C"/>
+            <text x="150" y="34" font-size="7" fill="#C8543C">90°</text>
+            <text x="136" y="81" font-size="7.5" font-family="sans-serif" text-anchor="middle" fill="#1B1B1A">مربع (n=4)</text>
+            <!-- Regular Hexagon (n=6, 60 deg) -->
+            <circle cx="90" cy="122" r="28" fill="none" stroke="#2D6A9F" stroke-width="1"/>
+            <polygon points="118,122 104,98 76,98 62,122 76,146 104,146" fill="none" stroke="#1B1B1A" stroke-width="1.2"/>
+            <line x1="90" y1="122" x2="104" y2="98" stroke="#C8543C" stroke-width="0.9"/>
+            <line x1="90" y1="122" x2="76" y2="98" stroke="#C8543C" stroke-width="0.9"/>
+            <circle cx="90" cy="122" r="1.6" fill="#C8543C"/>
+            <text x="90" y="110" font-size="7" text-anchor="middle" fill="#C8543C">60°</text>
+            <text x="90" y="159" font-size="7.5" font-family="sans-serif" text-anchor="middle" fill="#1B1B1A">سداسي منتظم (n=6)</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-num-tab pos-left">156</div>
+  </section>
+  <aside class="pdf-scan-panel">
+    <span class="pdf-scan-badge">PDF p. 158 · Book p. 156</span>
+    <img src="assets/scans/p156.jpg" alt="الصفحة 156 الأصلية">
+  </aside>
+</div>

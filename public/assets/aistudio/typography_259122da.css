@@ -1,0 +1,79 @@
+/* ==========================================================================
+   Typography & Bidirectional Math Isolation (RTL Arabic + LTR Math)
+   ========================================================================== */
+
+html {
+  font-size: 16px;
+  direction: rtl;
+}
+
+body {
+  font-family: var(--font-ar);
+  color: var(--ink);
+  background: var(--desk-bg);
+  margin: 0;
+  padding: 0;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Strict LTR isolation for every inline math expression, code, or unit */
+.math-ltr,
+.katex,
+code.ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+  font-family: 'KaTeX_Main', 'Times New Roman', serif;
+}
+
+.math-block {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: block;
+  text-align: center;
+  margin: 2.2mm 0;
+}
+
+.math-inline {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+  padding: 0 1px;
+}
+
+.katex {
+  font-size: 1.03em;
+}
+
+/* Textbook body sizing inside A4 sheet (true print scale) */
+.textbook-page {
+  font-size: 10.2pt;
+  line-height: 1.52;
+  color: var(--ink);
+}
+
+.textbook-page p {
+  margin: 0 0 1.8mm 0;
+}
+
+.textbook-page ul,
+.textbook-page ol {
+  margin: 0 0 2mm 0;
+  padding-right: 5mm;
+}
+
+.textbook-page li {
+  margin-bottom: 0.8mm;
+}
+
+.num-badge-ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-variant-numeric: tabular-nums;
+}
+
+.sub-q-label {
+  font-weight: 700;
+  color: var(--ink);
+}

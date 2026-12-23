@@ -1,0 +1,426 @@
+<!-- =========================================================================
+     الباب 5: جمل معادلتين من الدرجة الأولى بمجهولين — الصفحات 55 إلى 59 (طبعة QED التربوية المطابقة للمنهاج)
+     ========================================================================= -->
+
+<!-- ==================== ص 55 — تقديم الباب 5 ==================== -->
+<div class="page-spread" id="page-p55" data-page-label="ص 55 — تقديم الباب 5">
+  <section class="textbook-page opener-page" aria-label="الصفحة 55 — تقديم الباب الخامس">
+    <header class="opener-header">
+      <div class="opener-num-box" style="background:#D96B52;">5</div>
+      <h2 class="opener-title-bar" style="color:#C8543C;">جُمل معادلتين من الدرجة الأولى بمجهولين</h2>
+    </header>
+
+    <div class="opener-top-grid">
+      <div class="objectives-box">
+        <div class="objectives-head">سأتعلّم في هذا الباب</div>
+        <ul class="objectives-list">
+          <li>حلّ جملة معادلتين من الدرجة الأولى بمجهولين جبريا بطريقتي التعويض والجمع.</li>
+          <li>تفسير حلّ جملة معادلتين بيانيا كنقطة تقاطع مستقيمين في معلم متعامد.</li>
+          <li>ترييض وحلّ مشكلات من الواقع والهندسة بتوظيف جملة معادلتين من الدرجة الأولى بمجهولين.</li>
+        </ul>
+      </div>
+
+      <article class="history-card">
+        <div>
+          <strong>أبو كامل شجاع بن أسلم (حوالي 850م – 930م):</strong> عالم رياضيات مصري عُرف بـ«الحاسب المصري»، واصل تطوير أعمال الخوارزمي في الجبر وألّف «كتاب الجبر والمقابلة» و«كتاب الطرائف في الحساب». ابتكر طرائق منهجية لمعالجة المسائل ذات المجهولين وأكثر، ومن أشهرها مسائل الأجير الذي يتقاضى أجرا عن كل يوم عمل ويدفع غرامة عن كل يوم انقطاع، وهي نماذج تاريخية مبكّرة لجمل المعادلات الخطية.
+        </div>
+        <figure class="history-portrait" style="margin:0;">
+          <img src="assets/images/p55-abu-kamil.png" alt="أبو كامل شجاع بن أسلم">
+          <figcaption class="history-caption">أبو كامل شجاع</figcaption>
+        </figure>
+      </article>
+    </div>
+
+    <div class="challenge-box">
+      <div>
+        <div class="challenge-label">تحدّ</div>
+        <p style="margin:0;">
+          لتنظيم معرض علمي في المتوسطة، جمع التلاميذ مبلغ <span class="math-inline">$850\,\text{DA}$</span> مكوّنا من <span class="math-inline">$35$</span> قطعة نقدية من فئتي <span class="math-inline">$20\,\text{DA}$</span> و <span class="math-inline">$50\,\text{DA}$</span>.<br>
+          ما هو عدد القطع النقدية التي جمعها التلاميذ من كل فئة؟
+        </p>
+      </div>
+      <div style="text-align:center; background:#FFFFFF; border-radius:3mm; padding:2mm;">
+        <!-- Crisp SVG Algerian 20 DA & 50 DA coins -->
+        <svg viewBox="0 0 170 86" width="155" aria-label="قطع نقدية جزائرية من فئتي 20 دج و 50 دج">
+          <circle cx="52" cy="43" r="31" fill="#F2E2B8" stroke="#9C7A3C" stroke-width="2.2"/>
+          <circle cx="52" cy="43" r="22" fill="#E8EEF2" stroke="#7A8B99" stroke-width="1.4"/>
+          <text x="52" y="42" text-anchor="middle" font-size="13" font-weight="800" font-family="sans-serif" fill="#2A3B47">20</text>
+          <text x="52" y="54" text-anchor="middle" font-size="8.5" font-weight="700" font-family="sans-serif" fill="#5A6B78">DA</text>
+
+          <circle cx="118" cy="43" r="34" fill="#E5ECEF" stroke="#6E8290" stroke-width="2.2"/>
+          <circle cx="118" cy="43" r="24" fill="#F4DFAA" stroke="#9C7A3C" stroke-width="1.4"/>
+          <text x="118" y="42" text-anchor="middle" font-size="14" font-weight="800" font-family="sans-serif" fill="#4B3714">50</text>
+          <text x="118" y="55" text-anchor="middle" font-size="8.5" font-weight="700" font-family="sans-serif" fill="#6F5320">DA</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="ready-box">
+      <div class="ready-head">
+        <span class="ready-title">أستعدّ</span>
+        <span class="ready-subtitle">أصحيح أم خاطئ؟ برّر إجابتك.</span>
+      </div>
+      <ol class="ready-list">
+        <li><span class="sub-q-label">1)</span> إذا كان <span class="math-inline">$4x = -5$</span> فإنّ <span class="math-inline">$x = -5 - 4$</span>.</li>
+        <li><span class="sub-q-label">2)</span> حلّ المعادلة <span class="math-inline">$3x = -6$</span> هو العدد <span class="math-inline">$-2$</span>.</li>
+        <li><span class="sub-q-label">3)</span> المساواة <span class="math-inline">$x + 4 = 5x - 8$</span> هي معادلة من الدرجة الأولى ذات المجهول <span class="math-inline">$x$</span>.</li>
+        <li><span class="sub-q-label">4)</span> حلّ المعادلة <span class="math-inline">$2x - 7 = 7 - 2x$</span> هو العدد <span class="math-inline">$0$</span>.</li>
+        <li><span class="sub-q-label">5)</span> من أجل <span class="math-inline">$x = 2$</span> و <span class="math-inline">$y = 4$</span>، المساواة <span class="math-inline">$2x - y = 0$</span> محقّقة.</li>
+        <li><span class="sub-q-label">6)</span> من أجل <span class="math-inline">$x = 1$</span> و <span class="math-inline">$y = -2$</span>، المساواتان <span class="math-inline">$x - y = 3$</span> و <span class="math-inline">$2x + y = 0$</span> محقّقتان معا.</li>
+        <li><span class="sub-q-label">7)</span> العدد <span class="math-inline">$3$</span> هو حلّ للمعادلة <span class="math-inline">$5 - 2x = 1$</span>.</li>
+        <li><span class="sub-q-label">8)</span> حلّ المعادلة <span class="math-inline">$2x + 5 = 2 - x$</span> هو نفسه حلّ المعادلة <span class="math-inline">$3x = -3$</span>.</li>
+        <li><span class="sub-q-label">9)</span> إذا كان <span class="math-inline">$y + 3x = 2$</span> فإنّ <span class="math-inline">$y = 2 - 3x$</span>.</li>
+        <li><span class="sub-q-label">10)</span> إذا كان <span class="math-inline">$y + 2x = 5$</span> و <span class="math-inline">$x = 3$</span> فإنّ <span class="math-inline">$y = 1$</span>.</li>
+      </ol>
+    </div>
+
+        <div class="qed-layer-strip">
+      <span>طبقة QED البيداغوجية — المهارات المرتبطة بالباب 5:</span>
+      <div class="qed-layer-links">
+        <a class="qed-chip" href="/#diagnostic/4AM" data-qed-action="diagnostic" data-track="4AM" data-skill-id="4AM-010" data-unit="5">مهارة 4AM-010 (جملة معادلتين وترييض مشكلات)</a>
+        <a class="qed-chip" href="/#studio" data-qed-action="decortiqueur" data-track="4AM" data-skill-id="4AM-010">التفكيك الذري لـ 4AM</a>
+        <a class="qed-chip" href="/#studio" data-qed-action="skill-map" data-track="4AM" data-skill-id="4AM-010">خريطة المهارات والمسار</a>
+      </div>
+    </div>
+
+    <div class="page-num-tab pos-left">55</div>
+  </section>
+  <aside class="pdf-scan-panel">
+    <span class="pdf-scan-badge">PDF p. 57 · Book p. 55</span>
+    <div class="pdf-scan-missing" data-missing-scan="p55.jpg"><strong>النسخة الممسوحة الأصلية غير مرفوعة بعد</strong><p>المقارنة بالأصل الممسوح متاحة حالياً للصفحات <strong>75 – 174</strong>، بينما هذه الصفحة الرقمية كاملة ومحقّقة بالكامل.</p></div>
+  </aside>
+</div>
+
+<!-- ==================== ص 56 — أنشطة (1 و 2) ==================== -->
+<div class="page-spread" id="page-p56" data-page-label="ص 56 — أنشطة (1–2)">
+  <section class="textbook-page ch2-rose" aria-label="الصفحة 56 — أنشطة">
+    <div class="section-tab tab-right tab-rose">أنشطة</div>
+
+    <div class="activity-block" style="margin-top: 3mm;">
+      <div class="activity-head">
+        <span class="activity-num">1</span>
+        <span class="activity-title">جملة معادلتين من الدرجة الأولى بمجهولين</span>
+        <span class="activity-rule"></span>
+      </div>
+      <p>يضمّ نادٍ علمي في ثانوية <span class="math-inline">$40$</span> منخرطا من الذكور والإناث. بعد انضمام <span class="math-inline">$4$</span> ذكور وانسحاب تلميذتين من الإناث، أصبح عدد الذكور ضعف عدد الإناث. نريد معرفة عدد الذكور وعدد الإناث قبل هذا التغيير.</p>
+      <p><span class="sub-q-label">أ)</span> هل يمكن أن يكون عدد الذكور <span class="math-inline">$20$</span> وعدد الإناث <span class="math-inline">$20$</span>؟ علّل إجابتك.</p>
+      <p><span class="sub-q-label">ب)</span> نرمز بـ <span class="math-inline">$x$</span> إلى عدد الذكور وبـ <span class="math-inline">$y$</span> إلى عدد الإناث. بيّن أنّ معطيات الوضعية تُترجم معا بالمعادلتين:<br>
+      <span class="math-inline">$x + y = 40 \dots (1)$</span> &nbsp; و &nbsp; <span class="math-inline">$x + 4 = 2(y - 2) \dots (2)$</span>.</p>
+      <p><span class="sub-q-label">جـ)</span> بسّط المعادلة <span class="math-inline">$(2)$</span>، ثم تحقّق أنّ المعادلتين محقّقتان معا من أجل <span class="math-inline">$x = 24$</span> و <span class="math-inline">$y = 16$</span>، ولكنهما غير محقّقتين معا من أجل <span class="math-inline">$x = 20$</span> و <span class="math-inline">$y = 20$</span>.</p>
+      <p style="background:#FCE9DE; border:1px solid #E39F7E; border-radius:2mm; padding:1.8mm 3.5mm;">
+        نقول إنّ <span class="math-inline">$\begin{cases} x + y = 40 \\ x - 2y = -8 \end{cases}$</span> هي <strong>جملة معادلتين من الدرجة الأولى بمجهولين</strong>، والثنائية <span class="math-inline">$(24 \,;\, 16)$</span> هي <strong>حلّ</strong> لهذه الجملة.
+      </p>
+      <p><span class="sub-q-label">د)</span> استنتج عدد الذكور وعدد الإناث المنخرطين في النادي قبل التغيير.</p>
+    </div>
+
+    <div class="activity-block" style="margin-top: 3mm;">
+      <div class="activity-head">
+        <span class="activity-num">2</span>
+        <span class="activity-title">حلّ جملة معادلتين من الدرجة الأولى بمجهولين جبريا</span>
+        <span class="activity-rule"></span>
+      </div>
+      <p>نعتبر جملة المعادلتين الآتية:
+      <span class="math-inline">$\begin{cases} 2x + y = 8 \dots (1) \\ 3x - 2y = 5 \dots (2) \end{cases}$</span></p>
+      <p><span class="sub-q-label">أ)</span> تحقّق أنّ الثنائية <span class="math-inline">$(1 \,;\, 6)$</span> حلّ للمعادلة <span class="math-inline">$(1)$</span>. هل هي حلّ لجملة المعادلتين؟</p>
+      <p><span class="sub-q-label">ب)</span> اقترح ثنائية أخرى تحقّق المعادلة <span class="math-inline">$(1)$</span>. هل تحقّق المعادلة <span class="math-inline">$(2)$</span>؟</p>
+      <p><span class="sub-q-label">جـ)</span> لحلّ هذه الجملة اقترح تلميذان العملين الآتيين:</p>
+
+      <table style="width:100%; border-collapse:collapse; margin:2mm 0; font-size:9pt; border:1.2px solid #D98A7C;">
+        <thead>
+          <tr style="background:#F6D0C6; color:#5C1D13;">
+            <th style="width:50%; padding:1.8mm 3mm; border:1px solid #D98A7C;">التلميذ 1</th>
+            <th style="width:50%; padding:1.8mm 3mm; border:1px solid #D98A7C;">التلميذ 2</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="background:#FFFFFF; vertical-align:top;">
+            <td style="padding:2.5mm 3mm; border:1px solid #D98A7C; line-height:1.7;">
+              من المعادلة <span class="math-inline">$(1)$</span> نعبّر عن <span class="math-inline">$y$</span> بدلالة <span class="math-inline">$x$</span>:<br>
+              <span class="math-inline">$y = 8 - 2x$</span>.<br>
+              بالتعويض في <span class="math-inline">$(2)$</span> نجد:<br>
+              <span class="math-inline">$3x - 2(8 - 2x) = 5$</span><br>
+              أي <span class="math-inline">$7x - 16 = 5$</span>، ومنه <span class="math-inline">$x = 3$</span>.<br>
+              وبالتعويض في <span class="math-inline">$y = 8 - 2x$</span> نجد <span class="math-inline">$y = 2$</span>.
+            </td>
+            <td style="padding:2.5mm 3mm; border:1px solid #D98A7C; line-height:1.7;">
+              بضرب طرفي المعادلة <span class="math-inline">$(1)$</span> في <span class="math-inline">$2$</span> نجد:<br>
+              <span class="math-inline">$4x + 2y = 16$</span>.<br>
+              وبجمعها طرفا إلى طرف مع المعادلة <span class="math-inline">$(2)$</span> نحصل على المعادلة ذات المجهول الواحد <span class="math-inline">$x$</span>:<br>
+              <span class="math-inline">$7x = 21$</span>، ومنه <span class="math-inline">$x = 3$</span>.<br>
+              وبالتعويض في <span class="math-inline">$(1)$</span> نجد <span class="math-inline">$y = 2$</span>.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p><span class="sub-q-label">1)</span> اشرح الفكرة الرياضية في عمل كل تلميذ، واستنتج حلّ الجملة.</p>
+      <p><span class="sub-q-label">2)</span> حلّ بكلتا الطريقتين السابقتين الجملة: <span class="math-inline">$\begin{cases} x + 3y = 10 \\ 4x + 5y = 19 \end{cases}$</span>.</p>
+    </div>
+
+    <div class="page-num-tab pos-left">56</div>
+  </section>
+  <aside class="pdf-scan-panel">
+    <span class="pdf-scan-badge">PDF p. 58 · Book p. 56</span>
+    <div class="pdf-scan-missing" data-missing-scan="p56.jpg"><strong>النسخة الممسوحة الأصلية غير مرفوعة بعد</strong><p>المقارنة بالأصل الممسوح متاحة حالياً للصفحات <strong>75 – 174</strong>، بينما هذه الصفحة الرقمية كاملة ومحقّقة بالكامل.</p></div>
+  </aside>
+</div>
+
+<!-- ==================== ص 57 — أنشطة (3) ==================== -->
+<div class="page-spread" id="page-p57" data-page-label="ص 57 — نشاط (3)">
+  <section class="textbook-page page-odd" aria-label="الصفحة 57 — نشاط 3">
+    <div class="section-tab tab-left tab-act">أنشطة</div>
+
+    <div class="activity-block" style="margin-top: 3mm;">
+      <div class="activity-head">
+        <span class="activity-num">3</span>
+        <span class="activity-title">حلّ مشكلات بتوظيف جمل معادلتين من الدرجة الأولى بمجهولين</span>
+        <span class="activity-rule"></span>
+      </div>
+
+      <div class="activity-split" style="grid-template-columns: 1.35fr 0.65fr; align-items:center; margin-bottom:3mm;">
+        <div>
+          <p style="margin-bottom:1.5mm;">يقترح مسرح جهوي تذكرتين لحضور عرض ثقافي في عطلة نهاية الأسبوع:</p>
+          <p style="margin:0.5mm 0;">• <span class="math-inline">$400\,\text{DA}$</span> للبالغين.</p>
+          <p style="margin:0.5mm 0 1.5mm;">• <span class="math-inline">$200\,\text{DA}$</span> للتلاميذ.</p>
+          <p style="margin:0;">في أمسية واحدة، استقبل المسرح <span class="math-inline">$180$</span> متفرّجا وبلغت مداخيله <span class="math-inline">$52\,000\,\text{DA}$</span>.<br>
+          أوجد عدد البالغين وعدد التلاميذ الذين حضروا هذا العرض.</p>
+        </div>
+        <!-- Crisp SVG Cultural Theater Ticket Illustration -->
+        <svg viewBox="0 0 165 96" width="100%" aria-label="تذكرتا دخول إلى العرض الثقافي للبالغين والتلاميذ">
+          <rect x="6" y="8" width="153" height="36" rx="4" fill="#FBE8DF" stroke="#C8543C" stroke-width="1.3"/>
+          <line x1="112" y1="8" x2="112" y2="44" stroke="#C8543C" stroke-width="1" stroke-dasharray="3 2"/>
+          <text x="58" y="23" text-anchor="middle" font-size="9" font-weight="700" font-family="sans-serif" fill="#7D2D1E">تذكرة بالغين</text>
+          <text x="58" y="37" text-anchor="middle" font-size="10" font-weight="800" font-family="sans-serif" fill="#1B1B1A">400 DA</text>
+          <text x="136" y="30" text-anchor="middle" font-size="11" font-family="serif" font-style="italic" fill="#C8543C">x</text>
+
+          <rect x="6" y="52" width="153" height="36" rx="4" fill="#E6F2F8" stroke="#2D6E8E" stroke-width="1.3"/>
+          <line x1="112" y1="52" x2="112" y2="88" stroke="#2D6E8E" stroke-width="1" stroke-dasharray="3 2"/>
+          <text x="58" y="67" text-anchor="middle" font-size="9" font-weight="700" font-family="sans-serif" fill="#1D4E66">تذكرة تلاميذ</text>
+          <text x="58" y="81" text-anchor="middle" font-size="10" font-weight="800" font-family="sans-serif" fill="#1B1B1A">200 DA</text>
+          <text x="136" y="74" text-anchor="middle" font-size="11" font-family="serif" font-style="italic" fill="#2D6E8E">y</text>
+        </svg>
+      </div>
+
+      <p style="margin-bottom:2mm;">انقل وأكمل الجدول الآتي لاتباع مراحل ترييض وحلّ المشكلة:</p>
+
+      <table style="width:100%; border-collapse:collapse; font-size:9pt; border:1.2px solid #D98A7C;">
+        <thead>
+          <tr style="background:#F6D0C6; color:#5C1D13;">
+            <th style="width:24%; padding:2.2mm 2.5mm; border:1px solid #D98A7C;">مراحل (خطوات) الحلّ</th>
+            <th style="width:41%; padding:2.2mm 2.5mm; border:1px solid #D98A7C;">المهمّات</th>
+            <th style="width:35%; padding:2.2mm 2.5mm; border:1px solid #D98A7C;">الحلّ</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="padding:3mm 2.5mm; border:1px solid #D98A7C; font-weight:700;">1) اختيار المجاهيل</td>
+            <td style="padding:3mm 2.5mm; border:1px solid #D98A7C;">ما هما المجهولان المناسبان في هذه المشكلة؟</td>
+            <td style="padding:3mm 2.5mm; border:1px solid #D98A7C; color:#777;">نرمز بـ <span class="math-inline">$x$</span> إلى ... وبـ <span class="math-inline">$y$</span> إلى ...</td>
+          </tr>
+          <tr>
+            <td rowspan="3" style="padding:3mm 2.5mm; border:1px solid #D98A7C; font-weight:700; vertical-align:middle;">2) ترجمة المشكلة بجملة معادلتين</td>
+            <td style="padding:3.5mm 2.5mm; border:1px solid #D98A7C;">عبّر بدلالة <span class="math-inline">$x$</span> و <span class="math-inline">$y$</span> عن المعلومة: «استقبل المسرح <span class="math-inline">$180$</span> متفرّجا».</td>
+            <td style="padding:3.5mm 2.5mm; border:1px solid #D98A7C;"></td>
+          </tr>
+          <tr>
+            <td style="padding:3.5mm 2.5mm; border:1px solid #D98A7C;">عبّر بدلالة <span class="math-inline">$x$</span> و <span class="math-inline">$y$</span> عن المعلومة: «بلغت مداخيل المسرح <span class="math-inline">$52\,000\,\text{DA}$</span>».</td>
+            <td style="padding:3.5mm 2.5mm; border:1px solid #D98A7C;"></td>
+          </tr>
+          <tr>
+            <td style="padding:3.5mm 2.5mm; border:1px solid #D98A7C;">اكتب جملة المعادلتين التي تترجم معطيات المشكلة.</td>
+            <td style="padding:3.5mm 2.5mm; border:1px solid #D98A7C;"></td>
+          </tr>
+          <tr>
+            <td style="padding:4.5mm 2.5mm; border:1px solid #D98A7C; font-weight:700;">3) حلّ الجملة</td>
+            <td style="padding:4.5mm 2.5mm; border:1px solid #D98A7C;">حلّ جملة المعادلتين باختيار الطريقة الأنسب (التعويض أو الجمع).</td>
+            <td style="padding:4.5mm 2.5mm; border:1px solid #D98A7C;"></td>
+          </tr>
+          <tr>
+            <td style="padding:3.5mm 2.5mm; border:1px solid #D98A7C; font-weight:700;">4) التحقّق</td>
+            <td style="padding:3.5mm 2.5mm; border:1px solid #D98A7C;">تحقّق من صحة الثنائية المحصّل عليها في نصّ المشكلة.</td>
+            <td style="padding:3.5mm 2.5mm; border:1px solid #D98A7C;"></td>
+          </tr>
+          <tr>
+            <td style="padding:3.5mm 2.5mm; border:1px solid #D98A7C; font-weight:700;">5) الإجابة</td>
+            <td style="padding:3.5mm 2.5mm; border:1px solid #D98A7C;">ترجم النتيجة العددية وأجب بوضوح عن سؤال المشكلة.</td>
+            <td style="padding:3.5mm 2.5mm; border:1px solid #D98A7C;"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="chapter-ribbon">
+      <span class="chapter-ribbon-text">5 - جمل معادلتين من الدرجة الأولى لمجهولين</span>
+      <span class="chapter-ribbon-num">57</span>
+    </div>
+  </section>
+  <aside class="pdf-scan-panel">
+    <span class="pdf-scan-badge">PDF p. 59 · Book p. 57</span>
+    <div class="pdf-scan-missing" data-missing-scan="p57.jpg"><strong>النسخة الممسوحة الأصلية غير مرفوعة بعد</strong><p>المقارنة بالأصل الممسوح متاحة حالياً للصفحات <strong>75 – 174</strong>، بينما هذه الصفحة الرقمية كاملة ومحقّقة بالكامل.</p></div>
+  </aside>
+</div>
+
+<!-- ==================== ص 58 — معارف (1 و 2) ==================== -->
+<div class="page-spread" id="page-p58" data-page-label="ص 58 — معارف (1–2)">
+  <section class="textbook-page" aria-label="الصفحة 58 — معارف">
+    <div class="section-tab tab-right tab-know">معارف</div>
+
+    <div class="know-topic" style="margin-top: 3mm;">
+      <div class="know-head">
+        <span class="know-num">1</span>
+        <span class="know-title">جملة معادلتين من الدرجة الأولى بمجهولين</span>
+        <span class="know-rule"></span>
+      </div>
+      <div class="know-grid">
+        <div class="know-box">
+          <div class="know-box-label">تعريف</div>
+          <p style="margin:0;">نسمّي <strong>جملة معادلتين من الدرجة الأولى بمجهولين</strong> <span class="math-inline">$x$</span> و <span class="math-inline">$y$</span> كل جملة من الشكل:
+          <span class="math-block" style="margin:1.5mm 0;">$\begin{cases} ax + by = c \\ a'x + b'y = c' \end{cases}$</span>
+          حيث <span class="math-inline">$a$</span>، <span class="math-inline">$b$</span>، <span class="math-inline">$c$</span>، <span class="math-inline">$a'$</span>، <span class="math-inline">$b'$</span>، <span class="math-inline">$c'$</span> أعداد حقيقية معلومة.</p>
+        </div>
+        <div class="example-col">
+          <div class="example-label">مثال</div>
+          <p style="margin:0;">
+            الجملة <span class="math-inline">$\begin{cases} x - 2y = 3 \\ 3x - 4y = 7 \end{cases}$</span> هي جملة معادلتين من الدرجة الأولى بمجهولين، حيث:<br>
+            <span class="math-inline">$a = 1$</span> ، <span class="math-inline">$b = -2$</span> ، <span class="math-inline">$c = 3$</span><br>
+            و <span class="math-inline">$a' = 3$</span> ، <span class="math-inline">$b' = -4$</span> ، <span class="math-inline">$c' = 7$</span>.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="know-topic">
+      <div class="know-head">
+        <span class="know-num">2</span>
+        <span class="know-title">حلّ جملة معادلتين من الدرجة الأولى بمجهولين جبريا</span>
+        <span class="know-rule"></span>
+      </div>
+      <div class="know-box">
+        <div class="know-box-label">تعريف</div>
+        <p style="margin:0 0 1.5mm;">نسمّي <strong>حلّا للجملة</strong> <span class="math-inline">$\begin{cases} ax + by = c \\ a'x + b'y = c' \end{cases}$</span> كلّ ثنائية <span class="math-inline">$(x_0 \,;\, y_0)$</span> تكون من أجلها معادلتا الجملة محقّقتين في آن واحد.</p>
+        <p style="margin:0; font-weight:700; color:#7A233A;">حلّ جملة معادلتين يعني إيجاد كلّ الثنائيات <span class="math-inline">$(x \,;\, y)$</span> التي تحقّق المعادلتين معا.</p>
+      </div>
+
+      <p style="margin:2mm 0 1mm;"><strong>في المثال السابق:</strong></p>
+      <p style="margin:0.8mm 0;">• من أجل <span class="math-inline">$x = 1$</span> و <span class="math-inline">$y = -1$</span> نجد: <span class="math-inline">$1 - 2(-1) = 3$</span> و <span class="math-inline">$3(1) - 4(-1) = 7$</span>، منه الثنائية <span class="math-inline">$(1 \,;\, -1)$</span> <strong>حلّ للجملة</strong>.</p>
+      <p style="margin:0.8mm 0 2mm;">• من أجل <span class="math-inline">$x = 3$</span> و <span class="math-inline">$y = 0$</span> نجد: <span class="math-inline">$3 - 2(0) = 3$</span> لكن <span class="math-inline">$3(3) - 4(0) = 9 \neq 7$</span>، منه <span class="math-inline">$(3 \,;\, 0)$</span> <strong>ليست حلّا للجملة</strong>.</p>
+
+      <div class="know-box" style="background:#FFF8F0; border-color:#E5B789;">
+        <div class="know-box-label" style="color:#A64D14;">ملاحظة مهمّة</div>
+        <p style="margin:0;">في الثنائية <span class="math-inline">$(x \,;\, y)$</span> <strong>الترتيب مهمّ</strong>؛ فالثنائية <span class="math-inline">$(1 \,;\, -1)$</span> تختلف عن <span class="math-inline">$(-1 \,;\, 1)$</span>: ففي الأولى <span class="math-inline">$x = 1$</span> و <span class="math-inline">$y = -1$</span> وهي حلّ، بينما في الثانية <span class="math-inline">$x = -1$</span> و <span class="math-inline">$y = 1$</span> وهي لا تحقّق الجملة.</p>
+      </div>
+
+      <div class="know-box" style="margin-top:2.5mm;">
+        <div class="know-box-label">حالات خاصة</div>
+        <p style="margin:0 0 1.5mm;"><strong>1) عدد غير منتهٍ من الحلول:</strong> الجملة <span class="math-inline">$\begin{cases} 2x + 6y = 4 \\ -x - 3y = -2 \end{cases}$</span> تبسّط إلى معادلة واحدة <span class="math-inline">$x + 3y = 2$</span>؛ ولكل قيمة نعطيها لـ <span class="math-inline">$x$</span> نجد قيمة موافقة لـ <span class="math-inline">$y$</span>، إذن للجملة <strong>عدد غير منتهٍ من الحلول</strong>.</p>
+        <p style="margin:0;"><strong>2) لا توجد حلول:</strong> الجملة <span class="math-inline">$\begin{cases} 3x - y = 1 \\ -6x + 2y = 4 \end{cases}$</span> تبسّط إلى <span class="math-inline">$\begin{cases} 3x - y = 1 \\ 3x - y = -2 \end{cases}$</span> وهذا مستحيل، إذن الجملة <strong>ليس لها حلول</strong>.</p>
+      </div>
+
+      <!-- Crisp SVG summarizing the 3 geometric cases -->
+      <div style="margin-top:2.5mm; text-align:center;">
+        <svg viewBox="0 0 420 74" width="100%" aria-label="التفسير البياني للحالات الثلاث لجملة معادلتين">
+          <g transform="translate(10,4)">
+            <rect x="0" y="0" width="124" height="66" rx="4" fill="#FBFBFD" stroke="#D2DCE4" stroke-width="1"/>
+            <line x1="16" y1="52" x2="106" y2="12" stroke="#C8543C" stroke-width="1.6"/>
+            <line x1="18" y1="14" x2="104" y2="50" stroke="#2D6E8E" stroke-width="1.6"/>
+            <circle cx="61" cy="32" r="3" fill="#1B1B1A"/>
+            <text x="62" y="61" text-anchor="middle" font-size="8.5" font-weight="700" font-family="sans-serif" fill="#1B1B1A">مستقيمان متقاطعان: حلّ وحيد</text>
+          </g>
+          <g transform="translate(148,4)">
+            <rect x="0" y="0" width="124" height="66" rx="4" fill="#FBFBFD" stroke="#D2DCE4" stroke-width="1"/>
+            <line x1="16" y1="44" x2="106" y2="14" stroke="#C8543C" stroke-width="1.6"/>
+            <line x1="16" y1="54" x2="106" y2="24" stroke="#2D6E8E" stroke-width="1.6"/>
+            <text x="62" y="61" text-anchor="middle" font-size="8.5" font-weight="700" font-family="sans-serif" fill="#1B1B1A">متوازيان تماما: لا يوجد حلّ</text>
+          </g>
+          <g transform="translate(286,4)">
+            <rect x="0" y="0" width="124" height="66" rx="4" fill="#FBFBFD" stroke="#D2DCE4" stroke-width="1"/>
+            <line x1="16" y1="48" x2="106" y2="14" stroke="#C8543C" stroke-width="3.2" opacity="0.45"/>
+            <line x1="16" y1="48" x2="106" y2="14" stroke="#2D6E8E" stroke-width="1.4" stroke-dasharray="5 3"/>
+            <text x="62" y="61" text-anchor="middle" font-size="8.5" font-weight="700" font-family="sans-serif" fill="#1B1B1A">منطبقان: ما لا نهاية من الحلول</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="page-num-tab pos-left">58</div>
+  </section>
+  <aside class="pdf-scan-panel">
+    <span class="pdf-scan-badge">PDF p. 60 · Book p. 58</span>
+    <div class="pdf-scan-missing" data-missing-scan="p58.jpg"><strong>النسخة الممسوحة الأصلية غير مرفوعة بعد</strong><p>المقارنة بالأصل الممسوح متاحة حالياً للصفحات <strong>75 – 174</strong>، بينما هذه الصفحة الرقمية كاملة ومحقّقة بالكامل.</p></div>
+  </aside>
+</div>
+
+<!-- ==================== ص 59 — طرائق ==================== -->
+<div class="page-spread" id="page-p59" data-page-label="ص 59 — طرائق">
+  <section class="textbook-page page-odd" aria-label="الصفحة 59 — طرائق">
+    <div class="section-tab tab-left tab-meth">طرائق</div>
+
+    <div class="method-topic" style="margin-top: 3.5mm;">
+      <div class="method-head">
+        <span class="method-title">• حلّ جملة معادلتين من الدرجة الأولى بمجهولين</span>
+        <span class="method-line"></span>
+      </div>
+
+      <p><span class="method-tag">تمرين:</span> حلّ كلّا من الجملتين الآتيتين:<br>
+      <span class="math-inline">$(1) \;\begin{cases} 4x + y = -1 \\ x - y = 6 \end{cases}$</span> &nbsp;&nbsp;&nbsp; و &nbsp;&nbsp;&nbsp; <span class="math-inline">$(2) \;\begin{cases} 3x + 2y = 12 \\ -3x + 5y = 9 \end{cases}$</span></p>
+
+      <p style="margin-bottom:1.5mm;"><span class="method-tag">حلّ:</span></p>
+
+      <table style="width:100%; border-collapse:collapse; margin-bottom:3mm; font-size:8.9pt; border:1.2px solid #84A98C;">
+        <tbody>
+          <tr style="vertical-align:top; background:#FFFFFF;">
+            <td style="width:50%; padding:3mm; border-left:1.2px solid #84A98C; line-height:1.72;">
+              <strong>حلّ الجملة (1) بطريقة التعويض:</strong><br>
+              من المعادلة الثانية <span class="math-inline">$x - y = 6$</span> ينتج أنّ <span class="math-inline">$y = x - 6$</span>.<br>
+              بتعويض <span class="math-inline">$y$</span> بالعبارة <span class="math-inline">$x - 6$</span> في المعادلة الأولى نجد:<br>
+              <span class="math-inline">$4x + (x - 6) = -1$</span><br>
+              أي <span class="math-inline">$5x - 6 = -1$</span> ومنه <span class="math-inline">$5x = 5$</span>، وبالتالي <span class="math-inline">$x = 1$</span>.<br>
+              نعوّض <span class="math-inline">$x = 1$</span> في <span class="math-inline">$y = x - 6$</span> فنجد <span class="math-inline">$y = 1 - 6 = -5$</span>.<br>
+              <strong>التحقّق:</strong><br>
+              <span class="math-inline">$4(1) + (-5) = -1$</span> و <span class="math-inline">$1 - (-5) = 6$</span>.<br>
+              إذن الثنائية <span class="math-inline">$(1 \,;\, -5)$</span> هي الحلّ الوحيد للجملة <span class="math-inline">$(1)$</span>.
+            </td>
+            <td style="width:50%; padding:3mm; line-height:1.72;">
+              <strong>حلّ الجملة (2) بطريقة الجمع والتعويض:</strong><br>
+              معاملا <span class="math-inline">$x$</span> متعاكسان (<span class="math-inline">$3$</span> و <span class="math-inline">$-3$</span>). بجمع المعادلتين طرفا إلى طرف نحصل على:<br>
+              <span class="math-inline">$(3x - 3x) + (2y + 5y) = 12 + 9$</span><br>
+              أي <span class="math-inline">$7y = 21$</span>، ومنه <span class="math-inline">$y = 3$</span>.<br>
+              نعوّض قيمة <span class="math-inline">$y = 3$</span> في المعادلة الأولى:<br>
+              <span class="math-inline">$3x + 2(3) = 12 \Rightarrow 3x = 6 \Rightarrow x = 2$</span>.<br>
+              <strong>التحقّق:</strong><br>
+              <span class="math-inline">$3(2) + 2(3) = 12$</span> و <span class="math-inline">$-3(2) + 5(3) = 9$</span>.<br>
+              إذن الثنائية <span class="math-inline">$(2 \,;\, 3)$</span> هي الحلّ الوحيد للجملة <span class="math-inline">$(2)$</span>.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="method-rule-box">
+        <div class="method-rule-label">طريقة</div>
+        <div class="method-rule-body">
+          لحلّ جملة معادلتين من الدرجة الأولى بمجهولين، يمكن استعمال إحدى الطريقتين:<br>
+          <strong>• طريقة التعويض:</strong> نعبّر عن أحد المجهولين بدلالة الآخر من إحدى المعادلتين، ثم نعوّضه في المعادلة الأخرى للحصول على معادلة بمجهول واحد.<br>
+          <strong>• طريقة الجمع:</strong> نضرب طرفي إحدى المعادلتين (أو كلتيهما) في معامل مناسب لجعل معاملي أحد المجهولين متعاكسين، ثم نجمع المعادلتين طرفا إلى طرف للتخلّص من ذلك المجهول.
+        </div>
+      </div>
+
+      <div class="my-turn-bar">دوري الآن</div>
+      <div class="my-turn-body">
+        <p style="margin:0 0 2mm;">حلّ كلّا من الجملتين الآتيتين مبيّنا طريقة الحلّ المختارة، ثم تحقّق من النتيجة:</p>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:4mm; text-align:center;">
+          <div><span class="math-inline">$\begin{cases} 3x + y = 7 \\ \dfrac{1}{2}x - y = 0 \end{cases}$</span></div>
+          <div><span class="math-inline">$\begin{cases} 5x - 2y = 11 \\ x + 4y = 11 \end{cases}$</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="chapter-ribbon">
+      <span class="chapter-ribbon-text">5 - جمل معادلتين من الدرجة الأولى لمجهولين</span>
+      <span class="chapter-ribbon-num">59</span>
+    </div>
+  </section>
+  <aside class="pdf-scan-panel">
+    <span class="pdf-scan-badge">PDF p. 61 · Book p. 59</span>
+    <div class="pdf-scan-missing" data-missing-scan="p59.jpg"><strong>النسخة الممسوحة الأصلية غير مرفوعة بعد</strong><p>المقارنة بالأصل الممسوح متاحة حالياً للصفحات <strong>75 – 174</strong>، بينما هذه الصفحة الرقمية كاملة ومحقّقة بالكامل.</p></div>
+  </aside>
+</div>

@@ -2,6 +2,8 @@ import { Suspense, lazy, useEffect, useState } from 'react';
 import { Loader2 } from 'lucide-react';
 import { LandingPortalView } from './components/LandingPortalView';
 import { StudentDiagnosticPortal } from './components/StudentDiagnosticPortal';
+import { Textbook4AMActionPayload, Textbook4AMViewer } from './components/Textbook4AMViewer';
+import { normalizeTextbookPageId } from './lib/textbook4amMap';
 
 // Educator Studio (including curriculum graph, skill universe, décortiqueur, exam generator, QA)
 // is strictly code-split and ONLY downloaded after server-verified educator sign-in.
@@ -9,9 +11,13 @@ const EducatorStudioShell = lazy(() => import('./components/EducatorStudioShell'
 
 const THEME_STORAGE_KEY = 'qed_studio_theme_v1';
 
-type PortalMode = 'landing' | 'student' | 'studio';
+type PortalMode = 'landing' | 'student' | 'studio' | 'textbook-4am';
 
-function parsePortalFromHash(hasEducatorSession: boolean): { mode: PortalMode; track?: string } {
+function parsePortalFromHash(hasEducatorSession: boolean): {
+  mode: PortalMode;
+  track?: string;
+  textbookPageId?: string;
+} {
   if (typeof window === 'undefined') return { mode: 'landing' };
   const raw = window.location.hash.replace(/^#\/?/, '').trim();
   if (!raw) return { mode: 'landing' };
@@ -23,6 +29,13 @@ function parsePortalFromHash(hasEducatorSession: boolean): { mode: PortalMode; t
   if (lower.startsWith('diagnostic/') || lower.startsWith('student/')) {
     const track = raw.split('/')[1]?.trim();
     return { mode: 'student', track: track || undefined };
+  }
+  if (lower === 'textbook-4am' || lower.startsWith('textbook-4am/')) {
+    const pageRaw = raw.split('/')[1]?.trim();
+    return {
+      mode: 'textbook-4am',
+      textbookPageId: pageRaw ? normalizeTextbookPageId(pageRaw) : 'page-cover',
+    };
   }
   if (lower === 'studio' && hasEducatorSession) {
     return { mode: 'studio' };
@@ -38,6 +51,17 @@ export default function App() {
   const [studentInitialTrack, setStudentInitialTrack] = useState<string | undefined>(
     initialRoute.track
   );
+  const [textbookPageId, setTextbookPageId] = useState<string>(
+    initialRoute.textbookPageId ?? 'page-cover'
+  );
+  const [textbookReturnPortal, setTextbookReturnPortal] = useState<'landing' | 'student'>(
+    'landing'
+  );
+  const [studioInitialIntent, setStudioInitialIntent] = useState<{
+    tab: 'universe' | 'decomposition' | 'textbook-4am';
+    skillId?: string;
+    nonce: number;
+  } | null>(null);
 
   const [darkMode, setDarkMode] = useState<boolean>(() => {
     try {
@@ -67,6 +91,9 @@ export default function App() {
       setPortalMode(next.mode);
       if (next.track) {
         setStudentInitialTrack(next.track);
+      }
+      if (next.textbookPageId) {
+        setTextbookPageId(next.textbookPageId);
       }
     };
     window.addEventListener('hashchange', onHashChange);
@@ -101,6 +128,21 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const navigateToTextbook4AM = (pageId?: string, fromPortal: 'landing' | 'student' = 'landing') => {
+    const normalized = normalizeTextbookPageId(pageId);
+    setTextbookPageId(normalized);
+    setTextbookReturnPortal(fromPortal);
+    setPortalMode('textbook-4am');
+    const targetHash =
+      normalized && normalized !== 'page-cover'
+        ? `#textbook-4am/${encodeURIComponent(normalized)}`
+        : '#textbook-4am';
+    if (window.location.hash !== targetHash) {
+      window.history.pushState(null, '', targetHash);
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const navigateToStudio = (token: string) => {
     setEducatorToken(token);
     setPortalMode('studio');
@@ -108,6 +150,27 @@ export default function App() {
       window.history.pushState(null, '', '#studio');
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleTextbookAction = (payload: Textbook4AMActionPayload) => {
+    if (payload.action === 'diagnostic') {
+      navigateToStudentDiagnostic(payload.track || '4AM');
+      return;
+    }
+    if (educatorToken) {
+      setStudioInitialIntent({
+        tab: payload.action === 'decortiqueur' ? 'decomposition' : 'universe',
+        skillId: payload.skillId,
+        nonce: Date.now(),
+      });
+      setPortalMode('studio');
+      if (window.location.hash !== '#studio') {
+        window.history.pushState(null, '', '#studio');
+      }
+      return;
+    }
+    // Student mode fallback: route directly to 4AM interactive diagnostic
+    navigateToStudentDiagnostic('4AM');
   };
 
   // ============================================================================
@@ -118,6 +181,7 @@ export default function App() {
       <LandingPortalView
         onStartStudentDiagnostic={navigateToStudentDiagnostic}
         onEnterStudio={navigateToStudio}
+        onOpenTextbook4AM={(pageId) => navigateToTextbook4AM(pageId, 'landing')}
         darkMode={darkMode}
         onToggleDark={() => setDarkMode((d) => !d)}
       />
@@ -125,7 +189,28 @@ export default function App() {
   }
 
   // ============================================================================
-  // PORTAL MODE 2: ISOLATED STUDENT DIAGNOSTIC PORTAL (QED v2.0 SPLIT-PANE)
+  // PORTAL MODE 2: EMBEDDED 4AM DIGITAL TEXTBOOK READER (14 CHAPTERS · 170 PAGES)
+  // ============================================================================
+  if (portalMode === 'textbook-4am') {
+    return (
+      <Textbook4AMViewer
+        initialPageId={textbookPageId}
+        darkMode={darkMode}
+        onToggleDark={() => setDarkMode((d) => !d)}
+        onBack={() =>
+          textbookReturnPortal === 'student'
+            ? navigateToStudentDiagnostic('4AM')
+            : navigateToLanding(false)
+        }
+        backLabel={textbookReturnPortal === 'student' ? 'العودة إلى التشخيص' : 'الصفحة الرئيسية'}
+        onStartDiagnostic={(track) => navigateToStudentDiagnostic(track || '4AM')}
+        onTextbookAction={handleTextbookAction}
+      />
+    );
+  }
+
+  // ============================================================================
+  // PORTAL MODE 3: ISOLATED STUDENT DIAGNOSTIC PORTAL (QED v2.0 SPLIT-PANE)
   // ============================================================================
   if (portalMode === 'student') {
     return (
@@ -134,6 +219,7 @@ export default function App() {
         darkMode={darkMode}
         onToggleDark={() => setDarkMode((d) => !d)}
         onNavigateLanding={() => navigateToLanding(false)}
+        onOpenTextbook4AM={(pageId) => navigateToTextbook4AM(pageId, 'student')}
         educatorToken={educatorToken}
         onEducatorAuthenticated={(token) => setEducatorToken(token)}
       />
@@ -141,13 +227,14 @@ export default function App() {
   }
 
   // ============================================================================
-  // PORTAL MODE 3: SERVER-VERIFIED LAZY-LOADED EDUCATOR STUDIO
+  // PORTAL MODE 4: SERVER-VERIFIED LAZY-LOADED EDUCATOR STUDIO
   // ============================================================================
   if (!educatorToken) {
     return (
       <LandingPortalView
         onStartStudentDiagnostic={navigateToStudentDiagnostic}
         onEnterStudio={navigateToStudio}
+        onOpenTextbook4AM={(pageId) => navigateToTextbook4AM(pageId, 'landing')}
         darkMode={darkMode}
         onToggleDark={() => setDarkMode((d) => !d)}
       />
@@ -168,7 +255,8 @@ export default function App() {
         darkMode={darkMode}
         onToggleDark={() => setDarkMode((d) => !d)}
         onExitStudio={() => navigateToLanding(true)}
-        onOpenStudentPortal={() => navigateToStudentDiagnostic()}
+        onOpenStudentPortal={(trackId) => navigateToStudentDiagnostic(trackId)}
+        initialIntent={studioInitialIntent}
       />
     </Suspense>
   );

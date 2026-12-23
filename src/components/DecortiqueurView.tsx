@@ -58,6 +58,10 @@ import {
   readStepEvidence,
   writeExerciseStepEvidence,
 } from '../lib/decortiqueurBridge';
+import {
+  getTextbook4amRefForSkill,
+  inferTextbook4amRefFromText,
+} from '../lib/textbook4amMap';
 
 export interface DecortiqueurJumpRequest {
   exerciseId: string;
@@ -68,6 +72,7 @@ export interface DecortiqueurJumpRequest {
 interface DecortiqueurViewProps {
   jumpRequest?: DecortiqueurJumpRequest | null;
   onTraceOnSkillMap?: (exerciseId: string) => void;
+  onOpenTextbook4AM?: (pageId?: string) => void;
 }
 
 type ScreenMode = 'library' | 'analyzer';
@@ -120,6 +125,7 @@ const FormattedStatement: React.FC<{ html: string }> = ({ html }) => {
 export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
   jumpRequest,
   onTraceOnSkillMap,
+  onOpenTextbook4AM,
 }) => {
   const initialLib = useMemo(() => loadMergedLibrary(), []);
   const [library, setLibrary] = useState<DecortiqueurExercise[]>(initialLib.exercises);
@@ -515,6 +521,37 @@ export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
 
           {screen === 'analyzer' && (
             <div className="flex flex-wrap items-center gap-2">
+              {onOpenTextbook4AM &&
+                (activeEx.gradeTrack === '4AM' || activeEx.level === '4AM') &&
+                (() => {
+                  const primarySkill = activeEx.skillIds?.[0] ?? activeEx.steps.find((s) => s.skillId)?.skillId;
+                  const tbRef =
+                    getTextbook4amRefForSkill(primarySkill) ||
+                    inferTextbook4amRefFromText('4AM', `${activeEx.chapter} ${activeEx.title}`);
+                  if (!tbRef) return null;
+                  return (
+                    <>
+                      <button
+                        type="button"
+                        onClick={() => onOpenTextbook4AM(tbRef.methodsPageId)}
+                        className="inline-flex h-8 items-center gap-1.5 rounded-md border border-[#1E6B52] bg-[#1E6B52] px-3 text-xs font-semibold text-white hover:bg-[#16533F]"
+                        title={`فتح ${tbRef.shortLabelAr} في كتاب 4AM الرقمي`}
+                      >
+                        <BookOpen className="h-3.5 w-3.5" />
+                        كتاب 4AM: طرائق (ص {tbRef.methodsPageNumber})
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => onOpenTextbook4AM(tbRef.exercisesPageId)}
+                        className="inline-flex h-8 items-center gap-1.5 rounded-md border border-[#1E6B52]/50 bg-[#ECFDF5] px-2.5 text-xs font-semibold text-[#065F46] hover:border-[#1E6B52] dark:border-[#34D399]/40 dark:bg-[#064E3B]/30 dark:text-[#A7F3D0]"
+                        title={`فتح تمارين أوظّف تعلّماتي للباب ${tbRef.chapterNumber}`}
+                      >
+                        <BookOpen className="h-3.5 w-3.5" />
+                        أوظّف (ص {tbRef.exercisesPageNumber})
+                      </button>
+                    </>
+                  );
+                })()}
               {onTraceOnSkillMap && (
                 <button
                   type="button"
@@ -964,6 +1001,44 @@ export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
                             </span>
                           )}
                         </div>
+
+                        {(ex.gradeTrack === '4AM' || ex.level === '4AM') &&
+                          (() => {
+                            const primarySkill =
+                              ex.skillIds?.[0] ?? ex.steps.find((s) => s.skillId)?.skillId;
+                            const tbRef =
+                              getTextbook4amRefForSkill(primarySkill) ||
+                              inferTextbook4amRefFromText('4AM', `${ex.chapter} ${ex.title}`);
+                            if (!tbRef) return null;
+                            return (
+                              <div className="mt-2.5 flex flex-wrap items-center gap-2 text-[11px]">
+                                <span
+                                  role={onOpenTextbook4AM ? 'link' : undefined}
+                                  tabIndex={onOpenTextbook4AM ? 0 : undefined}
+                                  onClick={(e) => {
+                                    if (!onOpenTextbook4AM) return;
+                                    e.stopPropagation();
+                                    onOpenTextbook4AM(tbRef.methodsPageId);
+                                  }}
+                                  onKeyDown={(e) => {
+                                    if (!onOpenTextbook4AM) return;
+                                    if (e.key === 'Enter' || e.key === ' ') {
+                                      e.preventDefault();
+                                      e.stopPropagation();
+                                      onOpenTextbook4AM(tbRef.methodsPageId);
+                                    }
+                                  }}
+                                  className="inline-flex items-center gap-1 rounded border border-[#1E6B52]/30 bg-[#ECFDF5] px-2 py-0.5 font-semibold text-[#065F46] hover:border-[#1E6B52] dark:border-[#34D399]/30 dark:bg-[#064E3B]/30 dark:text-[#A7F3D0]"
+                                >
+                                  <BookOpen className="h-3 w-3" />
+                                  <span>
+                                    كتاب 4AM · الباب {tbRef.chapterNumber} (ص {tbRef.methodsPageNumber}–
+                                    {tbRef.exercisesPageNumber})
+                                  </span>
+                                </span>
+                              </div>
+                            );
+                          })()}
                       </div>
 
                       {/* Card Footer with Structural Metrics & Explicit Inspection CTA */}

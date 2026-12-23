@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import {
   Activity,
+  BookOpen,
   CheckSquare,
   ClipboardCheck,
   Compass,
@@ -32,6 +33,7 @@ export type StudioTab =
   | 'universe'
   | 'path'
   | 'student-diagnostic'
+  | 'textbook-4am'
   | 'exam'
   | 'decomposition'
   | 'diagnostics'
@@ -105,6 +107,7 @@ const MAIN_NAV: Array<{
   { id: 'universe', label: 'الخريطة الوطنية', icon: Map },
   { id: 'path', label: 'المسار التعلّمي', icon: Route },
   { id: 'student-diagnostic', label: 'اختبار التلميذ التشخيصي', icon: GraduationCap },
+  { id: 'textbook-4am', label: 'كتاب 4AM الرقمي', icon: BookOpen },
   { id: 'decomposition', label: 'تفكيك التمارين', icon: GitBranch },
   { id: 'exam', label: 'مولّد الامتحانات', icon: FileText },
   { id: 'diagnostics', label: 'التشخيص والتحكيم', icon: ClipboardCheck },

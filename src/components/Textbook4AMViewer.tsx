@@ -1,0 +1,728 @@
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import {
+  ArrowRight,
+  Contrast,
+  PanelRightClose,
+  PanelRightOpen,
+  Printer,
+  Search,
+  X,
+} from 'lucide-react';
+import { Textbook4AMProbesPanel } from './Textbook4AMProbesPanel';
+import {
+  normalizeTextbookPageId,
+  TEXTBOOK_4AM_CHAPTERS,
+  Textbook4AMChapter,
+} from '../lib/textbook4amMap';
+import {
+  buildChapterFragment,
+  loadChapterHtml,
+  loadTextbookShadowCss,
+  resolveChapterNumForPage,
+  searchFullTextbook,
+  TextbookSearchResult,
+} from '../lib/textbook4amLoader';
+
+export interface Textbook4AMActionPayload {
+  action: 'diagnostic' | 'decortiqueur' | 'skill-map';
+  skillId?: string;
+  track?: string;
+  unit?: number;
+}
+
+export interface Textbook4AMViewerProps {
+  initialPageId?: string;
+  darkMode: boolean;
+  onToggleDark?: () => void;
+  onBack?: () => void;
+  backLabel?: string;
+  onStartDiagnostic?: (trackId?: string) => void;
+  onTextbookAction?: (payload: Textbook4AMActionPayload) => void;
+  embeddedInStudio?: boolean;
+}
+
+export const Textbook4AMViewer: React.FC<Textbook4AMViewerProps> = ({
+  initialPageId,
+  darkMode,
+  onToggleDark,
+  onBack,
+  backLabel = 'العودة',
+  onStartDiagnostic,
+  onTextbookAction,
+  embeddedInStudio = false,
+}) => {
+  const scrollContainerRef = useRef<HTMLDivElement | null>(null);
+  const shadowHostRef = useRef<HTMLDivElement | null>(null);
+  const shadowRootRef = useRef<ShadowRoot | null>(null);
+  const tbRootRef = useRef<HTMLDivElement | null>(null);
+  const stageRef = useRef<HTMLElement | null>(null);
+  const renderedChapterRef = useRef<number>(-1);
+  const observerRef = useRef<IntersectionObserver | null>(null);
+
+  const [loading, setLoading] = useState<boolean>(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [activeChapterNum, setActiveChapterNum] = useState<number>(() =>
+    resolveChapterNumForPage(initialPageId)
+  );
+  const [targetPageReq, setTargetPageReq] = useState<{
+    pageId: string;
+    pulse: boolean;
+    seq: number;
+  }>(() => ({
+    pageId: normalizeTextbookPageId(initialPageId),
+    pulse: false,
+    seq: 0,
+  }));
+  const [currentPageId, setCurrentPageId] = useState<string>(() =>
+    normalizeTextbookPageId(initialPageId)
+  );
+  const [currentPageLabel, setCurrentPageLabel] = useState<string>('الغلاف');
+  const [tocOpen, setTocOpen] = useState<boolean>(true);
+  const [qedLayerOn, setQedLayerOn] = useState<boolean>(true);
+  const [compareOn, setCompareOn] = useState<boolean>(false);
+  const [viewMode, setViewMode] = useState<'reader' | 'probes'>('reader');
+  const [searchQuery, setSearchQuery] = useState<string>('');
+  const [searchResults, setSearchResults] = useState<TextbookSearchResult[]>([]);
+
+  // Keep latest callbacks in refs for Shadow DOM click delegation
+  const actionCallbacksRef = useRef({ onTextbookAction, onStartDiagnostic });
+  useEffect(() => {
+    actionCallbacksRef.current = { onTextbookAction, onStartDiagnostic };
+  }, [onTextbookAction, onStartDiagnostic]);
+
+  const jumpToPage = useCallback((pageId: string, pulse = true) => {
+    const normalized = normalizeTextbookPageId(pageId);
+    const chNum = resolveChapterNumForPage(normalized);
+    setCurrentPageId(normalized);
+    setActiveChapterNum(chNum);
+    setViewMode('reader');
+    setTargetPageReq((prev) => ({ pageId: normalized, pulse, seq: prev.seq + 1 }));
+  }, []);
+
+  const jumpToChapter = useCallback((chNum: number) => {
+    const pageId =
+      chNum === 0
+        ? 'page-cover'
+        : TEXTBOOK_4AM_CHAPTERS.find((c) => c.chapterNumber === chNum)?.introPageId || 'page-p07';
+    jumpToPage(pageId, false);
+  }, [jumpToPage]);
+
+  // Sync external initialPageId changes
+  useEffect(() => {
+    if (!initialPageId) return;
+    jumpToPage(initialPageId, true);
+  }, [initialPageId, jumpToPage]);
+
+  // Helper to scroll directly to an element inside the Shadow Root
+  const scrollToShadowPage = useCallback((rawPageId: string, smooth: boolean, pulse: boolean) => {
+    const root = shadowRootRef.current;
+    const scroller = scrollContainerRef.current;
+    if (!root || !scroller) return;
+
+    const id = normalizeTextbookPageId(rawPageId);
+    const target =
+      root.getElementById(id) || root.getElementById(id.replace(/^page-p0/, 'page-p'));
+
+    if (!target) {
+      scroller.scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'auto' });
+      return;
+    }
+
+    target.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
+    const label = target.getAttribute('data-page-label') || id;
+    setCurrentPageId(target.id);
+    setCurrentPageLabel(label);
+
+    if (pulse) {
+      target.classList.remove('qed-highlight-pulse');
+      void target.offsetWidth;
+      target.classList.add('qed-highlight-pulse');
+      window.setTimeout(() => target.classList.remove('qed-highlight-pulse'), 1800);
+    }
+  }, []);
+
+  // Initialize isolated Shadow DOM host once (no nested iframe!)
+  useEffect(() => {
+    const host = shadowHostRef.current;
+    if (!host) return;
+
+    const shadow = host.shadowRoot || host.attachShadow({ mode: 'open' });
+    shadowRootRef.current = shadow;
+
+    if (!shadow.querySelector('.tb-root')) {
+      const styleEl = document.createElement('style');
+      styleEl.setAttribute('data-tb-style', '1');
+      shadow.appendChild(styleEl);
+
+      const tbRoot = document.createElement('div');
+      tbRoot.className = 'tb-root qed-embedded show-qed-layer';
+      tbRoot.setAttribute('dir', 'rtl');
+
+      const main = document.createElement('main');
+      main.className = 'book-stage';
+      tbRoot.appendChild(main);
+      shadow.appendChild(tbRoot);
+
+      tbRootRef.current = tbRoot;
+      stageRef.current = main;
+    } else {
+      tbRootRef.current = shadow.querySelector('.tb-root');
+      stageRef.current = shadow.querySelector('.book-stage');
+    }
+
+    const handleShadowClick = (e: Event) => {
+      const target = e.target as Element | null;
+      if (!target || !target.closest) return;
+
+      const navBtn = target.closest('button[data-nav-chapter]') as HTMLButtonElement | null;
+      if (navBtn) {
+        const nextCh = Number(navBtn.dataset.navChapter);
+        if (!Number.isNaN(nextCh)) {
+          jumpToChapter(nextCh);
+        }
+        return;
+      }
+
+      const pageLink = target.closest('a[href^="#page-"]') as HTMLAnchorElement | null;
+      if (pageLink) {
+        e.preventDefault();
+        const href = pageLink.getAttribute('href');
+        if (href) jumpToPage(href, true);
+        return;
+      }
+
+      const qedLink = target.closest('a[data-qed-action]') as HTMLAnchorElement | null;
+      if (qedLink) {
+        e.preventDefault();
+        const rawAction = qedLink.getAttribute('data-qed-action') || 'diagnostic';
+        const action: Textbook4AMActionPayload['action'] =
+          rawAction === 'decortiqueur' || rawAction === 'skill-map' ? rawAction : 'diagnostic';
+        const unitRaw = qedLink.getAttribute('data-unit');
+        const payload: Textbook4AMActionPayload = {
+          action,
+          skillId: qedLink.getAttribute('data-skill-id') || undefined,
+          track: qedLink.getAttribute('data-track') || '4AM',
+          unit: unitRaw ? Number(unitRaw) : undefined,
+        };
+        const { onTextbookAction: onAct, onStartDiagnostic: onDiag } = actionCallbacksRef.current;
+        if (onAct) {
+          onAct(payload);
+        } else if (onDiag) {
+          onDiag(payload.track || '4AM');
+        }
+      }
+    };
+
+    shadow.addEventListener('click', handleShadowClick);
+    return () => {
+      shadow.removeEventListener('click', handleShadowClick);
+      observerRef.current?.disconnect();
+    };
+  }, [jumpToChapter, jumpToPage]);
+
+  // Toggle QED layer & original-scan comparison classes on Shadow DOM root
+  useEffect(() => {
+    const tbRoot = tbRootRef.current;
+    if (!tbRoot) return;
+    tbRoot.classList.toggle('show-qed-layer', qedLayerOn);
+    tbRoot.classList.toggle('qa-compare', compareOn);
+  }, [qedLayerOn, compareOn]);
+
+  // Load scoped CSS + active chapter HTML directly into Shadow DOM on demand
+  useEffect(() => {
+    let cancelled = false;
+
+    const loadAndRender = async () => {
+      const shadow = shadowRootRef.current;
+      const stage = stageRef.current;
+      if (!shadow || !stage) return;
+
+      // Fast path: already rendered this chapter — just scroll to requested page
+      if (renderedChapterRef.current === activeChapterNum && stage.childNodes.length > 0) {
+        setLoading(false);
+        scrollToShadowPage(targetPageReq.pageId, true, targetPageReq.pulse);
+        return;
+      }
+
+      setLoading(true);
+      setLoadError(null);
+
+      try {
+        const [cssText, { chapter, html }] = await Promise.all([
+          loadTextbookShadowCss(),
+          loadChapterHtml(activeChapterNum),
+        ]);
+        if (cancelled) return;
+
+        const styleEl = shadow.querySelector('style[data-tb-style="1"]');
+        if (styleEl && !styleEl.textContent) {
+          styleEl.textContent = cssText;
+        }
+
+        const fragment = buildChapterFragment(html, chapter.num);
+        stage.replaceChildren(fragment);
+        renderedChapterRef.current = chapter.num;
+        setLoading(false);
+
+        // Set up scroll observer for live page label updates
+        observerRef.current?.disconnect();
+        const scroller = scrollContainerRef.current;
+        if (scroller && typeof IntersectionObserver !== 'undefined') {
+          const spreads = stage.querySelectorAll('.page-spread');
+          observerRef.current = new IntersectionObserver(
+            (entries) => {
+              let best: IntersectionObserverEntry | null = null;
+              for (const entry of entries) {
+                if (
+                  entry.isIntersecting &&
+                  (!best || entry.intersectionRatio > best.intersectionRatio)
+                ) {
+                  best = entry;
+                }
+              }
+              if (best?.target?.id) {
+                setCurrentPageId(best.target.id);
+                setCurrentPageLabel(
+                  best.target.getAttribute('data-page-label') || chapter.title
+                );
+              }
+            },
+            { root: scroller, threshold: [0.25, 0.55] }
+          );
+          spreads.forEach((sp) => observerRef.current?.observe(sp));
+        }
+
+        requestAnimationFrame(() => {
+          if (!cancelled) {
+            scrollToShadowPage(targetPageReq.pageId, false, targetPageReq.pulse);
+          }
+        });
+      } catch (err) {
+        if (!cancelled) {
+          console.error('Failed to load 4AM textbook chapter:', err);
+          setLoadError('تعذّر تحميل صفحات هذا الباب. يُرجى المحاولة مجدداً.');
+          setLoading(false);
+        }
+      }
+    };
+
+    void loadAndRender();
+    return () => {
+      cancelled = true;
+    };
+  }, [activeChapterNum, targetPageReq, scrollToShadowPage]);
+
+  // Trigger live full-book search (lazily indexed on first query)
+  useEffect(() => {
+    const q = searchQuery.trim();
+    if (q.length < 2) {
+      setSearchResults([]);
+      return;
+    }
+    let cancelled = false;
+    const timer = window.setTimeout(() => {
+      void searchFullTextbook(q).then((res) => {
+        if (!cancelled) setSearchResults(res);
+      });
+    }, 180);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+    };
+  }, [searchQuery]);
+
+  const handlePrint = () => {
+    if (viewMode !== 'reader') {
+      setViewMode('reader');
+      window.setTimeout(() => window.print(), 100);
+    } else {
+      window.print();
+    }
+  };
+
+  const numericChapters = useMemo(
+    () => TEXTBOOK_4AM_CHAPTERS.filter((c) => c.sectionAr === 'الأنشطة العددية وتنظيم المعطيات'),
+    []
+  );
+  const geometryChapters = useMemo(
+    () => TEXTBOOK_4AM_CHAPTERS.filter((c) => c.sectionAr === 'الأنشطة الهندسية'),
+    []
+  );
+
+  const renderChapterRow = (ch: Textbook4AMChapter) => {
+    const isActive = activeChapterNum === ch.chapterNumber;
+    const idxStr = String(ch.chapterNumber).padStart(2, '0');
+    return (
+      <li key={ch.chapterNumber}>
+        <button
+          type="button"
+          onClick={() => jumpToPage(ch.introPageId, false)}
+          className={`group flex w-full items-baseline justify-between gap-2.5 rounded px-2.5 py-2 text-right transition-colors ${
+            isActive
+              ? 'bg-[#EAE6DC] text-[#141413] dark:bg-[#1E232E] dark:text-[#F5F4F0]'
+              : 'text-[#3A3833] hover:bg-[#F1EEE6] hover:text-[#141413] dark:text-[#B4B2AA] dark:hover:bg-[#171B24] dark:hover:text-[#F5F4F0]'
+          }`}
+        >
+          <span className="flex min-w-0 items-baseline gap-2">
+            <span className="shrink-0 font-mono text-[11px] tabular-nums text-[#7C7970] dark:text-[#787E8C]">
+              {idxStr}
+            </span>
+            <span className={`truncate text-[13px] ${isActive ? 'font-bold' : 'font-medium'}`}>
+              {ch.titleAr}
+            </span>
+          </span>
+          <span className="shrink-0 font-mono text-[11px] tabular-nums text-[#8A877E] dark:text-[#6E7482]">
+            {ch.startPage}–{ch.endPage}
+          </span>
+        </button>
+
+        {/* Progressive disclosure: clean unboxed section anchors ONLY for the active chapter */}
+        {isActive && (
+          <div className="flex items-center gap-2 pr-8 pb-2 pt-1 text-[11.5px] text-[#5C5A54] dark:text-[#989DA8]">
+            <button
+              type="button"
+              onClick={() => jumpToPage(ch.knowledgePageId, true)}
+              className="hover:text-[#141413] hover:underline dark:hover:text-[#F5F4F0]"
+            >
+              معارف
+            </button>
+            <span aria-hidden="true" className="text-[#C2BEB3] dark:text-[#3A404D]">
+              ·
+            </span>
+            <button
+              type="button"
+              onClick={() => jumpToPage(ch.methodsPageId, true)}
+              className="hover:text-[#141413] hover:underline dark:hover:text-[#F5F4F0]"
+            >
+              طرائق
+            </button>
+            <span aria-hidden="true" className="text-[#C2BEB3] dark:text-[#3A404D]">
+              ·
+            </span>
+            <button
+              type="button"
+              onClick={() => jumpToPage(ch.exercisesPageId, true)}
+              className="hover:text-[#141413] hover:underline dark:hover:text-[#F5F4F0]"
+            >
+              أوظّف
+            </button>
+            <span aria-hidden="true" className="text-[#C2BEB3] dark:text-[#3A404D]">
+              ·
+            </span>
+            <button
+              type="button"
+              onClick={() => jumpToPage(ch.checkPageId, true)}
+              className="hover:text-[#141413] hover:underline dark:hover:text-[#F5F4F0]"
+            >
+              أؤكّد
+            </button>
+          </div>
+        )}
+      </li>
+    );
+  };
+
+  return (
+    <div
+      dir="rtl"
+      className={`flex flex-col bg-[#F4F1EA] text-[#141413] dark:bg-[#0F1115] dark:text-[#F1EFEA] ${
+        embeddedInStudio ? 'h-screen' : 'h-screen min-h-screen'
+      }`}
+    >
+      {/* Calm 3-Zone Editorial Top Bar (48px single-row, hidden on print) */}
+      <header className="no-print flex h-12 shrink-0 items-center justify-between gap-6 border-b border-[#E0DDD3] bg-[#FAF9F5] px-4 dark:border-[#232732] dark:bg-[#12151C]">
+        {/* Zone 1: Navigation context & single-line book title */}
+        <div className="flex min-w-0 items-center gap-3">
+          {!embeddedInStudio && onBack && (
+            <button
+              type="button"
+              onClick={onBack}
+              className="inline-flex shrink-0 items-center gap-1.5 text-xs font-medium text-[#57554F] transition-colors hover:text-[#141413] dark:text-[#9CA1AC] dark:hover:text-[#F1EFEA]"
+            >
+              <ArrowRight className="h-3.5 w-3.5" />
+              <span className="whitespace-nowrap">{backLabel}</span>
+            </button>
+          )}
+
+          {!embeddedInStudio && onBack && (
+            <span className="h-3.5 w-px bg-[#DAD6CB] dark:bg-[#2A2F3D]" aria-hidden="true" />
+          )}
+
+          <button
+            type="button"
+            onClick={() => setTocOpen((v) => !v)}
+            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded text-[#57554F] transition-colors hover:bg-[#ECE9E0] hover:text-[#141413] dark:text-[#9CA1AC] dark:hover:bg-[#1D222D] dark:hover:text-[#F1EFEA]"
+            title={tocOpen ? 'إخفاء الفهرس' : 'إظهار الفهرس'}
+            aria-label={tocOpen ? 'إخفاء الفهرس' : 'إظهار الفهرس'}
+          >
+            {tocOpen ? (
+              <PanelRightClose className="h-4 w-4" />
+            ) : (
+              <PanelRightOpen className="h-4 w-4" />
+            )}
+          </button>
+
+          <div className="flex min-w-0 items-baseline gap-2">
+            <h1 className="truncate whitespace-nowrap text-sm font-bold tracking-tight text-[#141413] dark:text-[#F1EFEA]">
+              كتاب الرياضيات · 4AM
+            </h1>
+            <span
+              className="hidden truncate text-xs text-[#75726A] sm:inline dark:text-[#868B96]"
+              aria-live="polite"
+            >
+              · {currentPageLabel}
+            </span>
+          </div>
+        </div>
+
+        {/* Zone 2: Clean typographic view tabs */}
+        <nav className="flex h-full shrink-0 items-center gap-5" aria-label="أوضاع عرض الكتاب">
+          <button
+            type="button"
+            onClick={() => setViewMode('reader')}
+            className={`relative flex h-full items-center whitespace-nowrap text-xs font-semibold transition-colors ${
+              viewMode === 'reader'
+                ? 'text-[#141413] dark:text-[#F1EFEA]'
+                : 'text-[#6B6860] hover:text-[#141413] dark:text-[#8E939E] dark:hover:text-[#F1EFEA]'
+            }`}
+          >
+            <span>الصفحات</span>
+            {viewMode === 'reader' && (
+              <span className="absolute inset-x-0 bottom-0 h-[2px] bg-[#141413] dark:bg-[#F1EFEA]" />
+            )}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setViewMode('probes')}
+            className={`relative flex h-full items-center whitespace-nowrap text-xs font-semibold transition-colors ${
+              viewMode === 'probes'
+                ? 'text-[#141413] dark:text-[#F1EFEA]'
+                : 'text-[#6B6860] hover:text-[#141413] dark:text-[#8E939E] dark:hover:text-[#F1EFEA]'
+            }`}
+          >
+            <span>مسابير أؤكّد (105)</span>
+            {viewMode === 'probes' && (
+              <span className="absolute inset-x-0 bottom-0 h-[2px] bg-[#141413] dark:bg-[#F1EFEA]" />
+            )}
+          </button>
+        </nav>
+
+        {/* Zone 3: Quiet text utilities + single restrained ink primary action */}
+        <div className="flex shrink-0 items-center gap-4">
+          {viewMode === 'reader' && (
+            <div className="hidden items-center gap-3.5 text-xs md:flex">
+              <button
+                type="button"
+                onClick={() => setQedLayerOn((v) => !v)}
+                aria-pressed={qedLayerOn}
+                className={`whitespace-nowrap transition-colors ${
+                  qedLayerOn
+                    ? 'font-semibold text-[#1B3B6F] underline decoration-[#1B3B6F]/50 underline-offset-4 dark:text-[#93C5FD] dark:decoration-[#93C5FD]/50'
+                    : 'text-[#6B6860] hover:text-[#141413] dark:text-[#8E939E] dark:hover:text-[#F1EFEA]'
+                }`}
+                title="إظهار أو إخفاء روابط التشخيص والتفكيك الذري داخل صفحات الكتاب"
+              >
+                طبقة QED
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setCompareOn((v) => !v)}
+                aria-pressed={compareOn}
+                className={`whitespace-nowrap transition-colors ${
+                  compareOn
+                    ? 'font-semibold text-[#1B3B6F] underline decoration-[#1B3B6F]/50 underline-offset-4 dark:text-[#93C5FD] dark:decoration-[#93C5FD]/50'
+                    : 'text-[#6B6860] hover:text-[#141413] dark:text-[#8E939E] dark:hover:text-[#F1EFEA]'
+                }`}
+                title="مقارنة صفحة HTML بالنسخة الممسوحة الأصلية (متاحة للصفحات 75–174)"
+              >
+                مقارنة بالأصل
+              </button>
+
+              <button
+                type="button"
+                onClick={handlePrint}
+                className="inline-flex items-center gap-1 whitespace-nowrap text-[#57554F] transition-colors hover:text-[#141413] dark:text-[#9CA1AC] dark:hover:text-[#F1EFEA]"
+                title="طباعة الباب الحالي بصيغة A4"
+              >
+                <Printer className="h-3.5 w-3.5" />
+                <span>طباعة A4</span>
+              </button>
+            </div>
+          )}
+
+          {onStartDiagnostic && (
+            <button
+              type="button"
+              onClick={() => onStartDiagnostic('4AM')}
+              className="whitespace-nowrap rounded bg-[#141413] px-3.5 py-1.5 text-xs font-semibold text-[#FAF9F5] transition-colors hover:bg-[#2B2A27] dark:bg-[#F1EFEA] dark:text-[#141413] dark:hover:bg-[#DCD9D0]"
+            >
+              تشخيص 4AM
+            </button>
+          )}
+
+          {onToggleDark && !embeddedInStudio && (
+            <button
+              type="button"
+              onClick={onToggleDark}
+              className="inline-flex h-8 w-8 items-center justify-center rounded text-[#57554F] transition-colors hover:bg-[#ECE9E0] hover:text-[#141413] dark:text-[#9CA1AC] dark:hover:bg-[#1D222D] dark:hover:text-[#F1EFEA]"
+              title={darkMode ? 'الوضع النهاري' : 'الوضع الليلي'}
+              aria-label={darkMode ? 'الوضع النهاري' : 'الوضع الليلي'}
+            >
+              <Contrast className="h-3.5 w-3.5" />
+            </button>
+          )}
+        </div>
+      </header>
+
+      {/* Main Split Area: Flat Editorial TOC + Native Shadow-DOM Textbook Stage */}
+      <div className="relative flex min-h-0 flex-1 overflow-hidden">
+        {tocOpen && (
+          <aside className="no-print flex w-64 shrink-0 flex-col border-l border-[#E0DDD3] bg-[#FAF9F5] dark:border-[#232732] dark:bg-[#12151C]">
+            {/* Minimal border-bottom search input */}
+            <div className="border-b border-[#E8E5DC] px-3 py-2.5 dark:border-[#212530]">
+              <div className="relative">
+                <Search className="pointer-events-none absolute top-1/2 right-2 h-3.5 w-3.5 -translate-y-1/2 text-[#8A877E]" />
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="بحث في الصفحات…"
+                  className="h-8 w-full bg-transparent pr-7 pl-6 text-xs text-[#141413] placeholder:text-[#8A877E] focus:outline-none dark:text-[#F1EFEA] dark:placeholder:text-[#6E7482]"
+                />
+                {searchQuery && (
+                  <button
+                    type="button"
+                    onClick={() => setSearchQuery('')}
+                    className="absolute top-1/2 left-1.5 -translate-y-1/2 text-[#75726A] hover:text-[#141413] dark:hover:text-[#F1EFEA]"
+                    aria-label="مسح البحث"
+                  >
+                    <X className="h-3.5 w-3.5" />
+                  </button>
+                )}
+              </div>
+            </div>
+
+            {/* Flat unboxed Table of Contents OR Search Results */}
+            <nav className="flex-1 overflow-y-auto px-2 py-3" aria-label="فهرس أبواب الكتاب">
+              {searchQuery.trim().length >= 2 ? (
+                <div>
+                  <div className="px-2.5 pb-2 text-[11px] font-medium text-[#75726A] dark:text-[#868B96]">
+                    النتائج ({searchResults.length})
+                  </div>
+                  {searchResults.length === 0 ? (
+                    <p className="px-2.5 py-4 text-xs text-[#75726A] dark:text-[#868B96]">
+                      لا توجد نتائج مطابقة لـ «{searchQuery}».
+                    </p>
+                  ) : (
+                    <ul className="divide-y divide-[#ECE9E0] dark:divide-[#1E232E]">
+                      {searchResults.map((r) => (
+                        <li key={r.pageId}>
+                          <button
+                            type="button"
+                            onClick={() => jumpToPage(r.pageId, true)}
+                            className="block w-full px-2.5 py-2.5 text-right transition-colors hover:bg-[#F1EEE6] dark:hover:bg-[#171B24]"
+                          >
+                            <div className="text-xs font-semibold text-[#1B3B6F] dark:text-[#93C5FD]">
+                              {r.label}
+                            </div>
+                            <p className="mt-0.5 line-clamp-2 text-[11px] leading-relaxed text-[#5C5A54] dark:text-[#989DA8]">
+                              {r.snippet}
+                            </p>
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              ) : (
+                <div className="space-y-5">
+                  {/* Front Matter */}
+                  <ul>
+                    <li>
+                      <button
+                        type="button"
+                        onClick={() => jumpToPage('page-cover', false)}
+                        className={`flex w-full items-baseline justify-between rounded px-2.5 py-1.5 text-right text-[13px] transition-colors ${
+                          activeChapterNum === 0
+                            ? 'bg-[#EAE6DC] font-bold text-[#141413] dark:bg-[#1E232E] dark:text-[#F5F4F0]'
+                            : 'font-medium text-[#3A3833] hover:bg-[#F1EEE6] dark:text-[#B4B2AA] dark:hover:bg-[#171B24]'
+                        }`}
+                      >
+                        <span>الغلاف والفهرس</span>
+                        <span className="font-mono text-[11px] tabular-nums text-[#8A877E]">
+                          1–6
+                        </span>
+                      </button>
+                    </li>
+                  </ul>
+
+                  {/* Section 1: Numeric & Data */}
+                  <div>
+                    <div className="px-2.5 pb-1.5 text-[11px] font-semibold text-[#75726A] dark:text-[#7E8492]">
+                      الأنشطة العددية وتنظيم المعطيات
+                    </div>
+                    <ul className="space-y-0.5">{numericChapters.map(renderChapterRow)}</ul>
+                  </div>
+
+                  {/* Section 2: Geometry */}
+                  <div>
+                    <div className="px-2.5 pb-1.5 text-[11px] font-semibold text-[#75726A] dark:text-[#7E8492]">
+                      الأنشطة الهندسية
+                    </div>
+                    <ul className="space-y-0.5">{geometryChapters.map(renderChapterRow)}</ul>
+                  </div>
+                </div>
+              )}
+            </nav>
+          </aside>
+        )}
+
+        {/* Textbook Stage: Native Shadow DOM (Zero nested iframe — works reliably in AI Studio Preview) */}
+        <div className="relative min-w-0 flex-1 bg-[#E5E3DC] dark:bg-[#14171F]">
+          {viewMode === 'probes' && (
+            <div className="no-print absolute inset-0 z-20">
+              <Textbook4AMProbesPanel
+                initialChapter={activeChapterNum > 0 ? activeChapterNum : 1}
+                onJumpToPage={(pageId) => jumpToPage(pageId, true)}
+                onStartDiagnostic={onStartDiagnostic}
+              />
+            </div>
+          )}
+
+          {loading && viewMode === 'reader' && (
+            <div className="no-print pointer-events-none absolute inset-0 z-10 flex items-center justify-center bg-[#E5E3DC]/80 dark:bg-[#14171F]/80">
+              <span className="text-xs font-medium text-[#57554F] dark:text-[#9CA1AC]">
+                جاري فتح الباب…
+              </span>
+            </div>
+          )}
+
+          {loadError && viewMode === 'reader' && (
+            <div className="no-print absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-[#F4F1EA] p-6 text-center dark:bg-[#0F1115]">
+              <p className="text-sm font-medium text-[#B53D32] dark:text-[#FCA5A5]">{loadError}</p>
+              <button
+                type="button"
+                onClick={() => {
+                  renderedChapterRef.current = -1;
+                  setTargetPageReq((prev) => ({ ...prev, seq: prev.seq + 1 }));
+                }}
+                className="rounded bg-[#141413] px-4 py-1.5 text-xs font-semibold text-[#FAF9F5] dark:bg-[#F1EFEA] dark:text-[#141413]"
+              >
+                إعادة المحاولة
+              </button>
+            </div>
+          )}
+
+          <div
+            ref={scrollContainerRef}
+            className="h-full w-full overflow-y-auto"
+          >
+            <div ref={shadowHostRef} className="min-h-full w-full" />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};

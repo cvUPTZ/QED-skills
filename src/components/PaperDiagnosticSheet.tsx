@@ -12,6 +12,27 @@ import {
   isEmbeddedIframe,
 } from '../lib/paperPdfExport';
 
+export interface PaperPublicationGateMeta {
+  previewMode: 'student_published_only' | 'educator_preview';
+  totalInScope: number;
+  publishedCount: number;
+  blockedCount: number;
+  blockedByState: {
+    draft: number;
+    rejected: number;
+    retired: number;
+    other: number;
+  };
+  noticeAr: string | null;
+}
+
+export interface PaperRemediationLoop {
+  workedExampleAr: string;
+  guidedPracticeHints: string[];
+  independentTransferTaskAr: string;
+  delayedRetentionCheckAr: string;
+}
+
 export interface PaperStudentItem {
   questionNumber: number;
   lessonTitleAr: string;
@@ -24,11 +45,17 @@ export interface PaperStudentItem {
   hasFigure: boolean;
   actionVerbAr: string;
   points: number | null;
+  qaGate?: string;
+  qaBadgeAr?: string;
 }
 
 export interface PaperEducatorItem {
   questionNumber: number;
   skillId: string;
+  stepId?: string | null;
+  exerciseId?: string | null;
+  qaGate?: string;
+  qaBadgeAr?: string;
   lessonTitleAr: string;
   unit: number;
   expectedAnswerAr: string;
@@ -55,6 +82,7 @@ export interface PaperEducatorItem {
     textAr: string;
   }>;
   transferPromptAr: string;
+  remediationLoop?: PaperRemediationLoop;
 }
 
 export interface PaperDiagnosticPacket {
@@ -63,12 +91,15 @@ export interface PaperDiagnosticPacket {
   grade: string;
   cycle: 'Primary' | 'Middle' | 'High';
   cycleAr: string;
+  ageTier?: 'T1' | 'T2' | 'T3' | 'T4';
   trackLabelAr: string;
   termLabelAr: string;
   schoolYearAr: string;
   studentName: string;
   generatedAtIso: string;
   totalQuestions: number;
+  publicationGate?: PaperPublicationGateMeta;
+  scientificNeutralityAr?: string;
   studentItems: PaperStudentItem[];
   educatorItems: PaperEducatorItem[] | null;
 }
@@ -110,86 +141,186 @@ function formatExerciseOrdinal(num: number): string {
 
 /* ============================================================================
    MONOCHROME VECTOR GEOMETRY / GRAPHING SHEET (PRINT-READY SVG)
+   Supports 5mm calibrated millimeter grid for High School (T4: 1AS–3AS).
    ============================================================================ */
-const PrintableGeoCanvas: React.FC<{ board: AdaptiveBoardType }> = ({ board }) => {
+const PrintableGeoCanvas: React.FC<{
+  board: AdaptiveBoardType;
+  isHighSchool?: boolean;
+}> = ({ board, isHighSchool = false }) => {
   const width = 640;
-  const height = board === 'numberline' ? 104 : 206;
+  // On A4 printable width (~186mm -> 640px), 5mm ≈ 17.2px (so 10mm = 34.4px)
+  const step5mm = 17.2;
+  const height = board === 'numberline' ? 104 : isHighSchool ? 226 : 206;
 
   return (
     <div className="qp-geo-frame">
-      <svg className="qp-geo-svg" viewBox={`0 0 ${width} ${height}`} width="100%">
+      <svg
+        className="qp-geo-svg"
+        viewBox={`0 0 ${width} ${height}`}
+        width="100%"
+        direction="ltr"
+        style={{ direction: 'ltr', unicodeBidi: 'isolate' }}
+      >
         <rect x="0" y="0" width={width} height={height} fill="#FFFFFF" />
 
         {board === 'plane' && (
           <>
-            {Array.from({ length: 31 }).map((_, i) => {
-              const x = 20 + i * 20;
-              return (
-                <line
-                  key={`vx-${i}`}
-                  x1={x}
-                  y1="10"
-                  x2={x}
-                  y2={height - 10}
-                  stroke={x === 320 ? '#0A0E1A' : '#DFDCD5'}
-                  strokeWidth={x === 320 ? 1.25 : 0.65}
-                />
-              );
-            })}
-            {Array.from({ length: 10 }).map((_, i) => {
-              const y = 13 + i * 20;
-              return (
-                <line
-                  key={`hy-${i}`}
-                  x1="10"
-                  y1={y}
-                  x2={width - 10}
-                  y2={y}
-                  stroke={y === 103 ? '#0A0E1A' : '#DFDCD5'}
-                  strokeWidth={y === 103 ? 1.25 : 0.65}
-                />
-              );
-            })}
-            <polygon points={`${width - 10},103 ${width - 18},99 ${width - 18},107`} fill="#0A0E1A" />
-            <polygon points="320,10 316,18 324,18" fill="#0A0E1A" />
-            <text x="311" y="116" fontSize="11" fontFamily="STIX Two Text, Georgia, serif" fontStyle="italic" fill="#0A0E1A">O</text>
-            <text x="340" y="116" fontSize="10" fontFamily="STIX Two Text, Georgia, serif" fill="#292524">1</text>
-            <text x="309" y="87" fontSize="10" fontFamily="STIX Two Text, Georgia, serif" fill="#292524">1</text>
-            <text x={width - 22} y="95" fontSize="11" fontFamily="STIX Two Text, Georgia, serif" fontStyle="italic" fill="#0A0E1A">x</text>
-            <text x="328" y="22" fontSize="11" fontFamily="STIX Two Text, Georgia, serif" fontStyle="italic" fill="#0A0E1A">y</text>
+            {isHighSchool ? (
+              <>
+                {Array.from({ length: 37 }).map((_, i) => {
+                  const x = 10.8 + i * step5mm;
+                  const isAxis = i === 18;
+                  const isMajor = (i - 18) % 2 === 0;
+                  return (
+                    <line
+                      key={`vx5-${i}`}
+                      x1={x}
+                      y1="8"
+                      x2={x}
+                      y2={height - 8}
+                      stroke={isAxis ? '#000000' : isMajor ? '#9E9E9E' : '#D6D6D6'}
+                      strokeWidth={isAxis ? 1.3 : isMajor ? 0.65 : 0.4}
+                    />
+                  );
+                })}
+                {Array.from({ length: 13 }).map((_, i) => {
+                  const y = 9.8 + i * step5mm;
+                  const isAxis = i === 6;
+                  const isMajor = (i - 6) % 2 === 0;
+                  return (
+                    <line
+                      key={`hy5-${i}`}
+                      x1="8"
+                      y1={y}
+                      x2={width - 8}
+                      y2={y}
+                      stroke={isAxis ? '#000000' : isMajor ? '#9E9E9E' : '#D6D6D6'}
+                      strokeWidth={isAxis ? 1.3 : isMajor ? 0.65 : 0.4}
+                    />
+                  );
+                })}
+                <polygon points={`${width - 8},113 ${width - 16},109 ${width - 16},117`} fill="#000000" />
+                <polygon points="320.4,8 316.4,16 324.4,16" fill="#000000" />
+                <text x="310" y="126" fontSize="11" fontFamily="STIX Two Text, Georgia, serif" fontStyle="italic" fill="#000000" direction="ltr">O</text>
+                <text x="352" y="126" fontSize="10" fontFamily="STIX Two Text, Georgia, serif" fill="#000000" direction="ltr">1</text>
+                <text x="281" y="126" fontSize="10" fontFamily="STIX Two Text, Georgia, serif" fill="#000000" direction="ltr">−1</text>
+                <text x="309" y="83" fontSize="10" fontFamily="STIX Two Text, Georgia, serif" fill="#000000" direction="ltr">1</text>
+                <text x="304" y="151" fontSize="10" fontFamily="STIX Two Text, Georgia, serif" fill="#000000" direction="ltr">−1</text>
+                <text x={width - 22} y="105" fontSize="11" fontFamily="STIX Two Text, Georgia, serif" fontStyle="italic" fill="#000000" direction="ltr">x</text>
+                <text x="328" y="21" fontSize="11" fontFamily="STIX Two Text, Georgia, serif" fontStyle="italic" fill="#000000" direction="ltr">y</text>
+                <text x="16" y={height - 12} fontSize="9" fontFamily="JetBrains Mono, monospace" fill="#333333" direction="ltr">5 mm</text>
+              </>
+            ) : (
+              <>
+                {Array.from({ length: 31 }).map((_, i) => {
+                  const x = 20 + i * 20;
+                  return (
+                    <line
+                      key={`vx-${i}`}
+                      x1={x}
+                      y1="10"
+                      x2={x}
+                      y2={height - 10}
+                      stroke={x === 320 ? '#000000' : '#CCCCCC'}
+                      strokeWidth={x === 320 ? 1.25 : 0.65}
+                    />
+                  );
+                })}
+                {Array.from({ length: 10 }).map((_, i) => {
+                  const y = 13 + i * 20;
+                  return (
+                    <line
+                      key={`hy-${i}`}
+                      x1="10"
+                      y1={y}
+                      x2={width - 10}
+                      y2={y}
+                      stroke={y === 103 ? '#000000' : '#CCCCCC'}
+                      strokeWidth={y === 103 ? 1.25 : 0.65}
+                    />
+                  );
+                })}
+                <polygon points={`${width - 10},103 ${width - 18},99 ${width - 18},107`} fill="#000000" />
+                <polygon points="320,10 316,18 324,18" fill="#000000" />
+                <text x="311" y="116" fontSize="11" fontFamily="STIX Two Text, Georgia, serif" fontStyle="italic" fill="#000000">O</text>
+                <text x="340" y="116" fontSize="10" fontFamily="STIX Two Text, Georgia, serif" fill="#000000">1</text>
+                <text x="309" y="87" fontSize="10" fontFamily="STIX Two Text, Georgia, serif" fill="#000000">1</text>
+                <text x={width - 22} y="95" fontSize="11" fontFamily="STIX Two Text, Georgia, serif" fontStyle="italic" fill="#000000">x</text>
+                <text x="328" y="22" fontSize="11" fontFamily="STIX Two Text, Georgia, serif" fontStyle="italic" fill="#000000">y</text>
+              </>
+            )}
           </>
         )}
 
         {board === 'grid' && (
           <>
-            {Array.from({ length: 31 }).map((_, i) => {
-              const x = 20 + i * 20;
-              return (
-                <line
-                  key={`gx-${i}`}
-                  x1={x}
-                  y1="10"
-                  x2={x}
-                  y2={height - 10}
-                  stroke="#D6D3CB"
-                  strokeWidth="0.7"
-                />
-              );
-            })}
-            {Array.from({ length: 10 }).map((_, i) => {
-              const y = 13 + i * 20;
-              return (
-                <line
-                  key={`gy-${i}`}
-                  x1="10"
-                  y1={y}
-                  x2={width - 10}
-                  y2={y}
-                  stroke="#D6D3CB"
-                  strokeWidth="0.7"
-                />
-              );
-            })}
+            {isHighSchool ? (
+              <>
+                {Array.from({ length: 37 }).map((_, i) => {
+                  const x = 10.8 + i * step5mm;
+                  const isMajor = i % 2 === 0;
+                  return (
+                    <line
+                      key={`gx5-${i}`}
+                      x1={x}
+                      y1="8"
+                      x2={x}
+                      y2={height - 8}
+                      stroke={isMajor ? '#A8A8A8' : '#D8D8D8'}
+                      strokeWidth={isMajor ? 0.65 : 0.4}
+                    />
+                  );
+                })}
+                {Array.from({ length: 13 }).map((_, i) => {
+                  const y = 9.8 + i * step5mm;
+                  const isMajor = i % 2 === 0;
+                  return (
+                    <line
+                      key={`gy5-${i}`}
+                      x1="8"
+                      y1={y}
+                      x2={width - 8}
+                      y2={y}
+                      stroke={isMajor ? '#A8A8A8' : '#D8D8D8'}
+                      strokeWidth={isMajor ? 0.65 : 0.4}
+                    />
+                  );
+                })}
+                <text x="16" y={height - 12} fontSize="9" fontFamily="JetBrains Mono, monospace" fill="#333333">5 mm</text>
+              </>
+            ) : (
+              <>
+                {Array.from({ length: 31 }).map((_, i) => {
+                  const x = 20 + i * 20;
+                  return (
+                    <line
+                      key={`gx-${i}`}
+                      x1={x}
+                      y1="10"
+                      x2={x}
+                      y2={height - 10}
+                      stroke="#CCCCCC"
+                      strokeWidth="0.7"
+                    />
+                  );
+                })}
+              </>
+            )}
+            {!isHighSchool &&
+              Array.from({ length: 10 }).map((_, i) => {
+                const y = 13 + i * 20;
+                return (
+                  <line
+                    key={`gy-${i}`}
+                    x1="10"
+                    y1={y}
+                    x2={width - 10}
+                    y2={y}
+                    stroke="#CCCCCC"
+                    strokeWidth="0.7"
+                  />
+                );
+              })}
           </>
         )}
 
@@ -211,12 +342,17 @@ const PrintableGeoCanvas: React.FC<{ board: AdaptiveBoardType }> = ({ board }) =
                     strokeWidth={isOrigin ? 1.5 : 0.9}
                   />
                   {isOrigin && (
-                    <text x={x} y="81" textAnchor="middle" fontSize="12" fontFamily="STIX Two Text, Georgia, serif" fill="#0A0E1A">
+                    <text x={x} y="81" textAnchor="middle" fontSize="12" fontFamily="STIX Two Text, Georgia, serif" fill="#000000" direction="ltr">
                       0
                     </text>
                   )}
+                  {i === 6 && (
+                    <text x={x} y="81" textAnchor="middle" fontSize="11" fontFamily="STIX Two Text, Georgia, serif" fill="#222222" direction="ltr">
+                      −1
+                    </text>
+                  )}
                   {i === 8 && (
-                    <text x={x} y="81" textAnchor="middle" fontSize="11" fontFamily="STIX Two Text, Georgia, serif" fill="#44403C">
+                    <text x={x} y="81" textAnchor="middle" fontSize="11" fontFamily="STIX Two Text, Georgia, serif" fill="#222222" direction="ltr">
                       1
                     </text>
                   )}
@@ -370,7 +506,7 @@ const PrintableAnswerZone: React.FC<{
     const board = workspaceProfile.recommendedBoard;
     return (
       <div className="qp-ans-zone">
-        <PrintableGeoCanvas board={board} />
+        <PrintableGeoCanvas board={board} isHighSchool={cycle === 'High'} />
         {!isEarlyPrimary && (
           <div className="qp-ruled-area">
             <div className="qp-rule-line" />
@@ -640,6 +776,20 @@ export const PaperDiagnosticSheet: React.FC<PaperDiagnosticSheetProps> = ({
     return packet.studentItems.map((item) => {
       const structure = extractExerciseStructure(item.statementAr);
       const sharedIntroText = structure.introLines.map((l) => l.text).join('\n');
+      const isGeoDomain = /هندسة|أشكال|فضاء/.test(item.domainAr);
+
+      const introGeoDet =
+        structure.isMultiPart && sharedIntroText
+          ? detectGeoContext(
+              sharedIntroText,
+              isGeoDomain ? 'GEO' : undefined,
+              item.hasFigure,
+              item.actionVerbAr,
+              item.lessonTitleAr
+            )
+          : null;
+      const showIntroFigure = introGeoDet ? hasRenderableGeoVisual(introGeoDet) : false;
+
       const subEntries = structure.subQuestions.map((sub) => {
         const classification = classifySubQuestion({
           subText: sub.text,
@@ -652,38 +802,34 @@ export const PaperDiagnosticSheet: React.FC<PaperDiagnosticSheetProps> = ({
           actionVerbAr: item.actionVerbAr,
           isMultiPart: structure.isMultiPart,
         });
+        // Bind sub-question figures strictly to the sub-question's own prompt text/symbols
+        // so unrelated sub-questions never inherit the exercise title's geometry keywords.
         const geoDet = detectGeoContext(
           structure.isMultiPart ? sub.text : item.statementAr,
-          /هندسة|أشكال|فضاء/.test(item.domainAr) ? 'GEO' : undefined,
+          isGeoDomain ? 'GEO' : undefined,
           item.hasFigure && !structure.isMultiPart,
-          item.actionVerbAr,
-          item.lessonTitleAr
+          structure.isMultiPart ? '' : item.actionVerbAr,
+          structure.isMultiPart ? '' : item.lessonTitleAr
         );
+        const isDuplicateOfIntro =
+          showIntroFigure &&
+          introGeoDet &&
+          geoDet.schematic !== null &&
+          geoDet.schematic === introGeoDet.schematic;
         return {
           sub,
           classification,
           geoDet,
-          showFigure: hasRenderableGeoVisual(geoDet),
+          showFigure: !isDuplicateOfIntro && hasRenderableGeoVisual(geoDet),
         };
       });
-
-      const introGeoDet =
-        structure.isMultiPart && sharedIntroText
-          ? detectGeoContext(
-              sharedIntroText,
-              /هندسة|أشكال|فضاء/.test(item.domainAr) ? 'GEO' : undefined,
-              item.hasFigure,
-              item.actionVerbAr,
-              item.lessonTitleAr
-            )
-          : null;
 
       return {
         item,
         structure,
         subEntries,
         introGeoDet,
-        showIntroFigure: introGeoDet ? hasRenderableGeoVisual(introGeoDet) : false,
+        showIntroFigure,
       };
     });
   }, [packet]);
@@ -692,6 +838,17 @@ export const PaperDiagnosticSheet: React.FC<PaperDiagnosticSheetProps> = ({
   const showSummaryDoc = printAllDocs || activeTab === 'summary';
   const showEducatorDoc = hasEducatorPack && (printAllDocs || activeTab === 'educator');
   const showCardsDoc = hasEducatorPack && (printAllDocs || activeTab === 'cards');
+
+  const resolvedAgeTier: 'T1' | 'T2' | 'T3' | 'T4' =
+    packet.ageTier ||
+    (isEarlyPrimary
+      ? 'T1'
+      : packet.cycle === 'Primary'
+        ? 'T2'
+        : packet.cycle === 'Middle'
+          ? 'T3'
+          : 'T4');
+  const tierClass = `is-tier-${resolvedAgeTier.toLowerCase()}`;
 
   const a6Cards = useMemo(() => {
     if (!packet.educatorItems) return [];
@@ -705,16 +862,19 @@ export const PaperDiagnosticSheet: React.FC<PaperDiagnosticSheetProps> = ({
       hints?: PaperEducatorItem['hints'];
       keyText?: string;
       subNote?: string;
+      loopFootAr?: string;
     }> = [];
 
     for (const edu of packet.educatorItems) {
+      const refCode = `${packet.variantCode} · ت${edu.questionNumber}`;
       if (edu.probe?.promptAr) {
         cards.push({
           id: `probe-${edu.questionNumber}`,
           kind: 'probe',
-          kickerAr: 'مسبار',
-          code: `ت${edu.questionNumber}`,
+          kickerAr: 'مسبار فارق (0 تلميحات)',
+          code: refCode,
           lessonAr: edu.lessonTitleAr,
+          subNote: 'دليل غير كافٍ — يتطلّب مسباراً قبل تأكيد التصوّر الخاطئ',
           bodyText: edu.probe.promptAr,
           keyText: edu.probe.expectedAnswerAr,
         });
@@ -723,8 +883,8 @@ export const PaperDiagnosticSheet: React.FC<PaperDiagnosticSheetProps> = ({
         cards.push({
           id: `back-${edu.questionNumber}`,
           kind: 'backtrack',
-          kickerAr: `قبلي (${edu.backtrack.prereqTrack})`,
-          code: `ت${edu.questionNumber}`,
+          kickerAr: `فجوة مشتبه بها — قبلي (${edu.backtrack.prereqTrack})`,
+          code: refCode,
           lessonAr: edu.backtrack.prereqTitleAr,
           subNote: edu.backtrack.rationaleAr,
           bodyText: edu.backtrack.promptAr,
@@ -735,9 +895,10 @@ export const PaperDiagnosticSheet: React.FC<PaperDiagnosticSheetProps> = ({
         cards.push({
           id: `hints-${edu.questionNumber}`,
           kind: 'hints',
-          kickerAr: 'تلميحات',
-          code: `ت${edu.questionNumber}`,
+          kickerAr: 'تدرّج المعالجة (مثال + تلميحات)',
+          code: refCode,
           lessonAr: edu.lessonTitleAr,
+          subNote: edu.remediationLoop?.workedExampleAr || undefined,
           hints: edu.hints,
         });
       }
@@ -745,15 +906,18 @@ export const PaperDiagnosticSheet: React.FC<PaperDiagnosticSheetProps> = ({
         cards.push({
           id: `trans-${edu.questionNumber}`,
           kind: 'transfer',
-          kickerAr: 'تحويل',
-          code: `ت${edu.questionNumber}`,
+          kickerAr: 'مهمة انتقال مستقلة (0 تلميحات)',
+          code: refCode,
           lessonAr: edu.lessonTitleAr,
           bodyText: edu.transferPromptAr,
+          loopFootAr:
+            edu.remediationLoop?.delayedRetentionCheckAr ||
+            'فحص احتفاظ مؤجّل (5–7 أيام دون تلميحات) للتثبّت من الإتقان.',
         });
       }
     }
     return cards;
-  }, [packet.educatorItems]);
+  }, [packet.educatorItems, packet.variantCode]);
 
   return (
     <div className="qp-studio">
@@ -864,13 +1028,20 @@ export const PaperDiagnosticSheet: React.FC<PaperDiagnosticSheetProps> = ({
             {exportError}
           </div>
         )}
+        {packet.publicationGate && packet.publicationGate.blockedCount > 0 && (
+          <div className="qp-bar-gate-note no-print">
+            {packet.publicationGate.noticeAr}
+          </div>
+        )}
       </header>
 
       {/* ==================== A4 PAPER STAGE ==================== */}
       <main ref={stageRef} className="qp-stage">
         {/* ---------------- DOCUMENT 1: STUDENT PAPER (A4) ---------------- */}
         {showStudentDoc && (
-          <article className={`qp-sheet ${isEarlyPrimary ? 'is-primary-early' : ''}`}>
+          <article
+            className={`qp-sheet ${tierClass} ${isEarlyPrimary ? 'is-primary-early' : ''}`}
+          >
             <header className="qp-masthead">
               <div className="qp-head-row">
                 <div className="qp-head-right">
@@ -908,6 +1079,13 @@ export const PaperDiagnosticSheet: React.FC<PaperDiagnosticSheetProps> = ({
                         <span className="qp-ex-ordinal">
                           {formatExerciseOrdinal(item.questionNumber)}
                         </span>
+                        {item.qaGate &&
+                          item.qaGate !== 'published' &&
+                          item.qaGate !== 'approved' && (
+                            <span className="qp-qa-preview-badge">
+                              معاينة الأستاذ: {item.qaBadgeAr || item.qaGate}
+                            </span>
+                          )}
                       </h2>
                       {item.points !== null && item.points > 0 && (
                         <span className="qp-ex-meta" dir="rtl">({item.points} ن)</span>
@@ -935,7 +1113,7 @@ export const PaperDiagnosticSheet: React.FC<PaperDiagnosticSheetProps> = ({
                       </div>
                     )}
 
-                    {item.isolatedEntryGivensAr && (
+                    {!structure.isMultiPart && item.isolatedEntryGivensAr && (
                       <div className="qp-isolated-note">
                         <strong>معطى: </strong>
                         <MathText text={item.isolatedEntryGivensAr} inlineOnly />
@@ -955,6 +1133,17 @@ export const PaperDiagnosticSheet: React.FC<PaperDiagnosticSheetProps> = ({
                             {sub.marker && <span className="qp-sub-mark">{sub.marker}</span>}
                             <div style={{ flex: 1, minWidth: 0 }}>
                               <MathText text={sub.text} />
+                              {sub.items.length > 0 &&
+                                classification.primitive !== 'operations_list' &&
+                                classification.primitive !== 'grid_table' && (
+                                  <div className="qp-ops-cols" style={{ marginTop: 4 }}>
+                                    {sub.items.map((subItem, si) => (
+                                      <div key={si} className="qp-op-expr">
+                                        <MathText text={subItem} inlineOnly />
+                                      </div>
+                                    ))}
+                                  </div>
+                                )}
                             </div>
                           </div>
 
@@ -1018,9 +1207,9 @@ export const PaperDiagnosticSheet: React.FC<PaperDiagnosticSheetProps> = ({
             <table className="qp-summary-table">
               <thead>
                 <tr>
-                  <th style={{ width: '32%' }}>متقَن</th>
-                  <th style={{ width: '32%' }}>للتثبيت</th>
-                  <th style={{ width: '36%' }}>للمراجعة</th>
+                  <th style={{ width: '32%' }}>إتقان مقدّر (أداء مستقل)</th>
+                  <th style={{ width: '32%' }}>أداء بمساعدة / دليل غير كافٍ</th>
+                  <th style={{ width: '36%' }}>فرضية تصوّر خاطئ / فجوة قبلية</th>
                 </tr>
               </thead>
               <tbody>
@@ -1049,6 +1238,15 @@ export const PaperDiagnosticSheet: React.FC<PaperDiagnosticSheetProps> = ({
                 </tr>
               </tbody>
             </table>
+
+            <div className="qp-footnote">
+              <strong>حلقة المعالجة المغلقة للفجوات المؤكّدة (رمز النموذج {packet.variantCode}): </strong>
+              مثال محلول ← تدريب موجّه بتلميحات متدرّجة ← مهمة انتقال مستقلة (0 تلميحات) ← فحص احتفاظ مؤجّل (5–7 أيام).
+              <div style={{ marginTop: 4 }}>
+                {packet.scientificNeutralityAr ||
+                  'ملاحظة علمية: التحقق الرمزي ومراجعة المحتوى يضمنان السلامة الرياضية والبيداغوجية للمنهاج، ولا يُعدّان بديلاً عن التحقق السيكومتري الميداني.'}
+              </div>
+            </div>
           </article>
         )}
 
@@ -1136,19 +1334,23 @@ export const PaperDiagnosticSheet: React.FC<PaperDiagnosticSheetProps> = ({
                       <div className="qp-edu-checks">
                         <span className="qp-edu-chk">
                           <span className="qp-sq" />
-                          <span>متقَن</span>
+                          <span>إتقان مقدّر (0 تلميحات)</span>
                         </span>
                         <span className="qp-edu-chk">
                           <span className="qp-sq" />
-                          <span>للتثبيت</span>
+                          <span>أداء بمساعدة (≠ إتقان)</span>
                         </span>
                         <span className="qp-edu-chk">
                           <span className="qp-sq" />
-                          <span>خطأ مفاهيمي</span>
+                          <span>دليل غير كافٍ — مسبار</span>
                         </span>
                         <span className="qp-edu-chk">
                           <span className="qp-sq" />
-                          <span>قبلي</span>
+                          <span>فرضية تصوّر خاطئ</span>
+                        </span>
+                        <span className="qp-edu-chk">
+                          <span className="qp-sq" />
+                          <span>فجوة مشتبه بها (قبلي)</span>
                         </span>
                       </div>
                     </td>
@@ -1156,6 +1358,15 @@ export const PaperDiagnosticSheet: React.FC<PaperDiagnosticSheetProps> = ({
                 ))}
               </tbody>
             </table>
+
+            <div className="qp-footnote">
+              <strong>توجيه التفويج والمعالجة ({packet.variantCode}): </strong>
+              لكل فجوة مؤكّدة: (1) مثال محلول ← (2) تدريب موجّه بـ 4 تلميحات ← (3) مهمة انتقال مستقلة (0 تلميحات) ← (4) فحص احتفاظ بعد 5–7 أيام.
+              <div style={{ marginTop: 4 }}>
+                {packet.scientificNeutralityAr ||
+                  'ملاحظة علمية: التحقق الرمزي ومراجعة المحتوى يضمنان السلامة الرياضية والبيداغوجية للمنهاج، ولا يُعدّان بديلاً عن التحقق السيكومتري الميداني.'}
+              </div>
+            </div>
           </article>
         )}
 
@@ -1209,6 +1420,12 @@ export const PaperDiagnosticSheet: React.FC<PaperDiagnosticSheetProps> = ({
                     <div className="qp-a6-key">
                       <strong>الحل: </strong>
                       <MathText text={card.keyText} inlineOnly />
+                    </div>
+                  )}
+                  {card.loopFootAr && (
+                    <div className="qp-a6-key">
+                      <strong>المتابعة: </strong>
+                      <span>{card.loopFootAr}</span>
                     </div>
                   )}
                 </section>

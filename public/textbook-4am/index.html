@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>كتاب الرياضيات · السنة الرابعة متوسط (14 باباً · 170 صفحة A4)</title>
+
+  <!-- Local Bundled KaTeX (Zero External CDN Latency) -->
+  <link rel="stylesheet" href="vendor/katex/katex.min.css">
+  <script defer src="vendor/katex/katex.min.js"></script>
+  <script defer src="vendor/katex/auto-render.min.js"></script>
+
+  <!-- Non-blocking Arabic Editorial Font (falls back instantly to system Arabic sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
+
+  <!-- Modular Textbook CSS Architecture -->
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/typography.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/print.css">
+</head>
+<body>
+
+  <!-- Standalone Viewer Toolbar (Hidden on @media print and when embedded in QED via ?embed=1) -->
+  <header class="viewer-bar no-print" role="banner">
+    <div class="viewer-brand">
+      <span class="viewer-wordmark">QED</span>
+      <div>
+        <div class="viewer-title">كتاب الرياضيات · السنة الرابعة متوسط</div>
+        <div class="viewer-sub" id="load-status">جاري التحميل…</div>
+      </div>
+    </div>
+
+    <nav class="viewer-controls" aria-label="أدوات تصفح الكتاب والطباعة">
+      <select id="page-select" class="v-select" aria-label="اختيار الباب أو الصفحة"></select>
+
+      <button type="button" id="btn-compare" class="v-btn" aria-pressed="false" title="عرض النسخة الممسوحة الأصلية بجانب صفحة HTML (متوفرة للصفحات 75–174)">
+        مقارنة بالأصل
+      </button>
+
+      <button type="button" id="btn-qed" class="v-btn" aria-pressed="true" title="إظهار أو إخفاء روابط التشخيص والتفكيك الذري لـ QED (تُخفى عند الطباعة)">
+        طبقة QED
+      </button>
+
+      <button type="button" id="btn-print" class="v-btn v-btn-print">
+        طباعة A4
+      </button>
+    </nav>
+  </header>
+
+  <!-- Book Stage: Instant On-Demand Chapter Pages -->
+  <main id="book-stage" class="book-stage" aria-live="polite"></main>
+
+  <script defer src="js/textbook.js"></script>
+</body>
+</html>

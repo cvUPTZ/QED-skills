@@ -1,0 +1,835 @@
+<!-- =========================================================================
+     الباب 14: الهندسة في الفضاء — الصفحات 163 إلى 168 (طبعة QED التربوية المطابقة للمنهاج)
+     ========================================================================= -->
+
+<!-- ==================== ص 163 — تقديم الباب 14 ==================== -->
+<div class="page-spread" id="page-p163" data-page-label="ص 163 — تقديم الباب 14">
+  <section class="textbook-page opener-page" aria-label="الصفحة 163 — تقديم الباب الرابع عشر">
+    <header class="opener-header">
+      <div class="opener-num-box" style="background:#D96B52;">14</div>
+      <h2 class="opener-title-bar" style="color:#C8543C;">الهندسة في الفضاء</h2>
+    </header>
+
+    <div class="opener-top-grid">
+      <div class="objectives-box">
+        <div class="objectives-head">سأتعلّم في هذا الباب</div>
+        <ul class="objectives-list">
+          <li>التعرّف على الكرة والجلّة والتمييز بينهما هندسيا.</li>
+          <li>تمثيل الكرة وتعيين نقط عليها أو داخلها في المنظور.</li>
+          <li>حساب مساحة الكرة وحجم الجلّة باستعمال الدستورين المناسبين.</li>
+          <li>معرفة واستعمال المقاطع المستوية للمجسمات المألوفة (الكرة، البلاطة القائمة، الأسطوانة، الهرم، المخروط).</li>
+          <li>معرفة أثر التكبير والتصغير بنسبة <span class="math-inline">$k$</span> على الأطوال والمساحات والحجوم.</li>
+        </ul>
+      </div>
+
+      <article class="history-card">
+        <div>
+          <strong>أرخميدس (<span class="math-inline">$287$</span> ق.م – <span class="math-inline">$212$</span> ق.م):</strong> عالم رياضيات وفيزياء ومخترع إغريقي، اشتهر بقانون طفو الأجسام وابتكار طرائق دقيقة لحساب المساحات والحجوم بتقريب الأشكال المنحنية بأشكال مألوفة. وفي دراسته لكرة نصف قطرها <span class="math-inline">$R$</span> محصورة تماما داخل أسطوانة دوران نصف قطر قاعدتها <span class="math-inline">$R$</span> وارتفاعها <span class="math-inline">$2R$</span>، أثبت أنّ مساحة الكرة تساوي المساحة الجانبية للأسطوانة (<span class="math-inline">$4\pi R^2$</span>) وأنّ حجم الجلّة يساوي ثلثي حجم الأسطوانة (<span class="math-inline">$\dfrac{4}{3}\pi R^3$</span>).
+        </div>
+        <figure class="history-portrait" style="margin:0; text-align:center;">
+          <!-- Crisp SVG: Archimedes Sphere Inscribed in Cylinder -->
+          <svg viewBox="0 0 116 116" width="106" aria-label="كرة نصف قطرها R محصورة داخل أسطوانة ارتفاعها 2R">
+            <defs>
+              <radialGradient id="arch-sph-163" cx="38%" cy="34%" r="65%">
+                <stop offset="0%" stop-color="#FCE4EC"/>
+                <stop offset="65%" stop-color="#F4B6C7"/>
+                <stop offset="100%" stop-color="#D97B97"/>
+              </radialGradient>
+            </defs>
+            <!-- Cylinder back top & bottom ellipses -->
+            <ellipse cx="58" cy="20" rx="38" ry="10" fill="none" stroke="#1B1B1A" stroke-width="1" stroke-dasharray="3 2"/>
+            <ellipse cx="58" cy="96" rx="38" ry="10" fill="none" stroke="#1B1B1A" stroke-width="1" stroke-dasharray="3 2"/>
+            <!-- Inscribed sphere -->
+            <circle cx="58" cy="58" r="38" fill="url(#arch-sph-163)" stroke="#9E4260" stroke-width="1.2"/>
+            <!-- Sphere equator -->
+            <path d="M 20 58 A 38 10 0 0 0 96 58" fill="none" stroke="#8C3652" stroke-width="0.9"/>
+            <path d="M 20 58 A 38 10 0 0 1 96 58" fill="none" stroke="#8C3652" stroke-width="0.9" stroke-dasharray="3 2"/>
+            <!-- Cylinder sides & front rims -->
+            <line x1="20" y1="20" x2="20" y2="96" stroke="#1B1B1A" stroke-width="1.15"/>
+            <line x1="96" y1="20" x2="96" y2="96" stroke="#1B1B1A" stroke-width="1.15"/>
+            <path d="M 20 20 A 38 10 0 0 0 96 20" fill="none" stroke="#1B1B1A" stroke-width="1.15"/>
+            <path d="M 20 96 A 38 10 0 0 0 96 96" fill="none" stroke="#1B1B1A" stroke-width="1.15"/>
+            <!-- Center axis & radius R -->
+            <line x1="58" y1="20" x2="58" y2="96" stroke="#1B1B1A" stroke-width="0.9" stroke-dasharray="3 2"/>
+            <line x1="58" y1="58" x2="96" y2="58" stroke="#1B1B1A" stroke-width="1.1" stroke-dasharray="3 2"/>
+            <circle cx="58" cy="58" r="1.8" fill="#1B1B1A"/>
+            <text x="74" y="53" font-size="9.5" font-family="serif" font-style="italic" fill="#1B1B1A">R</text>
+            <text x="100" y="61" font-size="8.5" font-family="serif" font-style="italic" fill="#4A5568">2R</text>
+          </svg>
+          <figcaption class="history-caption">كرة أرخميدس داخل أسطوانة</figcaption>
+        </figure>
+      </article>
+    </div>
+
+    <div class="challenge-box">
+      <div>
+        <div class="challenge-label">تحدّ</div>
+        <p style="margin:0;">
+          يمثّل الشكل المقابل دلوا على شكل جذع مخروط دوراني (مخروط مبتور) ارتفاعه <span class="math-inline">$28\,\text{cm}$</span>، وقطرا قاعدتيه السفلى والعليا هما <span class="math-inline">$30\,\text{cm}$</span> و <span class="math-inline">$40\,\text{cm}$</span> على الترتيب. إذا كان سطح الماء داخل الدلو يبعد عن حافته العليا بمقدار <span class="math-inline">$7\,\text{cm}$</span>، فاحسب حجم الماء الموجود في هذا الدلو.
+        </p>
+      </div>
+      <div style="text-align:center; background:#FFFFFF; border-radius:3mm; padding:2mm;">
+        <!-- Crisp SVG: Conical Frustum Bucket with Water -->
+        <svg viewBox="0 0 164 96" width="154" aria-label="دلو مخروطي مبتور به ماء">
+          <!-- Water fill -->
+          <polygon points="44,36 124,36 112,80 56,80" fill="#D4EEF9" opacity="0.75"/>
+          <ellipse cx="84" cy="36" rx="40" ry="7.5" fill="#BCE3F7" stroke="#0077A8" stroke-width="1"/>
+          <!-- Bucket outline -->
+          <ellipse cx="84" cy="20" rx="45" ry="8.5" fill="none" stroke="#1B1B1A" stroke-width="1.2"/>
+          <line x1="39" y1="20" x2="56" y2="80" stroke="#1B1B1A" stroke-width="1.2"/>
+          <line x1="129" y1="20" x2="112" y2="80" stroke="#1B1B1A" stroke-width="1.2"/>
+          <path d="M 56 80 A 28 6 0 0 0 112 80" fill="none" stroke="#1B1B1A" stroke-width="1.2"/>
+          <path d="M 56 80 A 28 6 0 0 1 112 80" fill="none" stroke="#1B1B1A" stroke-width="0.9" stroke-dasharray="3 2"/>
+          <!-- Dimensions -->
+          <line x1="39" y1="9" x2="129" y2="9" stroke="#C8543C" stroke-width="0.9"/>
+          <text x="84" y="7.5" font-size="8" font-family="sans-serif" text-anchor="middle" fill="#1B1B1A">40 cm</text>
+          <line x1="56" y1="91" x2="112" y2="91" stroke="#C8543C" stroke-width="0.9"/>
+          <text x="84" y="95" font-size="8" font-family="sans-serif" text-anchor="middle" fill="#1B1B1A">30 cm</text>
+          <line x1="25" y1="20" x2="25" y2="80" stroke="#1B1B1A" stroke-width="0.9"/>
+          <text x="4" y="53" font-size="7.5" font-family="sans-serif" fill="#1B1B1A">28 cm</text>
+          <line x1="33" y1="20" x2="33" y2="36" stroke="#0077A8" stroke-width="1"/>
+          <text x="12" y="31" font-size="7.5" font-family="sans-serif" fill="#0077A8">7 cm</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="ready-box">
+      <div class="ready-head">
+        <span class="ready-title">أستعدّ</span>
+        <span class="ready-subtitle">أصحيح أم خاطئ؟ برّر إجابتك.</span>
+      </div>
+      <ol class="ready-list">
+        <li><span class="sub-q-label">1)</span> محيط دائرة نصف قطرها <span class="math-inline">$3\,\text{cm}$</span> يساوي <span class="math-inline">$6\,\text{cm}$</span>.</li>
+        <li><span class="sub-q-label">2)</span> مساحة قرص نصف قطره <span class="math-inline">$3\,\text{cm}$</span> تساوي <span class="math-inline">$9\pi\,\text{cm}^2$</span>.</li>
+        <li style="display:grid; grid-template-columns:1fr 36mm; gap:2mm; align-items:center;">
+          <div>
+            <span class="sub-q-label">3)</span> في الشكل المقابل، المثلثان <span class="math-inline">$ABC$</span> و <span class="math-inline">$ADE$</span> في وضعية طالس، ومنه <span class="math-inline">$\dfrac{DE}{6} = \dfrac{3}{5}$</span>.
+          </div>
+          <svg viewBox="0 0 112 72" width="100%" aria-label="مثلث ABC قائم في B ومقطع DE مواز للضلع BC">
+            <polygon points="24,8 24,62 98,62" fill="none" stroke="#1B1B1A" stroke-width="1.2"/>
+            <line x1="24" y1="40" x2="68" y2="40" stroke="#1B1B1A" stroke-width="1.1"/>
+            <rect x="24" y="34" width="6" height="6" fill="none" stroke="#1B1B1A" stroke-width="0.9"/>
+            <rect x="24" y="56" width="6" height="6" fill="none" stroke="#1B1B1A" stroke-width="0.9"/>
+            <g font-size="8.5" font-family="serif" fill="#1B1B1A">
+              <text x="16" y="10">A</text><text x="15" y="43">D</text><text x="15" y="65">B</text>
+              <text x="71" y="42">E</text><text x="100" y="65">C</text>
+              <text x="27" y="27" font-family="sans-serif" font-size="8">3</text>
+              <text x="6" y="38" font-family="sans-serif" font-size="8">5</text>
+              <text x="58" y="70" font-family="sans-serif" font-size="8">6</text>
+            </g>
+          </svg>
+        </li>
+        <li><span class="sub-q-label">4)</span> حجم مكعب طول حرفه <span class="math-inline">$2\,\text{cm}$</span> هو <span class="math-inline">$6\,\text{cm}^3$</span>.</li>
+        <li><span class="sub-q-label">5)</span> حجم متوازي مستطيلات أبعاده <span class="math-inline">$2\,\text{cm}$</span> و <span class="math-inline">$3\,\text{cm}$</span> و <span class="math-inline">$4\,\text{cm}$</span> هو <span class="math-inline">$24\,\text{cm}^3$</span>.</li>
+        <li><span class="sub-q-label">6)</span> حجم أسطوانة دوران نصف قطر قاعدتها <span class="math-inline">$2\,\text{cm}$</span> وارتفاعها <span class="math-inline">$2\,\text{cm}$</span> هو <span class="math-inline">$4\pi\,\text{cm}^3$</span>.</li>
+        <li><span class="sub-q-label">7)</span> حجم مخروط دوران نصف قطر قاعدته <span class="math-inline">$2\,\text{cm}$</span> وارتفاعه <span class="math-inline">$2\,\text{cm}$</span> هو <span class="math-inline">$4\pi\,\text{cm}^3$</span>.</li>
+        <li><span class="sub-q-label">8)</span> حجم هرم قاعدته مربع طول ضلعه <span class="math-inline">$3\,\text{cm}$</span> وارتفاعه <span class="math-inline">$3\,\text{cm}$</span> هو <span class="math-inline">$9\,\text{cm}^3$</span>.</li>
+      </ol>
+    </div>
+
+    <div class="qed-layer-strip">
+      <span>طبقة QED البيداغوجية — المهارات المرتبطة بالباب 14:</span>
+      <div class="qed-layer-links">
+        <a class="qed-chip" href="/halmos-lesson?id=4AM-014" target="_blank">Halmos: 4AM-014 (الهندسة في الفضاء)</a>
+        <a class="qed-chip" href="/decortiqueur?grade=4AM" target="_blank">Decortiqueur 4AM</a>
+      </div>
+    </div>
+
+    <div class="page-num-tab pos-left">163</div>
+  </section>
+  <aside class="pdf-scan-panel">
+    <span class="pdf-scan-badge">PDF p. 165 · Book p. 163</span>
+    <img src="assets/scans/p163.jpg" alt="الصفحة 163 الأصلية">
+  </aside>
+</div>
+
+<!-- ==================== ص 164 — أنشطة (1 إلى 3) ==================== -->
+<div class="page-spread" id="page-p164" data-page-label="ص 164 — أنشطة (1–3)">
+  <section class="textbook-page ch2-rose" aria-label="الصفحة 164 — أنشطة">
+    <div class="section-tab tab-right tab-rose">أنشطة</div>
+
+    <div class="activity-block" style="margin-top: 2.5mm;">
+      <div class="activity-head">
+        <span class="activity-num">1</span>
+        <span class="activity-title">الكرة والجلّة</span>
+        <span class="activity-rule"></span>
+      </div>
+      <div class="activity-split" style="grid-template-columns: 1.45fr 0.55fr; align-items:center;">
+        <div>
+          <p><span class="sub-q-label">1)</span> قارن بين نقط دائرة ونقط قرص لهما نفس المركز <span class="math-inline">$O$</span> ونفس نصف القطر <span class="math-inline">$4\,\text{cm}$</span>.</p>
+          <p><span class="sub-q-label">2)</span> تُعدّ كرة اليد مجسّما كرويا أجوف يمثّل نموذجا هندسيا لـ<strong>الكرة</strong>، بينما تمثّل الكرية الحديدية المملوءة في رياضة الكرة الحديدية نموذجا هندسيا لـ<strong>الجلّة</strong>.</p>
+          <p><span class="sub-q-label">3)</span> أعطِ مثالين من محيطك لكل من الكرة والجلّة.</p>
+        </div>
+        <!-- Crisp SVG: Handball (Sphere) & Iron Shot-put (Ball) -->
+        <svg viewBox="0 0 130 68" width="100%" aria-label="نموذج كرة مجوفة وجلة حديدية مملوءة">
+          <defs>
+            <radialGradient id="iron-ball-164" cx="35%" cy="30%" r="65%">
+              <stop offset="0%" stop-color="#E5E9F0"/>
+              <stop offset="55%" stop-color="#7A869A"/>
+              <stop offset="100%" stop-color="#2D3748"/>
+            </radialGradient>
+            <radialGradient id="handball-164" cx="35%" cy="32%" r="68%">
+              <stop offset="0%" stop-color="#FFF5D6"/>
+              <stop offset="100%" stop-color="#E6B84C"/>
+            </radialGradient>
+          </defs>
+          <!-- Solid iron ball -->
+          <circle cx="30" cy="36" r="18" fill="url(#iron-ball-164)" stroke="#2D3748" stroke-width="1"/>
+          <text x="30" y="64" font-size="8" font-family="sans-serif" text-anchor="middle" fill="#1B1B1A">جلّة مملوءة</text>
+          <!-- Hollow handball -->
+          <circle cx="92" cy="34" r="24" fill="url(#handball-164)" stroke="#1B1B1A" stroke-width="1.2"/>
+          <polygon points="92,23 102,30 98,42 86,42 82,30" fill="#2B4C7E" stroke="#1B1B1A" stroke-width="0.9"/>
+          <line x1="92" y1="23" x2="92" y2="10" stroke="#1B1B1A" stroke-width="0.9"/>
+          <line x1="102" y1="30" x2="115" y2="25" stroke="#1B1B1A" stroke-width="0.9"/>
+          <line x1="98" y1="42" x2="107" y2="53" stroke="#1B1B1A" stroke-width="0.9"/>
+          <line x1="86" y1="42" x2="77" y2="53" stroke="#1B1B1A" stroke-width="0.9"/>
+          <line x1="82" y1="30" x2="69" y2="25" stroke="#1B1B1A" stroke-width="0.9"/>
+          <text x="92" y="66" font-size="8" font-family="sans-serif" text-anchor="middle" fill="#1B1B1A">كرة مجوّفة</text>
+        </svg>
+      </div>
+      <p><span class="sub-q-label">4)</span> ليكن <span class="math-inline">$r$</span> عددا موجبا تماما و <span class="math-inline">$O$</span> نقطة ثابتة من الفضاء. أكمل العبارتين:<br>
+      • مجموعة نقط الفضاء التي تبعد عن <span class="math-inline">$O$</span> بمسافة تساوي <span class="math-inline">$r$</span> هي ........... ذات المركز <span class="math-inline">$O$</span> ونصف القطر <span class="math-inline">$r$</span>.<br>
+      • مجموعة نقط الفضاء التي تبعد عن <span class="math-inline">$O$</span> بمسافة أصغر من أو تساوي <span class="math-inline">$r$</span> هي ........... ذات المركز <span class="math-inline">$O$</span> ونصف القطر <span class="math-inline">$r$</span>.</p>
+    </div>
+
+    <div class="activity-block">
+      <div class="activity-head">
+        <span class="activity-num">2</span>
+        <span class="activity-title">مقطع كرة بمستوٍ</span>
+        <span class="activity-rule"></span>
+      </div>
+      <div class="activity-split" style="grid-template-columns: 1.38fr 0.62fr; align-items:center;">
+        <div>
+          <p>وحدة الطول هي السنتيمتر. لتكن <span class="math-inline">$(S)$</span> كرة مركزها <span class="math-inline">$O$</span> ونصف قطرها <span class="math-inline">$3$</span>، و <span class="math-inline">$I$</span> نقطة من قطرها <span class="math-inline">$[NS]$</span>. المستوي <span class="math-inline">$(P)$</span> عمودي على المستقيم <span class="math-inline">$(NS)$</span> في <span class="math-inline">$I$</span>، ونضع <span class="math-inline">$OI = x$</span> (بعد <span class="math-inline">$O$</span> عن <span class="math-inline">$(P)$</span>).</p>
+          <p><span class="sub-q-label">1)</span> لتكن <span class="math-inline">$M$</span> نقطة مشتركة بين الكرة <span class="math-inline">$(S)$</span> والمستوي <span class="math-inline">$(P)$</span>. عبّر عن <span class="math-inline">$IM^2$</span> بدلالة <span class="math-inline">$x$</span>، ثم حدّد طبيعة المقطع وعناصره من أجل:<br>
+          <span class="math-inline">$x = 0 \text{ ، } x = 1{,}25 \text{ ، } x = 2 \text{ ، } x = 2{,}8$</span>.</p>
+          <p><span class="sub-q-label">2)</span> ماذا يحدث للنقطة <span class="math-inline">$M$</span> وللمقطع عندما يكون <span class="math-inline">$x = 3$</span>؟</p>
+        </div>
+        <!-- Crisp SVG: Plane Slicing a Sphere -->
+        <svg viewBox="0 0 142 126" width="100%" aria-label="مقطع كرة مركزها O بمستو P عمودي على القطر NS">
+          <!-- Cutting plane P -->
+          <polygon points="10,44 36,24 134,24 108,44" fill="#A8E0D4" opacity="0.72" stroke="#2D8A7B" stroke-width="0.9"/>
+          <!-- Sphere -->
+          <circle cx="72" cy="64" r="46" fill="none" stroke="#1B1B1A" stroke-width="1.25"/>
+          <!-- Equator -->
+          <path d="M 26 64 A 46 11 0 0 0 118 64" fill="none" stroke="#1B1B1A" stroke-width="0.9"/>
+          <path d="M 26 64 A 46 11 0 0 1 118 64" fill="none" stroke="#1B1B1A" stroke-width="0.85" stroke-dasharray="3 2"/>
+          <!-- Section circle -->
+          <ellipse cx="72" cy="34" rx="34.5" ry="7.5" fill="#D4F2EC" fill-opacity="0.55" stroke="#006655" stroke-width="1.15"/>
+          <!-- Diameter NS -->
+          <line x1="72" y1="12" x2="72" y2="116" stroke="#1B1B1A" stroke-width="0.9" stroke-dasharray="3 2"/>
+          <!-- Radius IM & right angle -->
+          <line x1="72" y1="34" x2="37.5" y2="34" stroke="#C8543C" stroke-width="1.2"/>
+          <rect x="67" y="34" width="5" height="5" fill="none" stroke="#1B1B1A" stroke-width="0.85"/>
+          <circle cx="72" cy="64" r="2" fill="#1B1B1A"/>
+          <circle cx="72" cy="34" r="1.8" fill="#1B1B1A"/>
+          <circle cx="37.5" cy="34" r="1.8" fill="#C8543C"/>
+          <g font-size="8.5" font-family="serif" fill="#1B1B1A">
+            <text x="76" y="16">N</text><text x="76" y="117">S</text>
+            <text x="76" y="67">O</text><text x="76" y="37">I</text>
+            <text x="27" y="32" fill="#C8543C">M</text><text x="15" y="41" font-size="8">(P)</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="activity-block">
+      <div class="activity-head">
+        <span class="activity-num">3</span>
+        <span class="activity-title">مقطع بلاطة قائمة بمستوٍ</span>
+        <span class="activity-rule"></span>
+      </div>
+      <p><span class="sub-q-label">1)</span> نقطع البلاطة القائمة <span class="math-inline">$ABCDEFGH$</span> (<span class="math-inline">$AB = 25\,\text{cm}$</span>، <span class="math-inline">$AD = 20\,\text{cm}$</span>، <span class="math-inline">$DH = 6\,\text{cm}$</span>) بمستوٍ <span class="math-inline">$(P)$</span> يوازي الوجه <span class="math-inline">$CBFG$</span>. أيّ الشكلين الآتيين يمثّل المقطع الصحيح؟ علّل إجابتك ثم احسب مساحته.</p>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:4mm; margin-top:1.5mm;">
+        <!-- Crisp SVG: Prism Section Fig 1 (Parallel to face CBFG) -->
+        <div style="text-align:center;">
+          <svg viewBox="0 0 175 96" width="166" aria-label="الشكل 1: مقطع مواز للوجه CBFG">
+            <!-- Back hidden edges -->
+            <line x1="48" y1="14" x2="48" y2="54" stroke="#1B1B1A" stroke-width="0.9" stroke-dasharray="3 2"/>
+            <line x1="48" y1="54" x2="152" y2="54" stroke="#1B1B1A" stroke-width="0.9" stroke-dasharray="3 2"/>
+            <line x1="16" y1="80" x2="48" y2="54" stroke="#1B1B1A" stroke-width="0.9" stroke-dasharray="3 2"/>
+            <!-- Section plane IJKL parallel to CBFG -->
+            <polygon points="88,14 56,40 56,80 88,54" fill="#7ED4C8" fill-opacity="0.65" stroke="#006655" stroke-width="1.2"/>
+            <!-- Visible prism edges -->
+            <polygon points="16,40 120,40 120,80 16,80" fill="none" stroke="#1B1B1A" stroke-width="1.2"/>
+            <polyline points="16,40 48,14 152,14 120,40" fill="none" stroke="#1B1B1A" stroke-width="1.2"/>
+            <polyline points="152,14 152,54 120,80" fill="none" stroke="#1B1B1A" stroke-width="1.2"/>
+            <g font-size="8" font-family="serif" fill="#1B1B1A">
+              <text x="45" y="11">A</text><text x="154" y="14">B</text>
+              <text x="122" y="42">C</text><text x="7" y="42">D</text>
+              <text x="41" y="55">E</text><text x="155" y="57">F</text>
+              <text x="122" y="84">G</text><text x="7" y="84">H</text>
+              <text x="87" y="11" fill="#006655">J</text><text x="53" y="37" fill="#006655">I</text>
+              <text x="51" y="90" fill="#006655">L</text><text x="90" y="61" fill="#006655">K</text>
+              <text x="95" y="11" font-family="sans-serif" font-size="7.5">25 cm</text>
+              <text x="18" y="24" font-family="sans-serif" font-size="7.5">20 cm</text>
+              <text x="1" y="64" font-family="sans-serif" font-size="7.5">6 cm</text>
+            </g>
+          </svg>
+          <div style="font-size:8pt; font-weight:700;">الشكل (1)</div>
+        </div>
+        <!-- Crisp SVG: Prism Section Fig 2 (Oblique section) -->
+        <div style="text-align:center;">
+          <svg viewBox="0 0 175 96" width="166" aria-label="الشكل 2: مقطع مائل">
+            <line x1="48" y1="14" x2="48" y2="54" stroke="#1B1B1A" stroke-width="0.9" stroke-dasharray="3 2"/>
+            <line x1="48" y1="54" x2="152" y2="54" stroke="#1B1B1A" stroke-width="0.9" stroke-dasharray="3 2"/>
+            <line x1="16" y1="80" x2="48" y2="54" stroke="#1B1B1A" stroke-width="0.9" stroke-dasharray="3 2"/>
+            <!-- Oblique section -->
+            <polygon points="88,14 56,40 120,80 152,54" fill="#7ED4C8" fill-opacity="0.65" stroke="#006655" stroke-width="1.2"/>
+            <polygon points="16,40 120,40 120,80 16,80" fill="none" stroke="#1B1B1A" stroke-width="1.2"/>
+            <polyline points="16,40 48,14 152,14 120,40" fill="none" stroke="#1B1B1A" stroke-width="1.2"/>
+            <polyline points="152,14 152,54 120,80" fill="none" stroke="#1B1B1A" stroke-width="1.2"/>
+            <g font-size="8" font-family="serif" fill="#1B1B1A">
+              <text x="45" y="11">A</text><text x="154" y="14">B</text>
+              <text x="122" y="42">C</text><text x="7" y="42">D</text>
+              <text x="41" y="55">E</text><text x="155" y="57">F</text>
+              <text x="122" y="84">G</text><text x="7" y="84">H</text>
+              <text x="87" y="11" fill="#006655">J</text><text x="53" y="37" fill="#006655">I</text>
+              <text x="135" y="75" fill="#006655">(P)</text>
+            </g>
+          </svg>
+          <div style="font-size:8pt; font-weight:700;">الشكل (2)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-num-tab pos-left">164</div>
+  </section>
+  <aside class="pdf-scan-panel">
+    <span class="pdf-scan-badge">PDF p. 166 · Book p. 164</span>
+    <img src="assets/scans/p164.jpg" alt="الصفحة 164 الأصلية">
+  </aside>
+</div>
+
+<!-- ==================== ص 165 — أنشطة (تتمّة 3 و 4 إلى 6) ==================== -->
+<div class="page-spread" id="page-p165" data-page-label="ص 165 — أنشطة (3–6)">
+  <section class="textbook-page page-odd" aria-label="الصفحة 165 — أنشطة">
+    <div class="section-tab tab-left tab-act">أنشطة</div>
+
+    <div class="activity-block" style="margin-top: 2mm;">
+      <p><span class="sub-q-label">2)</span> نقطع البلاطة القائمة السابقة <span class="math-inline">$ABCDEFGH$</span> بمستوٍ <span class="math-inline">$(P)$</span> يوازي الحرف <span class="math-inline">$[CG]$</span> حيث <span class="math-inline">$DM = 21\,\text{cm}$</span> و <span class="math-inline">$BN = 17\,\text{cm}$</span>. أيّ الشكلين يمثّل المقطع المناسب؟ برّر إجابتك ثم احسب مساحته.</p>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:3mm;">
+        <!-- Crisp SVG: Prism Section Parallel to Edge CG (Fig 1 - correct) -->
+        <div style="text-align:center;">
+          <svg viewBox="0 0 164 78" width="150" aria-label="مقطع بلاطة مواز للحرف CG - الشكل 1">
+            <line x1="42" y1="12" x2="42" y2="44" stroke="#1B1B1A" stroke-width="0.85" stroke-dasharray="3 2"/>
+            <line x1="42" y1="44" x2="142" y2="44" stroke="#1B1B1A" stroke-width="0.85" stroke-dasharray="3 2"/>
+            <line x1="14" y1="68" x2="42" y2="44" stroke="#1B1B1A" stroke-width="0.85" stroke-dasharray="3 2"/>
+            <!-- Vertical section MNPO -->
+            <polygon points="86,36 126,22 126,54 86,68" fill="#7ED4C8" fill-opacity="0.65" stroke="#006655" stroke-width="1.15"/>
+            <polygon points="14,36 114,36 114,68 14,68" fill="none" stroke="#1B1B1A" stroke-width="1.15"/>
+            <polyline points="14,36 42,12 142,12 114,36" fill="none" stroke="#1B1B1A" stroke-width="1.15"/>
+            <polyline points="142,12 142,44 114,68" fill="none" stroke="#1B1B1A" stroke-width="1.15"/>
+            <g font-size="7.5" font-family="serif" fill="#1B1B1A">
+              <text x="39" y="10">A</text><text x="144" y="12">B</text>
+              <text x="115" y="38">C</text><text x="6" y="38">D</text>
+              <text x="144" y="47">F</text><text x="115" y="72">G</text><text x="6" y="72">H</text>
+              <text x="82" y="33" fill="#006655">M</text><text x="122" y="19" fill="#006655">N</text>
+              <text x="82" y="75" fill="#006655">O</text><text x="129" y="59" fill="#006655">P</text>
+            </g>
+          </svg>
+          <div style="font-size:7.5pt; font-weight:700;">الشكل (1)</div>
+        </div>
+        <!-- Crisp SVG: Prism Section Oblique (Fig 2 - incorrect) -->
+        <div style="text-align:center;">
+          <svg viewBox="0 0 164 78" width="150" aria-label="مقطع بلاطة مائل - الشكل 2">
+            <line x1="42" y1="12" x2="42" y2="44" stroke="#1B1B1A" stroke-width="0.85" stroke-dasharray="3 2"/>
+            <line x1="42" y1="44" x2="142" y2="44" stroke="#1B1B1A" stroke-width="0.85" stroke-dasharray="3 2"/>
+            <line x1="14" y1="68" x2="42" y2="44" stroke="#1B1B1A" stroke-width="0.85" stroke-dasharray="3 2"/>
+            <polygon points="86,36 126,22 114,68 72,68" fill="#7ED4C8" fill-opacity="0.65" stroke="#006655" stroke-width="1.15"/>
+            <polygon points="14,36 114,36 114,68 14,68" fill="none" stroke="#1B1B1A" stroke-width="1.15"/>
+            <polyline points="14,36 42,12 142,12 114,36" fill="none" stroke="#1B1B1A" stroke-width="1.15"/>
+            <polyline points="142,12 142,44 114,68" fill="none" stroke="#1B1B1A" stroke-width="1.15"/>
+            <g font-size="7.5" font-family="serif" fill="#1B1B1A">
+              <text x="39" y="10">A</text><text x="144" y="12">B</text>
+              <text x="115" y="38">C</text><text x="6" y="38">D</text>
+              <text x="144" y="47">F</text><text x="115" y="72">G</text><text x="6" y="72">H</text>
+              <text x="82" y="33" fill="#006655">M</text><text x="122" y="19" fill="#006655">N</text>
+            </g>
+          </svg>
+          <div style="font-size:7.5pt; font-weight:700;">الشكل (2)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="activity-block" style="margin-top:2mm;">
+      <div class="activity-head">
+        <span class="activity-num">4</span>
+        <span class="activity-title">مقطع أسطوانة الدوران بمستوٍ</span>
+        <span class="activity-rule"></span>
+      </div>
+      <div class="activity-split" style="grid-template-columns: 1.15fr 0.85fr; align-items:center;">
+        <div>
+          <p>أسطوانة دوران نصف قطر قاعدتها <span class="math-inline">$1{,}7\,\text{cm}$</span> وارتفاعها <span class="math-inline">$6\,\text{cm}$</span>.<br>
+          • <strong>الشكل (1):</strong> المستوي <span class="math-inline">$(P)$</span> يوازي محور الأسطوانة <span class="math-inline">$(OO')$</span> ويبعد عن <span class="math-inline">$O$</span> بمسافة <span class="math-inline">$OH = 0{,}8\,\text{cm}$</span>.<br>
+          • <strong>الشكل (2):</strong> المستوي <span class="math-inline">$(P)$</span> يوازي قاعدتي الأسطوانة.<br>
+          حدّد طبيعة المقطع الناتج في كل حالة ثم ارسمه بأبعاده الحقيقية.</p>
+        </div>
+        <!-- Crisp SVG: Two Cylinders (Parallel to Axis & Parallel to Base) -->
+        <svg viewBox="0 0 176 92" width="100%" aria-label="مقطعا أسطوانة دوران بمستو مواز للمحور وبمستو مواز للقاعدة">
+          <!-- Left cylinder: parallel to axis -->
+          <ellipse cx="44" cy="16" rx="24" ry="8" fill="none" stroke="#1B1B1A" stroke-width="1.1"/>
+          <line x1="20" y1="16" x2="20" y2="74" stroke="#1B1B1A" stroke-width="1.1"/>
+          <line x1="68" y1="16" x2="68" y2="74" stroke="#1B1B1A" stroke-width="1.1"/>
+          <path d="M 20 74 A 24 8 0 0 0 68 74" fill="none" stroke="#1B1B1A" stroke-width="1.1"/>
+          <path d="M 20 74 A 24 8 0 0 1 68 74" fill="none" stroke="#1B1B1A" stroke-width="0.85" stroke-dasharray="3 2"/>
+          <line x1="44" y1="16" x2="44" y2="74" stroke="#1B1B1A" stroke-width="0.85" stroke-dasharray="3 2"/>
+          <polygon points="27,11 40,23 40,81 27,69" fill="#7ED4C8" fill-opacity="0.65" stroke="#006655" stroke-width="1.1"/>
+          <text x="44" y="90" font-size="7.5" font-family="sans-serif" text-anchor="middle" fill="#1B1B1A">الشكل (1)</text>
+          <text x="47" y="18" font-size="7.5" font-family="serif">O</text>
+          <text x="47" y="74" font-size="7.5" font-family="serif">O'</text>
+          <!-- Right cylinder: parallel to base -->
+          <ellipse cx="132" cy="16" rx="24" ry="8" fill="none" stroke="#1B1B1A" stroke-width="1.1"/>
+          <line x1="108" y1="16" x2="108" y2="74" stroke="#1B1B1A" stroke-width="1.1"/>
+          <line x1="156" y1="16" x2="156" y2="74" stroke="#1B1B1A" stroke-width="1.1"/>
+          <path d="M 108 74 A 24 8 0 0 0 156 74" fill="none" stroke="#1B1B1A" stroke-width="1.1"/>
+          <path d="M 108 74 A 24 8 0 0 1 156 74" fill="none" stroke="#1B1B1A" stroke-width="0.85" stroke-dasharray="3 2"/>
+          <polygon points="94,54 110,38 172,38 156,54" fill="#7ED4C8" fill-opacity="0.55" stroke="#006655" stroke-width="0.85"/>
+          <ellipse cx="132" cy="46" rx="24" ry="8" fill="#5BC4B6" fill-opacity="0.7" stroke="#006655" stroke-width="1.15"/>
+          <line x1="132" y1="16" x2="132" y2="74" stroke="#1B1B1A" stroke-width="0.85" stroke-dasharray="3 2"/>
+          <text x="132" y="90" font-size="7.5" font-family="sans-serif" text-anchor="middle" fill="#1B1B1A">الشكل (2)</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="activity-block" style="margin-top:2mm;">
+      <div class="activity-head">
+        <span class="activity-num">5</span>
+        <span class="activity-title">مقطع هرم بمستوٍ</span>
+        <span class="activity-rule"></span>
+      </div>
+      <div class="activity-split" style="grid-template-columns: 1.35fr 0.65fr; align-items:center;">
+        <div>
+          <p><span class="math-inline">$SABCD$</span> هرم منتظم قاعدته المربع <span class="math-inline">$ABCD$</span> ضلعه <span class="math-inline">$AB = 4\,\text{cm}$</span>. النقطة <span class="math-inline">$E$</span> من الحرف <span class="math-inline">$[SA]$</span> بحيث <span class="math-inline">$SE = \dfrac{3}{4}SA$</span>. يقطعه المستوي <span class="math-inline">$(P)$</span> الموازي للقاعدة والمار من <span class="math-inline">$E$</span> وفق الرباعي <span class="math-inline">$EFGH$</span> (حيث أضلاعه توازي أضلاع القاعدة وقطره <span class="math-inline">$(EG) \parallel (AC)$</span>).</p>
+          <p><span class="sub-q-label">1)</span> احسب الأطوال <span class="math-inline">$EF$</span>، <span class="math-inline">$FG$</span>، <span class="math-inline">$HG$</span>، <span class="math-inline">$EH$</span>.<br>
+          <span class="sub-q-label">2)</span> احسب <span class="math-inline">$AC$</span> ثم استنتج أنّ <span class="math-inline">$EG = 3\sqrt{2}\,\text{cm}$</span>.<br>
+          <span class="sub-q-label">3)</span> تحقّق أنّ <span class="math-inline">$EG^2 = EF^2 + FG^2$</span> واستنتج طبيعة الرباعي <span class="math-inline">$EFGH$</span>.</p>
+        </div>
+        <!-- Crisp SVG: Regular Pyramid Sliced Parallel to Base -->
+        <svg viewBox="0 0 138 110" width="100%" aria-label="هرم منتظم SABCD مقطوع بمستو مواز لقاعدته">
+          <!-- Plane P -->
+          <polygon points="24,52 46,38 122,38 100,52" fill="#A8E0D4" fill-opacity="0.6"/>
+          <!-- Base ABCD -->
+          <line x1="20" y1="92" x2="54" y2="74" stroke="#1B1B1A" stroke-width="0.9" stroke-dasharray="3 2"/>
+          <line x1="54" y1="74" x2="122" y2="82" stroke="#1B1B1A" stroke-width="0.9" stroke-dasharray="3 2"/>
+          <line x1="20" y1="92" x2="88" y2="100" stroke="#1B1B1A" stroke-width="1.2"/>
+          <line x1="88" y1="100" x2="122" y2="82" stroke="#1B1B1A" stroke-width="1.2"/>
+          <!-- Lateral edges -->
+          <line x1="72" y1="10" x2="20" y2="92" stroke="#1B1B1A" stroke-width="1.2"/>
+          <line x1="72" y1="10" x2="88" y2="100" stroke="#1B1B1A" stroke-width="1.2"/>
+          <line x1="72" y1="10" x2="122" y2="82" stroke="#1B1B1A" stroke-width="1.2"/>
+          <line x1="72" y1="10" x2="54" y2="74" stroke="#1B1B1A" stroke-width="0.9" stroke-dasharray="3 2"/>
+          <!-- Section EFGH -->
+          <polygon points="48,48 79,51 95,43 64,40" fill="#5BC4B6" fill-opacity="0.7" stroke="#006655" stroke-width="1.1"/>
+          <g font-size="8" font-family="serif" fill="#1B1B1A">
+            <text x="70" y="8">S</text><text x="12" y="96">A</text><text x="86" y="108">B</text>
+            <text x="124" y="85">C</text><text x="48" y="72">D</text>
+            <text x="39" y="52" fill="#006655">E</text><text x="80" y="58" fill="#006655">F</text>
+            <text x="97" y="45" fill="#006655">G</text><text x="58" y="38" fill="#006655">H</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="activity-block" style="margin-top:2mm;">
+      <div class="activity-head">
+        <span class="activity-num">6</span>
+        <span class="activity-title">التكبير – التصغير</span>
+        <span class="activity-rule"></span>
+      </div>
+      <p><span class="sub-q-label">1)</span> <span class="math-inline">$ABCDEFGH$</span> متوازي مستطيلات أبعاده <span class="math-inline">$AB = 5\,\text{cm}$</span>، <span class="math-inline">$BC = 4\,\text{cm}$</span> و <span class="math-inline">$AE = 3\,\text{cm}$</span>. احسب مساحته الكلية <span class="math-inline">$\mathcal{A}$</span> وحجمه <span class="math-inline">$\mathcal{V}$</span>.<br>
+      <span class="sub-q-label">2)</span> أ) احسب أبعاد المجسم <span class="math-inline">$A'B'C'D'E'F'G'H'$</span> الناتج عن تصغير هذا المتوازي بنسبة <span class="math-inline">$k = \dfrac{3}{5}$</span>.<br>
+      ب) احسب مساحته الكلية <span class="math-inline">$\mathcal{A}'$</span> وحجمه <span class="math-inline">$\mathcal{V}'$</span>، ثم تحقّق أنّ: <span class="math-inline">$\mathcal{A}' = \left(\dfrac{3}{5}\right)^2 \mathcal{A}$</span> و <span class="math-inline">$\mathcal{V}' = \left(\dfrac{3}{5}\right)^3 \mathcal{V}$</span>.</p>
+    </div>
+
+    <div class="chapter-ribbon">
+      <span class="chapter-ribbon-text">14 - الهندسة في الفضاء</span>
+      <span class="chapter-ribbon-num">165</span>
+    </div>
+  </section>
+  <aside class="pdf-scan-panel">
+    <span class="pdf-scan-badge">PDF p. 167 · Book p. 165</span>
+    <img src="assets/scans/p165.jpg" alt="الصفحة 165 الأصلية">
+  </aside>
+</div>
+
+<!-- ==================== ص 166 — معارف (1 و 2) ==================== -->
+<div class="page-spread" id="page-p166" data-page-label="ص 166 — معارف (1–2)">
+  <section class="textbook-page" aria-label="الصفحة 166 — معارف">
+    <div class="section-tab tab-right tab-know">معارف</div>
+
+    <div class="know-topic" style="margin-top: 2.5mm;">
+      <div class="know-head">
+        <span class="know-num">1</span>
+        <span class="know-title">الكرة والجلّة</span>
+        <span class="know-rule"></span>
+      </div>
+
+      <div class="know-grid" style="grid-template-columns: 1.35fr 0.65fr; align-items:center;">
+        <div>
+          <div class="know-box">
+            <div class="know-box-label">تعاريف</div>
+            <p style="margin:0;">لتكن <span class="math-inline">$O$</span> نقطة من الفضاء و <span class="math-inline">$R$</span> عددا موجبا تماما:<br>
+            • <strong>الكرة</strong> التي مركزها <span class="math-inline">$O$</span> ونصف قطرها <span class="math-inline">$R$</span> هي مجموعة نقط الفضاء <span class="math-inline">$M$</span> التي تحقّق <span class="math-inline">$OM = R$</span>.<br>
+            • <strong>الجلّة</strong> التي مركزها <span class="math-inline">$O$</span> ونصف قطرها <span class="math-inline">$R$</span> هي مجموعة نقط الفضاء <span class="math-inline">$M$</span> التي تحقّق <span class="math-inline">$OM \le R$</span>.</p>
+          </div>
+          <p style="margin:2mm 0 0;">• القطع <span class="math-inline">$[NS]$</span>، <span class="math-inline">$[N'S']$</span>، <span class="math-inline">$[N_1S_1]$</span> لها نفس المنتصف <span class="math-inline">$O$</span> وطول كل منها <span class="math-inline">$2R$</span>؛ فهي <strong>أقطار</strong> للكرة.<br>
+          • النقطة <span class="math-inline">$M$</span> تنتمي إلى الكرة <span class="math-inline">$(S)$</span> لأنّ <span class="math-inline">$OM = R$</span>.<br>
+          • النقطة <span class="math-inline">$P$</span> لا تنتمي إلى الكرة <span class="math-inline">$(S)$</span> لكنها تنتمي إلى الجلّة <span class="math-inline">$(B)$</span> لأنّ <span class="math-inline">$OP < R$</span>.<br>
+          • النقطة <span class="math-inline">$Q$</span> خارج الكرة والجلّة لأنّ <span class="math-inline">$OQ > R$</span>.</p>
+        </div>
+        <!-- Crisp SVG: Sphere with Diameters and Points M, P, Q -->
+        <svg viewBox="0 0 134 134" width="100%" aria-label="كرة بمركز O وأقطار ونقط M و P و Q">
+          <defs>
+            <radialGradient id="know-sph-166" cx="35%" cy="30%" r="68%">
+              <stop offset="0%" stop-color="#FFF0F5"/>
+              <stop offset="70%" stop-color="#F6CAD7"/>
+              <stop offset="100%" stop-color="#DE9CB0"/>
+            </radialGradient>
+          </defs>
+          <circle cx="68" cy="68" r="50" fill="url(#know-sph-166)" stroke="#1B1B1A" stroke-width="1.2"/>
+          <path d="M 18 68 A 50 13 0 0 0 118 68" fill="none" stroke="#1B1B1A" stroke-width="0.9"/>
+          <path d="M 18 68 A 50 13 0 0 1 118 68" fill="none" stroke="#1B1B1A" stroke-width="0.85" stroke-dasharray="3 2"/>
+          <!-- Diameters -->
+          <line x1="68" y1="18" x2="68" y2="118" stroke="#8C2D4A" stroke-width="0.9" stroke-dasharray="3 2"/>
+          <line x1="36" y1="30" x2="100" y2="106" stroke="#8C2D4A" stroke-width="0.9" stroke-dasharray="3 2"/>
+          <line x1="34" y1="84" x2="102" y2="52" stroke="#8C2D4A" stroke-width="0.9" stroke-dasharray="3 2"/>
+          <!-- Points -->
+          <circle cx="68" cy="68" r="2.2" fill="#1B1B1A"/>
+          <circle cx="20" cy="74" r="2.2" fill="#1B1B1A"/>
+          <circle cx="88" cy="62" r="2.2" fill="#006655"/>
+          <circle cx="28" cy="18" r="2.2" fill="#C8543C"/>
+          <g font-size="8.5" font-family="serif" fill="#1B1B1A">
+            <text x="65" y="14">N</text><text x="65" y="128">S</text>
+            <text x="27" y="29">N'</text><text x="102" y="114">S'</text>
+            <text x="60" y="77">O</text><text x="8" y="77">M</text>
+            <text x="92" y="65" fill="#006655">P</text><text x="18" y="17" fill="#C8543C">Q</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="know-grid" style="grid-template-columns: 1.35fr 0.65fr; align-items:center; margin-top:2.5mm;">
+        <div class="know-box">
+          <div class="know-box-label">ملاحظات</div>
+          <p style="margin:0;">• تدوير دائرة مركزها <span class="math-inline">$O$</span> ونصف قطرها <span class="math-inline">$R$</span> حول أحد أقطارها يولّد كرة مركزها <span class="math-inline">$O$</span> ونصف قطرها <span class="math-inline">$R$</span>.<br>
+          • تُسمّى الدوائر المرسومة على الكرة التي مركزها <span class="math-inline">$O$</span> ونصف قطرها <span class="math-inline">$R$</span> بـ<strong>الدوائر الكبرى</strong>.<br>
+          • تُسمّى الدوائر المرسومة على الكرة التي يختلف مركزها عن <span class="math-inline">$O$</span> ونصف قطرها أصغر من <span class="math-inline">$R$</span> بـ<strong>الدوائر الصغرى</strong>.</p>
+        </div>
+        <!-- Crisp SVG: Great Circles vs Small Circles -->
+        <svg viewBox="0 0 134 114" width="100%" aria-label="الدوائر الكبرى والدوائر الصغرى على كرة">
+          <circle cx="66" cy="56" r="44" fill="#E3F5F2" stroke="#1B1B1A" stroke-width="1.2"/>
+          <!-- Meridians (Great circles) -->
+          <ellipse cx="66" cy="56" rx="18" ry="44" fill="none" stroke="#1B1B1A" stroke-width="0.95"/>
+          <ellipse cx="66" cy="56" rx="34" ry="44" fill="none" stroke="#8C2D4A" stroke-width="0.9" stroke-dasharray="3 2"/>
+          <!-- Equator (Great circle) -->
+          <path d="M 22 56 A 44 10 0 0 0 110 56" fill="none" stroke="#C8543C" stroke-width="1.15"/>
+          <path d="M 22 56 A 44 10 0 0 1 110 56" fill="none" stroke="#C8543C" stroke-width="0.9" stroke-dasharray="3 2"/>
+          <!-- Small circle near south pole -->
+          <ellipse cx="66" cy="84" rx="34" ry="7" fill="none" stroke="#006655" stroke-width="1.1"/>
+          <circle cx="66" cy="56" r="1.8" fill="#1B1B1A"/>
+          <g font-size="8" font-family="sans-serif" fill="#1B1B1A">
+            <text x="63" y="9" font-family="serif">N</text><text x="63" y="109" font-family="serif">S</text>
+            <text x="112" y="34" fill="#C8543C">دوائر كبرى</text>
+            <text x="104" y="92" fill="#006655">دوائر صغرى</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="know-topic" style="margin-top:3mm;">
+      <div class="know-head">
+        <span class="know-num">2</span>
+        <span class="know-title">مساحة الكرة وحجم الجلّة</span>
+        <span class="know-rule"></span>
+      </div>
+      <div class="know-grid" style="grid-template-columns: 1.15fr 0.85fr; align-items:center;">
+        <div class="know-box" style="display:grid; grid-template-columns:1fr 30mm; gap:2mm; align-items:center;">
+          <div>
+            <div class="know-box-label">دستوران</div>
+            <p style="margin:0;">• مساحة كرة مركزها <span class="math-inline">$O$</span> ونصف قطرها <span class="math-inline">$R$</span> هي:</p>
+            <p class="math-block" style="margin:1mm 0;">$\mathcal{A} = 4\pi R^2$</p>
+            <p style="margin:0;">• حجم جلّة مركزها <span class="math-inline">$O$</span> ونصف قطرها <span class="math-inline">$R$</span> هو:</p>
+            <p class="math-block" style="margin:1mm 0 0;">$\mathcal{V} = \dfrac{4}{3}\pi R^3$</p>
+          </div>
+          <svg viewBox="0 0 86 86" width="100%" aria-label="كرة مركزها O ونصف قطرها R">
+            <circle cx="43" cy="43" r="35" fill="#FDF2F6" stroke="#1B1B1A" stroke-width="1.2"/>
+            <path d="M 8 43 A 35 9 0 0 0 78 43" fill="none" stroke="#1B1B1A" stroke-width="0.9"/>
+            <path d="M 8 43 A 35 9 0 0 1 78 43" fill="none" stroke="#1B1B1A" stroke-width="0.85" stroke-dasharray="3 2"/>
+            <line x1="43" y1="43" x2="72" y2="54" stroke="#C8543C" stroke-width="1.15" stroke-dasharray="3 2"/>
+            <circle cx="43" cy="43" r="2" fill="#1B1B1A"/>
+            <text x="39" y="39" font-size="8.5" font-family="serif">O</text>
+            <text x="58" y="46" font-size="8.5" font-family="serif" font-style="italic" fill="#C8543C">R</text>
+          </svg>
+        </div>
+        <div class="example-col">
+          <div class="example-label">مثال</div>
+          <p style="margin:0;">كرة نصف قطرها <span class="math-inline">$R = 1{,}4\,\text{cm}$</span>:<br>
+          • مساحتها: <span class="math-inline">$\mathcal{A} = 4\pi (1{,}4)^2 = 7{,}84\pi \approx 24{,}63\,\text{cm}^2$</span> (بالتدوير إلى <span class="math-inline">$1\,\text{mm}^2$</span>).<br>
+          • حجم الجلّة المحدّدة بها:<br>
+          <span class="math-inline">$\mathcal{V} = \dfrac{4}{3}\pi (1{,}4)^3 \approx 11{,}494\,\text{cm}^3$</span> (بالتدوير إلى <span class="math-inline">$1\,\text{mm}^3$</span>).</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-num-tab pos-left">166</div>
+  </section>
+  <aside class="pdf-scan-panel">
+    <span class="pdf-scan-badge">PDF p. 168 · Book p. 166</span>
+    <img src="assets/scans/p166.jpg" alt="الصفحة 166 الأصلية">
+  </aside>
+</div>
+
+<!-- ==================== ص 167 — طرائق (1) ==================== -->
+<div class="page-spread" id="page-p167" data-page-label="ص 167 — طرائق (1)">
+  <section class="textbook-page page-odd" aria-label="الصفحة 167 — طرائق">
+    <div class="section-tab tab-left tab-meth">طرائق</div>
+
+    <div class="method-topic" style="margin-top: 3mm;">
+      <div class="method-head">
+        <span class="method-title">• تمثيل كرة في المنظور</span>
+        <span class="method-line"></span>
+      </div>
+      <p><span class="method-tag">تمرين:</span> مثّل كرة مركزها <span class="math-inline">$O$</span> ونصف قطرها <span class="math-inline">$2{,}5\,\text{cm}$</span>.</p>
+      <p><span class="method-tag">حلّ:</span> نُنجز التمثيل عبر ثلاث خطوات متتابعة:<br>
+      أ) نرسم بالمدور دائرة كبرى مركزها <span class="math-inline">$O$</span> ونصف قطرها <span class="math-inline">$2{,}5\,\text{cm}$</span> (الشكل 1).<br>
+      ب) نرسم باليد الحرّة دائرة كبرى ثانية على شكل إهليلج (بيضاوي) يمسّ القطر الأفقي؛ يكون القوس الأمامي بخط مستمر والخلفي بخط متقطّع (الشكل 2).<br>
+      جـ) نحصل على التمثيل النهائي للكرة (الشكل 3).</p>
+      <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:3mm; text-align:center; margin:2mm 0;">
+        <div>
+          <svg viewBox="0 0 96 90" width="88" aria-label="الشكل 1: رسم الدائرة الكبرى">
+            <circle cx="48" cy="44" r="34" fill="none" stroke="#1B1B1A" stroke-width="1.2"/>
+            <line x1="14" y1="44" x2="82" y2="44" stroke="#999" stroke-width="0.7" stroke-dasharray="2 2"/>
+            <line x1="48" y1="10" x2="48" y2="78" stroke="#999" stroke-width="0.7" stroke-dasharray="2 2"/>
+            <circle cx="48" cy="44" r="1.8" fill="#C8543C"/>
+            <text x="51" y="49" font-size="8" font-family="serif">O</text>
+            <text x="48" y="88" font-size="7.5" font-family="sans-serif" text-anchor="middle">الشكل 1</text>
+          </svg>
+        </div>
+        <div>
+          <svg viewBox="0 0 96 90" width="88" aria-label="الشكل 2: رسم خط الاستواء البيضاوي">
+            <circle cx="48" cy="44" r="34" fill="none" stroke="#1B1B1A" stroke-width="1.2"/>
+            <rect x="14" y="36" width="68" height="16" fill="#FCE9DE" opacity="0.7"/>
+            <path d="M 14 44 A 34 8 0 0 0 82 44" fill="none" stroke="#C8543C" stroke-width="1.2"/>
+            <path d="M 14 44 A 34 8 0 0 1 82 44" fill="none" stroke="#C8543C" stroke-width="1" stroke-dasharray="3 2"/>
+            <circle cx="48" cy="44" r="1.8" fill="#C8543C"/>
+            <text x="51" y="51" font-size="8" font-family="serif">O</text>
+            <text x="48" y="88" font-size="7.5" font-family="sans-serif" text-anchor="middle">الشكل 2</text>
+          </svg>
+        </div>
+        <div>
+          <svg viewBox="0 0 96 90" width="88" aria-label="الشكل 3: التمثيل النهائي للكرة">
+            <circle cx="48" cy="44" r="34" fill="none" stroke="#1B1B1A" stroke-width="1.25"/>
+            <path d="M 14 44 A 34 8 0 0 0 82 44" fill="none" stroke="#1B1B1A" stroke-width="1.15"/>
+            <path d="M 14 44 A 34 8 0 0 1 82 44" fill="none" stroke="#1B1B1A" stroke-width="0.95" stroke-dasharray="3 2"/>
+            <circle cx="48" cy="44" r="1.8" fill="#1B1B1A"/>
+            <text x="51" y="51" font-size="8" font-family="serif">O</text>
+            <text x="48" y="88" font-size="7.5" font-family="sans-serif" text-anchor="middle">الشكل 3</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="method-topic" style="margin-top:2mm;">
+      <div class="method-head">
+        <span class="method-title">• تمثيل نقطة من كرة أو من جلّة</span>
+        <span class="method-line"></span>
+      </div>
+      <div class="activity-split" style="grid-template-columns: 1.3fr 0.7fr; align-items:center;">
+        <div>
+          <p><span class="method-tag">تمرين:</span> <span class="math-inline">$A$</span> نقطة تنتمي إلى كرة مركزها <span class="math-inline">$O$</span> ونصف قطرها <span class="math-inline">$R$</span>، و <span class="math-inline">$B$</span> نقطة داخل الجلّة المحدّدة بهذه الكرة. مثّل النقطتين <span class="math-inline">$A$</span> و <span class="math-inline">$B$</span>.</p>
+          <p><span class="method-tag">حلّ:</span><br>
+          1) <strong>تمثيل <span class="math-inline">$A$</span>:</strong> نرسم القطعة <span class="math-inline">$[OA]$</span> ثم نمرّر عبر <span class="math-inline">$A$</span> دائرة كبرى للكرة.<br>
+          2) <strong>تمثيل <span class="math-inline">$B$</span>:</strong> نرسم نصف قطر <span class="math-inline">$[OM]$</span> يشمل النقطة <span class="math-inline">$B$</span> (<span class="math-inline">$OB < OM = R$</span>)، ثم نرسم دائرة كبرى تمرّ من <span class="math-inline">$M$</span>.</p>
+        </div>
+        <!-- Crisp SVG: Point A on Sphere & Point B Inside Ball -->
+        <svg viewBox="0 0 110 106" width="102" aria-label="تمثيل النقطة A على الكرة والنقطة B داخل الجلة">
+          <circle cx="55" cy="53" r="44" fill="none" stroke="#1B1B1A" stroke-width="1.2"/>
+          <path d="M 11 53 A 44 11 0 0 0 99 53" fill="none" stroke="#1B1B1A" stroke-width="0.95"/>
+          <path d="M 11 53 A 44 11 0 0 1 99 53" fill="none" stroke="#1B1B1A" stroke-width="0.85" stroke-dasharray="3 2"/>
+          <!-- Meridian passing through A and M -->
+          <ellipse cx="55" cy="53" rx="22" ry="44" fill="none" stroke="#006655" stroke-width="1"/>
+          <!-- Radii OA and OM -->
+          <line x1="55" y1="53" x2="68" y2="28" stroke="#C8543C" stroke-width="1" stroke-dasharray="2 2"/>
+          <line x1="55" y1="53" x2="38" y2="84" stroke="#006655" stroke-width="1" stroke-dasharray="2 2"/>
+          <circle cx="55" cy="53" r="2" fill="#1B1B1A"/>
+          <circle cx="68" cy="28" r="2.2" fill="#C8543C"/>
+          <circle cx="46" cy="69" r="2.2" fill="#006655"/>
+          <circle cx="38" cy="84" r="2" fill="#1B1B1A"/>
+          <g font-size="8.5" font-family="serif" fill="#1B1B1A">
+            <text x="59" y="54">O</text>
+            <text x="71" y="27" fill="#C8543C">A</text>
+            <text x="50" y="73" fill="#006655">B</text>
+            <text x="28" y="88">M</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="method-rule-box">
+        <div class="method-rule-label">طريقة</div>
+        <div class="method-rule-body">
+          لتمثيل نقطة تقع على سطح كرة أو داخل جلّتها في المنظور، نستعين بإحدى <strong>الدوائر الكبرى</strong> لهذه الكرة.
+        </div>
+      </div>
+
+      <div class="my-turn-bar">دوري الآن</div>
+      <div class="my-turn-body">
+        <p style="margin:0;">يقطع مستقيم <span class="math-inline">$(d)$</span> كرة مركزها <span class="math-inline">$O$</span> ونصف قطرها <span class="math-inline">$2\,\text{cm}$</span> في نقطتين <span class="math-inline">$A$</span> و <span class="math-inline">$B$</span> حيث <span class="math-inline">$AB = 2\,\text{cm}$</span>.<br>
+        <span class="sub-q-label">1)</span> أنجز شكلا مناسبا. &nbsp;&nbsp; <span class="sub-q-label">2)</span> برهن أنّ <span class="math-inline">$\widehat{AOB} = 60^\circ$</span>. &nbsp;&nbsp; <span class="sub-q-label">3)</span> لتكن <span class="math-inline">$I$</span> منتصف <span class="math-inline">$[AB]$</span>؛ احسب الطول <span class="math-inline">$OI$</span>.</p>
+      </div>
+    </div>
+
+    <div class="chapter-ribbon">
+      <span class="chapter-ribbon-text">14 - الهندسة في الفضاء</span>
+      <span class="chapter-ribbon-num">167</span>
+    </div>
+  </section>
+  <aside class="pdf-scan-panel">
+    <span class="pdf-scan-badge">PDF p. 169 · Book p. 167</span>
+    <img src="assets/scans/p167.jpg" alt="الصفحة 167 الأصلية">
+  </aside>
+</div>
+
+<!-- ==================== ص 168 — معارف (3: أ، ب، جـ) ==================== -->
+<div class="page-spread" id="page-p168" data-page-label="ص 168 — معارف (3)">
+  <section class="textbook-page" aria-label="الصفحة 168 — معارف">
+    <div class="section-tab tab-right tab-know">معارف</div>
+
+    <div class="know-topic" style="margin-top: 2mm;">
+      <div class="know-head">
+        <span class="know-num">3</span>
+        <span class="know-title">المقاطع المستوية لمجسمات مألوفة</span>
+        <span class="know-rule"></span>
+      </div>
+
+      <div class="know-box" style="margin-bottom:2mm;">
+        <div class="know-box-label">أ) مقطع كرة بمستوٍ — خاصية</div>
+        <p style="margin:0;">لتكن <span class="math-inline">$(S)$</span> كرة مركزها <span class="math-inline">$O$</span> ونصف قطرها <span class="math-inline">$R$</span>، و <span class="math-inline">$(P)$</span> مستوٍ عمودي على القطر <span class="math-inline">$[NS]$</span> في النقطة <span class="math-inline">$A$</span> حيث <span class="math-inline">$h = OA$</span>. إذا كان <span class="math-inline">$h > R$</span> فإنّ المستوي <span class="math-inline">$(P)$</span> لا يقطع الكرة؛ وإذا كان <span class="math-inline">$h \le R$</span> فالمقطع كما يلي:</p>
+      </div>
+
+      <table class="mcq-table" style="font-size:7.9pt; margin-bottom:2.5mm;">
+        <thead>
+          <tr>
+            <th style="width:34%;">إذا كان <span class="math-inline">$0 < h < R$</span></th>
+            <th style="width:33%;">إذا كان <span class="math-inline">$h = 0$</span> (<span class="math-inline">$A$</span> منطبقة على <span class="math-inline">$O$</span>)</th>
+            <th style="width:33%;">إذا كان <span class="math-inline">$h = R$</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="text-align:right; vertical-align:top;">
+              المقطع هو <strong>دائرة</strong> مركزها <span class="math-inline">$A$</span> ونصف قطرها <span class="math-inline">$AM = \sqrt{R^2 - h^2}$</span> (المثلث <span class="math-inline">$OAM$</span> قائم في <span class="math-inline">$A$</span>).
+              <div style="text-align:center; margin-top:1mm;">
+                <svg viewBox="0 0 112 90" width="96" aria-label="مقطع كرة عندما 0 < h < R">
+                  <polygon points="8,30 24,18 104,18 88,30" fill="#BCE3F7" opacity="0.7"/>
+                  <circle cx="56" cy="46" r="34" fill="none" stroke="#1B1B1A" stroke-width="1.15"/>
+                  <ellipse cx="56" cy="24" rx="25.5" ry="5.5" fill="#E3F5FD" stroke="#0077A8" stroke-width="1.1"/>
+                  <line x1="56" y1="8" x2="56" y2="84" stroke="#1B1B1A" stroke-width="0.8" stroke-dasharray="2 2"/>
+                  <line x1="56" y1="46" x2="31" y2="24" stroke="#C8543C" stroke-width="1"/>
+                  <line x1="56" y1="24" x2="31" y2="24" stroke="#0077A8" stroke-width="1"/>
+                  <circle cx="56" cy="46" r="1.6" fill="#1B1B1A"/><circle cx="56" cy="24" r="1.5" fill="#1B1B1A"/>
+                  <text x="60" y="49" font-size="7.5" font-family="serif">O</text>
+                  <text x="60" y="25" font-size="7.5" font-family="serif">A</text>
+                  <text x="22" y="25" font-size="7.5" font-family="serif">M</text>
+                </svg>
+              </div>
+            </td>
+            <td style="text-align:right; vertical-align:top;">
+              المقطع هو <strong>دائرة كبرى</strong> مركزها <span class="math-inline">$O$</span> ونصف قطرها <span class="math-inline">$R$</span>.
+              <div style="text-align:center; margin-top:1mm;">
+                <svg viewBox="0 0 112 90" width="96" aria-label="مقطع كرة عندما h = 0">
+                  <polygon points="8,58 24,36 104,36 88,58" fill="#BCE3F7" opacity="0.7"/>
+                  <circle cx="56" cy="46" r="34" fill="none" stroke="#1B1B1A" stroke-width="1.15"/>
+                  <ellipse cx="56" cy="46" rx="34" ry="8" fill="#E3F5FD" fill-opacity="0.6" stroke="#0077A8" stroke-width="1.1"/>
+                  <line x1="56" y1="46" x2="30" y2="51" stroke="#C8543C" stroke-width="1" stroke-dasharray="2 2"/>
+                  <circle cx="56" cy="46" r="1.6" fill="#1B1B1A"/>
+                  <text x="60" y="48" font-size="7.5" font-family="serif">O</text>
+                  <text x="41" y="45" font-size="7.5" font-family="serif" font-style="italic">R</text>
+                </svg>
+              </div>
+            </td>
+            <td style="text-align:right; vertical-align:top;">
+              المستوي <span class="math-inline">$(P)$</span> <strong>مماس</strong> للكرة في نقطة وحيدة (<span class="math-inline">$S$</span> أو <span class="math-inline">$N$</span>) تُسمّى نقطة التماس.
+              <div style="text-align:center; margin-top:1mm;">
+                <svg viewBox="0 0 112 90" width="96" aria-label="مستو مماس للكرة عندما h = R">
+                  <polygon points="8,86 26,68 104,68 86,86" fill="#BCE3F7" opacity="0.75"/>
+                  <circle cx="56" cy="42" r="32" fill="none" stroke="#1B1B1A" stroke-width="1.15"/>
+                  <path d="M 24 42 A 32 7 0 0 0 88 42" fill="none" stroke="#1B1B1A" stroke-width="0.8"/>
+                  <circle cx="56" cy="42" r="1.6" fill="#1B1B1A"/>
+                  <circle cx="56" cy="74" r="2" fill="#C8543C"/>
+                  <text x="60" y="45" font-size="7.5" font-family="serif">O</text>
+                  <text x="60" y="81" font-size="7.5" font-family="serif" fill="#C8543C">S</text>
+                </svg>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="know-grid" style="grid-template-columns:1fr 1fr; gap:3mm; margin-bottom:2.5mm;">
+        <div class="know-box">
+          <div class="know-box-label">ب) مقطع بلاطة قائمة بمستوٍ موازٍ لأحد أوجهها</div>
+          <p style="margin:0 0 1mm;">هو <strong>مستطيل</strong> له نفس بعدي الوجه الموازي له.</p>
+          <div style="text-align:center;">
+            <svg viewBox="0 0 144 66" width="134" aria-label="مقطع بلاطة مواز لوجه">
+              <polygon points="54,10 86,10 86,58 54,58" fill="#FCE4EC" opacity="0.65" stroke="#B44B38" stroke-width="1"/>
+              <polygon points="16,24 106,24 106,54 16,54" fill="none" stroke="#1B1B1A" stroke-width="1.1"/>
+              <polyline points="16,24 38,10 128,10 106,24" fill="none" stroke="#1B1B1A" stroke-width="1.1"/>
+              <polyline points="128,10 128,40 106,54" fill="none" stroke="#1B1B1A" stroke-width="1.1"/>
+              <polygon points="54,24 76,10 76,40 54,54" fill="#F4B6C7" fill-opacity="0.7" stroke="#B44B38" stroke-width="1.15"/>
+            </svg>
+          </div>
+        </div>
+        <div class="know-box">
+          <div class="know-box-label">مقطع بلاطة قائمة بمستوٍ موازٍ لأحد أحرفها</div>
+          <p style="margin:0 0 1mm;">هو <strong>مستطيل</strong> أحد بعديه يساوي طول ذلك الحرف.</p>
+          <div style="text-align:center;">
+            <svg viewBox="0 0 144 66" width="134" aria-label="مقطع بلاطة مواز لحرف">
+              <polygon points="16,24 106,24 106,54 16,54" fill="none" stroke="#1B1B1A" stroke-width="1.1"/>
+              <polyline points="16,24 38,10 128,10 106,24" fill="none" stroke="#1B1B1A" stroke-width="1.1"/>
+              <polyline points="128,10 128,40 106,54" fill="none" stroke="#1B1B1A" stroke-width="1.1"/>
+              <polygon points="38,24 94,10 94,40 38,54" fill="#F4B6C7" fill-opacity="0.7" stroke="#B44B38" stroke-width="1.15"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="know-grid" style="grid-template-columns:1fr 1fr; gap:3mm;">
+        <div class="know-box">
+          <div class="know-box-label">جـ) مقطع أسطوانة دوران بمستوٍ موازٍ لقاعدتها</div>
+          <p style="margin:0 0 1mm;">هو <strong>دائرة</strong> نصف قطرها <span class="math-inline">$R$</span> ومركزها نقطة من المحور <span class="math-inline">$(OO')$</span>.</p>
+          <div style="text-align:center;">
+            <svg viewBox="0 0 130 68" width="118" aria-label="مقطع أسطوانة مواز للقاعدة">
+              <ellipse cx="65" cy="12" rx="22" ry="6" fill="none" stroke="#1B1B1A" stroke-width="1.1"/>
+              <line x1="43" y1="12" x2="43" y2="56" stroke="#1B1B1A" stroke-width="1.1"/>
+              <line x1="87" y1="12" x2="87" y2="56" stroke="#1B1B1A" stroke-width="1.1"/>
+              <path d="M 43 56 A 22 6 0 0 0 87 56" fill="none" stroke="#1B1B1A" stroke-width="1.1"/>
+              <polygon points="28,42 42,28 102,28 88,42" fill="#BCE3F7" opacity="0.6"/>
+              <ellipse cx="65" cy="35" rx="22" ry="6" fill="#70C5EE" fill-opacity="0.65" stroke="#0077A8" stroke-width="1.15"/>
+              <line x1="65" y1="12" x2="65" y2="56" stroke="#1B1B1A" stroke-width="0.8" stroke-dasharray="2 2"/>
+            </svg>
+          </div>
+        </div>
+        <div class="know-box">
+          <div class="know-box-label">مقطع أسطوانة دوران بمستوٍ موازٍ لمحورها</div>
+          <p style="margin:0 0 1mm;">هو <strong>مستطيل</strong> أحد بعديه يساوي ارتفاع الأسطوانة.</p>
+          <div style="text-align:center;">
+            <svg viewBox="0 0 130 68" width="118" aria-label="مقطع أسطوانة مواز للمحور">
+              <ellipse cx="65" cy="12" rx="22" ry="6" fill="none" stroke="#1B1B1A" stroke-width="1.1"/>
+              <line x1="43" y1="12" x2="43" y2="56" stroke="#1B1B1A" stroke-width="1.1"/>
+              <line x1="87" y1="12" x2="87" y2="56" stroke="#1B1B1A" stroke-width="1.1"/>
+              <path d="M 43 56 A 22 6 0 0 0 87 56" fill="none" stroke="#1B1B1A" stroke-width="1.1"/>
+              <polygon points="48,15 76,17 76,61 48,59" fill="#F4B6C7" fill-opacity="0.65" stroke="#B44B38" stroke-width="1.15"/>
+              <line x1="65" y1="12" x2="65" y2="56" stroke="#1B1B1A" stroke-width="0.8" stroke-dasharray="2 2"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-num-tab pos-left">168</div>
+  </section>
+  <aside class="pdf-scan-panel">
+    <span class="pdf-scan-badge">PDF p. 170 · Book p. 168</span>
+    <img src="assets/scans/p168.jpg" alt="الصفحة 168 الأصلية">
+  </aside>
+</div>

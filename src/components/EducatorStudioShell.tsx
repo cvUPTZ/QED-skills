@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   AppSidebar,
   DecompositionSubTab,
@@ -16,7 +16,9 @@ import { DiagnosticsAuditView } from './DiagnosticsAuditView';
 import { QAReviewView } from './QAReviewView';
 import { GoogleDriveView } from './GoogleDriveView';
 import { BrandSubTab, BrandSystemView } from './BrandSystemView';
+import { Textbook4AMActionPayload, Textbook4AMViewer } from './Textbook4AMViewer';
 import { buildDefaultDemoMastery } from '../lib/curriculum';
+import { normalizeTextbookPageId } from '../lib/textbook4amMap';
 
 const MASTERY_STORAGE_KEY = 'qed_studio_mastery_v1';
 
@@ -45,7 +47,12 @@ export interface EducatorStudioShellProps {
   darkMode: boolean;
   onToggleDark: () => void;
   onExitStudio: () => void;
-  onOpenStudentPortal: () => void;
+  onOpenStudentPortal: (trackId?: string) => void;
+  initialIntent?: {
+    tab: 'universe' | 'decomposition' | 'textbook-4am';
+    skillId?: string;
+    nonce: number;
+  } | null;
 }
 
 const EducatorStudioShell: React.FC<EducatorStudioShellProps> = ({
@@ -54,6 +61,7 @@ const EducatorStudioShell: React.FC<EducatorStudioShellProps> = ({
   onToggleDark,
   onExitStudio,
   onOpenStudentPortal,
+  initialIntent,
 }) => {
   const [activeTab, setActiveTab] = useState<StudioTab>('universe');
   const [universeMode, setUniverseMode] = useState<UniverseMode>('explore');
@@ -61,6 +69,7 @@ const EducatorStudioShell: React.FC<EducatorStudioShellProps> = ({
   const [diagnosticsSubTab, setDiagnosticsSubTab] = useState<DiagnosticsSubTab>('qcm');
   const [brandSubTab, setBrandSubTab] = useState<BrandSubTab>('strategy');
   const [sidebarCollapsed, setSidebarCollapsed] = useState<boolean>(true);
+  const [textbookPageId, setTextbookPageId] = useState<string>('page-cover');
   const [canvasCommand, setCanvasCommand] = useState<{
     type:
       | 'search'
@@ -87,6 +96,17 @@ const EducatorStudioShell: React.FC<EducatorStudioShellProps> = ({
   } | null>(null);
   const [qaRevision, setQaRevision] = useState<number>(0);
   const [masteryState, setMasteryState] = useState<StoredMastery>(loadInitialMastery);
+
+  useEffect(() => {
+    if (!initialIntent) return;
+    setActiveTab(initialIntent.tab);
+    if (initialIntent.tab === 'universe' && initialIntent.skillId) {
+      setUniverseMode('explore');
+      setMapFocusRequest({ skillId: initialIntent.skillId, nonce: initialIntent.nonce });
+    } else if (initialIntent.tab === 'decomposition') {
+      setDecompositionSubTab('4am');
+    }
+  }, [initialIntent]);
 
   const handleUpdateMastery = (student: string, mastery: Record<string, number>) => {
     const next: StoredMastery = { student, mastery };
@@ -130,8 +150,36 @@ const EducatorStudioShell: React.FC<EducatorStudioShellProps> = ({
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const handleOpenTextbook4AM = (pageId?: string) => {
+    setTextbookPageId(normalizeTextbookPageId(pageId));
+    setActiveTab('textbook-4am');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleTextbookAction = (payload: Textbook4AMActionPayload) => {
+    if (payload.action === 'diagnostic') {
+      onOpenStudentPortal(payload.track || '4AM');
+      return;
+    }
+    if (payload.action === 'decortiqueur') {
+      setActiveTab('decomposition');
+      setDecompositionSubTab('4am');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    if (payload.action === 'skill-map') {
+      if (payload.skillId) {
+        handleOpenSkillOnMap(payload.skillId);
+      } else {
+        setActiveTab('universe');
+        setUniverseMode('explore');
+      }
+    }
+  };
+
   const isFullBleedCanvas =
-    activeTab === 'universe' && (universeMode === 'explore' || universeMode === 'tour');
+    activeTab === 'textbook-4am' ||
+    (activeTab === 'universe' && (universeMode === 'explore' || universeMode === 'tour'));
 
   return (
     <div className="min-h-screen bg-[#FAF8F3] text-[#17161B] transition-colors lg:flex dark:bg-[#0A0E1A] dark:text-[#F3F4F6]">
@@ -152,7 +200,7 @@ const EducatorStudioShell: React.FC<EducatorStudioShellProps> = ({
         collapsed={sidebarCollapsed}
         onToggleCollapse={() => setSidebarCollapsed((c) => !c)}
         onOpenLanding={onExitStudio}
-        onOpenStudentPortal={onOpenStudentPortal}
+        onOpenStudentPortal={() => onOpenStudentPortal()}
       />
 
       <main className={`min-w-0 flex-1 ${isFullBleedCanvas ? '' : 'pb-10'}`}>
@@ -194,6 +242,16 @@ const EducatorStudioShell: React.FC<EducatorStudioShellProps> = ({
           />
         )}
 
+        {activeTab === 'textbook-4am' && (
+          <Textbook4AMViewer
+            initialPageId={textbookPageId}
+            darkMode={darkMode}
+            onStartDiagnostic={(track) => onOpenStudentPortal(track || '4AM')}
+            onTextbookAction={handleTextbookAction}
+            embeddedInStudio
+          />
+        )}
+
         {activeTab === 'exam' && (
           <ExamGeneratorView
             qaRevision={qaRevision}
@@ -209,6 +267,7 @@ const EducatorStudioShell: React.FC<EducatorStudioShellProps> = ({
             <DecortiqueurView
               jumpRequest={decortiqueurJump}
               onTraceOnSkillMap={handleTraceExerciseOnMap}
+              onOpenTextbook4AM={handleOpenTextbook4AM}
             />
           ) : (
             <ExerciseDecompositionView onOpenLearningPath={handleOpenLearningPath} />
@@ -235,6 +294,7 @@ const EducatorStudioShell: React.FC<EducatorStudioShellProps> = ({
 
         {activeTab === 'qa' && (
           <QAReviewView
+            educatorToken={educatorToken}
             qaRevision={qaRevision}
             onQAChanged={() => setQaRevision((r) => r + 1)}
           />
