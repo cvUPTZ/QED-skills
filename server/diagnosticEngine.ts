@@ -13,9 +13,9 @@ import {
   type DatasetPreflightReport,
   type PacketPreflightReport,
   type PreflightItemResult,
-} from './preflightQa';
-import { getCanonical4amFigure } from '../src/lib/textbook4amFigures';
-import { TEXTBOOK_4AM_BY_SKILL } from '../src/lib/textbook4amMap';
+} from './preflightQa.js';
+import { getCanonical4amFigure } from '../src/lib/textbook4amFigures.js';
+import { TEXTBOOK_4AM_BY_SKILL } from '../src/lib/textbook4amMap.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);

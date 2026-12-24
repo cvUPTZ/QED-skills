@@ -22,12 +22,12 @@ import {
   VALID_QA_GATE_STATUSES,
   type PublicationGateStatus,
   type TeacherQAChecklist,
-} from './diagnosticEngine';
+} from './diagnosticEngine.js';
 import {
   runDatasetPreflightAudit,
   validateSkillPreflight,
   validateStepPreflight,
-} from './preflightQa';
+} from './preflightQa.js';
 
 export interface TeacherQaImportResult {
   datasetPath: string;

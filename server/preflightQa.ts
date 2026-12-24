@@ -9,7 +9,7 @@
 //   4. Foreign-key integrity (linkedExamStepIds, prereqSkillIds, misconceptionId)
 // ============================================================================
 
-import { auditSvgVertexCoherence } from '../src/lib/textbook4amFigures';
+import { auditSvgVertexCoherence } from '../src/lib/textbook4amFigures.js';
 
 export type PreflightSeverity = 'blocker' | 'warning';
 
