@@ -276,7 +276,7 @@ export function buildChapterFragment(
     }
 
     while (wrapper.firstChild) {
-      fragment.appendChild(document.importNode(wrapper.firstChild, true));
+      fragment.appendChild(document.adoptNode(wrapper.firstChild));
     }
   }
 
