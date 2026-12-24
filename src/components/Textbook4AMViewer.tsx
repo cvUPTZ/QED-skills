@@ -266,11 +266,13 @@ export const Textbook4AMViewer: React.FC<Textbook4AMViewerProps> = ({
     });
   };
 
+  const isTeacherOnly = !embeddedInStudio && accessState.role === 'teacher';
+
   // Keep latest callbacks in refs for Shadow DOM click delegation
-  const actionCallbacksRef = useRef({ onTextbookAction, onStartDiagnostic });
+  const actionCallbacksRef = useRef({ onTextbookAction, onStartDiagnostic, isTeacherOnly });
   useEffect(() => {
-    actionCallbacksRef.current = { onTextbookAction, onStartDiagnostic };
-  }, [onTextbookAction, onStartDiagnostic]);
+    actionCallbacksRef.current = { onTextbookAction, onStartDiagnostic, isTeacherOnly };
+  }, [onTextbookAction, onStartDiagnostic, isTeacherOnly]);
 
   const jumpToPage = useCallback((pageId: string, pulse = true) => {
     const normalized = normalizeTextbookPageId(pageId);
@@ -387,6 +389,12 @@ export const Textbook4AMViewer: React.FC<Textbook4AMViewerProps> = ({
       const qedLink = target.closest('a[data-qed-action]') as HTMLAnchorElement | null;
       if (qedLink) {
         e.preventDefault();
+        const {
+          onTextbookAction: onAct,
+          onStartDiagnostic: onDiag,
+          isTeacherOnly: teacherIsolated,
+        } = actionCallbacksRef.current;
+        if (teacherIsolated) return;
         const rawAction = qedLink.getAttribute('data-qed-action') || 'diagnostic';
         const action: Textbook4AMActionPayload['action'] =
           rawAction === 'decortiqueur' || rawAction === 'skill-map' ? rawAction : 'diagnostic';
@@ -397,7 +405,6 @@ export const Textbook4AMViewer: React.FC<Textbook4AMViewerProps> = ({
           track: qedLink.getAttribute('data-track') || '4AM',
           unit: unitRaw ? Number(unitRaw) : undefined,
         };
-        const { onTextbookAction: onAct, onStartDiagnostic: onDiag } = actionCallbacksRef.current;
         if (onAct) {
           onAct(payload);
         } else if (onDiag) {
@@ -417,9 +424,9 @@ export const Textbook4AMViewer: React.FC<Textbook4AMViewerProps> = ({
   useEffect(() => {
     const tbRoot = tbRootRef.current;
     if (!tbRoot) return;
-    tbRoot.classList.toggle('show-qed-layer', qedLayerOn);
+    tbRoot.classList.toggle('show-qed-layer', !isTeacherOnly && qedLayerOn);
     tbRoot.classList.toggle('qa-compare', compareOn);
-  }, [qedLayerOn, compareOn]);
+  }, [qedLayerOn, compareOn, isTeacherOnly]);
 
   // Load single-request server-pre-rendered chapter directly into Shadow DOM
   useEffect(() => {
@@ -433,7 +440,7 @@ export const Textbook4AMViewer: React.FC<Textbook4AMViewerProps> = ({
         return;
       }
       const { shadow, tbRoot, stage } = dom;
-      tbRoot.classList.toggle('show-qed-layer', qedLayerOn);
+      tbRoot.classList.toggle('show-qed-layer', !isTeacherOnly && qedLayerOn);
       tbRoot.classList.toggle('qa-compare', compareOn);
 
       // Fast path: already rendered this chapter — just scroll to requested page
@@ -671,30 +678,16 @@ export const Textbook4AMViewer: React.FC<Textbook4AMViewerProps> = ({
       >
         <header className="flex h-11 shrink-0 items-center justify-between border-b border-[#D4D1C7] bg-[#FAF9F5] px-4 dark:border-[#232732] dark:bg-[#12151C]">
           <div className="flex items-center gap-2.5">
-            <button
-              type="button"
-              onClick={onBack}
-              className="inline-flex items-center gap-2 text-[#1B1B1A] hover:text-[#25788C] dark:text-[#F1EFEA]"
-            >
+            <span className="inline-flex items-center gap-2 text-[#1B1B1A] dark:text-[#F1EFEA]">
               <span dir="ltr" className="inline-flex items-center gap-1.5 font-mono text-[15px] font-bold">
                 <span className="tracking-[0.22em]">QED</span>
                 <span className="inline-block h-[0.72em] w-[0.72em] rounded-[1px] bg-[#C83E2B]" />
               </span>
-            </button>
+            </span>
             <span className="h-[18px] w-px bg-[#D4D1C7] dark:bg-[#232732]" />
             <span className="text-[13px] font-semibold text-[#4C4B47] dark:text-[#9BA5BE]">
               الرابعة متوسط · كتاب الرياضيات
             </span>
-            {onBack && (
-              <button
-                type="button"
-                onClick={onBack}
-                className="inline-flex h-8 items-center gap-1.5 px-2 text-[12.5px] font-semibold text-[#4C4B47] hover:bg-[#F4F5F2] hover:text-[#1B1B1A] dark:text-[#9BA5BE]"
-              >
-                <ArrowRight className="h-3.5 w-3.5" />
-                <span>{backLabel}</span>
-              </button>
-            )}
           </div>
           {onToggleDark && (
             <button
@@ -783,23 +776,38 @@ export const Textbook4AMViewer: React.FC<Textbook4AMViewerProps> = ({
         <div className="flex min-w-0 items-center gap-2.5">
           {!embeddedInStudio && (
             <>
-              <button
-                type="button"
-                onClick={onBack}
-                className="inline-flex shrink-0 items-center gap-2 text-[#1B1B1A] transition-colors hover:text-[#25788C] dark:text-[#F1EFEA] dark:hover:text-[#62C3D8]"
-                title="العودة إلى الصفحة الرئيسية"
-              >
-                <span
-                  dir="ltr"
-                  className="inline-flex items-center gap-1.5 font-mono text-[15px] font-bold leading-none"
-                >
-                  <span className="tracking-[0.22em]">QED</span>
+              {isTeacherOnly ? (
+                <span className="inline-flex shrink-0 items-center gap-2 text-[#1B1B1A] dark:text-[#F1EFEA]">
                   <span
-                    className="inline-block h-[0.72em] w-[0.72em] shrink-0 rounded-[1px] bg-[#C83E2B] dark:bg-[#FCA5A5]"
-                    aria-hidden="true"
-                  />
+                    dir="ltr"
+                    className="inline-flex items-center gap-1.5 font-mono text-[15px] font-bold leading-none"
+                  >
+                    <span className="tracking-[0.22em]">QED</span>
+                    <span
+                      className="inline-block h-[0.72em] w-[0.72em] shrink-0 rounded-[1px] bg-[#C83E2B] dark:bg-[#FCA5A5]"
+                      aria-hidden="true"
+                    />
+                  </span>
                 </span>
-              </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={onBack}
+                  className="inline-flex shrink-0 items-center gap-2 text-[#1B1B1A] transition-colors hover:text-[#25788C] dark:text-[#F1EFEA] dark:hover:text-[#62C3D8]"
+                  title="العودة إلى الصفحة الرئيسية"
+                >
+                  <span
+                    dir="ltr"
+                    className="inline-flex items-center gap-1.5 font-mono text-[15px] font-bold leading-none"
+                  >
+                    <span className="tracking-[0.22em]">QED</span>
+                    <span
+                      className="inline-block h-[0.72em] w-[0.72em] shrink-0 rounded-[1px] bg-[#C83E2B] dark:bg-[#FCA5A5]"
+                      aria-hidden="true"
+                    />
+                  </span>
+                </button>
+              )}
 
               <span className="hidden h-[18px] w-px shrink-0 bg-[#D4D1C7] sm:inline-block dark:bg-[#232732]" aria-hidden="true" />
             </>
@@ -817,7 +825,7 @@ export const Textbook4AMViewer: React.FC<Textbook4AMViewerProps> = ({
             </span>
           </div>
 
-          {!embeddedInStudio && onBack && (
+          {!embeddedInStudio && !isTeacherOnly && onBack && (
             <button
               type="button"
               onClick={onBack}
@@ -880,19 +888,21 @@ export const Textbook4AMViewer: React.FC<Textbook4AMViewerProps> = ({
         <div className="flex shrink-0 items-center justify-end gap-2.5">
           {viewMode === 'reader' && (
             <div className="hidden items-center gap-3 text-xs lg:flex">
-              <button
-                type="button"
-                onClick={() => setQedLayerOn((v) => !v)}
-                aria-pressed={qedLayerOn}
-                className={`whitespace-nowrap transition-colors ${
-                  qedLayerOn
-                    ? 'font-semibold text-[#25788C] underline decoration-[#25788C]/50 underline-offset-4 dark:text-[#62C3D8]'
-                    : 'text-[#4C4B47] hover:text-[#1B1B1A] dark:text-[#9BA5BE] dark:hover:text-[#F1EFEA]'
-                }`}
-                title="إظهار أو إخفاء روابط التشخيص والتفكيك الذري داخل صفحات الكتاب"
-              >
-                طبقة QED
-              </button>
+              {!isTeacherOnly && (
+                <button
+                  type="button"
+                  onClick={() => setQedLayerOn((v) => !v)}
+                  aria-pressed={qedLayerOn}
+                  className={`whitespace-nowrap transition-colors ${
+                    qedLayerOn
+                      ? 'font-semibold text-[#25788C] underline decoration-[#25788C]/50 underline-offset-4 dark:text-[#62C3D8]'
+                      : 'text-[#4C4B47] hover:text-[#1B1B1A] dark:text-[#9BA5BE] dark:hover:text-[#F1EFEA]'
+                  }`}
+                  title="إظهار أو إخفاء روابط التشخيص والتفكيك الذري داخل صفحات الكتاب"
+                >
+                  طبقة QED
+                </button>
+              )}
 
               <button
                 type="button"
@@ -932,7 +942,7 @@ export const Textbook4AMViewer: React.FC<Textbook4AMViewerProps> = ({
             </button>
           )}
 
-          {onStartDiagnostic && (
+          {!isTeacherOnly && onStartDiagnostic && (
             <button
               type="button"
               onClick={() => onStartDiagnostic('4AM')}
@@ -1084,7 +1094,7 @@ export const Textbook4AMViewer: React.FC<Textbook4AMViewerProps> = ({
               <Textbook4AMProbesPanel
                 initialChapter={activeChapterNum > 0 ? activeChapterNum : 1}
                 onJumpToPage={(pageId) => jumpToPage(pageId, true)}
-                onStartDiagnostic={onStartDiagnostic}
+                onStartDiagnostic={isTeacherOnly ? undefined : onStartDiagnostic}
               />
             </div>
           )}
