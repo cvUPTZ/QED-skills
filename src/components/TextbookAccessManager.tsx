@@ -11,6 +11,7 @@ import {
   UserPlus,
 } from 'lucide-react';
 import { TEXTBOOK_4AM_CHAPTERS } from '../lib/textbook4amMap';
+import { TEXTBOOK_1AS_CHAPTERS } from '../lib/textbook1asMap';
 
 interface GrantRecord {
   id: string;
@@ -101,7 +102,11 @@ export const TextbookAccessManager: React.FC<TextbookAccessManagerProps> = ({ ed
       setError('اختر كتاباً واحداً على الأقل (4AM أو 1AS).');
       return;
     }
-    if (!allChapters && selectedChapters.length === 0) {
+    const effectiveChapters =
+      allow1as && !allow4am
+        ? selectedChapters.filter((n) => n >= 1 && n <= 9)
+        : selectedChapters;
+    if (!allChapters && effectiveChapters.length === 0) {
       setError('اختر باباً واحداً على الأقل أو فعّل «كل الأبواب».');
       return;
     }
@@ -122,7 +127,7 @@ export const TextbookAccessManager: React.FC<TextbookAccessManagerProps> = ({ ed
           teacherName: teacherName.trim(),
           note: note.trim(),
           expiresInDays: expiryPreset === 'never' ? null : Number(expiryPreset),
-          allowedChapters: allChapters ? null : selectedChapters,
+          allowedChapters: allChapters ? null : effectiveChapters,
           scopes,
           maxDevices: maxDevicesPreset === 'unlimited' ? null : Number(maxDevicesPreset),
         }),
@@ -340,49 +345,70 @@ export const TextbookAccessManager: React.FC<TextbookAccessManagerProps> = ({ ed
 
         {/* Chapter Restrictions */}
         <div className="mt-4 border-t border-[#E5E2D9] pt-3.5 dark:border-[#232732]">
-          <div className="flex flex-wrap items-center gap-4 text-xs">
-            <span className="font-bold text-[#4C4B47] dark:text-[#9BA5BE]">الأبواب المسموحة:</span>
-            <label className="inline-flex cursor-pointer items-center gap-1.5 font-semibold">
-              <input
-                type="radio"
-                checked={allChapters}
-                onChange={() => setAllChapters(true)}
-                style={{ accentColor: '#25788C' }}
-              />
-              <span>كل الكتاب (14 باباً)</span>
-            </label>
-            <label className="inline-flex cursor-pointer items-center gap-1.5 font-semibold">
-              <input
-                type="radio"
-                checked={!allChapters}
-                onChange={() => setAllChapters(false)}
-                style={{ accentColor: '#25788C' }}
-              />
-              <span>أبواب محددة فقط</span>
-            </label>
-          </div>
+          {(() => {
+            const is1asOnly = allow1as && !allow4am;
+            const activeChapters = is1asOnly ? TEXTBOOK_1AS_CHAPTERS : TEXTBOOK_4AM_CHAPTERS;
+            const allLabel = is1asOnly
+              ? 'كل الكتاب (9 أبواب)'
+              : allow1as && allow4am
+                ? 'كل الأبواب (4AM و 1AS)'
+                : 'كل الكتاب (14 باباً)';
+            return (
+              <>
+                <div className="flex flex-wrap items-center gap-4 text-xs">
+                  <span className="font-bold text-[#4C4B47] dark:text-[#9BA5BE]">الأبواب المسموحة:</span>
+                  <label className="inline-flex cursor-pointer items-center gap-1.5 font-semibold">
+                    <input
+                      type="radio"
+                      checked={allChapters}
+                      onChange={() => setAllChapters(true)}
+                      style={{ accentColor: '#25788C' }}
+                    />
+                    <span>{allLabel}</span>
+                  </label>
+                  <label className="inline-flex cursor-pointer items-center gap-1.5 font-semibold">
+                    <input
+                      type="radio"
+                      checked={!allChapters}
+                      onChange={() => {
+                        setAllChapters(false);
+                        if (is1asOnly) {
+                          setSelectedChapters((prev) => {
+                            const valid = prev.filter((n) => n >= 1 && n <= 9);
+                            return valid.length > 0 ? valid : [1, 2, 3];
+                          });
+                        }
+                      }}
+                      style={{ accentColor: '#25788C' }}
+                    />
+                    <span>أبواب محددة فقط</span>
+                  </label>
+                </div>
 
-          {!allChapters && (
-            <div className="mt-3 flex flex-wrap gap-1.5">
-              {TEXTBOOK_4AM_CHAPTERS.map((ch) => {
-                const on = selectedChapters.includes(ch.chapterNumber);
-                return (
-                  <button
-                    key={ch.chapterNumber}
-                    type="button"
-                    onClick={() => handleToggleChapter(ch.chapterNumber)}
-                    className={`border px-2.5 py-1 text-[11.5px] font-semibold transition-colors ${
-                      on
-                        ? 'border-[#25788C] bg-[#E5F3F6] text-[#1B5E6F] dark:border-[#62C3D8] dark:bg-[#62C3D8]/20 dark:text-[#62C3D8]'
-                        : 'border-[#D4D1C7] bg-[#FAF9F5] text-[#4C4B47] hover:border-[#25788C] dark:border-[#2A3150] dark:bg-[#151A2C] dark:text-[#9BA5BE]'
-                    }`}
-                  >
-                    {String(ch.chapterNumber).padStart(2, '0')} · {ch.titleAr}
-                  </button>
-                );
-              })}
-            </div>
-          )}
+                {!allChapters && (
+                  <div className="mt-3 flex flex-wrap gap-1.5">
+                    {activeChapters.map((ch) => {
+                      const on = selectedChapters.includes(ch.chapterNumber);
+                      return (
+                        <button
+                          key={ch.chapterNumber}
+                          type="button"
+                          onClick={() => handleToggleChapter(ch.chapterNumber)}
+                          className={`border px-2.5 py-1 text-[11.5px] font-semibold transition-colors ${
+                            on
+                              ? 'border-[#25788C] bg-[#E5F3F6] text-[#1B5E6F] dark:border-[#62C3D8] dark:bg-[#62C3D8]/20 dark:text-[#62C3D8]'
+                              : 'border-[#D4D1C7] bg-[#FAF9F5] text-[#4C4B47] hover:border-[#25788C] dark:border-[#2A3150] dark:bg-[#151A2C] dark:text-[#9BA5BE]'
+                          }`}
+                        >
+                          {String(ch.chapterNumber).padStart(2, '0')} · {ch.titleAr}
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+              </>
+            );
+          })()}
         </div>
 
         <div className="mt-4 flex justify-end">
