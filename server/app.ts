@@ -454,7 +454,7 @@ async function verifyTextbookRequestAccess(
       role: 'admin',
       teacherName: 'المشرف (وضع الأستاذ)',
       allowedChapters: null,
-      scopes: ['textbook_4am', 'diagnostic'],
+      scopes: ['textbook_4am', 'textbook_1as', 'diagnostic'],
       expiresAt: null,
     };
   }
@@ -660,7 +660,7 @@ export function createApiApp(): Express {
       res.status(404).type('text/plain').send('Not Found');
       return;
     }
-    if (normalized.startsWith('/textbook-4am/chapters/')) {
+    if (normalized.startsWith('/textbook-4am/chapters/') || normalized.startsWith('/1as-st/chapters/')) {
       const eduToken = extractCookieValue(req, EDUCATOR_GATE_COOKIE) || extractBearerToken(req);
       const tbToken = extractCookieValue(req, TEXTBOOK_ACCESS_COOKIE);
       if (!isValidEducatorToken(eduToken) && !parseSignedTeacherAccessToken(tbToken)) {
@@ -1550,25 +1550,57 @@ export function createApiApp(): Express {
     }
   });
 
-  // Fast single-request cached 1AS-ST Digital Textbook API
-  app.get('/api/textbook-1as/chapter/:num', (req: Request, res: Response) => {
+  // Fast single-request cached 1AS-ST Digital Textbook API (Gated behind Teacher/Admin Access Control)
+  app.get('/api/textbook-1as/chapter/:num', async (req: Request, res: Response) => {
     const rawNum = Number.parseInt(String(req.params.num ?? '1'), 10);
     const chapterNum = Number.isFinite(rawNum) && rawNum >= 0 && rawNum <= 9 ? rawNum : 1;
     const includeCss = req.query.css === '1' || req.query.css === 'true';
     try {
+      const access = await verifyTextbookRequestAccess(req, chapterNum);
+      const has1asScope =
+        access.authorized && (access.role === 'admin' || access.scopes.includes('textbook_1as'));
+      if (!has1asScope) {
+        const msg =
+          access.reason === 'chapter_locked'
+            ? `الباب ${chapterNum} غير مشمول ضمن صلاحية الدخول الحالية.`
+            : access.reason === 'revoked'
+              ? 'تم إيقاف صلاحية الدخول إلى كتاب 1AS.'
+              : access.reason === 'expired'
+                ? 'انتهت مدة صلاحية الدخول إلى كتاب 1AS.'
+                : access.reason === 'device_limit'
+                  ? 'تم بلوغ الحد الأقصى للأجهزة المصرّح بها لهذا الرمز.'
+                  : 'الوصول إلى كتاب 1AS مخصّص للأساتذة المصرّح لهم فقط.';
+        res.setHeader('Cache-Control', 'no-store');
+        res.status(403).json({
+          error: msg,
+          reason: access.authorized ? 'scope_denied' : access.reason,
+          allowedChapters: access.allowedChapters,
+        });
+        return;
+      }
+      if (access.role === 'teacher' && access.grantId) {
+        void recordTextbookAccessHit(access.grantId, chapterNum);
+      }
       const payload = getTextbook1asChapterPayload(chapterNum, includeCss);
-      res.setHeader('Cache-Control', 'public, max-age=300');
+      res.setHeader('Cache-Control', 'no-store');
       res.json(payload);
     } catch {
       res.status(500).json({ error: 'تعذّر تحميل الباب المطلوب من كتاب 1AS-ST.' });
     }
   });
 
-  app.get('/api/textbook-1as/search', (req: Request, res: Response) => {
+  app.get('/api/textbook-1as/search', async (req: Request, res: Response) => {
     const q = typeof req.query.q === 'string' ? req.query.q : '';
     try {
+      const access = await verifyTextbookRequestAccess(req);
+      const has1asScope =
+        access.authorized && (access.role === 'admin' || access.scopes.includes('textbook_1as'));
+      if (!has1asScope) {
+        res.status(403).json({ error: 'الوصول إلى البحث في كتاب 1AS مخصّص للأساتذة المصرّح لهم فقط.' });
+        return;
+      }
       const results = searchTextbook1asServer(q);
-      res.setHeader('Cache-Control', 'public, max-age=120');
+      res.setHeader('Cache-Control', 'no-store');
       res.json({ results });
     } catch {
       res.status(500).json({ results: [] });

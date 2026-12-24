@@ -21,7 +21,7 @@ interface GrantRecord {
   expired: boolean;
   expiresAt: string | null;
   allowedChapters: number[] | null;
-  scopes?: Array<'textbook_4am' | 'diagnostic'>;
+  scopes?: Array<'textbook_4am' | 'textbook_1as' | 'diagnostic'>;
   maxDevices?: number | null;
   boundDevices?: string[];
   createdAt: string;
@@ -45,7 +45,9 @@ export const TextbookAccessManager: React.FC<TextbookAccessManagerProps> = ({ ed
   const [teacherName, setTeacherName] = useState('');
   const [note, setNote] = useState('');
   const [expiryPreset, setExpiryPreset] = useState<'7' | '30' | '90' | 'never'>('30');
-  const [scopePreset, setScopePreset] = useState<'textbook_only' | 'textbook_and_diag'>('textbook_and_diag');
+  const [allow4am, setAllow4am] = useState(true);
+  const [allow1as, setAllow1as] = useState(false);
+  const [allowDiagnostic, setAllowDiagnostic] = useState(true);
   const [maxDevicesPreset, setMaxDevicesPreset] = useState<'1' | '2' | '3' | 'unlimited'>('2');
   const [allChapters, setAllChapters] = useState(true);
   const [selectedChapters, setSelectedChapters] = useState<number[]>([1, 2, 3]);
@@ -95,10 +97,18 @@ export const TextbookAccessManager: React.FC<TextbookAccessManagerProps> = ({ ed
       setError('يُرجى إدخال اسم الأستاذ.');
       return;
     }
+    if (!allow4am && !allow1as) {
+      setError('اختر كتاباً واحداً على الأقل (4AM أو 1AS).');
+      return;
+    }
     if (!allChapters && selectedChapters.length === 0) {
       setError('اختر باباً واحداً على الأقل أو فعّل «كل الأبواب».');
       return;
     }
+    const scopes: Array<'textbook_4am' | 'textbook_1as' | 'diagnostic'> = [];
+    if (allow4am) scopes.push('textbook_4am');
+    if (allow1as) scopes.push('textbook_1as');
+    if (allowDiagnostic) scopes.push('diagnostic');
     setCreating(true);
     setError(null);
     try {
@@ -113,10 +123,7 @@ export const TextbookAccessManager: React.FC<TextbookAccessManagerProps> = ({ ed
           note: note.trim(),
           expiresInDays: expiryPreset === 'never' ? null : Number(expiryPreset),
           allowedChapters: allChapters ? null : selectedChapters,
-          scopes:
-            scopePreset === 'textbook_and_diag'
-              ? ['textbook_4am', 'diagnostic']
-              : ['textbook_4am'],
+          scopes,
           maxDevices: maxDevicesPreset === 'unlimited' ? null : Number(maxDevicesPreset),
         }),
       });
@@ -179,8 +186,8 @@ export const TextbookAccessManager: React.FC<TextbookAccessManagerProps> = ({ ed
     window.setTimeout(() => setCopiedId((curr) => (curr === tag ? null : curr)), 1800);
   };
 
-  const buildInviteUrl = (g: GrantRecord) =>
-    `${window.location.origin}/#textbook-4am?key=${encodeURIComponent(g.inviteToken)}`;
+  const buildInviteUrl = (g: GrantRecord, book: '4am' | '1as' = '4am') =>
+    `${window.location.origin}/#${book === '1as' ? 'textbook-1as' : 'textbook-4am'}?key=${encodeURIComponent(g.inviteToken)}`;
 
   return (
     <div
@@ -193,7 +200,7 @@ export const TextbookAccessManager: React.FC<TextbookAccessManagerProps> = ({ ed
         <div>
           <h1 className="flex items-center gap-2 text-lg font-extrabold">
             <KeyRound className="h-5 w-5 text-[#25788C] dark:text-[#62C3D8]" />
-            <span>إدارة صلاحيات الأساتذة — كتاب الرياضيات 4AM</span>
+            <span>إدارة صلاحيات الأساتذة — الكتب الرقمية (4AM / 1AS)</span>
           </h1>
           <p className="mt-1 text-xs text-[#4C4B47] dark:text-[#9BA5BE]">
             أنشئ رمزاً أو رابط دعوة خاصاً بكل أستاذ، حدّد الأبواب المسموحة ومدة الصلاحية، وأوقفه في أي لحظة.
@@ -282,26 +289,35 @@ export const TextbookAccessManager: React.FC<TextbookAccessManagerProps> = ({ ed
         </div>
 
         {/* Scope & Device Cap Controls */}
-        <div className="mt-4 grid gap-3 border-t border-[#E5E2D9] pt-3.5 sm:grid-cols-2 dark:border-[#232732]">
-          <div className="flex flex-wrap items-center gap-3 text-xs">
+        <div className="mt-4 grid gap-3 border-t border-[#E5E2D9] pt-3.5 sm:grid-cols-[1.35fr_0.65fr] dark:border-[#232732]">
+          <div className="flex flex-wrap items-center gap-3.5 text-xs">
             <span className="font-bold text-[#4C4B47] dark:text-[#9BA5BE]">الصلاحيات:</span>
             <label className="inline-flex cursor-pointer items-center gap-1.5 font-semibold">
               <input
-                type="radio"
-                checked={scopePreset === 'textbook_and_diag'}
-                onChange={() => setScopePreset('textbook_and_diag')}
+                type="checkbox"
+                checked={allow4am}
+                onChange={(e) => setAllow4am(e.target.checked)}
                 style={{ accentColor: '#25788C' }}
               />
-              <span>كتاب 4AM + التشخيص والورقة A4</span>
+              <span>كتاب 4AM</span>
             </label>
             <label className="inline-flex cursor-pointer items-center gap-1.5 font-semibold">
               <input
-                type="radio"
-                checked={scopePreset === 'textbook_only'}
-                onChange={() => setScopePreset('textbook_only')}
+                type="checkbox"
+                checked={allow1as}
+                onChange={(e) => setAllow1as(e.target.checked)}
                 style={{ accentColor: '#25788C' }}
               />
-              <span>كتاب 4AM فقط</span>
+              <span>كتاب 1AS (ع.ت)</span>
+            </label>
+            <label className="inline-flex cursor-pointer items-center gap-1.5 font-semibold">
+              <input
+                type="checkbox"
+                checked={allowDiagnostic}
+                onChange={(e) => setAllowDiagnostic(e.target.checked)}
+                style={{ accentColor: '#25788C' }}
+              />
+              <span>التشخيص والورقة A4 + التصحيح</span>
             </label>
           </div>
 
@@ -445,34 +461,53 @@ export const TextbookAccessManager: React.FC<TextbookAccessManagerProps> = ({ ed
                             {copiedId === `${g.id}-code` ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
                             <span>الرمز</span>
                           </button>
-                          <button
-                            type="button"
-                            onClick={() => copyText(buildInviteUrl(g), `${g.id}-link`)}
-                            className="inline-flex items-center gap-1 border border-[#25788C] bg-[#E5F3F6] px-2 py-0.5 text-[11px] font-bold text-[#1B5E6F] hover:bg-[#25788C] hover:text-white dark:border-[#62C3D8] dark:bg-[#62C3D8]/15 dark:text-[#62C3D8]"
-                            title="نسخ رابط الدعوة المباشر"
-                          >
-                            {copiedId === `${g.id}-link` ? <Check className="h-3 w-3" /> : <Link2 className="h-3 w-3" />}
-                            <span>{copiedId === `${g.id}-link` ? 'تم النسخ' : 'رابط الدعوة'}</span>
-                          </button>
+                          {(!g.scopes || g.scopes.includes('textbook_4am')) && (
+                            <button
+                              type="button"
+                              onClick={() => copyText(buildInviteUrl(g, '4am'), `${g.id}-link-4am`)}
+                              className="inline-flex items-center gap-1 border border-[#25788C] bg-[#E5F3F6] px-2 py-0.5 text-[11px] font-bold text-[#1B5E6F] hover:bg-[#25788C] hover:text-white dark:border-[#62C3D8] dark:bg-[#62C3D8]/15 dark:text-[#62C3D8]"
+                              title="نسخ رابط الدعوة المباشر لكتاب 4AM"
+                            >
+                              {copiedId === `${g.id}-link-4am` ? <Check className="h-3 w-3" /> : <Link2 className="h-3 w-3" />}
+                              <span>{copiedId === `${g.id}-link-4am` ? 'تم النسخ' : 'رابط 4AM'}</span>
+                            </button>
+                          )}
+                          {g.scopes?.includes('textbook_1as') && (
+                            <button
+                              type="button"
+                              onClick={() => copyText(buildInviteUrl(g, '1as'), `${g.id}-link-1as`)}
+                              className="inline-flex items-center gap-1 border border-[#2D6A4F] bg-[#D7EED8] px-2 py-0.5 text-[11px] font-bold text-[#1B4332] hover:bg-[#2D6A4F] hover:text-white dark:border-[#6EE7B7] dark:bg-[#143528] dark:text-[#6EE7B7]"
+                              title="نسخ رابط الدعوة المباشر لكتاب 1AS"
+                            >
+                              {copiedId === `${g.id}-link-1as` ? <Check className="h-3 w-3" /> : <Link2 className="h-3 w-3" />}
+                              <span>{copiedId === `${g.id}-link-1as` ? 'تم النسخ' : 'رابط 1AS'}</span>
+                            </button>
+                          )}
                         </div>
                       </td>
 
                       <td className="px-3.5 py-3 text-[11.5px] text-[#4C4B47] dark:text-[#9BA5BE]">
-                        <div className="mb-1">
-                          <span
-                            className={`inline-block border px-1.5 py-0.5 text-[10.5px] font-bold ${
-                              g.scopes?.includes('diagnostic')
-                                ? 'border-[#25788C] bg-[#E5F3F6] text-[#1B5E6F] dark:border-[#62C3D8] dark:bg-[#62C3D8]/15 dark:text-[#62C3D8]'
-                                : 'border-[#D4D1C7] bg-[#FAF9F5] text-[#4C4B47] dark:border-[#2A3150] dark:bg-[#151A2C] dark:text-[#9BA5BE]'
-                            }`}
-                          >
-                            {g.scopes?.includes('diagnostic') ? 'كتاب 4AM + تشخيص' : 'كتاب 4AM فقط'}
-                          </span>
+                        <div className="mb-1 flex flex-wrap gap-1">
+                          {(!g.scopes || g.scopes.includes('textbook_4am')) && (
+                            <span className="inline-block border border-[#D4D1C7] bg-[#FAF9F5] px-1.5 py-0.5 text-[10.5px] font-bold text-[#4C4B47] dark:border-[#2A3150] dark:bg-[#151A2C] dark:text-[#9BA5BE]">
+                              4AM
+                            </span>
+                          )}
+                          {g.scopes?.includes('textbook_1as') && (
+                            <span className="inline-block border border-[#2D6A4F] bg-[#D7EED8] px-1.5 py-0.5 text-[10.5px] font-bold text-[#1B4332] dark:border-[#6EE7B7] dark:bg-[#143528] dark:text-[#6EE7B7]">
+                              1AS
+                            </span>
+                          )}
+                          {g.scopes?.includes('diagnostic') && (
+                            <span className="inline-block border border-[#25788C] bg-[#E5F3F6] px-1.5 py-0.5 text-[10.5px] font-bold text-[#1B5E6F] dark:border-[#62C3D8] dark:bg-[#62C3D8]/15 dark:text-[#62C3D8]">
+                              تشخيص A4
+                            </span>
+                          )}
                         </div>
                         <div>
                           {g.allowedChapters
                             ? `الأبواب: ${g.allowedChapters.join('، ')}`
-                            : 'كل الكتاب (14)'}
+                            : 'كل الأبواب'}
                         </div>
                       </td>
 

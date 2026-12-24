@@ -4,6 +4,9 @@ import {
   ChevronLeft,
   ChevronRight,
   Contrast,
+  KeyRound,
+  Lock,
+  LogOut,
   PanelRightClose,
   PanelRightOpen,
   Printer,
@@ -25,6 +28,17 @@ import {
   search1ASTextbook,
   Textbook1ASSearchResult,
 } from '../lib/textbook1asLoader';
+
+interface Textbook1ASAccessState {
+  checked: boolean;
+  authorized: boolean;
+  role: 'admin' | 'teacher' | 'none';
+  teacherName?: string;
+  allowedChapters: number[] | null;
+  scopes?: Array<'textbook_4am' | 'textbook_1as' | 'diagnostic'>;
+  expiresAt?: string | null;
+  reason?: string;
+}
 
 export interface Textbook1ASViewerProps {
   initialPageId?: string;
@@ -81,6 +95,180 @@ export const Textbook1ASViewer: React.FC<Textbook1ASViewerProps> = ({
   const [compareOn, setCompareOn] = useState<boolean>(false);
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [searchResults, setSearchResults] = useState<Textbook1ASSearchResult[]>([]);
+
+  // Teacher / Admin Access Control State (requires 'textbook_1as' scope or admin)
+  const [accessState, setAccessState] = useState<Textbook1ASAccessState>({
+    checked: embeddedInStudio,
+    authorized: embeddedInStudio,
+    role: embeddedInStudio ? 'admin' : 'none',
+    allowedChapters: null,
+    scopes: embeddedInStudio ? ['textbook_4am', 'textbook_1as', 'diagnostic'] : [],
+  });
+  const [accessCodeInput, setAccessCodeInput] = useState<string>('');
+  const [unlockBusy, setUnlockBusy] = useState<boolean>(false);
+  const [unlockError, setUnlockError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (embeddedInStudio) return;
+    let cancelled = false;
+
+    const checkOrUnlockFromUrl = async () => {
+      try {
+        const hashRaw = window.location.hash || '';
+        const qIdx = hashRaw.indexOf('?');
+        const hashParams = new URLSearchParams(qIdx >= 0 ? hashRaw.slice(qIdx + 1) : '');
+        const searchParams = new URLSearchParams(window.location.search || '');
+        const urlKey = (hashParams.get('key') || searchParams.get('key') || '').trim();
+
+        if (urlKey) {
+          const cleanHash = qIdx >= 0 ? hashRaw.slice(0, qIdx) : hashRaw || '#textbook-1as';
+          window.history.replaceState(null, '', `${window.location.pathname}${cleanHash}`);
+          const res = await fetch('/api/textbook-4am/unlock', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'same-origin',
+            body: JSON.stringify(
+              urlKey.startsWith('tb4.') ? { inviteToken: urlKey } : { code: urlKey }
+            ),
+          });
+          const data = (await res.json().catch(() => ({}))) as Partial<Textbook1ASAccessState> & {
+            error?: string;
+          };
+          if (cancelled) return;
+          const has1as =
+            Boolean(data.authorized) &&
+            (data.role === 'admin' || Boolean(data.scopes?.includes('textbook_1as')));
+          if (res.ok && has1as) {
+            setAccessState({
+              checked: true,
+              authorized: true,
+              role: data.role || 'teacher',
+              teacherName: data.teacherName,
+              allowedChapters: data.allowedChapters ?? null,
+              scopes: data.scopes ?? ['textbook_1as'],
+              expiresAt: data.expiresAt ?? null,
+            });
+            return;
+          }
+          setUnlockError(
+            data.error ||
+              (data.authorized
+                ? 'هذا الرمز مخصّص لكتاب 4AM فقط ولا يشمل كتاب 1AS.'
+                : 'رابط الدعوة غير صالح أو منتهي الصلاحية.')
+          );
+        }
+
+        const statusRes = await fetch('/api/textbook-4am/access-status', {
+          credentials: 'same-origin',
+        });
+        const statusData = (await statusRes.json().catch(() => ({}))) as Partial<Textbook1ASAccessState>;
+        if (cancelled) return;
+        const has1as =
+          Boolean(statusData.authorized) &&
+          (statusData.role === 'admin' || Boolean(statusData.scopes?.includes('textbook_1as')));
+        setAccessState({
+          checked: true,
+          authorized: has1as,
+          role: statusData.role || 'none',
+          teacherName: statusData.teacherName,
+          allowedChapters: statusData.allowedChapters ?? null,
+          scopes: statusData.scopes ?? [],
+          expiresAt: statusData.expiresAt ?? null,
+          reason: statusData.authorized && !has1as ? 'scope_denied' : statusData.reason,
+        });
+      } catch {
+        if (!cancelled) {
+          setAccessState({
+            checked: true,
+            authorized: false,
+            role: 'none',
+            allowedChapters: null,
+            scopes: [],
+            reason: 'missing',
+          });
+        }
+      }
+    };
+
+    void checkOrUnlockFromUrl();
+    return () => {
+      cancelled = true;
+    };
+  }, [embeddedInStudio]);
+
+  const handleUnlockSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const clean = accessCodeInput.trim();
+    if (!clean) {
+      setUnlockError('يُرجى إدخال رمز الدخول.');
+      return;
+    }
+    setUnlockBusy(true);
+    setUnlockError(null);
+    try {
+      const res = await fetch('/api/textbook-4am/unlock', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'same-origin',
+        body: JSON.stringify(
+          clean.startsWith('tb4.') ? { inviteToken: clean } : { code: clean }
+        ),
+      });
+      const data = (await res.json().catch(() => ({}))) as Partial<Textbook1ASAccessState> & {
+        error?: string;
+      };
+      const has1as =
+        Boolean(data.authorized) &&
+        (data.role === 'admin' || Boolean(data.scopes?.includes('textbook_1as')));
+      if (!res.ok || !has1as) {
+        setUnlockError(
+          data.error ||
+            (data.authorized
+              ? 'هذا الرمز لا يشمل صلاحية كتاب 1AS. تواصل مع المشرف.'
+              : 'رمز الدخول غير صحيح.')
+        );
+        return;
+      }
+      renderedChapterRef.current = -1;
+      setAccessCodeInput('');
+      setAccessState({
+        checked: true,
+        authorized: true,
+        role: data.role || 'teacher',
+        teacherName: data.teacherName,
+        allowedChapters: data.allowedChapters ?? null,
+        scopes: data.scopes ?? ['textbook_1as'],
+        expiresAt: data.expiresAt ?? null,
+      });
+    } catch {
+      setUnlockError('تعذّر الاتصال بالخادم. أعد المحاولة بعد قليل.');
+    } finally {
+      setUnlockBusy(false);
+    }
+  };
+
+  const handleTeacherLock = async () => {
+    try {
+      await fetch('/api/textbook-4am/lock', { method: 'POST', credentials: 'same-origin' });
+    } catch {
+      // ignore
+    }
+    renderedChapterRef.current = -1;
+    setAccessState({
+      checked: true,
+      authorized: false,
+      role: 'none',
+      allowedChapters: null,
+      scopes: [],
+      reason: 'missing',
+    });
+  };
+
+  const isTeacherOnly = !embeddedInStudio && accessState.role === 'teacher';
+  const hasDiagnosticScope =
+    embeddedInStudio ||
+    accessState.role === 'admin' ||
+    Boolean(accessState.scopes?.includes('diagnostic'));
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -207,6 +395,7 @@ export const Textbook1ASViewer: React.FC<Textbook1ASViewerProps> = ({
   }, [compareOn, darkMode, effectiveScale]);
 
   useEffect(() => {
+    if (!accessState.checked || !accessState.authorized) return;
     let cancelled = false;
 
     const loadAndRender = async () => {
@@ -291,7 +480,7 @@ export const Textbook1ASViewer: React.FC<Textbook1ASViewerProps> = ({
     return () => {
       cancelled = true;
     };
-  }, [activeChapterNum, targetPageReq, ensureShadowDom, scrollToShadowPage, compareOn, darkMode, effectiveScale]);
+  }, [accessState.checked, accessState.authorized, activeChapterNum, targetPageReq, ensureShadowDom, scrollToShadowPage, compareOn, darkMode, effectiveScale]);
 
   useEffect(() => {
     const q = searchQuery.trim();
@@ -382,6 +571,104 @@ export const Textbook1ASViewer: React.FC<Textbook1ASViewerProps> = ({
     );
   };
 
+  if (!embeddedInStudio && (!accessState.checked || !accessState.authorized)) {
+    return (
+      <div
+        dir="rtl"
+        className="flex min-h-screen flex-col bg-[#E5E3DC] text-[#1B1B1A] dark:bg-[#14171F] dark:text-[#F1EFEA]"
+      >
+        <header className="flex h-11 shrink-0 items-center justify-between border-b border-[#D4D1C7] bg-[#FAF9F5] px-4 dark:border-[#232732] dark:bg-[#12151C]">
+          <div className="flex items-center gap-2.5">
+            <span
+              dir="ltr"
+              className="inline-flex items-center gap-1.5 font-mono text-[15px] font-bold leading-none"
+            >
+              <span className="tracking-[0.22em]">QED</span>
+              <span
+                className="inline-block h-[0.72em] w-[0.72em] shrink-0 rounded-[1px] bg-[#C83E2B] dark:bg-[#FCA5A5]"
+                aria-hidden="true"
+              />
+            </span>
+            <span className="h-[18px] w-px bg-[#D4D1C7] dark:bg-[#232732]" aria-hidden="true" />
+            <span className="text-[13px] font-semibold text-[#4C4B47] dark:text-[#9BA5BE]">
+              1AS · كتاب الرياضيات
+            </span>
+          </div>
+
+          {onToggleDark && (
+            <button
+              type="button"
+              onClick={onToggleDark}
+              className="inline-flex h-8 w-8 items-center justify-center rounded-[3px] border border-[#B8B4A8] bg-white text-[#1B1B1A] transition-colors hover:border-[#25788C] hover:text-[#25788C] dark:border-[#334155] dark:bg-[#11172A] dark:text-[#F1EFEA]"
+              title={darkMode ? 'الوضع النهاري' : 'الوضع الليلي'}
+              aria-label={darkMode ? 'الوضع النهاري' : 'الوضع الليلي'}
+            >
+              <Contrast className="h-[15px] w-[15px]" />
+            </button>
+          )}
+        </header>
+
+        <main className="flex flex-1 items-center justify-center p-4">
+          {!accessState.checked ? (
+            <p className="text-xs font-medium text-[#4C4B47] dark:text-[#9BA5BE]">
+              جاري التحقق من صلاحية الدخول…
+            </p>
+          ) : (
+            <section className="w-full max-w-[460px] border border-[#B7CED6] bg-[#D4E6EB] p-6 dark:border-[#324859] dark:bg-[#18232E]">
+              <div className="flex items-stretch">
+                <div className="flex w-11 shrink-0 items-center justify-center bg-[#C83E2B] text-white">
+                  <Lock className="h-5 w-5" />
+                </div>
+                <div className="flex flex-1 items-center rounded-l-full bg-white px-4 py-2.5 dark:bg-[#11172A]">
+                  <h1 className="text-[16px] font-bold text-[#C83E2B] dark:text-[#FCA5A5]">
+                    الدخول إلى كتاب الرياضيات · 1AS
+                  </h1>
+                </div>
+              </div>
+
+              <div className="mt-4 border border-[#B7CED6] bg-white p-4 text-[13px] leading-relaxed text-[#4C4B47] dark:border-[#324859] dark:bg-[#11172A] dark:text-[#9BA5BE]">
+                الوصول إلى النسخة الرقمية لكتاب السنة الأولى ثانوي (علوم وتكنولوجيا) محصور بالأساتذة المصرّح لهم. أدخل رمز الدعوة الذي استلمته من المشرف أو افتح رابط الدعوة المباشر.
+              </div>
+
+              <form onSubmit={(e) => void handleUnlockSubmit(e)} className="mt-4 border border-[#9EBCC7] bg-[#BDD3DC] p-4 dark:border-[#3B5466] dark:bg-[#1E2C38]">
+                <label className="block text-xs font-bold text-[#C83E2B] dark:text-[#FCA5A5]">
+                  رمز دخول الأستاذ
+                </label>
+                <div className="mt-2 flex flex-col gap-2 sm:flex-row">
+                  <div className="relative flex-1">
+                    <KeyRound className="pointer-events-none absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 text-[#75726A]" />
+                    <input
+                      type="text"
+                      dir="ltr"
+                      value={accessCodeInput}
+                      onChange={(e) => setAccessCodeInput(e.target.value)}
+                      placeholder="QED-1AS-XXXXXX"
+                      autoFocus
+                      className="h-10 w-full border border-[#B7CED6] bg-white pr-9 pl-3 font-mono text-sm font-semibold text-[#1B1B1A] focus:border-[#C83E2B] focus:outline-none dark:border-[#324859] dark:bg-[#11172A] dark:text-[#F1EFEA]"
+                    />
+                  </div>
+                  <button
+                    type="submit"
+                    disabled={unlockBusy}
+                    className="h-10 w-full shrink-0 bg-[#C83E2B] px-5 text-xs font-bold text-white transition-colors hover:bg-[#A93221] disabled:opacity-55 sm:w-auto"
+                  >
+                    {unlockBusy ? 'جاري التحقق…' : 'فتح الكتاب'}
+                  </button>
+                </div>
+
+                {unlockError && (
+                  <p className="mt-2.5 text-xs font-bold text-[#C83E2B] dark:text-[#FCA5A5]" role="alert">
+                    {unlockError}
+                  </p>
+                )}
+              </form>
+            </section>
+          )}
+        </main>
+      </div>
+    );
+  }
+
   return (
     <div
       dir="rtl"
@@ -427,7 +714,7 @@ export const Textbook1ASViewer: React.FC<Textbook1ASViewerProps> = ({
             </span>
           </div>
 
-          {!embeddedInStudio && onBack && (
+          {!embeddedInStudio && !isTeacherOnly && onBack && (
             <button
               type="button"
               onClick={onBack}
@@ -492,7 +779,7 @@ export const Textbook1ASViewer: React.FC<Textbook1ASViewerProps> = ({
             </button>
           )}
 
-          {onStartDiagnostic && (
+          {hasDiagnosticScope && onStartDiagnostic && (
             <button
               type="button"
               onClick={() => onStartDiagnostic('1AS-ST')}
@@ -626,7 +913,7 @@ export const Textbook1ASViewer: React.FC<Textbook1ASViewerProps> = ({
                 )}
               </nav>
 
-              {isMobile && onStartDiagnostic && (
+              {isMobile && hasDiagnosticScope && onStartDiagnostic && (
                 <div className="border-t border-[#D4D1C7] p-2.5 dark:border-[#232732]">
                   <button
                     type="button"
@@ -638,6 +925,33 @@ export const Textbook1ASViewer: React.FC<Textbook1ASViewerProps> = ({
                   >
                     بدء تشخيص 1AS-ST
                   </button>
+                </div>
+              )}
+
+              {!embeddedInStudio && accessState.role === 'teacher' && (
+                <div className="border-t border-[#D4D1C7] bg-[#F4F5F2] px-3 py-2.5 text-[11.5px] dark:border-[#232732] dark:bg-[#151923]">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="min-w-0">
+                      <div className="truncate font-bold text-[#1B1B1A] dark:text-[#F1EFEA]">
+                        {accessState.teacherName || 'أستاذ مصرّح له'}
+                      </div>
+                      <div className="text-[10.5px] text-[#75726A] dark:text-[#868B96]">
+                        كتاب 1AS الرقمي
+                        {accessState.expiresAt
+                          ? ` · حتى ${new Date(accessState.expiresAt).toLocaleDateString('ar-DZ')}`
+                          : ''}
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => void handleTeacherLock()}
+                      className="inline-flex h-7 w-7 shrink-0 items-center justify-center text-[#4C4B47] hover:bg-[#EAE6DC] hover:text-[#C83E2B] dark:text-[#9BA5BE]"
+                      title="تسجيل خروج الأستاذ"
+                      aria-label="تسجيل خروج الأستاذ"
+                    >
+                      <LogOut className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
                 </div>
               )}
             </aside>

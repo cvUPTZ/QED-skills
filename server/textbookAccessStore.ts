@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-export type TeacherAccessScope = 'textbook_4am' | 'diagnostic';
+export type TeacherAccessScope = 'textbook_4am' | 'textbook_1as' | 'diagnostic';
 
 export interface TextbookAccessGrant {
   id: string;
@@ -33,7 +33,7 @@ export function normalizeGrantScopes(raw?: unknown): TeacherAccessScope[] {
   if (!Array.isArray(raw)) return ['textbook_4am'];
   const set = new Set<TeacherAccessScope>();
   for (const v of raw) {
-    if (v === 'textbook_4am' || v === 'diagnostic') set.add(v);
+    if (v === 'textbook_4am' || v === 'textbook_1as' || v === 'diagnostic') set.add(v);
   }
   if (set.size === 0) set.add('textbook_4am');
   return Array.from(set);
@@ -161,14 +161,17 @@ export function normalizeAccessCode(raw: string): string {
   return raw.trim().toUpperCase().replace(/\s+/g, '');
 }
 
-function generateAccessCode(): string {
+function generateAccessCode(scopes?: TeacherAccessScope[]): string {
   const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
   const bytes = crypto.randomBytes(6);
   let suffix = '';
   for (let i = 0; i < 6; i++) {
     suffix += alphabet[bytes[i] % alphabet.length];
   }
-  return `QED-4AM-${suffix}`;
+  const has4am = !scopes || scopes.includes('textbook_4am');
+  const has1as = Boolean(scopes?.includes('textbook_1as'));
+  const prefix = has1as && !has4am ? 'QED-1AS' : has1as && has4am ? 'QED-TCH' : 'QED-4AM';
+  return `${prefix}-${suffix}`;
 }
 
 export function signTeacherAccessToken(grant: TextbookAccessGrant): string {
@@ -445,15 +448,16 @@ export async function createTextbookGrant(params: {
         ? params.maxDevices
         : 2;
 
+  const normalizedScopes = normalizeGrantScopes(params.scopes);
   const grant: TextbookAccessGrant = {
     id: `TBG-${crypto.randomBytes(4).toString('hex').toUpperCase()}`,
-    code: generateAccessCode(),
+    code: generateAccessCode(normalizedScopes),
     teacherName: cleanName,
     note: (params.note || '').trim().slice(0, 160),
     active: true,
     expiresAt: params.expiresAt && Number.isFinite(Date.parse(params.expiresAt)) ? params.expiresAt : null,
     allowedChapters: cleanChapters,
-    scopes: normalizeGrantScopes(params.scopes),
+    scopes: normalizedScopes,
     maxDevices: cleanMaxDevices,
     boundDevices: [],
     createdAt: new Date().toISOString(),

@@ -111,7 +111,7 @@ const MAIN_NAV: Array<{
   { id: 'student-diagnostic', label: 'اختبار التلميذ التشخيصي', icon: GraduationCap },
   { id: 'textbook-4am', label: 'كتاب 4AM الرقمي', icon: BookOpen },
   { id: 'textbook-1as', label: 'كتاب 1AS الرقمي', icon: BookOpen },
-  { id: 'textbook-access', label: 'صلاحيات كتاب 4AM', icon: KeyRound },
+  { id: 'textbook-access', label: 'صلاحيات الكتب (4AM / 1AS)', icon: KeyRound },
   { id: 'decomposition', label: 'تفكيك التمارين', icon: GitBranch },
   { id: 'exam', label: 'مولّد الامتحانات', icon: FileText },
   { id: 'diagnostics', label: 'التشخيص والتحكيم', icon: ClipboardCheck },
