@@ -15,6 +15,7 @@ import {
   type PreflightItemResult,
 } from './preflightQa';
 import { getCanonical4amFigure } from '../src/lib/textbook4amFigures';
+import { TEXTBOOK_4AM_BY_SKILL } from '../src/lib/textbook4amMap';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -2912,6 +2913,20 @@ export interface PaperStudentItem {
   qaBadgeAr?: string;
 }
 
+export interface PaperSubQuestionSkillTarget {
+  subQuestionId: string;
+  marker: string;
+  promptPreviewAr: string;
+  targetSkillId: string;
+  targetSkillNameAr: string;
+  domainAr: string;
+  prereqSkills: Array<{ skillId: string; titleAr: string }>;
+  cognitiveActionAr: string;
+  textbookRefAr: string | null;
+  textbookPageId: string | null;
+  points: number | null;
+}
+
 export interface PaperEducatorItem {
   questionNumber: number;
   skillId: string;
@@ -2921,6 +2936,9 @@ export interface PaperEducatorItem {
   qaBadgeAr: string;
   lessonTitleAr: string;
   unit: number;
+  textbookRefAr?: string | null;
+  textbookPageId?: string | null;
+  subQuestionSkills: PaperSubQuestionSkillTarget[];
   expectedAnswerAr: string;
   acceptedAlternativesAr: string;
   commonTrapAr: string;
@@ -2975,6 +2993,232 @@ function resolveAgeTier(grade: string, cycle: 'Primary' | 'Middle' | 'High'): 'T
   if (cycle === 'Primary') return 'T2';
   if (cycle === 'Middle') return 'T3';
   return 'T4';
+}
+
+function classifyCognitiveActionAr(prompt: string): string {
+  const t = prompt.trim();
+  if (/بيّن|أثبت|برهن|علّل|برّر|تحقّق/.test(t)) return 'برهان وتعليل';
+  if (/حلّ?\s*المعادلة|حلّ?\s*المتراجحة|حلّ?\s*الجملة/.test(t)) return 'حل معادلة / متراجحة';
+  if (/انشر|بسّط|حلّل/.test(t)) return 'حساب حرفي (نشر / تحليل)';
+  if (/أنشئ|ارسم|علّم|مثّل/.test(t)) return 'إنشاء وتمثيل هندسي';
+  if (/استنتج|أي\s+المحطتين|الأقرب|الأفضل|المساحة|التكلفة|قارن/.test(t)) return 'استنتاج ونمذجة';
+  if (/اكتب.*مقامها.*ناطق|على\s+الشكل|غير\s+قابل\s+للاختزال/.test(t)) return 'تحويل وتمثيل عددي';
+  if (/احسب|أوجد|عيّن/.test(t)) return 'حساب وتطبيق مباشر';
+  return 'تطبيق منهجي';
+}
+
+function infer4amSubQuestionSkillId(prompt: string, fallbackSkillId: string): string {
+  const t = prompt.toLowerCase();
+  if (/pgcd|إقليدس|قاسم\s+مشترك|أوليان\s+فيما\s+بينهما|غير\s+قابل\s+للاختزال/.test(t)) {
+    return '4AM-001';
+  }
+  if (/x²|x\^2|المعادلة.*=\s*\d/.test(t) && !/\)\(/.test(t)) {
+    return '4AM-002';
+  }
+  if (/√|جذر|مقامها\s+عدد\s+ناطق|مقام\s+ناطق|a√/.test(t)) {
+    return '4AM-003';
+  }
+  if (/طالس|∥|\/\/|يوازي|التوازي/.test(t)) {
+    return '4AM-004';
+  }
+  if (/sin|cos|tan|ظل|جيب|زاوية|∠|°|فيثاغورس|قائم\s+في/.test(t)) {
+    return '4AM-005';
+  }
+  if (/انشر|حلّل|متطابق/.test(t)) {
+    return '4AM-006';
+  }
+  if (/=\s*0|جداء\s+معدوم|متراجحة|متراجح/.test(t)) {
+    return '4AM-007';
+  }
+  if (/شعاع|انسحاب|شال|متوازي\s+الأضلاع/.test(t)) {
+    return '4AM-008';
+  }
+  if (/معلم|مركبتي|إحداثيتي|منتصف|مسافة\s+بين/.test(t)) {
+    return '4AM-009';
+  }
+  if (/جملة\s+معادلتين|ترييض/.test(t)) {
+    return '4AM-010';
+  }
+  if (/دالة\s+خطية|تناسبية|نسبة\s+مئوية/.test(t)) {
+    return '4AM-011';
+  }
+  if (/دالة\s+تآلفية|صيغتين|تسعيرتين/.test(t)) {
+    return '4AM-012';
+  }
+  if (/دوران|محيطية|مركزية|مضلع\s+منتظم/.test(t)) {
+    return '4AM-013';
+  }
+  if (/كرة|جلة|أسطوانة|مخروط|هرم|مقطع|تكبير|تصغير/.test(t)) {
+    return '4AM-014';
+  }
+  if (/تكرار\s+مجم|تواتر\s+مجم/.test(t)) {
+    return '4AM-015';
+  }
+  if (/وسيط|مدى|متوسط\s+متوازن/.test(t)) {
+    return '4AM-016';
+  }
+  if (/الأقرب|المسار|مساحة\s+الرباعي|استنتج\s+المحطة/.test(t)) {
+    return '4AM-017';
+  }
+  return fallbackSkillId;
+}
+
+function splitStatementSubQuestionsForTracking(
+  statementAr: string
+): Array<{ marker: string; text: string; points: number | null }> {
+  const clean = statementAr.replace(/\s+/g, ' ').trim();
+  const matches: Array<{ index: number; marker: string; length: number; partPrefix: string }> = [];
+  let currentPart = '';
+
+  const partRegex = /(الجزء\s*(?:الأول|الثاني|1|2)\s*:?)/g;
+  const partPositions: Array<{ index: number; label: string }> = [];
+  let pm: RegExpExecArray | null;
+  while ((pm = partRegex.exec(clean)) !== null) {
+    partPositions.push({
+      index: pm.index,
+      label: pm[1].replace(/[:：]\s*$/, '').trim(),
+    });
+  }
+
+  // Track open parenthesis depth so digits closing algebraic groups like (2x − 3) or (x + 1)
+  // are never mistaken for sub-question markers 1), 2), 3).
+  const openDepthAt = (pos: number): number => {
+    let depth = 0;
+    for (let i = 0; i < pos; i++) {
+      const ch = clean[i];
+      if (ch === '(' || ch === '[') depth++;
+      else if ((ch === ')' || ch === ']') && depth > 0) depth--;
+    }
+    return depth;
+  };
+
+  const subRegex = /(?:^|[\s،؛:.])([1-9])\)\s+/g;
+  let m: RegExpExecArray | null;
+  while ((m = subRegex.exec(clean)) !== null) {
+    const leadingSep = m[0].startsWith(m[1]) ? 0 : 1;
+    const startIdx = m.index + leadingSep;
+    if (openDepthAt(startIdx) > 0) continue;
+    const prevNonSpace = clean.slice(0, startIdx).trimEnd().slice(-1);
+    if (/[+\-−×÷=/(]/.test(prevNonSpace)) continue;
+
+    for (const pp of partPositions) {
+      if (pp.index <= startIdx) currentPart = pp.label;
+    }
+    matches.push({
+      index: startIdx,
+      marker: currentPart ? `${currentPart} · ${m[1]})` : `${m[1]})`,
+      length: m[0].length - leadingSep,
+      partPrefix: currentPart,
+    });
+  }
+
+  if (matches.length === 0) {
+    return [{ marker: 'س1', text: clean, points: null }];
+  }
+
+  return matches.map((entry, idx) => {
+    const bodyStart = entry.index + entry.length;
+    let bodyEnd = idx + 1 < matches.length ? matches[idx + 1].index : clean.length;
+    // Trim trailing "الجزء 2:" heading if it begins right before the next sub-question
+    for (const pp of partPositions) {
+      if (pp.index > bodyStart && pp.index < bodyEnd) {
+        bodyEnd = pp.index;
+      }
+    }
+    const rawBody = clean.slice(bodyStart, bodyEnd).trim();
+    const ptsMatch = rawBody.match(/\(\s*(\d+(?:[.,]\d+)?)\s*ن\s*\)/);
+    const pts = ptsMatch ? Number(ptsMatch[1].replace(',', '.')) : null;
+    const text = rawBody.replace(/\(\s*\d+(?:[.,]\d+)?\s*ن\s*\)/g, '').replace(/\s+/g, ' ').trim();
+    return {
+      marker: entry.marker,
+      text: text || rawBody,
+      points: Number.isFinite(pts) ? pts : null,
+    };
+  });
+}
+
+function buildSubQuestionSkills(params: {
+  index: DiagnosticIndex;
+  track: string;
+  questionNumber: number;
+  exerciseId: string | null;
+  statementAr: string;
+  defaultSkillId: string;
+  defaultDomainAr: string;
+  explicitSkillIds?: string[];
+  explicitPoints?: Array<number | null>;
+}): PaperSubQuestionSkillTarget[] {
+  const {
+    index,
+    track,
+    questionNumber,
+    exerciseId,
+    statementAr,
+    defaultSkillId,
+    defaultDomainAr,
+    explicitSkillIds,
+    explicitPoints,
+  } = params;
+
+  const extracted = splitStatementSubQuestionsForTracking(statementAr);
+
+  // Look up sibling realExamDiagnosticBank steps belonging to the same exerciseId
+  const siblingSteps = exerciseId
+    ? index.dataset.realExamDiagnosticBank.filter((st) => st.exerciseId === exerciseId)
+    : [];
+
+  return extracted.map((sub, sIdx) => {
+    const numMatch = sub.marker.match(/(\d+)\)/);
+    const subNum = numMatch ? numMatch[1] : String(sIdx + 1);
+    const matchedSibling =
+      siblingSteps.find((st) => {
+        const sq = String(st.subQuestion || '').trim();
+        return sq === subNum || sq === `${subNum})` || sq.endsWith(`.${subNum}`) || sq.endsWith(`-${subNum}`);
+      }) ?? null;
+
+    let resolvedSkillId =
+      explicitSkillIds?.[sIdx] ||
+      matchedSibling?.skillId ||
+      (track === '4AM' ? infer4amSubQuestionSkillId(sub.text, defaultSkillId) : defaultSkillId);
+
+    if (!index.skillById.has(resolvedSkillId)) {
+      resolvedSkillId = defaultSkillId;
+    }
+
+    const skillRec = index.skillById.get(resolvedSkillId) ?? index.skillById.get(defaultSkillId);
+    const prereqIds = Array.from(
+      new Set([
+        ...(matchedSibling?.prereqSkillIds ?? []),
+        ...(skillRec?.prereqSkillIds ?? []),
+      ])
+    ).slice(0, 3);
+
+    const prereqSkills = prereqIds.map((pid) => {
+      const pSkill = index.skillById.get(pid);
+      return {
+        skillId: pid,
+        titleAr: pSkill ? `${pSkill.skillNameAr} (${pSkill.track})` : pid,
+      };
+    });
+
+    const tbRef = track === '4AM' ? TEXTBOOK_4AM_BY_SKILL[resolvedSkillId] ?? null : null;
+    const preview =
+      sub.text.length > 96 ? `${sub.text.slice(0, 93).trim()}…` : sub.text;
+
+    return {
+      subQuestionId: `EX${questionNumber}-Q${sIdx + 1}`,
+      marker: sub.marker,
+      promptPreviewAr: preview,
+      targetSkillId: resolvedSkillId,
+      targetSkillNameAr: skillRec?.skillNameAr || resolvedSkillId,
+      domainAr: skillRec?.domainAr || defaultDomainAr,
+      prereqSkills,
+      cognitiveActionAr: classifyCognitiveActionAr(sub.text),
+      textbookRefAr: tbRef ? tbRef.shortLabelAr : null,
+      textbookPageId: tbRef ? tbRef.methodsPageId : null,
+      points: explicitPoints?.[sIdx] ?? sub.points ?? null,
+    };
+  });
 }
 
 function buildOfficial4amBem20Packet(params: {
@@ -3184,6 +3428,17 @@ function buildOfficial4amBem20Packet(params: {
         : null;
       const rawHints = skill?.phase3RemediationAndTransfer.hints ?? [];
 
+      const explicitSubSkillsMap: Record<string, { skills: string[]; points?: Array<number | null> }> = {
+        'BEM-4AM-EX01-PGCD': { skills: ['4AM-001', '4AM-001', '4AM-001'], points: [1, 1, 1] },
+        'BEM-4AM-EX02-RADICALS': { skills: ['4AM-003', '4AM-002', '4AM-003'], points: [1, 1, 1] },
+        'BEM-4AM-EX03-ALGEBRA': { skills: ['4AM-006', '4AM-006', '4AM-007'], points: [1, 1, 1] },
+        'BEM-4AM-EX04-THALES': { skills: ['4AM-004', '4AM-004'], points: [1.5, 1.5] },
+        'DZ-4AM-T1-M22-E05': { skills: ['4AM-005', '4AM-004', '4AM-017'], points: [3, 3, 2] },
+        'DZ-4AM-T1-M12-E05': { skills: ['4AM-005', '4AM-017', '4AM-005', '4AM-004', '4AM-004'], points: [1.5, 2, 1.5, 1, 2] },
+      };
+      const explicitSpec = explicitSubSkillsMap[spec.exerciseId];
+      const tbPrimaryRef = TEXTBOOK_4AM_BY_SKILL[spec.skillId] ?? null;
+
       educatorItems.push({
         questionNumber: idx + 1,
         skillId: spec.skillId,
@@ -3193,6 +3448,19 @@ function buildOfficial4amBem20Packet(params: {
         qaBadgeAr: getQAGateBadgeAr('published'),
         lessonTitleAr: spec.lessonTitleAr,
         unit: spec.unit,
+        textbookRefAr: spec.textbookRefAr || tbPrimaryRef?.shortLabelAr || null,
+        textbookPageId: tbPrimaryRef?.methodsPageId || null,
+        subQuestionSkills: buildSubQuestionSkills({
+          index,
+          track: '4AM',
+          questionNumber: idx + 1,
+          exerciseId: spec.exerciseId,
+          statementAr: spec.statementAr,
+          defaultSkillId: spec.skillId,
+          defaultDomainAr: spec.domainAr,
+          explicitSkillIds: explicitSpec?.skills,
+          explicitPoints: explicitSpec?.points,
+        }),
         expectedAnswerAr: spec.expectedAnswerAr,
         acceptedAlternativesAr: '',
         commonTrapAr: spec.commonTrapAr,
@@ -3459,6 +3727,9 @@ export function generatePaperDiagnosticPacket(params: {
           ? activeStep.hints
           : skill.phase3RemediationAndTransfer.hints;
 
+      const tbPrimaryRef =
+        trackMeta.track === '4AM' ? TEXTBOOK_4AM_BY_SKILL[skill.skillId] ?? null : null;
+
       educatorItems.push({
         questionNumber: idx + 1,
         skillId: skill.skillId,
@@ -3468,6 +3739,17 @@ export function generatePaperDiagnosticPacket(params: {
         qaBadgeAr: getQAGateBadgeAr(effectiveGate),
         lessonTitleAr: skill.skillNameAr,
         unit: skill.unit,
+        textbookRefAr: canonicalFig?.textbookRefAr ?? tbPrimaryRef?.shortLabelAr ?? null,
+        textbookPageId: tbPrimaryRef?.methodsPageId ?? null,
+        subQuestionSkills: buildSubQuestionSkills({
+          index,
+          track: trackMeta.track,
+          questionNumber: idx + 1,
+          exerciseId: activeStep?.exerciseId ?? skill.phase1InitialDiagnostic.exerciseId ?? null,
+          statementAr: cleanStatement,
+          defaultSkillId: skill.skillId,
+          defaultDomainAr: skill.domainAr,
+        }),
         expectedAnswerAr: activeStep
           ? activeStep.expectedAnswerAr
           : skill.phase1InitialDiagnostic.expectedAnswerAr,

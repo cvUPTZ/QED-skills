@@ -56,6 +56,20 @@ export interface PaperStudentItem {
   qaBadgeAr?: string;
 }
 
+export interface PaperSubQuestionSkillTarget {
+  subQuestionId: string;
+  marker: string;
+  promptPreviewAr: string;
+  targetSkillId: string;
+  targetSkillNameAr: string;
+  domainAr: string;
+  prereqSkills: Array<{ skillId: string; titleAr: string }>;
+  cognitiveActionAr: string;
+  textbookRefAr: string | null;
+  textbookPageId: string | null;
+  points: number | null;
+}
+
 export interface PaperEducatorItem {
   questionNumber: number;
   skillId: string;
@@ -65,6 +79,9 @@ export interface PaperEducatorItem {
   qaBadgeAr?: string;
   lessonTitleAr: string;
   unit: number;
+  textbookRefAr?: string | null;
+  textbookPageId?: string | null;
+  subQuestionSkills?: PaperSubQuestionSkillTarget[];
   expectedAnswerAr: string;
   acceptedAlternativesAr: string;
   commonTrapAr: string;
@@ -113,7 +130,19 @@ export interface PaperDiagnosticPacket {
   educatorItems: PaperEducatorItem[] | null;
 }
 
-type PaperDocTab = 'student' | 'summary' | 'educator' | 'cards';
+type PaperDocTab = 'student' | 'summary' | 'blueprint' | 'educator' | 'cards';
+type SubOutcomeState = 'mastered' | 'slip' | 'skill_gap' | 'prereq_gap';
+
+const SUB_OUTCOME_OPTIONS: Array<{
+  state: SubOutcomeState;
+  labelAr: string;
+  shortAr: string;
+}> = [
+  { state: 'mastered', labelAr: 'متقن', shortAr: 'متقن' },
+  { state: 'slip', labelAr: 'هفوة', shortAr: 'هفوة' },
+  { state: 'skill_gap', labelAr: 'فجوة مهارة', shortAr: 'مهارة' },
+  { state: 'prereq_gap', labelAr: 'فجوة قبلية', shortAr: 'قبلي' },
+];
 
 interface PaperDiagnosticSheetProps {
   packet: PaperDiagnosticPacket;
@@ -121,6 +150,7 @@ interface PaperDiagnosticSheetProps {
   regenerating: boolean;
   onRegenerate: () => void;
   onSwitchPacketMode?: (mode: PaperPacketMode) => void;
+  onOpenTextbookPage?: (pageId: string) => void;
   onOpenEducatorUnlock: () => void;
   onBack: () => void;
 }
@@ -763,6 +793,7 @@ export const PaperDiagnosticSheet: React.FC<PaperDiagnosticSheetProps> = ({
   regenerating,
   onRegenerate,
   onSwitchPacketMode,
+  onOpenTextbookPage,
   onOpenEducatorUnlock,
   onBack,
 }) => {
@@ -770,7 +801,31 @@ export const PaperDiagnosticSheet: React.FC<PaperDiagnosticSheetProps> = ({
   const [printAllDocs, setPrintAllDocs] = useState<boolean>(false);
   const [exportingPdf, setExportingPdf] = useState<boolean>(false);
   const [exportError, setExportError] = useState<string | null>(null);
+  const [subOutcomes, setSubOutcomes] = useState<Record<string, SubOutcomeState>>({});
   const stageRef = useRef<HTMLElement | null>(null);
+
+  const toggleSubOutcome = (subQuestionId: string, nextState: SubOutcomeState) => {
+    const key = `${packet.variantCode}:${subQuestionId}`;
+    setSubOutcomes((prev) => {
+      if (prev[key] === nextState) {
+        const copy = { ...prev };
+        delete copy[key];
+        return copy;
+      }
+      return { ...prev, [key]: nextState };
+    });
+  };
+
+  const resetSubOutcomesForVariant = () => {
+    const prefix = `${packet.variantCode}:`;
+    setSubOutcomes((prev) => {
+      const next: Record<string, SubOutcomeState> = {};
+      for (const [k, v] of Object.entries(prev)) {
+        if (!k.startsWith(prefix)) next[k] = v;
+      }
+      return next;
+    });
+  };
 
   const handleDownloadPdf = async () => {
     if (exportingPdf) return;
@@ -892,8 +947,118 @@ export const PaperDiagnosticSheet: React.FC<PaperDiagnosticSheetProps> = ({
 
   const showStudentDoc = printAllDocs || activeTab === 'student';
   const showSummaryDoc = printAllDocs || activeTab === 'summary';
+  const showBlueprintDoc = hasEducatorPack && (printAllDocs || activeTab === 'blueprint');
   const showEducatorDoc = hasEducatorPack && (printAllDocs || activeTab === 'educator');
   const showCardsDoc = hasEducatorPack && (printAllDocs || activeTab === 'cards');
+
+  const blueprintRows = useMemo(() => {
+    if (!packet.educatorItems) return [];
+    const rows: Array<{
+      questionNumber: number;
+      exerciseLabelAr: string;
+      sub: PaperSubQuestionSkillTarget;
+    }> = [];
+    for (const edu of packet.educatorItems) {
+      const studentMatch = packet.studentItems.find((s) => s.questionNumber === edu.questionNumber);
+      const exLabel = formatExerciseOrdinal(edu.questionNumber, studentMatch?.sectionRole);
+      const list: PaperSubQuestionSkillTarget[] =
+        edu.subQuestionSkills && edu.subQuestionSkills.length > 0
+          ? edu.subQuestionSkills
+          : [
+              {
+                subQuestionId: `EX${edu.questionNumber}-Q1`,
+                marker: 'س1',
+                promptPreviewAr: studentMatch?.titleAr || edu.lessonTitleAr,
+                targetSkillId: edu.skillId,
+                targetSkillNameAr: edu.lessonTitleAr,
+                domainAr: studentMatch?.domainAr || '',
+                prereqSkills: edu.backtrack
+                  ? [
+                      {
+                        skillId: edu.backtrack.prereqTrack,
+                        titleAr: `${edu.backtrack.prereqTitleAr} (${edu.backtrack.prereqTrack})`,
+                      },
+                    ]
+                  : [],
+                cognitiveActionAr: 'تطبيق منهجي',
+                textbookRefAr: edu.textbookRefAr || studentMatch?.textbookRefAr || null,
+                textbookPageId: edu.textbookPageId || null,
+                points: studentMatch?.points ?? null,
+              },
+            ];
+      for (const sub of list) {
+        rows.push({
+          questionNumber: edu.questionNumber,
+          exerciseLabelAr: exLabel,
+          sub,
+        });
+      }
+    }
+    return rows;
+  }, [packet.educatorItems, packet.studentItems]);
+
+  const skillRollup = useMemo(() => {
+    const map = new Map<
+      string,
+      {
+        skillId: string;
+        skillNameAr: string;
+        domainAr: string;
+        textbookRefAr: string | null;
+        textbookPageId: string | null;
+        questionRefs: string[];
+        outcomes: SubOutcomeState[];
+      }
+    >();
+    for (const row of blueprintRows) {
+      const { sub, questionNumber } = row;
+      const existing = map.get(sub.targetSkillId) ?? {
+        skillId: sub.targetSkillId,
+        skillNameAr: sub.targetSkillNameAr,
+        domainAr: sub.domainAr,
+        textbookRefAr: sub.textbookRefAr,
+        textbookPageId: sub.textbookPageId,
+        questionRefs: [],
+        outcomes: [],
+      };
+      existing.questionRefs.push(`ت${questionNumber} · ${sub.marker}`);
+      const outcome = subOutcomes[`${packet.variantCode}:${sub.subQuestionId}`];
+      if (outcome) existing.outcomes.push(outcome);
+      if (!existing.textbookRefAr && sub.textbookRefAr) {
+        existing.textbookRefAr = sub.textbookRefAr;
+        existing.textbookPageId = sub.textbookPageId;
+      }
+      map.set(sub.targetSkillId, existing);
+    }
+    return Array.from(map.values()).map((entry) => {
+      let statusAr = 'غير مقيّم بعد';
+      let statusTone: 'neutral' | 'mastered' | 'probe' | 'gap' = 'neutral';
+      if (entry.outcomes.length > 0) {
+        if (entry.outcomes.includes('prereq_gap')) {
+          statusAr = 'فجوة قبلية — رجوع للأساسيات';
+          statusTone = 'gap';
+        } else if (entry.outcomes.includes('skill_gap')) {
+          statusAr = 'فجوة مهارة — معالجة موجّهة';
+          statusTone = 'gap';
+        } else if (entry.outcomes.includes('slip')) {
+          statusAr = 'هفوة محتملة — تحقّق بمسبار';
+          statusTone = 'probe';
+        } else if (entry.outcomes.length === entry.questionRefs.length) {
+          statusAr = 'إتقان مقدّر (مستقل)';
+          statusTone = 'mastered';
+        } else {
+          statusAr = `جزئي (${entry.outcomes.length}/${entry.questionRefs.length})`;
+          statusTone = 'probe';
+        }
+      }
+      return { ...entry, statusAr, statusTone };
+    });
+  }, [blueprintRows, subOutcomes, packet.variantCode]);
+
+  const markedBlueprintCount = useMemo(() => {
+    const prefix = `${packet.variantCode}:`;
+    return Object.keys(subOutcomes).filter((k) => k.startsWith(prefix)).length;
+  }, [subOutcomes, packet.variantCode]);
 
   const resolvedAgeTier: 'T1' | 'T2' | 'T3' | 'T4' =
     packet.ageTier ||
@@ -1005,6 +1170,17 @@ export const PaperDiagnosticSheet: React.FC<PaperDiagnosticSheetProps> = ({
                 onClick={() => setActiveTab('summary')}
               >
                 خلاصة التقييم
+              </button>
+              <span className="qp-bar-sep" aria-hidden="true">/</span>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={activeTab === 'blueprint'}
+                className={`qp-doc-link ${activeTab === 'blueprint' ? 'active' : ''}`}
+                onClick={() => setActiveTab('blueprint')}
+              >
+                {!hasEducatorPack && <Lock size={12} />}
+                خريطة المهارات
               </button>
               <span className="qp-bar-sep" aria-hidden="true">/</span>
               <button
@@ -1341,14 +1517,223 @@ export const PaperDiagnosticSheet: React.FC<PaperDiagnosticSheetProps> = ({
         )}
 
         {/* ---------------- EDUCATOR ACCESS GATE (SCREEN ONLY) ---------------- */}
-        {!hasEducatorPack && (activeTab === 'educator' || activeTab === 'cards') && !printAllDocs && (
-          <section className="qp-gate-notice no-print">
-            <Lock size={20} />
-            <h3>التصحيح مخصّص للأستاذ</h3>
-            <button type="button" className="qp-print-btn" onClick={onOpenEducatorUnlock}>
-              دخول الأستاذ
-            </button>
-          </section>
+        {!hasEducatorPack &&
+          (activeTab === 'blueprint' || activeTab === 'educator' || activeTab === 'cards') &&
+          !printAllDocs && (
+            <section className="qp-gate-notice no-print">
+              <Lock size={20} />
+              <h3>
+                {activeTab === 'blueprint'
+                  ? 'خريطة المهارات المستهدفة مخصّصة للأستاذ (مخفية عن التلميذ أثناء الاختبار)'
+                  : 'التصحيح مخصّص للأستاذ'}
+              </h3>
+              <button type="button" className="qp-print-btn" onClick={onOpenEducatorUnlock}>
+                دخول الأستاذ
+              </button>
+            </section>
+          )}
+
+        {/* ---------------- DOCUMENT 2B: SKILL BLUEPRINT & SUB-QUESTION TRACKER ---------------- */}
+        {showBlueprintDoc && blueprintRows.length > 0 && (
+          <article className={`qp-sheet ${printAllDocs ? 'qp-page-break' : ''}`}>
+            <header className="qp-masthead">
+              <div className="qp-head-row">
+                <div className="qp-head-right">
+                  <strong>خريطة المهارات المستهدفة حسب كل سؤال</strong>
+                  <span> — {packet.trackLabelAr}</span>
+                </div>
+                <div className="qp-head-left">
+                  <span>{packet.termLabelAr}</span>
+                  <span className="qp-mono-ref">{packet.variantCode}</span>
+                </div>
+              </div>
+              <div className="qp-bp-meta-strip">
+                <span>
+                  المهارات المغطّاة: <strong>{skillRollup.length}</strong>
+                </span>
+                <span aria-hidden="true">·</span>
+                <span>
+                  الأسئلة الفرعية المتتبَّعة: <strong>{blueprintRows.length}</strong>
+                </span>
+                {markedBlueprintCount > 0 && (
+                  <>
+                    <span aria-hidden="true">·</span>
+                    <span className="no-print">
+                      المقيَّم: <strong>{markedBlueprintCount}/{blueprintRows.length}</strong>
+                    </span>
+                    <button
+                      type="button"
+                      className="qp-bp-reset no-print"
+                      onClick={resetSubOutcomesForVariant}
+                    >
+                      إعادة ضبط التقييم
+                    </button>
+                  </>
+                )}
+              </div>
+            </header>
+
+            <section className="qp-bp-section">
+              <h3 className="qp-bp-heading">1. ملخّص تغطية المهارات والحالة التشخيصية</h3>
+              <table className="qp-edu-table qp-bp-table">
+                <thead>
+                  <tr>
+                    <th style={{ width: '13%' }}>رمز المهارة</th>
+                    <th style={{ width: '34%' }}>المهارة المستهدفة</th>
+                    <th style={{ width: '21%' }}>الأسئلة الفرعية</th>
+                    <th style={{ width: '16%' }}>مرجع الكتاب</th>
+                    <th style={{ width: '16%' }}>الحالة</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {skillRollup.map((sk) => (
+                    <tr key={sk.skillId}>
+                      <td className="qp-bp-code" dir="ltr">
+                        {sk.skillId}
+                      </td>
+                      <td>
+                        <div className="qp-bp-skill-title">{sk.skillNameAr}</div>
+                        {sk.domainAr && <div className="qp-bp-submeta">{sk.domainAr}</div>}
+                      </td>
+                      <td className="qp-bp-refs">{sk.questionRefs.join(' · ')}</td>
+                      <td>
+                        {sk.textbookRefAr ? (
+                          sk.textbookPageId && onOpenTextbookPage ? (
+                            <button
+                              type="button"
+                              className="qp-bp-book-link"
+                              onClick={() => onOpenTextbookPage(sk.textbookPageId!)}
+                            >
+                              {sk.textbookRefAr}
+                            </button>
+                          ) : (
+                            <span className="qp-bp-submeta">{sk.textbookRefAr}</span>
+                          )
+                        ) : (
+                          <span className="qp-bp-muted">—</span>
+                        )}
+                      </td>
+                      <td>
+                        <span className={`qp-bp-status is-${sk.statusTone}`}>{sk.statusAr}</span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </section>
+
+            <section className="qp-bp-section">
+              <h3 className="qp-bp-heading">2. جدول تتبّع المهارة المستهدفة لكل سؤال فرعي</h3>
+              <table className="qp-edu-table qp-bp-table">
+                <thead>
+                  <tr>
+                    <th style={{ width: '12%' }}>السؤال</th>
+                    <th style={{ width: '38%' }}>المهارة المستهدفة ونصّ السؤال</th>
+                    <th style={{ width: '22%' }}>المكتسبات القبلية والكتاب</th>
+                    <th style={{ width: '28%' }}>تتبّع أداء التلميذ (4 حالات)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {blueprintRows.map(({ questionNumber, exerciseLabelAr, sub }) => {
+                    const currentOutcome =
+                      subOutcomes[`${packet.variantCode}:${sub.subQuestionId}`] ?? null;
+                    return (
+                      <tr key={sub.subQuestionId}>
+                        <td>
+                          <div className="qp-bp-q-index">
+                            ت{questionNumber} · {sub.marker}
+                          </div>
+                          <div className="qp-bp-submeta">{exerciseLabelAr}</div>
+                          {sub.points !== null && (
+                            <div className="qp-bp-submeta">({sub.points} ن)</div>
+                          )}
+                        </td>
+                        <td>
+                          <div className="qp-bp-target-line">
+                            <span className="qp-bp-code" dir="ltr">
+                              {sub.targetSkillId}
+                            </span>
+                            <span aria-hidden="true">·</span>
+                            <strong>{sub.targetSkillNameAr}</strong>
+                          </div>
+                          <div className="qp-bp-prompt">
+                            <MathText text={sub.promptPreviewAr} inlineOnly />
+                          </div>
+                          <div className="qp-bp-submeta">{sub.cognitiveActionAr}</div>
+                        </td>
+                        <td>
+                          {sub.prereqSkills.length > 0 ? (
+                            <div className="qp-bp-prereqs">
+                              {sub.prereqSkills.map((pr) => (
+                                <div key={pr.skillId} className="qp-bp-prereq-row">
+                                  <span className="qp-bp-code-sm" dir="ltr">
+                                    {pr.skillId}
+                                  </span>{' '}
+                                  <span>{pr.titleAr}</span>
+                                </div>
+                              ))}
+                            </div>
+                          ) : (
+                            <span className="qp-bp-muted">—</span>
+                          )}
+                          {sub.textbookRefAr && (
+                            <div className="qp-bp-book-row">
+                              {sub.textbookPageId && onOpenTextbookPage ? (
+                                <button
+                                  type="button"
+                                  className="qp-bp-book-link"
+                                  onClick={() => onOpenTextbookPage(sub.textbookPageId!)}
+                                >
+                                  {sub.textbookRefAr}
+                                </button>
+                              ) : (
+                                <span className="qp-bp-submeta">{sub.textbookRefAr}</span>
+                              )}
+                            </div>
+                          )}
+                        </td>
+                        <td>
+                          {/* Interactive 4-state selector on screen */}
+                          <div className="qp-bp-seg no-print" role="group" aria-label={`تقييم ${sub.subQuestionId}`}>
+                            {SUB_OUTCOME_OPTIONS.map((opt) => {
+                              const isActive = currentOutcome === opt.state;
+                              return (
+                                <button
+                                  key={opt.state}
+                                  type="button"
+                                  aria-pressed={isActive}
+                                  onClick={() => toggleSubOutcome(sub.subQuestionId, opt.state)}
+                                  className={`qp-bp-seg-btn is-${opt.state} ${isActive ? 'is-active' : ''}`}
+                                >
+                                  {opt.labelAr}
+                                </button>
+                              );
+                            })}
+                          </div>
+                          {/* Crisp monochrome checkboxes when printed */}
+                          <div className="qp-bp-print-checks print-only-checks">
+                            {SUB_OUTCOME_OPTIONS.map((opt) => (
+                              <span key={opt.state} className="qp-edu-chk">
+                                <span className="qp-sq">
+                                  {currentOutcome === opt.state ? '✓' : ''}
+                                </span>
+                                <span>{opt.shortAr}</span>
+                              </span>
+                            ))}
+                          </div>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </section>
+
+            <div className="qp-footnote">
+              <strong>قاعدة الصدق البيداغوجي ({packet.variantCode}): </strong>
+              تبقى رموز وأسماء المهارات مخفيّة عن ورقة التلميذ أثناء الإنجاز حتى لا يُكشَف المسعى الرياضي، وتُستعمل هنا للتصحيح الدقيق حسب كل سؤال فرعي وتوجيه المعالجة مباشرة إلى صفحة الكتاب المدرسي والمسبار الفارق.
+            </div>
+          </article>
         )}
 
         {/* ---------------- DOCUMENT 3: EDUCATOR ANSWER KEY ---------------- */}
@@ -1384,9 +1769,24 @@ export const PaperDiagnosticSheet: React.FC<PaperDiagnosticSheetProps> = ({
                       {String(edu.questionNumber).padStart(2, '0')}
                     </td>
                     <td>
-                      <div style={{ fontWeight: 700, marginBottom: 4 }}>
+                      <div style={{ fontWeight: 700, marginBottom: 2 }}>
                         {edu.lessonTitleAr}
                       </div>
+                      {edu.subQuestionSkills && edu.subQuestionSkills.length > 0 && (
+                        <div className="qp-edu-skill-map">
+                          {edu.subQuestionSkills.map((sq, sqIdx) => (
+                            <React.Fragment key={sq.subQuestionId}>
+                              {sqIdx > 0 && <span aria-hidden="true"> · </span>}
+                              <span>
+                                {sq.marker}{' '}
+                                <span className="qp-bp-code-sm" dir="ltr">
+                                  {sq.targetSkillId}
+                                </span>
+                              </span>
+                            </React.Fragment>
+                          ))}
+                        </div>
+                      )}
                       <SolutionStepLines text={edu.expectedAnswerAr} extraMarginLines={0} />
                       {edu.acceptedAlternativesAr && (
                         <div style={{ marginTop: 4, fontSize: 13, color: '#44403C' }}>

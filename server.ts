@@ -17,8 +17,27 @@ async function startServer() {
   if (!IS_PROD) {
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
-      server: { middlewareMode: true },
+      server: { middlewareMode: true, hmr: false, ws: false },
       appType: 'spa',
+    });
+    // Vite 8's /@vite/client unconditionally calls transport.connect() even when ws/hmr are disabled,
+    // causing an unhandled WebSocket rejection in middlewareMode. Keep updateStyle/removeStyle/createHotContext
+    // intact while disabling the dead WebSocket auto-connect.
+    app.get('/@vite/client', async (_req: Request, res: Response, next) => {
+      try {
+        const result = await vite.transformRequest('/@vite/client');
+        if (!result?.code) {
+          next();
+          return;
+        }
+        const patched = result.code.replace(
+          /transport\.connect\(createHMRHandler\(handleMessage\)\);/g,
+          '/* HMR WebSocket disabled in middleware mode */'
+        );
+        res.type('application/javascript').send(patched);
+      } catch (err) {
+        next(err);
+      }
     });
     app.use(vite.middlewares);
   } else {

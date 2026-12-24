@@ -967,6 +967,7 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
           regenerating={paperBusy}
           onRegenerate={() => void handleGeneratePaperPacket()}
           onSwitchPacketMode={(mode) => void handleGeneratePaperPacket(undefined, mode)}
+          onOpenTextbookPage={onOpenTextbook4AM}
           onOpenEducatorUnlock={() => setDrawerOpen(true)}
           onBack={() => setPaperPacket(null)}
         />
