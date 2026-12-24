@@ -810,7 +810,7 @@ export const SkillUniverseView: React.FC<SkillUniverseViewProps> = ({
                       }}
                       className={`rounded-[4px] px-2.5 py-1 font-semibold whitespace-nowrap transition-colors ${
                         active
-                          ? 'bg-[#17161B] text-white dark:bg-[#B779FF] dark:text-[#0A0E1A]'
+                          ? 'bg-[#17161B] text-white dark:bg-[#62C3D8] dark:text-[#0A0E1A]'
                           : 'text-[#64606E] hover:text-[#17161B] dark:text-[#94A3B8] dark:hover:text-[#F3F4F6]'
                       }`}
                     >
@@ -823,7 +823,7 @@ export const SkillUniverseView: React.FC<SkillUniverseViewProps> = ({
               <button
                 type="button"
                 onClick={() => setDiagnosticDrawerOpen(true)}
-                className="inline-flex h-7 items-center gap-1.5 rounded-md border border-[#D5CFC2] bg-[#FFFFFF] px-2.5 text-[11px] font-bold text-[#17161B] hover:border-[#6C22A6] hover:text-[#6C22A6] dark:border-[#2A3348] dark:bg-[#111624] dark:text-[#F3F4F6]"
+                className="inline-flex h-7 items-center gap-1.5 rounded-md border border-[#D5CFC2] bg-[#FFFFFF] px-2.5 text-[11px] font-bold text-[#17161B] hover:border-[#25788C] hover:text-[#25788C] dark:border-[#2A3348] dark:bg-[#111624] dark:text-[#F3F4F6]"
               >
                 <span>التشخيص والعلاج</span>
               </button>
@@ -865,17 +865,17 @@ export const SkillUniverseView: React.FC<SkillUniverseViewProps> = ({
                   </span>
                 )}
                 {showClassHeatmapOnMap && (
-                  <span className="font-bold text-[#6C22A6] dark:text-[#C084FC]">
+                  <span className="font-bold text-[#25788C] dark:text-[#62C3D8]">
                     خريطة القسم ({activeClassData.classLabel})
                   </span>
                 )}
                 {effectiveShowMastery && !showClassHeatmapOnMap && (
-                  <span className="font-bold text-[#7C3AED] dark:text-[#C9A0F0]">
+                  <span className="font-bold text-[#2D6A4F] dark:text-[#6EE7B7]">
                     تشخيص {studentName} · {masteryAnalysis.rootGaps.size} فجوات جذرية
                   </span>
                 )}
                 {stampedSkillIds.size > 0 && (
-                  <span className="font-mono-math text-[11px] font-bold text-[#7C3AED] dark:text-[#C9A0F0]">
+                  <span className="font-mono-math text-[11px] font-bold text-[#2D6A4F] dark:text-[#6EE7B7]">
                     ∎ {stampedSkillIds.size}/{SKILL_NODES.length}
                   </span>
                 )}
@@ -931,17 +931,17 @@ export const SkillUniverseView: React.FC<SkillUniverseViewProps> = ({
         {(selectedId || atlasViewMode === 'pathway') && (
           <div className="pointer-events-none absolute right-4 bottom-4 z-20 hidden items-center gap-3 rounded-md border border-[#D5CFC2] bg-[#FFFFFF] px-3 py-1.5 text-[11px] text-[#64606E] sm:flex dark:border-[#2A3348] dark:bg-[#111624] dark:text-[#94A3B8]">
             <span className="inline-flex items-center gap-1.5">
-              <span className="inline-block h-[2px] w-4 bg-[#6C22A6]" />
+              <span className="inline-block h-[2px] w-4 bg-[#25788C]" />
               <span>متطلب قبلي</span>
             </span>
             {atlasViewMode !== 'pathway' && (
               <span className="inline-flex items-center gap-1.5">
-                <span className="inline-block h-0 w-4 border-t-2 border-dashed border-[#7C3AED]" />
+                <span className="inline-block h-0 w-4 border-t-2 border-dashed border-[#2D6A4F]" />
                 <span>مهارة تابعة</span>
               </span>
             )}
             {atlasViewMode === 'pathway' && pathwayOrder.size > 0 && (
-              <span className="font-mono-math font-bold text-[#6C22A6] dark:text-[#C084FC]">
+              <span className="font-mono-math font-bold text-[#25788C] dark:text-[#62C3D8]">
                 {pathwayOrder.size} محطات متسلسلة
               </span>
             )}
@@ -986,7 +986,7 @@ export const SkillUniverseView: React.FC<SkillUniverseViewProps> = ({
                       {GRADE_LABELS_AR[item.g] ?? item.g} · {DOMAIN_META[item.d].labelAr}
                     </div>
                   </div>
-                  <span className="font-mono-math shrink-0 text-[11px] font-bold text-[#6C22A6] dark:text-[#C084FC]">
+                  <span className="font-mono-math shrink-0 text-[11px] font-bold text-[#25788C] dark:text-[#62C3D8]">
                     {item.id}
                   </span>
                 </button>
@@ -1076,7 +1076,7 @@ export const SkillUniverseView: React.FC<SkillUniverseViewProps> = ({
                     type="checkbox"
                     checked={showMasteryOverlay}
                     onChange={(e) => setShowMasteryOverlay(e.target.checked)}
-                    className="accent-[#6C22A6]"
+                    className="accent-[#25788C]"
                   />
                 </label>
                 <label className="flex cursor-pointer items-center justify-between">
@@ -1087,7 +1087,7 @@ export const SkillUniverseView: React.FC<SkillUniverseViewProps> = ({
                     type="checkbox"
                     checked={showLabels}
                     onChange={(e) => setShowLabels(e.target.checked)}
-                    className="accent-[#6C22A6]"
+                    className="accent-[#25788C]"
                   />
                 </label>
               </div>
@@ -1106,7 +1106,7 @@ export const SkillUniverseView: React.FC<SkillUniverseViewProps> = ({
               <div className="flex items-start justify-between gap-2 border-b border-[#E2DDD2] px-4 py-3 dark:border-[#242C40]">
                 <div className="min-w-0">
                   <div className="flex items-center gap-2 text-[11px] text-[#64606E] dark:text-[#94A3B8]">
-                    <span className="font-mono-math font-bold text-[#6C22A6] dark:text-[#C084FC]">
+                    <span className="font-mono-math font-bold text-[#25788C] dark:text-[#62C3D8]">
                       {selectedNode.id}
                     </span>
                     <span>·</span>
@@ -1170,7 +1170,7 @@ export const SkillUniverseView: React.FC<SkillUniverseViewProps> = ({
 
                 {/* 5. Linked Exam Items & 4AM Decortiqueur Bridge Card */}
                 {linkedExamItems.length > 0 && (
-                  <div className="rounded-md border border-[#E2DDD2] border-r-[3px] border-r-[#6C22A6] bg-[#FAF8F3] p-2.5 dark:border-[#242C40] dark:border-r-[#B779FF] dark:bg-[#0D1322]">
+                  <div className="rounded-md border border-[#E2DDD2] border-r-[3px] border-r-[#25788C] bg-[#FAF8F3] p-2.5 dark:border-[#242C40] dark:border-r-[#62C3D8] dark:bg-[#0D1322]">
                     <div className="mb-1.5 flex items-center justify-between">
                       <span className="font-bold text-[#17161B] dark:text-[#F3F4F6]">
                         مرتبط بالامتحان التشخيصي ({linkedExamItems.length})
@@ -1178,7 +1178,7 @@ export const SkillUniverseView: React.FC<SkillUniverseViewProps> = ({
                       <button
                         type="button"
                         onClick={() => setDiagnosticDrawerOpen(true)}
-                        className="text-[10.5px] font-bold text-[#6C22A6] underline dark:text-[#C084FC]"
+                        className="text-[10.5px] font-bold text-[#25788C] underline dark:text-[#62C3D8]"
                       >
                         فتح الدرج ↗
                       </button>
@@ -1296,7 +1296,7 @@ export const SkillUniverseView: React.FC<SkillUniverseViewProps> = ({
                     <span className="font-bold text-[#17161B] dark:text-[#F3F4F6]">
                       إتقان {studentName}
                     </span>
-                    <span className="font-mono-math font-bold text-[#6C22A6] dark:text-[#C084FC]">
+                    <span className="font-mono-math font-bold text-[#25788C] dark:text-[#62C3D8]">
                       {Math.round((studentMastery[selectedNode.id] ?? 0) * 100)}%
                     </span>
                   </div>
@@ -1313,14 +1313,14 @@ export const SkillUniverseView: React.FC<SkillUniverseViewProps> = ({
                       });
                       setShowMasteryOverlay(true);
                     }}
-                    className="mt-1.5 w-full accent-[#6C22A6]"
+                    className="mt-1.5 w-full accent-[#25788C]"
                   />
                 </div>
 
                 {/* 8. Prerequisites & Unlocks (fixed: pr.name & ul.name!) */}
                 <div className="grid gap-3 border-t border-[#EFEAE0] pt-3 dark:border-[#1E2436]">
                   <div>
-                    <div className="font-bold text-[#6C22A6] dark:text-[#C084FC]">
+                    <div className="font-bold text-[#25788C] dark:text-[#62C3D8]">
                       المتطلبات القبلية المباشرة ({selectedPrereqs.length})
                     </div>
                     {selectedPrereqs.length > 0 ? (
@@ -1351,7 +1351,7 @@ export const SkillUniverseView: React.FC<SkillUniverseViewProps> = ({
                   </div>
 
                   <div>
-                    <div className="font-bold text-[#7C3AED] dark:text-[#C9A0F0]">
+                    <div className="font-bold text-[#2D6A4F] dark:text-[#6EE7B7]">
                       المهارات التي تفتحها ({selectedUnlocks.length})
                     </div>
                     {selectedUnlocks.length > 0 ? (
@@ -1458,7 +1458,7 @@ export const SkillUniverseView: React.FC<SkillUniverseViewProps> = ({
           <div className="absolute bottom-4 left-1/2 z-30 flex w-[min(94vw,600px)] -translate-x-1/2 items-center gap-3 rounded-md border border-[#D5CFC2] bg-[#FFFFFF] px-4 py-3 dark:border-[#2A3348] dark:bg-[#111624]">
             <HalmosMascotSvg size={38} withLabel={false} className="shrink-0" />
             <div className="min-w-0 flex-1">
-              <div className="flex items-center justify-between gap-2 text-[10.5px] text-[#6C22A6] dark:text-[#C084FC]">
+              <div className="flex items-center justify-between gap-2 text-[10.5px] text-[#25788C] dark:text-[#62C3D8]">
                 <span className="font-bold">جولة هالموس الإرشادية</span>
                 <span className="font-mono-math">
                   {tourStep + 1} / {tourChapters.length}
@@ -1477,7 +1477,7 @@ export const SkillUniverseView: React.FC<SkillUniverseViewProps> = ({
                 onClick={() =>
                   setTourStep((s) => (s - 1 + tourChapters.length) % tourChapters.length)
                 }
-                className="inline-flex h-8 w-8 items-center justify-center rounded border border-[#E2DDD2] text-[#17161B] hover:border-[#6C22A6] dark:border-[#242C40] dark:text-[#F3F4F6]"
+                className="inline-flex h-8 w-8 items-center justify-center rounded border border-[#E2DDD2] text-[#17161B] hover:border-[#25788C] dark:border-[#242C40] dark:text-[#F3F4F6]"
                 aria-label="الفصل السابق"
               >
                 <ChevronRight className="h-4 w-4" />
@@ -1485,7 +1485,7 @@ export const SkillUniverseView: React.FC<SkillUniverseViewProps> = ({
               <button
                 type="button"
                 onClick={() => setTourPlaying((p) => !p)}
-                className="inline-flex h-8 w-8 items-center justify-center rounded bg-[#6C22A6] text-white dark:bg-[#B779FF] dark:text-[#0A0E1A]"
+                className="inline-flex h-8 w-8 items-center justify-center rounded bg-[#25788C] text-white dark:bg-[#62C3D8] dark:text-[#0A0E1A]"
                 aria-label={tourPlaying ? 'إيقاف مؤقت' : 'تشغيل'}
               >
                 {tourPlaying ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
@@ -1493,7 +1493,7 @@ export const SkillUniverseView: React.FC<SkillUniverseViewProps> = ({
               <button
                 type="button"
                 onClick={() => setTourStep((s) => (s + 1) % tourChapters.length)}
-                className="inline-flex h-8 w-8 items-center justify-center rounded border border-[#E2DDD2] text-[#17161B] hover:border-[#6C22A6] dark:border-[#242C40] dark:text-[#F3F4F6]"
+                className="inline-flex h-8 w-8 items-center justify-center rounded border border-[#E2DDD2] text-[#17161B] hover:border-[#25788C] dark:border-[#242C40] dark:text-[#F3F4F6]"
                 aria-label="الفصل التالي"
               >
                 <ChevronLeft className="h-4 w-4" />
@@ -1503,7 +1503,7 @@ export const SkillUniverseView: React.FC<SkillUniverseViewProps> = ({
                 onClick={() => setVoiceEnabled((v) => !v)}
                 className={`inline-flex h-8 w-8 items-center justify-center rounded border ${
                   voiceEnabled
-                    ? 'border-[#6C22A6] bg-[#6C22A6]/10 text-[#6C22A6] dark:text-[#C084FC]'
+                    ? 'border-[#25788C] bg-[#25788C]/10 text-[#25788C] dark:text-[#62C3D8]'
                     : 'border-[#E2DDD2] text-[#64606E] dark:border-[#242C40]'
                 }`}
                 title={voiceEnabled ? 'كتم التعليق الصوتي' : 'تفعيل التعليق الصوتي العربي'}
@@ -1617,7 +1617,7 @@ export const SkillUniverseView: React.FC<SkillUniverseViewProps> = ({
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
-                  className="inline-flex h-8 items-center gap-1.5 rounded-md border border-[#E2DDD2] bg-[#FAF8F3] px-3 text-xs font-semibold text-[#17161B] hover:border-[#6C22A6] dark:border-[#242C40] dark:bg-[#0D1322] dark:text-[#F3F4F6]"
+                  className="inline-flex h-8 items-center gap-1.5 rounded-md border border-[#E2DDD2] bg-[#FAF8F3] px-3 text-xs font-semibold text-[#17161B] hover:border-[#25788C] dark:border-[#242C40] dark:bg-[#0D1322] dark:text-[#F3F4F6]"
                 >
                   <Upload className="h-3.5 w-3.5" />
                   اختيار ملف .json
@@ -1674,7 +1674,7 @@ export const SkillUniverseView: React.FC<SkillUniverseViewProps> = ({
                 <button
                   type="button"
                   onClick={() => applyImportedJson(importText)}
-                  className="h-8 rounded-md bg-[#6C22A6] px-4 text-xs font-bold text-white dark:bg-[#B779FF] dark:text-[#0A0E1A]"
+                  className="h-8 rounded-md bg-[#25788C] px-4 text-xs font-bold text-white dark:bg-[#62C3D8] dark:text-[#0A0E1A]"
                 >
                   تطبيق على الخريطة
                 </button>
@@ -1694,7 +1694,7 @@ export const SkillUniverseView: React.FC<SkillUniverseViewProps> = ({
       <div className="mx-auto max-w-[1220px] px-4 py-6 sm:px-6">
         <header className="flex flex-wrap items-end justify-between gap-4 border-b-2 border-[#17161B] pb-4 dark:border-[#334155]">
           <div>
-            <div className="text-xs font-semibold text-[#6C22A6] dark:text-[#C084FC]">
+            <div className="text-xs font-semibold text-[#25788C] dark:text-[#62C3D8]">
               لوحة تحليل القسم — الأستاذ
             </div>
             <h1 className="mt-1 text-2xl font-bold text-[#17161B] dark:text-[#F3F4F6]">
@@ -1721,7 +1721,7 @@ export const SkillUniverseView: React.FC<SkillUniverseViewProps> = ({
                 setShowClassHeatmapOnMap(true);
                 onChangeMode('explore');
               }}
-              className="inline-flex h-9 items-center gap-1.5 rounded-md bg-[#6C22A6] px-3.5 text-xs font-bold text-white hover:bg-[#531882] dark:bg-[#B779FF] dark:text-[#0A0E1A]"
+              className="inline-flex h-9 items-center gap-1.5 rounded-md bg-[#25788C] px-3.5 text-xs font-bold text-white hover:bg-[#531882] dark:bg-[#62C3D8] dark:text-[#0A0E1A]"
             >
               <Compass className="h-3.5 w-3.5" />
               اعرض القسم على الخريطة الحلقية
@@ -1745,7 +1745,7 @@ export const SkillUniverseView: React.FC<SkillUniverseViewProps> = ({
           </div>
           <div className="py-4 sm:pr-6">
             <dt className="text-xs text-[#64606E] dark:text-[#94A3B8]">تلاميذ بحاجة لمرافقة (&lt; 60%)</dt>
-            <dd className="font-mono-math mt-1 text-2xl font-bold text-[#7C3AED] dark:text-[#C9A0F0]">
+            <dd className="font-mono-math mt-1 text-2xl font-bold text-[#2D6A4F] dark:text-[#6EE7B7]">
               {classReport.studentsAtRisk.filter((s) => s.average < 0.6).length}
             </dd>
           </div>
@@ -1773,7 +1773,7 @@ export const SkillUniverseView: React.FC<SkillUniverseViewProps> = ({
                   .slice(0, 12)
                   .map((row) => (
                     <tr key={row.skill.id}>
-                      <td className="font-mono-math py-2.5 font-bold text-[#6C22A6] dark:text-[#C084FC]">
+                      <td className="font-mono-math py-2.5 font-bold text-[#25788C] dark:text-[#62C3D8]">
                         {row.skill.id}
                       </td>
                       <td className="py-2.5 font-semibold text-[#17161B] dark:text-[#F3F4F6]">
@@ -1789,7 +1789,7 @@ export const SkillUniverseView: React.FC<SkillUniverseViewProps> = ({
                         <button
                           type="button"
                           onClick={() => onOpenLearningPath(row.skill.id)}
-                          className="font-semibold text-[#6C22A6] hover:underline dark:text-[#C084FC]"
+                          className="font-semibold text-[#25788C] hover:underline dark:text-[#62C3D8]"
                         >
                           خطة المعالجة ←
                         </button>
@@ -1811,7 +1811,7 @@ export const SkillUniverseView: React.FC<SkillUniverseViewProps> = ({
     <div className="mx-auto max-w-[1040px] px-4 py-6 sm:px-6">
       <header className="flex flex-wrap items-end justify-between gap-4 border-b-2 border-[#17161B] pb-4 dark:border-[#334155]">
         <div>
-          <div className="text-xs font-semibold text-[#6C22A6] dark:text-[#C084FC]">
+          <div className="text-xs font-semibold text-[#25788C] dark:text-[#62C3D8]">
             تقرير التقدّم البيداغوجي — الولي
           </div>
           <h1 className="mt-1 text-2xl font-bold text-[#17161B] dark:text-[#F3F4F6]">
@@ -1824,9 +1824,9 @@ export const SkillUniverseView: React.FC<SkillUniverseViewProps> = ({
             setShowMasteryOverlay(true);
             onChangeMode('explore');
           }}
-          className="inline-flex h-9 items-center gap-1.5 rounded-md border border-[#E2DDD2] bg-[#FFFFFF] px-3.5 text-xs font-semibold text-[#17161B] hover:border-[#6C22A6] dark:border-[#242C40] dark:bg-[#111624] dark:text-[#F3F4F6]"
+          className="inline-flex h-9 items-center gap-1.5 rounded-md border border-[#E2DDD2] bg-[#FFFFFF] px-3.5 text-xs font-semibold text-[#17161B] hover:border-[#25788C] dark:border-[#242C40] dark:bg-[#111624] dark:text-[#F3F4F6]"
         >
-          <Activity className="h-3.5 w-3.5 text-[#6C22A6]" />
+          <Activity className="h-3.5 w-3.5 text-[#25788C]" />
           استكشاف الخريطة التشخيصية
         </button>
       </header>
@@ -1835,7 +1835,7 @@ export const SkillUniverseView: React.FC<SkillUniverseViewProps> = ({
       <dl className="mt-6 grid grid-cols-1 divide-y divide-[#E2DDD2] border-y border-[#E2DDD2] sm:grid-cols-3 sm:divide-x sm:divide-y-0 sm:divide-x-reverse dark:divide-[#242C40] dark:border-[#242C40]">
         <div className="py-4 sm:pl-6">
           <dt className="text-xs text-[#64606E] dark:text-[#94A3B8]">نسبة التمكّن الكلي</dt>
-          <dd className="font-mono-math mt-1 text-2xl font-bold text-[#7C3AED] dark:text-[#C9A0F0]">
+          <dd className="font-mono-math mt-1 text-2xl font-bold text-[#2D6A4F] dark:text-[#6EE7B7]">
             {parentReport.totalTracked > 0
               ? Math.round((parentReport.masteredCount / parentReport.totalTracked) * 100)
               : 0}
@@ -1868,13 +1868,13 @@ export const SkillUniverseView: React.FC<SkillUniverseViewProps> = ({
                   <span className="font-semibold text-[#17161B] dark:text-[#F3F4F6]">
                     {g.grade} — {g.labelAr}
                   </span>
-                  <span className="font-mono-math font-bold text-[#6C22A6] dark:text-[#C084FC]">
+                  <span className="font-mono-math font-bold text-[#25788C] dark:text-[#62C3D8]">
                     {g.pct}%
                   </span>
                 </div>
                 <div className="mt-1.5 h-1.5 overflow-hidden rounded-[2px] bg-[#EFEAE0] dark:bg-[#1E2436]">
                   <div
-                    className="h-full bg-[#6C22A6] dark:bg-[#B779FF]"
+                    className="h-full bg-[#25788C] dark:bg-[#62C3D8]"
                     style={{ width: `${g.pct}%` }}
                   />
                 </div>
@@ -1894,12 +1894,12 @@ export const SkillUniverseView: React.FC<SkillUniverseViewProps> = ({
               <div>
                 <div className="font-bold text-[#17161B] dark:text-[#F3F4F6]">{item.skill.t}</div>
                 <div className="mt-0.5 text-[#64606E] dark:text-[#94A3B8]">{item.reasonAr}</div>
-                <div className="mt-1 text-[11px] text-[#6C22A6] dark:text-[#C084FC]">{item.homeTipAr}</div>
+                <div className="mt-1 text-[11px] text-[#25788C] dark:text-[#62C3D8]">{item.homeTipAr}</div>
               </div>
               <button
                 type="button"
                 onClick={() => onOpenLearningPath(item.skill.id)}
-                className="font-semibold text-[#6C22A6] hover:underline dark:text-[#C084FC]"
+                className="font-semibold text-[#25788C] hover:underline dark:text-[#62C3D8]"
               >
                 فتح المسار ←
               </button>

@@ -542,7 +542,7 @@ export const HalmosSvgLayer: React.FC<HalmosSvgLayerProps> = ({
     const reactClick = () => {
       const my = st.tk;
       const p = getPos(st.cur);
-      if (p) spawnRipple(p.x, p.y, '#6C22A6');
+      if (p) spawnRipple(p.x, p.y, '#25788C');
       st.pose = 'eureka';
       st.tkOv = 'QED';
       void anim(280, (u) => {
@@ -1562,7 +1562,7 @@ export const HalmosExplorationDock: React.FC<HalmosExplorationDockProps> = ({
         <button
           type="button"
           onClick={onCycleSpeed}
-          className="rounded border border-[#E2DDD2] bg-[#FAF8F3] px-2.5 py-1 text-[11px] font-semibold text-[#17161B] hover:border-[#6C22A6] dark:border-[#242C40] dark:bg-[#0D1322] dark:text-[#E6E9F0]"
+          className="rounded border border-[#E2DDD2] bg-[#FAF8F3] px-2.5 py-1 text-[11px] font-semibold text-[#17161B] hover:border-[#25788C] dark:border-[#242C40] dark:bg-[#0D1322] dark:text-[#E6E9F0]"
         >
           السرعة: {SPEED_LABELS[speedMode]}
         </button>
@@ -1573,7 +1573,7 @@ export const HalmosExplorationDock: React.FC<HalmosExplorationDockProps> = ({
           aria-pressed={camFollow}
           className={`rounded border px-2.5 py-1 text-[11px] font-semibold transition-colors ${
             camFollow
-              ? 'border-[#6C22A6] bg-[#6C22A6]/10 text-[#6C22A6] dark:border-[#B779FF] dark:text-[#C084FC]'
+              ? 'border-[#25788C] bg-[#25788C]/10 text-[#25788C] dark:border-[#62C3D8] dark:text-[#62C3D8]'
               : 'border-[#E2DDD2] bg-[#FAF8F3] text-[#64606E] dark:border-[#242C40] dark:bg-[#0D1322] dark:text-[#94A3B8]'
           }`}
         >
@@ -1584,7 +1584,7 @@ export const HalmosExplorationDock: React.FC<HalmosExplorationDockProps> = ({
           <button
             type="button"
             onClick={() => onInspectCurrentSkill(curNode.id)}
-            className="rounded border border-[#E2DDD2] bg-[#FAF8F3] px-2.5 py-1 text-[11px] font-semibold text-[#17161B] hover:border-[#6C22A6] dark:border-[#242C40] dark:bg-[#0D1322] dark:text-[#E6E9F0]"
+            className="rounded border border-[#E2DDD2] bg-[#FAF8F3] px-2.5 py-1 text-[11px] font-semibold text-[#17161B] hover:border-[#25788C] dark:border-[#242C40] dark:bg-[#0D1322] dark:text-[#E6E9F0]"
           >
             افتح المهارة
           </button>

@@ -427,7 +427,7 @@ export const RadialAtlasCanvas: React.FC<RadialAtlasCanvasProps> = ({
               markerHeight="6"
               orient="auto"
             >
-              <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#6C22A6" />
+              <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#25788C" />
             </marker>
             <marker
               id="atlas-arrow-down"
@@ -438,7 +438,7 @@ export const RadialAtlasCanvas: React.FC<RadialAtlasCanvasProps> = ({
               markerHeight="6"
               orient="auto"
             >
-              <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7C3AED" />
+              <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2D6A4F" />
             </marker>
             {/* Exercise-Trace Mode Arrowheads (Red gap / Ochre prereq / Blue step flow) */}
             <marker
@@ -636,8 +636,8 @@ export const RadialAtlasCanvas: React.FC<RadialAtlasCanvasProps> = ({
                         : 0.14;
 
                 let strokeColor: string | undefined;
-                if (isPathwayEdge || isDirectUp || isDeepUp) strokeColor = '#6C22A6';
-                else if (isDirectDown || isDeepDown) strokeColor = '#7C3AED';
+                if (isPathwayEdge || isDirectUp || isDeepUp) strokeColor = '#25788C';
+                else if (isDirectDown || isDeepDown) strokeColor = '#2D6A4F';
                 else if (isHighlightedChain) strokeColor = '#B96B1E';
 
                 const strokeWidth = isPathwayEdge
@@ -800,7 +800,7 @@ export const RadialAtlasCanvas: React.FC<RadialAtlasCanvasProps> = ({
                           isRootGap
                             ? '#DC2626'
                             : isReadyNext || isSelected
-                              ? '#6C22A6'
+                              ? '#25788C'
                               : 'rgba(23,22,27,0.34)'
                         }
                         strokeWidth={isSelected || isRootGap ? 1.8 : 1.1}
@@ -816,9 +816,9 @@ export const RadialAtlasCanvas: React.FC<RadialAtlasCanvasProps> = ({
                         fill="none"
                         stroke={
                           isSelected || isDirectUpNode || isInPathway
-                            ? '#6C22A6'
+                            ? '#25788C'
                             : isDirectDownNode
-                              ? '#7C3AED'
+                              ? '#2D6A4F'
                               : '#17161B'
                         }
                         strokeWidth={isSelected ? 2.2 : 1.5}
@@ -907,7 +907,7 @@ export const RadialAtlasCanvas: React.FC<RadialAtlasCanvasProps> = ({
                           width="12"
                           height="12"
                           rx="2"
-                          fill="#7C3AED"
+                          fill="#2D6A4F"
                           stroke="#FFFFFF"
                           strokeWidth="1.1"
                         />
@@ -964,7 +964,7 @@ export const RadialAtlasCanvas: React.FC<RadialAtlasCanvasProps> = ({
                           width="17"
                           height="17"
                           rx="3"
-                          fill={isSelected ? '#6C22A6' : '#17161B'}
+                          fill={isSelected ? '#25788C' : '#17161B'}
                           stroke="#FFFFFF"
                           strokeWidth="1.2"
                         />
@@ -1079,7 +1079,7 @@ export const RadialAtlasCanvas: React.FC<RadialAtlasCanvasProps> = ({
                 >
                   QED
                 </text>
-                <rect x="18" y="-4.5" width="8.5" height="8.5" fill="#6C22A6" />
+                <rect x="18" y="-4.5" width="8.5" height="8.5" fill="#25788C" />
               </g>
               <text
                 x="0"
@@ -1132,7 +1132,7 @@ export const RadialAtlasCanvas: React.FC<RadialAtlasCanvasProps> = ({
       {hoveredPositioned && (
         <div className="pointer-events-none fixed top-4 left-4 z-30 max-w-xs rounded-md border border-[#D5CFC2] bg-[#FFFFFF] px-3.5 py-2.5 dark:border-[#2A3348] dark:bg-[#111624]">
           <div className="flex items-center gap-2 text-[11px] text-[#64606E] dark:text-[#94A3B8]">
-            <span className="font-mono-math font-bold text-[#6C22A6] dark:text-[#C084FC]">
+            <span className="font-mono-math font-bold text-[#25788C] dark:text-[#62C3D8]">
               {hoveredPositioned.node.id}
             </span>
             <span>·</span>

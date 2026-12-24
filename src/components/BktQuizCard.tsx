@@ -94,10 +94,10 @@ export const BktQuizCard: React.FC<BktQuizCardProps> = ({
     asked === 0
       ? 'text-[#64606E] dark:text-[#94A3B8]'
       : pL >= 0.85
-        ? 'text-[#7C3AED] dark:text-[#C9A0F0]'
+        ? 'text-[#2D6A4F] dark:text-[#6EE7B7]'
         : pL <= 0.35
           ? 'text-[#B42318] dark:text-[#F87171]'
-          : 'text-[#6C22A6] dark:text-[#C084FC]';
+          : 'text-[#25788C] dark:text-[#62C3D8]';
 
   if (!open) {
     return (
@@ -119,7 +119,7 @@ export const BktQuizCard: React.FC<BktQuizCardProps> = ({
           <button
             type="button"
             onClick={startSession}
-            className="rounded-md bg-[#6C22A6] px-2.5 py-1.5 text-[11px] font-bold text-white hover:bg-[#531882] dark:bg-[#B779FF] dark:text-[#0A0E1A]"
+            className="rounded-md bg-[#25788C] px-2.5 py-1.5 text-[11px] font-bold text-white hover:bg-[#531882] dark:bg-[#62C3D8] dark:text-[#0A0E1A]"
           >
             {asked > 0 ? 'إعادة القياس (أسئلة جديدة)' : 'ابدأ اختبار المهارة (3 أسئلة)'}
           </button>
@@ -130,7 +130,7 @@ export const BktQuizCard: React.FC<BktQuizCardProps> = ({
 
   if (done || !items || items.length === 0) {
     return (
-      <div className="rounded-md border border-[#6C22A6]/50 bg-[#FFFFFF] p-3 dark:border-[#B779FF]/50 dark:bg-[#111624]">
+      <div className="rounded-md border border-[#25788C]/50 bg-[#FFFFFF] p-3 dark:border-[#62C3D8]/50 dark:bg-[#111624]">
         <div className="text-[11px] text-[#64606E] dark:text-[#94A3B8]">
           نتيجة القياس البايزي (BKT) — <span className="font-mono-math">{skillId}</span>
         </div>
@@ -144,7 +144,7 @@ export const BktQuizCard: React.FC<BktQuizCardProps> = ({
           <button
             type="button"
             onClick={startSession}
-            className="rounded border border-[#E2DDD2] bg-[#FAF8F3] px-2.5 py-1 text-[11px] font-semibold text-[#17161B] hover:border-[#6C22A6] dark:border-[#242C40] dark:bg-[#0D1322] dark:text-[#F3F4F6]"
+            className="rounded border border-[#E2DDD2] bg-[#FAF8F3] px-2.5 py-1 text-[11px] font-semibold text-[#17161B] hover:border-[#25788C] dark:border-[#242C40] dark:bg-[#0D1322] dark:text-[#F3F4F6]"
           >
             إعادة القياس بأسئلة جديدة
           </button>
@@ -152,7 +152,7 @@ export const BktQuizCard: React.FC<BktQuizCardProps> = ({
             <button
               type="button"
               onClick={() => onOpenLearningPath(skillId)}
-              className="rounded bg-[#6C22A6] px-2.5 py-1 text-[11px] font-bold text-white hover:bg-[#531882] dark:bg-[#B779FF] dark:text-[#0A0E1A]"
+              className="rounded bg-[#25788C] px-2.5 py-1 text-[11px] font-bold text-white hover:bg-[#531882] dark:bg-[#62C3D8] dark:text-[#0A0E1A]"
             >
               ⇢ عرض مسار التعلّم لهذه المهارة
             </button>
@@ -202,8 +202,8 @@ export const BktQuizCard: React.FC<BktQuizCardProps> = ({
             onClick={() => setConf(key)}
             className={`rounded border px-2 py-0.5 text-[11px] font-semibold transition-colors ${
               conf === key
-                ? 'border-[#6C22A6] bg-[#6C22A6] text-white dark:border-[#B779FF] dark:bg-[#B779FF] dark:text-[#0A0E1A]'
-                : 'border-[#E2DDD2] bg-[#FAF8F3] text-[#64606E] hover:border-[#6C22A6] dark:border-[#242C40] dark:bg-[#0D1322] dark:text-[#94A3B8]'
+                ? 'border-[#25788C] bg-[#25788C] text-white dark:border-[#62C3D8] dark:bg-[#62C3D8] dark:text-[#0A0E1A]'
+                : 'border-[#E2DDD2] bg-[#FAF8F3] text-[#64606E] hover:border-[#25788C] dark:border-[#242C40] dark:bg-[#0D1322] dark:text-[#94A3B8]'
             }`}
           >
             {label}
@@ -215,11 +215,11 @@ export const BktQuizCard: React.FC<BktQuizCardProps> = ({
       <div className="grid grid-cols-2 gap-1.5">
         {currentItem.opts.map((opt, i) => {
           let cls =
-            'border-[#E2DDD2] bg-[#FAF8F3] text-[#17161B] hover:border-[#6C22A6] dark:border-[#242C40] dark:bg-[#0D1322] dark:text-[#F3F4F6]';
+            'border-[#E2DDD2] bg-[#FAF8F3] text-[#17161B] hover:border-[#25788C] dark:border-[#242C40] dark:bg-[#0D1322] dark:text-[#F3F4F6]';
           if (picked !== null) {
             if (opt.ok) {
               cls =
-                'border-[#7C3AED] bg-[#7C3AED]/12 text-[#17161B] font-bold dark:border-[#C9A0F0] dark:text-[#F3F4F6]';
+                'border-[#2D6A4F] bg-[#2D6A4F]/12 text-[#17161B] font-bold dark:border-[#6EE7B7] dark:text-[#F3F4F6]';
             } else if (i === picked) {
               cls =
                 'border-[#B42318] bg-[#B42318]/12 text-[#B42318] dark:border-[#F87171] dark:text-[#F87171]';
@@ -245,7 +245,7 @@ export const BktQuizCard: React.FC<BktQuizCardProps> = ({
           <div
             className={`mt-2.5 rounded-md border px-2.5 py-2 text-[11.5px] leading-relaxed ${
               currentItem.opts[picked].ok
-                ? 'border-[#7C3AED]/50 bg-[#7C3AED]/6 text-[#7C3AED] dark:border-[#C9A0F0]/50 dark:text-[#C9A0F0]'
+                ? 'border-[#2D6A4F]/50 bg-[#2D6A4F]/6 text-[#2D6A4F] dark:border-[#6EE7B7]/50 dark:text-[#6EE7B7]'
                 : 'border-[#B42318]/50 bg-[#B42318]/6 text-[#B42318] dark:border-[#F87171]/50 dark:text-[#F87171]'
             }`}
           >
@@ -265,7 +265,7 @@ export const BktQuizCard: React.FC<BktQuizCardProps> = ({
                   setDone(true);
                 }
               }}
-              className="rounded-md bg-[#6C22A6] px-3 py-1.5 text-[11.5px] font-bold text-white hover:bg-[#531882] dark:bg-[#B779FF] dark:text-[#0A0E1A]"
+              className="rounded-md bg-[#25788C] px-3 py-1.5 text-[11.5px] font-bold text-white hover:bg-[#531882] dark:bg-[#62C3D8] dark:text-[#0A0E1A]"
             >
               {idx + 1 < items.length ? 'السؤال التالي ←' : 'إنهاء وحفظ النتيجة'}
             </button>

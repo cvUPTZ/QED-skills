@@ -159,7 +159,7 @@ export const QEDSymbolSvg: React.FC<QEDSymbolSvgProps> = ({
 
 /**
  * QED Design System v2.0 Brand Mark:
- * Spaced bold monospace `QED` + crimson rounded square tombstone `∎` (#E5484D / Dark #FF8A80).
+ * Spaced bold monospace `QED` + crimson rounded square tombstone `∎` (#C83E2B / Dark #FCA5A5).
  */
 export const QEDMonogramV2: React.FC<{ size?: number; className?: string }> = ({
   size = 16,

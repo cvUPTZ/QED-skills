@@ -3,7 +3,7 @@ import { Check, ChevronDown, ChevronUp, Maximize2, X } from 'lucide-react';
 import { SkillNode, getNodeActivities, getNodeSteps } from '../lib/curriculum';
 import { MathText } from './MathText';
 
-const PHASE_COLORS = ['#6C22A6', '#7C3AED', '#1D4ED8', '#A16207', '#0891B2', '#BE185D'];
+const PHASE_COLORS = ['#25788C', '#2D6A4F', '#1D4ED8', '#A16207', '#0891B2', '#BE185D'];
 
 interface ActivityHintLadderProps {
   kind: string;
@@ -17,7 +17,7 @@ const ActivityHintLadder: React.FC<ActivityHintLadderProps> = ({ kind, body, hin
   return (
     <div className="rounded-md border border-[#E2DDD2] bg-[#FAF8F3] p-2.5 dark:border-[#242C40] dark:bg-[#0D1322]">
       <div className="mb-1.5 flex items-center justify-between gap-2">
-        <span className="rounded bg-[#6C22A6]/12 px-2 py-0.5 text-[10.5px] font-bold text-[#6C22A6] dark:bg-[#B779FF]/15 dark:text-[#C084FC]">
+        <span className="rounded bg-[#25788C]/12 px-2 py-0.5 text-[10.5px] font-bold text-[#25788C] dark:bg-[#62C3D8]/15 dark:text-[#62C3D8]">
           {kind || 'نشاط تطبيقي'}
         </span>
         {hints.length > 0 && (
@@ -45,9 +45,9 @@ const ActivityHintLadder: React.FC<ActivityHintLadderProps> = ({ kind, body, hin
                   className={`rounded border px-1 py-1 text-center text-[10.5px] font-bold transition-colors ${
                     isActive
                       ? isSol
-                        ? 'border-[#7C3AED] bg-[#7C3AED] text-white'
-                        : 'border-[#6C22A6] bg-[#6C22A6] text-white dark:border-[#B779FF] dark:bg-[#B779FF] dark:text-[#0A0E1A]'
-                      : 'border-[#E2DDD2] bg-[#FFFFFF] text-[#64606E] hover:border-[#6C22A6] hover:text-[#6C22A6] dark:border-[#242C40] dark:bg-[#111624] dark:text-[#94A3B8]'
+                        ? 'border-[#2D6A4F] bg-[#2D6A4F] text-white'
+                        : 'border-[#25788C] bg-[#25788C] text-white dark:border-[#62C3D8] dark:bg-[#62C3D8] dark:text-[#0A0E1A]'
+                      : 'border-[#E2DDD2] bg-[#FFFFFF] text-[#64606E] hover:border-[#25788C] hover:text-[#25788C] dark:border-[#242C40] dark:bg-[#111624] dark:text-[#94A3B8]'
                   }`}
                 >
                   {isSol ? '✓ الحل' : `تلميح ${i + 1}`}
@@ -60,15 +60,15 @@ const ActivityHintLadder: React.FC<ActivityHintLadderProps> = ({ kind, body, hin
             <div
               className={`mt-2 rounded border px-2.5 py-2 text-[11.5px] leading-relaxed ${
                 activeRung === hints.length - 1
-                  ? 'border-[#7C3AED]/50 bg-[#7C3AED]/6 text-[#17161B] dark:border-[#C9A0F0]/50 dark:text-[#F3F4F6]'
-                  : 'border-[#6C22A6]/30 bg-[#FFFFFF] text-[#17161B] dark:border-[#B779FF]/30 dark:bg-[#111624] dark:text-[#F3F4F6]'
+                  ? 'border-[#2D6A4F]/50 bg-[#2D6A4F]/6 text-[#17161B] dark:border-[#6EE7B7]/50 dark:text-[#F3F4F6]'
+                  : 'border-[#25788C]/30 bg-[#FFFFFF] text-[#17161B] dark:border-[#62C3D8]/30 dark:bg-[#111624] dark:text-[#F3F4F6]'
               }`}
             >
               <div
                 className={`mb-0.5 text-[10.5px] font-bold ${
                   activeRung === hints.length - 1
-                    ? 'text-[#7C3AED] dark:text-[#C9A0F0]'
-                    : 'text-[#6C22A6] dark:text-[#C084FC]'
+                    ? 'text-[#2D6A4F] dark:text-[#6EE7B7]'
+                    : 'text-[#25788C] dark:text-[#62C3D8]'
                 }`}
               >
                 {activeRung === hints.length - 1
@@ -134,7 +134,7 @@ export const TeachingPlanDiagram: React.FC<TeachingPlanDiagramProps> = ({ skill 
           className="flex w-full items-center justify-between gap-2 border-b border-[#EFEAE0] bg-[#FAF8F3] px-3 py-2 text-right dark:border-[#1E2436] dark:bg-[#0D1322]"
         >
           <span className="flex items-center gap-1.5 text-xs font-bold text-[#17161B] dark:text-[#F3F4F6]">
-            <span className="text-[#6C22A6] dark:text-[#C084FC]">◈</span>
+            <span className="text-[#25788C] dark:text-[#62C3D8]">◈</span>
             <span>مخطط خطة التدريس والتلميحات</span>
           </span>
           <span className="flex items-center gap-1.5 text-[10.5px] font-semibold text-[#64606E] dark:text-[#94A3B8]">
@@ -205,8 +205,8 @@ export const TeachingPlanDiagram: React.FC<TeachingPlanDiagramProps> = ({ skill 
                           onClick={() => toggleStep(i)}
                           title="تأشير المرحلة كمنجزة"
                           style={{
-                            borderColor: isDone ? '#7C3AED' : col,
-                            backgroundColor: isDone ? '#7C3AED' : undefined,
+                            borderColor: isDone ? '#2D6A4F' : col,
+                            backgroundColor: isDone ? '#2D6A4F' : undefined,
                             color: isDone ? '#FFFFFF' : col,
                           }}
                           className="font-mono-math flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 bg-[#FFFFFF] text-[10px] font-extrabold transition-colors dark:bg-[#111624]"
@@ -220,14 +220,14 @@ export const TeachingPlanDiagram: React.FC<TeachingPlanDiagramProps> = ({ skill 
                         {i < steps.length - 1 && (
                           <div
                             className={`mt-1 w-0.5 flex-1 min-h-[14px] ${
-                              isDone ? 'bg-[#7C3AED]' : 'bg-[#E2DDD2] dark:bg-[#242C40]'
+                              isDone ? 'bg-[#2D6A4F]' : 'bg-[#E2DDD2] dark:bg-[#242C40]'
                             }`}
                           />
                         )}
                       </div>
 
                       <div
-                        style={{ borderRightColor: isDone ? '#7C3AED' : col }}
+                        style={{ borderRightColor: isDone ? '#2D6A4F' : col }}
                         className={`rounded border border-r-[3px] border-[#E2DDD2] bg-[#FAF8F3] px-2.5 py-2 transition-opacity dark:border-[#242C40] dark:bg-[#0D1322] ${
                           isDone ? 'opacity-65' : ''
                         }`}
@@ -271,7 +271,7 @@ export const TeachingPlanDiagram: React.FC<TeachingPlanDiagramProps> = ({ skill 
             <button
               type="button"
               onClick={() => setBoardOpen(true)}
-              className="flex h-8 w-full items-center justify-center gap-1.5 rounded-md border border-[#E2DDD2] bg-[#FAF8F3] text-[11.5px] font-bold text-[#17161B] hover:border-[#6C22A6] hover:text-[#6C22A6] dark:border-[#242C40] dark:bg-[#0D1322] dark:text-[#E6E9F0]"
+              className="flex h-8 w-full items-center justify-center gap-1.5 rounded-md border border-[#E2DDD2] bg-[#FAF8F3] text-[11.5px] font-bold text-[#17161B] hover:border-[#25788C] hover:text-[#25788C] dark:border-[#242C40] dark:bg-[#0D1322] dark:text-[#E6E9F0]"
             >
               <Maximize2 className="h-3.5 w-3.5" />
               <span>عرض مخطط الحصة الكامل (وضع السبورة)</span>
@@ -291,7 +291,7 @@ export const TeachingPlanDiagram: React.FC<TeachingPlanDiagramProps> = ({ skill 
             <div className="flex items-center gap-2.5 min-w-0">
               <span
                 dir="ltr"
-                className="font-mono-math rounded bg-[#6C22A6] px-2 py-0.5 text-xs font-bold text-white"
+                className="font-mono-math rounded bg-[#25788C] px-2 py-0.5 text-xs font-bold text-white"
               >
                 {skill.id}
               </span>

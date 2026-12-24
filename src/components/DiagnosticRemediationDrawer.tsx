@@ -419,7 +419,7 @@ export function getExamItemsForSkill(skillId: string): Array<{
 
 const ST_COLOR: Record<DiagItemStatus, string> = {
   unmeasured: '#64748B',
-  verified: '#7C3AED',
+  verified: '#2D6A4F',
   uncertain: '#A16207',
   gap_suspected: '#B42318',
 };
@@ -676,7 +676,7 @@ export const DiagnosticRemediationDrawer: React.FC<DiagnosticRemediationDrawerPr
             <button
               type="button"
               onClick={() => setFullOpen(true)}
-              className="inline-flex items-center gap-1 rounded border border-[#E2DDD2] bg-[#FFFFFF] px-2 py-1 text-[11px] font-bold text-[#17161B] hover:border-[#6C22A6] dark:border-[#242C40] dark:bg-[#111624] dark:text-[#F3F4F6]"
+              className="inline-flex items-center gap-1 rounded border border-[#E2DDD2] bg-[#FFFFFF] px-2 py-1 text-[11px] font-bold text-[#17161B] hover:border-[#25788C] dark:border-[#242C40] dark:bg-[#111624] dark:text-[#F3F4F6]"
               title="عرض المخطط الكامل"
             >
               <Maximize2 className="h-3 w-3" />
@@ -704,7 +704,7 @@ export const DiagnosticRemediationDrawer: React.FC<DiagnosticRemediationDrawerPr
                 pushEvidenceToMap(nextId, curWeek, itemStates, skillProbes);
               }}
               aria-label="اختر نموذج الامتحان"
-              className="h-8 min-w-0 flex-1 rounded-md border border-[#E2DDD2] bg-[#FAF8F3] px-2 text-[11.5px] font-semibold text-[#17161B] focus:border-[#6C22A6] focus:outline-none dark:border-[#242C40] dark:bg-[#0D1322] dark:text-[#F3F4F6]"
+              className="h-8 min-w-0 flex-1 rounded-md border border-[#E2DDD2] bg-[#FAF8F3] px-2 text-[11.5px] font-semibold text-[#17161B] focus:border-[#25788C] focus:outline-none dark:border-[#242C40] dark:bg-[#0D1322] dark:text-[#F3F4F6]"
             >
               {Object.values(DIAGNOSTIC_EXAMS).map((ex) => (
                 <option key={ex.id} value={ex.id}>
@@ -715,7 +715,7 @@ export const DiagnosticRemediationDrawer: React.FC<DiagnosticRemediationDrawerPr
             <button
               type="button"
               onClick={() => setMenuOpen((m) => !m)}
-              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-[#E2DDD2] bg-[#FAF8F3] text-[#17161B] hover:border-[#6C22A6] dark:border-[#242C40] dark:bg-[#0D1322] dark:text-[#F3F4F6]"
+              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-[#E2DDD2] bg-[#FAF8F3] text-[#17161B] hover:border-[#25788C] dark:border-[#242C40] dark:bg-[#0D1322] dark:text-[#F3F4F6]"
               title="أمثلة جاهزة ومسح الحالات"
             >
               <MoreHorizontal className="h-4 w-4" />
@@ -758,7 +758,7 @@ export const DiagnosticRemediationDrawer: React.FC<DiagnosticRemediationDrawerPr
                   setCurWeek(w);
                   pushEvidenceToMap(examId, w, itemStates, skillProbes);
                 }}
-                className="flex-1 accent-[#6C22A6]"
+                className="flex-1 accent-[#25788C]"
               />
               <strong className="font-mono-math shrink-0 text-[#17161B] dark:text-[#F3F4F6]">
                 أسبوع {curWeek}
@@ -777,9 +777,9 @@ export const DiagnosticRemediationDrawer: React.FC<DiagnosticRemediationDrawerPr
                   <button
                     type="button"
                     onClick={() => onJumpToSkill(it.skills[0])}
-                    className="text-right text-xs font-bold leading-snug text-[#17161B] hover:text-[#6C22A6] dark:text-[#F3F4F6] dark:hover:text-[#C084FC]"
+                    className="text-right text-xs font-bold leading-snug text-[#17161B] hover:text-[#25788C] dark:text-[#F3F4F6] dark:hover:text-[#62C3D8]"
                   >
-                    <span className="ml-1.5 inline-block rounded bg-[#EFEAE0] px-1.5 py-0.5 font-mono-math text-[10.5px] font-bold text-[#6C22A6] dark:bg-[#1E2436] dark:text-[#C084FC]">
+                    <span className="ml-1.5 inline-block rounded bg-[#EFEAE0] px-1.5 py-0.5 font-mono-math text-[10.5px] font-bold text-[#25788C] dark:bg-[#1E2436] dark:text-[#62C3D8]">
                       {it.code}
                     </span>
                     <MathText text={it.label} />
@@ -792,7 +792,7 @@ export const DiagnosticRemediationDrawer: React.FC<DiagnosticRemediationDrawerPr
                         onClick={() => onJumpToSkill(sid)}
                         title={NODE_BY_ID.get(sid)?.name ?? sid}
                         dir="ltr"
-                        className="font-mono-math rounded border border-[#E2DDD2] bg-[#FAF8F3] px-1.5 py-0.5 text-[10px] font-bold text-[#64606E] hover:border-[#6C22A6] hover:text-[#6C22A6] dark:border-[#242C40] dark:bg-[#0D1322] dark:text-[#94A3B8]"
+                        className="font-mono-math rounded border border-[#E2DDD2] bg-[#FAF8F3] px-1.5 py-0.5 text-[10px] font-bold text-[#64606E] hover:border-[#25788C] hover:text-[#25788C] dark:border-[#242C40] dark:bg-[#0D1322] dark:text-[#94A3B8]"
                       >
                         {sid} ↗
                       </button>
@@ -806,7 +806,7 @@ export const DiagnosticRemediationDrawer: React.FC<DiagnosticRemediationDrawerPr
                     const active = st === key;
                     const activeStyle =
                       key === 'verified'
-                        ? 'border-[#7C3AED] bg-[#7C3AED] text-white'
+                        ? 'border-[#2D6A4F] bg-[#2D6A4F] text-white'
                         : key === 'uncertain'
                           ? 'border-[#A16207] bg-[#A16207] text-white'
                           : 'border-[#B42318] bg-[#B42318] text-white';
@@ -818,7 +818,7 @@ export const DiagnosticRemediationDrawer: React.FC<DiagnosticRemediationDrawerPr
                         className={`rounded border py-1 text-[11px] font-bold transition-colors ${
                           active
                             ? activeStyle
-                            : 'border-[#E2DDD2] bg-[#FAF8F3] text-[#64606E] hover:border-[#6C22A6] hover:text-[#17161B] dark:border-[#242C40] dark:bg-[#0D1322] dark:text-[#94A3B8]'
+                            : 'border-[#E2DDD2] bg-[#FAF8F3] text-[#64606E] hover:border-[#25788C] hover:text-[#17161B] dark:border-[#242C40] dark:bg-[#0D1322] dark:text-[#94A3B8]'
                         }`}
                       >
                         {label}
@@ -861,8 +861,8 @@ export const DiagnosticRemediationDrawer: React.FC<DiagnosticRemediationDrawerPr
                               onClick={() => handleToggleProbe(it.code, sid, 'ok')}
                               className={`rounded px-1.5 py-0.5 text-[10px] font-bold ${
                                 pv === 'ok'
-                                  ? 'bg-[#7C3AED] text-white'
-                                  : 'bg-[#FAF8F3] text-[#64606E] hover:text-[#7C3AED] dark:bg-[#0D1322]'
+                                  ? 'bg-[#2D6A4F] text-white'
+                                  : 'bg-[#FAF8F3] text-[#64606E] hover:text-[#2D6A4F] dark:bg-[#0D1322]'
                               }`}
                             >
                               سليمة
@@ -884,7 +884,7 @@ export const DiagnosticRemediationDrawer: React.FC<DiagnosticRemediationDrawerPr
             <div className="flex items-center justify-between text-[11.5px]">
               <div className="flex items-center gap-2 font-bold">
                 {counts.verified > 0 && (
-                  <span className="text-[#7C3AED] dark:text-[#C9A0F0]">
+                  <span className="text-[#2D6A4F] dark:text-[#6EE7B7]">
                     {counts.verified} متقَنة
                   </span>
                 )}
@@ -915,7 +915,7 @@ export const DiagnosticRemediationDrawer: React.FC<DiagnosticRemediationDrawerPr
                 className={`mt-2 flex h-8 w-full items-center justify-center gap-1.5 rounded-md text-xs font-bold transition-colors ${
                   remediationActive
                     ? 'bg-[#B42318] text-white'
-                    : 'bg-[#6C22A6] text-white hover:bg-[#531882] dark:bg-[#B779FF] dark:text-[#0A0E1A]'
+                    : 'bg-[#25788C] text-white hover:bg-[#531882] dark:bg-[#62C3D8] dark:text-[#0A0E1A]'
                 }`}
               >
                 {remediationActive ? (
@@ -953,7 +953,7 @@ export const DiagnosticRemediationDrawer: React.FC<DiagnosticRemediationDrawerPr
               <button
                 type="button"
                 onClick={handleExportSvg}
-                className="inline-flex items-center gap-1.5 rounded-md border border-[#E2DDD2] bg-[#FAF8F3] px-3 py-1.5 text-xs font-bold text-[#17161B] hover:border-[#6C22A6] dark:border-[#242C40] dark:bg-[#0D1322] dark:text-[#F3F4F6]"
+                className="inline-flex items-center gap-1.5 rounded-md border border-[#E2DDD2] bg-[#FAF8F3] px-3 py-1.5 text-xs font-bold text-[#17161B] hover:border-[#25788C] dark:border-[#242C40] dark:bg-[#0D1322] dark:text-[#F3F4F6]"
               >
                 <Download className="h-3.5 w-3.5" />
                 <span>تصدير SVG</span>

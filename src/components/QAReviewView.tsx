@@ -116,10 +116,10 @@ const REJECT_REASON_PRESETS = [
 
 function stateDotColor(state: string): string {
   const s = state.toLowerCase();
-  if (s === 'published' || s === 'approved') return '#7C3AED';
+  if (s === 'published' || s === 'approved') return '#2D6A4F';
   if (s === 'rejected' || s === 'retired') return '#B42318';
   if (s === 'draft') return '#A16207';
-  return '#6C22A6';
+  return '#25788C';
 }
 
 export const QAReviewView: React.FC<QAReviewViewProps> = ({
@@ -475,7 +475,7 @@ export const QAReviewView: React.FC<QAReviewViewProps> = ({
                   onClick={() => setSourceMode('server')}
                   className={`px-3 py-1.5 font-semibold transition-colors ${
                     sourceMode === 'server'
-                      ? 'bg-[#6C22A6] text-white'
+                      ? 'bg-[#25788C] text-white'
                       : 'text-[#64606E] hover:text-[#17161B] dark:text-[#94A3B8]'
                   }`}
                 >
@@ -486,7 +486,7 @@ export const QAReviewView: React.FC<QAReviewViewProps> = ({
                   onClick={() => setSourceMode('local')}
                   className={`px-3 py-1.5 font-semibold transition-colors ${
                     sourceMode === 'local'
-                      ? 'bg-[#6C22A6] text-white'
+                      ? 'bg-[#25788C] text-white'
                       : 'text-[#64606E] hover:text-[#17161B] dark:text-[#94A3B8]'
                   }`}
                 >
@@ -498,7 +498,7 @@ export const QAReviewView: React.FC<QAReviewViewProps> = ({
                 type="button"
                 disabled={exportingXlsx}
                 onClick={() => void handleExportRelationalXlsx()}
-                className="inline-flex h-8 items-center gap-1.5 rounded-md border border-[#6C22A6] bg-[#6C22A6]/8 px-3 text-xs font-semibold text-[#6C22A6] hover:bg-[#6C22A6]/15 disabled:opacity-50 dark:border-[#C084FC] dark:text-[#C084FC]"
+                className="inline-flex h-8 items-center gap-1.5 rounded-md border border-[#25788C] bg-[#25788C]/8 px-3 text-xs font-semibold text-[#25788C] hover:bg-[#25788C]/15 disabled:opacity-50 dark:border-[#62C3D8] dark:text-[#62C3D8]"
               >
                 {exportingXlsx ? (
                   <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -538,7 +538,7 @@ export const QAReviewView: React.FC<QAReviewViewProps> = ({
                 </span>
                 <span>
                   منشور / معتمد:{' '}
-                  <strong className="font-mono-math text-sm text-[#7C3AED] dark:text-[#C9A0F0]">
+                  <strong className="font-mono-math text-sm text-[#2D6A4F] dark:text-[#6EE7B7]">
                     {serverData.counts.published + serverData.counts.approved}
                   </strong>
                 </span>
@@ -559,7 +559,7 @@ export const QAReviewView: React.FC<QAReviewViewProps> = ({
                   <strong
                     className={`font-mono-math text-sm ${
                       serverData.preflightSummary.blockerCount === 0
-                        ? 'text-[#6C22A6] dark:text-[#C084FC]'
+                        ? 'text-[#25788C] dark:text-[#62C3D8]'
                         : 'text-[#B42318]'
                     }`}
                   >
@@ -574,7 +574,7 @@ export const QAReviewView: React.FC<QAReviewViewProps> = ({
                 type="button"
                 onClick={() => void fetchServerQA()}
                 disabled={serverLoading}
-                className="inline-flex h-7 items-center gap-1 rounded-md border border-[#E2DDD2] px-2.5 text-[11px] font-medium text-[#64606E] hover:border-[#6C22A6] hover:text-[#6C22A6] dark:border-[#242C40] dark:text-[#94A3B8]"
+                className="inline-flex h-7 items-center gap-1 rounded-md border border-[#E2DDD2] px-2.5 text-[11px] font-medium text-[#64606E] hover:border-[#25788C] hover:text-[#25788C] dark:border-[#242C40] dark:text-[#94A3B8]"
               >
                 <RefreshCw className={`h-3 w-3 ${serverLoading ? 'animate-spin' : ''}`} />
                 <span>تحديث</span>
@@ -595,7 +595,7 @@ export const QAReviewView: React.FC<QAReviewViewProps> = ({
                 <select
                   value={serverRecordType}
                   onChange={(e) => setServerRecordType(e.target.value as 'step' | 'skill')}
-                  className="h-9 rounded-md border border-[#E2DDD2] bg-[#FFFFFF] px-2.5 text-xs font-semibold text-[#17161B] focus:border-[#6C22A6] focus:outline-none dark:border-[#242C40] dark:bg-[#111624] dark:text-[#F3F4F6]"
+                  className="h-9 rounded-md border border-[#E2DDD2] bg-[#FFFFFF] px-2.5 text-xs font-semibold text-[#17161B] focus:border-[#25788C] focus:outline-none dark:border-[#242C40] dark:bg-[#111624] dark:text-[#F3F4F6]"
                 >
                   <option value="step">خطوات الامتحانات (Steps · 738)</option>
                   <option value="skill">مهارات الجدول المرجعي (Skills · 314)</option>
@@ -604,7 +604,7 @@ export const QAReviewView: React.FC<QAReviewViewProps> = ({
                 <select
                   value={serverTrack}
                   onChange={(e) => setServerTrack(e.target.value)}
-                  className="h-9 rounded-md border border-[#E2DDD2] bg-[#FFFFFF] px-2.5 text-xs font-medium text-[#17161B] focus:border-[#6C22A6] focus:outline-none dark:border-[#242C40] dark:bg-[#111624] dark:text-[#F3F4F6]"
+                  className="h-9 rounded-md border border-[#E2DDD2] bg-[#FFFFFF] px-2.5 text-xs font-medium text-[#17161B] focus:border-[#25788C] focus:outline-none dark:border-[#242C40] dark:bg-[#111624] dark:text-[#F3F4F6]"
                 >
                   <option value="ALL">كل المسارات</option>
                   {(serverData?.tracks ?? []).map((t) => (
@@ -617,7 +617,7 @@ export const QAReviewView: React.FC<QAReviewViewProps> = ({
                 <select
                   value={serverGateFilter}
                   onChange={(e) => setServerGateFilter(e.target.value)}
-                  className="h-9 rounded-md border border-[#E2DDD2] bg-[#FFFFFF] px-2.5 text-xs font-medium text-[#17161B] focus:border-[#6C22A6] focus:outline-none dark:border-[#242C40] dark:bg-[#111624] dark:text-[#F3F4F6]"
+                  className="h-9 rounded-md border border-[#E2DDD2] bg-[#FFFFFF] px-2.5 text-xs font-medium text-[#17161B] focus:border-[#25788C] focus:outline-none dark:border-[#242C40] dark:bg-[#111624] dark:text-[#F3F4F6]"
                 >
                   <option value="all">كل الحالات</option>
                   <option value="published">منشور (published)</option>
@@ -634,7 +634,7 @@ export const QAReviewView: React.FC<QAReviewViewProps> = ({
                     value={serverQuery}
                     onChange={(e) => setServerQuery(e.target.value)}
                     placeholder="بحث بالمعرّف أو النص..."
-                    className="h-9 w-full rounded-md border border-[#E2DDD2] bg-[#FFFFFF] pr-8 pl-2.5 text-xs text-[#17161B] focus:border-[#6C22A6] focus:outline-none dark:border-[#242C40] dark:bg-[#111624] dark:text-[#F3F4F6]"
+                    className="h-9 w-full rounded-md border border-[#E2DDD2] bg-[#FFFFFF] pr-8 pl-2.5 text-xs text-[#17161B] focus:border-[#25788C] focus:outline-none dark:border-[#242C40] dark:bg-[#111624] dark:text-[#F3F4F6]"
                   />
                 </div>
               </div>
@@ -659,7 +659,7 @@ export const QAReviewView: React.FC<QAReviewViewProps> = ({
                         onClick={() => setSelectedServerKey(key)}
                         className={`flex w-full items-start justify-between gap-3 px-3.5 py-3 text-right transition-colors ${
                           isActive
-                            ? 'bg-[#6C22A6]/8 dark:bg-[#B779FF]/12'
+                            ? 'bg-[#25788C]/8 dark:bg-[#62C3D8]/12'
                             : 'hover:bg-[#FAF8F3] dark:hover:bg-[#182035]'
                         }`}
                       >
@@ -669,7 +669,7 @@ export const QAReviewView: React.FC<QAReviewViewProps> = ({
                               className="inline-block h-2 w-2 rounded-full"
                               style={{ backgroundColor: stateDotColor(item.qaGate) }}
                             />
-                            <span className="font-mono-math font-bold text-[#6C22A6] dark:text-[#C084FC]">
+                            <span className="font-mono-math font-bold text-[#25788C] dark:text-[#62C3D8]">
                               {item.recordId}
                             </span>
                             <span className="text-[#64606E]">·</span>
@@ -711,7 +711,7 @@ export const QAReviewView: React.FC<QAReviewViewProps> = ({
                   <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#EFEAE0] pb-3 dark:border-[#1E2436]">
                     <div>
                       <div className="flex flex-wrap items-center gap-2 text-xs">
-                        <span className="font-mono-math font-bold text-[#6C22A6] dark:text-[#C084FC]">
+                        <span className="font-mono-math font-bold text-[#25788C] dark:text-[#62C3D8]">
                           {activeServerItem.recordId}
                         </span>
                         {activeServerItem.exerciseId && (
@@ -750,7 +750,7 @@ export const QAReviewView: React.FC<QAReviewViewProps> = ({
                   <div
                     className={`rounded-md border px-3 py-2 text-xs ${
                       activeServerItem.preflight.ok
-                        ? 'border-[#6C22A6]/25 bg-[#6C22A6]/5 text-[#3D1963] dark:text-[#E5D4F7]'
+                        ? 'border-[#25788C]/25 bg-[#25788C]/5 text-[#3D1963] dark:text-[#E5D4F7]'
                         : 'border-[#B42318]/40 bg-[#FEF3F2] text-[#B42318]'
                     }`}
                   >
@@ -808,7 +808,7 @@ export const QAReviewView: React.FC<QAReviewViewProps> = ({
                       {checklistRows.map((row) => (
                         <label
                           key={row.key}
-                          className="flex cursor-pointer items-start gap-2.5 rounded-md border border-[#E2DDD2] p-2.5 text-xs hover:border-[#6C22A6] dark:border-[#242C40]"
+                          className="flex cursor-pointer items-start gap-2.5 rounded-md border border-[#E2DDD2] p-2.5 text-xs hover:border-[#25788C] dark:border-[#242C40]"
                         >
                           <input
                             type="checkbox"
@@ -819,7 +819,7 @@ export const QAReviewView: React.FC<QAReviewViewProps> = ({
                                 [row.key]: e.target.checked,
                               }))
                             }
-                            className="mt-0.5 h-4 w-4 accent-[#6C22A6]"
+                            className="mt-0.5 h-4 w-4 accent-[#25788C]"
                           />
                           <div>
                             <div className="font-semibold text-[#17161B] dark:text-[#F3F4F6]">
@@ -844,7 +844,7 @@ export const QAReviewView: React.FC<QAReviewViewProps> = ({
                         type="text"
                         value={reviewer}
                         onChange={(e) => setReviewer(e.target.value)}
-                        className="h-9 w-full rounded-md border border-[#E2DDD2] bg-[#FAF8F3] px-3 text-xs text-[#17161B] focus:border-[#6C22A6] focus:outline-none dark:border-[#242C40] dark:bg-[#0A0E1A] dark:text-[#F3F4F6]"
+                        className="h-9 w-full rounded-md border border-[#E2DDD2] bg-[#FAF8F3] px-3 text-xs text-[#17161B] focus:border-[#25788C] focus:outline-none dark:border-[#242C40] dark:bg-[#0A0E1A] dark:text-[#F3F4F6]"
                       />
                     </div>
                     <div>
@@ -856,7 +856,7 @@ export const QAReviewView: React.FC<QAReviewViewProps> = ({
                         value={notes}
                         onChange={(e) => setNotes(e.target.value)}
                         placeholder="توضيح التعديل أو سبب الرفض..."
-                        className="h-9 w-full rounded-md border border-[#E2DDD2] bg-[#FAF8F3] px-3 text-xs text-[#17161B] focus:border-[#6C22A6] focus:outline-none dark:border-[#242C40] dark:bg-[#0A0E1A] dark:text-[#F3F4F6]"
+                        className="h-9 w-full rounded-md border border-[#E2DDD2] bg-[#FAF8F3] px-3 text-xs text-[#17161B] focus:border-[#25788C] focus:outline-none dark:border-[#242C40] dark:bg-[#0A0E1A] dark:text-[#F3F4F6]"
                       />
                     </div>
                   </div>
@@ -889,7 +889,7 @@ export const QAReviewView: React.FC<QAReviewViewProps> = ({
                     <p
                       className={`text-xs font-semibold ${
                         feedback.type === 'ok'
-                          ? 'text-[#6C22A6] dark:text-[#C9A0F0]'
+                          ? 'text-[#25788C] dark:text-[#6EE7B7]'
                           : 'text-[#B42318] dark:text-[#F87171]'
                       }`}
                     >
@@ -903,7 +903,7 @@ export const QAReviewView: React.FC<QAReviewViewProps> = ({
                       type="button"
                       disabled={savingServer || !activeServerItem.preflight.ok}
                       onClick={() => void submitServerQADecision('published')}
-                      className="inline-flex h-9 items-center gap-1.5 rounded-md bg-[#7C3AED] px-4 text-xs font-semibold text-white hover:bg-[#6C22A6] disabled:opacity-50"
+                      className="inline-flex h-9 items-center gap-1.5 rounded-md bg-[#2D6A4F] px-4 text-xs font-semibold text-white hover:bg-[#25788C] disabled:opacity-50"
                     >
                       {savingServer ? (
                         <Loader2 className="h-4 w-4 animate-spin" />
@@ -946,7 +946,7 @@ export const QAReviewView: React.FC<QAReviewViewProps> = ({
             </span>
             <span>
               منشور للتلاميذ:{' '}
-              <strong className="font-mono-math text-sm text-[#7C3AED] dark:text-[#C9A0F0]">
+              <strong className="font-mono-math text-sm text-[#2D6A4F] dark:text-[#6EE7B7]">
                 {localCounts.published}
               </strong>
             </span>
@@ -970,7 +970,7 @@ export const QAReviewView: React.FC<QAReviewViewProps> = ({
                 <select
                   value={gradeFilter}
                   onChange={(e) => setGradeFilter(e.target.value)}
-                  className="h-9 rounded-md border border-[#E2DDD2] bg-[#FFFFFF] px-2.5 text-xs font-medium text-[#17161B] focus:border-[#6C22A6] focus:outline-none dark:border-[#242C40] dark:bg-[#111624] dark:text-[#F3F4F6]"
+                  className="h-9 rounded-md border border-[#E2DDD2] bg-[#FFFFFF] px-2.5 text-xs font-medium text-[#17161B] focus:border-[#25788C] focus:outline-none dark:border-[#242C40] dark:bg-[#111624] dark:text-[#F3F4F6]"
                 >
                   <option value="ALL">كل المستويات</option>
                   {GRADE_ORDER.map((g) => (
@@ -982,7 +982,7 @@ export const QAReviewView: React.FC<QAReviewViewProps> = ({
                 <select
                   value={stateFilter}
                   onChange={(e) => setStateFilter(e.target.value)}
-                  className="h-9 rounded-md border border-[#E2DDD2] bg-[#FFFFFF] px-2.5 text-xs font-medium text-[#17161B] focus:border-[#6C22A6] focus:outline-none dark:border-[#242C40] dark:bg-[#111624] dark:text-[#F3F4F6]"
+                  className="h-9 rounded-md border border-[#E2DDD2] bg-[#FFFFFF] px-2.5 text-xs font-medium text-[#17161B] focus:border-[#25788C] focus:outline-none dark:border-[#242C40] dark:bg-[#111624] dark:text-[#F3F4F6]"
                 >
                   <option value="ALL">كل الحالات</option>
                   <option value="pending">بانتظار الاعتماد</option>
@@ -996,7 +996,7 @@ export const QAReviewView: React.FC<QAReviewViewProps> = ({
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
                     placeholder="بحث..."
-                    className="h-9 w-full rounded-md border border-[#E2DDD2] bg-[#FFFFFF] pr-8 pl-2.5 text-xs text-[#17161B] focus:border-[#6C22A6] focus:outline-none dark:border-[#242C40] dark:bg-[#111624] dark:text-[#F3F4F6]"
+                    className="h-9 w-full rounded-md border border-[#E2DDD2] bg-[#FFFFFF] pr-8 pl-2.5 text-xs text-[#17161B] focus:border-[#25788C] focus:outline-none dark:border-[#242C40] dark:bg-[#111624] dark:text-[#F3F4F6]"
                   />
                 </div>
               </div>
@@ -1011,7 +1011,7 @@ export const QAReviewView: React.FC<QAReviewViewProps> = ({
                       onClick={() => setSelectedId(item.id)}
                       className={`flex w-full items-start justify-between gap-3 px-3.5 py-3 text-right transition-colors ${
                         isActive
-                          ? 'bg-[#6C22A6]/8 dark:bg-[#B779FF]/12'
+                          ? 'bg-[#25788C]/8 dark:bg-[#62C3D8]/12'
                           : 'hover:bg-[#FAF8F3] dark:hover:bg-[#182035]'
                       }`}
                     >
@@ -1021,7 +1021,7 @@ export const QAReviewView: React.FC<QAReviewViewProps> = ({
                             className="inline-block h-2 w-2 rounded-full"
                             style={{ backgroundColor: stateDotColor(item.gate) }}
                           />
-                          <span className="font-mono-math font-bold text-[#6C22A6] dark:text-[#C084FC]">
+                          <span className="font-mono-math font-bold text-[#25788C] dark:text-[#62C3D8]">
                             {item.id}
                           </span>
                           <span className="text-[#64606E]">{item.grade}</span>
@@ -1044,7 +1044,7 @@ export const QAReviewView: React.FC<QAReviewViewProps> = ({
                 <div className="space-y-4 rounded-lg border border-[#E2DDD2] bg-[#FFFFFF] p-5 dark:border-[#242C40] dark:bg-[#111624]">
                   <div>
                     <div className="flex flex-wrap items-center gap-2 text-xs">
-                      <span className="font-mono-math font-bold text-[#6C22A6] dark:text-[#C084FC]">
+                      <span className="font-mono-math font-bold text-[#25788C] dark:text-[#62C3D8]">
                         {activeLocalItem.id}
                       </span>
                       <span className="text-[#64606E]">·</span>
@@ -1074,7 +1074,7 @@ export const QAReviewView: React.FC<QAReviewViewProps> = ({
                     {checklistRows.map((row) => (
                       <label
                         key={row.key}
-                        className="flex cursor-pointer items-start gap-2.5 rounded-md border border-[#E2DDD2] p-2.5 text-xs hover:border-[#6C22A6] dark:border-[#242C40]"
+                        className="flex cursor-pointer items-start gap-2.5 rounded-md border border-[#E2DDD2] p-2.5 text-xs hover:border-[#25788C] dark:border-[#242C40]"
                       >
                         <input
                           type="checkbox"
@@ -1085,7 +1085,7 @@ export const QAReviewView: React.FC<QAReviewViewProps> = ({
                               [row.key]: e.target.checked,
                             }))
                           }
-                          className="mt-0.5 h-4 w-4 accent-[#6C22A6]"
+                          className="mt-0.5 h-4 w-4 accent-[#25788C]"
                         />
                         <div>
                           <div className="font-semibold text-[#17161B] dark:text-[#F3F4F6]">
@@ -1108,7 +1108,7 @@ export const QAReviewView: React.FC<QAReviewViewProps> = ({
                         type="text"
                         value={reviewer}
                         onChange={(e) => setReviewer(e.target.value)}
-                        className="h-9 w-full rounded-md border border-[#E2DDD2] bg-[#FAF8F3] px-3 text-xs text-[#17161B] focus:border-[#6C22A6] focus:outline-none dark:border-[#242C40] dark:bg-[#0A0E1A] dark:text-[#F3F4F6]"
+                        className="h-9 w-full rounded-md border border-[#E2DDD2] bg-[#FAF8F3] px-3 text-xs text-[#17161B] focus:border-[#25788C] focus:outline-none dark:border-[#242C40] dark:bg-[#0A0E1A] dark:text-[#F3F4F6]"
                       />
                     </div>
                     <div>
@@ -1120,7 +1120,7 @@ export const QAReviewView: React.FC<QAReviewViewProps> = ({
                         value={notes}
                         onChange={(e) => setNotes(e.target.value)}
                         placeholder="توضيح التعديل أو سبب الرفض..."
-                        className="h-9 w-full rounded-md border border-[#E2DDD2] bg-[#FAF8F3] px-3 text-xs text-[#17161B] focus:border-[#6C22A6] focus:outline-none dark:border-[#242C40] dark:bg-[#0A0E1A] dark:text-[#F3F4F6]"
+                        className="h-9 w-full rounded-md border border-[#E2DDD2] bg-[#FAF8F3] px-3 text-xs text-[#17161B] focus:border-[#25788C] focus:outline-none dark:border-[#242C40] dark:bg-[#0A0E1A] dark:text-[#F3F4F6]"
                       />
                     </div>
                   </div>
@@ -1145,7 +1145,7 @@ export const QAReviewView: React.FC<QAReviewViewProps> = ({
                     <p
                       className={`text-xs font-semibold ${
                         feedback.type === 'ok'
-                          ? 'text-[#7C3AED] dark:text-[#C9A0F0]'
+                          ? 'text-[#2D6A4F] dark:text-[#6EE7B7]'
                           : 'text-[#B42318] dark:text-[#F87171]'
                       }`}
                     >
@@ -1158,7 +1158,7 @@ export const QAReviewView: React.FC<QAReviewViewProps> = ({
                       type="button"
                       disabled={!allChecked}
                       onClick={() => handleLocalTransition('published')}
-                      className="inline-flex h-9 items-center gap-1.5 rounded-md bg-[#7C3AED] px-4 text-xs font-semibold text-white hover:bg-[#6C22A6] disabled:opacity-50"
+                      className="inline-flex h-9 items-center gap-1.5 rounded-md bg-[#2D6A4F] px-4 text-xs font-semibold text-white hover:bg-[#25788C] disabled:opacity-50"
                     >
                       <ShieldCheck className="h-4 w-4" />
                       <span>اعتماد ونشر للتلاميذ</span>
@@ -1166,7 +1166,7 @@ export const QAReviewView: React.FC<QAReviewViewProps> = ({
                     <button
                       type="button"
                       onClick={() => handleLocalTransition('teacher-reviewed')}
-                      className="inline-flex h-9 items-center gap-1.5 rounded-md border border-[#6C22A6] px-3.5 text-xs font-semibold text-[#6C22A6] hover:bg-[#6C22A6]/8 dark:border-[#B779FF] dark:text-[#C084FC]"
+                      className="inline-flex h-9 items-center gap-1.5 rounded-md border border-[#25788C] px-3.5 text-xs font-semibold text-[#25788C] hover:bg-[#25788C]/8 dark:border-[#62C3D8] dark:text-[#62C3D8]"
                     >
                       <Check className="h-3.5 w-3.5" />
                       <span>مُراجَع من الأستاذ</span>
@@ -1195,7 +1195,7 @@ export const QAReviewView: React.FC<QAReviewViewProps> = ({
                         {auditLog.slice(0, 20).map((entry, idx) => (
                           <div key={idx} className="flex flex-wrap items-center justify-between gap-2 py-2 text-[11px]">
                             <div>
-                              <span className="font-mono-math font-bold text-[#6C22A6] dark:text-[#C084FC]">
+                              <span className="font-mono-math font-bold text-[#25788C] dark:text-[#62C3D8]">
                                 {entry.item_id}
                               </span>
                               <span className="mx-1.5 text-[#64606E]">

@@ -206,9 +206,9 @@ const COLORS = {
   rule: '#E2DDD2',
   paper: '#FAF8F3',
   plate: '#FFFFFF',
-  violet: '#6C22A6',
+  violet: '#25788C',
   crimson: '#B42318',
-  green: '#7C3AED',
+  green: '#2D6A4F',
   amber: '#A16207',
 };
 
@@ -1164,7 +1164,7 @@ export const CascadeAnalyticsCanvas: React.FC<{
                   key={row.step.id}
                   onClick={() => onSelect(row.step.id)}
                   className={`cursor-pointer transition-colors hover:bg-[#FAF8F3] dark:hover:bg-[#171D2E] ${
-                    selectedId === row.step.id ? 'bg-[#6C22A6]/8 dark:bg-[#B779FF]/12' : ''
+                    selectedId === row.step.id ? 'bg-[#25788C]/8 dark:bg-[#62C3D8]/12' : ''
                   }`}
                 >
                   <td className="font-mono-math py-1.5 font-bold text-[#17161B] dark:text-[#F3F4F6]">
@@ -1414,7 +1414,7 @@ export const PointsLedgerCanvas: React.FC<{
 
       {/* Numeric breakdown strip */}
       <div className="mt-2 flex flex-wrap items-center justify-center gap-4 border-t border-[#E2DDD2] pt-3 text-xs dark:border-[#242C40]">
-        <span className="text-[#7C3AED] dark:text-[#C9A0F0]">
+        <span className="text-[#2D6A4F] dark:text-[#6EE7B7]">
           مؤمَّنة: <strong className="font-mono-math">{+summary.secured.toFixed(2)} ن</strong>
         </span>
         <span className="text-[#A16207] dark:text-[#FBBF24]">

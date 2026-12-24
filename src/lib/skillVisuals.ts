@@ -53,11 +53,11 @@ function vOrbit(cx: number, cy: number, r: number, color: string): string {
 
 function gradeColor(grade: string): string {
   const found = GRADES_META.find((g) => g[0] === grade);
-  return found ? found[2] : '#6C22A6';
+  return found ? found[2] : '#25788C';
 }
 
 function nodeAccent(node: SkillNode): string {
-  return DOMAIN_META[node.d]?.colorLight ?? '#6C22A6';
+  return DOMAIN_META[node.d]?.colorLight ?? '#25788C';
 }
 
 /**
@@ -198,13 +198,13 @@ export function buildMeaningSvg(node: SkillNode): string {
       return `<svg viewBox="0 0 460 150">${vOrbit(230, 74, 62, c)}<circle class="vdraw" cx="230" cy="74" r="52" fill="${c}" fill-opacity="0.08" stroke="${c}" stroke-width="2.6"/><line class="vdraw2" x1="230" y1="74" x2="282" y2="74" stroke="${ok}" stroke-width="2.2"/><circle class="vpop" cx="230" cy="74" r="5" fill="${ink}"/><text x="256" y="66" text-anchor="middle" font-size="12" font-weight="700" fill="${ok}" font-family="IBM Plex Mono,monospace">r</text></svg>`;
     }
     if (/توازي|تعامد/.test(txt)) {
-      return `<svg viewBox="0 0 460 150"><line class="vdraw" x1="65" y1="108" x2="395" y2="108" stroke="${ink}" stroke-width="2.2"/><line class="vdraw2" x1="165" y1="22" x2="165" y2="118" stroke="${c}" stroke-width="2.4"/><line class="vdraw2" x1="295" y1="22" x2="295" y2="118" stroke="${ok}" stroke-width="2.4"/><path d="M165,94 H179 V108 M295,94 H309 V108" fill="none" stroke="#E5484D" stroke-width="1.8"/><text class="vfade" x="230" y="56" text-anchor="middle" font-size="15" font-weight="700" fill="${c}" font-family="IBM Plex Mono,monospace">(d₁) ∥ (d₂)</text></svg>`;
+      return `<svg viewBox="0 0 460 150"><line class="vdraw" x1="65" y1="108" x2="395" y2="108" stroke="${ink}" stroke-width="2.2"/><line class="vdraw2" x1="165" y1="22" x2="165" y2="118" stroke="${c}" stroke-width="2.4"/><line class="vdraw2" x1="295" y1="22" x2="295" y2="118" stroke="${ok}" stroke-width="2.4"/><path d="M165,94 H179 V108 M295,94 H309 V108" fill="none" stroke="#C83E2B" stroke-width="1.8"/><text class="vfade" x="230" y="56" text-anchor="middle" font-size="15" font-weight="700" fill="${c}" font-family="IBM Plex Mono,monospace">(d₁) ∥ (d₂)</text></svg>`;
     }
     if (/تناظر/.test(txt)) {
-      return `<svg viewBox="0 0 460 150"><line class="vdraw" x1="230" y1="16" x2="230" y2="128" stroke="#E5484D" stroke-width="2" stroke-dasharray="5 4"/><polygon class="vpop" points="210,34 134,72 210,110" fill="${c}" fill-opacity="0.2" stroke="${c}" stroke-width="2.2"/><polygon class="vpop" style="animation-delay:280ms" points="250,34 326,72 250,110" fill="${ok}" fill-opacity="0.2" stroke="${ok}" stroke-width="2.2" stroke-dasharray="5 3"/></svg>`;
+      return `<svg viewBox="0 0 460 150"><line class="vdraw" x1="230" y1="16" x2="230" y2="128" stroke="#C83E2B" stroke-width="2" stroke-dasharray="5 4"/><polygon class="vpop" points="210,34 134,72 210,110" fill="${c}" fill-opacity="0.2" stroke="${c}" stroke-width="2.2"/><polygon class="vpop" style="animation-delay:280ms" points="250,34 326,72 250,110" fill="${ok}" fill-opacity="0.2" stroke="${ok}" stroke-width="2.2" stroke-dasharray="5 3"/></svg>`;
     }
     if (/زاوية|زوايا|منقلة/.test(txt)) {
-      return `<svg viewBox="0 0 460 150"><path class="vdraw" d="M125,98 H70 L114,50" fill="none" stroke="${c}" stroke-width="2.4"/><path class="vdraw" d="M255,98 H200 V42" fill="none" stroke="${ok}" stroke-width="2.4"/><path d="M200,84 H214 V98" fill="none" stroke="${ok}" stroke-width="1.6"/><path class="vdraw2" d="M395,98 H335 L302,54" fill="none" stroke="#E5484D" stroke-width="2.4"/><text x="96" y="122" text-anchor="middle" font-size="10.5" fill="${mut}">حادة (&lt;90°)</text><text x="225" y="122" text-anchor="middle" font-size="10.5" font-weight="700" fill="${ok}">قائمة (90°)</text><text x="348" y="122" text-anchor="middle" font-size="10.5" fill="#E5484D">منفرجة (&gt;90°)</text></svg>`;
+      return `<svg viewBox="0 0 460 150"><path class="vdraw" d="M125,98 H70 L114,50" fill="none" stroke="${c}" stroke-width="2.4"/><path class="vdraw" d="M255,98 H200 V42" fill="none" stroke="${ok}" stroke-width="2.4"/><path d="M200,84 H214 V98" fill="none" stroke="${ok}" stroke-width="1.6"/><path class="vdraw2" d="M395,98 H335 L302,54" fill="none" stroke="#C83E2B" stroke-width="2.4"/><text x="96" y="122" text-anchor="middle" font-size="10.5" fill="${mut}">حادة (&lt;90°)</text><text x="225" y="122" text-anchor="middle" font-size="10.5" font-weight="700" fill="${ok}">قائمة (90°)</text><text x="348" y="122" text-anchor="middle" font-size="10.5" fill="#C83E2B">منفرجة (&gt;90°)</text></svg>`;
     }
     if (/مرصوفة|مسلك|إحداثيات|معلم|أشعة/.test(txt)) {
       let gr = '';
@@ -299,11 +299,11 @@ export function buildMisconceptionSvg(node: SkillNode): string {
       .join('');
     const rootTag = prGrades.length ? `جذور قبلية محتملة: ${prGrades.slice(0, 4).join(' · ')}` : '';
     return `<svg viewBox="0 0 460 150">
-      <text class="vfade" x="230" y="18" text-anchor="middle" font-size="11.5" font-weight="700" fill="#E5484D">${esc(errLines[0])}</text>
-      ${errLines[1] ? `<text class="vfade" x="230" y="33" text-anchor="middle" font-size="11" fill="#E5484D" opacity="0.9">${esc(errLines[1])}</text>` : ''}
+      <text class="vfade" x="230" y="18" text-anchor="middle" font-size="11.5" font-weight="700" fill="#C83E2B">${esc(errLines[0])}</text>
+      ${errLines[1] ? `<text class="vfade" x="230" y="33" text-anchor="middle" font-size="11" fill="#C83E2B" opacity="0.9">${esc(errLines[1])}</text>` : ''}
       <path class="vdraw" d="M${xA},84 Q230,36 ${xB},84" fill="none" stroke="${c}" stroke-width="2.4" stroke-linecap="round"/>
-      <path class="vdraw2" d="M${xA},84 Q230,126 ${xB},84" fill="none" stroke="#E5484D" stroke-width="1.3" stroke-dasharray="3 5" opacity="0.45"/>
-      <g class="vpop"><circle class="vpulse" cx="${xA}" cy="84" r="21" fill="none" stroke="#E5484D" stroke-width="1.6"/>${vSphere(xA, 84, 13.5, '#E5484D')}<text x="${xA}" y="88.5" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">✕</text><text x="${xA}" y="118" text-anchor="middle" font-size="10" font-weight="700" fill="#E5484D">الفخ</text></g>
+      <path class="vdraw2" d="M${xA},84 Q230,126 ${xB},84" fill="none" stroke="#C83E2B" stroke-width="1.3" stroke-dasharray="3 5" opacity="0.45"/>
+      <g class="vpop"><circle class="vpulse" cx="${xA}" cy="84" r="21" fill="none" stroke="#C83E2B" stroke-width="1.6"/>${vSphere(xA, 84, 13.5, '#C83E2B')}<text x="${xA}" y="88.5" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">✕</text><text x="${xA}" y="118" text-anchor="middle" font-size="10" font-weight="700" fill="#C83E2B">الفخ</text></g>
       ${steps}
       <g class="vpop" style="animation-delay:${220 + hs.length * 180}ms"><circle class="vpulse" cx="${xB}" cy="84" r="21" fill="none" stroke="${ok}" stroke-width="1.6"/>${vSphere(xB, 84, 13.5, ok)}<text x="${xB}" y="88.5" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">✓</text><text x="${xB}" y="118" text-anchor="middle" font-size="10" font-weight="700" fill="${ok}">التصحيح</text></g>
       ${rootTag ? `<text class="vfade" x="230" y="143" text-anchor="middle" font-size="10" fill="var(--mut)">${esc(rootTag)}</text>` : ''}
@@ -346,7 +346,7 @@ export function buildMisconceptionSvg(node: SkillNode): string {
       })
       .join('');
 
-    return `<svg viewBox="0 0 460 150">${vOrbit(cx, 72, 34, c)}${roots}${rows}<circle class="vpulse" cx="${cx}" cy="72" r="22" fill="none" stroke="#E5484D" stroke-width="1.6"/>${vSphere(cx, 72, 14, c)}<text x="${cx}" y="76" text-anchor="middle" font-size="8.5" font-weight="700" fill="#FFFFFF" font-family="IBM Plex Mono,monospace">${node.g}</text><text class="vfade" x="230" y="143" text-anchor="middle" font-size="10.5" fill="var(--mut)">${esc(`تشخيص ارتدادي عبر ${prGrades.length} مستويات: ${prGrades.slice(0, 5).join(' ← ')}`)}</text></svg>`;
+    return `<svg viewBox="0 0 460 150">${vOrbit(cx, 72, 34, c)}${roots}${rows}<circle class="vpulse" cx="${cx}" cy="72" r="22" fill="none" stroke="#C83E2B" stroke-width="1.6"/>${vSphere(cx, 72, 14, c)}<text x="${cx}" y="76" text-anchor="middle" font-size="8.5" font-weight="700" fill="#FFFFFF" font-family="IBM Plex Mono,monospace">${node.g}</text><text class="vfade" x="230" y="143" text-anchor="middle" font-size="10.5" fill="var(--mut)">${esc(`تشخيص ارتدادي عبر ${prGrades.length} مستويات: ${prGrades.slice(0, 5).join(' ← ')}`)}</text></svg>`;
   }
 
   // Foundational entry-point skill -> Origin Starburst showing downstream reach

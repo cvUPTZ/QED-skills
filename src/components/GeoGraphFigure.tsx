@@ -1125,14 +1125,14 @@ const CoordinatePointsSvg: React.FC<{
       <text x={toX(0) - 8} y={toY(1) + 4} fontSize="10" textAnchor="end" fill="currentColor" opacity={0.75} direction="ltr">1</text>
       {points.map((pt) => (
         <g key={pt.name}>
-          <circle cx={toX(pt.x)} cy={toY(pt.y)} r={4.2} fill={monochrome ? '#000000' : 'var(--teal,#9B27E0)'} />
+          <circle cx={toX(pt.x)} cy={toY(pt.y)} r={4.2} fill={monochrome ? '#000000' : 'var(--teal,#25788C)'} />
           <text
             x={toX(pt.x) + 7}
             y={toY(pt.y) - 6}
             fontSize="12"
             fontWeight="700"
             fontFamily="'STIX Two Text', serif"
-            fill={monochrome ? '#000000' : 'var(--teal,#9B27E0)'}
+            fill={monochrome ? '#000000' : 'var(--teal,#25788C)'}
             direction="ltr"
             unicodeBidi="isolate"
           >
@@ -1172,8 +1172,8 @@ const NumberLineSvg: React.FC<{
       })}
       {points.map((pt) => (
         <g key={pt.name}>
-          <circle cx={toX(pt.x)} cy={y} r={4} fill={monochrome ? '#000000' : 'var(--teal,#9B27E0)'} />
-          <text x={toX(pt.x)} y={y - 12} fontSize="12" fontWeight="700" textAnchor="middle" fill={monochrome ? '#000000' : 'var(--teal,#9B27E0)'} fontFamily="'STIX Two Text',serif" direction="ltr" unicodeBidi="isolate">
+          <circle cx={toX(pt.x)} cy={y} r={4} fill={monochrome ? '#000000' : 'var(--teal,#25788C)'} />
+          <text x={toX(pt.x)} y={y - 12} fontSize="12" fontWeight="700" textAnchor="middle" fill={monochrome ? '#000000' : 'var(--teal,#25788C)'} fontFamily="'STIX Two Text',serif" direction="ltr" unicodeBidi="isolate">
             {pt.name}
           </text>
         </g>
@@ -1198,7 +1198,7 @@ const EdgeLabel: React.FC<{
     fontSize="11"
     fontWeight={isUnknown ? '700' : '600'}
     fontFamily="'STIX Two Text', Georgia, serif"
-    fill={monochrome ? '#000000' : isUnknown ? 'var(--red, #B83227)' : 'var(--teal, #9B27E0)'}
+    fill={monochrome ? '#000000' : isUnknown ? 'var(--red, #B83227)' : 'var(--teal, #25788C)'}
     stroke={monochrome ? '#FFFFFF' : 'var(--sheet, #FFFFFF)'}
     strokeWidth="3"
     paintOrder="stroke"
@@ -1465,8 +1465,8 @@ const GeometrySchematicSvg: React.FC<{
             <line x1={lx} y1={blY} x2={rx} y2={trY} />
 
             {/* Two opposite segments (parallel or opposite wings) */}
-            <line x1={lx} y1={tlY} x2={lx} y2={blY} stroke="var(--teal, #9B27E0)" strokeWidth={1.9} />
-            <line x1={rx} y1={trY} x2={rx} y2={brY} stroke="var(--teal, #9B27E0)" strokeWidth={1.9} />
+            <line x1={lx} y1={tlY} x2={lx} y2={blY} stroke="var(--teal, #25788C)" strokeWidth={1.9} />
+            <line x1={rx} y1={trY} x2={rx} y2={brY} stroke="var(--teal, #25788C)" strokeWidth={1.9} />
 
             {/* Equal alternate-interior angle arcs if ABC = DKA etc. */}
             {hasEqAngles && (
@@ -1479,8 +1479,8 @@ const GeometrySchematicSvg: React.FC<{
             {/* Parallel chevrons when // or ∥ */}
             {parallelMark && !hasEqAngles && (
               <>
-                <polyline points={`${lx - 4},104 ${lx},97 ${lx + 4},104`} stroke="var(--teal, #9B27E0)" strokeWidth={1.3} />
-                <polyline points={`${rx - 4},106 ${rx},99 ${rx + 4},106`} stroke="var(--teal, #9B27E0)" strokeWidth={1.3} />
+                <polyline points={`${lx - 4},104 ${lx},97 ${lx + 4},104`} stroke="var(--teal, #25788C)" strokeWidth={1.3} />
+                <polyline points={`${rx - 4},106 ${rx},99 ${rx + 4},106`} stroke="var(--teal, #25788C)" strokeWidth={1.3} />
               </>
             )}
 
@@ -1555,20 +1555,20 @@ const GeometrySchematicSvg: React.FC<{
         return (
           <g stroke="var(--ink, #141C1A)" fill="none" strokeWidth={1.65} strokeLinecap="round">
             <polygon points={`${ax},${ay} ${blx},${bly} ${brx},${bry}`} />
-            <line x1={clx} y1={cly} x2={crx} y2={cry} stroke="var(--teal, #9B27E0)" strokeWidth={1.9} />
-            <line x1={blx} y1={bly} x2={brx} y2={bry} stroke="var(--teal, #9B27E0)" strokeWidth={1.9} />
+            <line x1={clx} y1={cly} x2={crx} y2={cry} stroke="var(--teal, #25788C)" strokeWidth={1.9} />
+            <line x1={blx} y1={bly} x2={brx} y2={bry} stroke="var(--teal, #25788C)" strokeWidth={1.9} />
             {tt.rightAtApex && (
               <polyline points={`${ax},${ay + 14} ${ax + 14},${ay + 14} ${ax + 14},${ay}`} stroke="var(--red, #B83227)" strokeWidth={1.3} />
             )}
 
-            <circle cx={clx} cy={cly} r={2.8} fill="var(--teal, #9B27E0)" stroke="none" />
-            <circle cx={crx} cy={cry} r={2.8} fill="var(--teal, #9B27E0)" stroke="none" />
+            <circle cx={clx} cy={cly} r={2.8} fill="var(--teal, #25788C)" stroke="none" />
+            <circle cx={crx} cy={cry} r={2.8} fill="var(--teal, #25788C)" stroke="none" />
 
             <text x={ax} y={ay - 9} textAnchor="middle" fontSize="13" fontWeight="700" fontFamily="'STIX Two Text',serif" fill="var(--ink, #141C1A)" stroke="none">{tt.apex}</text>
             <text x={blx - 13} y={bly + 6} textAnchor="middle" fontSize="13" fontWeight="700" fontFamily="'STIX Two Text',serif" fill="var(--ink, #141C1A)" stroke="none">{tt.baseLeft}</text>
             <text x={brx + 13} y={bry + 6} textAnchor="middle" fontSize="13" fontWeight="700" fontFamily="'STIX Two Text',serif" fill="var(--ink, #141C1A)" stroke="none">{tt.baseRight}</text>
-            <text x={clx - 14} y={cly + 4} textAnchor="middle" fontSize="13" fontWeight="700" fontFamily="'STIX Two Text',serif" fill="var(--teal, #9B27E0)" stroke="none">{tt.cutLeft}</text>
-            <text x={crx + 14} y={cry + 4} textAnchor="middle" fontSize="13" fontWeight="700" fontFamily="'STIX Two Text',serif" fill="var(--teal, #9B27E0)" stroke="none">{tt.cutRight}</text>
+            <text x={clx - 14} y={cly + 4} textAnchor="middle" fontSize="13" fontWeight="700" fontFamily="'STIX Two Text',serif" fill="var(--teal, #25788C)" stroke="none">{tt.cutLeft}</text>
+            <text x={crx + 14} y={cry + 4} textAnchor="middle" fontSize="13" fontWeight="700" fontFamily="'STIX Two Text',serif" fill="var(--teal, #25788C)" stroke="none">{tt.cutRight}</text>
 
             {tagCL && <EdgeLabel x={(ax + clx) / 2 - 22} y={(ay + cly) / 2} text={tagCL.text} isUnknown={tagCL.unk} />}
             {tagCR && <EdgeLabel x={(ax + crx) / 2 + 24} y={(ay + cry) / 2} text={tagCR.text} isUnknown={tagCR.unk} />}
@@ -1587,7 +1587,7 @@ const GeometrySchematicSvg: React.FC<{
         return (
           <g stroke="var(--ink, #141C1A)" fill="none" strokeWidth={1.6}>
             <circle cx="190" cy="98" r="70" />
-            <rect x="140.5" y="48.5" width="99" height="99" stroke="var(--teal, #9B27E0)" />
+            <rect x="140.5" y="48.5" width="99" height="99" stroke="var(--teal, #25788C)" />
             <line x1="140.5" y1="48.5" x2="239.5" y2="147.5" strokeDasharray="4 3" opacity={0.7} />
             <line x1="239.5" y1="48.5" x2="140.5" y2="147.5" strokeDasharray="4 3" opacity={0.7} />
             <circle cx="190" cy="98" r="2.8" fill="var(--red,#B83227)" stroke="none" />
@@ -1620,7 +1620,7 @@ const GeometrySchematicSvg: React.FC<{
             {tagHyp && <EdgeLabel x={208} y={92} text={tagHyp.text} isUnknown={tagHyp.unk} />}
             {angEntry && (
               <>
-                <path d="M 252 160 A 34 34 0 0 1 258 143" stroke="var(--teal,#9B27E0)" strokeWidth={1.4} />
+                <path d="M 252 160 A 34 34 0 0 1 258 143" stroke="var(--teal,#25788C)" strokeWidth={1.4} />
                 <EdgeLabel x={236} y={150} text={angEntry[1]} />
               </>
             )}
@@ -1658,7 +1658,7 @@ const GeometrySchematicSvg: React.FC<{
           <g stroke="var(--ink, #141C1A)" fill="none" strokeWidth={1.7} strokeLinecap="round">
             <polygon points="104,46 300,46 266,158 70,158" />
             {meta.quad?.hasDiagonal && (
-              <line x1="104" y1="46" x2="266" y2="158" stroke="var(--teal,#9B27E0)" strokeDasharray="4 3" />
+              <line x1="104" y1="46" x2="266" y2="158" stroke="var(--teal,#25788C)" strokeDasharray="4 3" />
             )}
             <text x="92" y="42" fontSize="13" fill="var(--ink,#141C1A)" stroke="none" fontWeight="700" fontFamily="'STIX Two Text',serif">{v[0]}</text>
             <text x="306" y="42" fontSize="13" fill="var(--ink,#141C1A)" stroke="none" fontWeight="700" fontFamily="'STIX Two Text',serif">{v[1]}</text>
@@ -1683,7 +1683,7 @@ const GeometrySchematicSvg: React.FC<{
             <rect x="74" y="42" width="232" height="118" />
             <polyline points="74,56 88,56 88,42" stroke="var(--red,#B83227)" strokeWidth={1.2} />
             {meta.quad?.hasDiagonal && (
-              <line x1="74" y1="160" x2="306" y2="42" stroke="var(--teal,#9B27E0)" strokeDasharray="4 3" />
+              <line x1="74" y1="160" x2="306" y2="42" stroke="var(--teal,#25788C)" strokeDasharray="4 3" />
             )}
             <text x="61" y="38" fontSize="13" fill="var(--ink,#141C1A)" stroke="none" fontWeight="700" fontFamily="'STIX Two Text',serif">{v[0]}</text>
             <text x="311" y="38" fontSize="13" fill="var(--ink,#141C1A)" stroke="none" fontWeight="700" fontFamily="'STIX Two Text',serif">{v[1]}</text>
@@ -1704,12 +1704,12 @@ const GeometrySchematicSvg: React.FC<{
             <rect x="132" y="42" width="116" height="116" />
             <polyline points="132,56 146,56 146,42" stroke="var(--red,#B83227)" strokeWidth={1.3} />
             {/* Equal side ticks */}
-            <line x1="187" y1="37" x2="193" y2="47" stroke="var(--teal,#9B27E0)" strokeWidth={1.3} />
-            <line x1="187" y1="153" x2="193" y2="163" stroke="var(--teal,#9B27E0)" strokeWidth={1.3} />
-            <line x1="127" y1="97" x2="137" y2="103" stroke="var(--teal,#9B27E0)" strokeWidth={1.3} />
-            <line x1="243" y1="97" x2="253" y2="103" stroke="var(--teal,#9B27E0)" strokeWidth={1.3} />
+            <line x1="187" y1="37" x2="193" y2="47" stroke="var(--teal,#25788C)" strokeWidth={1.3} />
+            <line x1="187" y1="153" x2="193" y2="163" stroke="var(--teal,#25788C)" strokeWidth={1.3} />
+            <line x1="127" y1="97" x2="137" y2="103" stroke="var(--teal,#25788C)" strokeWidth={1.3} />
+            <line x1="243" y1="97" x2="253" y2="103" stroke="var(--teal,#25788C)" strokeWidth={1.3} />
             {meta.quad?.hasDiagonal && (
-              <line x1="248" y1="42" x2="132" y2="158" stroke="var(--teal,#9B27E0)" strokeDasharray="4 3" />
+              <line x1="248" y1="42" x2="132" y2="158" stroke="var(--teal,#25788C)" strokeDasharray="4 3" />
             )}
             <text x="119" y="39" fontSize="13" fill="var(--ink,#141C1A)" stroke="none" fontWeight="700" fontFamily="'STIX Two Text',serif">{v[0]}</text>
             <text x="254" y="39" fontSize="13" fill="var(--ink,#141C1A)" stroke="none" fontWeight="700" fontFamily="'STIX Two Text',serif">{v[1]}</text>
@@ -1725,7 +1725,7 @@ const GeometrySchematicSvg: React.FC<{
         return (
           <g stroke="var(--ink, #141C1A)" fill="none" strokeWidth={1.6}>
             <circle cx="190" cy="100" r="68" />
-            <line x1="122" y1="100" x2="258" y2="100" stroke="var(--teal,#9B27E0)" strokeWidth={1.8} />
+            <line x1="122" y1="100" x2="258" y2="100" stroke="var(--teal,#25788C)" strokeWidth={1.8} />
             {c.pointC && (
               <>
                 <line x1="122" y1="100" x2="225" y2="42" />
@@ -1750,7 +1750,7 @@ const GeometrySchematicSvg: React.FC<{
         return (
           <g stroke="var(--ink, #141C1A)" fill="none" strokeWidth={1.7} strokeLinecap="round">
             <line x1={a.isStraight ? 52 : 190} y1="146" x2="328" y2="146" />
-            <line x1="190" y1="146" x2="274" y2="62" stroke="var(--teal,#9B27E0)" />
+            <line x1="190" y1="146" x2="274" y2="62" stroke="var(--teal,#25788C)" />
             <path d="M 228 146 A 38 38 0 0 0 217 119" stroke="var(--red,#B83227)" strokeWidth={1.5} />
             <circle cx="190" cy="146" r="2.8" fill="var(--ink,#141C1A)" stroke="none" />
             {a.isStraight && (
@@ -1758,7 +1758,7 @@ const GeometrySchematicSvg: React.FC<{
             )}
             <text x="186" y="166" fontSize="13" fill="var(--ink,#141C1A)" stroke="none" fontWeight="700" fontFamily="'STIX Two Text',serif">{a.vertex}</text>
             <text x="318" y="166" fontSize="13" fill="var(--ink,#141C1A)" stroke="none" fontWeight="700" fontFamily="'STIX Two Text',serif">{a.isStraight ? a.right : a.left}</text>
-            <text x="280" y="58" fontSize="13" fill="var(--teal,#9B27E0)" stroke="none" fontWeight="700" fontFamily="'STIX Two Text',serif">{a.ray}</text>
+            <text x="280" y="58" fontSize="13" fill="var(--teal,#25788C)" stroke="none" fontWeight="700" fontFamily="'STIX Two Text',serif">{a.ray}</text>
             {a.degText && <EdgeLabel x={246} y={132} text={a.degText} />}
           </g>
         );
@@ -1770,7 +1770,7 @@ const GeometrySchematicSvg: React.FC<{
         const fullTag = segTag(sg.a, sg.b);
         return (
           <g stroke="var(--ink, #141C1A)" fill="none" strokeWidth={1.8}>
-            <line x1="64" y1="106" x2="316" y2="106" stroke="var(--teal,#9B27E0)" />
+            <line x1="64" y1="106" x2="316" y2="106" stroke="var(--teal,#25788C)" />
             <line x1="64" y1="97" x2="64" y2="115" />
             <line x1="316" y1="97" x2="316" y2="115" />
             {sg.hasPerp ? (
@@ -1805,7 +1805,7 @@ const GeometrySchematicSvg: React.FC<{
               <line x1="190" y1="36" x2="122" y2="148" />
               <line x1="190" y1="36" x2="258" y2="148" />
               <line x1="190" y1="36" x2="190" y2="148" stroke="var(--red,#B83227)" strokeDasharray="4 3" />
-              <line x1="190" y1="148" x2="258" y2="148" stroke="var(--teal,#9B27E0)" strokeDasharray="4 3" />
+              <line x1="190" y1="148" x2="258" y2="148" stroke="var(--teal,#25788C)" strokeDasharray="4 3" />
               <polyline points="190,136 202,136 202,148" stroke="var(--red,#B83227)" strokeWidth={1.2} />
             </g>
           );
@@ -1875,7 +1875,7 @@ const GeometrySchematicSvg: React.FC<{
                   );
                 })}
                 <line x1={cx} y1={cy} x2={cx + Math.cos(hrAngle) * 24} y2={cy + Math.sin(hrAngle) * 24} stroke="var(--ink,#141C1A)" strokeWidth={2.5} strokeLinecap="round" />
-                <line x1={cx} y1={cy} x2={cx + Math.cos(minAngle) * 34} y2={cy + Math.sin(minAngle) * 34} stroke="var(--teal,#9B27E0)" strokeWidth={1.7} strokeLinecap="round" />
+                <line x1={cx} y1={cy} x2={cx + Math.cos(minAngle) * 34} y2={cy + Math.sin(minAngle) * 34} stroke="var(--teal,#25788C)" strokeWidth={1.7} strokeLinecap="round" />
                 <circle cx={cx} cy={cy} r={2.8} fill="var(--red,#B83227)" stroke="none" />
               </g>
             );
@@ -1892,7 +1892,7 @@ const GeometrySchematicSvg: React.FC<{
             const cellW = barW / fr.den;
             return (
               <g key={idx}>
-                <text x="48" y={y + 22} textAnchor="middle" fontSize="13" fontWeight="700" fill="var(--teal,#9B27E0)" stroke="none" fontFamily="'STIX Two Text',serif">
+                <text x="48" y={y + 22} textAnchor="middle" fontSize="13" fontWeight="700" fill="var(--teal,#25788C)" stroke="none" fontFamily="'STIX Two Text',serif">
                   {fr.num}/{fr.den}
                 </text>
                 <rect x="86" y={y} width={barW} height={32} strokeWidth={1.6} />
@@ -2035,9 +2035,9 @@ export const GeoGraphFigure: React.FC<{
                 minHeight: 32,
                 padding: '0 12px',
                 borderRadius: 3,
-                border: '1px solid var(--teal, #9B27E0)',
+                border: '1px solid var(--teal, #25788C)',
                 background: 'var(--sheet, #fff)',
-                color: 'var(--teal, #9B27E0)',
+                color: 'var(--teal, #25788C)',
                 fontFamily: "'Alexandria', sans-serif",
                 fontSize: 12.5,
                 fontWeight: 600,
@@ -2068,8 +2068,8 @@ export const GeoGraphFigure: React.FC<{
                 minHeight: 38,
                 padding: '0 16px',
                 borderRadius: 3,
-                border: '1px solid var(--teal, #9B27E0)',
-                background: 'var(--teal, #9B27E0)',
+                border: '1px solid var(--teal, #25788C)',
+                background: 'var(--teal, #25788C)',
                 color: 'var(--teal-ink, #FDFCF9)',
                 fontFamily: "'Alexandria', sans-serif",
                 fontSize: 13.5,

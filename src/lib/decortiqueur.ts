@@ -173,7 +173,7 @@ export const ACTION_FAMILIES: Record<ActionFamily, NodeTypeMeta> = {
     family: 'prove',
     glyph: '∴',
     label: 'برهان',
-    accent: '#6C22A6',
+    accent: '#25788C',
     path: 'M14 0H234L248 14V102L234 116H14L0 102V14Z',
   },
   write: {

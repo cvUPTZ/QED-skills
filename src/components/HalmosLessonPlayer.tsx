@@ -187,8 +187,8 @@ export const HalmosLessonPlayer: React.FC<HalmosLessonPlayerProps> = ({
                 onClick={() => onToggleStamp(skillId)}
                 className={`inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-bold transition-colors ${
                   isStamped
-                    ? 'bg-[#7C3AED] text-white'
-                    : 'border border-[#231F1B]/30 bg-[#FAF8F3] text-[#231F1B] hover:border-[#6C22A6] dark:border-[#2A3348] dark:bg-[#111624] dark:text-[#E6E9F0]'
+                    ? 'bg-[#2D6A4F] text-white'
+                    : 'border border-[#231F1B]/30 bg-[#FAF8F3] text-[#231F1B] hover:border-[#25788C] dark:border-[#2A3348] dark:bg-[#111624] dark:text-[#E6E9F0]'
                 }`}
                 title="تأشير بختم هالموس QED ∎"
               >
@@ -199,7 +199,7 @@ export const HalmosLessonPlayer: React.FC<HalmosLessonPlayerProps> = ({
             <button
               type="button"
               onClick={() => setExpanded(true)}
-              className="inline-flex h-6 w-6 items-center justify-center rounded border border-[#231F1B]/25 bg-[#FAF8F3] text-[#231F1B] hover:border-[#6C22A6] dark:border-[#2A3348] dark:bg-[#111624] dark:text-[#E6E9F0]"
+              className="inline-flex h-6 w-6 items-center justify-center rounded border border-[#231F1B]/25 bg-[#FAF8F3] text-[#231F1B] hover:border-[#25788C] dark:border-[#2A3348] dark:bg-[#111624] dark:text-[#E6E9F0]"
               title="عرض الدرس في وضع السبورة الكامل"
               aria-label="تكبير درس هالموس"
             >
@@ -231,7 +231,7 @@ export const HalmosLessonPlayer: React.FC<HalmosLessonPlayerProps> = ({
             <div className="flex items-center gap-2.5 min-w-0">
               <span
                 dir="ltr"
-                className="font-mono-math rounded bg-[#6C22A6] px-2 py-0.5 text-xs font-bold text-white"
+                className="font-mono-math rounded bg-[#25788C] px-2 py-0.5 text-xs font-bold text-white"
               >
                 {skillId}
               </span>

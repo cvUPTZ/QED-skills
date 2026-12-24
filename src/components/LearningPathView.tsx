@@ -155,7 +155,7 @@ export const LearningPathView: React.FC<LearningPathViewProps> = ({
           aria-label="المستوى الدراسي"
           value={gradeSelect}
           onChange={(e) => handleGradeChange(e.target.value)}
-          className="h-8 w-[142px] shrink-0 rounded-md border border-[#E2DDD2] bg-[#FFFFFF] px-2 text-xs font-semibold text-[#17161B] focus:border-[#6C22A6] focus:outline-none dark:border-[#242C40] dark:bg-[#111624] dark:text-[#F3F4F6]"
+          className="h-8 w-[142px] shrink-0 rounded-md border border-[#E2DDD2] bg-[#FFFFFF] px-2 text-xs font-semibold text-[#17161B] focus:border-[#25788C] focus:outline-none dark:border-[#242C40] dark:bg-[#111624] dark:text-[#F3F4F6]"
         >
           {GRADE_ORDER.map((g) => (
             <option key={g} value={g}>
@@ -168,7 +168,7 @@ export const LearningPathView: React.FC<LearningPathViewProps> = ({
           aria-label="المهارة الهدف"
           value={targetSkillId}
           onChange={(e) => onChangeTargetSkill(e.target.value)}
-          className="h-8 min-w-[200px] flex-1 rounded-md border border-[#E2DDD2] bg-[#FFFFFF] px-2.5 text-xs font-semibold text-[#17161B] focus:border-[#6C22A6] focus:outline-none dark:border-[#242C40] dark:bg-[#111624] dark:text-[#F3F4F6]"
+          className="h-8 min-w-[200px] flex-1 rounded-md border border-[#E2DDD2] bg-[#FFFFFF] px-2.5 text-xs font-semibold text-[#17161B] focus:border-[#25788C] focus:outline-none dark:border-[#242C40] dark:bg-[#111624] dark:text-[#F3F4F6]"
         >
           {!skillsInGrade.some((s) => s.id === targetSkillId) && plan && (
             <option value={plan.target.id}>
@@ -189,7 +189,7 @@ export const LearningPathView: React.FC<LearningPathViewProps> = ({
             onClick={() => setViewMode('trajectory')}
             className={`h-full rounded-[4px] px-2.5 font-bold transition-colors ${
               viewMode === 'trajectory'
-                ? 'bg-[#17161B] text-white dark:bg-[#B779FF] dark:text-[#0A0E1A]'
+                ? 'bg-[#17161B] text-white dark:bg-[#62C3D8] dark:text-[#0A0E1A]'
                 : 'text-[#64606E] hover:text-[#17161B] dark:text-[#94A3B8]'
             }`}
           >
@@ -200,7 +200,7 @@ export const LearningPathView: React.FC<LearningPathViewProps> = ({
             onClick={() => setViewMode('sheet')}
             className={`h-full rounded-[4px] px-2.5 font-bold transition-colors ${
               viewMode === 'sheet'
-                ? 'bg-[#17161B] text-white dark:bg-[#B779FF] dark:text-[#0A0E1A]'
+                ? 'bg-[#17161B] text-white dark:bg-[#62C3D8] dark:text-[#0A0E1A]'
                 : 'text-[#64606E] hover:text-[#17161B] dark:text-[#94A3B8]'
             }`}
           >
@@ -214,7 +214,7 @@ export const LearningPathView: React.FC<LearningPathViewProps> = ({
               type="checkbox"
               checked={skipMastered}
               onChange={(e) => setSkipMastered(e.target.checked)}
-              className="h-3.5 w-3.5 accent-[#6C22A6]"
+              className="h-3.5 w-3.5 accent-[#25788C]"
             />
             <span>تخطّي ≥80%</span>
           </label>
@@ -227,8 +227,8 @@ export const LearningPathView: React.FC<LearningPathViewProps> = ({
           title="خيارات الأستاذ (ملاحظة بيداغوجية + JSON)"
           className={`inline-flex h-8 shrink-0 items-center gap-1.5 rounded-md border px-2.5 text-[11.5px] font-semibold transition-colors ${
             showTeacherTools
-              ? 'border-[#6C22A6] bg-[#6C22A6]/10 text-[#6C22A6] dark:border-[#B779FF] dark:text-[#C084FC]'
-              : 'border-[#E2DDD2] bg-[#FFFFFF] text-[#64606E] hover:border-[#6C22A6] hover:text-[#17161B] dark:border-[#242C40] dark:bg-[#111624] dark:text-[#94A3B8]'
+              ? 'border-[#25788C] bg-[#25788C]/10 text-[#25788C] dark:border-[#62C3D8] dark:text-[#62C3D8]'
+              : 'border-[#E2DDD2] bg-[#FFFFFF] text-[#64606E] hover:border-[#25788C] hover:text-[#17161B] dark:border-[#242C40] dark:bg-[#111624] dark:text-[#94A3B8]'
           }`}
         >
           <SlidersHorizontal className="h-3.5 w-3.5" />
@@ -239,7 +239,7 @@ export const LearningPathView: React.FC<LearningPathViewProps> = ({
           type="button"
           onClick={handleExportPlanJson}
           title="تصدير الخطة بصيغة JSON"
-          className="inline-flex h-8 shrink-0 items-center gap-1 rounded-md border border-[#E2DDD2] bg-[#FFFFFF] px-2.5 text-[11.5px] font-medium text-[#17161B] hover:border-[#6C22A6] dark:border-[#242C40] dark:bg-[#111624] dark:text-[#E6E9F0]"
+          className="inline-flex h-8 shrink-0 items-center gap-1 rounded-md border border-[#E2DDD2] bg-[#FFFFFF] px-2.5 text-[11.5px] font-medium text-[#17161B] hover:border-[#25788C] dark:border-[#242C40] dark:bg-[#111624] dark:text-[#E6E9F0]"
         >
           <Download className="h-3.5 w-3.5" />
           <span className="hidden md:inline">JSON</span>
@@ -251,7 +251,7 @@ export const LearningPathView: React.FC<LearningPathViewProps> = ({
             setViewMode('sheet');
             setTimeout(() => window.print(), 80);
           }}
-          className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-md bg-[#6C22A6] px-3 text-[11.5px] font-semibold text-white hover:bg-[#571989] dark:bg-[#B779FF] dark:text-[#0A0E1A]"
+          className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-md bg-[#25788C] px-3 text-[11.5px] font-semibold text-white hover:bg-[#571989] dark:bg-[#62C3D8] dark:text-[#0A0E1A]"
         >
           <Printer className="h-3.5 w-3.5" />
           <span>طباعة A4</span>
@@ -270,7 +270,7 @@ export const LearningPathView: React.FC<LearningPathViewProps> = ({
               value={teacherNote}
               onChange={(e) => setTeacherNote(e.target.value)}
               placeholder="مثال: التركيز على الإشارة عند القسمة على عدد سالب..."
-              className="w-full rounded-md border border-[#E2DDD2] bg-[#FAF8F3] p-2 text-xs text-[#17161B] focus:border-[#6C22A6] focus:outline-none dark:border-[#242C40] dark:bg-[#0A0E1A] dark:text-[#F3F4F6]"
+              className="w-full rounded-md border border-[#E2DDD2] bg-[#FAF8F3] p-2 text-xs text-[#17161B] focus:border-[#25788C] focus:outline-none dark:border-[#242C40] dark:bg-[#0A0E1A] dark:text-[#F3F4F6]"
             />
           </div>
 
@@ -283,7 +283,7 @@ export const LearningPathView: React.FC<LearningPathViewProps> = ({
               rows={3}
               value={advancedJson}
               onChange={(e) => setAdvancedJson(e.target.value)}
-              className="font-mono-math w-full rounded-md border border-[#E2DDD2] bg-[#FAF8F3] p-2 text-[11px] text-[#17161B] focus:border-[#6C22A6] focus:outline-none dark:border-[#242C40] dark:bg-[#0A0E1A] dark:text-[#E6E9F0]"
+              className="font-mono-math w-full rounded-md border border-[#E2DDD2] bg-[#FAF8F3] p-2 text-[11px] text-[#17161B] focus:border-[#25788C] focus:outline-none dark:border-[#242C40] dark:bg-[#0A0E1A] dark:text-[#E6E9F0]"
             />
             <div className="mt-1.5 flex items-center justify-between gap-2">
               <span className="text-[11px] text-[#64606E] dark:text-[#94A3B8]">
@@ -292,7 +292,7 @@ export const LearningPathView: React.FC<LearningPathViewProps> = ({
               <button
                 type="button"
                 onClick={handleApplyAdvancedJson}
-                className="rounded bg-[#6C22A6] px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-[#571989] dark:bg-[#B779FF] dark:text-[#0A0E1A]"
+                className="rounded bg-[#25788C] px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-[#571989] dark:bg-[#62C3D8] dark:text-[#0A0E1A]"
               >
                 تطبيق JSON
               </button>
@@ -325,7 +325,7 @@ export const LearningPathView: React.FC<LearningPathViewProps> = ({
           {/* Compact Single-Block Plan Header & Inline Metrics */}
           <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#E2DDD2] pb-3 dark:border-[#242C40]">
             <div className="min-w-0">
-              <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-semibold text-[#6C22A6] dark:text-[#C084FC]">
+              <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-semibold text-[#25788C] dark:text-[#62C3D8]">
                 <span className="font-mono-math">{plan.target.id}</span>
                 <span>·</span>
                 <span>{GRADE_LABELS_AR[plan.target.g] ?? plan.target.g}</span>
@@ -352,13 +352,13 @@ export const LearningPathView: React.FC<LearningPathViewProps> = ({
               </span>
               <span>
                 متقَنة:{' '}
-                <strong className="font-mono-math text-[#7C3AED] dark:text-[#C9A0F0]">
+                <strong className="font-mono-math text-[#2D6A4F] dark:text-[#6EE7B7]">
                   {plan.skippedCount}
                 </strong>
               </span>
               <span>
                 المدة:{' '}
-                <strong className="font-mono-math text-[#6C22A6] dark:text-[#C084FC]">
+                <strong className="font-mono-math text-[#25788C] dark:text-[#62C3D8]">
                   {plan.totalMinutes} د
                 </strong>
               </span>
@@ -367,7 +367,7 @@ export const LearningPathView: React.FC<LearningPathViewProps> = ({
 
           {teacherNote.trim() && (
             <div className="mt-2.5 rounded-md border border-[#E2DDD2] bg-[#FAF8F3] px-3 py-2 text-xs leading-relaxed text-[#17161B] dark:border-[#242C40] dark:bg-[#0D1322] dark:text-[#E6E9F0]">
-              <strong className="text-[#6C22A6] dark:text-[#C084FC]">ملاحظة الأستاذ: </strong>
+              <strong className="text-[#25788C] dark:text-[#62C3D8]">ملاحظة الأستاذ: </strong>
               {teacherNote}
             </div>
           )}
@@ -391,10 +391,10 @@ export const LearningPathView: React.FC<LearningPathViewProps> = ({
                   <span
                     className={`font-mono-math absolute -right-[37px] top-1 flex h-6 w-6 items-center justify-center rounded-[4px] border text-[11px] font-bold ${
                       station.skipped
-                        ? 'border-[#7C3AED] bg-[#7C3AED] text-white'
+                        ? 'border-[#2D6A4F] bg-[#2D6A4F] text-white'
                         : isTarget
-                        ? 'border-[#6C22A6] bg-[#6C22A6] text-white dark:border-[#B779FF] dark:bg-[#B779FF] dark:text-[#0A0E1A]'
-                        : 'border-[#6C22A6] bg-[#FFFFFF] text-[#6C22A6] dark:border-[#B779FF] dark:bg-[#111624] dark:text-[#C084FC]'
+                        ? 'border-[#25788C] bg-[#25788C] text-white dark:border-[#62C3D8] dark:bg-[#62C3D8] dark:text-[#0A0E1A]'
+                        : 'border-[#25788C] bg-[#FFFFFF] text-[#25788C] dark:border-[#62C3D8] dark:bg-[#111624] dark:text-[#62C3D8]'
                     }`}
                   >
                     {station.skipped ? <Check className="h-3.5 w-3.5" /> : station.depth}
@@ -407,7 +407,7 @@ export const LearningPathView: React.FC<LearningPathViewProps> = ({
                         <span className="border border-[#E2DDD2] px-1.5 py-0.5 font-semibold text-[#17161B] dark:border-[#242C40] dark:text-[#E6E9F0]">
                           {PHASE_LABELS_AR[station.phase]}
                         </span>
-                        <span className="font-mono-math font-bold text-[#6C22A6] dark:text-[#C084FC]">
+                        <span className="font-mono-math font-bold text-[#25788C] dark:text-[#62C3D8]">
                           {station.skill.id}
                         </span>
                         <span>·</span>
@@ -420,7 +420,7 @@ export const LearningPathView: React.FC<LearningPathViewProps> = ({
                             <span
                               className={`font-mono-math font-bold ${
                                 masteryPct >= 70
-                                  ? 'text-[#7C3AED] dark:text-[#C9A0F0]'
+                                  ? 'text-[#2D6A4F] dark:text-[#6EE7B7]'
                                   : masteryPct >= 45
                                   ? 'text-[#A16207] dark:text-[#FBBF24]'
                                   : 'text-[#B42318] dark:text-[#F87171]'
@@ -435,7 +435,7 @@ export const LearningPathView: React.FC<LearningPathViewProps> = ({
                       <h3 className="mt-1.5 text-base font-bold text-[#17161B] dark:text-[#F3F4F6]">
                         {station.skill.name}
                         {isTarget && (
-                          <span className="mr-2 text-xs font-semibold text-[#6C22A6] dark:text-[#C084FC]">
+                          <span className="mr-2 text-xs font-semibold text-[#25788C] dark:text-[#62C3D8]">
                             (المهارة الهدف)
                           </span>
                         )}
@@ -449,8 +449,8 @@ export const LearningPathView: React.FC<LearningPathViewProps> = ({
                         onClick={() => toggleStationVisual(station.skill.id, 'meaning')}
                         className={`inline-flex h-7 items-center gap-1 rounded border px-2 text-[11px] font-medium transition-colors ${
                           activeVisual === 'meaning'
-                            ? 'border-[#6C22A6] bg-[#6C22A6]/10 text-[#6C22A6] dark:border-[#B779FF] dark:text-[#C084FC]'
-                            : 'border-[#E2DDD2] text-[#64606E] hover:border-[#6C22A6] hover:text-[#17161B] dark:border-[#242C40] dark:text-[#94A3B8]'
+                            ? 'border-[#25788C] bg-[#25788C]/10 text-[#25788C] dark:border-[#62C3D8] dark:text-[#62C3D8]'
+                            : 'border-[#E2DDD2] text-[#64606E] hover:border-[#25788C] hover:text-[#17161B] dark:border-[#242C40] dark:text-[#94A3B8]'
                         }`}
                       >
                         <Eye className="h-3 w-3" />
@@ -478,7 +478,7 @@ export const LearningPathView: React.FC<LearningPathViewProps> = ({
                             station.mastery != null && station.mastery >= 0.8 ? 0.35 : 0.9
                           )
                         }
-                        className="h-7 rounded border border-[#E2DDD2] px-2 text-[11px] font-medium text-[#17161B] hover:border-[#7C3AED] hover:text-[#7C3AED] dark:border-[#242C40] dark:text-[#E6E9F0]"
+                        className="h-7 rounded border border-[#E2DDD2] px-2 text-[11px] font-medium text-[#17161B] hover:border-[#2D6A4F] hover:text-[#2D6A4F] dark:border-[#242C40] dark:text-[#E6E9F0]"
                       >
                         {station.mastery != null && station.mastery >= 0.8
                           ? 'إعادة للمراجعة'
@@ -520,7 +520,7 @@ export const LearningPathView: React.FC<LearningPathViewProps> = ({
                           </div>
                           {act.hints.length > 0 && (
                             <details className="mt-1">
-                              <summary className="cursor-pointer text-[11px] font-medium text-[#64606E] hover:text-[#6C22A6] dark:text-[#94A3B8]">
+                              <summary className="cursor-pointer text-[11px] font-medium text-[#64606E] hover:text-[#25788C] dark:text-[#94A3B8]">
                                 سلم التلميحات المتدرّج ({act.hints.length} خطوات)
                               </summary>
                               <ol className="mt-1 list-decimal space-y-0.5 pr-4 text-[11px] text-[#64606E] dark:text-[#94A3B8]">

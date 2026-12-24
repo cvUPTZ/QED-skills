@@ -176,7 +176,7 @@ export const ExamGeneratorView: React.FC<ExamGeneratorViewProps> = ({
           <button
             type="button"
             onClick={cycleVariant}
-            className="inline-flex h-9 items-center gap-1.5 rounded-md border border-[#E2DDD2] bg-[#FFFFFF] px-3 text-xs font-semibold text-[#17161B] hover:border-[#6C22A6] dark:border-[#242C40] dark:bg-[#111624] dark:text-[#F3F4F6]"
+            className="inline-flex h-9 items-center gap-1.5 rounded-md border border-[#E2DDD2] bg-[#FFFFFF] px-3 text-xs font-semibold text-[#17161B] hover:border-[#25788C] dark:border-[#242C40] dark:bg-[#111624] dark:text-[#F3F4F6]"
           >
             <RefreshCw className="h-3.5 w-3.5" />
             <span>نسخة بديلة (أ ← ب ← ج)</span>
@@ -186,7 +186,7 @@ export const ExamGeneratorView: React.FC<ExamGeneratorViewProps> = ({
             type="button"
             onClick={() => window.print()}
             disabled={!result.ok}
-            className="inline-flex h-9 items-center gap-1.5 rounded-md bg-[#6C22A6] px-4 text-xs font-semibold text-white hover:bg-[#571989] disabled:opacity-40 dark:bg-[#B779FF] dark:text-[#0A0E1A]"
+            className="inline-flex h-9 items-center gap-1.5 rounded-md bg-[#25788C] px-4 text-xs font-semibold text-white hover:bg-[#571989] disabled:opacity-40 dark:bg-[#62C3D8] dark:text-[#0A0E1A]"
           >
             <Printer className="h-3.5 w-3.5" />
             <span>طباعة الورقة (A4)</span>
@@ -205,7 +205,7 @@ export const ExamGeneratorView: React.FC<ExamGeneratorViewProps> = ({
             <select
               value={grade}
               onChange={(e) => handleGradeSelect(e.target.value)}
-              className="h-9 w-full rounded-md border border-[#E2DDD2] bg-[#FAF8F3] px-2.5 text-xs font-medium text-[#17161B] focus:border-[#6C22A6] focus:outline-none dark:border-[#242C40] dark:bg-[#0A0E1A] dark:text-[#F3F4F6]"
+              className="h-9 w-full rounded-md border border-[#E2DDD2] bg-[#FAF8F3] px-2.5 text-xs font-medium text-[#17161B] focus:border-[#25788C] focus:outline-none dark:border-[#242C40] dark:bg-[#0A0E1A] dark:text-[#F3F4F6]"
             >
               {GRADE_ORDER.map((g) => (
                 <option key={g} value={g}>
@@ -224,7 +224,7 @@ export const ExamGeneratorView: React.FC<ExamGeneratorViewProps> = ({
               <select
                 value={stream}
                 onChange={(e) => handleStreamSelect(e.target.value as StreamCode)}
-                className="h-9 w-full rounded-md border border-[#E2DDD2] bg-[#FAF8F3] px-2.5 text-xs font-medium text-[#17161B] focus:border-[#6C22A6] focus:outline-none dark:border-[#242C40] dark:bg-[#0A0E1A] dark:text-[#F3F4F6]"
+                className="h-9 w-full rounded-md border border-[#E2DDD2] bg-[#FAF8F3] px-2.5 text-xs font-medium text-[#17161B] focus:border-[#25788C] focus:outline-none dark:border-[#242C40] dark:bg-[#0A0E1A] dark:text-[#F3F4F6]"
               >
                 {(['SE', 'M', 'TM', 'GE', 'LP'] as StreamCode[]).map((st) => (
                   <option key={st} value={st}>
@@ -245,7 +245,7 @@ export const ExamGeneratorView: React.FC<ExamGeneratorViewProps> = ({
                     e.target.value as 'ALL' | 'DOM-NUM' | 'DOM-GEO' | 'DOM-MEA' | 'DOM-DAT'
                   )
                 }
-                className="h-9 w-full rounded-md border border-[#E2DDD2] bg-[#FAF8F3] px-2.5 text-xs font-medium text-[#17161B] focus:border-[#6C22A6] focus:outline-none dark:border-[#242C40] dark:bg-[#0A0E1A] dark:text-[#F3F4F6]"
+                className="h-9 w-full rounded-md border border-[#E2DDD2] bg-[#FAF8F3] px-2.5 text-xs font-medium text-[#17161B] focus:border-[#25788C] focus:outline-none dark:border-[#242C40] dark:bg-[#0A0E1A] dark:text-[#F3F4F6]"
               >
                 <option value="ALL">جميع الميادين الأربعة</option>
                 {DOMAIN_OPTIONS.map((d) => (
@@ -265,7 +265,7 @@ export const ExamGeneratorView: React.FC<ExamGeneratorViewProps> = ({
             <select
               value={mode}
               onChange={(e) => setMode(e.target.value as ExamMode)}
-              className="h-9 w-full rounded-md border border-[#E2DDD2] bg-[#FAF8F3] px-2.5 text-xs font-medium text-[#17161B] focus:border-[#6C22A6] focus:outline-none dark:border-[#242C40] dark:bg-[#0A0E1A] dark:text-[#F3F4F6]"
+              className="h-9 w-full rounded-md border border-[#E2DDD2] bg-[#FAF8F3] px-2.5 text-xs font-medium text-[#17161B] focus:border-[#25788C] focus:outline-none dark:border-[#242C40] dark:bg-[#0A0E1A] dark:text-[#F3F4F6]"
             >
               {(Object.keys(EXAM_MODE_LABELS_AR) as ExamMode[]).map((m) => (
                 <option key={m} value={m}>
@@ -317,7 +317,7 @@ export const ExamGeneratorView: React.FC<ExamGeneratorViewProps> = ({
                 type="checkbox"
                 checked={useParametric}
                 onChange={(e) => setUseParametric(e.target.checked)}
-                className="h-3.5 w-3.5 accent-[#6C22A6]"
+                className="h-3.5 w-3.5 accent-[#25788C]"
               />
               <span>تمارين بارامترية (النموذج {VARIANT_AR[variantLabel]})</span>
             </label>
@@ -327,7 +327,7 @@ export const ExamGeneratorView: React.FC<ExamGeneratorViewProps> = ({
                 type="checkbox"
                 checked={includeIngested}
                 onChange={(e) => setIncludeIngested(e.target.checked)}
-                className="h-3.5 w-3.5 accent-[#6C22A6]"
+                className="h-3.5 w-3.5 accent-[#25788C]"
               />
               <span>تضمين البنك المستورد (1AP–5AP)</span>
             </label>
@@ -346,7 +346,7 @@ export const ExamGeneratorView: React.FC<ExamGeneratorViewProps> = ({
           <button
             type="button"
             onClick={() => setSeedNonce((n) => n + 1)}
-            className="h-9 rounded-md bg-[#6C22A6] px-4 text-xs font-semibold text-white hover:bg-[#571989] dark:bg-[#B779FF] dark:text-[#0A0E1A]"
+            className="h-9 rounded-md bg-[#25788C] px-4 text-xs font-semibold text-white hover:bg-[#571989] dark:bg-[#62C3D8] dark:text-[#0A0E1A]"
           >
             توليد الامتحان والتصحيح النموذجي
           </button>
@@ -355,7 +355,7 @@ export const ExamGeneratorView: React.FC<ExamGeneratorViewProps> = ({
         {/* Conditional Student Mastery JSON editor for reassessment / retention */}
         {(mode === 'reassessment' || mode === 'retention') && (
           <div className="mt-4 border-t border-[#EFEAE0] pt-3 dark:border-[#1E2436]">
-            <label className="mb-1 block text-xs font-semibold text-[#6C22A6] dark:text-[#C084FC]">
+            <label className="mb-1 block text-xs font-semibold text-[#25788C] dark:text-[#62C3D8]">
               ملف إتقان التلميذ (يُستخدم لاستهداف المهارات الضعيفة في إعادة التقويم أو المتقنة في فحص الاحتفاظ)
             </label>
             <textarea
@@ -388,8 +388,8 @@ export const ExamGeneratorView: React.FC<ExamGeneratorViewProps> = ({
                 onClick={() => setSheetView('student')}
                 className={`h-9 rounded-md px-3.5 text-xs font-semibold transition-colors ${
                   sheetView === 'student'
-                    ? 'bg-[#6C22A6] text-white dark:bg-[#B779FF] dark:text-[#0A0E1A]'
-                    : 'border border-[#E2DDD2] bg-[#FFFFFF] text-[#17161B] hover:border-[#6C22A6] dark:border-[#242C40] dark:bg-[#111624] dark:text-[#E6E9F0]'
+                    ? 'bg-[#25788C] text-white dark:bg-[#62C3D8] dark:text-[#0A0E1A]'
+                    : 'border border-[#E2DDD2] bg-[#FFFFFF] text-[#17161B] hover:border-[#25788C] dark:border-[#242C40] dark:bg-[#111624] dark:text-[#E6E9F0]'
                 }`}
               >
                 ورقة التلميذ (A4)
@@ -399,8 +399,8 @@ export const ExamGeneratorView: React.FC<ExamGeneratorViewProps> = ({
                 onClick={() => setSheetView('teacher')}
                 className={`h-9 rounded-md px-3.5 text-xs font-semibold transition-colors ${
                   sheetView === 'teacher'
-                    ? 'bg-[#6C22A6] text-white dark:bg-[#B779FF] dark:text-[#0A0E1A]'
-                    : 'border border-[#E2DDD2] bg-[#FFFFFF] text-[#17161B] hover:border-[#6C22A6] dark:border-[#242C40] dark:bg-[#111624] dark:text-[#E6E9F0]'
+                    ? 'bg-[#25788C] text-white dark:bg-[#62C3D8] dark:text-[#0A0E1A]'
+                    : 'border border-[#E2DDD2] bg-[#FFFFFF] text-[#17161B] hover:border-[#25788C] dark:border-[#242C40] dark:bg-[#111624] dark:text-[#E6E9F0]'
                 }`}
               >
                 التصحيح النموذجي وسلّم التنقيط
@@ -410,7 +410,7 @@ export const ExamGeneratorView: React.FC<ExamGeneratorViewProps> = ({
             <div className="flex flex-wrap items-center gap-3 text-xs text-[#64606E] dark:text-[#94A3B8]">
               <span>
                 مجموع النقاط:{' '}
-                <strong className="font-mono-math text-[#7C3AED] dark:text-[#C9A0F0]">
+                <strong className="font-mono-math text-[#2D6A4F] dark:text-[#6EE7B7]">
                   {result.exam.audit.pointSum}/{result.exam.audit.targetPoints} ✓
                 </strong>
               </span>
@@ -420,7 +420,7 @@ export const ExamGeneratorView: React.FC<ExamGeneratorViewProps> = ({
               <button
                 type="button"
                 onClick={handleExportMasteryJson}
-                className="inline-flex items-center gap-1 font-medium text-[#6C22A6] hover:underline dark:text-[#C084FC]"
+                className="inline-flex items-center gap-1 font-medium text-[#25788C] hover:underline dark:text-[#62C3D8]"
               >
                 <Download className="h-3.5 w-3.5" />
                 <span>قالب الإتقان JSON</span>
@@ -428,7 +428,7 @@ export const ExamGeneratorView: React.FC<ExamGeneratorViewProps> = ({
               <button
                 type="button"
                 onClick={handleSendToUniverse}
-                className="font-medium text-[#6C22A6] hover:underline dark:text-[#C084FC]"
+                className="font-medium text-[#25788C] hover:underline dark:text-[#62C3D8]"
               >
                 تطبيق على الخريطة
               </button>
@@ -436,7 +436,7 @@ export const ExamGeneratorView: React.FC<ExamGeneratorViewProps> = ({
           </div>
 
           {masteryNotice && (
-            <p className="no-print mb-3 text-xs font-semibold text-[#7C3AED] dark:text-[#C9A0F0]">
+            <p className="no-print mb-3 text-xs font-semibold text-[#2D6A4F] dark:text-[#6EE7B7]">
               {masteryNotice}
             </p>
           )}
@@ -527,7 +527,7 @@ export const ExamGeneratorView: React.FC<ExamGeneratorViewProps> = ({
                   {sheetView === 'teacher' && (
                     <div className="mt-3 space-y-1.5 border-t border-dashed border-[#CFC9BC] pt-2.5 text-xs leading-relaxed text-[#222222]">
                       <div>
-                        <strong className="text-[#7C3AED]">الإجابة النموذجية: </strong>
+                        <strong className="text-[#2D6A4F]">الإجابة النموذجية: </strong>
                         <MathText text={ex.expected} />
                       </div>
                       <div>

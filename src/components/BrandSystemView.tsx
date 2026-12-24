@@ -191,7 +191,7 @@ export const BrandSystemView: React.FC<BrandSystemViewProps> = ({ subTab }) => {
                 ['التموضع السوقي (Positioning)', BRAND_STRATEGY_FOUNDATION.positioning],
               ].map(([label, text]) => (
                 <div key={label} className="grid gap-2 py-3.5 sm:grid-cols-[210px_1fr] sm:gap-6">
-                  <dt className="text-xs font-bold text-[#6C22A6] dark:text-[#C084FC]">{label}</dt>
+                  <dt className="text-xs font-bold text-[#25788C] dark:text-[#62C3D8]">{label}</dt>
                   <dd className="leading-relaxed text-[#17161B] dark:text-[#E6E9F0]">{text}</dd>
                 </div>
               ))}
@@ -220,13 +220,13 @@ export const BrandSystemView: React.FC<BrandSystemViewProps> = ({ subTab }) => {
 
             <div className="mt-4 grid gap-6 md:grid-cols-2">
               <div className="rounded-lg border border-[#E2DDD2] bg-[#FFFFFF] p-5 dark:border-[#242C40] dark:bg-[#111624]">
-                <div className="text-xs font-bold text-[#7C3AED] dark:text-[#C9A0F0]">
+                <div className="text-xs font-bold text-[#2D6A4F] dark:text-[#6EE7B7]">
                   ما يجب أن توصله العلامة
                 </div>
                 <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-[#17161B] dark:text-[#E6E9F0]">
                   {BRAND_STRATEGY_FOUNDATION.archetype.communicate.map((item) => (
                     <li key={item} className="flex items-start gap-2">
-                      <span className="font-mono-math mt-0.5 text-xs font-bold text-[#7C3AED] dark:text-[#C9A0F0]">
+                      <span className="font-mono-math mt-0.5 text-xs font-bold text-[#2D6A4F] dark:text-[#6EE7B7]">
                         ✓
                       </span>
                       <span>{item}</span>
@@ -321,7 +321,7 @@ export const BrandSystemView: React.FC<BrandSystemViewProps> = ({ subTab }) => {
                   key={card.title}
                   className="rounded-lg border border-[#E2DDD2] bg-[#FFFFFF] p-5 dark:border-[#242C40] dark:bg-[#111624]"
                 >
-                  <div className="text-[11px] font-semibold text-[#6C22A6] dark:text-[#C084FC]">
+                  <div className="text-[11px] font-semibold text-[#25788C] dark:text-[#62C3D8]">
                     {card.meta}
                   </div>
                   <h3 className="mt-1 text-sm font-bold text-[#17161B] dark:text-[#F3F4F6]">
@@ -361,7 +361,7 @@ export const BrandSystemView: React.FC<BrandSystemViewProps> = ({ subTab }) => {
                   onClick={() => setShowGrid((g) => !g)}
                   className={`inline-flex h-8 items-center gap-1.5 rounded-md border px-3 text-xs font-semibold transition-colors ${
                     showGrid
-                      ? 'border-[#6C22A6] bg-[#6C22A6] text-white dark:border-[#B779FF] dark:bg-[#B779FF] dark:text-[#0A0E1A]'
+                      ? 'border-[#25788C] bg-[#25788C] text-white dark:border-[#62C3D8] dark:bg-[#62C3D8] dark:text-[#0A0E1A]'
                       : 'border-[#E2DDD2] bg-[#FAF8F3] text-[#17161B] dark:border-[#242C40] dark:bg-[#0D1322] dark:text-[#E6E9F0]'
                   }`}
                 >
@@ -382,7 +382,7 @@ export const BrandSystemView: React.FC<BrandSystemViewProps> = ({ subTab }) => {
                 <button
                   type="button"
                   onClick={() => handleDownloadSvg('symbol', logoTone)}
-                  className="inline-flex h-8 items-center gap-1.5 rounded-md border border-[#E2DDD2] bg-[#FAF8F3] px-3 text-xs font-semibold text-[#17161B] hover:border-[#6C22A6] hover:text-[#6C22A6] dark:border-[#242C40] dark:bg-[#0D1322] dark:text-[#F3F4F6]"
+                  className="inline-flex h-8 items-center gap-1.5 rounded-md border border-[#E2DDD2] bg-[#FAF8F3] px-3 text-xs font-semibold text-[#17161B] hover:border-[#25788C] hover:text-[#25788C] dark:border-[#242C40] dark:bg-[#0D1322] dark:text-[#F3F4F6]"
                 >
                   <Download className="h-3.5 w-3.5" />
                   تنزيل SVG
@@ -430,7 +430,7 @@ export const BrandSystemView: React.FC<BrandSystemViewProps> = ({ subTab }) => {
                         onClick={() => setLogoScale(sz)}
                         className={`font-mono-math rounded border px-2.5 py-1 font-semibold ${
                           logoScale === sz
-                            ? 'border-[#6C22A6] bg-[#6C22A6] text-white dark:border-[#B779FF] dark:bg-[#B779FF] dark:text-[#0A0E1A]'
+                            ? 'border-[#25788C] bg-[#25788C] text-white dark:border-[#62C3D8] dark:bg-[#62C3D8] dark:text-[#0A0E1A]'
                             : 'border-[#E2DDD2] bg-[#FAF8F3] text-[#17161B] dark:border-[#242C40] dark:bg-[#0D1322] dark:text-[#E6E9F0]'
                         }`}
                       >
@@ -459,7 +459,7 @@ export const BrandSystemView: React.FC<BrandSystemViewProps> = ({ subTab }) => {
                         onClick={() => setLogoTone(t)}
                         className={`rounded border px-2.5 py-1.5 text-right font-semibold ${
                           logoTone === t
-                            ? 'border-[#6C22A6] bg-[#6C22A6]/10 text-[#6C22A6] dark:border-[#B779FF] dark:bg-[#B779FF]/15 dark:text-[#C084FC]'
+                            ? 'border-[#25788C] bg-[#25788C]/10 text-[#25788C] dark:border-[#62C3D8] dark:bg-[#62C3D8]/15 dark:text-[#62C3D8]'
                             : 'border-[#E2DDD2] bg-[#FAF8F3] text-[#64606E] dark:border-[#242C40] dark:bg-[#0D1322] dark:text-[#94A3B8]'
                         }`}
                       >
@@ -540,7 +540,7 @@ export const BrandSystemView: React.FC<BrandSystemViewProps> = ({ subTab }) => {
                           item.variant === 'app-icon' ? 'accent-tile' : 'full'
                         )
                       }
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#6C22A6] hover:underline dark:text-[#C084FC]"
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#25788C] hover:underline dark:text-[#62C3D8]"
                     >
                       <Download className="h-3.5 w-3.5" />
                       تنزيل SVG (نهاري)
@@ -577,7 +577,7 @@ export const BrandSystemView: React.FC<BrandSystemViewProps> = ({ subTab }) => {
                 {
                   title: 'تدرّجات لونية أو توهّج',
                   render: (
-                    <div className="rounded-lg bg-gradient-to-tr from-fuchsia-500 to-cyan-400 p-2 shadow-[0_0_20px_rgba(217,70,239,0.75)]">
+                    <div className="rounded-lg bg-gradient-to-tr from-[#25788C] to-cyan-400 p-2 shadow-[0_0_20px_rgba(217,70,239,0.75)]">
                       <QEDSymbolSvg size={40} tone="mono-white" />
                     </div>
                   ),
@@ -659,7 +659,7 @@ export const BrandSystemView: React.FC<BrandSystemViewProps> = ({ subTab }) => {
 
             <div className="mt-4 rounded-md border border-[#EFEAE0] bg-[#FAF8F3] p-4 text-base leading-relaxed text-[#17161B] dark:border-[#1E2436] dark:bg-[#0D1322] dark:text-[#F3F4F6]">
               <span>{bidiInputAr} </span>
-              <span className="math-ltr mx-1 rounded bg-[#FFFFFF] px-2 py-0.5 text-sm text-[#6C22A6] dark:bg-[#171D2E] dark:text-[#C084FC]">
+              <span className="math-ltr mx-1 rounded bg-[#FFFFFF] px-2 py-0.5 text-sm text-[#25788C] dark:bg-[#171D2E] dark:text-[#62C3D8]">
                 {bidiInputMath}
               </span>
               <span> ثم نطبّق الخاصية العكسية مع تصريح الاستقامية بنفس الترتيب.</span>
@@ -781,7 +781,7 @@ export const BrandSystemView: React.FC<BrandSystemViewProps> = ({ subTab }) => {
                   className="flex items-center justify-center text-white"
                   style={{
                     width: '10%',
-                    backgroundColor: paletteTheme === 'light' ? '#6C22A6' : '#B779FF',
+                    backgroundColor: paletteTheme === 'light' ? '#25788C' : '#62C3D8',
                     color: paletteTheme === 'light' ? '#FFFFFF' : '#0A0E1A',
                   }}
                 >
@@ -802,7 +802,7 @@ export const BrandSystemView: React.FC<BrandSystemViewProps> = ({ subTab }) => {
                     key={tok.id}
                     type="button"
                     onClick={() => handleCopy(`${tok.id}-${paletteTheme}`, v.hex)}
-                    className="group flex flex-col justify-between rounded-lg border border-[#E2DDD2] bg-[#FFFFFF] p-4 text-right transition-colors hover:border-[#6C22A6] dark:border-[#242C40] dark:bg-[#111624] dark:hover:border-[#B779FF]"
+                    className="group flex flex-col justify-between rounded-lg border border-[#E2DDD2] bg-[#FFFFFF] p-4 text-right transition-colors hover:border-[#25788C] dark:border-[#242C40] dark:bg-[#111624] dark:hover:border-[#62C3D8]"
                   >
                     <div>
                       <div className="flex items-center gap-3">
@@ -815,7 +815,7 @@ export const BrandSystemView: React.FC<BrandSystemViewProps> = ({ subTab }) => {
                             <span className="truncate text-xs font-bold text-[#17161B] dark:text-[#F3F4F6]">
                               {tok.nameAr}
                             </span>
-                            <span className="font-mono-math text-[11px] font-bold text-[#6C22A6] dark:text-[#C084FC]">
+                            <span className="font-mono-math text-[11px] font-bold text-[#25788C] dark:text-[#62C3D8]">
                               {isCopied ? 'نُسخ ✓' : v.hex}
                             </span>
                           </div>
@@ -859,7 +859,7 @@ export const BrandSystemView: React.FC<BrandSystemViewProps> = ({ subTab }) => {
                     className="flex items-center gap-3 border-b border-[#EFEAE0] pb-3 last:border-b-0 last:pb-0 dark:border-[#1E2436]"
                   >
                     <div
-                      className="h-9 w-9 shrink-0 border-2 border-[#6C22A6] bg-[#6C22A6]/8 dark:border-[#B779FF]"
+                      className="h-9 w-9 shrink-0 border-2 border-[#25788C] bg-[#25788C]/8 dark:border-[#62C3D8]"
                       style={{ borderRadius: r.px }}
                     />
                     <div className="min-w-0 flex-1 text-xs">
@@ -956,13 +956,13 @@ export const BrandSystemView: React.FC<BrandSystemViewProps> = ({ subTab }) => {
                     <button
                       type="button"
                       disabled={specimenLoading}
-                      className="inline-flex h-9 items-center gap-2 rounded-md bg-[#6C22A6] px-4 text-xs font-bold text-white transition-colors hover:bg-[#531882] disabled:opacity-60 dark:bg-[#B779FF] dark:text-[#0A0E1A] dark:hover:bg-[#CDA0FF]"
+                      className="inline-flex h-9 items-center gap-2 rounded-md bg-[#25788C] px-4 text-xs font-bold text-white transition-colors hover:bg-[#531882] disabled:opacity-60 dark:bg-[#62C3D8] dark:text-[#0A0E1A] dark:hover:bg-[#CDA0FF]"
                     >
                       {specimenLoading ? 'جارٍ التوليد…' : 'إجراء أساسي'}
                     </button>
                     <button
                       type="button"
-                      className="inline-flex h-9 items-center gap-2 rounded-md border border-[#E2DDD2] bg-[#FAF8F3] px-4 text-xs font-bold text-[#17161B] transition-colors hover:border-[#6C22A6] hover:text-[#6C22A6] dark:border-[#242C40] dark:bg-[#0D1322] dark:text-[#F3F4F6]"
+                      className="inline-flex h-9 items-center gap-2 rounded-md border border-[#E2DDD2] bg-[#FAF8F3] px-4 text-xs font-bold text-[#17161B] transition-colors hover:border-[#25788C] hover:text-[#25788C] dark:border-[#242C40] dark:bg-[#0D1322] dark:text-[#F3F4F6]"
                     >
                       إجراء ثانوي
                     </button>
@@ -1004,7 +1004,7 @@ export const BrandSystemView: React.FC<BrandSystemViewProps> = ({ subTab }) => {
                         onClick={() => setSpecimenTab(k)}
                         className={`rounded px-3 py-1 text-xs font-semibold transition-colors ${
                           specimenTab === k
-                            ? 'bg-[#FFFFFF] text-[#6C22A6] shadow-xs dark:bg-[#171D2E] dark:text-[#C084FC]'
+                            ? 'bg-[#FFFFFF] text-[#25788C] shadow-xs dark:bg-[#171D2E] dark:text-[#62C3D8]'
                             : 'text-[#64606E] hover:text-[#17161B] dark:text-[#94A3B8]'
                         }`}
                       >
@@ -1022,7 +1022,7 @@ export const BrandSystemView: React.FC<BrandSystemViewProps> = ({ subTab }) => {
                   >
                     <span
                       className={`inline-flex h-5 w-9 items-center rounded-full p-0.5 transition-colors ${
-                        specimenSwitch ? 'bg-[#6C22A6] dark:bg-[#B779FF]' : 'bg-[#D8D2C5] dark:bg-[#2D374E]'
+                        specimenSwitch ? 'bg-[#25788C] dark:bg-[#62C3D8]' : 'bg-[#D8D2C5] dark:bg-[#2D374E]'
                       }`}
                     >
                       <span
@@ -1037,7 +1037,7 @@ export const BrandSystemView: React.FC<BrandSystemViewProps> = ({ subTab }) => {
 
                 {/* Semantic Alerts (No hue-only, no thick left bar) */}
                 <div className="space-y-2 border-t border-[#EFEAE0] pt-4 text-xs dark:border-[#1E2436]">
-                  <div className="flex items-start gap-2 rounded-md border border-[#7C3AED]/30 bg-[#7C3AED]/6 px-3.5 py-2.5 text-[#7C3AED] dark:border-[#C9A0F0]/30 dark:bg-[#7C3AED]/15 dark:text-[#C9A0F0]">
+                  <div className="flex items-start gap-2 rounded-md border border-[#2D6A4F]/30 bg-[#2D6A4F]/6 px-3.5 py-2.5 text-[#2D6A4F] dark:border-[#6EE7B7]/30 dark:bg-[#2D6A4F]/15 dark:text-[#6EE7B7]">
                     <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
                     <span>
                       <strong>إتقان مستقل:</strong> أتمّ التلميذ خطوة PGCD دون تلميحات — تُستثنى من
@@ -1097,7 +1097,7 @@ export const BrandSystemView: React.FC<BrandSystemViewProps> = ({ subTab }) => {
                       specimenInputState === 'error'
                         ? 'border-[#B42318] dark:border-[#F87171]'
                         : specimenInputState === 'success'
-                          ? 'border-[#7C3AED] dark:border-[#C9A0F0]'
+                          ? 'border-[#2D6A4F] dark:border-[#6EE7B7]'
                           : 'border-[#E2DDD2] dark:border-[#242C40]'
                     }`}
                   />
@@ -1106,7 +1106,7 @@ export const BrandSystemView: React.FC<BrandSystemViewProps> = ({ subTab }) => {
                       specimenInputState === 'error'
                         ? 'font-semibold text-[#B42318] dark:text-[#F87171]'
                         : specimenInputState === 'success'
-                          ? 'font-semibold text-[#7C3AED] dark:text-[#C9A0F0]'
+                          ? 'font-semibold text-[#2D6A4F] dark:text-[#6EE7B7]'
                           : 'text-[#64606E] dark:text-[#94A3B8]'
                     }`}
                   >
@@ -1144,7 +1144,7 @@ export const BrandSystemView: React.FC<BrandSystemViewProps> = ({ subTab }) => {
                           <td className="font-mono-math py-2 text-left text-[#64606E] dark:text-[#94A3B8]">
                             {count}
                           </td>
-                          <td className="font-mono-math py-2 text-left font-bold text-[#7C3AED] dark:text-[#C9A0F0]">
+                          <td className="font-mono-math py-2 text-left font-bold text-[#2D6A4F] dark:text-[#6EE7B7]">
                             {pct}
                           </td>
                         </tr>
@@ -1181,7 +1181,7 @@ export const BrandSystemView: React.FC<BrandSystemViewProps> = ({ subTab }) => {
                     onClick={() => setTokenFormat('css')}
                     className={`rounded px-2.5 py-1 text-xs font-bold ${
                       tokenFormat === 'css'
-                        ? 'bg-[#6C22A6] text-white dark:bg-[#B779FF] dark:text-[#0A0E1A]'
+                        ? 'bg-[#25788C] text-white dark:bg-[#62C3D8] dark:text-[#0A0E1A]'
                         : 'text-[#64606E] hover:text-[#17161B] dark:text-[#94A3B8]'
                     }`}
                   >
@@ -1192,7 +1192,7 @@ export const BrandSystemView: React.FC<BrandSystemViewProps> = ({ subTab }) => {
                     onClick={() => setTokenFormat('json')}
                     className={`rounded px-2.5 py-1 text-xs font-bold ${
                       tokenFormat === 'json'
-                        ? 'bg-[#6C22A6] text-white dark:bg-[#B779FF] dark:text-[#0A0E1A]'
+                        ? 'bg-[#25788C] text-white dark:bg-[#62C3D8] dark:text-[#0A0E1A]'
                         : 'text-[#64606E] hover:text-[#17161B] dark:text-[#94A3B8]'
                     }`}
                   >
@@ -1214,10 +1214,10 @@ export const BrandSystemView: React.FC<BrandSystemViewProps> = ({ subTab }) => {
                   onClick={() =>
                     handleCopy('tokens-code', tokenFormat === 'css' ? tokensCss : tokensJson)
                   }
-                  className="inline-flex h-8 items-center gap-1.5 rounded-md border border-[#E2DDD2] bg-[#FAF8F3] px-3 text-xs font-semibold text-[#17161B] hover:border-[#6C22A6] dark:border-[#242C40] dark:bg-[#0D1322] dark:text-[#F3F4F6]"
+                  className="inline-flex h-8 items-center gap-1.5 rounded-md border border-[#E2DDD2] bg-[#FAF8F3] px-3 text-xs font-semibold text-[#17161B] hover:border-[#25788C] dark:border-[#242C40] dark:bg-[#0D1322] dark:text-[#F3F4F6]"
                 >
                   {copiedId === 'tokens-code' ? (
-                    <Check className="h-3.5 w-3.5 text-[#7C3AED]" />
+                    <Check className="h-3.5 w-3.5 text-[#2D6A4F]" />
                   ) : (
                     <Copy className="h-3.5 w-3.5" />
                   )}
@@ -1232,7 +1232,7 @@ export const BrandSystemView: React.FC<BrandSystemViewProps> = ({ subTab }) => {
                       tokenFormat === 'css' ? 'text/css;charset=utf-8' : 'application/json;charset=utf-8'
                     )
                   }
-                  className="inline-flex h-8 items-center gap-1.5 rounded-md bg-[#6C22A6] px-3 text-xs font-bold text-white hover:bg-[#531882] dark:bg-[#B779FF] dark:text-[#0A0E1A]"
+                  className="inline-flex h-8 items-center gap-1.5 rounded-md bg-[#25788C] px-3 text-xs font-bold text-white hover:bg-[#531882] dark:bg-[#62C3D8] dark:text-[#0A0E1A]"
                 >
                   <Download className="h-3.5 w-3.5" />
                   تنزيل {tokenFormat === 'css' ? 'qed-tokens.css' : 'qed-tokens.json'}
@@ -1252,13 +1252,13 @@ export const BrandSystemView: React.FC<BrandSystemViewProps> = ({ subTab }) => {
                       <span className="font-mono-math font-bold text-[#17161B] dark:text-[#F3F4F6]">
                         {s.token}
                       </span>
-                      <span className="font-mono-math text-[11px] text-[#6C22A6] dark:text-[#C084FC]">
+                      <span className="font-mono-math text-[11px] text-[#25788C] dark:text-[#62C3D8]">
                         {s.px} ({s.rem})
                       </span>
                     </div>
                     <div className="mt-1 flex items-center gap-2">
                       <div
-                        className="h-2 shrink-0 rounded-xs bg-[#6C22A6] dark:bg-[#B779FF]"
+                        className="h-2 shrink-0 rounded-xs bg-[#25788C] dark:bg-[#62C3D8]"
                         style={{ width: s.px }}
                       />
                       <span className="truncate text-[11px] text-[#64606E] dark:text-[#94A3B8]">
@@ -1289,7 +1289,7 @@ export const BrandSystemView: React.FC<BrandSystemViewProps> = ({ subTab }) => {
                   onClick={() => setSimulateReducedMotion((r) => !r)}
                   className={`h-8 rounded-md border px-3 text-xs font-semibold ${
                     simulateReducedMotion
-                      ? 'border-[#7C3AED] bg-[#7C3AED]/10 text-[#7C3AED] dark:text-[#C9A0F0]'
+                      ? 'border-[#2D6A4F] bg-[#2D6A4F]/10 text-[#2D6A4F] dark:text-[#6EE7B7]'
                       : 'border-[#E2DDD2] bg-[#FAF8F3] text-[#64606E] dark:border-[#242C40] dark:bg-[#0D1322] dark:text-[#94A3B8]'
                   }`}
                 >
@@ -1313,7 +1313,7 @@ export const BrandSystemView: React.FC<BrandSystemViewProps> = ({ subTab }) => {
                   className="rounded-md border border-[#EFEAE0] bg-[#FAF8F3] p-3.5 dark:border-[#1E2436] dark:bg-[#0D1322]"
                 >
                   <div className="flex items-center justify-between text-xs">
-                    <span className="font-mono-math font-bold text-[#6C22A6] dark:text-[#C084FC]">
+                    <span className="font-mono-math font-bold text-[#25788C] dark:text-[#62C3D8]">
                       {m.duration}
                     </span>
                     <span className="font-mono-math text-[10.5px] text-[#64606E] dark:text-[#94A3B8]">
@@ -1322,7 +1322,7 @@ export const BrandSystemView: React.FC<BrandSystemViewProps> = ({ subTab }) => {
                   </div>
                   <div className="mt-3 h-1.5 overflow-hidden rounded-[2px] bg-[#E2DDD2] dark:bg-[#1E2436]">
                     <div
-                      className="h-full w-full origin-right bg-[#6C22A6] dark:bg-[#B779FF]"
+                      className="h-full w-full origin-right bg-[#25788C] dark:bg-[#62C3D8]"
                       style={{
                         transform: motionPulseKey % 2 === 1 ? 'scaleX(0.35)' : 'scaleX(1)',
                         transition: simulateReducedMotion
@@ -1413,7 +1413,7 @@ export const BrandSystemView: React.FC<BrandSystemViewProps> = ({ subTab }) => {
                       <td className="px-4 py-2.5 font-bold text-[#17161B] dark:text-[#F3F4F6]">
                         {row.axis}
                       </td>
-                      <td className="px-3 py-2.5 font-bold text-[#7C3AED] dark:text-[#C9A0F0]">
+                      <td className="px-3 py-2.5 font-bold text-[#2D6A4F] dark:text-[#6EE7B7]">
                         ✓ {row.status}
                       </td>
                       <td className="px-4 py-2.5 text-[#64606E] dark:text-[#CBD5E1]">
@@ -1436,7 +1436,7 @@ export const BrandSystemView: React.FC<BrandSystemViewProps> = ({ subTab }) => {
           {/* 1. Core Principle (Asymmetric Editorial Split — Zero Box Clutter) */}
           <section className="grid gap-6 border-b border-[#E2DDD2] pb-8 lg:grid-cols-[240px_1fr] dark:border-[#242C40]">
             <div>
-              <div className="font-mono-math text-[11px] font-bold text-[#6C22A6] dark:text-[#C084FC]">
+              <div className="font-mono-math text-[11px] font-bold text-[#25788C] dark:text-[#62C3D8]">
                 01 · CORE PRINCIPLE
               </div>
               <h2 className="mt-1 text-base font-bold text-[#17161B] dark:text-[#F3F4F6]">
@@ -1492,7 +1492,7 @@ export const BrandSystemView: React.FC<BrandSystemViewProps> = ({ subTab }) => {
                     </ul>
                   </div>
 
-                  <div className="mt-4 border-t border-[#EFEAE0] pt-3 text-[11.5px] leading-relaxed text-[#7C3AED] dark:border-[#1E2436] dark:text-[#C9A0F0]">
+                  <div className="mt-4 border-t border-[#EFEAE0] pt-3 text-[11.5px] leading-relaxed text-[#2D6A4F] dark:border-[#1E2436] dark:text-[#6EE7B7]">
                     <strong>البديل المُنفَّذ في QED: </strong>
                     {group.qedEnforcement}
                   </div>
@@ -1513,7 +1513,7 @@ export const BrandSystemView: React.FC<BrandSystemViewProps> = ({ subTab }) => {
                     <dt className="font-bold text-[#17161B] dark:text-[#F3F4F6]">{p.domain}</dt>
                     <dd className="space-y-1.5">
                       <p className="leading-relaxed text-[#17161B] dark:text-[#E6E9F0]">{p.rule}</p>
-                      <p className="leading-relaxed text-[#6C22A6] dark:text-[#C084FC]">
+                      <p className="leading-relaxed text-[#25788C] dark:text-[#62C3D8]">
                         <strong>في QED: </strong>
                         {p.qedProof}
                       </p>
@@ -1530,7 +1530,7 @@ export const BrandSystemView: React.FC<BrandSystemViewProps> = ({ subTab }) => {
               <ol className="mt-4 space-y-3 border-t border-[#E2DDD2] pt-4 text-xs dark:border-[#242C40]">
                 {PHASE13_ANTI_SLOP_STANDARD.originalitySteps.map((step, i) => (
                   <li key={step} className="flex items-start gap-3">
-                    <span className="font-mono-math mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-[3px] border border-[#E2DDD2] text-[10.5px] font-bold text-[#6C22A6] dark:border-[#242C40] dark:text-[#C084FC]">
+                    <span className="font-mono-math mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-[3px] border border-[#E2DDD2] text-[10.5px] font-bold text-[#25788C] dark:border-[#242C40] dark:text-[#62C3D8]">
                       0{i + 1}
                     </span>
                     <span className="leading-relaxed text-[#17161B] dark:text-[#E6E9F0]">{step}</span>
@@ -1554,7 +1554,7 @@ export const BrandSystemView: React.FC<BrandSystemViewProps> = ({ subTab }) => {
           <section className="border-t-2 border-[#17161B] pt-6 dark:border-[#334155]">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
-                <div className="font-mono-math text-[11px] font-bold text-[#6C22A6] dark:text-[#C084FC]">
+                <div className="font-mono-math text-[11px] font-bold text-[#25788C] dark:text-[#62C3D8]">
                   05 · DESIGN REVIEW — REJECTION TEST
                 </div>
                 <h2 className="mt-1 text-lg font-bold text-[#17161B] dark:text-[#F3F4F6]">
@@ -1572,7 +1572,7 @@ export const BrandSystemView: React.FC<BrandSystemViewProps> = ({ subTab }) => {
                   <div
                     className={`font-mono-math text-lg font-bold ${
                       rejectionScore.passed === rejectionScore.total
-                        ? 'text-[#7C3AED] dark:text-[#C9A0F0]'
+                        ? 'text-[#2D6A4F] dark:text-[#6EE7B7]'
                         : 'text-[#B42318] dark:text-[#F87171]'
                     }`}
                   >
@@ -1593,7 +1593,7 @@ export const BrandSystemView: React.FC<BrandSystemViewProps> = ({ subTab }) => {
                     }
                     setRejectionAnswers(reset);
                   }}
-                  className="h-8 rounded-md border border-[#E2DDD2] bg-[#FFFFFF] px-3 text-xs font-semibold text-[#17161B] hover:border-[#6C22A6] dark:border-[#242C40] dark:bg-[#111624] dark:text-[#F3F4F6]"
+                  className="h-8 rounded-md border border-[#E2DDD2] bg-[#FFFFFF] px-3 text-xs font-semibold text-[#17161B] hover:border-[#25788C] dark:border-[#242C40] dark:bg-[#111624] dark:text-[#F3F4F6]"
                 >
                   إعادة ضبط المراجعة
                 </button>
@@ -1609,8 +1609,8 @@ export const BrandSystemView: React.FC<BrandSystemViewProps> = ({ subTab }) => {
                   onClick={() => setAuditScreenId(sc.id)}
                   className={`rounded-md border px-3 py-1.5 text-xs font-semibold transition-colors ${
                     auditScreenId === sc.id
-                      ? 'border-[#17161B] bg-[#17161B] text-white dark:border-[#B779FF] dark:bg-[#B779FF] dark:text-[#0A0E1A]'
-                      : 'border-[#E2DDD2] bg-[#FFFFFF] text-[#64606E] hover:border-[#6C22A6] hover:text-[#17161B] dark:border-[#242C40] dark:bg-[#111624] dark:text-[#94A3B8]'
+                      ? 'border-[#17161B] bg-[#17161B] text-white dark:border-[#62C3D8] dark:bg-[#62C3D8] dark:text-[#0A0E1A]'
+                      : 'border-[#E2DDD2] bg-[#FFFFFF] text-[#64606E] hover:border-[#25788C] hover:text-[#17161B] dark:border-[#242C40] dark:bg-[#111624] dark:text-[#94A3B8]'
                   }`}
                 >
                   {sc.label}
@@ -1652,7 +1652,7 @@ export const BrandSystemView: React.FC<BrandSystemViewProps> = ({ subTab }) => {
                           ans === true
                             ? q.failIfYes
                               ? 'border-[#B42318] bg-[#B42318] text-white'
-                              : 'border-[#7C3AED] bg-[#7C3AED] text-white'
+                              : 'border-[#2D6A4F] bg-[#2D6A4F] text-white'
                             : 'border-[#E2DDD2] bg-[#FFFFFF] text-[#64606E] dark:border-[#242C40] dark:bg-[#111624] dark:text-[#94A3B8]'
                         }`}
                       >
@@ -1664,7 +1664,7 @@ export const BrandSystemView: React.FC<BrandSystemViewProps> = ({ subTab }) => {
                         className={`h-7 rounded border px-2.5 text-xs font-bold transition-colors ${
                           ans === false
                             ? q.failIfYes
-                              ? 'border-[#7C3AED] bg-[#7C3AED] text-white'
+                              ? 'border-[#2D6A4F] bg-[#2D6A4F] text-white'
                               : 'border-[#B42318] bg-[#B42318] text-white'
                             : 'border-[#E2DDD2] bg-[#FFFFFF] text-[#64606E] dark:border-[#242C40] dark:bg-[#111624] dark:text-[#94A3B8]'
                         }`}
@@ -1674,7 +1674,7 @@ export const BrandSystemView: React.FC<BrandSystemViewProps> = ({ subTab }) => {
                       <span
                         className={`font-mono-math w-11 text-left text-[11px] font-bold ${
                           isPassing
-                            ? 'text-[#7C3AED] dark:text-[#C9A0F0]'
+                            ? 'text-[#2D6A4F] dark:text-[#6EE7B7]'
                             : 'text-[#B42318] dark:text-[#F87171]'
                         }`}
                       >
@@ -1695,7 +1695,7 @@ export const BrandSystemView: React.FC<BrandSystemViewProps> = ({ subTab }) => {
             <ol className="mt-4 grid gap-x-8 gap-y-3 border-t border-[#E2DDD2] pt-4 text-xs sm:grid-cols-2 lg:grid-cols-3 dark:border-[#242C40]">
               {PHASE13_ANTI_SLOP_STANDARD.acceptanceCriteria.map((item, i) => (
                 <li key={item} className="flex items-start gap-2.5 leading-relaxed">
-                  <span className="font-mono-math font-bold text-[#7C3AED] dark:text-[#C9A0F0]">
+                  <span className="font-mono-math font-bold text-[#2D6A4F] dark:text-[#6EE7B7]">
                     0{i + 1}
                   </span>
                   <span className="text-[#17161B] dark:text-[#E6E9F0]">{item}</span>

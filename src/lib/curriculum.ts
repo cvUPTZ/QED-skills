@@ -80,8 +80,8 @@ export const DOMAIN_META: Record<
     fullCode: 'DOM-NUM',
     labelAr: 'الأعداد والحساب',
     shortAr: 'الأعداد',
-    colorLight: '#6C22A6',
-    colorDark: '#C084FC',
+    colorLight: '#25788C',
+    colorDark: '#62C3D8',
   },
   GEO: {
     code: 'GEO',
@@ -96,8 +96,8 @@ export const DOMAIN_META: Record<
     fullCode: 'DOM-MEA',
     labelAr: 'المقادير والقياس',
     shortAr: 'القياس',
-    colorLight: '#7C3AED',
-    colorDark: '#C9A0F0',
+    colorLight: '#2D6A4F',
+    colorDark: '#6EE7B7',
   },
   DAT: {
     code: 'DAT',

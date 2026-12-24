@@ -28,7 +28,7 @@ export type PenInk = 'blue' | 'teal' | 'red' | 'ink';
 
 const INK_COLOR: Record<PenInk, string> = {
   blue: 'var(--blue,#164E9F)',
-  teal: 'var(--teal,#9B27E0)',
+  teal: 'var(--teal,#25788C)',
   red: 'var(--red,#B83227)',
   ink: 'var(--ink,#141C1A)',
 };
@@ -319,7 +319,7 @@ function computeAngleDeg(
 
 const CSS = `
 .gp{border:1px solid var(--border-strong,#B6C2BC);border-top:2px solid var(--ink,#141C1A);border-radius:3px;overflow:hidden;background:var(--sheet,#fff);font-family:'Tajawal',system-ui,sans-serif}
-.gp-tip{padding:7px 12px;border-bottom:1px solid var(--border,#D9E0DC);background:color-mix(in srgb,var(--teal,#9B27E0) 5%,var(--sheet,#fff));font-size:13.5px;color:var(--muted,#4D5D57);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.gp-tip{padding:7px 12px;border-bottom:1px solid var(--border,#D9E0DC);background:color-mix(in srgb,var(--teal,#25788C) 5%,var(--sheet,#fff));font-size:13.5px;color:var(--muted,#4D5D57);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
 .gp-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;
   border-bottom:1px solid var(--border,#D9E0DC);background:var(--band,#F3F5F2)}
 .gp-subbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:7px 12px;
@@ -328,8 +328,8 @@ const CSS = `
 .gp-btn{min-height:34px;padding:0 10px;border:1px solid var(--border-strong,#B6C2BC);border-radius:3px;background:var(--sheet,#fff);color:var(--ink,#141C1A);
   font-family:'Alexandria',sans-serif;font-size:12px;font-weight:600;white-space:nowrap;cursor:pointer;
   transition:background-color 110ms ease,color 110ms ease,border-color 110ms ease}
-.gp-btn:hover{border-color:var(--teal,#9B27E0);color:var(--teal,#9B27E0)}
-.gp-btn[aria-pressed=true]{background:var(--teal,#9B27E0);border-color:var(--teal,#9B27E0);color:var(--teal-ink,#FDFCF9)}
+.gp-btn:hover{border-color:var(--teal,#25788C);color:var(--teal,#25788C)}
+.gp-btn[aria-pressed=true]{background:var(--teal,#25788C);border-color:var(--teal,#25788C);color:var(--teal-ink,#FDFCF9)}
 .gp-btn.sub{min-height:30px;padding:0 9px;font-size:11.5px}
 .gp-btn.danger{border-color:color-mix(in srgb,var(--red,#B83227) 42%,var(--border-strong,#B6C2BC));color:var(--red,#B83227);background:transparent}
 .gp-btn.danger:hover{background:var(--red,#B83227);border-color:var(--red,#B83227);color:#fff}
@@ -337,16 +337,16 @@ const CSS = `
 .gp-ink[aria-pressed=true]{border-color:var(--ink,#141C1A);box-shadow:inset 0 0 0 2px var(--sheet,#fff)}
 .gp-fn-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:7px 12px;border-bottom:1px solid var(--border,#D9E0DC);background:var(--band,#F3F5F2)}
 .gp-fn-input{min-height:32px;flex:1 1 160px;max-width:260px;padding:0 10px;border:1px solid var(--border-strong,#B6C2BC);border-radius:3px;background:var(--sheet,#fff);color:var(--ink,#141C1A);font-family:'STIX Two Text',serif;font-size:15px;direction:ltr;text-align:left}
-.gp-fn-input:focus{outline:none;border-color:var(--teal,#9B27E0)}
+.gp-fn-input:focus{outline:none;border-color:var(--teal,#25788C)}
 .gp-canvas-wrap{position:relative;width:100%;overflow:hidden;touch-action:none;user-select:none;background:var(--sheet,#fff)}
 .gp-svg{display:block;width:100%;height:auto;cursor:crosshair}
 .gp-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:9px 14px;
   border-top:1px solid var(--border,#D9E0DC);background:var(--band,#F3F5F2);font-size:14px}
 .gp-coords{font-family:'STIX Two Text',serif;direction:ltr;color:var(--blue,#164E9F);font-weight:700}
-.gp-measure{font-family:'STIX Two Text',serif;direction:ltr;color:var(--teal,#9B27E0);font-weight:700;font-variant-numeric:tabular-nums}
-.gp-ins{font-family:'Alexandria',sans-serif;font-size:12.5px;font-weight:600;color:var(--teal,#9B27E0);
-  border-bottom:1.5px solid color-mix(in srgb,var(--teal,#9B27E0) 45%,transparent);padding:2px 0;background:none;cursor:pointer}
-.gp-ins:hover{border-bottom-color:var(--teal,#9B27E0)}
+.gp-measure{font-family:'STIX Two Text',serif;direction:ltr;color:var(--teal,#25788C);font-weight:700;font-variant-numeric:tabular-nums}
+.gp-ins{font-family:'Alexandria',sans-serif;font-size:12.5px;font-weight:600;color:var(--teal,#25788C);
+  border-bottom:1.5px solid color-mix(in srgb,var(--teal,#25788C) 45%,transparent);padding:2px 0;background:none;cursor:pointer}
+.gp-ins:hover{border-bottom-color:var(--teal,#25788C)}
 `;
 
 let styled = false;
@@ -857,7 +857,7 @@ export const GeoGraphPad: React.FC<GeoGraphPadProps> = ({
                 <button
                   type="button"
                   className="gp-btn sub"
-                  style={{ borderColor: 'var(--teal,#9B27E0)', color: 'var(--teal,#9B27E0)' }}
+                  style={{ borderColor: 'var(--teal,#25788C)', color: 'var(--teal,#25788C)' }}
                   onClick={closeActivePolygon}
                 >
                   أغلق المضلّع ({pendingPts.length})
@@ -932,8 +932,8 @@ export const GeoGraphPad: React.FC<GeoGraphPadProps> = ({
                 {(
                   [
                     { id: 'blue', label: 'أزرق', bg: '#4F46E5' },
-                    { id: 'teal', label: 'بنفسجي', bg: '#9B27E0' },
-                    { id: 'red', label: 'أحمر', bg: '#E5484D' },
+                    { id: 'teal', label: 'بنفسجي', bg: '#25788C' },
+                    { id: 'red', label: 'أحمر', bg: '#C83E2B' },
                     { id: 'ink', label: 'أسود', bg: '#0A0E1A' },
                   ] as Array<{ id: PenInk; label: string; bg: string }>
                 ).map((c) => (
@@ -975,7 +975,7 @@ export const GeoGraphPad: React.FC<GeoGraphPadProps> = ({
                 type="button"
                 className="gp-btn sub"
                 onClick={() => handleAddCurve()}
-                style={{ borderColor: 'var(--teal,#9B27E0)', color: 'var(--teal,#9B27E0)' }}
+                style={{ borderColor: 'var(--teal,#25788C)', color: 'var(--teal,#25788C)' }}
               >
                 ارسم المنحنى
               </button>
@@ -1313,7 +1313,7 @@ export const GeoGraphPad: React.FC<GeoGraphPadProps> = ({
                       cy={toSvgY(pt.y)}
                       r={4}
                       fill="none"
-                      stroke="var(--teal,#9B27E0)"
+                      stroke="var(--teal,#25788C)"
                       strokeWidth={1.8}
                     />
                     <text
@@ -1322,7 +1322,7 @@ export const GeoGraphPad: React.FC<GeoGraphPadProps> = ({
                       fontSize="12"
                       fontWeight="700"
                       fontFamily="'STIX Two Text',serif"
-                      fill="var(--teal,#9B27E0)"
+                      fill="var(--teal,#25788C)"
                     >
                       {pt.name}({fmtCoord(pt.x)};{fmtCoord(pt.y)})
                     </text>
@@ -1336,7 +1336,7 @@ export const GeoGraphPad: React.FC<GeoGraphPadProps> = ({
                       cy={toSvgY(0)}
                       r={4}
                       fill="none"
-                      stroke="var(--teal,#9B27E0)"
+                      stroke="var(--teal,#25788C)"
                       strokeWidth={1.8}
                     />
                     <text
@@ -1346,7 +1346,7 @@ export const GeoGraphPad: React.FC<GeoGraphPadProps> = ({
                       fontWeight="700"
                       textAnchor="middle"
                       fontFamily="'STIX Two Text',serif"
-                      fill="var(--teal,#9B27E0)"
+                      fill="var(--teal,#25788C)"
                     >
                       {pt.name}
                     </text>

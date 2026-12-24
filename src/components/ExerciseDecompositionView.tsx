@@ -447,7 +447,7 @@ export const ExerciseDecompositionView: React.FC<ExerciseDecompositionViewProps>
           type="button"
           onClick={handleExportItemJson}
           disabled={!activeEntry}
-          className="inline-flex h-9 items-center gap-1.5 rounded-md border border-[#E2DDD2] bg-[#FFFFFF] px-3 text-xs font-semibold text-[#17161B] hover:border-[#6C22A6] disabled:opacity-40 dark:border-[#242C40] dark:bg-[#111624] dark:text-[#F3F4F6]"
+          className="inline-flex h-9 items-center gap-1.5 rounded-md border border-[#E2DDD2] bg-[#FFFFFF] px-3 text-xs font-semibold text-[#17161B] hover:border-[#25788C] disabled:opacity-40 dark:border-[#242C40] dark:bg-[#111624] dark:text-[#F3F4F6]"
         >
           <Download className="h-3.5 w-3.5" />
           <span>تصدير تفكيك التمرين JSON</span>
@@ -466,11 +466,11 @@ export const ExerciseDecompositionView: React.FC<ExerciseDecompositionViewProps>
         </span>
         <span>
           3. الخطوات المفكّكة:{' '}
-          <strong className="font-mono-math text-[#6C22A6] dark:text-[#C084FC]">{stats.steps}</strong>
+          <strong className="font-mono-math text-[#25788C] dark:text-[#62C3D8]">{stats.steps}</strong>
         </span>
         <span>
           تمارين متعددة الخطوات:{' '}
-          <strong className="font-mono-math text-[#7C3AED] dark:text-[#C9A0F0]">
+          <strong className="font-mono-math text-[#2D6A4F] dark:text-[#6EE7B7]">
             {stats.multiStepCount}
           </strong>
         </span>
@@ -489,7 +489,7 @@ export const ExerciseDecompositionView: React.FC<ExerciseDecompositionViewProps>
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="بحث برمز التمرين، المهارة، أو النتيجة..."
-            className="h-9 w-full rounded-md border border-[#E2DDD2] bg-[#FFFFFF] pr-9 pl-3 text-xs text-[#17161B] focus:border-[#6C22A6] focus:outline-none dark:border-[#242C40] dark:bg-[#111624] dark:text-[#F3F4F6]"
+            className="h-9 w-full rounded-md border border-[#E2DDD2] bg-[#FFFFFF] pr-9 pl-3 text-xs text-[#17161B] focus:border-[#25788C] focus:outline-none dark:border-[#242C40] dark:bg-[#111624] dark:text-[#F3F4F6]"
           />
         </div>
 
@@ -501,8 +501,8 @@ export const ExerciseDecompositionView: React.FC<ExerciseDecompositionViewProps>
               onClick={() => setGradeFilter(g)}
               className={`font-mono-math h-9 rounded-md border px-2.5 text-xs font-semibold transition-colors ${
                 gradeFilter === g
-                  ? 'border-[#6C22A6] bg-[#6C22A6] text-white dark:border-[#B779FF] dark:bg-[#B779FF] dark:text-[#0A0E1A]'
-                  : 'border-[#E2DDD2] bg-[#FFFFFF] text-[#17161B] hover:border-[#6C22A6] dark:border-[#242C40] dark:bg-[#111624] dark:text-[#E6E9F0]'
+                  ? 'border-[#25788C] bg-[#25788C] text-white dark:border-[#62C3D8] dark:bg-[#62C3D8] dark:text-[#0A0E1A]'
+                  : 'border-[#E2DDD2] bg-[#FFFFFF] text-[#17161B] hover:border-[#25788C] dark:border-[#242C40] dark:bg-[#111624] dark:text-[#E6E9F0]'
               }`}
             >
               {g === 'ALL' ? 'الكل' : g}
@@ -515,7 +515,7 @@ export const ExerciseDecompositionView: React.FC<ExerciseDecompositionViewProps>
             type="checkbox"
             checked={multiStepOnly}
             onChange={(e) => setMultiStepOnly(e.target.checked)}
-            className="h-3.5 w-3.5 accent-[#6C22A6]"
+            className="h-3.5 w-3.5 accent-[#25788C]"
           />
           <span>متعددة الخطوات فقط ({stats.multiStepCount})</span>
         </label>
@@ -546,7 +546,7 @@ export const ExerciseDecompositionView: React.FC<ExerciseDecompositionViewProps>
                   {/* Document Group Header (Layer 1) */}
                   <div className="flex items-center justify-between gap-2 bg-[#FAF8F3] px-3.5 py-2 text-[11px] dark:bg-[#0D1220]">
                     <div className="min-w-0">
-                      <span className="font-mono-math ml-1.5 font-bold text-[#6C22A6] dark:text-[#C084FC]">
+                      <span className="font-mono-math ml-1.5 font-bold text-[#25788C] dark:text-[#62C3D8]">
                         {doc.grade}
                       </span>
                       <span className="font-semibold text-[#17161B] dark:text-[#F3F4F6]">
@@ -580,7 +580,7 @@ export const ExerciseDecompositionView: React.FC<ExerciseDecompositionViewProps>
                           }}
                           className={`block w-full px-3.5 py-2.5 text-right transition-colors ${
                             isSel
-                              ? 'bg-[#6C22A6]/8 dark:bg-[#B779FF]/12'
+                              ? 'bg-[#25788C]/8 dark:bg-[#62C3D8]/12'
                               : 'hover:bg-[#FAF8F3] dark:hover:bg-[#171D2E]'
                           }`}
                         >
@@ -597,7 +597,7 @@ export const ExerciseDecompositionView: React.FC<ExerciseDecompositionViewProps>
                               <span
                                 className={`font-mono-math rounded px-1.5 py-0.5 text-[10px] font-bold ${
                                   isMulti
-                                    ? 'bg-[#7C3AED]/12 text-[#7C3AED] dark:bg-[#C9A0F0]/15 dark:text-[#C9A0F0]'
+                                    ? 'bg-[#2D6A4F]/12 text-[#2D6A4F] dark:bg-[#6EE7B7]/15 dark:text-[#6EE7B7]'
                                     : 'bg-[#EFEAE0] text-[#64606E] dark:bg-[#1E2436] dark:text-[#94A3B8]'
                                 }`}
                               >
@@ -632,7 +632,7 @@ export const ExerciseDecompositionView: React.FC<ExerciseDecompositionViewProps>
               <div className="border-b border-[#E2DDD2] pb-5 dark:border-[#242C40]">
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#64606E] dark:text-[#94A3B8]">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-mono-math font-bold text-[#6C22A6] dark:text-[#C084FC]">
+                    <span className="font-mono-math font-bold text-[#25788C] dark:text-[#62C3D8]">
                       {activeEntry.item.id}
                     </span>
                     <span>·</span>
@@ -666,8 +666,8 @@ export const ExerciseDecompositionView: React.FC<ExerciseDecompositionViewProps>
                 )}
 
                 {/* Expected Solution Plate */}
-                <div className="mt-3 rounded-md border border-[#7C3AED]/25 bg-[#FAF8F3] px-3.5 py-2.5 text-xs leading-relaxed text-[#17161B] dark:border-[#C9A0F0]/25 dark:bg-[#0D1322] dark:text-[#E6E9F0]">
-                  <strong className="text-[#7C3AED] dark:text-[#C9A0F0]">
+                <div className="mt-3 rounded-md border border-[#2D6A4F]/25 bg-[#FAF8F3] px-3.5 py-2.5 text-xs leading-relaxed text-[#17161B] dark:border-[#6EE7B7]/25 dark:bg-[#0D1322] dark:text-[#E6E9F0]">
+                  <strong className="text-[#2D6A4F] dark:text-[#6EE7B7]">
                     الإجابة المرجعية (الطبقة 2):{' '}
                   </strong>
                   <MathText text={getItemExpectedClean(activeEntry.item)} />
@@ -689,7 +689,7 @@ export const ExerciseDecompositionView: React.FC<ExerciseDecompositionViewProps>
                 <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <h3 className="flex items-center gap-1.5 text-sm font-bold text-[#17161B] dark:text-[#F3F4F6]">
-                      <GitBranch className="h-4 w-4 text-[#6C22A6] dark:text-[#C084FC]" />
+                      <GitBranch className="h-4 w-4 text-[#25788C] dark:text-[#62C3D8]" />
                       <span>
                         الطبقة 3 — مخطط تفكيك الخطوات الذرية والاعتمادية ({activeSteps.length}{' '}
                         {activeSteps.length === 1 ? 'خطوة' : 'خطوات'})
@@ -714,7 +714,7 @@ export const ExerciseDecompositionView: React.FC<ExerciseDecompositionViewProps>
                     <button
                       type="button"
                       onClick={() => setShowAddStep((v) => !v)}
-                      className="inline-flex h-8 items-center gap-1 rounded bg-[#6C22A6] px-2.5 text-[11px] font-semibold text-white hover:bg-[#571989] dark:bg-[#B779FF] dark:text-[#0A0E1A]"
+                      className="inline-flex h-8 items-center gap-1 rounded bg-[#25788C] px-2.5 text-[11px] font-semibold text-white hover:bg-[#571989] dark:bg-[#62C3D8] dark:text-[#0A0E1A]"
                     >
                       <Plus className="h-3.5 w-3.5" />
                       <span>إضافة خطوة فرعية</span>
@@ -760,7 +760,7 @@ export const ExerciseDecompositionView: React.FC<ExerciseDecompositionViewProps>
                       <button
                         type="button"
                         onClick={handleAddStep}
-                        className="h-8 rounded bg-[#7C3AED] px-3 text-xs font-semibold text-white hover:bg-[#0F5534]"
+                        className="h-8 rounded bg-[#2D6A4F] px-3 text-xs font-semibold text-white hover:bg-[#0F5534]"
                       >
                         حفظ
                       </button>
@@ -796,10 +796,10 @@ export const ExerciseDecompositionView: React.FC<ExerciseDecompositionViewProps>
                             key={st.step_id}
                             onClick={() => setSelectedStepId(st.step_id)}
                             className={`cursor-pointer transition-colors ${
-                              isSel ? 'bg-[#6C22A6]/6 dark:bg-[#B779FF]/10' : ''
+                              isSel ? 'bg-[#25788C]/6 dark:bg-[#62C3D8]/10' : ''
                             }`}
                           >
-                            <td className="font-mono-math py-3 font-bold text-[#6C22A6] dark:text-[#C084FC]">
+                            <td className="font-mono-math py-3 font-bold text-[#25788C] dark:text-[#62C3D8]">
                               {st.order}
                             </td>
                             <td className="font-mono-math py-3 text-[11px] text-[#17161B] dark:text-[#E6E9F0]">
@@ -844,8 +844,8 @@ export const ExerciseDecompositionView: React.FC<ExerciseDecompositionViewProps>
                                         }}
                                         className={`font-mono-math rounded border px-1.5 py-0.5 text-[10px] font-semibold transition-colors ${
                                           linked
-                                            ? 'border-[#7C3AED] bg-[#7C3AED]/12 text-[#7C3AED] dark:border-[#C9A0F0] dark:text-[#C9A0F0]'
-                                            : 'border-[#E2DDD2] text-[#64606E] hover:border-[#6C22A6] dark:border-[#242C40]'
+                                            ? 'border-[#2D6A4F] bg-[#2D6A4F]/12 text-[#2D6A4F] dark:border-[#6EE7B7] dark:text-[#6EE7B7]'
+                                            : 'border-[#E2DDD2] text-[#64606E] hover:border-[#25788C] dark:border-[#242C40]'
                                         }`}
                                         title="انقر لتبديل علاقة الاعتمادية مع هذه الخطوة"
                                       >
@@ -866,7 +866,7 @@ export const ExerciseDecompositionView: React.FC<ExerciseDecompositionViewProps>
                                       const gId = resolvePrimarySkill(st.step_skills[0]).graphSkillId;
                                       onOpenLearningPath(gId);
                                     }}
-                                    className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#6C22A6] hover:underline dark:text-[#C084FC]"
+                                    className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#25788C] hover:underline dark:text-[#62C3D8]"
                                   >
                                     <span>المسار</span>
                                     <ArrowLeft className="h-3 w-3" />
@@ -910,9 +910,9 @@ export const ExerciseDecompositionView: React.FC<ExerciseDecompositionViewProps>
                           key={code}
                           type="button"
                           onClick={() => onOpenLearningPath(info.graphSkillId)}
-                          className="inline-flex items-center gap-2 rounded border border-[#E2DDD2] px-3 py-1.5 text-xs text-[#17161B] transition-colors hover:border-[#6C22A6] hover:text-[#6C22A6] dark:border-[#242C40] dark:text-[#E6E9F0] dark:hover:border-[#B779FF]"
+                          className="inline-flex items-center gap-2 rounded border border-[#E2DDD2] px-3 py-1.5 text-xs text-[#17161B] transition-colors hover:border-[#25788C] hover:text-[#25788C] dark:border-[#242C40] dark:text-[#E6E9F0] dark:hover:border-[#62C3D8]"
                         >
-                          <span className="font-mono-math font-bold text-[#6C22A6] dark:text-[#C084FC]">
+                          <span className="font-mono-math font-bold text-[#25788C] dark:text-[#62C3D8]">
                             {code}
                           </span>
                           <span>{info.labelAr}</span>
@@ -942,7 +942,7 @@ export const ExerciseDecompositionView: React.FC<ExerciseDecompositionViewProps>
                           <MathText text={rem.diagnostic_probe.prompt_ar} />
                         </p>
                         <p className="mt-1 text-xs leading-relaxed text-[#64606E] dark:text-[#94A3B8]">
-                          <strong className="text-[#7C3AED] dark:text-[#C9A0F0]">
+                          <strong className="text-[#2D6A4F] dark:text-[#6EE7B7]">
                             قاعدة القرار:{' '}
                           </strong>
                           <MathText text={rem.diagnostic_probe.decision_rule_ar} />

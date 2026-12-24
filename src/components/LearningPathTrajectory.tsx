@@ -98,7 +98,7 @@ const MasteryRingGauge: React.FC<{ value: number }> = ({ value }) => {
   const r = 8.5;
   const c = 2 * Math.PI * r;
   const off = c * (1 - pct / 100);
-  const col = pct >= 70 ? '#7C3AED' : pct < 35 ? '#B42318' : '#A16207';
+  const col = pct >= 70 ? '#2D6A4F' : pct < 35 ? '#B42318' : '#A16207';
   return (
     <span className="font-mono-math inline-flex items-center gap-1.5 text-[11px] font-bold">
       <svg width={22} height={22} viewBox="0 0 22 22" className="shrink-0">
@@ -231,9 +231,9 @@ export const LearningPathTrajectory: React.FC<LearningPathTrajectoryProps> = ({
       const isFrontier = (studentMastery[s] ?? 0) >= 0.7 && t === dag.nextId;
       const isGap = (studentMastery[s] ?? 0) < 0.35;
       const stroke = bothOk
-        ? '#7C3AED'
+        ? '#2D6A4F'
         : isFrontier
-          ? '#6C22A6'
+          ? '#25788C'
           : isGap
             ? '#B42318'
             : 'rgba(108,34,166,0.35)';
@@ -291,7 +291,7 @@ export const LearningPathTrajectory: React.FC<LearningPathTrajectoryProps> = ({
           <span className="rounded border border-[#E2DDD2] bg-[#FFFFFF] px-2.5 py-1 font-semibold text-[#17161B] dark:border-[#242C40] dark:bg-[#111624] dark:text-[#F3F4F6]">
             التلميذ: {studentName}
           </span>
-          <span className="font-mono-math rounded border border-[#E2DDD2] bg-[#FFFFFF] px-2.5 py-1 font-bold text-[#7C3AED] dark:border-[#242C40] dark:bg-[#111624] dark:text-[#C9A0F0]">
+          <span className="font-mono-math rounded border border-[#E2DDD2] bg-[#FFFFFF] px-2.5 py-1 font-bold text-[#2D6A4F] dark:border-[#242C40] dark:bg-[#111624] dark:text-[#6EE7B7]">
             {dag.masteredCount} / {dag.ids.length} ({pctDone}%)
           </span>
           <span className="font-mono-math rounded border border-[#E2DDD2] bg-[#FFFFFF] px-2.5 py-1 font-semibold text-[#64606E] dark:border-[#242C40] dark:bg-[#111624] dark:text-[#94A3B8]">
@@ -308,8 +308,8 @@ export const LearningPathTrajectory: React.FC<LearningPathTrajectoryProps> = ({
             onClick={() => setHideMastered((v) => !v)}
             className={`rounded-md border px-2.5 py-1 text-[11.5px] font-bold transition-colors ${
               hideMastered
-                ? 'border-[#6C22A6] bg-[#6C22A6] text-white dark:border-[#B779FF] dark:bg-[#B779FF] dark:text-[#0A0E1A]'
-                : 'border-[#E2DDD2] bg-[#FFFFFF] text-[#17161B] hover:border-[#6C22A6] dark:border-[#242C40] dark:bg-[#111624] dark:text-[#F3F4F6]'
+                ? 'border-[#25788C] bg-[#25788C] text-white dark:border-[#62C3D8] dark:bg-[#62C3D8] dark:text-[#0A0E1A]'
+                : 'border-[#E2DDD2] bg-[#FFFFFF] text-[#17161B] hover:border-[#25788C] dark:border-[#242C40] dark:bg-[#111624] dark:text-[#F3F4F6]'
             }`}
           >
             {hideMastered ? 'إظهار المتقَنة' : 'إخفاء المتقَنة (المسار المختصر)'}
@@ -317,7 +317,7 @@ export const LearningPathTrajectory: React.FC<LearningPathTrajectoryProps> = ({
           <button
             type="button"
             onClick={() => applyPreset('zero')}
-            className="rounded-md border border-[#E2DDD2] bg-[#FFFFFF] px-2.5 py-1 text-[11.5px] font-semibold text-[#64606E] hover:border-[#6C22A6] hover:text-[#17161B] dark:border-[#242C40] dark:bg-[#111624] dark:text-[#94A3B8]"
+            className="rounded-md border border-[#E2DDD2] bg-[#FFFFFF] px-2.5 py-1 text-[11.5px] font-semibold text-[#64606E] hover:border-[#25788C] hover:text-[#17161B] dark:border-[#242C40] dark:bg-[#111624] dark:text-[#94A3B8]"
             title="تصفير المسار لتلميذ مبتدئ"
           >
             تلميذ مبتدئ (0%)
@@ -325,7 +325,7 @@ export const LearningPathTrajectory: React.FC<LearningPathTrajectoryProps> = ({
           <button
             type="button"
             onClick={() => applyPreset('mid')}
-            className="rounded-md border border-[#E2DDD2] bg-[#FFFFFF] px-2.5 py-1 text-[11.5px] font-semibold text-[#64606E] hover:border-[#6C22A6] hover:text-[#17161B] dark:border-[#242C40] dark:bg-[#111624] dark:text-[#94A3B8]"
+            className="rounded-md border border-[#E2DDD2] bg-[#FFFFFF] px-2.5 py-1 text-[11.5px] font-semibold text-[#64606E] hover:border-[#25788C] hover:text-[#17161B] dark:border-[#242C40] dark:bg-[#111624] dark:text-[#94A3B8]"
             title="محاكاة تلميذ متقدّم جزئياً"
           >
             متقدّم (65%)
@@ -336,7 +336,7 @@ export const LearningPathTrajectory: React.FC<LearningPathTrajectoryProps> = ({
       {/* Thin Mastery Progress Rail */}
       <div className="h-1 w-full bg-[#EFEAE0] dark:bg-[#1A2133]">
         <div
-          className="h-full bg-[#7C3AED] transition-[width] duration-300 dark:bg-[#C9A0F0]"
+          className="h-full bg-[#2D6A4F] transition-[width] duration-300 dark:bg-[#6EE7B7]"
           style={{ width: `${pctDone}%` }}
         />
       </div>
@@ -379,7 +379,7 @@ export const LearningPathTrajectory: React.FC<LearningPathTrajectoryProps> = ({
               const firstNode = NODE_BY_ID.get(ids[0]);
               const laneColor = firstNode
                 ? DOMAIN_META[firstNode.d].colorLight
-                : '#6C22A6';
+                : '#25788C';
               return (
                 <section
                   key={grade}
@@ -409,19 +409,19 @@ export const LearningPathTrajectory: React.FC<LearningPathTrajectoryProps> = ({
                     const isSelected = activeSelectedId === id;
 
                     const borderCls = isSelected
-                      ? 'border-[#6C22A6] ring-2 ring-[#6C22A6]/20 dark:border-[#B779FF]'
+                      ? 'border-[#25788C] ring-2 ring-[#25788C]/20 dark:border-[#62C3D8]'
                       : isNext || isTgt
-                        ? 'border-[#6C22A6] border-2 dark:border-[#B779FF]'
+                        ? 'border-[#25788C] border-2 dark:border-[#62C3D8]'
                         : isOk
-                          ? 'border-[#7C3AED]/60 dark:border-[#C9A0F0]/60'
+                          ? 'border-[#2D6A4F]/60 dark:border-[#6EE7B7]/60'
                           : isGap
                             ? 'border-[#B42318]/65 dark:border-[#F87171]/65'
                             : 'border-[#E2DDD2] dark:border-[#242C40]';
 
                     const bgCls = isOk
-                      ? 'bg-[#7C3AED]/[0.04] dark:bg-[#111624]'
+                      ? 'bg-[#2D6A4F]/[0.04] dark:bg-[#111624]'
                       : isNext
-                        ? 'bg-[#6C22A6]/[0.05] dark:bg-[#14192C]'
+                        ? 'bg-[#25788C]/[0.05] dark:bg-[#14192C]'
                         : isGap
                           ? 'bg-[#B42318]/[0.04] dark:bg-[#111624]'
                           : 'bg-[#FFFFFF] dark:bg-[#111624]';
@@ -437,7 +437,7 @@ export const LearningPathTrajectory: React.FC<LearningPathTrajectoryProps> = ({
                           setSelectedId(id);
                           setShowDiag(false);
                         }}
-                        className={`cursor-pointer rounded-md border p-2.5 transition-colors hover:border-[#6C22A6] ${borderCls} ${bgCls}`}
+                        className={`cursor-pointer rounded-md border p-2.5 transition-colors hover:border-[#25788C] ${borderCls} ${bgCls}`}
                       >
                         <div className="mb-1.5 flex items-center justify-between gap-1.5">
                           <span
@@ -447,15 +447,15 @@ export const LearningPathTrajectory: React.FC<LearningPathTrajectoryProps> = ({
                             {id}
                           </span>
                           {isTgt ? (
-                            <span className="rounded bg-[#6C22A6]/14 px-1.5 py-0.5 text-[10px] font-bold text-[#6C22A6] dark:text-[#C084FC]">
+                            <span className="rounded bg-[#25788C]/14 px-1.5 py-0.5 text-[10px] font-bold text-[#25788C] dark:text-[#62C3D8]">
                               ★ الهدف
                             </span>
                           ) : isOk ? (
-                            <span className="rounded bg-[#7C3AED]/14 px-1.5 py-0.5 text-[10px] font-bold text-[#7C3AED] dark:text-[#C9A0F0]">
+                            <span className="rounded bg-[#2D6A4F]/14 px-1.5 py-0.5 text-[10px] font-bold text-[#2D6A4F] dark:text-[#6EE7B7]">
                               ✓ متقَنة
                             </span>
                           ) : isNext ? (
-                            <span className="rounded bg-[#6C22A6] px-1.5 py-0.5 text-[10px] font-bold text-white dark:bg-[#B779FF] dark:text-[#0A0E1A]">
+                            <span className="rounded bg-[#25788C] px-1.5 py-0.5 text-[10px] font-bold text-white dark:bg-[#62C3D8] dark:text-[#0A0E1A]">
                               ▶ ابدأ من هنا
                             </span>
                           ) : isGap ? (
@@ -484,8 +484,8 @@ export const LearningPathTrajectory: React.FC<LearningPathTrajectoryProps> = ({
                             }}
                             className={`rounded border px-1.5 py-0.5 text-[10px] font-bold transition-colors ${
                               isOk
-                                ? 'border-[#7C3AED] bg-[#7C3AED] text-white'
-                                : 'border-[#E2DDD2] bg-[#FAF8F3] text-[#17161B] hover:border-[#7C3AED] dark:border-[#242C40] dark:bg-[#0D1322] dark:text-[#E6E9F0]'
+                                ? 'border-[#2D6A4F] bg-[#2D6A4F] text-white'
+                                : 'border-[#E2DDD2] bg-[#FAF8F3] text-[#17161B] hover:border-[#2D6A4F] dark:border-[#242C40] dark:bg-[#0D1322] dark:text-[#E6E9F0]'
                             }`}
                           >
                             {isOk ? '✓' : 'إتقان'}
@@ -535,7 +535,7 @@ export const LearningPathTrajectory: React.FC<LearningPathTrajectoryProps> = ({
                   onChange={(e) =>
                     onUpdateMasterySkill(selectedNode.id, Number(e.target.value) / 100)
                   }
-                  className="w-24 accent-[#6C22A6]"
+                  className="w-24 accent-[#25788C]"
                 />
                 <strong dir="ltr" className="font-mono-math min-w-[34px] text-left">
                   {selVal}%
@@ -545,7 +545,7 @@ export const LearningPathTrajectory: React.FC<LearningPathTrajectoryProps> = ({
               <button
                 type="button"
                 onClick={() => setShowDiag((v) => !v)}
-                className="rounded-md bg-[#6C22A6] px-3 py-1.5 text-xs font-bold text-white hover:bg-[#531882] dark:bg-[#B779FF] dark:text-[#0A0E1A]"
+                className="rounded-md bg-[#25788C] px-3 py-1.5 text-xs font-bold text-white hover:bg-[#531882] dark:bg-[#62C3D8] dark:text-[#0A0E1A]"
               >
                 {showDiag ? 'إخفاء اختبار BKT' : 'اختبر هذه المحطة (BKT)'}
               </button>
@@ -554,7 +554,7 @@ export const LearningPathTrajectory: React.FC<LearningPathTrajectoryProps> = ({
                 <button
                   type="button"
                   onClick={() => onOpenSkillOnMap(selectedNode.id)}
-                  className="rounded-md border border-[#E2DDD2] bg-[#FAF8F3] px-3 py-1.5 text-xs font-bold text-[#17161B] hover:border-[#6C22A6] dark:border-[#242C40] dark:bg-[#0D1322] dark:text-[#F3F4F6]"
+                  className="rounded-md border border-[#E2DDD2] bg-[#FAF8F3] px-3 py-1.5 text-xs font-bold text-[#17161B] hover:border-[#25788C] dark:border-[#242C40] dark:bg-[#0D1322] dark:text-[#F3F4F6]"
                 >
                   عرض على الخريطة ↗
                 </button>
@@ -595,19 +595,19 @@ export const PathSidebarSummaryCard: React.FC<{
     <div className="rounded-md border border-[#E2DDD2] bg-[#FAF8F3] p-3 dark:border-[#242C40] dark:bg-[#0D1322]">
       <div className="flex items-center justify-between text-xs font-bold text-[#17161B] dark:text-[#F3F4F6]">
         <span>المسار الشخصي · {dag.ids.length} محطة</span>
-        <span dir="ltr" className="font-mono-math text-[#7C3AED] dark:text-[#C9A0F0]">
+        <span dir="ltr" className="font-mono-math text-[#2D6A4F] dark:text-[#6EE7B7]">
           {dag.masteredCount}/{dag.ids.length} ({pct}%)
         </span>
       </div>
       <div className="my-2 h-1.5 overflow-hidden rounded bg-[#E2DDD2] dark:bg-[#242C40]">
         <div
-          className="h-full bg-[#7C3AED] transition-[width] dark:bg-[#C9A0F0]"
+          className="h-full bg-[#2D6A4F] transition-[width] dark:bg-[#6EE7B7]"
           style={{ width: `${pct}%` }}
         />
       </div>
       {nextNode && (
-        <div className="mb-2 rounded border border-r-[3px] border-[#E2DDD2] border-r-[#6C22A6] bg-[#FFFFFF] px-2.5 py-1.5 text-[11.5px] dark:border-[#242C40] dark:border-r-[#B779FF] dark:bg-[#111624]">
-          <div className="text-[10.5px] font-bold text-[#6C22A6] dark:text-[#C084FC]">
+        <div className="mb-2 rounded border border-r-[3px] border-[#E2DDD2] border-r-[#25788C] bg-[#FFFFFF] px-2.5 py-1.5 text-[11.5px] dark:border-[#242C40] dark:border-r-[#62C3D8] dark:bg-[#111624]">
+          <div className="text-[10.5px] font-bold text-[#25788C] dark:text-[#62C3D8]">
             ▶ المحطة التالية الموصى بها ({nextNode.id})
           </div>
           <div className="mt-0.5 font-bold text-[#17161B] dark:text-[#F3F4F6]">
@@ -622,7 +622,7 @@ export const PathSidebarSummaryCard: React.FC<{
       <button
         type="button"
         onClick={() => onOpenLearningPath(targetSkillId)}
-        className="flex h-8 w-full items-center justify-center rounded-md bg-[#6C22A6] text-xs font-bold text-white hover:bg-[#531882] dark:bg-[#B779FF] dark:text-[#0A0E1A]"
+        className="flex h-8 w-full items-center justify-center rounded-md bg-[#25788C] text-xs font-bold text-white hover:bg-[#531882] dark:bg-[#62C3D8] dark:text-[#0A0E1A]"
       >
         فتح خريطة المسار الشخصي التفاعلية ↗
       </button>

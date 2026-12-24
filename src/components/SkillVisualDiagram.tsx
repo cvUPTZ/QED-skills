@@ -57,8 +57,8 @@ export const SkillVisualDiagram: React.FC<SkillVisualDiagramProps> = ({
                   onClick={() => setAct(t.id)}
                   className={`rounded px-2 py-0.5 text-[11px] font-medium transition-colors ${
                     on
-                      ? 'bg-[#6C22A6] text-white dark:bg-[#B779FF] dark:text-[#0A0E1A]'
-                      : 'border border-[#E2DDD2] text-[#64606E] hover:border-[#6C22A6] hover:text-[#17161B] dark:border-[#242C40] dark:text-[#94A3B8] dark:hover:text-[#F3F4F6]'
+                      ? 'bg-[#25788C] text-white dark:bg-[#62C3D8] dark:text-[#0A0E1A]'
+                      : 'border border-[#E2DDD2] text-[#64606E] hover:border-[#25788C] hover:text-[#17161B] dark:border-[#242C40] dark:text-[#94A3B8] dark:hover:text-[#F3F4F6]'
                   }`}
                 >
                   {t.label}

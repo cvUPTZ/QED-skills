@@ -219,7 +219,7 @@ export const DiagnosticsAuditView: React.FC<DiagnosticsAuditViewProps> = ({
         <button
           type="button"
           onClick={() => window.print()}
-          className="inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md border border-[#E2DDD2] bg-[#FFFFFF] px-3.5 text-xs font-medium text-[#17161B] hover:border-[#6C22A6] hover:text-[#6C22A6] dark:border-[#242C40] dark:bg-[#111624] dark:text-[#F3F4F6]"
+          className="inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md border border-[#E2DDD2] bg-[#FFFFFF] px-3.5 text-xs font-medium text-[#17161B] hover:border-[#25788C] hover:text-[#25788C] dark:border-[#242C40] dark:bg-[#111624] dark:text-[#F3F4F6]"
         >
           <Printer className="h-3.5 w-3.5" />
           <span>طباعة الورقة A4</span>
@@ -242,7 +242,7 @@ export const DiagnosticsAuditView: React.FC<DiagnosticsAuditViewProps> = ({
               <button
                 type="button"
                 onClick={handleDownloadPosterSvg}
-                className="inline-flex h-9 items-center gap-1.5 rounded-md border border-[#E2DDD2] bg-[#FFFFFF] px-3 text-xs font-semibold text-[#17161B] hover:border-[#6C22A6] dark:border-[#242C40] dark:bg-[#111624] dark:text-[#F3F4F6]"
+                className="inline-flex h-9 items-center gap-1.5 rounded-md border border-[#E2DDD2] bg-[#FFFFFF] px-3 text-xs font-semibold text-[#17161B] hover:border-[#25788C] dark:border-[#242C40] dark:bg-[#111624] dark:text-[#F3F4F6]"
               >
                 <Download className="h-3.5 w-3.5" />
                 <span>تحميل SVG</span>
@@ -251,7 +251,7 @@ export const DiagnosticsAuditView: React.FC<DiagnosticsAuditViewProps> = ({
                 type="button"
                 onClick={handleExportPosterPng}
                 disabled={posterExporting}
-                className="inline-flex h-9 items-center gap-1.5 rounded-md bg-[#6C22A6] px-3.5 text-xs font-semibold text-white hover:bg-[#571989] disabled:opacity-50 dark:bg-[#B779FF] dark:text-[#0A0E1A]"
+                className="inline-flex h-9 items-center gap-1.5 rounded-md bg-[#25788C] px-3.5 text-xs font-semibold text-white hover:bg-[#571989] disabled:opacity-50 dark:bg-[#62C3D8] dark:text-[#0A0E1A]"
               >
                 <ImageIcon className="h-3.5 w-3.5" />
                 <span>{posterExporting ? 'جاري التصدير...' : 'تصدير PNG (2x)'}</span>
@@ -306,7 +306,7 @@ export const DiagnosticsAuditView: React.FC<DiagnosticsAuditViewProps> = ({
                   onClick={() => setQcmMode(m)}
                   className={`h-8 shrink-0 whitespace-nowrap rounded px-3 text-xs font-medium ${
                     qcmMode === m
-                      ? 'bg-[#6C22A6] text-white dark:bg-[#B779FF] dark:text-[#0E1015]'
+                      ? 'bg-[#25788C] text-white dark:bg-[#62C3D8] dark:text-[#0E1015]'
                       : 'text-[#64606E] hover:text-[#17161B] dark:text-[#9CA3AF]'
                   }`}
                 >
@@ -349,7 +349,7 @@ export const DiagnosticsAuditView: React.FC<DiagnosticsAuditViewProps> = ({
                   <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-[#64606E] dark:text-[#9CA3AF]">
                     <span>اختر إجابة واحدة لكل سؤال ثم اضغط على «تصحيح وتشخيص الفجوات» لكشف فرضيات الخطأ.</span>
                     {graded && (
-                      <span className="font-mono-math font-bold text-[#6C22A6] dark:text-[#C084FC]">
+                      <span className="font-mono-math font-bold text-[#25788C] dark:text-[#62C3D8]">
                         النتيجة: {qcmScore.correct} / {qcmScore.total}
                       </span>
                     )}
@@ -397,18 +397,18 @@ export const DiagnosticsAuditView: React.FC<DiagnosticsAuditViewProps> = ({
                           const selected = chosen === opt.id;
                           let styleCls = isPaper
                             ? 'border-[#111111]/40 bg-[#FFFFFF] text-[#111111]'
-                            : 'border-[#E4DFD4] bg-[#FAF8F3] text-[#17161B] hover:border-[#6C22A6] dark:border-[#252A36] dark:bg-[#0E1015] dark:text-[#F3F4F6]';
+                            : 'border-[#E4DFD4] bg-[#FAF8F3] text-[#17161B] hover:border-[#25788C] dark:border-[#252A36] dark:bg-[#0E1015] dark:text-[#F3F4F6]';
                           if (qcmMode === 'interactive' && graded) {
                             if (opt.id === q.correct) {
                               styleCls =
-                                'border-[#7C3AED] bg-[#7C3AED]/10 text-[#7C3AED] dark:border-[#C9A0F0] dark:text-[#C9A0F0]';
+                                'border-[#2D6A4F] bg-[#2D6A4F]/10 text-[#2D6A4F] dark:border-[#6EE7B7] dark:text-[#6EE7B7]';
                             } else if (selected && !isCorrect) {
                               styleCls =
                                 'border-[#B42318] bg-[#B42318]/10 text-[#B42318] dark:border-[#F87171] dark:text-[#F87171]';
                             }
                           } else if (selected && qcmMode === 'interactive') {
                             styleCls =
-                              'border-[#6C22A6] bg-[#6C22A6]/10 text-[#6C22A6] dark:border-[#B779FF] dark:text-[#C084FC]';
+                              'border-[#25788C] bg-[#25788C]/10 text-[#25788C] dark:border-[#62C3D8] dark:text-[#62C3D8]';
                           }
 
                           return (
@@ -434,7 +434,7 @@ export const DiagnosticsAuditView: React.FC<DiagnosticsAuditViewProps> = ({
                       {qcmMode === 'interactive' && graded && (
                         <div className="mt-3 rounded-md border border-[#E4DFD4] bg-[#FAF8F3] p-3 text-xs dark:border-[#252A36] dark:bg-[#0E1015]">
                           {isCorrect ? (
-                            <div className="flex items-start gap-2 text-[#7C3AED] dark:text-[#C9A0F0]">
+                            <div className="flex items-start gap-2 text-[#2D6A4F] dark:text-[#6EE7B7]">
                               <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
                               <div>
                                 <strong>إجابة صحيحة ({q.correct}).</strong>{' '}
@@ -466,7 +466,7 @@ export const DiagnosticsAuditView: React.FC<DiagnosticsAuditViewProps> = ({
                                 <button
                                   type="button"
                                   onClick={() => onOpenLearningPath(q.skill)}
-                                  className="inline-flex items-center gap-1 font-semibold text-[#6C22A6] hover:underline dark:text-[#C084FC]"
+                                  className="inline-flex items-center gap-1 font-semibold text-[#25788C] hover:underline dark:text-[#62C3D8]"
                                 >
                                   <span>فتح مسار المعالجة لـ {q.skill}</span>
                                   <ArrowUpLeft className="h-3.5 w-3.5" />
@@ -507,7 +507,7 @@ export const DiagnosticsAuditView: React.FC<DiagnosticsAuditViewProps> = ({
                     <button
                       type="button"
                       onClick={() => setGraded(true)}
-                      className="h-9 rounded-md bg-[#6C22A6] px-4 text-xs font-semibold text-white hover:bg-[#571A87] dark:bg-[#B779FF] dark:text-[#0E1015]"
+                      className="h-9 rounded-md bg-[#25788C] px-4 text-xs font-semibold text-white hover:bg-[#571A87] dark:bg-[#62C3D8] dark:text-[#0E1015]"
                     >
                       تصحيح وتشخيص الفجوات
                     </button>
@@ -547,14 +547,14 @@ export const DiagnosticsAuditView: React.FC<DiagnosticsAuditViewProps> = ({
                       <tr key={q.id} className="align-top">
                         <td className="font-mono-math py-3 font-semibold text-[#111111]">{q.number}</td>
                         <td className="font-mono-math py-3">
-                          <div className="font-semibold text-[#6C22A6]">
+                          <div className="font-semibold text-[#25788C]">
                             {q.skill}
                           </div>
                           <div className="text-[11px] text-[#555555]">
                             ← {q.prereq}
                           </div>
                         </td>
-                        <td className="font-mono-math py-3 text-center font-bold text-[#7C3AED]">
+                        <td className="font-mono-math py-3 text-center font-bold text-[#2D6A4F]">
                           {q.correct}
                         </td>
                         <td className="py-3">
@@ -641,7 +641,7 @@ export const DiagnosticsAuditView: React.FC<DiagnosticsAuditViewProps> = ({
                     onClick={() => setShowFixedErrata(true)}
                     className={`h-8 rounded-md border px-3 text-xs font-medium ${
                       showFixedErrata
-                        ? 'border-[#7C3AED] bg-[#7C3AED] text-white'
+                        ? 'border-[#2D6A4F] bg-[#2D6A4F] text-white'
                         : 'border-[#E4DFD4] bg-[#FFFFFF] text-[#17161B] dark:border-[#252A36] dark:bg-[#151821] dark:text-[#F3F4F6]'
                     }`}
                   >
@@ -662,12 +662,12 @@ export const DiagnosticsAuditView: React.FC<DiagnosticsAuditViewProps> = ({
                   </div>
                 </div>
               ) : (
-                <div className="space-y-2 text-xs text-[#7C3AED] dark:text-[#C9A0F0]">
-                  <div className="rounded border border-[#7C3AED]/30 bg-[#FFFFFF] p-3 font-medium dark:bg-[#151821]">
+                <div className="space-y-2 text-xs text-[#2D6A4F] dark:text-[#6EE7B7]">
+                  <div className="rounded border border-[#2D6A4F]/30 bg-[#FFFFFF] p-3 font-medium dark:bg-[#151821]">
                     <span className="font-bold">اختبار 4AP (ت3): </span>
                     <span className="math-ltr">25000g &gt; 5000g &gt; 4230g &gt; 1500g</span> — ترتيب تنازلي سليم بعد التوحيد إلى الغرام ✓
                   </div>
-                  <div className="rounded border border-[#7C3AED]/30 bg-[#FFFFFF] p-3 font-medium dark:bg-[#151821]">
+                  <div className="rounded border border-[#2D6A4F]/30 bg-[#FFFFFF] p-3 font-medium dark:bg-[#151821]">
                     <span className="font-bold">فرض 4AP (ت2): </span>
                     <span className="math-ltr">58620 &lt; 58629 &lt; 58630 · 58600 &lt; 58629 &lt; 58700</span> — حصر سليم للعدد الكامل ✓
                   </div>
@@ -685,7 +685,7 @@ export const DiagnosticsAuditView: React.FC<DiagnosticsAuditViewProps> = ({
               {PRIMARY_AUDIT_DOCS.map((doc) => {
                 const statusColor =
                   doc.status === 'ok'
-                    ? 'text-[#7C3AED] dark:text-[#C9A0F0]'
+                    ? 'text-[#2D6A4F] dark:text-[#6EE7B7]'
                     : doc.status === 'warn'
                     ? 'text-[#A16207] dark:text-[#FBBF24]'
                     : 'text-[#B42318] dark:text-[#F87171]';
@@ -737,8 +737,8 @@ export const DiagnosticsAuditView: React.FC<DiagnosticsAuditViewProps> = ({
                     axis.score < 3.8
                       ? 'bg-[#B42318] dark:bg-[#F87171]'
                       : axis.score >= 4.5
-                      ? 'bg-[#7C3AED] dark:bg-[#C9A0F0]'
-                      : 'bg-[#6C22A6] dark:bg-[#B779FF]';
+                      ? 'bg-[#2D6A4F] dark:bg-[#6EE7B7]'
+                      : 'bg-[#25788C] dark:bg-[#62C3D8]';
                   return (
                     <div key={axis.labelAr} className="text-xs">
                       <div className="mb-1 flex items-center justify-between">
@@ -824,7 +824,7 @@ export const DiagnosticsAuditView: React.FC<DiagnosticsAuditViewProps> = ({
               >
                 <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#EFEAE0] pb-3 dark:border-[#252A36]">
                   <div>
-                    <div className="font-mono-math text-xs font-semibold text-[#6C22A6] dark:text-[#C084FC]">
+                    <div className="font-mono-math text-xs font-semibold text-[#25788C] dark:text-[#62C3D8]">
                       {entry.grade} · {entry.misconception_id} · {entry.target_skills.join(', ')}
                     </div>
                     <h3 className="mt-1 text-base font-bold text-[#17161B] dark:text-[#F3F4F6]">
@@ -854,7 +854,7 @@ export const DiagnosticsAuditView: React.FC<DiagnosticsAuditViewProps> = ({
                       key={lp.phase}
                       className="rounded-lg border border-[#EFEAE0] p-3 text-xs dark:border-[#252A36]"
                     >
-                      <div className="font-semibold text-[#6C22A6] dark:text-[#C084FC]">
+                      <div className="font-semibold text-[#25788C] dark:text-[#62C3D8]">
                         {lp.phase}. {lp.label_ar}
                       </div>
                       <p className="mt-1 leading-relaxed text-[#64606E] dark:text-[#9CA3AF]">
@@ -890,7 +890,7 @@ export const DiagnosticsAuditView: React.FC<DiagnosticsAuditViewProps> = ({
                           <p className="mt-1.5 font-medium leading-relaxed text-[#17161B] dark:text-[#F3F4F6]">
                             <MathText text={ex.prompt_ar} />
                           </p>
-                          <p className="mt-1.5 text-[#7C3AED] dark:text-[#C9A0F0]">
+                          <p className="mt-1.5 text-[#2D6A4F] dark:text-[#6EE7B7]">
                             <strong>الحل: </strong>
                             <MathText text={ex.expected_ar} />
                           </p>
@@ -920,7 +920,7 @@ export const DiagnosticsAuditView: React.FC<DiagnosticsAuditViewProps> = ({
                                   }
                                   className={`rounded px-2 py-0.5 text-[11px] font-medium ${
                                     showingSol
-                                      ? 'bg-[#7C3AED] text-white'
+                                      ? 'bg-[#2D6A4F] text-white'
                                       : 'text-[#64606E] dark:text-[#9CA3AF]'
                                   }`}
                                 >
@@ -957,7 +957,7 @@ export const DiagnosticsAuditView: React.FC<DiagnosticsAuditViewProps> = ({
                 <button
                   type="button"
                   onClick={() => setHighlightedStepCode(null)}
-                  className="text-xs font-medium text-[#6C22A6] hover:underline dark:text-[#C084FC]"
+                  className="text-xs font-medium text-[#25788C] hover:underline dark:text-[#62C3D8]"
                 >
                   إلغاء التمييز
                 </button>
@@ -976,8 +976,8 @@ export const DiagnosticsAuditView: React.FC<DiagnosticsAuditViewProps> = ({
                     }
                     className={`rounded-md border px-2.5 py-1 text-xs font-medium transition-colors ${
                       active
-                        ? 'border-[#6C22A6] bg-[#6C22A6] text-white dark:border-[#B779FF] dark:bg-[#B779FF] dark:text-[#0E1015]'
-                        : 'border-[#E4DFD4] bg-[#FAF8F3] text-[#17161B] hover:border-[#6C22A6] dark:border-[#252A36] dark:bg-[#0E1015] dark:text-[#F3F4F6]'
+                        ? 'border-[#25788C] bg-[#25788C] text-white dark:border-[#62C3D8] dark:bg-[#62C3D8] dark:text-[#0E1015]'
+                        : 'border-[#E4DFD4] bg-[#FAF8F3] text-[#17161B] hover:border-[#25788C] dark:border-[#252A36] dark:bg-[#0E1015] dark:text-[#F3F4F6]'
                     }`}
                   >
                     {STEP_NODE_NAMES[code] ?? code}{' '}
