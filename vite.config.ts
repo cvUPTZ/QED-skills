@@ -4,12 +4,15 @@ import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
 
+// Only these file types are published from src/assets. Data and code never are.
+const PUBLIC_MEDIA = /\.(png|jpe?g|gif|webp|avif|svg|ico|mp3|mp4|webm|woff2?|ttf)$/i;
+
 export default defineConfig(() => {
   return {
     plugins: [
       react(),
       tailwindcss(),
-      // Copies src/assets into dist/ so root-relative URLs like
+      // Copies src/assets media into dist/ so root-relative URLs like
       // "/src/assets/images/..." (e.g. generate_image output) still resolve
       // in production builds. Do not remove.
       {
@@ -19,18 +22,20 @@ export default defineConfig(() => {
           if (error) {
             return;
           }
-          const distDir = path.resolve(__dirname, 'dist');
-          const srcAssets = path.resolve(__dirname, 'src/assets');
+          const distDir = path.resolve(import.meta.dirname, 'dist');
+          const srcAssets = path.resolve(import.meta.dirname, 'src/assets');
           const distAssets = path.resolve(distDir, 'src/assets');
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
-            fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
+            fs.cpSync(srcAssets, distAssets, {
+              recursive: true,
+              force: true,
+              filter: (source) => fs.statSync(source).isDirectory() || PUBLIC_MEDIA.test(source),
+            });
           }
           // Strip raw curriculum/engine data assets from public dist/ so students
           // can never fetch proprietary JSON/Python/JS IP directly.
           const distPrivateAssets = path.resolve(distDir, 'assets/aistudio');
-          if (fs.existsSync(distPrivateAssets)) {
-            fs.rmSync(distPrivateAssets, {recursive: true, force: true});
-          }
+          fs.rmSync(distPrivateAssets, {recursive: true, force: true});
         },
       },
     ],
@@ -45,7 +50,7 @@ export default defineConfig(() => {
     resolve: {
       dedupe: ['react', 'react-dom'],
       alias: {
-        '@': path.resolve(__dirname, '.'),
+        '@': path.resolve(import.meta.dirname, '.'),
       },
     },
     server: {
