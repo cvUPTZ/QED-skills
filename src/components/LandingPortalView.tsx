@@ -9,6 +9,7 @@ interface LandingPortalViewProps {
   onStartStudentDiagnostic: (trackId?: string) => void;
   onEnterStudio: (educatorToken: string) => void;
   onOpenTextbook4AM?: (pageId?: string) => void;
+  onOpenTextbook1AS?: (pageId?: string) => void;
   darkMode: boolean;
   onToggleDark: () => void;
 }
@@ -317,6 +318,7 @@ export const LandingPortalView: React.FC<LandingPortalViewProps> = ({
   onStartStudentDiagnostic,
   onEnterStudio,
   onOpenTextbook4AM,
+  onOpenTextbook1AS,
   darkMode,
   onToggleDark,
 }) => {
@@ -495,6 +497,17 @@ export const LandingPortalView: React.FC<LandingPortalViewProps> = ({
                 كتاب 4AM الرقمي
               </a>
             )}
+            {onOpenTextbook1AS && (
+              <a
+                href="#textbook-1as"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onOpenTextbook1AS();
+                }}
+              >
+                كتاب 1AS الرقمي
+              </a>
+            )}
           </nav>
 
           <div className="ql-bar-actions">
@@ -579,6 +592,17 @@ export const LandingPortalView: React.FC<LandingPortalViewProps> = ({
                       >
                         <BookOpen size={16} />
                         <span>كتاب 4AM الرقمي (170 صفحة)</span>
+                      </button>
+                    )}
+
+                    {selectedTrack === '1AS-ST' && onOpenTextbook1AS && (
+                      <button
+                        type="button"
+                        className="ql-btn ghost"
+                        onClick={() => onOpenTextbook1AS()}
+                      >
+                        <BookOpen size={16} />
+                        <span>كتاب 1AS الرقمي (279 صفحة)</span>
                       </button>
                     )}
 

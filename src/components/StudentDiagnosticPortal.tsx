@@ -346,6 +346,22 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
   const [busy, setBusy] = useState<boolean>(false);
   const [paperPacket, setPaperPacket] = useState<PaperDiagnosticPacket | null>(null);
   const [paperBusy, setPaperBusy] = useState<boolean>(false);
+  const [teacherDiagnosticAccess, setTeacherDiagnosticAccess] = useState<boolean>(false);
+
+  useEffect(() => {
+    let active = true;
+    void fetch('/api/textbook-4am/access-status', { credentials: 'same-origin' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d: { authorized?: boolean; scopes?: string[] } | null) => {
+        if (active && d?.authorized && Array.isArray(d.scopes) && d.scopes.includes('diagnostic')) {
+          setTeacherDiagnosticAccess(true);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
   const [reportPdfBusy, setReportPdfBusy] = useState<boolean>(false);
   const reportSheetRef = useRef<HTMLDivElement | null>(null);
 
@@ -964,7 +980,7 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
       <div className="qv2">
         <PaperDiagnosticSheet
           packet={paperPacket}
-          hasEducatorAuth={Boolean(localEducatorToken)}
+          hasEducatorAuth={Boolean(localEducatorToken) || teacherDiagnosticAccess}
           regenerating={paperBusy}
           darkMode={darkMode}
           onToggleDark={onToggleDark}

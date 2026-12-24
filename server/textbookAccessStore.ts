@@ -6,6 +6,8 @@ import { fileURLToPath } from 'node:url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
+export type TeacherAccessScope = 'textbook_4am' | 'diagnostic';
+
 export interface TextbookAccessGrant {
   id: string;
   code: string;
@@ -15,10 +17,26 @@ export interface TextbookAccessGrant {
   expiresAt: string | null;
   /** null = all chapters (0..14); otherwise explicit allowed chapter numbers */
   allowedChapters: number[] | null;
+  /** Allowed product scopes for this teacher grant (default: ['textbook_4am']) */
+  scopes?: TeacherAccessScope[];
+  /** Max unique browser/device IDs allowed to use this grant (null = unlimited; default 2) */
+  maxDevices?: number | null;
+  /** Recorded opaque device IDs bound to this grant */
+  boundDevices?: string[];
   createdAt: string;
   lastAccessAt: string | null;
   lastChapter: number | null;
   accessCount: number;
+}
+
+export function normalizeGrantScopes(raw?: unknown): TeacherAccessScope[] {
+  if (!Array.isArray(raw)) return ['textbook_4am'];
+  const set = new Set<TeacherAccessScope>();
+  for (const v of raw) {
+    if (v === 'textbook_4am' || v === 'diagnostic') set.add(v);
+  }
+  if (set.size === 0) set.add('textbook_4am');
+  return Array.from(set);
 }
 
 export type AccessStorageMode = 'redis' | 'firestore' | 'local_file' | 'memory';
@@ -29,8 +47,9 @@ export interface VerifiedTextbookAccess {
   grantId?: string;
   teacherName?: string;
   allowedChapters: number[] | null;
+  scopes: TeacherAccessScope[];
   expiresAt?: string | null;
-  reason?: 'missing' | 'invalid' | 'revoked' | 'expired' | 'chapter_locked';
+  reason?: 'missing' | 'invalid' | 'revoked' | 'expired' | 'chapter_locked' | 'device_limit';
 }
 
 interface SignedTeacherSessionPayload {
@@ -38,6 +57,7 @@ interface SignedTeacherSessionPayload {
   code: string;
   name: string;
   ch: number[] | null;
+  sc?: TeacherAccessScope[];
   exp: number | null;
   iat: number;
 }
@@ -158,6 +178,7 @@ export function signTeacherAccessToken(grant: TextbookAccessGrant): string {
     code: grant.code,
     name: grant.teacherName,
     ch: grant.allowedChapters,
+    sc: normalizeGrantScopes(grant.scopes),
     exp: expMs && Number.isFinite(expMs) ? expMs : null,
     iat: Date.now(),
   };
@@ -399,6 +420,8 @@ export async function createTextbookGrant(params: {
   note?: string;
   expiresAt?: string | null;
   allowedChapters?: number[] | null;
+  scopes?: TeacherAccessScope[];
+  maxDevices?: number | null;
 }): Promise<TextbookAccessGrant> {
   const cleanName = params.teacherName.trim().slice(0, 100);
   if (!cleanName) {
@@ -415,6 +438,13 @@ export async function createTextbookGrant(params: {
         ).sort((a, b) => a - b)
       : null;
 
+  const cleanMaxDevices =
+    params.maxDevices === null
+      ? null
+      : typeof params.maxDevices === 'number' && Number.isInteger(params.maxDevices) && params.maxDevices >= 1 && params.maxDevices <= 20
+        ? params.maxDevices
+        : 2;
+
   const grant: TextbookAccessGrant = {
     id: `TBG-${crypto.randomBytes(4).toString('hex').toUpperCase()}`,
     code: generateAccessCode(),
@@ -423,12 +453,46 @@ export async function createTextbookGrant(params: {
     active: true,
     expiresAt: params.expiresAt && Number.isFinite(Date.parse(params.expiresAt)) ? params.expiresAt : null,
     allowedChapters: cleanChapters,
+    scopes: normalizeGrantScopes(params.scopes),
+    maxDevices: cleanMaxDevices,
+    boundDevices: [],
     createdAt: new Date().toISOString(),
     lastAccessAt: null,
     lastChapter: null,
     accessCount: 0,
   };
   return saveGrant(grant);
+}
+
+export async function resetGrantDevices(id: string): Promise<TextbookAccessGrant | null> {
+  const existing = await findGrantById(id);
+  if (!existing) return null;
+  return saveGrant({
+    ...existing,
+    boundDevices: [],
+  });
+}
+
+export async function bindOrVerifyGrantDevice(
+  grantId: string,
+  deviceId?: string | null
+): Promise<{ ok: boolean; boundCount: number; maxDevices: number | null }> {
+  const existing = await findGrantById(grantId);
+  if (!existing) return { ok: true, boundCount: 0, maxDevices: null };
+  const maxDevices = existing.maxDevices === undefined ? 2 : existing.maxDevices;
+  const bound = Array.isArray(existing.boundDevices) ? [...existing.boundDevices] : [];
+  if (!deviceId || maxDevices === null) {
+    return { ok: true, boundCount: bound.length, maxDevices };
+  }
+  if (bound.includes(deviceId)) {
+    return { ok: true, boundCount: bound.length, maxDevices };
+  }
+  if (bound.length >= maxDevices) {
+    return { ok: false, boundCount: bound.length, maxDevices };
+  }
+  bound.push(deviceId);
+  await saveGrant({ ...existing, boundDevices: bound });
+  return { ok: true, boundCount: bound.length, maxDevices };
 }
 
 export async function updateTextbookGrant(
@@ -517,16 +581,18 @@ export function isGrantExpired(grant: { expiresAt: string | null }): boolean {
 
 export async function evaluateTeacherToken(
   token: string,
-  requestedChapter?: number
+  requestedChapter?: number,
+  deviceId?: string | null
 ): Promise<VerifiedTextbookAccess> {
   const parsed = parseSignedTeacherAccessToken(token);
   if (!parsed) {
-    return { authorized: false, role: 'none', allowedChapters: null, reason: 'invalid' };
+    return { authorized: false, role: 'none', allowedChapters: null, scopes: [], reason: 'invalid' };
   }
 
-  // Check live store first so revocations & chapter edits take effect immediately
+  // Check live store first so revocations, scopes, device caps & chapter edits take effect immediately
   const liveGrant = await findGrantById(parsed.gid);
   if (liveGrant) {
+    const scopes = normalizeGrantScopes(liveGrant.scopes);
     if (!liveGrant.active) {
       return {
         authorized: false,
@@ -534,6 +600,7 @@ export async function evaluateTeacherToken(
         grantId: liveGrant.id,
         teacherName: liveGrant.teacherName,
         allowedChapters: null,
+        scopes,
         reason: 'revoked',
       };
     }
@@ -544,9 +611,25 @@ export async function evaluateTeacherToken(
         grantId: liveGrant.id,
         teacherName: liveGrant.teacherName,
         allowedChapters: null,
+        scopes,
         expiresAt: liveGrant.expiresAt,
         reason: 'expired',
       };
+    }
+    if (deviceId) {
+      const devCheck = await bindOrVerifyGrantDevice(liveGrant.id, deviceId);
+      if (!devCheck.ok) {
+        return {
+          authorized: false,
+          role: 'none',
+          grantId: liveGrant.id,
+          teacherName: liveGrant.teacherName,
+          allowedChapters: null,
+          scopes,
+          expiresAt: liveGrant.expiresAt,
+          reason: 'device_limit',
+        };
+      }
     }
     if (
       typeof requestedChapter === 'number' &&
@@ -560,6 +643,7 @@ export async function evaluateTeacherToken(
         grantId: liveGrant.id,
         teacherName: liveGrant.teacherName,
         allowedChapters: liveGrant.allowedChapters,
+        scopes,
         expiresAt: liveGrant.expiresAt,
         reason: 'chapter_locked',
       };
@@ -570,11 +654,13 @@ export async function evaluateTeacherToken(
       grantId: liveGrant.id,
       teacherName: liveGrant.teacherName,
       allowedChapters: liveGrant.allowedChapters,
+      scopes,
       expiresAt: liveGrant.expiresAt,
     };
   }
 
-  // Stateless cryptographic fallback if store is empty on a cold Vercel instance without Firestore
+  // Stateless cryptographic fallback if store is empty on a cold Vercel instance without Redis
+  const fallbackScopes = normalizeGrantScopes(parsed.sc);
   if (parsed.exp && Date.now() > parsed.exp) {
     return {
       authorized: false,
@@ -582,6 +668,7 @@ export async function evaluateTeacherToken(
       grantId: parsed.gid,
       teacherName: parsed.name,
       allowedChapters: null,
+      scopes: fallbackScopes,
       expiresAt: new Date(parsed.exp).toISOString(),
       reason: 'expired',
     };
@@ -598,6 +685,7 @@ export async function evaluateTeacherToken(
       grantId: parsed.gid,
       teacherName: parsed.name,
       allowedChapters: parsed.ch,
+      scopes: fallbackScopes,
       expiresAt: parsed.exp ? new Date(parsed.exp).toISOString() : null,
       reason: 'chapter_locked',
     };
@@ -608,6 +696,7 @@ export async function evaluateTeacherToken(
     grantId: parsed.gid,
     teacherName: parsed.name,
     allowedChapters: parsed.ch,
+    scopes: fallbackScopes,
     expiresAt: parsed.exp ? new Date(parsed.exp).toISOString() : null,
   };
 }

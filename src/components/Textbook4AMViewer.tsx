@@ -38,6 +38,7 @@ interface TextbookAccessState {
   role: 'admin' | 'teacher' | 'none';
   teacherName?: string;
   allowedChapters: number[] | null;
+  scopes?: Array<'textbook_4am' | 'diagnostic'>;
   expiresAt?: string | null;
   reason?: string;
 }
@@ -289,6 +290,7 @@ export const Textbook4AMViewer: React.FC<Textbook4AMViewerProps> = ({
         role: data.role || 'teacher',
         teacherName: data.teacherName,
         allowedChapters: data.allowedChapters ?? null,
+        scopes: data.scopes ?? ['textbook_4am'],
         expiresAt: data.expiresAt ?? null,
       });
     } catch {
@@ -316,12 +318,26 @@ export const Textbook4AMViewer: React.FC<Textbook4AMViewerProps> = ({
   };
 
   const isTeacherOnly = !embeddedInStudio && accessState.role === 'teacher';
+  const hasDiagnosticScope =
+    embeddedInStudio ||
+    accessState.role === 'admin' ||
+    Boolean(accessState.scopes?.includes('diagnostic'));
 
   // Keep latest callbacks in refs for Shadow DOM click delegation
-  const actionCallbacksRef = useRef({ onTextbookAction, onStartDiagnostic, isTeacherOnly });
+  const actionCallbacksRef = useRef({
+    onTextbookAction,
+    onStartDiagnostic,
+    isTeacherOnly,
+    hasDiagnosticScope,
+  });
   useEffect(() => {
-    actionCallbacksRef.current = { onTextbookAction, onStartDiagnostic, isTeacherOnly };
-  }, [onTextbookAction, onStartDiagnostic, isTeacherOnly]);
+    actionCallbacksRef.current = {
+      onTextbookAction,
+      onStartDiagnostic,
+      isTeacherOnly,
+      hasDiagnosticScope,
+    };
+  }, [onTextbookAction, onStartDiagnostic, isTeacherOnly, hasDiagnosticScope]);
 
   const jumpToPage = useCallback((pageId: string, pulse = true) => {
     const normalized = normalizeTextbookPageId(pageId);
@@ -444,9 +460,9 @@ export const Textbook4AMViewer: React.FC<Textbook4AMViewerProps> = ({
         const {
           onTextbookAction: onAct,
           onStartDiagnostic: onDiag,
-          isTeacherOnly: teacherIsolated,
+          hasDiagnosticScope: canDiag,
         } = actionCallbacksRef.current;
-        if (teacherIsolated) return;
+        if (!canDiag) return;
         const rawAction = qedLink.getAttribute('data-qed-action') || 'diagnostic';
         const action: Textbook4AMActionPayload['action'] =
           rawAction === 'decortiqueur' || rawAction === 'skill-map' ? rawAction : 'diagnostic';
@@ -477,7 +493,7 @@ export const Textbook4AMViewer: React.FC<Textbook4AMViewerProps> = ({
     const tbRoot = tbRootRef.current;
     if (!tbRoot) return;
     const isDark = Boolean(darkMode || document.documentElement.classList.contains('dark'));
-    tbRoot.classList.toggle('show-qed-layer', !isTeacherOnly && qedLayerOn);
+    tbRoot.classList.toggle('show-qed-layer', hasDiagnosticScope && qedLayerOn);
     tbRoot.classList.toggle('qa-compare', compareOn);
     tbRoot.style.setProperty('--desk-bg', isDark ? '#14171F' : '#E5E3DC');
     tbRoot.style.backgroundColor = isDark ? '#14171F' : '';
@@ -487,7 +503,7 @@ export const Textbook4AMViewer: React.FC<Textbook4AMViewerProps> = ({
       stageRef.current.style.padding =
         effectiveScale < 0.85 ? '10px 6px 76px' : '20px 12px 64px';
     }
-  }, [qedLayerOn, compareOn, isTeacherOnly, darkMode, effectiveScale]);
+  }, [qedLayerOn, compareOn, hasDiagnosticScope, darkMode, effectiveScale]);
 
   // Load single-request server-pre-rendered chapter directly into Shadow DOM
   useEffect(() => {
@@ -502,7 +518,7 @@ export const Textbook4AMViewer: React.FC<Textbook4AMViewerProps> = ({
       }
       const { shadow, tbRoot, stage } = dom;
       const isDark = Boolean(darkMode || document.documentElement.classList.contains('dark'));
-      tbRoot.classList.toggle('show-qed-layer', !isTeacherOnly && qedLayerOn);
+      tbRoot.classList.toggle('show-qed-layer', hasDiagnosticScope && qedLayerOn);
       tbRoot.classList.toggle('qa-compare', compareOn);
       tbRoot.style.setProperty('--desk-bg', isDark ? '#14171F' : '#E5E3DC');
       tbRoot.style.backgroundColor = isDark ? '#14171F' : '';
@@ -956,7 +972,7 @@ export const Textbook4AMViewer: React.FC<Textbook4AMViewerProps> = ({
         <div className="flex shrink-0 items-center justify-end gap-2.5">
           {viewMode === 'reader' && (
             <div className="hidden items-center gap-3 text-xs lg:flex">
-              {!isTeacherOnly && (
+              {hasDiagnosticScope && (
                 <button
                   type="button"
                   onClick={() => setQedLayerOn((v) => !v)}
@@ -1010,7 +1026,7 @@ export const Textbook4AMViewer: React.FC<Textbook4AMViewerProps> = ({
             </button>
           )}
 
-          {!isTeacherOnly && onStartDiagnostic && (
+          {hasDiagnosticScope && onStartDiagnostic && (
             <button
               type="button"
               onClick={() => onStartDiagnostic('4AM')}
@@ -1181,7 +1197,7 @@ export const Textbook4AMViewer: React.FC<Textbook4AMViewerProps> = ({
               </div>
             )}
             {/* Mobile Quick Diagnostic Action inside TOC */}
-            {isMobile && !isTeacherOnly && onStartDiagnostic && (
+            {isMobile && hasDiagnosticScope && onStartDiagnostic && (
               <div className="border-t border-[#D4D1C7] p-2.5 dark:border-[#232732]">
                 <button
                   type="button"
@@ -1206,7 +1222,7 @@ export const Textbook4AMViewer: React.FC<Textbook4AMViewerProps> = ({
               <Textbook4AMProbesPanel
                 initialChapter={activeChapterNum > 0 ? activeChapterNum : 1}
                 onJumpToPage={(pageId) => jumpToPage(pageId, true)}
-                onStartDiagnostic={isTeacherOnly ? undefined : onStartDiagnostic}
+                onStartDiagnostic={hasDiagnosticScope ? onStartDiagnostic : undefined}
               />
             </div>
           )}

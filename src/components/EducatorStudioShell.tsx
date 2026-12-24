@@ -17,6 +17,7 @@ import { QAReviewView } from './QAReviewView';
 import { GoogleDriveView } from './GoogleDriveView';
 import { BrandSubTab, BrandSystemView } from './BrandSystemView';
 import { Textbook4AMActionPayload, Textbook4AMViewer } from './Textbook4AMViewer';
+import { Textbook1ASViewer } from './Textbook1ASViewer';
 import { TextbookAccessManager } from './TextbookAccessManager';
 import { buildDefaultDemoMastery } from '../lib/curriculum';
 import { normalizeTextbookPageId } from '../lib/textbook4amMap';
@@ -180,6 +181,7 @@ const EducatorStudioShell: React.FC<EducatorStudioShellProps> = ({
 
   const isFullBleedCanvas =
     activeTab === 'textbook-4am' ||
+    activeTab === 'textbook-1as' ||
     (activeTab === 'universe' && (universeMode === 'explore' || universeMode === 'tour'));
 
   return (
@@ -240,6 +242,14 @@ const EducatorStudioShell: React.FC<EducatorStudioShellProps> = ({
             onOpenLearningPath={handleOpenLearningPath}
             onOpenSkillOnMap={handleOpenSkillOnMap}
             onOpenExerciseInDecortiqueur={handleOpenExerciseInDecortiqueur}
+          />
+        )}
+
+        {activeTab === 'textbook-1as' && (
+          <Textbook1ASViewer
+            darkMode={darkMode}
+            onStartDiagnostic={(track) => onOpenStudentPortal(track || '1AS-ST')}
+            embeddedInStudio
           />
         )}
 

@@ -21,6 +21,9 @@ interface GrantRecord {
   expired: boolean;
   expiresAt: string | null;
   allowedChapters: number[] | null;
+  scopes?: Array<'textbook_4am' | 'diagnostic'>;
+  maxDevices?: number | null;
+  boundDevices?: string[];
   createdAt: string;
   lastAccessAt: string | null;
   lastChapter: number | null;
@@ -42,6 +45,8 @@ export const TextbookAccessManager: React.FC<TextbookAccessManagerProps> = ({ ed
   const [teacherName, setTeacherName] = useState('');
   const [note, setNote] = useState('');
   const [expiryPreset, setExpiryPreset] = useState<'7' | '30' | '90' | 'never'>('30');
+  const [scopePreset, setScopePreset] = useState<'textbook_only' | 'textbook_and_diag'>('textbook_and_diag');
+  const [maxDevicesPreset, setMaxDevicesPreset] = useState<'1' | '2' | '3' | 'unlimited'>('2');
   const [allChapters, setAllChapters] = useState(true);
   const [selectedChapters, setSelectedChapters] = useState<number[]>([1, 2, 3]);
   const [creating, setCreating] = useState(false);
@@ -108,6 +113,11 @@ export const TextbookAccessManager: React.FC<TextbookAccessManagerProps> = ({ ed
           note: note.trim(),
           expiresInDays: expiryPreset === 'never' ? null : Number(expiryPreset),
           allowedChapters: allChapters ? null : selectedChapters,
+          scopes:
+            scopePreset === 'textbook_and_diag'
+              ? ['textbook_4am', 'diagnostic']
+              : ['textbook_4am'],
+          maxDevices: maxDevicesPreset === 'unlimited' ? null : Number(maxDevicesPreset),
         }),
       });
       const data = (await res.json().catch(() => ({}))) as {
@@ -271,6 +281,47 @@ export const TextbookAccessManager: React.FC<TextbookAccessManagerProps> = ({ ed
           </div>
         </div>
 
+        {/* Scope & Device Cap Controls */}
+        <div className="mt-4 grid gap-3 border-t border-[#E5E2D9] pt-3.5 sm:grid-cols-2 dark:border-[#232732]">
+          <div className="flex flex-wrap items-center gap-3 text-xs">
+            <span className="font-bold text-[#4C4B47] dark:text-[#9BA5BE]">الصلاحيات:</span>
+            <label className="inline-flex cursor-pointer items-center gap-1.5 font-semibold">
+              <input
+                type="radio"
+                checked={scopePreset === 'textbook_and_diag'}
+                onChange={() => setScopePreset('textbook_and_diag')}
+                style={{ accentColor: '#25788C' }}
+              />
+              <span>كتاب 4AM + التشخيص والورقة A4</span>
+            </label>
+            <label className="inline-flex cursor-pointer items-center gap-1.5 font-semibold">
+              <input
+                type="radio"
+                checked={scopePreset === 'textbook_only'}
+                onChange={() => setScopePreset('textbook_only')}
+                style={{ accentColor: '#25788C' }}
+              />
+              <span>كتاب 4AM فقط</span>
+            </label>
+          </div>
+
+          <div className="flex items-center gap-2 text-xs">
+            <label className="shrink-0 font-bold text-[#4C4B47] dark:text-[#9BA5BE]">
+              الحد الأقصى للأجهزة:
+            </label>
+            <select
+              value={maxDevicesPreset}
+              onChange={(e) => setMaxDevicesPreset(e.target.value as '1' | '2' | '3' | 'unlimited')}
+              className="flex-1 border border-[#B8B4A8] bg-[#FAF9F5] px-2.5 py-1.5 text-xs leading-normal font-semibold focus:border-[#25788C] focus:outline-none dark:border-[#334155] dark:bg-[#151A2C]"
+            >
+              <option value="1">جهاز واحد (1)</option>
+              <option value="2">جهازان — هاتف وحاسوب (2)</option>
+              <option value="3">3 أجهزة</option>
+              <option value="unlimited">غير محدود</option>
+            </select>
+          </div>
+        </div>
+
         {/* Chapter Restrictions */}
         <div className="mt-4 border-t border-[#E5E2D9] pt-3.5 dark:border-[#232732]">
           <div className="flex flex-wrap items-center gap-4 text-xs">
@@ -407,9 +458,22 @@ export const TextbookAccessManager: React.FC<TextbookAccessManagerProps> = ({ ed
                       </td>
 
                       <td className="px-3.5 py-3 text-[11.5px] text-[#4C4B47] dark:text-[#9BA5BE]">
-                        {g.allowedChapters
-                          ? `الأبواب: ${g.allowedChapters.join('، ')}`
-                          : 'كل الكتاب (14)'}
+                        <div className="mb-1">
+                          <span
+                            className={`inline-block border px-1.5 py-0.5 text-[10.5px] font-bold ${
+                              g.scopes?.includes('diagnostic')
+                                ? 'border-[#25788C] bg-[#E5F3F6] text-[#1B5E6F] dark:border-[#62C3D8] dark:bg-[#62C3D8]/15 dark:text-[#62C3D8]'
+                                : 'border-[#D4D1C7] bg-[#FAF9F5] text-[#4C4B47] dark:border-[#2A3150] dark:bg-[#151A2C] dark:text-[#9BA5BE]'
+                            }`}
+                          >
+                            {g.scopes?.includes('diagnostic') ? 'كتاب 4AM + تشخيص' : 'كتاب 4AM فقط'}
+                          </span>
+                        </div>
+                        <div>
+                          {g.allowedChapters
+                            ? `الأبواب: ${g.allowedChapters.join('، ')}`
+                            : 'كل الكتاب (14)'}
+                        </div>
                       </td>
 
                       <td className="px-3.5 py-3">
@@ -425,6 +489,10 @@ export const TextbookAccessManager: React.FC<TextbookAccessManagerProps> = ({ ed
 
                       <td className="px-3.5 py-3 text-[11px] tabular-nums text-[#4C4B47] dark:text-[#9BA5BE]">
                         <div>الفتح: {g.accessCount} مرة</div>
+                        <div className="mt-0.5 text-[10.5px] text-[#75726A] dark:text-[#868B96]">
+                          الأجهزة: {g.boundDevices?.length ?? 0}
+                          {g.maxDevices === null ? ' / غير محدود' : ` / ${g.maxDevices ?? 2}`}
+                        </div>
                         {g.lastAccessAt && (
                           <div className="mt-0.5 text-[10.5px] text-[#75726A]">
                             آخر دخول: {new Date(g.lastAccessAt).toLocaleString('ar-DZ')}
@@ -434,7 +502,35 @@ export const TextbookAccessManager: React.FC<TextbookAccessManagerProps> = ({ ed
                       </td>
 
                       <td className="px-3.5 py-3">
-                        <div className="flex items-center gap-1.5">
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          {(g.boundDevices?.length ?? 0) > 0 && (
+                            <button
+                              type="button"
+                              disabled={busyId === g.id}
+                              onClick={async () => {
+                                setBusyId(g.id);
+                                try {
+                                  const res = await fetch(
+                                    `/api/educator/textbook-access/${encodeURIComponent(g.id)}/reset-devices`,
+                                    {
+                                      method: 'POST',
+                                      headers: { Authorization: `Bearer ${educatorToken}` },
+                                    }
+                                  );
+                                  const data = (await res.json().catch(() => ({}))) as { grant?: GrantRecord };
+                                  if (res.ok && data.grant) {
+                                    setGrants((prev) => prev.map((x) => (x.id === g.id ? data.grant! : x)));
+                                  }
+                                } finally {
+                                  setBusyId(null);
+                                }
+                              }}
+                              className="inline-flex items-center gap-1 border border-[#25788C] px-2 py-1 text-[10.5px] font-bold text-[#25788C] hover:bg-[#25788C] hover:text-white dark:border-[#62C3D8] dark:text-[#62C3D8]"
+                              title="تصفير الأجهزة المرتبطة بهذا الرمز"
+                            >
+                              تصفير الأجهزة
+                            </button>
+                          )}
                           <button
                             type="button"
                             disabled={busyId === g.id}

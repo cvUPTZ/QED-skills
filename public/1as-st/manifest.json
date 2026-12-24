@@ -1,0 +1,24 @@
+{
+  "grade": "1AS-ST",
+  "title": "كتاب مدرسي الرياضيات · السنة الأولى ثانوي (جذع مشترك علوم وتكنولوجيا)",
+  "cycle": "secondary",
+  "source_pdf": "source.pdf",
+  "pdf_pages": 282,
+  "page_size_mm": [
+    210.0,
+    297.0
+  ],
+  "pdf_page_offset": 4,
+  "chapter_files": [
+    "chapters/front-matter.html",
+    "chapters/chapter-01.html",
+    "chapters/chapter-02.html",
+    "chapters/chapter-03.html",
+    "chapters/chapter-04.html",
+    "chapters/chapter-05.html",
+    "chapters/chapter-06.html",
+    "chapters/chapter-07.html",
+    "chapters/chapter-08.html",
+    "chapters/chapter-09.html"
+  ]
+}
