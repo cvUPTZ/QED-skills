@@ -1,6 +1,8 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowRight,
+  ChevronLeft,
+  ChevronRight,
   Contrast,
   KeyRound,
   Lock,
@@ -10,6 +12,8 @@ import {
   Printer,
   Search,
   X,
+  ZoomIn,
+  ZoomOut,
 } from 'lucide-react';
 import { Textbook4AMProbesPanel } from './Textbook4AMProbesPanel';
 import {
@@ -92,12 +96,35 @@ export const Textbook4AMViewer: React.FC<Textbook4AMViewerProps> = ({
     normalizeTextbookPageId(initialPageId)
   );
   const [currentPageLabel, setCurrentPageLabel] = useState<string>('الغلاف');
-  const [tocOpen, setTocOpen] = useState<boolean>(true);
+  const [isMobile, setIsMobile] = useState<boolean>(() =>
+    typeof window !== 'undefined' ? window.innerWidth < 1024 : false
+  );
+  const [tocOpen, setTocOpen] = useState<boolean>(() =>
+    typeof window !== 'undefined' ? window.innerWidth >= 1024 : true
+  );
+  const [stageWidth, setStageWidth] = useState<number>(() =>
+    typeof window !== 'undefined' ? window.innerWidth : 1024
+  );
+  const [zoomMode, setZoomMode] = useState<'fit' | number>('fit');
   const [qedLayerOn, setQedLayerOn] = useState<boolean>(true);
   const [compareOn, setCompareOn] = useState<boolean>(false);
   const [viewMode, setViewMode] = useState<'reader' | 'probes'>('reader');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [searchResults, setSearchResults] = useState<TextbookSearchResult[]>([]);
+
+  // Track mobile viewport (< 1024px) for slide-over TOC drawer behavior
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const mq = window.matchMedia('(max-width: 1023px)');
+    const onChange = (e: MediaQueryListEvent | MediaQueryList) => {
+      const mobile = e.matches;
+      setIsMobile(mobile);
+      if (mobile) setTocOpen(false);
+    };
+    onChange(mq);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
 
   // Teacher / Admin Access Control State
   const [accessState, setAccessState] = useState<TextbookAccessState>({
@@ -109,6 +136,28 @@ export const Textbook4AMViewer: React.FC<Textbook4AMViewerProps> = ({
   const [accessCodeInput, setAccessCodeInput] = useState<string>('');
   const [unlockBusy, setUnlockBusy] = useState<boolean>(false);
   const [unlockError, setUnlockError] = useState<string | null>(null);
+
+  // Measure textbook scroll stage width for automatic A4 fit-to-width scaling on phones & tablets
+  useEffect(() => {
+    const el = scrollContainerRef.current;
+    if (!el || typeof ResizeObserver === 'undefined') return;
+    const updateWidth = () => {
+      const w = el.clientWidth;
+      if (w > 0) setStageWidth(w);
+    };
+    updateWidth();
+    const ro = new ResizeObserver(updateWidth);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [accessState.authorized, viewMode]);
+
+  const fitScale = useMemo(() => {
+    // ONPS A4 page is 210mm (~794px). Fit cleanly inside viewport with 12px breathing room.
+    if (!stageWidth || stageWidth >= 820) return 1;
+    return Math.min(1, Math.max(0.36, (stageWidth - 12) / 794));
+  }, [stageWidth]);
+
+  const effectiveScale = zoomMode === 'fit' ? fitScale : zoomMode;
 
   const isChapterAllowed = useCallback(
     (chNum: number): boolean => {
@@ -281,6 +330,9 @@ export const Textbook4AMViewer: React.FC<Textbook4AMViewerProps> = ({
     setActiveChapterNum(chNum);
     setViewMode('reader');
     setTargetPageReq((prev) => ({ pageId: normalized, pulse, seq: prev.seq + 1 }));
+    if (typeof window !== 'undefined' && window.innerWidth < 1024) {
+      setTocOpen(false);
+    }
   }, []);
 
   const jumpToChapter = useCallback((chNum: number) => {
@@ -420,7 +472,7 @@ export const Textbook4AMViewer: React.FC<Textbook4AMViewerProps> = ({
     };
   }, [ensureShadowDom, jumpToChapter, jumpToPage]);
 
-  // Toggle QED layer, original-scan comparison, & dark-mode desk on Shadow DOM root
+  // Toggle QED layer, original-scan comparison, dark-mode desk & mobile responsive zoom on Shadow DOM root
   useEffect(() => {
     const tbRoot = tbRootRef.current;
     if (!tbRoot) return;
@@ -431,8 +483,11 @@ export const Textbook4AMViewer: React.FC<Textbook4AMViewerProps> = ({
     tbRoot.style.backgroundColor = isDark ? '#14171F' : '';
     if (stageRef.current) {
       stageRef.current.style.backgroundColor = isDark ? '#14171F' : '';
+      stageRef.current.style.zoom = String(effectiveScale);
+      stageRef.current.style.padding =
+        effectiveScale < 0.85 ? '10px 6px 76px' : '20px 12px 64px';
     }
-  }, [qedLayerOn, compareOn, isTeacherOnly, darkMode]);
+  }, [qedLayerOn, compareOn, isTeacherOnly, darkMode, effectiveScale]);
 
   // Load single-request server-pre-rendered chapter directly into Shadow DOM
   useEffect(() => {
@@ -452,6 +507,9 @@ export const Textbook4AMViewer: React.FC<Textbook4AMViewerProps> = ({
       tbRoot.style.setProperty('--desk-bg', isDark ? '#14171F' : '#E5E3DC');
       tbRoot.style.backgroundColor = isDark ? '#14171F' : '';
       stage.style.backgroundColor = isDark ? '#14171F' : '';
+      stage.style.zoom = String(effectiveScale);
+      stage.style.padding =
+        effectiveScale < 0.85 ? '10px 6px 76px' : '20px 12px 64px';
 
       // Fast path: already rendered this chapter — just scroll to requested page
       if (renderedChapterRef.current === activeChapterNum && stage.childNodes.length > 0) {
@@ -738,7 +796,7 @@ export const Textbook4AMViewer: React.FC<Textbook4AMViewerProps> = ({
                 <label className="block text-xs font-bold text-[#C83E2B] dark:text-[#FCA5A5]">
                   رمز دخول الأستاذ
                 </label>
-                <div className="mt-2 flex gap-2">
+                <div className="mt-2 flex flex-col gap-2 sm:flex-row">
                   <div className="relative flex-1">
                     <KeyRound className="pointer-events-none absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 text-[#75726A]" />
                     <input
@@ -754,7 +812,7 @@ export const Textbook4AMViewer: React.FC<Textbook4AMViewerProps> = ({
                   <button
                     type="submit"
                     disabled={unlockBusy}
-                    className="h-10 shrink-0 bg-[#C83E2B] px-5 text-xs font-bold text-white transition-colors hover:bg-[#A93221] disabled:opacity-55"
+                    className="h-10 w-full shrink-0 bg-[#C83E2B] px-5 text-xs font-bold text-white transition-colors hover:bg-[#A93221] disabled:opacity-55 sm:w-auto"
                   >
                     {unlockBusy ? 'جاري التحقق…' : 'فتح الكتاب'}
                   </button>
@@ -781,9 +839,9 @@ export const Textbook4AMViewer: React.FC<Textbook4AMViewerProps> = ({
       }`}
     >
       {/* Unified QED Archival Top Bar (44px) — Exact Shell Match with Diagnostic Portal */}
-      <header className="no-print grid h-11 shrink-0 grid-cols-[1fr_auto_1fr] items-center gap-3 border-b border-[#D4D1C7] bg-[#FAF9F5] px-4 dark:border-[#232732] dark:bg-[#12151C]">
+      <header className="no-print grid h-11 shrink-0 grid-cols-[1fr_auto_1fr] items-center gap-1.5 border-b border-[#D4D1C7] bg-[#FAF9F5] px-2.5 sm:gap-3 sm:px-4 dark:border-[#232732] dark:bg-[#12151C]">
         {/* Right (RTL Start): QED Wordmark + Red Square | Level Label | الصفحة الرئيسية | TOC Toggle */}
-        <div className="flex min-w-0 items-center gap-2.5">
+        <div className="flex min-w-0 items-center gap-1.5 sm:gap-2.5">
           {!embeddedInStudio && (
             <>
               {isTeacherOnly ? (
@@ -862,7 +920,7 @@ export const Textbook4AMViewer: React.FC<Textbook4AMViewerProps> = ({
         </div>
 
         {/* Center: Clean View Mode Tabs (aligned with Diagnostic's centered progress slot) */}
-        <nav className="flex h-full shrink-0 items-center justify-center gap-5" aria-label="أوضاع عرض الكتاب">
+        <nav className="flex h-full shrink-0 items-center justify-center gap-3 sm:gap-5" aria-label="أوضاع عرض الكتاب">
           <button
             type="button"
             onClick={() => setViewMode('reader')}
@@ -956,7 +1014,7 @@ export const Textbook4AMViewer: React.FC<Textbook4AMViewerProps> = ({
             <button
               type="button"
               onClick={() => onStartDiagnostic('4AM')}
-              className="inline-flex h-8 items-center whitespace-nowrap rounded-[3px] bg-[#25788C] px-3.5 text-[12.5px] font-semibold text-white transition-colors hover:bg-[#1B5E6F] dark:bg-[#62C3D8] dark:text-[#11172A] dark:hover:bg-[#8CC0CE]"
+              className="hidden h-8 items-center whitespace-nowrap rounded-[3px] bg-[#25788C] px-3.5 text-[12.5px] font-semibold text-white transition-colors hover:bg-[#1B5E6F] sm:inline-flex dark:bg-[#62C3D8] dark:text-[#11172A] dark:hover:bg-[#8CC0CE]"
             >
               تشخيص 4AM
             </button>
@@ -964,10 +1022,38 @@ export const Textbook4AMViewer: React.FC<Textbook4AMViewerProps> = ({
         </div>
       </header>
 
-      {/* Main Split Area: Flat Editorial TOC + Native Shadow-DOM Textbook Stage */}
+      {/* Main Split Area: Flat Editorial TOC (Slide-Over Drawer on Mobile, Inline Sidebar on Desktop) + Shadow-DOM Textbook Stage */}
       <div className="relative flex min-h-0 flex-1 overflow-hidden">
         {tocOpen && (
-          <aside className="no-print flex w-64 shrink-0 flex-col border-l border-[#D4D1C7] bg-[#FAF9F5] dark:border-[#232732] dark:bg-[#12151C]">
+          <div
+            className={
+              isMobile
+                ? 'no-print fixed inset-0 z-40 flex bg-[#1B1B1A]/45'
+                : 'no-print flex shrink-0'
+            }
+            onClick={isMobile ? () => setTocOpen(false) : undefined}
+          >
+          <aside
+            className={`no-print flex flex-col border-l border-[#D4D1C7] bg-[#FAF9F5] dark:border-[#232732] dark:bg-[#12151C] ${
+              isMobile ? 'h-full w-[84vw] max-w-[300px] shadow-lg' : 'w-64 shrink-0'
+            }`}
+            onClick={isMobile ? (e) => e.stopPropagation() : undefined}
+          >
+            {isMobile && (
+              <div className="flex h-11 shrink-0 items-center justify-between border-b border-[#D4D1C7] px-3 dark:border-[#232732]">
+                <span className="text-xs font-bold text-[#1B1B1A] dark:text-[#F1EFEA]">
+                  فهرس كتاب 4AM
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setTocOpen(false)}
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-[3px] text-[#4C4B47] hover:bg-[#EAE6DC] hover:text-[#1B1B1A] dark:text-[#9BA5BE] dark:hover:bg-[#1E232E]"
+                  aria-label="إغلاق الفهرس"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+            )}
             {/* Minimal border-bottom search input */}
             <div className="border-b border-[#E5E2D9] px-3 py-2 dark:border-[#212530]">
               <div className="relative">
@@ -1094,7 +1180,23 @@ export const Textbook4AMViewer: React.FC<Textbook4AMViewerProps> = ({
                 </div>
               </div>
             )}
+            {/* Mobile Quick Diagnostic Action inside TOC */}
+            {isMobile && !isTeacherOnly && onStartDiagnostic && (
+              <div className="border-t border-[#D4D1C7] p-2.5 dark:border-[#232732]">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setTocOpen(false);
+                    onStartDiagnostic('4AM');
+                  }}
+                  className="flex h-9 w-full items-center justify-center rounded-[3px] bg-[#25788C] text-xs font-semibold text-white transition-colors hover:bg-[#1B5E6F] dark:bg-[#62C3D8] dark:text-[#11172A]"
+                >
+                  بدء تشخيص 4AM
+                </button>
+              </div>
+            )}
           </aside>
+          </div>
         )}
 
         {/* Textbook Stage: Native Shadow DOM (Zero nested iframe — works reliably in AI Studio Preview) */}
@@ -1135,10 +1237,84 @@ export const Textbook4AMViewer: React.FC<Textbook4AMViewerProps> = ({
 
           <div
             ref={scrollContainerRef}
-            className="h-full w-full overflow-y-auto"
+            className="h-full w-full overflow-auto"
           >
             <div ref={shadowHostRef} className="min-h-full w-full" />
           </div>
+
+          {/* Compact Floating Archival Zoom & Chapter Bar (ideal for phones & tablets) */}
+          {viewMode === 'reader' && (isMobile || fitScale < 0.98 || zoomMode !== 'fit') && (
+            <div className="no-print pointer-events-none absolute inset-x-0 bottom-3 z-20 flex justify-center px-3">
+              <div className="pointer-events-auto inline-flex items-center gap-1 rounded-[3px] border border-[#B8B4A8] bg-[#FAF9F5]/95 px-1.5 py-1 text-xs text-[#1B1B1A] backdrop-blur-sm dark:border-[#334155] dark:bg-[#12151C]/95 dark:text-[#F1EFEA]">
+                <button
+                  type="button"
+                  disabled={activeChapterNum <= 0}
+                  onClick={() => {
+                    const prev = activeChapterNum - 1;
+                    if (prev >= 0 && isChapterAllowed(prev)) jumpToChapter(prev);
+                  }}
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-[2px] text-[#4C4B47] hover:bg-[#EAE6DC] hover:text-[#1B1B1A] disabled:opacity-35 dark:text-[#9BA5BE] dark:hover:bg-[#1E232E]"
+                  title="الباب السابق"
+                  aria-label="الباب السابق"
+                >
+                  <ChevronRight className="h-4 w-4" />
+                </button>
+
+                <span className="max-w-[110px] truncate px-1 text-[11px] font-semibold text-[#4C4B47] dark:text-[#9BA5BE]">
+                  {currentPageLabel}
+                </span>
+
+                <button
+                  type="button"
+                  disabled={activeChapterNum >= 14}
+                  onClick={() => {
+                    const next = activeChapterNum + 1;
+                    if (next <= 14 && isChapterAllowed(next)) jumpToChapter(next);
+                  }}
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-[2px] text-[#4C4B47] hover:bg-[#EAE6DC] hover:text-[#1B1B1A] disabled:opacity-35 dark:text-[#9BA5BE] dark:hover:bg-[#1E232E]"
+                  title="الباب التالي"
+                  aria-label="الباب التالي"
+                >
+                  <ChevronLeft className="h-4 w-4" />
+                </button>
+
+                <span className="mx-0.5 h-4 w-px bg-[#D4D1C7] dark:bg-[#232732]" aria-hidden="true" />
+
+                <button
+                  type="button"
+                  onClick={() =>
+                    setZoomMode(Math.max(0.36, Number((effectiveScale - 0.15).toFixed(2))))
+                  }
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-[2px] text-[#4C4B47] hover:bg-[#EAE6DC] hover:text-[#1B1B1A] dark:text-[#9BA5BE] dark:hover:bg-[#1E232E]"
+                  title="تصغير الصفحة"
+                  aria-label="تصغير الصفحة"
+                >
+                  <ZoomOut className="h-3.5 w-3.5" />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setZoomMode((prev) => (prev === 'fit' ? 1 : 'fit'))}
+                  className="inline-flex h-8 min-w-[54px] items-center justify-center rounded-[2px] px-1.5 font-mono text-[11px] font-bold tabular-nums text-[#25788C] hover:bg-[#E5F3F6] dark:text-[#62C3D8] dark:hover:bg-[#62C3D8]/15"
+                  title={zoomMode === 'fit' ? 'تكبير إلى الحجم الأصلي 100%' : 'ملاءمة عرض الشاشة'}
+                >
+                  {zoomMode === 'fit' ? 'ملاءمة' : `${Math.round(effectiveScale * 100)}%`}
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() =>
+                    setZoomMode(Math.min(1.6, Number((effectiveScale + 0.15).toFixed(2))))
+                  }
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-[2px] text-[#4C4B47] hover:bg-[#EAE6DC] hover:text-[#1B1B1A] dark:text-[#9BA5BE] dark:hover:bg-[#1E232E]"
+                  title="تكبير الصفحة"
+                  aria-label="تكبير الصفحة"
+                >
+                  <ZoomIn className="h-3.5 w-3.5" />
+                </button>
+              </div>
+            </div>
+          )}
         </div>
       </div>
     </div>

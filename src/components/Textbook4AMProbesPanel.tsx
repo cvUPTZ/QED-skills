@@ -266,11 +266,11 @@ export const Textbook4AMProbesPanel: React.FC<Textbook4AMProbesPanelProps> = ({
   const activeChapterMeta = TEXTBOOK_4AM_CHAPTERS.find((c) => c.chapterNumber === selectedChapter);
 
   return (
-    <div dir="rtl" className="h-full overflow-y-auto bg-[#E5E3DC] px-4 py-6 text-[#1B1B1A] dark:bg-[#14171F] dark:text-[#F1EFEA]">
+    <div dir="rtl" className="h-full overflow-y-auto bg-[#E5E3DC] px-2 py-3 text-[#1B1B1A] sm:px-4 sm:py-6 dark:bg-[#14171F] dark:text-[#F1EFEA]">
       {/* Official Printed A4 Textbook Assessment Sheet (أؤكّد تعلّماتي) — Single unified sheet, no floating double-bar */}
       <section
         aria-label="أؤكّد تعلّماتي"
-        className="mx-auto max-w-[210mm] border border-[#D4D1C7] bg-white px-6 py-6 shadow-xs sm:px-8 sm:py-7 dark:border-[#2A3150] dark:bg-[#11172A]"
+        className="mx-auto max-w-[210mm] border border-[#D4D1C7] bg-white px-3.5 py-4 shadow-xs sm:px-8 sm:py-7 dark:border-[#2A3150] dark:bg-[#11172A]"
       >
         {/* Official Section Tab + Inline Tally */}
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
