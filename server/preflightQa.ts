@@ -9,6 +9,8 @@
 //   4. Foreign-key integrity (linkedExamStepIds, prereqSkillIds, misconceptionId)
 // ============================================================================
 
+import { auditSvgVertexCoherence } from '../src/lib/textbook4amFigures';
+
 export type PreflightSeverity = 'blocker' | 'warning';
 
 export type PreflightIssueCode =
@@ -21,7 +23,11 @@ export type PreflightIssueCode =
   | 'BROKEN_FK_SKILL'
   | 'BROKEN_FK_PREREQ'
   | 'BROKEN_FK_LINKED_STEP'
-  | 'BROKEN_FK_MISCONCEPTION';
+  | 'BROKEN_FK_MISCONCEPTION'
+  | 'SVG_DUPLICATE_VERTEX'
+  | 'SVG_INVENTED_VERTEX'
+  | 'INVALID_BAREME_TOTAL'
+  | 'INVALID_BAREME_GRANULARITY';
 
 export interface PreflightIssue {
   code: PreflightIssueCode;
@@ -509,6 +515,8 @@ export interface PacketPreflightItem {
   skillId: string;
   prereqSkillIds?: string[];
   misconceptionId?: string;
+  figureSvg?: string | null;
+  points?: number | null;
 }
 
 export interface PacketPreflightReport {
@@ -523,13 +531,15 @@ export interface PacketPreflightReport {
 export function validatePacketPreflight(
   items: PacketPreflightItem[],
   validSkillIds?: Set<string>,
-  validMisconceptionIds?: Set<string>
+  validMisconceptionIds?: Set<string>,
+  options?: { enforceTwentyPointScale?: boolean }
 ): PacketPreflightReport {
   const issues: PreflightIssue[] = [];
   const seenExerciseIds = new Set<string>();
   const seenStatements = new Set<string>();
   const duplicateExerciseIds: string[] = [];
   const duplicateStatements: string[] = [];
+  let sumPoints = 0;
 
   for (const item of items) {
     if (item.exerciseId) {
@@ -565,8 +575,65 @@ export function validatePacketPreflight(
       seenStatements.add(norm);
     }
 
+    // Stage 3 QC Gate — SVG vertex coherence audit (zero duplicate or invented vertices)
+    if (item.figureSvg) {
+      const svgAudit = auditSvgVertexCoherence(item.figureSvg, item.statementAr);
+      if (svgAudit.duplicateVertices.length > 0) {
+        issues.push({
+          code: 'SVG_DUPLICATE_VERTEX',
+          severity: 'blocker',
+          recordType: 'packet',
+          recordId: item.stepId,
+          field: 'figureSvg',
+          messageAr: `تكرار تسمية رأس هندسي داخل الشكل (${svgAudit.duplicateVertices.join(', ')}).`,
+          evidence: svgAudit.duplicateVertices.join(', '),
+        });
+      }
+      if (svgAudit.inventedVertices.length > 0) {
+        issues.push({
+          code: 'SVG_INVENTED_VERTEX',
+          severity: 'blocker',
+          recordType: 'packet',
+          recordId: item.stepId,
+          field: 'figureSvg',
+          messageAr: `وجود رؤوس غير مذكورة في النص داخل الشكل (${svgAudit.inventedVertices.join(', ')}).`,
+          evidence: svgAudit.inventedVertices.join(', '),
+        });
+      }
+    }
+
+    // Stage 3 QC Gate — Algerian 0.25-point granularity & 20/20 sum check for graded BEM packets
+    if (options?.enforceTwentyPointScale) {
+      const pts = typeof item.points === 'number' && Number.isFinite(item.points) ? item.points : 0;
+      sumPoints += pts;
+      const quarterRemainder = Math.abs(pts * 4 - Math.round(pts * 4));
+      if (pts <= 0 || quarterRemainder > 1e-6) {
+        issues.push({
+          code: 'INVALID_BAREME_GRANULARITY',
+          severity: 'blocker',
+          recordType: 'packet',
+          recordId: item.stepId,
+          field: 'points',
+          messageAr: `تنقيط التمرين (${pts} ن) لا يحترم مضاعفات ربع النقطة (0.25 ن).`,
+          evidence: String(pts),
+        });
+      }
+    }
+
     const res = validateStepPreflight(item, validSkillIds, validMisconceptionIds);
     issues.push(...res.blockers, ...res.warnings);
+  }
+
+  if (options?.enforceTwentyPointScale && Math.abs(sumPoints - 20) > 1e-6) {
+    issues.push({
+      code: 'INVALID_BAREME_TOTAL',
+      severity: 'blocker',
+      recordType: 'packet',
+      recordId: 'packet-bareme',
+      field: 'points',
+      messageAr: `مجموع التنقيط يساوي ${sumPoints} ن بدلاً من 20 ن.`,
+      evidence: String(sumPoints),
+    });
   }
 
   const blockerCount = issues.filter((i) => i.severity === 'blocker').length;

@@ -539,12 +539,20 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
     }
   };
 
-  const handleGeneratePaperPacket = async (overrideEducatorToken?: string | null) => {
+  const handleGeneratePaperPacket = async (
+    overrideEducatorToken?: string | null,
+    overridePacketMode?: 'diagnostic' | 'bem_20'
+  ) => {
     setPaperBusy(true);
     setErrorMsg(null);
     try {
       const activeEduToken =
         overrideEducatorToken !== undefined ? overrideEducatorToken : localEducatorToken;
+      const effectiveMode: 'diagnostic' | 'bem_20' =
+        overridePacketMode ??
+        (paperPacket?.track === selectedTrack && paperPacket?.packetMode === 'bem_20'
+          ? 'bem_20'
+          : 'diagnostic');
       const headers: Record<string, string> = { 'Content-Type': 'application/json' };
       if (activeEduToken) {
         headers.Authorization = `Bearer ${activeEduToken}`;
@@ -558,6 +566,7 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
           scope,
           term: scope === 'term' ? selectedTerm : 'all',
           selectedUnit: scope === 'unit' ? selectedUnit : null,
+          packetMode: effectiveMode,
           includeEducatorPack: Boolean(activeEduToken),
           includeKbDrafts: Boolean(activeEduToken && includeKbDrafts),
         }),
@@ -957,6 +966,7 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
           hasEducatorAuth={Boolean(localEducatorToken)}
           regenerating={paperBusy}
           onRegenerate={() => void handleGeneratePaperPacket()}
+          onSwitchPacketMode={(mode) => void handleGeneratePaperPacket(undefined, mode)}
           onOpenEducatorUnlock={() => setDrawerOpen(true)}
           onBack={() => setPaperPacket(null)}
         />

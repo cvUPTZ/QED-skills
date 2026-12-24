@@ -29,10 +29,10 @@ const CSS = `
 .mt-o{margin:0 .24em}
 .mt-o.u{margin:0 .05em 0 .1em}
 .mt-t{display:inline}
-.mt-f{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .22em;
-  font-size:.92em;line-height:1.18;transform:translateY(-.05em)}
-.mt-fn1{padding:0 .32em .08em;border-bottom:.08em solid currentColor}
-.mt-fd{padding:.08em .32em 0}
+.mt-f{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .22em;direction:ltr;
+  font-size:.92em;line-height:1.18;transform:translateY(-.04em)}
+.mt-fn1{padding:0 .32em .14em;border-bottom:1.3px solid currentColor;line-height:1.15}
+.mt-fd{padding:.18em .32em 0;line-height:1.15}
 .mt-pw{display:inline-block}
 .mt-sup{font-size:.72em;line-height:0;position:relative;top:-.45em;vertical-align:baseline;margin-left:.04em;font-style:normal}
 .mt-sub{font-size:.7em;line-height:0;position:relative;top:.25em;vertical-align:baseline;margin-left:.04em;font-style:normal}
@@ -42,11 +42,14 @@ const CSS = `
 .mt-int-lim{display:inline-flex;flex-direction:column;justify-content:space-between;margin-left:.08em;font-size:.66em;line-height:1.08;min-height:1.8em}
 .mt-int-hi{align-self:flex-start}
 .mt-int-lo{align-self:flex-start}
-.mt-r{display:inline-flex;align-items:stretch;margin:0 .08em}
-.mt-rs{font-size:1.15em;line-height:1}
-.mt-rb{border-top:.08em solid currentColor;padding:0 .16em;margin-top:.12em}
+.mt-r{display:inline-flex;flex-direction:row;align-items:stretch;vertical-align:baseline;direction:ltr;margin:.06em .1em 0 .06em;line-height:1.18}
+.mt-rs{position:relative;display:inline-flex;align-items:stretch;flex:none;width:.66em;margin-right:-.5px}
+.mt-rsvg{position:relative;top:.68px;width:100%;height:calc(100% - .68px);display:block;overflow:visible}
+.mt-rb{display:inline-flex;align-items:baseline;border-top:1.35px solid currentColor;padding:.14em .18em .02em .12em}
 .mt-vec{position:relative;display:inline-block;padding-top:.14em;font-style:normal}
 .mt-vec::before{content:'→';position:absolute;top:-.58em;left:50%;transform:translateX(-50%);font-size:.72em;line-height:1}
+.mt-ang{position:relative;display:inline-flex;flex-direction:column;align-items:center;line-height:1.05;vertical-align:baseline;margin:0 .06em;font-style:normal}
+.mt-ang-hat{width:100%;min-width:.62em;height:.34em;display:block;margin-bottom:-.08em;overflow:visible}
 .mt-ph{display:inline-block;min-width:.74em;height:.94em;border:1.5px dotted var(--red,#E5484D);vertical-align:-.12em;margin:0 .06em}
 .mt-blank{display:inline-block;min-width:2.4em;padding:0 .25em;margin:0 .18em;border-bottom:1.5px dotted var(--brand,#9B27E0);background:var(--brand-soft,#F6EDFC);color:var(--brand,#9B27E0);border-radius:2px;font-family:'STIX Two Text',Georgia,serif;font-weight:700;font-size:.9em;line-height:1.1;text-align:center;vertical-align:baseline}
 .qp-sheet .mt-blank,.qp-sheet .mt-ph{background:transparent !important;color:#000000 !important;border-color:#000000 !important;border-radius:0 !important}
@@ -58,10 +61,11 @@ const CSS = `
 .mt-block{display:block;text-align:center;margin:.65em 0;padding:.4em .5em;overflow-x:auto;
   border-top:1px dotted color-mix(in srgb,currentColor 35%,transparent);
   border-bottom:1px dotted color-mix(in srgb,currentColor 35%,transparent)}
+.qp-sheet .mt-block{border-top:none;border-bottom:none;margin:.22em 0;padding:.12em 0}
 .mt-block>.mt-m{font-size:1.38em;margin:0}
-.mt-tex{white-space:normal}
-.mt-tex .katex{font-size:1.06em;direction:ltr;unicode-bidi:isolate}
-.mt-tex .katex-display{margin:.35em 0;overflow-x:auto;overflow-y:hidden}
+.mt-tex{display:inline-block !important;white-space:normal;direction:ltr;unicode-bidi:isolate;text-align:left}
+.mt-tex .katex{font-size:1.06em;direction:ltr;unicode-bidi:isolate;text-align:left}
+.mt-tex .katex-display{margin:.35em 0;overflow-x:auto;overflow-y:hidden;text-align:center}
 
 /* Dedicated Exam Question / Sub-Question Line Sheet */
 .mt-exam-lines{display:flex;flex-direction:column;gap:0;width:100%}
@@ -102,12 +106,13 @@ const CSS = `
 let styled = false;
 function ensureStyle() {
   if (styled || typeof document === 'undefined') return;
-  if (!document.getElementById('qed-math-css')) {
-    const el = document.createElement('style');
+  let el = document.getElementById('qed-math-css') as HTMLStyleElement | null;
+  if (!el) {
+    el = document.createElement('style');
     el.id = 'qed-math-css';
-    el.textContent = CSS;
     document.head.appendChild(el);
   }
+  el.textContent = CSS;
   styled = true;
 }
 
@@ -120,7 +125,7 @@ const toWestern = (s: string) =>
 const FUNCS = ['PGCD', 'PPCM', 'sqrt', 'sin', 'cos', 'tan', 'ln', 'log', 'lim', 'exp'];
 const FUNC_RE = /^(PGCD|PPCM|sqrt|sin|cos|tan|ln|log|lim|exp)(?![A-Za-z])/;
 const BIN = new Set([
-  '+', '-', '−', '*', '×', '÷', '=', '<', '>', '≤', '≥', '≠', '≈', '±', ':',
+  '+', '-', '−', '*', '×', '·', '÷', '=', '<', '>', '≤', '≥', '≠', '≈', '±', ':', ';',
   '∈', '∉', '⊂', '∪', '∩', '⇒', '⇔', '→', '⊥', '∥',
 ]);
 const OPGLYPH: Record<string, string> = { '*': '×', '-': '−' };
@@ -158,6 +163,16 @@ function tokenize(s: string): string[] {
       if (vm) {
         out.push('⃗' + vm[0]);
         i += 1 + vm[0].length;
+        continue;
+      }
+    }
+
+    // Angle circumflex marker: ∠D, ∠ASL, ∠xOy
+    if (c === '∠') {
+      const am = /^[A-Za-z]{1,3}(?:'|′)?/.exec(s.slice(i + 1));
+      if (am) {
+        out.push('§ANG:' + am[0]);
+        i += 1 + am[0].length;
         continue;
       }
     }
@@ -277,6 +292,7 @@ type N =
   | { k: 'op'; v: string }
   | { k: 'fn'; v: string }
   | { k: 'vec'; v: string }
+  | { k: 'ang'; v: string }
   | { k: 'prime'; b: N; p: string }
   | { k: 'int'; lo: N[] | null; hi: N[] | null }
   | { k: 'group'; inner: N[] }
@@ -290,6 +306,7 @@ const isOperandStart = (t?: string) =>
   !!t &&
   (isDigit(t[0]) ||
     t === '§BLANK' ||
+    t.startsWith('§ANG:') ||
     t === '∫' ||
     /^[A-Za-zπ∞α-ωΑ-Ωℕℤ𝔻ℚℝℂ]$/.test(t) ||
     FUNCS.includes(t) ||
@@ -397,10 +414,11 @@ function parse(tokens: string[]): N[] {
         if (tokens[p] === '}') p++;
         return { k: 'root', inner };
       }
-      if (isOperandStart(tokens[p])) return { k: 'root', inner: [atom()] };
+      if (isOperandStart(tokens[p])) return { k: 'root', inner: [operand()] };
       return { k: 'root', inner: [] };
     }
     if (t[0] === '⃗') return { k: 'vec', v: t.slice(1) };
+    if (t.startsWith('§ANG:')) return { k: 'ang', v: t.slice(5) };
     if (FUNCS.includes(t)) return { k: 'fn', v: t };
     return { k: 'leaf', v: t };
   }
@@ -445,6 +463,29 @@ function renderNode(n: N, key: string): React.ReactNode {
       return <span key={key} className="mt-fn">{n.v}</span>;
     case 'vec':
       return <span key={key} className="mt-vec">{n.v}</span>;
+    case 'ang':
+      return (
+        <span key={key} className="mt-ang">
+          <svg
+            className="mt-ang-hat"
+            viewBox="0 0 20 7"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path
+              d="M 1 6.2 L 10 1.2 L 19 6.2"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.3"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              vectorEffect="non-scaling-stroke"
+            />
+          </svg>
+          <span>{n.v}</span>
+        </span>
+      );
     case 'prime':
       return (
         <span key={key} className="mt-pw">
@@ -501,8 +542,27 @@ function renderNode(n: N, key: string): React.ReactNode {
     case 'root':
       return (
         <span key={key} className="mt-r">
-          <span className="mt-rs">√</span>
-          <span className="mt-rb">{n.inner.length ? renderNodes(n.inner, key + 'r') : ph(key + 'z')}</span>
+          <span className="mt-rs" aria-hidden="true">
+            <svg
+              className="mt-rsvg"
+              viewBox="0 0 14 24"
+              preserveAspectRatio="none"
+              focusable="false"
+            >
+              <path
+                d="M 0.8 14.2 L 3.7 12.4 L 6.7 22.2 L 13.4 0 L 14.8 0"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.35"
+                strokeLinejoin="round"
+                strokeLinecap="round"
+                vectorEffect="non-scaling-stroke"
+              />
+            </svg>
+          </span>
+          <span className="mt-rb">
+            {n.inner.length ? renderNodes(n.inner, key + 'r') : ph(key + 'z')}
+          </span>
         </span>
       );
   }
@@ -593,7 +653,7 @@ const TeX: React.FC<{ src: string; display?: boolean }> = ({ src, display }) => 
 /* ------------------- finding bare math inside Arabic prose --------------- */
 
 const AR = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]/;
-const OPS = /[=+\-−×÷*/^_<>≤≥≠≈√π⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿⁱ₀₁₂₃₄₅₆₇₈₉₊₋ₙᵢ∞%°∈∉⊂∪∩⇒⇔→⊥∥ΔΓαβγθλμΩ'’′″∫]/;
+const OPS = /[=+\-−×÷*/^_<>≤≥≠≈√π⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿⁱ₀₁₂₃₄₅₆₇₈₉₊₋ₙᵢ∞%°∈∉⊂∪∩⇒⇔→⊥∥∠ΔΓαβγθλμΩ'’′″∫]/;
 const ACRONYM = /^\(?[A-Z]{2,}[a-z]*\)?$/;
 const DASH = /^[-–—]$/;
 
@@ -609,30 +669,70 @@ function classify(core: string): Tk['c'] {
   return 'text';
 }
 
-function segment(rawLine: string): Seg[] {
-  // Normalize geometric parallel notation `//` -> `∥` (excluding URLs)
-  const line = rawLine.replace(/(?<!:)\/\//g, '∥');
+function normalizeAngleNotations(raw: string): string {
+  let s = raw;
+  // Explicit \widehat{...} or Unicode combining circumflex (D̂, Â)
+  s = s.replace(/\\widehat\{([A-Za-z]{1,3})\}/g, '∠$1');
+  s = s.replace(/([A-Za-z]{1,3})\u0302/g, '∠$1');
+  // Explicit geometric angle measurements: D = 50°, ASL = 38°, ABC = 45° (excluding °C / °F temperatures)
+  s = s.replace(/(?<![A-Za-z∠])([A-Z]{3}|[A-Z])\s*=\s*(\d+(?:[.,]\d+)?\s*°)(?![CF])/g, '∠$1 = $2');
+  // Explicit Arabic angle reference: "الزاوية D" / "قيس الزاوية ASL" / "الزاوية ABC"
+  s = s.replace(/((?:قيس\s+)?(?:ال)?زاوية\s+)([A-Z]{3}|[A-Z])(?![A-Za-z])/g, '$1∠$2');
+  return s;
+}
 
-  const tks: Tk[] = line
-    .split(/(\s+)/)
-    .filter((x) => x !== '')
-    .map((v) => {
-      if (/^\s+$/.test(v)) return { v, c: 'ws' as const, trail: '' };
-      // Never strip fill-in-the-blank ellipses (`..`, `...`, `…`) as trailing sentence punctuation
-      if (/(?:\.\.|…)$/.test(v)) {
-        return { v, c: classify(v), trail: '' };
+function segment(rawLine: string): Seg[] {
+  // Normalize geometric parallel notation `//` -> `∥` (excluding URLs) and angle hats
+  const line = normalizeAngleNotations(rawLine.replace(/(?<!:)\/\//g, '∥'));
+
+  const rawParts = line.split(/(\s+)/).filter((x) => x !== '');
+  let parenDepth = 0;
+
+  const tks: Tk[] = rawParts.map((v) => {
+    if (/^\s+$/.test(v)) return { v, c: 'ws' as const, trail: '' };
+
+    const opensInToken = (v.match(/\(/g) || []).length;
+    const closesInToken = (v.match(/\)/g) || []).length;
+    const depthBefore = parenDepth;
+    parenDepth = Math.max(0, parenDepth + opensInToken - closesInToken);
+
+    // Keep standalone `;` inside parentheses (e.g. PGCD(2024 ; 1144), A(6 ; 9)) as math
+    if (v === ';' && (depthBefore > 0 || parenDepth > 0)) {
+      return { v: ';', c: 'math' as const, trail: '' };
+    }
+
+    // Never strip fill-in-the-blank ellipses (`..`, `...`, `…`) as trailing sentence punctuation
+    if (/(?:\.\.|…)$/.test(v)) {
+      return { v, c: classify(v), trail: '' };
+    }
+    // Keep ASCII comma or semicolon inside open parentheses like `(AC=6cm,` or `PGCD(2024;`
+    if (parenDepth > 0 && /[,;]$/.test(v)) {
+      return { v, c: classify(v), trail: '' };
+    }
+    const m = /^(.*?)([.,:;،؛؟!]+)$/.exec(v);
+    const core = m && m[1] ? m[1] : v;
+    const trail = m && m[1] ? m[2] : '';
+    return { v: core, c: classify(core), trail };
+  });
+
+  // Keep standalone `;` between two math tokens (e.g. French intervals ]-2 ; +∞[, [0 ; 5]) as math
+  for (let k = 1; k < tks.length - 1; k++) {
+    if (tks[k].v === ';' && tks[k].c !== 'math') {
+      let prevIdx = k - 1;
+      while (prevIdx >= 0 && tks[prevIdx].c === 'ws') prevIdx--;
+      let nextIdx = k + 1;
+      while (nextIdx < tks.length && tks[nextIdx].c === 'ws') nextIdx++;
+      if (
+        prevIdx >= 0 &&
+        nextIdx < tks.length &&
+        (tks[prevIdx].c === 'math' || tks[prevIdx].c === 'letters') &&
+        !tks[prevIdx].trail &&
+        (tks[nextIdx].c === 'math' || tks[nextIdx].c === 'letters')
+      ) {
+        tks[k] = { v: ';', c: 'math', trail: '' };
       }
-      // Keep ASCII comma inside unbalanced opening paren like `(AC=6cm,` so `(AC=6cm, AB=3cm)` stays intact
-      const opens = (v.match(/\(/g) || []).length;
-      const closes = (v.match(/\)/g) || []).length;
-      if (opens > closes && /,$/.test(v)) {
-        return { v, c: classify(v), trail: '' };
-      }
-      const m = /^(.*?)([.,:;،؛؟!]+)$/.exec(v);
-      const core = m && m[1] ? m[1] : v;
-      const trail = m && m[1] ? m[2] : '';
-      return { v: core, c: classify(core), trail };
-    });
+    }
+  }
 
   // Units like "cm", "m", "L", "DA", "kg", "DA/kg", "km/h" stay attached to the number before them
   tks.forEach((t, i) => {

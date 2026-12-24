@@ -161,12 +161,21 @@ function trimItemEdgePunct(raw: string): string {
  * - "أتمم للعشرة الموالية: 23+..=30، 52+..=60، 74+..=80، 49+..=50."
  * Never splits separators inside parentheses like PGCD(798 ; 285) or intervals ]-2 ; 5[.
  */
-function splitArabicSemicolonList(text: string): { lead: string; items: string[] } | null {
+function splitArabicSemicolonList(
+  text: string,
+  kind: ExamLineKind
+): { lead: string; items: string[] } | null {
   const colonIdx = text.indexOf(':');
   if (colonIdx < 2 || colonIdx > text.length - 5) return null;
 
   const lead = text.slice(0, colonIdx + 1).trim();
   const rest = text.slice(colonIdx + 1).trim();
+
+  // Never split geometric/problem context givens (e.g. "محطتان للغاز لربط متوسطة E: ... حيث DH = 12 km، D = 50°، MS = 18 km...")
+  const isGeometricGivens =
+    kind === 'context' ||
+    kind === 'part' ||
+    /(?:حيث|بعداه|المسار|مستطيل|مثلث|دائرة|قطعة\s+مثلثة|∥|⊥|∈|\d\s*°)/.test(rest);
 
   const splitByChar = (src: string, sep: string): string[] => {
     const masked = maskIntervalsAndRays(src);
@@ -198,19 +207,28 @@ function splitArabicSemicolonList(text: string): { lead: string; items: string[]
     return out;
   };
 
-  // 1. Primary: Arabic semicolon '؛'
-  const semiItems = splitByChar(rest, '؛');
-  if (semiItems.length >= 2) {
-    return { lead, items: semiItems };
+  // 1. Primary: Arabic semicolon '؛' (explicit multi-item lists, never context givens)
+  if (!isGeometricGivens) {
+    const semiItems = splitByChar(rest, '؛');
+    if (semiItems.length >= 2) {
+      return { lead, items: semiItems };
+    }
   }
 
-  // 2. Secondary: Arabic comma '،' ONLY when every item is a distinct math operation/blank/equation
-  const commaItems = splitByChar(rest, '،');
-  if (
-    commaItems.length >= 2 &&
-    commaItems.every((it) => /[=+\-−×÷/]|(?:\.\.|…|___)/.test(it))
-  ) {
-    return { lead, items: commaItems };
+  // 2. Secondary: Arabic comma '،' ONLY on explicit calculation/fill-in question stems
+  const isExplicitCalcListLead =
+    /(?:احسب|أحسب|أنجز|انجز|أكمل|اكمل|أتمم|اتمم|املأ|بسّط|بسط|انشر|حلّل|حلل|اختزل|حوّل|حول|قارن|رتّب|رتب|فكّك|فكك)/.test(
+      lead
+    );
+  if (!isGeometricGivens && isExplicitCalcListLead) {
+    const commaItems = splitByChar(rest, '،');
+    if (
+      commaItems.length >= 2 &&
+      commaItems.every((it) => /[=+\-−×÷/]|(?:\.\.|…|___)/.test(it)) &&
+      !commaItems.some((it) => /(?:km|cm|mm|m²|°|∥|⊥|∈|حيث)/.test(it))
+    ) {
+      return { lead, items: commaItems };
+    }
   }
 
   return null;
@@ -276,7 +294,7 @@ export function parseExamStatement(raw: string): ExamStatementLine[] {
     const chunks = splitOutsideBrackets(para, SPLIT_TOKEN_RE);
     for (const chunk of chunks) {
       const kind = classifyMarker(chunk.marker);
-      const semi = splitArabicSemicolonList(chunk.body);
+      const semi = splitArabicSemicolonList(chunk.body, kind);
       if (semi) {
         result.push({
           kind,

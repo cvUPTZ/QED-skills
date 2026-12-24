@@ -554,38 +554,61 @@ function extractGeometryMeta(statementAr: string, full: string): {
     (/طالس/.test(full) && triNameMatch) ||
     (triNameMatch && /[A-Z]\s*∈\s*\[[A-Z]{2}\]/.test(statementAr) && /[A-Z]\s*∈\s*\[[A-Z]{2}\]/.test(statementAr.slice(statementAr.indexOf('∈') + 1)))
   ) {
-    const triLetters = triNameMatch ? triNameMatch[1].split('') : ['A', 'B', 'C'];
-    let apex = triLetters[0];
-    let baseLeft = triLetters[1];
-    let baseRight = triLetters[2];
-    let cutLeft = 'M';
-    let cutRight = 'N';
+    const triLetters = triNameMatch ? triNameMatch[1].split('') : null;
+    let apex = triLetters ? triLetters[0] : '';
+    let baseLeft = triLetters ? triLetters[1] : '';
+    let baseRight = triLetters ? triLetters[2] : '';
+    let cutLeft = '';
+    let cutRight = '';
 
     if (triParMatch) {
       const s1 = triParMatch[1];
       const s2 = triParMatch[2];
-      // Identify which pair belongs to the triangle's base
-      const s2InTri = triLetters.includes(s2[0]) && triLetters.includes(s2[1]);
-      const s1InTri = triLetters.includes(s1[0]) && triLetters.includes(s1[1]);
-      const baseSeg = s2InTri ? s2 : s1InTri ? s1 : s2;
-      const cutSeg = baseSeg === s2 ? s1 : s2;
-      baseLeft = baseSeg[0];
-      baseRight = baseSeg[1];
-      const rem = triLetters.find((l) => l !== baseLeft && l !== baseRight);
-      if (rem) apex = rem;
-      cutLeft = cutSeg[0];
-      cutRight = cutSeg[1];
-      // Orient cutLeft on side (apex, baseLeft) if length info mentions apex+cutRight on left
+      if (triLetters) {
+        const s2InTri = triLetters.includes(s2[0]) && triLetters.includes(s2[1]);
+        const s1InTri = triLetters.includes(s1[0]) && triLetters.includes(s1[1]);
+        const baseSeg = s2InTri ? s2 : s1InTri ? s1 : s2;
+        const cutSeg = baseSeg === s2 ? s1 : s2;
+        baseLeft = baseSeg[0];
+        baseRight = baseSeg[1];
+        const rem = triLetters.find((l) => l !== baseLeft && l !== baseRight && l !== cutSeg[0] && l !== cutSeg[1]);
+        apex = rem || '';
+        cutLeft = cutSeg[0];
+        cutRight = cutSeg[1];
+      } else {
+        // Without an explicit 3-letter triangle name, infer apex ONLY from explicit ∈ statements
+        const memRe = /([A-Z])\s*∈\s*\[([A-Z]{2})\]/g;
+        const cuts: Array<{ pt: string; seg: string }> = [];
+        let mm: RegExpExecArray | null;
+        while ((mm = memRe.exec(statementAr)) !== null) {
+          cuts.push({ pt: mm[1], seg: mm[2] });
+        }
+        if (cuts.length >= 2) {
+          const sA = cuts[0].seg;
+          const sB = cuts[1].seg;
+          const common = [sA[0], sA[1]].find((ch) => sB.includes(ch));
+          if (common) {
+            apex = common;
+            baseLeft = sA[0] === common ? sA[1] : sA[0];
+            baseRight = sB[0] === common ? sB[1] : sB[0];
+            cutLeft = cuts[0].pt;
+            cutRight = cuts[1].pt;
+          }
+        }
+      }
       if (
-        statementAr.includes(`${cutRight} ∈ [${apex}${baseLeft}]`) ||
-        statementAr.includes(`${cutRight}∈[${apex}${baseLeft}]`) ||
-        statementAr.includes(`${cutRight} ∈ [${baseLeft}${apex}]`)
+        apex &&
+        cutLeft &&
+        cutRight &&
+        (statementAr.includes(`${cutRight} ∈ [${apex}${baseLeft}]`) ||
+          statementAr.includes(`${cutRight}∈[${apex}${baseLeft}]`) ||
+          statementAr.includes(`${cutRight} ∈ [${baseLeft}${apex}]`))
       ) {
         const tmp = cutLeft;
         cutLeft = cutRight;
         cutRight = tmp;
       }
-    } else {
+    } else if (triLetters) {
       const memRe = /([A-Z])\s*∈\s*\[([A-Z]{2})\]/g;
       const cuts: Array<{ pt: string; seg: string }> = [];
       let mm: RegExpExecArray | null;
@@ -593,7 +616,6 @@ function extractGeometryMeta(statementAr: string, full: string): {
         cuts.push({ pt: mm[1], seg: mm[2] });
       }
       if (cuts.length >= 2) {
-        // Common vertex of the two segments is the apex
         const sA = cuts[0].seg;
         const sB = cuts[1].seg;
         const common = [sA[0], sA[1]].find((ch) => sB.includes(ch));
@@ -607,16 +629,20 @@ function extractGeometryMeta(statementAr: string, full: string): {
       }
     }
 
-    const rightMatch = /قائم\s+في\s+([A-Z])/.exec(statementAr);
-    meta.thalesTri = {
-      apex,
-      baseLeft,
-      baseRight,
-      cutLeft,
-      cutRight,
-      rightAtApex: Boolean(rightMatch && rightMatch[1] === apex),
-    };
-    return { schematic: 'thales_triangle', dimensions: dimList.slice(0, 5), meta };
+    const fiveVerts = [apex, baseLeft, baseRight, cutLeft, cutRight].filter(Boolean);
+    const hasFiveDistinctVerts = fiveVerts.length === 5 && new Set(fiveVerts).size === 5;
+    if (hasFiveDistinctVerts) {
+      const rightMatch = /قائم\s+في\s+([A-Z])/.exec(statementAr);
+      meta.thalesTri = {
+        apex,
+        baseLeft,
+        baseRight,
+        cutLeft,
+        cutRight,
+        rightAtApex: Boolean(rightMatch && rightMatch[1] === apex),
+      };
+      return { schematic: 'thales_triangle', dimensions: dimList.slice(0, 5), meta };
+    }
   }
 
   // F. 3D Solids (Cuboid, Cube, Pyramid, Cone, Cylinder)
@@ -820,12 +846,13 @@ export function detectGeoContext(
   const dimensions = extractedGeo.dimensions;
   const meta = extractedGeo.meta;
 
-  // Guard: If the prompt explicitly uses specific geometric vertices (e.g. E, F, G) that do NOT
-  // match a generic fallback schematic (e.g. A, B, C), suppress the mismatched schematic.
+  // Guard: Enforce strict vertex coherence on procedural schematics.
+  // Never render a schematic with duplicated vertex labels, invented vertices absent
+  // from the statement, or a 3–5 vertex fallback over a complex 6+ vertex compound figure.
   if (schematic && !['house_facade', 'mosque_compound', 'roof_compound', 'grid_arrays', 'clock_faces', 'fraction_bars', 'solid_3d'].includes(schematic)) {
     const promptPoints = new Set(
-      (statementAr.match(/\b[A-Z]{2,4}\b/g) || [])
-        .filter((w) => !['DA', 'CM', 'MM', 'KM', 'DM', 'HM', 'ML', 'CL', 'DL', 'HL', 'KG', 'MG', 'PGCD', 'PPCM', 'TVI', 'BAC', 'BEM', 'ONPS', 'COS', 'SIN', 'TAN'].includes(w))
+      (statementAr.match(/\b[A-Z]{1,4}\b/g) || [])
+        .filter((w) => !['DA', 'CM', 'MM', 'KM', 'DM', 'HM', 'ML', 'CL', 'DL', 'HL', 'KG', 'MG', 'PGCD', 'PPCM', 'TVI', 'BAC', 'BEM', 'ONPS', 'COS', 'SIN', 'TAN', 'II', 'III', 'IV'].includes(w))
         .flatMap((w) => w.split(''))
     );
     const metaVerts: string[] = [];
@@ -833,11 +860,21 @@ export function detectGeoContext(
     if (meta.quad) metaVerts.push(...meta.quad.v);
     if (meta.butterfly) metaVerts.push(meta.butterfly.center, meta.butterfly.topLeft, meta.butterfly.botLeft, meta.butterfly.topRight, meta.butterfly.botRight);
     if (meta.thalesTri) metaVerts.push(meta.thalesTri.apex, meta.thalesTri.baseLeft, meta.thalesTri.baseRight, meta.thalesTri.cutLeft, meta.thalesTri.cutRight);
-    if (meta.circle) metaVerts.push(meta.circle.center, meta.circle.diamA, meta.circle.diamB);
+    if (meta.circle) {
+      metaVerts.push(meta.circle.center, meta.circle.diamA, meta.circle.diamB);
+      if (meta.circle.pointC) metaVerts.push(meta.circle.pointC);
+    }
     if (meta.segment) metaVerts.push(meta.segment.a, meta.segment.b, meta.segment.mid);
-    if (promptPoints.size >= 2 && metaVerts.length > 0) {
-      const matchedCount = metaVerts.filter((v) => promptPoints.has(v)).length;
-      if (matchedCount === 0) {
+
+    const hasDuplicateVerts = metaVerts.length > 0 && new Set(metaVerts).size < metaVerts.length;
+    if (hasDuplicateVerts) {
+      schematic = null;
+    } else if (promptPoints.size >= 2 && metaVerts.length > 0) {
+      const inventedVerts = metaVerts.filter((v) => !promptPoints.has(v));
+      const missingPromptVerts = Array.from(promptPoints).filter((v) => !metaVerts.includes(v));
+      // Reject if any schematic vertex was invented out of thin air, OR if a complex figure (6+ vertices)
+      // has >= 2 vertices completely omitted from the procedural schematic.
+      if (inventedVerts.length > 0 || (promptPoints.size >= 6 && missingPromptVerts.length >= 2)) {
         schematic = null;
       }
     }

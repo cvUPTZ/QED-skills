@@ -1091,16 +1091,31 @@ export function classifySubQuestion(params: {
   }
 
   // 3.5. Check STRUCTURED PROOF / TVI / JUSTIFICATION / PARAMETRIC DISCUSSION
-  // Never fall back to a 1-line numeric input with false unit badges for proofs or discussions.
+  // Strictly reserved for geometric or theorem-based deductive proofs (Thales, Pythagoras,
+  // vectors, circles, TVI, induction, parametric discussion). NEVER apply the 3-stage
+  // geometry proof frame ("1. المعطيات / 2. الخاصية أو المبرهنة / 3. الاستنتاج") to a
+  // 1-line parity check ("برّر دون حساب", "أوليان فيما بينهما") or direct numerical
+  // calculation ("بيّن أن A عدد طبيعي", "بيّن أن A = ...").
+  const isShortArithmeticCheck =
+    /دون\s+حساب|أوليان\s+فيما\s+بينهما|عدد\s+(?:طبيعي|ناطق|صحيح|عشري)|عدد\s+أولي|يساوي\s+\d|تساوي\s+\d|النشر|التحليل|التبسيط|المتطابقة|القسمة\s+الإقليدية|أنجز\s+(?:القسمة|العمليات)/.test(
+      localText
+    );
+  const hasDeductiveTheoremDomain =
+    /زاوية|مثلث|طالس|فيثاغورس|دائرة|مماس|متوازي|متعامد|∥|⊥|\/\/|شعاع|استقامية|منتصف|معين|مستطيل|مربع|دوران|انسحاب|مبرهنة|TVI|مناقشة\s+بيانية|ناقش\s+بيانياً|ناقش\s+حسب\s+قيم\s+الوسيط|f\(x\)\s*=\s*m|استمرارية|رتيبة|حلاً\s+وحيداً|مقارب|بالتراجع|متتالية\s+(?:حسابية|هندسية)/i.test(
+      localText
+    );
   const isProofOrDiscussion =
     !isPrimary &&
+    !isShortArithmeticCheck &&
+    hasDeductiveTheoremDomain &&
     /برهن|أثبت|بيّن|بين\s+أن|علّل|برّر|مبرهنة\s+القيم\s+المتوسطة|\bTVI\b|مناقشة\s+بيانية|ناقش\s+بيانياً|ناقش\s+حسب\s+قيم\s+الوسيط|f\(x\)\s*=\s*m/i.test(
       localText
-    ) &&
-    !/القسمة\s+الإقليدية|أنجز\s+(?:القسمة|العمليات)/.test(localText);
+    );
 
   if (isProofOrDiscussion) {
-    const isGeoProof = /زاوية|مثلث|طالس|فيثاغورس|دائرة|متوازي|متعامد|شعاع|استقامية/.test(localText);
+    const isGeoProof = /زاوية|مثلث|طالس|فيثاغورس|دائرة|متوازي|متعامد|∥|⊥|\/\/|شعاع|استقامية|منتصف|معين|مستطيل|مربع|دوران|انسحاب/.test(
+      localText
+    );
     return {
       primitive: 'structured_proof',
       mathVariant: 'symbolic',

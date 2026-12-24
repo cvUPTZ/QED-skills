@@ -14,6 +14,7 @@ import {
   type PacketPreflightReport,
   type PreflightItemResult,
 } from './preflightQa';
+import { getCanonical4amFigure } from '../src/lib/textbook4amFigures';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -2888,16 +2889,23 @@ export function applyEducatorDiagnosticDecision(
      server-side Educator Bearer authentication.
    ============================================================================ */
 
+export type PaperPacketMode = 'diagnostic' | 'bem_20';
+
 export interface PaperStudentItem {
   questionNumber: number;
+  exerciseId?: string | null;
+  sectionRole?: 'exercise' | 'situation';
   lessonTitleAr: string;
   unit: number;
   domainAr: string;
   sourceLabelAr: string;
+  textbookRefAr?: string | null;
   titleAr: string;
   statementAr: string;
   isolatedEntryGivensAr: string | null;
   hasFigure: boolean;
+  figureSvg?: string | null;
+  figureCaptionAr?: string | null;
   actionVerbAr: string;
   points: number | null;
   qaGate?: string;
@@ -2942,6 +2950,8 @@ export interface PaperEducatorItem {
 
 export interface PaperDiagnosticPacket {
   variantCode: string;
+  packetMode: PaperPacketMode;
+  totalPoints: number | null;
   track: string;
   grade: string;
   cycle: 'Primary' | 'Middle' | 'High';
@@ -2967,12 +2977,312 @@ function resolveAgeTier(grade: string, cycle: 'Primary' | 'Middle' | 'High'): 'T
   return 'T4';
 }
 
+function buildOfficial4amBem20Packet(params: {
+  index: DiagnosticIndex;
+  trackMeta: DiagnosticTrackMeta;
+  autoPeriod: ReturnType<typeof getCurrentAcademicPeriod>;
+  studentName: string;
+  includeEducatorPack: boolean;
+}): PaperDiagnosticPacket {
+  const { index, trackMeta, autoPeriod, studentName, includeEducatorPack } = params;
+  const pickSituationGas = Math.random() < 0.5;
+
+  const gasFigure = getCanonical4amFigure('DZ-4AM-T1-M22-E05')!;
+  const rectFigure = getCanonical4amFigure('DZ-4AM-T1-M12-E05')!;
+  const thalesFigure = getCanonical4amFigure('BEM-4AM-EX04-THALES')!;
+
+  const situationChoice = pickSituationGas
+    ? {
+        exerciseId: 'DZ-4AM-T1-M22-E05',
+        skillId: '4AM-017',
+        lessonTitleAr: 'الوضعية الإدماجية (طالس والنسب المثلثية)',
+        unit: 2,
+        domainAr: 'الأنشطة الهندسية · إدماج',
+        textbookRefAr: 'الكتاب المدرسي 4AM · الباب 9 ص 110 والباب 10 ص 122',
+        titleAr: 'ربط المتوسطة E بالغاز الطبيعي (المسار الأقرب)',
+        statementAr:
+          'محطتان للغاز D و S لربط متوسطة E عبر المسار 1 (D → F → H → E) والمسار 2 (S → M → N → E)، حيث المثلث HFD قائم في F وفيه DH = 12 km و ∠D = 50°، والنقط M، S، H في استقامية وكذلك M، N، E في استقامية حيث MS = 18 km، HS = 25 km، MN = 15 km، NS = 10 km و (NS) ∥ (EH). 1) احسب الطولين FD و FH مدوّرين إلى الوحدة. 2) احسب الطولين NE و EH مدوّرين إلى الوحدة. 3) استنتج المحطة الأقرب إلى المتوسطة E مع التبرير.',
+        figure: gasFigure,
+        expectedAnswerAr:
+          '1) في المثلث القائم HFD في F: FD = 12 × cos 50° ≈ 8 km | FH = 12 × sin 50° ≈ 9 km (أو بفيثاغورس √(12² − 8²) ≈ 9 km) | 2) MH = 18 + 25 = 43 km؛ بخاصية طالس لأن (NS) ∥ (EH): 18/43 = 15/ME = 10/EH ⇒ ME ≈ 36 km ⇒ NE = 36 − 15 = 21 km | EH = 430/18 ≈ 24 km | 3) المسار 1 = 8 + 9 + 24 = 41 km؛ المسار 2 = 18 + 15 + 21 = 54 km ⇒ المحطة D (المسار 1) هي الأقرب بفارق 13 km.',
+        commonTrapAr: 'تطبيق النسب المثلثية دون تحديد المثلث القائم أو نسيان جمع MS + HS لحساب MH = 43 km قبل طالس.',
+      }
+    : {
+        exerciseId: 'DZ-4AM-T1-M12-E05',
+        skillId: '4AM-017',
+        lessonTitleAr: 'الوضعية الإدماجية (المستطيل + طالس والنسب المثلثية)',
+        unit: 2,
+        domainAr: 'الأنشطة الهندسية · إدماج',
+        textbookRefAr: 'الكتاب المدرسي 4AM · الباب 9 ص 111 والباب 10 ص 123',
+        titleAr: 'تهيئة قطعة أرض مستطيلة ABCD ومثلث مجاور SMB',
+        statementAr:
+          'الجزء 1: ABCD مستطيل بعداه AB = 790 m و AD = 580 m، حيث S ∈ [AB] مع AS = 150 m و L ∈ [AD] مع ∠ASL = 38°. 1) احسب الطول AL مدوّراً إلى الوحدة. 2) احسب مساحتي المثلثين ASL و BCD ثم استنتج مساحة الرباعي SLDB. الجزء 2: المستقيم (LS) يقطع المستقيم (BC) في النقطة M حيث SB = 640 m (النقط L، S، M في استقامية وكذلك A، S، B في استقامية). 1) احسب الطول SL مدوّراً إلى 0,01. 2) بيّن أن (MB) ∥ (AL). 3) احسب الطولين SM و MB.',
+        figure: rectFigure,
+        expectedAnswerAr:
+          'ج1: 1) في ASL القائم في A: AL = 150 × tan 38° ≈ 117 m | 2) S(ASL) = (150 × 117)/2 = 8775 m²؛ S(BCD) = (790 × 580)/2 = 229100 m²؛ S(SLDB) = 229100 − 8775 = 220325 m² | ج2: 1) SL = √(150² + 117²) ≈ 190,23 m | 2) في المستطيل (BC) ∥ (AD) ومنه (MB) ∥ (AL) | 3) بطالس من S: 640/150 = SM/190,23 = MB/117 ⇒ SM ≈ 811,65 m و MB = 499,2 m.',
+        commonTrapAr: 'الخلط بين المقابل والمجاور في tan 38° أو نسيان أن (AD) ∥ (BC) لإثبات (MB) ∥ (AL).',
+      };
+
+  const bemItemsSpec: Array<{
+    exerciseId: string;
+    skillId: string;
+    sectionRole: 'exercise' | 'situation';
+    lessonTitleAr: string;
+    unit: number;
+    domainAr: string;
+    textbookRefAr: string;
+    titleAr: string;
+    statementAr: string;
+    points: number;
+    hasFigure: boolean;
+    figureSvg: string | null;
+    figureCaptionAr: string | null;
+    expectedAnswerAr: string;
+    commonTrapAr: string;
+  }> = [
+    {
+      exerciseId: 'BEM-4AM-EX01-PGCD',
+      skillId: '4AM-001',
+      sectionRole: 'exercise',
+      lessonTitleAr: 'الأعداد الطبيعية والأعداد الناطقة (PGCD)',
+      unit: 1,
+      domainAr: 'الأنشطة العددية',
+      textbookRefAr: 'الكتاب المدرسي 4AM · الباب 1 ص 14–16',
+      titleAr: 'حساب PGCD واختزال كسر وتبسيط عدد ناطق',
+      statementAr:
+        '1) احسب PGCD(2024 ; 1144) بخوارزمية إقليدس (1 ن). 2) اكتب الكسر 2024/1144 على شكل كسر غير قابل للاختزال (1 ن). 3) احسب العدد A = 25/3 − (1144/2024) × (23/3) ثم استنتج أنه عدد طبيعي (1 ن).',
+      points: 3,
+      hasFigure: false,
+      figureSvg: null,
+      figureCaptionAr: null,
+      expectedAnswerAr:
+        '1) PGCD(2024 ; 1144) = 88 | 2) 2024/1144 = 23/13 (بالقسمة على 88) | 3) A = 25/3 − (13/23) × (23/3) = 25/3 − 13/3 = 12/3 = 4 ∈ ℕ.',
+      commonTrapAr: 'إعطاء آخر حاصل بدل آخر باقٍ غير معدوم (88)، أو نسيان أولوية الضرب على الطرح في حساب A.',
+    },
+    {
+      exerciseId: 'BEM-4AM-EX02-RADICALS',
+      skillId: '4AM-003',
+      sectionRole: 'exercise',
+      lessonTitleAr: 'الحساب على الجذور التربيعية والمعادلة x² = a',
+      unit: 1,
+      domainAr: 'الأنشطة العددية',
+      textbookRefAr: 'الكتاب المدرسي 4AM · الباب 2 ص 23–28',
+      titleAr: 'تبسيط الجذور وحل x² = a وتنطيق المقام',
+      statementAr:
+        'ليكن العددان B = 3√20 + √45 − 3√125 و G = (1 + √5) / (2√5). 1) اكتب B على الشكل a√5 حيث a عدد صحيح (1 ن). 2) حلّ المعادلة 4x² − 1 = 15 (1 ن). 3) اكتب G على شكل نسبة مقامها عدد ناطق (1 ن).',
+      points: 3,
+      hasFigure: false,
+      figureSvg: null,
+      figureCaptionAr: null,
+      expectedAnswerAr:
+        '1) B = 6√5 + 3√5 − 15√5 = −6√5 | 2) 4x² = 16 ⇒ x² = 4 ⇒ للمعادلة حلان هما x = 2 و x = −2 | 3) G = (1 + √5)√5 / (2 × 5) = (√5 + 5) / 10.',
+      commonTrapAr: 'نسيان الحل السالب x = −2 في المعادلة x² = 4، أو ضرب المقام فقط في √5 دون ضرب البسط كاملاً.',
+    },
+    {
+      exerciseId: 'BEM-4AM-EX03-ALGEBRA',
+      skillId: '4AM-006',
+      sectionRole: 'exercise',
+      lessonTitleAr: 'الحساب الحرفي والمعادلات (نشر، تحليل، جداء معدوم)',
+      unit: 3,
+      domainAr: 'الأنشطة العددية',
+      textbookRefAr: 'الكتاب المدرسي 4AM · الباب 3 ص 37 والباب 4 ص 50',
+      titleAr: 'النشر بالمتطابقات الشهيرة والتحليل وحل معادلة جداء معدوم',
+      statementAr:
+        'لتكن العبارة الجبرية E = (2x − 3)² − (2x − 3)(x + 1). 1) انشر وبسّط العبارة E (1 ن). 2) حلّل العبارة E إلى جداء عاملين من الدرجة الأولى (1 ن). 3) حلّ المعادلة (2x − 3)(x − 4) = 0 (1 ن).',
+      points: 3,
+      hasFigure: false,
+      figureSvg: null,
+      figureCaptionAr: null,
+      expectedAnswerAr:
+        '1) E = (4x² − 12x + 9) − (2x² − x − 3) = 2x² − 11x + 12 | 2) E = (2x − 3)[(2x − 3) − (x + 1)] = (2x − 3)(x − 4) | 3) إما 2x − 3 = 0 أي x = 3/2، أو x − 4 = 0 أي x = 4.',
+      commonTrapAr: 'نسيان توزيع الإشارة السالبة على الحد الثاني في النشر أو إهمال الحد المضاعف −12x في المتطابقة الشهيرة.',
+    },
+    {
+      exerciseId: 'BEM-4AM-EX04-THALES',
+      skillId: '4AM-004',
+      sectionRole: 'exercise',
+      lessonTitleAr: 'خاصية طالس وعكسها',
+      unit: 2,
+      domainAr: 'الأنشطة الهندسية',
+      textbookRefAr: 'الكتاب المدرسي 4AM · الباب 9 ص 110–112',
+      titleAr: 'تطبيق خاصية طالس في المثلث RST',
+      statementAr:
+        'RST مثلث حيث RS = 6 cm، RT = 7,5 cm و ST = 9 cm. لتكن النقطتان E ∈ [RS] و F ∈ [RT] حيث RE = 2 cm و (EF) ∥ (ST). 1) احسب الطولين RF و EF (1.5 ن). 2) لتكن النقطة G ∈ [ST] حيث SG = 3 cm؛ بيّن أن (FG) ∥ (RS) (1.5 ن).',
+      points: 3,
+      hasFigure: true,
+      figureSvg: thalesFigure.svg,
+      figureCaptionAr: thalesFigure.captionAr,
+      expectedAnswerAr:
+        '1) بما أن E ∈ [RS] و F ∈ [RT] و (EF) ∥ (ST)، فحسب خاصية طالس: RE/RS = RF/RT = EF/ST ⇒ 2/6 = RF/7,5 = EF/9 ⇒ RF = 2,5 cm و EF = 3 cm | 2) TF = 7,5 − 2,5 = 5 cm و TG = 9 − 3 = 6 cm؛ نحسب النسبتين: TF/TR = 5/7,5 = 2/3 و TG/TS = 6/9 = 2/3؛ بما أن TF/TR = TG/TS والنقط T، F، R و T، G، S في استقامية وبنفس الترتيب فحسب الخاصية العكسية لطالس (FG) ∥ (RS).',
+      commonTrapAr: 'عكس نسبتي طالس أو نسيان شرط ترتيب النقط على الاستقامية في الخاصية العكسية لطالس.',
+    },
+    {
+      exerciseId: situationChoice.exerciseId,
+      skillId: situationChoice.skillId,
+      sectionRole: 'situation',
+      lessonTitleAr: situationChoice.lessonTitleAr,
+      unit: situationChoice.unit,
+      domainAr: situationChoice.domainAr,
+      textbookRefAr: situationChoice.textbookRefAr,
+      titleAr: situationChoice.titleAr,
+      statementAr: situationChoice.statementAr,
+      points: 8,
+      hasFigure: true,
+      figureSvg: situationChoice.figure.svg,
+      figureCaptionAr: situationChoice.figure.captionAr,
+      expectedAnswerAr: situationChoice.expectedAnswerAr,
+      commonTrapAr: situationChoice.commonTrapAr,
+    },
+  ];
+
+  const studentItems: PaperStudentItem[] = [];
+  const educatorItems: PaperEducatorItem[] = [];
+  const preflightItems: Array<{
+    exerciseId: string;
+    stepId: string;
+    statementAr: string;
+    skillId: string;
+    figureSvg?: string | null;
+    points?: number | null;
+  }> = [];
+
+  bemItemsSpec.forEach((spec, idx) => {
+    const skill = index.skillById.get(spec.skillId);
+    studentItems.push({
+      questionNumber: idx + 1,
+      exerciseId: spec.exerciseId,
+      sectionRole: spec.sectionRole,
+      lessonTitleAr: spec.lessonTitleAr,
+      unit: spec.unit,
+      domainAr: spec.domainAr,
+      sourceLabelAr: spec.textbookRefAr,
+      textbookRefAr: spec.textbookRefAr,
+      titleAr: spec.titleAr,
+      statementAr: spec.statementAr,
+      isolatedEntryGivensAr: null,
+      hasFigure: spec.hasFigure,
+      figureSvg: spec.figureSvg,
+      figureCaptionAr: spec.figureCaptionAr,
+      actionVerbAr: '',
+      points: spec.points,
+    });
+
+    preflightItems.push({
+      exerciseId: spec.exerciseId,
+      stepId: `${spec.exerciseId}-S1`,
+      statementAr: spec.statementAr,
+      skillId: spec.skillId,
+      figureSvg: spec.figureSvg,
+      points: spec.points,
+    });
+
+    if (includeEducatorPack) {
+      const backtrackRoutes = index.backtracksByTargetSkill.get(spec.skillId) ?? [];
+      const primaryBacktrack = backtrackRoutes[0] ?? null;
+      const backtrackSkill = primaryBacktrack
+        ? index.skillById.get(primaryBacktrack.sourcePrereqSkillId) ?? null
+        : null;
+      const rawHints = skill?.phase3RemediationAndTransfer.hints ?? [];
+
+      educatorItems.push({
+        questionNumber: idx + 1,
+        skillId: spec.skillId,
+        stepId: `${spec.exerciseId}-S1`,
+        exerciseId: spec.exerciseId,
+        qaGate: 'published',
+        qaBadgeAr: getQAGateBadgeAr('published'),
+        lessonTitleAr: spec.lessonTitleAr,
+        unit: spec.unit,
+        expectedAnswerAr: spec.expectedAnswerAr,
+        acceptedAlternativesAr: '',
+        commonTrapAr: spec.commonTrapAr,
+        misconceptionAnalysisAr: '',
+        triggerClueAr: spec.textbookRefAr,
+        sympyVerified: true,
+        probe: {
+          durationMin: 1,
+          promptAr: sanitizeStudentPrompt(skill?.phase2DiscriminatingProbe.promptAr || spec.titleAr),
+          expectedAnswerAr: skill?.phase2DiscriminatingProbe.expectedAnswerAr || spec.expectedAnswerAr,
+        },
+        backtrack:
+          primaryBacktrack && backtrackSkill
+            ? {
+                prereqTitleAr: primaryBacktrack.sourcePrereqNameAr,
+                prereqTrack: primaryBacktrack.sourceTrack,
+                rationaleAr: primaryBacktrack.rationaleAr,
+                promptAr: sanitizeStudentPrompt(
+                  backtrackSkill.phase2DiscriminatingProbe.promptAr ||
+                    backtrackSkill.phase1InitialDiagnostic.statementAr
+                ),
+                expectedAnswerAr:
+                  backtrackSkill.phase2DiscriminatingProbe.expectedAnswerAr ||
+                  backtrackSkill.phase1InitialDiagnostic.expectedAnswerAr,
+              }
+            : null,
+        hints: rawHints.slice(0, 4).map((h, hIdx) => ({
+          level: h.level ?? hIdx + 1,
+          roleLabelAr: HINT_ROLE_LABELS_AR[h.role] || `تلميح ${hIdx + 1}`,
+          textAr: h.textAr,
+        })),
+        transferPromptAr: sanitizeStudentPrompt(
+          skill?.phase3RemediationAndTransfer.independentTransferTask.promptAr || spec.titleAr
+        ),
+        remediationLoop: skill
+          ? buildRemediationLoopPlan(skill, null)
+          : {
+              workedExampleAr: spec.expectedAnswerAr,
+              guidedPracticeHints: [],
+              independentTransferTaskAr: spec.titleAr,
+              delayedRetentionCheckAr: spec.titleAr,
+            },
+      });
+    }
+  });
+
+  const preflightReport = validatePacketPreflight(
+    preflightItems,
+    index.validSkillIds,
+    index.validMisconceptionIds,
+    { enforceTwentyPointScale: true }
+  );
+
+  return {
+    variantCode: `BEM4-${generateVariantCode()}`,
+    packetMode: 'bem_20',
+    totalPoints: 20,
+    track: trackMeta.track,
+    grade: trackMeta.grade,
+    cycle: trackMeta.cycle,
+    cycleAr: trackMeta.cycleAr,
+    ageTier: 'T3',
+    trackLabelAr: formatTrackLabelAr(trackMeta, trackMeta.track),
+    termLabelAr: 'موضوع تجريبي موثّق (20/20 · الكتاب المدرسي 4AM)',
+    schoolYearAr: autoPeriod.schoolYearAr,
+    studentName,
+    generatedAtIso: new Date().toISOString(),
+    totalQuestions: studentItems.length,
+    publicationGate: {
+      previewMode: 'student_published_only',
+      totalInScope: studentItems.length,
+      publishedCount: studentItems.length,
+      blockedCount: 0,
+      blockedByState: { draft: 0, rejected: 0, retired: 0, other: 0 },
+      noticeAr: null,
+    },
+    preflightReport,
+    scientificNeutralityAr: SCIENTIFIC_NEUTRALITY_AR,
+    studentItems,
+    educatorItems: includeEducatorPack ? educatorItems : null,
+  };
+}
+
 export function generatePaperDiagnosticPacket(params: {
   studentName?: string;
   track: string;
   scope?: DiagnosticScopeMode;
   term?: RequestedTermCode;
   selectedUnit?: number | null;
+  packetMode?: PaperPacketMode;
   includeEducatorPack?: boolean;
   includeKbDrafts?: boolean;
   includeUnpublished?: boolean;
@@ -2983,12 +3293,25 @@ export function generatePaperDiagnosticPacket(params: {
     throw new Error('المستوى الدراسي المطلوب غير متوفر.');
   }
 
+  const autoPeriod = getCurrentAcademicPeriod();
+  const includeEducatorPack = params.includeEducatorPack === true;
+  const studentName = (params.studentName || '').trim().slice(0, 80);
+
+  if (trackMeta.track === '4AM' && params.packetMode === 'bem_20') {
+    return buildOfficial4amBem20Packet({
+      index,
+      trackMeta,
+      autoPeriod,
+      studentName,
+      includeEducatorPack,
+    });
+  }
+
   const scope: DiagnosticScopeMode =
     params.scope === 'unit' || params.scope === 'full' || params.scope === 'quick'
       ? params.scope
       : 'term';
 
-  const autoPeriod = getCurrentAcademicPeriod();
   const resolvedTerm: AcademicTermCode =
     scope === 'full' || scope === 'quick'
       ? 'all'
@@ -2996,7 +3319,6 @@ export function generatePaperDiagnosticPacket(params: {
         ? params.term
         : autoPeriod.term;
 
-  const includeEducatorPack = params.includeEducatorPack === true;
   const includeUnpublished =
     includeEducatorPack &&
     (params.includeUnpublished === true || params.includeKbDrafts === true);
@@ -3047,6 +3369,8 @@ export function generatePaperDiagnosticPacket(params: {
     isolatedEntryGivensAr?: string;
     skillId: string;
     prereqSkillIds?: string[];
+    figureSvg?: string | null;
+    points?: number | null;
   }> = [];
 
   queue.forEach((skill, idx) => {
@@ -3068,30 +3392,45 @@ export function generatePaperDiagnosticPacket(params: {
     const cleanStatement = sanitizeStudentPrompt(rawStatement);
     const cleanIsolated =
       cascadeRisk && rawIsolated?.trim() ? sanitizeStudentPrompt(rawIsolated) : null;
+    const resolvedExerciseId =
+      activeStep?.exerciseId || skill.phase1InitialDiagnostic.exerciseId || skill.skillId;
+    const canonicalFig =
+      trackMeta.track === '4AM'
+        ? getCanonical4amFigure(resolvedExerciseId, cleanStatement)
+        : null;
 
     preflightItems.push({
-      exerciseId: activeStep?.exerciseId || skill.phase1InitialDiagnostic.exerciseId || skill.skillId,
+      exerciseId: resolvedExerciseId,
       stepId: activeStep?.stepId || skill.phase1InitialDiagnostic.itemId || skill.skillId,
       statementAr: cleanStatement,
       isolatedEntryGivensAr: cleanIsolated || undefined,
       skillId: skill.skillId,
       prereqSkillIds: activeStep?.prereqSkillIds || skill.prereqSkillIds,
+      figureSvg: canonicalFig?.svg ?? null,
+      points: null,
     });
 
     studentItems.push({
       questionNumber: idx + 1,
+      exerciseId: resolvedExerciseId,
+      sectionRole: 'exercise',
       lessonTitleAr: skill.skillNameAr,
       unit: skill.unit,
       domainAr: skill.domainAr,
       sourceLabelAr: activeStep ? activeStep.sourceAr : skill.phase1InitialDiagnostic.sourceLabelAr,
+      textbookRefAr: canonicalFig?.textbookRefAr ?? null,
       titleAr: activeStep
         ? activeStep.titleAr
         : skill.phase1InitialDiagnostic.titleAr || skill.skillNameAr,
       statementAr: cleanStatement,
       isolatedEntryGivensAr: cleanIsolated,
-      hasFigure: activeStep ? activeStep.hasFigure : false,
+      hasFigure: Boolean(canonicalFig) || (activeStep ? activeStep.hasFigure : false),
+      figureSvg: canonicalFig?.svg ?? null,
+      figureCaptionAr: canonicalFig?.captionAr ?? null,
       actionVerbAr: activeStep ? activeStep.actionVerbAr : '',
-      points: activeStep ? activeStep.points : skill.phase1InitialDiagnostic.points,
+      // Diagnostic packets do not display partial micro-step exam weights (which summed to 7.5/20);
+      // official 20/20 grading is strictly enforced in `bem_20` mode.
+      points: null,
       ...(includeUnpublished
         ? {
             qaGate: effectiveGate,
@@ -3191,6 +3530,8 @@ export function generatePaperDiagnosticPacket(params: {
 
   return {
     variantCode: `P-${generateVariantCode()}`,
+    packetMode: 'diagnostic',
+    totalPoints: null,
     track: trackMeta.track,
     grade: trackMeta.grade,
     cycle: trackMeta.cycle,
@@ -3199,7 +3540,7 @@ export function generatePaperDiagnosticPacket(params: {
     trackLabelAr: formatTrackLabelAr(trackMeta, trackMeta.track),
     termLabelAr,
     schoolYearAr: autoPeriod.schoolYearAr,
-    studentName: (params.studentName || '').trim().slice(0, 80),
+    studentName,
     generatedAtIso: new Date().toISOString(),
     totalQuestions: studentItems.length,
     publicationGate,

@@ -230,12 +230,20 @@
 .mt-m {
   direction: ltr !important;
   unicode-bidi: isolate !important;
-  display: inline-flex;
-  flex-direction: row;
-  align-items: baseline;
+  display: inline-block;
   white-space: nowrap;
-  text-align: left;
+  text-align: left !important;
   font-variant-numeric: tabular-nums;
+}
+
+.katex,
+.katex-display {
+  direction: ltr !important;
+  unicode-bidi: isolate !important;
+}
+
+.katex {
+  text-align: left !important;
 }
 
 /* 3-Act Mathematical Explainer SVG Animations */

@@ -124,7 +124,7 @@
 .dark .qp-doc-link:hover,
 .dark .qp-doc-link.active {
   color: #F5F5F4;
-  border-bottom-color: #C9A0F0;
+  border-bottom-color: #93B4E8;
 }
 
 .qp-util-link {
@@ -213,15 +213,15 @@
   margin: 0 auto 8px;
   padding: 6px 12px;
   font-size: 12.5px;
-  color: #3D1963;
-  background: #F5EFFB;
-  border: 1px solid #D8C5EE;
+  color: #1B3B6F;
+  background: #F4F6FA;
+  border: 1px solid #D3DCEB;
 }
 
 .dark .qp-bar-gate-note {
-  color: #E5D4F7;
-  background: #1B1630;
-  border-color: #3C2B63;
+  color: #DCE6F7;
+  background: #141D33;
+  border-color: #2A3A5C;
 }
 
 .qp-qa-preview-badge {
@@ -297,14 +297,23 @@
   height: 30px;
 }
 
-/* T3: Middle School (1AM–4AM) — Compact standard exam paper proportion */
+/* T3: Middle School (1AM–4AM) — Dense 2-page A4 exam proportion */
 .qp-sheet.is-tier-t3 {
-  font-size: 15.5px;
-  line-height: 1.76;
+  font-size: 15px;
+  line-height: 1.62;
+  padding: 26px 34px 24px;
 }
 
 .qp-sheet.is-tier-t3 .qp-rule-line {
-  height: 23px;
+  height: 19px;
+}
+
+.qp-sheet.is-tier-t3 .qp-exercises {
+  gap: 11px;
+}
+
+.qp-sheet.is-tier-t3 .qp-sub-list {
+  gap: 6px;
 }
 
 /* T4: High School (1AS–3AS) — Dense scholarly Bac-style proportion + 5mm grid */
@@ -393,13 +402,12 @@
 .qp-exercises {
   display: flex;
   flex-direction: column;
-  gap: 15px;
+  gap: 12px;
 }
 
+/* Allow multi-part exercises to flow across A4 pages naturally without leaving 60% empty sheets */
 .qp-exercise {
   padding-top: 2px;
-  break-inside: avoid;
-  page-break-inside: avoid;
 }
 
 .qp-ex-head {
@@ -502,17 +510,28 @@
 }
 
 .qp-figure-wrap {
-  margin: 6px auto;
-  max-width: 560px;
+  margin: 4px auto 6px;
+  max-width: 520px;
   width: 100%;
   text-align: center;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.qp-canonical-svg svg {
+  display: block;
+  margin: 0 auto;
+  max-height: 215px;
+  width: auto;
+  max-width: 100%;
+  height: auto;
 }
 
 .qp-figure-caption {
-  margin-top: 4px;
-  font-size: 12.5px;
+  margin-top: 3px;
+  font-size: 12px;
   font-style: italic;
-  color: #57534E;
+  color: #44403C;
   text-align: center;
 }
 
@@ -1144,7 +1163,6 @@
     page-break-before: always;
   }
 
-  .qp-exercise,
   .qp-sub-item,
   .qp-table,
   .qp-figure-wrap,

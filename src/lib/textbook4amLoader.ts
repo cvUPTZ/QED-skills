@@ -15,6 +15,13 @@ export interface TextbookSearchResult {
   snippet: string;
 }
 
+export interface LoadedChapterBundle {
+  chapter: TextbookChapterManifest;
+  html: string;
+  shadowCss: string;
+  preRenderedMath: boolean;
+}
+
 export const TEXTBOOK_4AM_MANIFEST: TextbookChapterManifest[] = [
   {
     num: 0,
@@ -40,6 +47,7 @@ export const TEXTBOOK_4AM_MANIFEST: TextbookChapterManifest[] = [
 ];
 
 const BASE_URL = '/textbook-4am/';
+const FETCH_TIMEOUT_MS = 10000;
 const CSS_FILES = [
   'vendor/katex/katex.min.css',
   'css/tokens.css',
@@ -49,9 +57,11 @@ const CSS_FILES = [
   'css/print.css',
 ];
 
+let cachedShadowCss: string | null = null;
+const cachedChapterMap = new Map<number, { chapter: TextbookChapterManifest; html: string; preRenderedMath: boolean }>();
+const inFlightChapters = new Map<number, Promise<LoadedChapterBundle>>();
 const fileCache = new Map<string, string>();
-let shadowCssPromise: Promise<string> | null = null;
-let searchIndexPromise: Promise<Array<{ pageId: string; label: string; text: string; lower: string }>> | null = null;
+let fontsInjected = false;
 
 export function resolveChapterNumForPage(rawPageId?: string | null): number {
   const id = normalizeTextbookPageId(rawPageId);
@@ -65,11 +75,34 @@ export function resolveChapterNumForPage(rawPageId?: string | null): number {
   return found ? found.num : 1;
 }
 
-async function fetchTextbookAsset(relPath: string): Promise<string> {
+function ensureKatexFontsInDocumentHead(fontCss?: string): void {
+  if (fontsInjected || !fontCss || typeof document === 'undefined') return;
+  if (document.getElementById('qed-katex-fonts-4am')) {
+    fontsInjected = true;
+    return;
+  }
+  const style = document.createElement('style');
+  style.id = 'qed-katex-fonts-4am';
+  style.textContent = fontCss;
+  document.head.appendChild(style);
+  fontsInjected = true;
+}
+
+async function fetchWithTimeout(url: string, timeoutMs = FETCH_TIMEOUT_MS): Promise<Response> {
+  const controller = new AbortController();
+  const timer = window.setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    return await fetch(url, { credentials: 'same-origin', signal: controller.signal });
+  } finally {
+    window.clearTimeout(timer);
+  }
+}
+
+async function fetchStaticAssetFallback(relPath: string): Promise<string> {
   const cached = fileCache.get(relPath);
   if (cached !== undefined) return cached;
 
-  const res = await fetch(`${BASE_URL}${relPath}`, { credentials: 'same-origin' });
+  const res = await fetchWithTimeout(`${BASE_URL}${relPath}`);
   if (!res.ok) {
     throw new Error(`HTTP ${res.status} loading ${relPath}`);
   }
@@ -78,67 +111,144 @@ async function fetchTextbookAsset(relPath: string): Promise<string> {
   return text;
 }
 
-export async function loadTextbookShadowCss(): Promise<string> {
-  if (!shadowCssPromise) {
-    shadowCssPromise = Promise.all(CSS_FILES.map(fetchTextbookAsset)).then((parts) => {
-      const scoped = parts.map((css, idx) => {
-        if (idx === 0) {
-          // Rewrite relative KaTeX font paths to absolute /textbook-4am/vendor/katex/fonts/
-          return css.replace(/url\((['"]?)fonts\//g, 'url($1/textbook-4am/vendor/katex/fonts/');
-        }
-        return css
-          .replace(/:root\s*\{/g, ':host, .tb-root {')
-          .replace(/\bhtml\s*\{/g, ':host {')
-          .replace(/\bbody\s*\{/g, '.tb-root {')
-          .replace(/\bbody\.(qa-compare|show-qed-layer|qed-embedded)\b/g, '.tb-root.$1');
-      });
-
-      const hostBase = `
-        :host {
-          display: block;
-          width: 100%;
-          min-height: 100%;
-          direction: rtl;
-          font-family: var(--font-ar, 'Cairo', 'Tajawal', 'IBM Plex Sans Arabic', sans-serif);
-        }
-        .tb-root {
-          min-height: 100%;
-          background: var(--desk-bg, #E5E3DC);
-          color: var(--ink, #1B1B1A);
-        }
-        .page-spread {
-          content-visibility: visible !important;
-        }
-        @media print {
-          .tb-root {
-            background: #FFFFFF !important;
-          }
-          .no-print {
-            display: none !important;
-          }
-        }
-      `;
-      return `${scoped.join('\n')}\n${hostBase}`;
-    });
-  }
-  return shadowCssPromise;
-}
-
-export async function loadChapterHtml(chapterNum: number): Promise<{
-  chapter: TextbookChapterManifest;
-  html: string;
-}> {
-  const chapter =
-    TEXTBOOK_4AM_MANIFEST.find((c) => c.num === chapterNum) ?? TEXTBOOK_4AM_MANIFEST[0];
-  const parts = await Promise.all(chapter.files.map(fetchTextbookAsset));
-  return { chapter, html: parts.join('\n') };
+async function loadShadowCssStaticFallback(): Promise<string> {
+  if (cachedShadowCss) return cachedShadowCss;
+  const parts = await Promise.all(CSS_FILES.map(fetchStaticAssetFallback));
+  let fontCss = '';
+  const scoped = parts.map((css, idx) => {
+    if (idx === 0) {
+      const rewritten = css.replace(
+        /url\((['"]?)fonts\//g,
+        'url($1/textbook-4am/vendor/katex/fonts/'
+      );
+      fontCss = (rewritten.match(/@font-face\{[^}]*\}/g) ?? []).join('\n');
+      return rewritten;
+    }
+    return css
+      .replace(/:root\s*\{/g, ':host, .tb-root {')
+      .replace(/\bhtml\s*\{/g, ':host {')
+      .replace(/\bbody\s*\{/g, '.tb-root {')
+      .replace(/\bbody\.(qa-compare|show-qed-layer|qed-embedded)\b/g, '.tb-root.$1');
+  });
+  ensureKatexFontsInDocumentHead(fontCss);
+  const hostBase = `
+    :host { display: block; width: 100%; min-height: 100%; direction: rtl; font-family: var(--font-ar, 'Cairo', 'Tajawal', 'IBM Plex Sans Arabic', sans-serif); }
+    .tb-root { min-height: 100%; background: var(--desk-bg, #E5E3DC); color: var(--ink, #1B1B1A); }
+    .page-spread { content-visibility: auto; contain-intrinsic-size: 210mm 297mm; }
+    @media print { .tb-root { background: #FFFFFF !important; } .page-spread { content-visibility: visible !important; } .no-print { display: none !important; } }
+  `;
+  cachedShadowCss = `${scoped.join('\n')}\n${hostBase}`;
+  return cachedShadowCss;
 }
 
 /**
- * Safely parses bundled textbook HTML into a DocumentFragment with asset URLs rewritten,
- * scripts stripped, images set to lazy decoding, and inline/display KaTeX math rendered.
+ * Loads a 4AM textbook chapter (with server-pre-rendered KaTeX + scoped Shadow DOM CSS)
+ * in ONE single HTTP request, with in-memory caching, single-flight deduplication,
+ * strict timeout protection, and static-file fallback.
  */
-export function buildChapterFragment(rawHtml: string, chapterNum: number): DocumentFragment {
+export async function loadChapterBundle(rawChapterNum: number): Promise<LoadedChapterBundle> {
+  const chapterMeta =
+    TEXTBOOK_4AM_MANIFEST.find((c) => c.num === rawChapterNum) ?? TEXTBOOK_4AM_MANIFEST[0];
+  const chNum = chapterMeta.num;
+
+  const cachedCh = cachedChapterMap.get(chNum);
+  if (cachedCh && cachedShadowCss) {
+    return {
+      chapter: cachedCh.chapter,
+      html: cachedCh.html,
+      shadowCss: cachedShadowCss,
+      preRenderedMath: cachedCh.preRenderedMath,
+    };
+  }
+
+  const existing = inFlightChapters.get(chNum);
+  if (existing) return existing;
+
+  const promise = (async (): Promise<LoadedChapterBundle> => {
+    const needCss = !cachedShadowCss;
+    try {
+      const res = await fetchWithTimeout(
+        `/api/textbook-4am/chapter/${chNum}?css=${needCss ? '1' : '0'}`
+      );
+      if (res.ok) {
+        const data = (await res.json()) as {
+          chapter?: TextbookChapterManifest;
+          html?: string;
+          preRenderedMath?: boolean;
+          shadowCss?: string;
+          fontCss?: string;
+        };
+        if (typeof data.html === 'string') {
+          if (data.fontCss) {
+            ensureKatexFontsInDocumentHead(data.fontCss);
+          }
+          if (data.shadowCss) {
+            cachedShadowCss = data.shadowCss;
+          }
+          const finalCss = cachedShadowCss ?? (await loadShadowCssStaticFallback());
+          const resolvedChapter = data.chapter ?? chapterMeta;
+          const preRenderedMath = data.preRenderedMath === true;
+          cachedChapterMap.set(chNum, {
+            chapter: resolvedChapter,
+            html: data.html,
+            preRenderedMath,
+          });
+          return {
+            chapter: resolvedChapter,
+            html: data.html,
+            shadowCss: finalCss,
+            preRenderedMath,
+          };
+        }
+      }
+    } catch {
+      // Fall through cleanly to static asset fallback below
+    }
+
+    // Fallback: direct static files from /textbook-4am/
+    const [cssText, htmlParts] = await Promise.all([
+      loadShadowCssStaticFallback(),
+      Promise.all(chapterMeta.files.map(fetchStaticAssetFallback)),
+    ]);
+    const html = htmlParts.join('\n');
+    cachedChapterMap.set(chNum, {
+      chapter: chapterMeta,
+      html,
+      preRenderedMath: false,
+    });
+    return {
+      chapter: chapterMeta,
+      html,
+      shadowCss: cssText,
+      preRenderedMath: false,
+    };
+  })();
+
+  inFlightChapters.set(chNum, promise);
+  promise.finally(() => {
+    inFlightChapters.delete(chNum);
+  });
+  return promise;
+}
+
+export function prefetchTextbookChapter(chapterNum: number): void {
+  if (chapterNum < 0 || chapterNum > 14) return;
+  if (cachedChapterMap.has(chapterNum) || inFlightChapters.has(chapterNum)) return;
+  void loadChapterBundle(chapterNum).catch(() => {
+    // Silent best-effort prefetch
+  });
+}
+
+/**
+ * Safely parses chapter HTML into a DocumentFragment with asset URLs rewritten,
+ * scripts stripped, lazy image decoding enforced, and KaTeX rendered ONLY if
+ * not already pre-rendered on the server.
+ */
+export function buildChapterFragment(
+  rawHtml: string,
+  chapterNum: number,
+  preRenderedMath = false
+): DocumentFragment {
   const doc = new DOMParser().parseFromString(`<div>${rawHtml}</div>`, 'text/html');
   const wrapper = doc.body.firstElementChild;
   const fragment = document.createDocumentFragment();
@@ -146,23 +256,24 @@ export function buildChapterFragment(rawHtml: string, chapterNum: number): Docum
   if (wrapper) {
     // Strip any script tags or inline event handlers defensively
     wrapper.querySelectorAll('script, iframe, object, embed').forEach((el) => el.remove());
-    wrapper.querySelectorAll('*').forEach((el) => {
-      for (const attr of Array.from(el.attributes)) {
-        if (attr.name.toLowerCase().startsWith('on')) {
-          el.removeAttribute(attr.name);
+    if (!preRenderedMath) {
+      wrapper.querySelectorAll('*').forEach((el) => {
+        for (const attr of Array.from(el.attributes)) {
+          if (attr.name.toLowerCase().startsWith('on')) {
+            el.removeAttribute(attr.name);
+          }
         }
-      }
-    });
+      });
 
-    // Rewrite relative textbook asset paths and mark images lazy
-    wrapper.querySelectorAll('img').forEach((img) => {
-      const src = img.getAttribute('src');
-      if (src && !src.startsWith('/') && !src.startsWith('http') && !src.startsWith('data:')) {
-        img.setAttribute('src', `${BASE_URL}${src.replace(/^\.\//, '')}`);
-      }
-      img.setAttribute('loading', 'lazy');
-      img.setAttribute('decoding', 'async');
-    });
+      wrapper.querySelectorAll('img').forEach((img) => {
+        const src = img.getAttribute('src');
+        if (src && !src.startsWith('/') && !src.startsWith('http') && !src.startsWith('data:')) {
+          img.setAttribute('src', `${BASE_URL}${src.replace(/^\.\//, '')}`);
+        }
+        img.setAttribute('loading', 'lazy');
+        img.setAttribute('decoding', 'async');
+      });
+    }
 
     while (wrapper.firstChild) {
       fragment.appendChild(document.importNode(wrapper.firstChild, true));
@@ -199,7 +310,9 @@ export function buildChapterFragment(rawHtml: string, chapterNum: number): Docum
   }
 
   fragment.appendChild(nav);
-  renderMathInTree(fragment);
+  if (!preRenderedMath) {
+    renderMathInTree(fragment);
+  }
   return fragment;
 }
 
@@ -278,49 +391,17 @@ function renderMathInTree(root: Node): void {
 }
 
 export async function searchFullTextbook(query: string): Promise<TextbookSearchResult[]> {
-  const q = query.trim().toLowerCase();
+  const q = query.trim();
   if (q.length < 2) return [];
 
-  if (!searchIndexPromise) {
-    searchIndexPromise = (async () => {
-      const allFiles = TEXTBOOK_4AM_MANIFEST.flatMap((c) => c.files);
-      const htmls = await Promise.all(allFiles.map(fetchTextbookAsset));
-      const items: Array<{ pageId: string; label: string; text: string; lower: string }> = [];
-      const parser = new DOMParser();
-
-      for (const html of htmls) {
-        const doc = parser.parseFromString(`<div>${html}</div>`, 'text/html');
-        doc.querySelectorAll('.page-spread').forEach((sp) => {
-          const text = (sp.textContent || '').replace(/\s+/g, ' ').trim();
-          items.push({
-            pageId: sp.id,
-            label: sp.getAttribute('data-page-label') || sp.id,
-            text,
-            lower: text.toLowerCase(),
-          });
-        });
-      }
-      return items;
-    })();
-  }
-
-  const index = await searchIndexPromise;
-  const results: TextbookSearchResult[] = [];
-  for (const item of index) {
-    const idx = item.lower.indexOf(q);
-    if (idx !== -1) {
-      const start = Math.max(0, idx - 32);
-      const end = Math.min(item.text.length, idx + q.length + 52);
-      results.push({
-        pageId: item.pageId,
-        label: item.label,
-        snippet:
-          (start > 0 ? '…' : '') +
-          item.text.slice(start, end) +
-          (end < item.text.length ? '…' : ''),
-      });
-      if (results.length >= 20) break;
+  try {
+    const res = await fetchWithTimeout(`/api/textbook-4am/search?q=${encodeURIComponent(q)}`, 8000);
+    if (res.ok) {
+      const data = (await res.json()) as { results?: TextbookSearchResult[] };
+      if (Array.isArray(data.results)) return data.results;
     }
+  } catch {
+    // Ignore transient search errors
   }
-  return results;
+  return [];
 }

@@ -12,7 +12,7 @@ async function startServer() {
   const app = createApiApp();
 
   const textbookDir = path.resolve(__dirname, IS_PROD ? 'dist' : 'public', 'textbook-4am');
-  app.use('/textbook-4am', express.static(textbookDir));
+  app.use('/textbook-4am', express.static(textbookDir, { maxAge: '1d', etag: true }));
 
   if (!IS_PROD) {
     const { createServer: createViteServer } = await import('vite');

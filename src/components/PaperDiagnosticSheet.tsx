@@ -33,16 +33,23 @@ export interface PaperRemediationLoop {
   delayedRetentionCheckAr: string;
 }
 
+export type PaperPacketMode = 'diagnostic' | 'bem_20';
+
 export interface PaperStudentItem {
   questionNumber: number;
+  exerciseId?: string | null;
+  sectionRole?: 'exercise' | 'situation';
   lessonTitleAr: string;
   unit: number;
   domainAr: string;
   sourceLabelAr: string;
+  textbookRefAr?: string | null;
   titleAr: string;
   statementAr: string;
   isolatedEntryGivensAr: string | null;
   hasFigure: boolean;
+  figureSvg?: string | null;
+  figureCaptionAr?: string | null;
   actionVerbAr: string;
   points: number | null;
   qaGate?: string;
@@ -87,6 +94,8 @@ export interface PaperEducatorItem {
 
 export interface PaperDiagnosticPacket {
   variantCode: string;
+  packetMode?: PaperPacketMode;
+  totalPoints?: number | null;
   track: string;
   grade: string;
   cycle: 'Primary' | 'Middle' | 'High';
@@ -111,6 +120,7 @@ interface PaperDiagnosticSheetProps {
   hasEducatorAuth: boolean;
   regenerating: boolean;
   onRegenerate: () => void;
+  onSwitchPacketMode?: (mode: PaperPacketMode) => void;
   onOpenEducatorUnlock: () => void;
   onBack: () => void;
 }
@@ -134,10 +144,52 @@ const ARABIC_ORDINALS = [
   'السادس عشر',
 ];
 
-function formatExerciseOrdinal(num: number): string {
+function formatExerciseOrdinal(num: number, sectionRole?: 'exercise' | 'situation'): string {
+  if (sectionRole === 'situation') return 'الوضعية الإدماجية';
   const ord = ARABIC_ORDINALS[num - 1];
   return ord ? `التمرين ${ord}` : `التمرين ${num}`;
 }
+
+/**
+ * Safely renders a canonical, Stage-3-verified monochrome SVG figure
+ * via DOMParser XML sanitization (stripping scripts and event handlers).
+ */
+const CanonicalSvgFigure: React.FC<{
+  svg: string;
+  captionAr?: string | null;
+}> = ({ svg, captionAr }) => {
+  const hostRef = useRef<HTMLDivElement | null>(null);
+
+  React.useLayoutEffect(() => {
+    const host = hostRef.current;
+    if (!host) return;
+    host.textContent = '';
+    try {
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(svg, 'image/svg+xml');
+      const root = doc.documentElement;
+      if (!root || root.tagName.toLowerCase() !== 'svg') return;
+      root.querySelectorAll('script, foreignObject').forEach((n) => n.remove());
+      root.querySelectorAll('*').forEach((el) => {
+        for (const attr of Array.from(el.attributes)) {
+          if (attr.name.toLowerCase().startsWith('on') || /^\s*javascript:/i.test(attr.value)) {
+            el.removeAttribute(attr.name);
+          }
+        }
+      });
+      host.appendChild(document.importNode(root, true));
+    } catch {
+      // Ignore malformed SVG silently
+    }
+  }, [svg]);
+
+  return (
+    <div className="qp-figure-wrap">
+      <div ref={hostRef} className="qp-canonical-svg" />
+      {captionAr && <div className="qp-figure-caption">{captionAr}</div>}
+    </div>
+  );
+};
 
 /* ============================================================================
    MONOCHROME VECTOR GEOMETRY / GRAPHING SHEET (PRINT-READY SVG)
@@ -426,7 +478,8 @@ const PrintableAnswerZone: React.FC<{
   classification: SubQuestionClassification;
   cycle: 'Primary' | 'Middle' | 'High';
   isEarlyPrimary: boolean;
-}> = ({ classification, cycle, isEarlyPrimary }) => {
+  compactMode?: boolean;
+}> = ({ classification, cycle, isEarlyPrimary, compactMode = false }) => {
   const {
     primitive,
     mathVariant,
@@ -667,7 +720,7 @@ const PrintableAnswerZone: React.FC<{
         <div className="qp-ruled-area">
           <div className="qp-rule-line" />
           <div className="qp-rule-line" />
-          <div className="qp-rule-line" />
+          {!compactMode && <div className="qp-rule-line" />}
         </div>
         {unitLabel && (
           <div className="qp-final-line">
@@ -686,7 +739,7 @@ const PrintableAnswerZone: React.FC<{
     <div className="qp-ans-zone">
       <div className="qp-ruled-area">
         <div className="qp-rule-line" />
-        <div className="qp-rule-line" />
+        {!compactMode && <div className="qp-rule-line" />}
       </div>
       {unitLabel && (
         <div className="qp-final-line">
@@ -709,6 +762,7 @@ export const PaperDiagnosticSheet: React.FC<PaperDiagnosticSheetProps> = ({
   hasEducatorAuth,
   regenerating,
   onRegenerate,
+  onSwitchPacketMode,
   onOpenEducatorUnlock,
   onBack,
 }) => {
@@ -778,8 +832,9 @@ export const PaperDiagnosticSheet: React.FC<PaperDiagnosticSheetProps> = ({
       const sharedIntroText = structure.introLines.map((l) => l.text).join('\n');
       const isGeoDomain = /هندسة|أشكال|فضاء/.test(item.domainAr);
 
+      const hasCanonicalSvg = Boolean(item.figureSvg);
       const introGeoDet =
-        structure.isMultiPart && sharedIntroText
+        !hasCanonicalSvg && structure.isMultiPart && sharedIntroText
           ? detectGeoContext(
               sharedIntroText,
               isGeoDomain ? 'GEO' : undefined,
@@ -788,7 +843,7 @@ export const PaperDiagnosticSheet: React.FC<PaperDiagnosticSheetProps> = ({
               item.lessonTitleAr
             )
           : null;
-      const showIntroFigure = introGeoDet ? hasRenderableGeoVisual(introGeoDet) : false;
+      const showIntroFigure = !hasCanonicalSvg && Boolean(introGeoDet && hasRenderableGeoVisual(introGeoDet));
 
       const subEntries = structure.subQuestions.map((sub) => {
         const classification = classifySubQuestion({
@@ -798,29 +853,30 @@ export const PaperDiagnosticSheet: React.FC<PaperDiagnosticSheetProps> = ({
           fullExerciseText: item.statementAr,
           domainAr: item.domainAr,
           track: packet.track,
-          hasFigure: item.hasFigure,
+          hasFigure: item.hasFigure && !hasCanonicalSvg,
           actionVerbAr: item.actionVerbAr,
           isMultiPart: structure.isMultiPart,
         });
         // Bind sub-question figures strictly to the sub-question's own prompt text/symbols
-        // so unrelated sub-questions never inherit the exercise title's geometry keywords.
+        // and NEVER render a fallback procedural figure when a verified canonical SVG is attached.
         const geoDet = detectGeoContext(
           structure.isMultiPart ? sub.text : item.statementAr,
           isGeoDomain ? 'GEO' : undefined,
-          item.hasFigure && !structure.isMultiPart,
+          !hasCanonicalSvg && item.hasFigure && !structure.isMultiPart,
           structure.isMultiPart ? '' : item.actionVerbAr,
           structure.isMultiPart ? '' : item.lessonTitleAr
         );
         const isDuplicateOfIntro =
-          showIntroFigure &&
-          introGeoDet &&
-          geoDet.schematic !== null &&
-          geoDet.schematic === introGeoDet.schematic;
+          hasCanonicalSvg ||
+          (showIntroFigure &&
+            introGeoDet &&
+            geoDet.schematic !== null &&
+            geoDet.schematic === introGeoDet.schematic);
         return {
           sub,
           classification,
           geoDet,
-          showFigure: !isDuplicateOfIntro && hasRenderableGeoVisual(geoDet),
+          showFigure: !hasCanonicalSvg && !isDuplicateOfIntro && hasRenderableGeoVisual(geoDet),
         };
       });
 
@@ -976,6 +1032,28 @@ export const PaperDiagnosticSheet: React.FC<PaperDiagnosticSheetProps> = ({
           </div>
 
           <div className="qp-bar-group">
+            {packet.track === '4AM' && onSwitchPacketMode && (
+              <>
+                <button
+                  type="button"
+                  className={`qp-doc-link ${packet.packetMode !== 'bem_20' ? 'active' : ''}`}
+                  disabled={regenerating}
+                  onClick={() => onSwitchPacketMode('diagnostic')}
+                >
+                  بطاقة تشخيصية
+                </button>
+                <span className="qp-bar-sep" aria-hidden="true">/</span>
+                <button
+                  type="button"
+                  className={`qp-doc-link ${packet.packetMode === 'bem_20' ? 'active' : ''}`}
+                  disabled={regenerating}
+                  onClick={() => onSwitchPacketMode('bem_20')}
+                >
+                  موضوع BEM (20 ن)
+                </button>
+                <span className="qp-bar-sep" aria-hidden="true">·</span>
+              </>
+            )}
             {!hasEducatorAuth && (
               <button type="button" className="qp-util-link" onClick={onOpenEducatorUnlock}>
                 دخول الأستاذ
@@ -1050,6 +1128,9 @@ export const PaperDiagnosticSheet: React.FC<PaperDiagnosticSheetProps> = ({
                 </div>
                 <div className="qp-head-left">
                   <span>{packet.schoolYearAr} · {packet.termLabelAr}</span>
+                  {packet.packetMode === 'bem_20' && packet.totalPoints === 20 && (
+                    <span className="qp-ex-meta" dir="rtl">التنقيط: 20 ن</span>
+                  )}
                   <span className="qp-mono-ref">{packet.variantCode}</span>
                 </div>
               </div>
@@ -1077,7 +1158,7 @@ export const PaperDiagnosticSheet: React.FC<PaperDiagnosticSheetProps> = ({
                     <div className="qp-ex-head">
                       <h2 className="qp-ex-heading">
                         <span className="qp-ex-ordinal">
-                          {formatExerciseOrdinal(item.questionNumber)}
+                          {formatExerciseOrdinal(item.questionNumber, item.sectionRole)}
                         </span>
                         {item.qaGate &&
                           item.qaGate !== 'published' &&
@@ -1096,21 +1177,29 @@ export const PaperDiagnosticSheet: React.FC<PaperDiagnosticSheetProps> = ({
                       <div className="qp-ex-intro">
                         {structure.introLines.map((ln, li) => (
                           <div key={li}>
-                            <MathText text={ln.text} />
+                            <MathText text={ln.text} inlineOnly />
                           </div>
                         ))}
                       </div>
                     )}
 
-                    {showIntroFigure && introGeoDet && (
-                      <div className="qp-figure-wrap">
-                        <GeoGraphFigure
-                          detection={introGeoDet}
-                          hasFigure={item.hasFigure}
-                          bare
-                          monochrome
-                        />
-                      </div>
+                    {item.figureSvg ? (
+                      <CanonicalSvgFigure
+                        svg={item.figureSvg}
+                        captionAr={item.figureCaptionAr}
+                      />
+                    ) : (
+                      showIntroFigure &&
+                      introGeoDet && (
+                        <div className="qp-figure-wrap">
+                          <GeoGraphFigure
+                            detection={introGeoDet}
+                            hasFigure={item.hasFigure}
+                            bare
+                            monochrome
+                          />
+                        </div>
+                      )
                     )}
 
                     {!structure.isMultiPart && item.isolatedEntryGivensAr && (
@@ -1132,7 +1221,7 @@ export const PaperDiagnosticSheet: React.FC<PaperDiagnosticSheetProps> = ({
                           <div className="qp-q-stem">
                             {sub.marker && <span className="qp-sub-mark">{sub.marker}</span>}
                             <div style={{ flex: 1, minWidth: 0 }}>
-                              <MathText text={sub.text} />
+                              <MathText text={sub.text} inlineOnly />
                               {sub.items.length > 0 &&
                                 classification.primitive !== 'operations_list' &&
                                 classification.primitive !== 'grid_table' && (
@@ -1162,6 +1251,7 @@ export const PaperDiagnosticSheet: React.FC<PaperDiagnosticSheetProps> = ({
                             classification={classification}
                             cycle={packet.cycle}
                             isEarlyPrimary={isEarlyPrimary}
+                            compactMode={subEntries.length >= 3 || packet.packetMode === 'bem_20'}
                           />
                         </div>
                       ))}

@@ -16,8 +16,8 @@ import {
 } from '../lib/textbook4amMap';
 import {
   buildChapterFragment,
-  loadChapterHtml,
-  loadTextbookShadowCss,
+  loadChapterBundle,
+  prefetchTextbookChapter,
   resolveChapterNumForPage,
   searchFullTextbook,
   TextbookSearchResult,
@@ -107,9 +107,11 @@ export const Textbook4AMViewer: React.FC<Textbook4AMViewerProps> = ({
     jumpToPage(pageId, false);
   }, [jumpToPage]);
 
-  // Sync external initialPageId changes
+  // Sync external initialPageId changes ONLY when the prop actually changes after mount
+  const prevInitialPageIdRef = useRef<string | undefined>(initialPageId);
   useEffect(() => {
-    if (!initialPageId) return;
+    if (!initialPageId || initialPageId === prevInitialPageIdRef.current) return;
+    prevInitialPageIdRef.current = initialPageId;
     jumpToPage(initialPageId, true);
   }, [initialPageId, jumpToPage]);
 
@@ -141,34 +143,43 @@ export const Textbook4AMViewer: React.FC<Textbook4AMViewerProps> = ({
     }
   }, []);
 
-  // Initialize isolated Shadow DOM host once (no nested iframe!)
-  useEffect(() => {
+  // Synchronously ensure isolated Shadow DOM host exists (never returns null once mounted)
+  const ensureShadowDom = useCallback(() => {
     const host = shadowHostRef.current;
-    if (!host) return;
+    if (!host) return null;
 
     const shadow = host.shadowRoot || host.attachShadow({ mode: 'open' });
     shadowRootRef.current = shadow;
 
-    if (!shadow.querySelector('.tb-root')) {
+    let tbRoot = shadow.querySelector('.tb-root') as HTMLDivElement | null;
+    let stage = shadow.querySelector('.book-stage') as HTMLElement | null;
+
+    if (!tbRoot || !stage) {
+      shadow.replaceChildren();
       const styleEl = document.createElement('style');
       styleEl.setAttribute('data-tb-style', '1');
       shadow.appendChild(styleEl);
 
-      const tbRoot = document.createElement('div');
+      tbRoot = document.createElement('div');
       tbRoot.className = 'tb-root qed-embedded show-qed-layer';
       tbRoot.setAttribute('dir', 'rtl');
 
-      const main = document.createElement('main');
-      main.className = 'book-stage';
-      tbRoot.appendChild(main);
+      stage = document.createElement('main');
+      stage.className = 'book-stage';
+      tbRoot.appendChild(stage);
       shadow.appendChild(tbRoot);
-
-      tbRootRef.current = tbRoot;
-      stageRef.current = main;
-    } else {
-      tbRootRef.current = shadow.querySelector('.tb-root');
-      stageRef.current = shadow.querySelector('.book-stage');
     }
+
+    tbRootRef.current = tbRoot;
+    stageRef.current = stage;
+    return { shadow, tbRoot, stage };
+  }, []);
+
+  // Attach delegated Shadow DOM click listener once
+  useEffect(() => {
+    const dom = ensureShadowDom();
+    if (!dom) return;
+    const { shadow } = dom;
 
     const handleShadowClick = (e: Event) => {
       const target = e.target as Element | null;
@@ -218,7 +229,7 @@ export const Textbook4AMViewer: React.FC<Textbook4AMViewerProps> = ({
       shadow.removeEventListener('click', handleShadowClick);
       observerRef.current?.disconnect();
     };
-  }, [jumpToChapter, jumpToPage]);
+  }, [ensureShadowDom, jumpToChapter, jumpToPage]);
 
   // Toggle QED layer & original-scan comparison classes on Shadow DOM root
   useEffect(() => {
@@ -228,14 +239,19 @@ export const Textbook4AMViewer: React.FC<Textbook4AMViewerProps> = ({
     tbRoot.classList.toggle('qa-compare', compareOn);
   }, [qedLayerOn, compareOn]);
 
-  // Load scoped CSS + active chapter HTML directly into Shadow DOM on demand
+  // Load single-request server-pre-rendered chapter directly into Shadow DOM
   useEffect(() => {
     let cancelled = false;
 
     const loadAndRender = async () => {
-      const shadow = shadowRootRef.current;
-      const stage = stageRef.current;
-      if (!shadow || !stage) return;
+      const dom = ensureShadowDom();
+      if (!dom) {
+        setLoading(false);
+        return;
+      }
+      const { shadow, tbRoot, stage } = dom;
+      tbRoot.classList.toggle('show-qed-layer', qedLayerOn);
+      tbRoot.classList.toggle('qa-compare', compareOn);
 
       // Fast path: already rendered this chapter — just scroll to requested page
       if (renderedChapterRef.current === activeChapterNum && stage.childNodes.length > 0) {
@@ -248,18 +264,16 @@ export const Textbook4AMViewer: React.FC<Textbook4AMViewerProps> = ({
       setLoadError(null);
 
       try {
-        const [cssText, { chapter, html }] = await Promise.all([
-          loadTextbookShadowCss(),
-          loadChapterHtml(activeChapterNum),
-        ]);
+        const { chapter, html, shadowCss, preRenderedMath } =
+          await loadChapterBundle(activeChapterNum);
         if (cancelled) return;
 
         const styleEl = shadow.querySelector('style[data-tb-style="1"]');
         if (styleEl && !styleEl.textContent) {
-          styleEl.textContent = cssText;
+          styleEl.textContent = shadowCss;
         }
 
-        const fragment = buildChapterFragment(html, chapter.num);
+        const fragment = buildChapterFragment(html, chapter.num, preRenderedMath);
         stage.replaceChildren(fragment);
         renderedChapterRef.current = chapter.num;
         setLoading(false);
@@ -297,6 +311,11 @@ export const Textbook4AMViewer: React.FC<Textbook4AMViewerProps> = ({
             scrollToShadowPage(targetPageReq.pageId, false, targetPageReq.pulse);
           }
         });
+
+        // Silently warm up next chapter so switching chapters is instant
+        if (chapter.num < 14) {
+          window.setTimeout(() => prefetchTextbookChapter(chapter.num + 1), 250);
+        }
       } catch (err) {
         if (!cancelled) {
           console.error('Failed to load 4AM textbook chapter:', err);
@@ -310,7 +329,7 @@ export const Textbook4AMViewer: React.FC<Textbook4AMViewerProps> = ({
     return () => {
       cancelled = true;
     };
-  }, [activeChapterNum, targetPageReq, scrollToShadowPage]);
+  }, [activeChapterNum, targetPageReq, ensureShadowDom, scrollToShadowPage]);
 
   // Trigger live full-book search (lazily indexed on first query)
   useEffect(() => {

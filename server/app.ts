@@ -25,6 +25,10 @@ import {
   VALID_QA_GATE_STATUSES,
 } from './diagnosticEngine.js';
 import { exportTeacherQaWorkbookToBuffer } from './teacherQaXlsx.js';
+import {
+  getTextbook4amChapterPayload,
+  searchTextbook4amServer,
+} from './textbook4amService.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -697,12 +701,15 @@ export function createApiApp(): Express {
       const includeUnpublished =
         isEducator && (body.includeUnpublished === true || body.includeKbDrafts === true);
 
+      const packetMode = body.packetMode === 'bem_20' ? 'bem_20' : 'diagnostic';
+
       const packet = generatePaperDiagnosticPacket({
         studentName,
         track,
         scope,
         term,
         selectedUnit,
+        packetMode,
         includeEducatorPack,
         includeUnpublished,
       });
@@ -1203,6 +1210,33 @@ export function createApiApp(): Express {
         });
         return;
       }
+      res.status(500).json({ error: msg });
+    }
+  });
+
+  // Fast single-request cached 4AM Digital Textbook API (server-side KaTeX pre-rendering + scoped CSS)
+  app.get('/api/textbook-4am/chapter/:num', (req: Request, res: Response) => {
+    const rawNum = Number.parseInt(String(req.params.num ?? '0'), 10);
+    const chapterNum = Number.isFinite(rawNum) && rawNum >= 0 && rawNum <= 14 ? rawNum : 0;
+    const includeCss = req.query.css === '1' || req.query.css === 'true';
+    try {
+      const payload = getTextbook4amChapterPayload(chapterNum, includeCss);
+      res.setHeader('Cache-Control', 'public, max-age=3600');
+      res.json(payload);
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : 'تعذّر تحميل صفحات هذا الباب.';
+      res.status(500).json({ error: msg });
+    }
+  });
+
+  app.get('/api/textbook-4am/search', (req: Request, res: Response) => {
+    const q = typeof req.query.q === 'string' ? req.query.q : '';
+    try {
+      const results = searchTextbook4amServer(q);
+      res.setHeader('Cache-Control', 'public, max-age=600');
+      res.json({ results });
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : 'تعذّر البحث في الكتاب.';
       res.status(500).json({ error: msg });
     }
   });
