@@ -53,16 +53,33 @@ let firestoreAvailable: boolean | null = null;
 let localLoaded = false;
 
 function getUpstashConfig(): { url: string; token: string } | null {
-  const url = (
+  let url = (
     process.env.UPSTASH_REDIS_REST_URL ||
     process.env.KV_REST_API_URL ||
     ''
-  ).trim().replace(/\/+$/, '');
-  const token = (
+  ).trim();
+  let token = (
     process.env.UPSTASH_REDIS_REST_TOKEN ||
     process.env.KV_REST_API_TOKEN ||
     ''
   ).trim();
+
+  // Also support custom Vercel Storage prefixes (e.g. STORAGE_KV_REST_API_URL / STORAGE_KV_REST_API_TOKEN)
+  if (!url || !token) {
+    for (const [k, v] of Object.entries(process.env)) {
+      if (!v) continue;
+      if (!url && /(?:KV_REST_API_URL|REDIS_REST_URL)$/.test(k)) {
+        url = v.trim();
+        const prefix = k.replace(/(?:KV_REST_API_URL|REDIS_REST_URL)$/, '');
+        const matchingToken =
+          process.env[`${prefix}KV_REST_API_TOKEN`] ||
+          process.env[`${prefix}REDIS_REST_TOKEN`];
+        if (matchingToken) token = matchingToken.trim();
+      }
+    }
+  }
+
+  url = url.replace(/\/+$/, '');
   if (!url || !token) return null;
   return { url, token };
 }
