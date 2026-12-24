@@ -17,6 +17,7 @@ import { QAReviewView } from './QAReviewView';
 import { GoogleDriveView } from './GoogleDriveView';
 import { BrandSubTab, BrandSystemView } from './BrandSystemView';
 import { Textbook4AMActionPayload, Textbook4AMViewer } from './Textbook4AMViewer';
+import { TextbookAccessManager } from './TextbookAccessManager';
 import { buildDefaultDemoMastery } from '../lib/curriculum';
 import { normalizeTextbookPageId } from '../lib/textbook4amMap';
 
@@ -250,6 +251,10 @@ const EducatorStudioShell: React.FC<EducatorStudioShellProps> = ({
             onTextbookAction={handleTextbookAction}
             embeddedInStudio
           />
+        )}
+
+        {activeTab === 'textbook-access' && (
+          <TextbookAccessManager educatorToken={educatorToken} />
         )}
 
         {activeTab === 'exam' && (

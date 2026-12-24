@@ -22,16 +22,17 @@ function parsePortalFromHash(hasEducatorSession: boolean): {
   const raw = window.location.hash.replace(/^#\/?/, '').trim();
   if (!raw) return { mode: 'landing' };
 
-  const lower = raw.toLowerCase();
+  const routePart = raw.split('?')[0].trim();
+  const lower = routePart.toLowerCase();
   if (lower === 'diagnostic' || lower === 'student') {
     return { mode: 'student' };
   }
   if (lower.startsWith('diagnostic/') || lower.startsWith('student/')) {
-    const track = raw.split('/')[1]?.trim();
+    const track = routePart.split('/')[1]?.trim();
     return { mode: 'student', track: track || undefined };
   }
   if (lower === 'textbook-4am' || lower.startsWith('textbook-4am/')) {
-    const pageRaw = raw.split('/')[1]?.trim();
+    const pageRaw = routePart.split('/')[1]?.trim();
     return {
       mode: 'textbook-4am',
       textbookPageId: pageRaw ? normalizeTextbookPageId(pageRaw) : 'page-cover',

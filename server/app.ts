@@ -29,6 +29,20 @@ import {
   getTextbook4amChapterPayload,
   searchTextbook4amServer,
 } from './textbook4amService.js';
+import {
+  createTextbookGrant,
+  deleteTextbookGrant,
+  evaluateTeacherToken,
+  findGrantByCode,
+  getAccessStorageMode,
+  isGrantExpired,
+  listTextbookGrants,
+  parseSignedTeacherAccessToken,
+  recordTextbookAccessHit,
+  signTeacherAccessToken,
+  updateTextbookGrant,
+  VerifiedTextbookAccess,
+} from './textbookAccessStore.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -388,6 +402,56 @@ function parseVerifiedEducatorToken(token: string): { exp: number; jti: string }
 }
 
 const EDUCATOR_GATE_COOKIE = 'qed_edu_gate';
+const TEXTBOOK_ACCESS_COOKIE = 'qed_tb4_access';
+const TEXTBOOK_COOKIE_TTL_SEC = 30 * 24 * 60 * 60; // 30 days (live grant expiry/revocation enforced server-side)
+
+function setTextbookAccessCookie(req: Request, res: Response, token: string): void {
+  const attrs = [
+    `${TEXTBOOK_ACCESS_COOKIE}=${token}`,
+    'Path=/',
+    'HttpOnly',
+    `Max-Age=${TEXTBOOK_COOKIE_TTL_SEC}`,
+  ];
+  if (isSecureRequest(req)) {
+    attrs.push('Secure', 'SameSite=None', 'Partitioned');
+  } else {
+    attrs.push('SameSite=Lax');
+  }
+  res.setHeader('Set-Cookie', attrs.join('; '));
+}
+
+function clearTextbookAccessCookie(req: Request, res: Response): void {
+  const attrs = [`${TEXTBOOK_ACCESS_COOKIE}=`, 'Path=/', 'HttpOnly', 'Max-Age=0'];
+  if (isSecureRequest(req)) {
+    attrs.push('Secure', 'SameSite=None', 'Partitioned');
+  } else {
+    attrs.push('SameSite=Lax');
+  }
+  res.setHeader('Set-Cookie', attrs.join('; '));
+}
+
+async function verifyTextbookRequestAccess(
+  req: Request,
+  requestedChapter?: number
+): Promise<VerifiedTextbookAccess> {
+  const eduToken = extractBearerToken(req) || extractCookieValue(req, EDUCATOR_GATE_COOKIE);
+  if (isValidEducatorToken(eduToken)) {
+    return {
+      authorized: true,
+      role: 'admin',
+      teacherName: 'المشرف (وضع الأستاذ)',
+      allowedChapters: null,
+      expiresAt: null,
+    };
+  }
+  const headerKey =
+    typeof req.headers['x-textbook-key'] === 'string' ? req.headers['x-textbook-key'].trim() : '';
+  const tbToken = headerKey || extractCookieValue(req, TEXTBOOK_ACCESS_COOKIE);
+  if (!tbToken) {
+    return { authorized: false, role: 'none', allowedChapters: null, reason: 'missing' };
+  }
+  return evaluateTeacherToken(tbToken, requestedChapter);
+}
 
 function extractCookieValue(req: Request, name: string): string {
   const raw = req.headers.cookie || '';
@@ -580,6 +644,15 @@ export function createApiApp(): Express {
     ) {
       res.status(404).type('text/plain').send('Not Found');
       return;
+    }
+    if (normalized.startsWith('/textbook-4am/chapters/')) {
+      const eduToken = extractCookieValue(req, EDUCATOR_GATE_COOKIE) || extractBearerToken(req);
+      const tbToken = extractCookieValue(req, TEXTBOOK_ACCESS_COOKIE);
+      if (!isValidEducatorToken(eduToken) && !parseSignedTeacherAccessToken(tbToken)) {
+        res.status(404).type('text/plain').send('Not Found');
+        return;
+      }
+      res.setHeader('Cache-Control', 'no-store');
     }
     if (isEducatorRestrictedAssetPath(normalized)) {
       const gateToken = extractCookieValue(req, EDUCATOR_GATE_COOKIE) || extractBearerToken(req);
@@ -1216,14 +1289,224 @@ export function createApiApp(): Express {
     }
   });
 
-  // Fast single-request cached 4AM Digital Textbook API (server-side KaTeX pre-rendering + scoped CSS)
-  app.get('/api/textbook-4am/chapter/:num', (req: Request, res: Response) => {
+  // --------------------------------------------------------------------------
+  // 4AM Digital Textbook Access Control (Teacher Invite Codes & Admin Controls)
+  // --------------------------------------------------------------------------
+  const textbookUnlockLimiter = createRateLimiter(15 * 60 * 1000, 20);
+
+  app.get('/api/textbook-4am/access-status', async (req: Request, res: Response) => {
+    try {
+      const status = await verifyTextbookRequestAccess(req);
+      res.setHeader('Cache-Control', 'no-store');
+      res.json(status);
+    } catch {
+      res.status(500).json({ authorized: false, role: 'none', allowedChapters: null, reason: 'missing' });
+    }
+  });
+
+  app.post('/api/textbook-4am/unlock', textbookUnlockLimiter, async (req: Request, res: Response) => {
+    try {
+      const body = (req.body || {}) as Record<string, unknown>;
+      const rawCode = typeof body.code === 'string' ? body.code.trim() : '';
+      const rawInviteToken = typeof body.inviteToken === 'string' ? body.inviteToken.trim() : '';
+
+      let signedToken = '';
+      if (rawInviteToken && rawInviteToken.startsWith('tb4.')) {
+        const evalRes = await evaluateTeacherToken(rawInviteToken);
+        if (!evalRes.authorized) {
+          const msg =
+            evalRes.reason === 'revoked'
+              ? 'تم إيقاف صلاحية هذا الرابط من طرف المشرف.'
+              : evalRes.reason === 'expired'
+                ? 'انتهت مدة صلاحية هذا الرابط.'
+                : 'رابط الدعوة غير صالح.';
+          res.status(403).json({ error: msg, reason: evalRes.reason });
+          return;
+        }
+        signedToken = rawInviteToken;
+        if (evalRes.grantId) {
+          void recordTextbookAccessHit(evalRes.grantId);
+        }
+        setTextbookAccessCookie(req, res, signedToken);
+        res.json(evalRes);
+        return;
+      }
+
+      if (!rawCode) {
+        res.status(400).json({ error: 'يُرجى إدخال رمز الدخول المخصّص للأستاذ.' });
+        return;
+      }
+
+      const grant = await findGrantByCode(rawCode);
+      if (!grant) {
+        res.status(401).json({ error: 'رمز الدخول غير صحيح. تأكد منه أو تواصل مع المشرف.' });
+        return;
+      }
+      if (!grant.active) {
+        res.status(403).json({ error: 'تم إيقاف صلاحية هذا الرمز من طرف المشرف.', reason: 'revoked' });
+        return;
+      }
+      if (isGrantExpired(grant)) {
+        res.status(403).json({ error: 'انتهت مدة صلاحية هذا الرمز.', reason: 'expired' });
+        return;
+      }
+
+      signedToken = signTeacherAccessToken(grant);
+      void recordTextbookAccessHit(grant.id);
+      setTextbookAccessCookie(req, res, signedToken);
+      res.json({
+        authorized: true,
+        role: 'teacher',
+        grantId: grant.id,
+        teacherName: grant.teacherName,
+        allowedChapters: grant.allowedChapters,
+        expiresAt: grant.expiresAt,
+      });
+    } catch {
+      res.status(500).json({ error: 'تعذّر التحقق من رمز الدخول حالياً.' });
+    }
+  });
+
+  app.post('/api/textbook-4am/lock', (req: Request, res: Response) => {
+    clearTextbookAccessCookie(req, res);
+    res.json({ ok: true });
+  });
+
+  // Admin Management Routes for 4AM Textbook Teacher Access (Educator Auth Required)
+  app.get('/api/educator/textbook-access', requireEducatorAuth, async (_req: Request, res: Response) => {
+    try {
+      const [grants, storageMode] = await Promise.all([listTextbookGrants(), getAccessStorageMode()]);
+      const enriched = grants.map((g) => ({
+        ...g,
+        inviteToken: signTeacherAccessToken(g),
+        expired: isGrantExpired(g),
+      }));
+      res.setHeader('Cache-Control', 'no-store');
+      res.json({ storageMode, grants: enriched });
+    } catch {
+      res.status(500).json({ error: 'تعذّر تحميل قائمة صلاحيات الكتاب.' });
+    }
+  });
+
+  app.post('/api/educator/textbook-access', requireEducatorAuth, async (req: Request, res: Response) => {
+    try {
+      const body = (req.body || {}) as Record<string, unknown>;
+      const teacherName = sanitizePlainString(body.teacherName, 100);
+      const note = sanitizePlainString(body.note, 160);
+      const expiresInDays =
+        typeof body.expiresInDays === 'number' && Number.isFinite(body.expiresInDays) && body.expiresInDays > 0
+          ? body.expiresInDays
+          : null;
+      const expiresAt =
+        typeof body.expiresAt === 'string' && body.expiresAt.trim()
+          ? body.expiresAt.trim()
+          : expiresInDays
+            ? new Date(Date.now() + expiresInDays * 24 * 60 * 60 * 1000).toISOString()
+            : null;
+      const allowedChapters = Array.isArray(body.allowedChapters)
+        ? body.allowedChapters.map(Number).filter((n) => Number.isInteger(n) && n >= 0 && n <= 14)
+        : null;
+
+      const grant = await createTextbookGrant({
+        teacherName,
+        note,
+        expiresAt,
+        allowedChapters: allowedChapters && allowedChapters.length > 0 ? allowedChapters : null,
+      });
+      res.status(201).json({
+        grant: {
+          ...grant,
+          inviteToken: signTeacherAccessToken(grant),
+          expired: isGrantExpired(grant),
+        },
+      });
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : 'تعذّر إنشاء صلاحية الدخول.';
+      res.status(400).json({ error: msg });
+    }
+  });
+
+  app.patch('/api/educator/textbook-access/:id', requireEducatorAuth, async (req: Request, res: Response) => {
+    try {
+      const id = sanitizePlainString(req.params.id, 40);
+      const body = (req.body || {}) as Record<string, unknown>;
+      const patch: {
+        active?: boolean;
+        expiresAt?: string | null;
+        allowedChapters?: number[] | null;
+        note?: string;
+      } = {};
+      if (typeof body.active === 'boolean') patch.active = body.active;
+      if (body.expiresAt !== undefined) {
+        patch.expiresAt = typeof body.expiresAt === 'string' && body.expiresAt.trim() ? body.expiresAt.trim() : null;
+      }
+      if (body.allowedChapters !== undefined) {
+        patch.allowedChapters = Array.isArray(body.allowedChapters)
+          ? body.allowedChapters.map(Number).filter((n) => Number.isInteger(n) && n >= 0 && n <= 14)
+          : null;
+      }
+      if (typeof body.note === 'string') patch.note = body.note;
+
+      const updated = await updateTextbookGrant(id, patch);
+      if (!updated) {
+        res.status(404).json({ error: 'سجل الصلاحية غير موجود.' });
+        return;
+      }
+      res.json({
+        grant: {
+          ...updated,
+          inviteToken: signTeacherAccessToken(updated),
+          expired: isGrantExpired(updated),
+        },
+      });
+    } catch {
+      res.status(400).json({ error: 'تعذّر تحديث الصلاحية.' });
+    }
+  });
+
+  app.delete('/api/educator/textbook-access/:id', requireEducatorAuth, async (req: Request, res: Response) => {
+    try {
+      const id = sanitizePlainString(req.params.id, 40);
+      const ok = await deleteTextbookGrant(id);
+      if (!ok) {
+        res.status(404).json({ error: 'سجل الصلاحية غير موجود.' });
+        return;
+      }
+      res.json({ ok: true });
+    } catch {
+      res.status(500).json({ error: 'تعذّر حذف الصلاحية.' });
+    }
+  });
+
+  // Fast single-request cached 4AM Digital Textbook API (Gated behind Teacher/Admin Access Control)
+  app.get('/api/textbook-4am/chapter/:num', async (req: Request, res: Response) => {
     const rawNum = Number.parseInt(String(req.params.num ?? '0'), 10);
     const chapterNum = Number.isFinite(rawNum) && rawNum >= 0 && rawNum <= 14 ? rawNum : 0;
     const includeCss = req.query.css === '1' || req.query.css === 'true';
     try {
+      const access = await verifyTextbookRequestAccess(req, chapterNum);
+      if (!access.authorized) {
+        const msg =
+          access.reason === 'chapter_locked'
+            ? `الباب ${chapterNum} غير مشمول ضمن صلاحية الدخول الحالية.`
+            : access.reason === 'revoked'
+              ? 'تم إيقاف صلاحية الدخول إلى كتاب 4AM.'
+              : access.reason === 'expired'
+                ? 'انتهت مدة صلاحية الدخول إلى كتاب 4AM.'
+                : 'الوصول إلى كتاب 4AM مخصّص للأساتذة المصرّح لهم فقط.';
+        res.setHeader('Cache-Control', 'no-store');
+        res.status(403).json({
+          error: msg,
+          reason: access.reason,
+          allowedChapters: access.allowedChapters,
+        });
+        return;
+      }
+      if (access.role === 'teacher' && access.grantId) {
+        void recordTextbookAccessHit(access.grantId, chapterNum);
+      }
       const payload = getTextbook4amChapterPayload(chapterNum, includeCss);
-      res.setHeader('Cache-Control', 'public, max-age=3600');
+      res.setHeader('Cache-Control', 'private, max-age=300');
       res.json(payload);
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : 'تعذّر تحميل صفحات هذا الباب.';
@@ -1231,11 +1514,32 @@ export function createApiApp(): Express {
     }
   });
 
-  app.get('/api/textbook-4am/search', (req: Request, res: Response) => {
+  app.get('/api/textbook-4am/search', async (req: Request, res: Response) => {
     const q = typeof req.query.q === 'string' ? req.query.q : '';
     try {
-      const results = searchTextbook4amServer(q);
-      res.setHeader('Cache-Control', 'public, max-age=600');
+      const access = await verifyTextbookRequestAccess(req);
+      if (!access.authorized) {
+        res.status(403).json({ error: 'الوصول إلى البحث في الكتاب مخصّص للأساتذة المصرّح لهم فقط.', reason: access.reason });
+        return;
+      }
+      let results = searchTextbook4amServer(q);
+      if (Array.isArray(access.allowedChapters)) {
+        const allowed = new Set(access.allowedChapters);
+        results = results.filter((r) => {
+          const m = r.pageId.match(/^page-p0*(\d+)$/i);
+          if (!m) return true;
+          const p = Number(m[1]);
+          // Map page to chapter number
+          const ranges: Array<[number, number, number]> = [
+            [1, 7, 18], [2, 19, 30], [3, 31, 42], [4, 43, 54], [5, 55, 64],
+            [6, 65, 76], [7, 77, 90], [8, 91, 102], [9, 103, 114], [10, 115, 126],
+            [11, 127, 138], [12, 139, 150], [13, 151, 162], [14, 163, 174],
+          ];
+          const found = ranges.find(([, s, e]) => p >= s && p <= e);
+          return !found || allowed.has(found[0]);
+        });
+      }
+      res.setHeader('Cache-Control', 'private, max-age=300');
       res.json({ results });
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : 'تعذّر البحث في الكتاب.';

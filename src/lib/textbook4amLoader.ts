@@ -146,6 +146,15 @@ async function loadShadowCssStaticFallback(): Promise<string> {
  * in ONE single HTTP request, with in-memory caching, single-flight deduplication,
  * strict timeout protection, and static-file fallback.
  */
+export class TextbookAccessDeniedError extends Error {
+  reason?: string;
+  constructor(message: string, reason?: string) {
+    super(message);
+    this.name = 'TextbookAccessDeniedError';
+    this.reason = reason;
+  }
+}
+
 export async function loadChapterBundle(rawChapterNum: number): Promise<LoadedChapterBundle> {
   const chapterMeta =
     TEXTBOOK_4AM_MANIFEST.find((c) => c.num === rawChapterNum) ?? TEXTBOOK_4AM_MANIFEST[0];
@@ -170,6 +179,16 @@ export async function loadChapterBundle(rawChapterNum: number): Promise<LoadedCh
       const res = await fetchWithTimeout(
         `/api/textbook-4am/chapter/${chNum}?css=${needCss ? '1' : '0'}`
       );
+      if (res.status === 401 || res.status === 403) {
+        const errBody = (await res.json().catch(() => ({}))) as {
+          error?: string;
+          reason?: string;
+        };
+        throw new TextbookAccessDeniedError(
+          errBody.error || 'الوصول إلى كتاب 4AM مخصّص للأساتذة المصرّح لهم فقط.',
+          errBody.reason
+        );
+      }
       if (res.ok) {
         const data = (await res.json()) as {
           chapter?: TextbookChapterManifest;
@@ -201,8 +220,11 @@ export async function loadChapterBundle(rawChapterNum: number): Promise<LoadedCh
           };
         }
       }
-    } catch {
-      // Fall through cleanly to static asset fallback below
+    } catch (err) {
+      if (err instanceof TextbookAccessDeniedError) {
+        throw err;
+      }
+      // Fall through cleanly to static asset fallback below for network errors only
     }
 
     // Fallback: direct static files from /textbook-4am/
@@ -229,6 +251,11 @@ export async function loadChapterBundle(rawChapterNum: number): Promise<LoadedCh
     inFlightChapters.delete(chNum);
   });
   return promise;
+}
+
+export function clearTextbookChapterCache(): void {
+  cachedChapterMap.clear();
+  inFlightChapters.clear();
 }
 
 export function prefetchTextbookChapter(chapterNum: number): void {

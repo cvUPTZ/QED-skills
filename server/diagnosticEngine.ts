@@ -1190,6 +1190,27 @@ function pickWeightedDistinct<T>(
   return scored[scored.length - 1].item;
 }
 
+const SELF_CONTAINED_DRAWING_RE = /ارسم|علّم\s+النقط|في\s+معلم\s+متعامد|أنشئ/;
+const REFERENCES_EXTERNAL_FIGURE_RE = /الشكل\s*(?:المقابل|أدناه|المرسوم|المرفق)|في\s+الشكل/;
+const INTEGRATIVE_SITUATION_STMT_RE = /الجزء\s*2|ثالثاً/;
+
+function stepRequiresMissingFigure(step: RealExamDiagnosticStep): boolean {
+  const stmt = step.statementAr || '';
+  const needsFig = Boolean(step.hasFigure) || REFERENCES_EXTERNAL_FIGURE_RE.test(stmt);
+  if (!needsFig) return false;
+  if (getCanonical4amFigure(step.exerciseId, stmt)) return false;
+  // Self-contained coordinate/construction tasks specify all coordinates/lengths in text
+  if (SELF_CONTAINED_DRAWING_RE.test(stmt) && !REFERENCES_EXTERNAL_FIGURE_RE.test(stmt)) {
+    return false;
+  }
+  return true;
+}
+
+function isMultiSkillIntegrativeStep(step: RealExamDiagnosticStep): boolean {
+  if (/-E05\b/i.test(step.exerciseId || '')) return true;
+  return INTEGRATIVE_SITUATION_STMT_RE.test(step.statementAr || '');
+}
+
 function getLinkedStepsForSkill(
   index: DiagnosticIndex,
   skill: DiagnosticMasterSkill,
@@ -1204,9 +1225,29 @@ function getLinkedStepsForSkill(
     return rawSteps.filter((st) => String(st.qaGate || 'draft').toLowerCase() !== 'retired');
   }
   // Strict Student Publication Gate + Pre-Flight invariant
-  return rawSteps.filter(
+  const published = rawSteps.filter(
     (st) => isPublishedQAGate(st.qaGate) && index.stepPreflightOk.get(st.stepId) !== false
   );
+  if (published.length <= 1) return published;
+
+  // Pedagogical Quality Filter:
+  // 1. Never serve a step whose figure is missing when solvable alternatives exist.
+  // 2. For single-skill diagnostic items (everything except 4AM-017 synthesis),
+  //    exclude 8-point multi-skill integrative situations to preserve construct validity.
+  const isSynthesisSkill = skill.skillId === '4AM-017';
+  const solvable = published.filter((st) => !stepRequiresMissingFigure(st));
+
+  if (!isSynthesisSkill) {
+    const atomicSolvable = solvable.filter((st) => !isMultiSkillIntegrativeStep(st));
+    if (atomicSolvable.length > 0) return atomicSolvable;
+  }
+  if (solvable.length > 0) return solvable;
+
+  if (!isSynthesisSkill) {
+    const atomicOnly = published.filter((st) => !isMultiSkillIntegrativeStep(st));
+    if (atomicOnly.length > 0) return atomicOnly;
+  }
+  return published;
 }
 
 function pickAntiCollisionStepOffset(
@@ -1712,6 +1753,68 @@ function defaultRuntime(initialAltStepOffset = 0): ActiveItemRuntime {
   };
 }
 
+const ISOLATED_GIVENS_HAS_VERB_RE =
+  /(?:احسب|اختزل|أوجد|عيّن|بيّن|برهن|استنتج|اكتب|حلّ|انشر|بسّط|نطّق|أثبت|قارن|حدّد)/;
+
+function focusPromptOnTargetSubQuestion(step: RealExamDiagnosticStep): string {
+  const stmt = (step.statementAr || '').trim();
+  const subQ = (step.subQuestion || '').trim();
+  const m = subQ.match(/^(?:سؤال\s*|السؤال\s*)?([1-9])$/);
+  if (!m) return stmt;
+
+  const targetNum = Number(m[1]);
+  // If the expected answer already spans multiple parts, keep the full statement
+  if (/1\).*2\)|\s\|\s/.test(step.expectedAnswerAr || '')) return stmt;
+
+  const re = /(?:^|\s)([1-9])\)\s*/g;
+  const matches: Array<{ num: number; start: number; contentStart: number }> = [];
+  let hit: RegExpExecArray | null;
+  while ((hit = re.exec(stmt)) !== null) {
+    matches.push({
+      num: Number(hit[1]),
+      start: hit.index,
+      contentStart: hit.index + hit[0].length,
+    });
+  }
+  if (matches.length < 2) return stmt;
+
+  const targetIdx = matches.findIndex((x) => x.num === targetNum);
+  if (targetIdx === -1) return stmt;
+
+  const intro = stmt.slice(0, matches[0].start).trim();
+  const partEnd = targetIdx + 1 < matches.length ? matches[targetIdx + 1].start : stmt.length;
+  const partText = stmt.slice(matches[targetIdx].contentStart, partEnd).trim();
+  if (partText.length < 12) return stmt;
+
+  const iso = (step.isolatedEntryGivensAr || '').trim();
+  // Never isolate a dependent "deduce/hence" step if no isolated givens exist
+  if (targetNum > 1 && !iso && /^(?:استنتج|ثم\s+استنتج|ومن\s+ثَم|ومنه)/.test(partText)) {
+    return stmt;
+  }
+
+  const pieces: string[] = [];
+  if (intro) {
+    // Only keep shared intro if it doesn't solely define unused algebraic variables
+    const definedVars = Array.from(intro.matchAll(/\b([A-Z])\s*=/g)).map((v) => v[1]);
+    const isUnusedVarIntro =
+      definedVars.length > 0 &&
+      /^ليكن|^إليك|^لتكن/.test(intro) &&
+      !definedVars.some((v) => new RegExp(`\\b${v}\\b`).test(partText));
+    if (!isUnusedVarIntro) {
+      pieces.push(intro);
+    }
+  }
+  if (targetNum > 1 && step.cascadeRisk && iso) {
+    if (ISOLATED_GIVENS_HAS_VERB_RE.test(iso)) {
+      pieces.push(iso);
+      return pieces.join(' ');
+    }
+    pieces.push(`(${iso.replace(/\.$/, '')}).`);
+  }
+  pieces.push(partText);
+  return pieces.join(' ');
+}
+
 function getActiveItemContext(index: DiagnosticIndex, session: ServerDiagnosticSession) {
   const skillId = session.queueSkillIds[session.currentIndex];
   if (!skillId) return null;
@@ -1729,7 +1832,7 @@ function getActiveItemContext(index: DiagnosticIndex, session: ServerDiagnosticS
         sourceLabelAr: activeStep.sourceAr,
         points: activeStep.points,
         titleAr: activeStep.titleAr,
-        statementAr: activeStep.statementAr,
+        statementAr: focusPromptOnTargetSubQuestion(activeStep),
         hasFigure: activeStep.hasFigure,
         actionVerbAr: activeStep.actionVerbAr,
         cascadeRisk: activeStep.cascadeRisk,
@@ -2135,9 +2238,13 @@ export function serializeStudentSessionView(session: ServerDiagnosticSession) {
           ? prompt.isolatedEntryGivensAr
           : prompt.statementAr
       ),
+      figureStatementAr: sanitizeStudentPrompt(prompt.statementAr),
       hasFigure: prompt.hasFigure,
       actionVerbAr: prompt.actionVerbAr,
-      cascadeRisk: prompt.cascadeRisk && Boolean(prompt.isolatedEntryGivensAr),
+      cascadeRisk:
+        prompt.cascadeRisk &&
+        Boolean(prompt.isolatedEntryGivensAr) &&
+        /(?:^|\s)2\)/.test(prompt.statementAr),
       useIsolatedGivens: rt.useIsolatedGivens,
       altCount: linkedSteps.length,
       altIndex: linkedSteps.length > 0 ? (rt.altStepOffset % linkedSteps.length) + 1 : 1,

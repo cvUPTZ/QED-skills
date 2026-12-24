@@ -1,70 +1,94 @@
 /* =========================================================================
-   QED Design System v2.0 — Editorial Exam-Sheet Split-Pane Stylesheet
-   Page Canvas: Warm Cream #F3F0E8 (Dark: #0A0E1A)
-   Question Anchor Card: #FFFDF8 (Dark: #11172A)
-   Answer Desk Surface: #FAF9F5 (Dark: #11172A)
-   Text: Ink #0A0E1A · Slate #3B4256 · Hairline #DED9CE (Dark: #2A3150)
-   Primary Accent / CTA / Focus Ring: QED Violet #9B27E0 (Dark: #C9A0F0)
-   Errors / Traps / ∎ Stamp: Stamp Red #E5484D (Dark: #FF8A80)
-   Strictly Zero Green · Crisp Editorial Geometry · Zero AI Slop
+   QED Official Textbook Archival Design System — Diagnostic Stylesheet
+   Synced with public/textbook-4am/css/tokens.css (ONPS 4AM Print System):
+   Desk Canvas: #E5E3DC (Dark: #14171F)
+   Printed A4 Sheet: #FFFFFF (Dark: #11172A)
+   Archival Top Bar / Desk: #FAF9F5 (Dark: #12151C)
+   Ink: #1B1B1A · Muted: #4C4B47 · Hairline: #D4D1C7 (Dark: #232732)
+   Primary Accent: Textbook Teal #25788C (Dark: #62C3D8)
+   Mastery: Textbook Forest #2D6A4F (Dark: #6EE7B7)
+   Error / Brick Red: #C83E2B (Dark: #FCA5A5) · Paper Tint: #F7F2D9
    ========================================================================= */
 
 .qv2 {
-  --paper: #F3F0E8;
-  --sheet: #FFFDF8;
+  --paper: #E5E3DC;
+  --sheet: #FFFFFF;
   --desk: #FAF9F5;
-  --band: #ECE8DE;
-  --ink: #0A0E1A;
-  --muted: #3B4256;
-  --border: #DED9CE;
-  --border-strong: #C9C3B6;
-  --brand: #9B27E0;
-  --brand-hover: #7E1CB8;
-  --brand-soft: #F6EDFC;
-  --brand-ink: #FFFDF8;
-  --teal: #9B27E0;
-  --teal-ink: #FFFDF8;
-  --teal-soft: #F6EDFC;
-  --red: #E5484D;
-  --red-soft: #FDF2F2;
-  --amber: #B45309;
-  --amber-soft: #FEF7EC;
-  --blue: #4F46E5;
-  --rule: rgba(10, 14, 26, 0.14);
+  --band: #F4F5F2;
+  --ink: #1B1B1A;
+  --muted: #4C4B47;
+  --border: #D4D1C7;
+  --border-strong: #B8B4A8;
+  --brand: #25788C;
+  --brand-hover: #1B5E6F;
+  --brand-soft: #E5F3F6;
+  --brand-ink: #FFFFFF;
+  --teal: #2D6A4F;
+  --teal-ink: #FFFFFF;
+  --teal-soft: #D7EED8;
+  --red: #C83E2B;
+  --red-soft: #FCE2DF;
+  --amber: #8A4B08;
+  --amber-soft: #F7F2D9;
+  --blue: #25788C;
+  --rule: rgba(27, 27, 26, 0.14);
+
+  /* Official 4AM Textbook Chapter-Opener Tokens (from public/textbook-4am/css/tokens.css) */
+  --opener-bg: #D4E6EB;
+  --opener-red: #C83E2B;
+  --opener-red-hover: #A93221;
+  --opener-peach-head: #DFA67C;
+  --opener-peach-bg: #F6DFC9;
+  --opener-challenge-bg: #BDD3DC;
+  --opener-bio-border: #B7CED6;
+  --opener-challenge-border: #9EBCC7;
+
+  /* Official Textbook Font Token (from public/textbook-4am/css/tokens.css) */
+  --font-ar: 'Cairo', 'IBM Plex Sans Arabic', 'Tahoma', 'Segoe UI', sans-serif;
 
   background: var(--paper);
   color: var(--ink);
   min-height: 100dvh;
-  font-family: 'Tajawal', system-ui, sans-serif;
+  font-family: var(--font-ar);
   letter-spacing: 0;
-  font-size: 16.5px;
-  line-height: 1.8;
+  font-size: 15.5px;
+  line-height: 1.55;
   display: flex;
   flex-direction: column;
 }
 
 .dark .qv2 {
-  --paper: #0A0E1A;
+  --paper: #14171F;
   --sheet: #11172A;
-  --desk: #11172A;
-  --band: #172038;
-  --ink: #F3F4F6;
+  --desk: #12151C;
+  --band: #1A223B;
+  --ink: #F1EFEA;
   --muted: #9BA5BE;
-  --border: #2A3150;
-  --border-strong: #394469;
-  --brand: #C9A0F0;
-  --brand-hover: #B47EE8;
-  --brand-soft: rgba(201, 160, 240, 0.15);
-  --brand-ink: #0A0E1A;
-  --teal: #C9A0F0;
-  --teal-ink: #0A0E1A;
-  --teal-soft: rgba(201, 160, 240, 0.15);
-  --red: #FF8A80;
-  --red-soft: rgba(255, 138, 128, 0.14);
+  --border: #232732;
+  --border-strong: #334155;
+  --brand: #62C3D8;
+  --brand-hover: #8CC0CE;
+  --brand-soft: rgba(98, 195, 216, 0.14);
+  --brand-ink: #11172A;
+  --teal: #6EE7B7;
+  --teal-ink: #11172A;
+  --teal-soft: rgba(45, 106, 79, 0.22);
+  --red: #FCA5A5;
+  --red-soft: rgba(200, 62, 43, 0.16);
   --amber: #F5B942;
   --amber-soft: rgba(245, 185, 66, 0.12);
-  --blue: #93C5FD;
-  --rule: rgba(243, 244, 246, 0.14);
+  --blue: #62C3D8;
+  --rule: rgba(241, 239, 234, 0.14);
+
+  /* Dark-mode counterparts for 4AM Textbook Chapter-Opener Tokens */
+  --opener-bg: #18232E;
+  --opener-red: #E05A47;
+  --opener-red-hover: #C83E2B;
+  --opener-peach-head: #B87A4E;
+  --opener-peach-bg: #2E2218;
+  --opener-challenge-bg: #1E2C38;
+  --opener-bio-border: #324859;
+  --opener-challenge-border: #3B5466;
 }
 
 .qv2 *,
@@ -84,12 +108,12 @@
 .qv2 h1,
 .qv2 h2,
 .qv2 h3 {
-  font-family: 'Alexandria', 'Tajawal', sans-serif;
+  font-family: var(--font-ar);
 }
 
 /* Zero-specificity base reset so class styles ALWAYS win cleanly */
 :where(.qv2 button) {
-  font-family: 'Alexandria', 'Tajawal', sans-serif;
+  font-family: var(--font-ar);
   letter-spacing: 0;
   color: inherit;
   cursor: pointer;
@@ -102,16 +126,16 @@
   outline-offset: 2px;
 }
 
-/* ==================== CLEAN SINGLE-ROW TOP BAR (52px) ==================== */
+/* ==================== CLEAN SINGLE-ROW ARCHIVAL TOP BAR (44px) ==================== */
 .qv2-topbar {
-  height: 52px;
-  flex: 0 0 52px;
+  height: 44px;
+  flex: 0 0 44px;
   position: sticky;
   top: 0;
   z-index: 40;
-  background: var(--sheet);
+  background: var(--desk);
   border-bottom: 1px solid var(--border);
-  padding: 0 20px;
+  padding: 0 16px;
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
@@ -163,13 +187,13 @@
   display: inline-block;
   width: 0.72em;
   height: 0.72em;
-  border-radius: 3px;
-  background: #E5484D;
+  border-radius: 1px;
+  background: #C83E2B;
   flex-shrink: 0;
 }
 
 .dark .qv2-brand-stamp {
-  background: #FF8A80;
+  background: #FCA5A5;
 }
 
 .qv2-vrule {
@@ -180,7 +204,7 @@
 }
 
 .qv2-grade-text {
-  font-family: 'Alexandria', sans-serif;
+  font-family: var(--font-ar);
   font-size: 13px;
   font-weight: 600;
   color: var(--muted);
@@ -261,7 +285,7 @@
 }
 
 .qv2-q-counter {
-  font-family: 'Alexandria', sans-serif;
+  font-family: var(--font-ar);
   font-size: 13.5px;
   font-weight: 700;
   color: var(--ink);
@@ -285,7 +309,7 @@
 /* ==================== 100dvh SPLIT-PANE WORKSPACE ==================== */
 .qv2-split {
   flex: 1 1 auto;
-  height: calc(100dvh - 52px);
+  height: calc(100dvh - 44px);
   display: grid;
   grid-template-columns: minmax(0, 44%) minmax(0, 56%);
   overflow: hidden;
@@ -372,7 +396,7 @@
   border: 1px solid var(--border-strong);
   background: var(--band);
   color: var(--muted);
-  font-family: 'Alexandria', sans-serif;
+  font-family: var(--font-ar);
   font-size: 12px;
   font-weight: 600;
 }
@@ -415,7 +439,7 @@
   padding: 0 14px;
   margin-bottom: -1px;
   border-bottom: 2px solid transparent;
-  font-family: 'Alexandria', sans-serif;
+  font-family: var(--font-ar);
   font-size: 13.5px;
   font-weight: 600;
   color: var(--muted);
@@ -438,7 +462,7 @@
 }
 
 .qv2-subtabs-meta {
-  font-family: 'Tajawal', sans-serif;
+  font-family: var(--font-ar);
   font-size: 13px;
   font-weight: 700;
   color: var(--muted);
@@ -465,7 +489,7 @@
 .qv2-prompt-part {
   display: block;
   margin-bottom: 6px;
-  font-family: 'Alexandria', sans-serif;
+  font-family: var(--font-ar);
   font-size: 13.5px;
   font-weight: 700;
   color: var(--brand);
@@ -538,7 +562,7 @@
 }
 
 .qv2-field-label {
-  font-family: 'Alexandria', sans-serif;
+  font-family: var(--font-ar);
   font-size: 13px;
   font-weight: 600;
   color: var(--muted);
@@ -573,14 +597,14 @@
 
 .qv2-text-input,
 .qv2-select {
-  font-family: 'Tajawal', system-ui, sans-serif;
+  font-family: var(--font-ar);
 }
 
 .qv2-math-input::placeholder,
 .qv2-text-input::placeholder {
   color: var(--muted);
   opacity: 0.65;
-  font-family: 'Tajawal', system-ui, sans-serif;
+  font-family: var(--font-ar);
   font-size: 15px;
 }
 
@@ -678,7 +702,7 @@
 }
 
 .qv2-mini-label {
-  font-family: 'Alexandria', sans-serif;
+  font-family: var(--font-ar);
   font-size: 12.5px;
   font-weight: 600;
   color: var(--muted);
@@ -761,7 +785,7 @@
   border: 1px solid var(--border-strong);
   background: var(--sheet);
   color: var(--ink);
-  font-family: 'Alexandria', sans-serif;
+  font-family: var(--font-ar);
   font-size: 12.5px;
   font-weight: 600;
   transition: border-color 110ms ease, background-color 110ms ease, color 110ms ease;
@@ -822,7 +846,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  font-family: 'Alexandria', sans-serif;
+  font-family: var(--font-ar);
   font-size: 13.5px;
   font-weight: 600;
   color: var(--muted);
@@ -843,7 +867,7 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-family: 'Alexandria', sans-serif;
+  font-family: var(--font-ar);
   font-size: 12.5px;
   font-weight: 600;
   color: var(--brand);
@@ -889,7 +913,7 @@
   padding: 0 2px 6px;
   margin-bottom: -1px;
   border-bottom: 2px solid transparent;
-  font-family: 'Alexandria', sans-serif;
+  font-family: var(--font-ar);
   font-size: 13px;
   font-weight: 600;
   color: var(--muted);
@@ -919,7 +943,7 @@
 }
 
 .qv2-proof-head strong {
-  font-family: 'Alexandria', sans-serif;
+  font-family: var(--font-ar);
   font-size: 14.5px;
   color: var(--ink);
 }
@@ -950,7 +974,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-family: 'Alexandria', sans-serif;
+  font-family: var(--font-ar);
   font-size: 13px;
   font-weight: 700;
   color: var(--ink);
@@ -997,7 +1021,7 @@
   border: 1px solid var(--border-strong);
   background: var(--sheet);
   color: var(--ink);
-  font-family: 'Tajawal', system-ui, sans-serif;
+  font-family: var(--font-ar);
   font-size: 15.5px;
   line-height: 1.75;
   resize: vertical;
@@ -1078,7 +1102,7 @@
   border-radius: 3px;
   border: 1px solid var(--border-strong);
   background: var(--sheet);
-  font-family: 'Alexandria', sans-serif;
+  font-family: var(--font-ar);
   font-size: 15.5px;
   font-weight: 700;
   color: var(--ink);
@@ -1220,7 +1244,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  font-family: 'Alexandria', sans-serif;
+  font-family: var(--font-ar);
   font-size: 12.5px;
   font-weight: 600;
   color: var(--muted);
@@ -1276,7 +1300,7 @@
   border: 1px solid var(--border-strong);
   background: var(--band);
   color: var(--muted);
-  font-family: 'Alexandria', sans-serif;
+  font-family: var(--font-ar);
   font-size: 12px;
   font-weight: 700;
   display: inline-flex;
@@ -1338,7 +1362,7 @@
 }
 
 .qv2-op-slot-lbl {
-  font-family: 'Alexandria', sans-serif;
+  font-family: var(--font-ar);
   font-size: 11.5px;
   font-weight: 600;
   color: var(--muted);
@@ -1360,7 +1384,7 @@
   border: 1.5px solid var(--border-strong);
   background: var(--sheet);
   color: var(--ink);
-  font-family: 'STIX Two Text', 'Alexandria', Georgia, serif;
+  font-family: 'STIX Two Text', var(--font-ar);
   font-size: 16px;
   font-weight: 700;
   transition: border-color 110ms ease, background-color 110ms ease, color 110ms ease;
@@ -1398,7 +1422,7 @@
 }
 
 .qv2-table-head-meta strong {
-  font-family: 'Alexandria', sans-serif;
+  font-family: var(--font-ar);
   font-size: 14.5px;
   color: var(--ink);
 }
@@ -1443,7 +1467,7 @@
 
 .qv2-grid-tbl thead th {
   background: var(--band);
-  font-family: 'Alexandria', sans-serif;
+  font-family: var(--font-ar);
   font-size: 13px;
   font-weight: 600;
   color: var(--muted);
@@ -1563,7 +1587,7 @@
   border: 1.5px solid var(--brand);
   background: var(--brand);
   color: var(--brand-ink);
-  font-family: 'Alexandria', sans-serif;
+  font-family: var(--font-ar);
   font-size: 14px;
   font-weight: 600;
   white-space: nowrap;
@@ -1591,7 +1615,7 @@
   border: 1.5px solid var(--border-strong);
   background: var(--sheet);
   color: var(--ink);
-  font-family: 'Alexandria', sans-serif;
+  font-family: var(--font-ar);
   font-size: 13.5px;
   font-weight: 600;
   white-space: nowrap;
@@ -1629,7 +1653,7 @@
   padding: 0 6px;
   border-radius: 3px;
   color: var(--muted);
-  font-family: 'Alexandria', sans-serif;
+  font-family: var(--font-ar);
   font-size: 12.5px;
   font-weight: 500;
   white-space: nowrap;
@@ -1744,7 +1768,7 @@
 
 .qv2-hint-card b {
   display: block;
-  font-family: 'Alexandria', sans-serif;
+  font-family: var(--font-ar);
   font-size: 13.5px;
   color: var(--amber);
   margin-bottom: 4px;
@@ -1784,7 +1808,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  font-family: 'Alexandria', sans-serif;
+  font-family: var(--font-ar);
   font-size: 14.5px;
   font-weight: 700;
 }
@@ -1812,7 +1836,7 @@
   display: flex;
   align-items: center;
   gap: 7px;
-  font-family: 'Alexandria', sans-serif;
+  font-family: var(--font-ar);
   font-size: 13.5px;
   font-weight: 700;
   color: var(--ink);
@@ -1842,7 +1866,7 @@
   display: flex;
   align-items: center;
   gap: 7px;
-  font-family: 'Alexandria', sans-serif;
+  font-family: var(--font-ar);
   font-size: 14px;
 }
 
@@ -1889,7 +1913,7 @@
 }
 
 .qv2-dec-btn strong {
-  font-family: 'Alexandria', sans-serif;
+  font-family: var(--font-ar);
   font-size: 13.5px;
   color: var(--ink);
 }
@@ -1933,10 +1957,172 @@
 
 .qv2-sheet {
   border: 1px solid var(--border);
-  border-top: 2px solid var(--ink);
-  border-radius: 3px;
+  border-top: 2px solid #4E788A;
+  border-radius: 0;
   background: var(--sheet);
   padding: 28px 32px;
+}
+
+/* ==================== 4AM TEXTBOOK CHAPTER-OPENER SETUP PAGE ==================== */
+.qv2-sheet.qv2-opener-sheet {
+  background: var(--opener-bg);
+  border: 1px solid var(--opener-challenge-border);
+  border-radius: 0;
+  box-shadow: none;
+  padding: 24px 28px 28px;
+}
+
+.qv2-opener-header {
+  display: flex;
+  align-items: stretch;
+  margin-bottom: 18px;
+}
+
+.qv2-opener-num {
+  width: 64px;
+  min-height: 58px;
+  flex-shrink: 0;
+  background: var(--opener-red);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0;
+}
+
+.qv2-opener-title-bar {
+  flex: 1;
+  background: var(--sheet);
+  color: var(--opener-red);
+  display: flex;
+  align-items: center;
+  padding: 10px 22px;
+  border-top-left-radius: 34px;
+  border-bottom-left-radius: 34px;
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.qv2-opener-h1 {
+  font-family: var(--font-ar);
+  font-size: clamp(1.35rem, 2.3vw, 1.75rem);
+  font-weight: 900;
+  line-height: 1.3;
+  color: var(--opener-red);
+  margin: 0;
+}
+
+.qv2-opener-year-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+  background: var(--sheet);
+  border: 1px solid var(--opener-bio-border);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.qv2-opener-challenge-box {
+  margin-top: 18px;
+  padding: 16px 18px;
+  background: var(--opener-challenge-bg);
+  border: 1px solid var(--opener-challenge-border);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.qv2-opener-challenge-box .qv2-h2 {
+  color: var(--opener-red);
+  font-weight: 800;
+}
+
+.qv2-opener-sheet .qv2-text-input {
+  background: var(--sheet);
+  border: 1px solid var(--opener-bio-border);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.qv2-opener-sheet .qv2-text-input:focus {
+  border-color: var(--opener-red);
+  box-shadow: none;
+}
+
+.qv2-opener-sheet .qv2-scope-btn {
+  background: var(--sheet);
+  border: 1px solid var(--opener-bio-border);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.qv2-opener-sheet .qv2-scope-btn:hover {
+  border-color: var(--opener-peach-head);
+}
+
+.qv2-opener-sheet .qv2-scope-btn.on {
+  background: var(--opener-peach-bg);
+  border: 1px solid var(--opener-peach-head);
+  box-shadow: none;
+}
+
+.qv2-opener-sheet .qv2-scope-btn.on b {
+  color: var(--opener-red);
+}
+
+.qv2-opener-sheet .qv2-btn-pri {
+  background: var(--opener-red);
+  border: 1px solid var(--opener-red);
+  color: #FFFFFF;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.qv2-opener-sheet .qv2-btn-pri:hover:not(:disabled) {
+  background: var(--opener-red-hover);
+  border-color: var(--opener-red-hover);
+}
+
+.qv2-opener-sheet .qv2-btn-outline {
+  background: var(--sheet);
+  border: 1px solid var(--opener-challenge-border);
+  color: var(--ink);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.qv2-opener-sheet .qv2-btn-outline:hover:not(:disabled) {
+  border-color: var(--opener-red);
+  color: var(--opener-red);
+  background: var(--sheet);
+}
+
+.qv2-opener-sheet .qv2-unit-btn,
+.qv2-opener-sheet .qv2-track-btn {
+  border-radius: 0;
+  background: var(--sheet);
+  border: 1px solid var(--opener-bio-border);
+  box-shadow: none;
+}
+
+.qv2-opener-sheet .qv2-unit-btn.on,
+.qv2-opener-sheet .qv2-track-btn.on {
+  background: var(--opener-peach-bg);
+  border-color: var(--opener-peach-head);
+  color: var(--opener-red);
+}
+
+.qv2-opener-actions {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--opener-challenge-border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
 }
 
 .qv2-h1 {
@@ -1972,7 +2158,7 @@
   border-radius: 3px;
   border: 1px solid var(--border-strong);
   background: var(--paper);
-  font-family: 'Alexandria', sans-serif;
+  font-family: var(--font-ar);
   font-size: 13.5px;
   font-weight: 600;
   transition: border-color 120ms ease, background-color 120ms ease, color 120ms ease;
@@ -1999,9 +2185,9 @@
 .qv2-scope-btn {
   text-align: right;
   padding: 14px 16px;
-  border-radius: 3px;
+  border-radius: 0;
   border: 1px solid var(--border-strong);
-  background: var(--paper);
+  background: var(--band);
   transition: border-color 120ms ease, background-color 120ms ease;
 }
 
@@ -2017,7 +2203,7 @@
 
 .qv2-scope-btn b {
   display: block;
-  font-family: 'Alexandria', sans-serif;
+  font-family: var(--font-ar);
   font-size: 14.5px;
   color: var(--ink);
 }
@@ -2039,7 +2225,7 @@
   border-radius: 3px;
   border: 1px solid var(--border-strong);
   background: var(--sheet);
-  font-family: 'Alexandria', sans-serif;
+  font-family: var(--font-ar);
   font-size: 13px;
   font-weight: 600;
 }

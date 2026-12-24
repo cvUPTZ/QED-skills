@@ -676,14 +676,47 @@ function normalizeAngleNotations(raw: string): string {
   s = s.replace(/([A-Za-z]{1,3})\u0302/g, '∠$1');
   // Explicit geometric angle measurements: D = 50°, ASL = 38°, ABC = 45° (excluding °C / °F temperatures)
   s = s.replace(/(?<![A-Za-z∠])([A-Z]{3}|[A-Z])\s*=\s*(\d+(?:[.,]\d+)?\s*°)(?![CF])/g, '∠$1 = $2');
+  // Trig functions of 3-letter angles: sin(SRT), cos(ABC), tan(ADB)
+  s = s.replace(/\b(sin|cos|tan)\s*\(\s*([A-Z]{3})\s*\)/g, '$1(∠$2)');
+  // Equal 3-letter angle pairs: ABC = DKA
+  s = s.replace(/(?<![A-Za-z∠])\b([A-Z]{3})\s*=\s*([A-Z]{3})\b/g, '∠$1 = ∠$2');
   // Explicit Arabic angle reference: "الزاوية D" / "قيس الزاوية ASL" / "الزاوية ABC"
   s = s.replace(/((?:قيس\s+)?(?:ال)?زاوية\s+)([A-Z]{3}|[A-Z])(?![A-Za-z])/g, '$1∠$2');
   return s;
 }
 
+const AR_POINT_TAG_RE = /(\(\s*\d+(?:[.,]\d+)?\s*ن\s*\))/g;
+
 function segment(rawLine: string): Seg[] {
-  // Normalize geometric parallel notation `//` -> `∥` (excluding URLs) and angle hats
-  const line = normalizeAngleNotations(rawLine.replace(/(?<!:)\/\//g, '∥'));
+  // Keep Arabic point badges like "(1 ن)" or "(1.5 ن)" as pure RTL text so "(" never merges into preceding LTR math
+  if (AR_POINT_TAG_RE.test(rawLine)) {
+    AR_POINT_TAG_RE.lastIndex = 0;
+    const parts = rawLine.split(AR_POINT_TAG_RE);
+    const merged: Seg[] = [];
+    for (const part of parts) {
+      if (!part) continue;
+      if (/^\(\s*\d+(?:[.,]\d+)?\s*ن\s*\)$/.test(part)) {
+        merged.push({ t: 'text', v: ` ${part}` });
+      } else {
+        for (const seg of segment(part)) {
+          const last = merged[merged.length - 1];
+          if (seg.t === 'text' && last && last.t === 'text') last.v += seg.v;
+          else merged.push(seg);
+        }
+      }
+    }
+    return merged;
+  }
+
+  // Normalize geometric parallel notation `//` -> `∥`, angle hats, and keep PGCD/PPCM arguments atomic LTR
+  const line = normalizeAngleNotations(
+    rawLine
+      .replace(/(?<!:)\/\//g, '∥')
+      .replace(/\b(PGCD|PPCM)\s*\(\s*([^()]+?)\s*\)/g, (_m, fn: string, inner: string) => {
+        const compactInner = inner.replace(/\s*;\s*/g, ';');
+        return `${fn}(${compactInner})`;
+      })
+  );
 
   const rawParts = line.split(/(\s+)/).filter((x) => x !== '');
   let parenDepth = 0;

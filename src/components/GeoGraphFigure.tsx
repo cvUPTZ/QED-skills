@@ -667,10 +667,10 @@ function extractGeometryMeta(statementAr: string, full: string): {
   }
 
   // H. Right Triangle (مثلث قائم / فيثاغورس / sin / cos / tan)
-  if (/مثلث\s+قائم|مثلثاً?\s+قائماً?|قائماً?\s+في|فيثاغورس|sin\(|cos\(|tan\(/.test(statementAr)) {
-    const triM = /\b([A-Z]{3})\b(?=\s+(?:مثلث|قائماً?|حيث|فيه))|(?:مثلث[اً]?|المثلث)\s+([A-Z]{3})\b/.exec(statementAr);
+  if (/مثلث(?:اً|ا)?\s+قائم(?:اً|ا)?|قائم(?:اً|ا)?\s+في|فيثاغورس|sin\(|cos\(|tan\(/.test(statementAr)) {
+    const triM = /\b([A-Z]{3})\b(?=\s+(?:مثلث|قائم(?:اً|ا)?|حيث|فيه))|(?:مثلث(?:اً|ا)?|المثلث)\s+([A-Z]{3})\b/.exec(statementAr);
     const letters = (triM?.[1] || triM?.[2] || 'ABC').split('');
-    const rAtM = /قائماً?\s+في\s+([A-Z])/.exec(statementAr);
+    const rAtM = /قائم(?:اً|ا)?\s+في\s+([A-Z])/.exec(statementAr);
     const rightAt = rAtM && letters.includes(rAtM[1]) ? rAtM[1] : letters[0];
     const others = letters.filter((l) => l !== rightAt);
     // Position rightAt at bottom-left corner (v1), others[0] at top-left (v2), others[1] at bottom-right (v3)

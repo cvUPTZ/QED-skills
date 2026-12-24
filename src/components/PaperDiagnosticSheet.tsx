@@ -1,5 +1,19 @@
 import React, { useMemo, useRef, useState } from 'react';
-import { ArrowRight, Download, Loader2, Lock, Printer } from 'lucide-react';
+import {
+  ArrowRight,
+  CheckSquare,
+  ClipboardCheck,
+  Download,
+  FileText,
+  Grid3x3,
+  Layers,
+  Loader2,
+  Lock,
+  PanelRightClose,
+  PanelRightOpen,
+  Printer,
+  RefreshCw,
+} from 'lucide-react';
 import '../styles/paperDiagnostic.css';
 import { MathExpr, MathText, SolutionStepLines } from './MathText';
 import { detectGeoContext, GeoGraphFigure, hasRenderableGeoVisual } from './GeoGraphFigure';
@@ -750,6 +764,7 @@ const PrintableAnswerZone: React.FC<{
         <div className="qp-ruled-area">
           <div className="qp-rule-line" />
           <div className="qp-rule-line" />
+          <div className="qp-rule-line" />
           {!compactMode && <div className="qp-rule-line" />}
         </div>
         {unitLabel && (
@@ -768,6 +783,7 @@ const PrintableAnswerZone: React.FC<{
   return (
     <div className="qp-ans-zone">
       <div className="qp-ruled-area">
+        <div className="qp-rule-line" />
         <div className="qp-rule-line" />
         {!compactMode && <div className="qp-rule-line" />}
       </div>
@@ -798,6 +814,7 @@ export const PaperDiagnosticSheet: React.FC<PaperDiagnosticSheetProps> = ({
   onBack,
 }) => {
   const [activeTab, setActiveTab] = useState<PaperDocTab>('student');
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [printAllDocs, setPrintAllDocs] = useState<boolean>(false);
   const [exportingPdf, setExportingPdf] = useState<boolean>(false);
   const [exportError, setExportError] = useState<string | null>(null);
@@ -1142,155 +1159,236 @@ export const PaperDiagnosticSheet: React.FC<PaperDiagnosticSheetProps> = ({
 
   return (
     <div className="qp-studio">
-      {/* ==================== SCREEN-ONLY UTILITY BAR ==================== */}
-      <header className="qp-bar no-print">
-        <div className="qp-bar-inner">
-          <div className="qp-bar-group">
-            <button type="button" className="qp-back-link" onClick={onBack}>
-              <ArrowRight size={14} />
-              <span>العودة</span>
+      {/* ==================== SCREEN-ONLY COLLAPSIBLE ARCHIVAL SIDEBAR ==================== */}
+      <aside
+        className={`qp-sidebar no-print ${sidebarCollapsed ? 'collapsed' : ''}`}
+        aria-label="أدوات النسخة الورقية"
+      >
+        <div className="qp-side-top">
+          {/* Top Rail Header: Brand + Collapse Toggle (matches #studio AppSidebar) */}
+          <div className="qp-side-head">
+            {!sidebarCollapsed && (
+              <div className="qp-side-brand-wrap">
+                <span dir="ltr" className="qp-side-brand" aria-hidden="true">
+                  <span>QED</span>
+                  <span className="qp-side-stamp" />
+                </span>
+                <span className="qp-side-brand-sub">{packet.track}</span>
+              </div>
+            )}
+            <button
+              type="button"
+              className="qp-side-collapse-btn"
+              onClick={() => setSidebarCollapsed((c) => !c)}
+              title={sidebarCollapsed ? 'توسيع الشريط الجانبي' : 'طيّ إلى شريط الأيقونات'}
+              aria-label={sidebarCollapsed ? 'توسيع الشريط الجانبي' : 'طيّ إلى شريط الأيقونات'}
+            >
+              {sidebarCollapsed ? <PanelRightOpen size={16} /> : <PanelRightClose size={16} />}
             </button>
-            <span className="qp-bar-sep" aria-hidden="true">|</span>
-            <nav className="qp-doc-nav" role="tablist">
+          </div>
+
+          {!sidebarCollapsed && (
+            <div className="qp-side-meta">
+              <div className="qp-side-track">{packet.trackLabelAr}</div>
+              <div className="qp-side-sub">
+                <span>{packet.termLabelAr}</span>
+                <span aria-hidden="true">·</span>
+                <span dir="ltr">{packet.variantCode}</span>
+              </div>
+            </div>
+          )}
+
+          {/* Section 1: Documents */}
+          <div className="qp-side-section">
+            {!sidebarCollapsed && <div className="qp-side-label">المستندات</div>}
+            <nav className="qp-side-nav" role="tablist" aria-orientation="vertical">
               <button
                 type="button"
                 role="tab"
                 aria-selected={activeTab === 'student'}
-                className={`qp-doc-link ${activeTab === 'student' ? 'active' : ''}`}
+                className={`qp-side-item ${activeTab === 'student' ? 'active' : ''}`}
                 onClick={() => setActiveTab('student')}
+                title="ورقة التلميذ (A4)"
               >
-                ورقة التلميذ
+                <span className="qp-side-item-main">
+                  <FileText size={15} className="qp-side-ico" />
+                  {!sidebarCollapsed && <span>ورقة التلميذ</span>}
+                </span>
+                {!sidebarCollapsed && <span className="qp-side-tag">A4</span>}
               </button>
-              <span className="qp-bar-sep" aria-hidden="true">/</span>
               <button
                 type="button"
                 role="tab"
                 aria-selected={activeTab === 'summary'}
-                className={`qp-doc-link ${activeTab === 'summary' ? 'active' : ''}`}
+                className={`qp-side-item ${activeTab === 'summary' ? 'active' : ''}`}
                 onClick={() => setActiveTab('summary')}
+                title="خلاصة التقييم"
               >
-                خلاصة التقييم
+                <span className="qp-side-item-main">
+                  <ClipboardCheck size={15} className="qp-side-ico" />
+                  {!sidebarCollapsed && <span>خلاصة التقييم</span>}
+                </span>
               </button>
-              <span className="qp-bar-sep" aria-hidden="true">/</span>
               <button
                 type="button"
                 role="tab"
                 aria-selected={activeTab === 'blueprint'}
-                className={`qp-doc-link ${activeTab === 'blueprint' ? 'active' : ''}`}
+                className={`qp-side-item ${activeTab === 'blueprint' ? 'active' : ''}`}
                 onClick={() => setActiveTab('blueprint')}
+                title="خريطة المهارات"
               >
-                {!hasEducatorPack && <Lock size={12} />}
-                خريطة المهارات
+                <span className="qp-side-item-main">
+                  <Grid3x3 size={15} className="qp-side-ico" />
+                  {!sidebarCollapsed && <span>خريطة المهارات</span>}
+                </span>
+                {!sidebarCollapsed && !hasEducatorPack && <Lock size={12} className="qp-side-lock" />}
               </button>
-              <span className="qp-bar-sep" aria-hidden="true">/</span>
               <button
                 type="button"
                 role="tab"
                 aria-selected={activeTab === 'educator'}
-                className={`qp-doc-link ${activeTab === 'educator' ? 'active' : ''}`}
+                className={`qp-side-item ${activeTab === 'educator' ? 'active' : ''}`}
                 onClick={() => setActiveTab('educator')}
+                title="التصحيح النموذجي"
               >
-                {!hasEducatorPack && <Lock size={12} />}
-                التصحيح
+                <span className="qp-side-item-main">
+                  <CheckSquare size={15} className="qp-side-ico" />
+                  {!sidebarCollapsed && <span>التصحيح النموذجي</span>}
+                </span>
+                {!sidebarCollapsed && !hasEducatorPack && <Lock size={12} className="qp-side-lock" />}
               </button>
-              <span className="qp-bar-sep" aria-hidden="true">/</span>
               <button
                 type="button"
                 role="tab"
                 aria-selected={activeTab === 'cards'}
-                className={`qp-doc-link ${activeTab === 'cards' ? 'active' : ''}`}
+                className={`qp-side-item ${activeTab === 'cards' ? 'active' : ''}`}
                 onClick={() => setActiveTab('cards')}
+                title="بطاقات المعالجة (A6)"
               >
-                {!hasEducatorPack && <Lock size={12} />}
-                بطاقات A6
+                <span className="qp-side-item-main">
+                  <Layers size={15} className="qp-side-ico" />
+                  {!sidebarCollapsed && <span>بطاقات المعالجة</span>}
+                </span>
+                {!sidebarCollapsed && (
+                  <span className="qp-side-tag">
+                    {!hasEducatorPack ? <Lock size={12} className="qp-side-lock" /> : 'A6'}
+                  </span>
+                )}
               </button>
             </nav>
           </div>
 
-          <div className="qp-bar-group">
-            {packet.track === '4AM' && onSwitchPacketMode && (
-              <>
+          {/* Section 2: Packet Mode (4AM) + Regenerate */}
+          <div className="qp-side-section">
+            {!sidebarCollapsed && <div className="qp-side-label">النموذج</div>}
+            {!sidebarCollapsed && packet.track === '4AM' && onSwitchPacketMode && (
+              <div className="qp-side-mode-list">
                 <button
                   type="button"
-                  className={`qp-doc-link ${packet.packetMode !== 'bem_20' ? 'active' : ''}`}
+                  className={`qp-side-item ${packet.packetMode !== 'bem_20' ? 'active' : ''}`}
                   disabled={regenerating}
                   onClick={() => onSwitchPacketMode('diagnostic')}
                 >
-                  بطاقة تشخيصية
+                  <span>بطاقة تشخيصية</span>
                 </button>
-                <span className="qp-bar-sep" aria-hidden="true">/</span>
                 <button
                   type="button"
-                  className={`qp-doc-link ${packet.packetMode === 'bem_20' ? 'active' : ''}`}
+                  className={`qp-side-item ${packet.packetMode === 'bem_20' ? 'active' : ''}`}
                   disabled={regenerating}
                   onClick={() => onSwitchPacketMode('bem_20')}
                 >
-                  موضوع BEM (20 ن)
+                  <span>موضوع BEM</span>
+                  <span className="qp-side-tag">20 ن</span>
                 </button>
-                <span className="qp-bar-sep" aria-hidden="true">·</span>
-              </>
+              </div>
             )}
-            {!hasEducatorAuth && (
-              <button type="button" className="qp-util-link" onClick={onOpenEducatorUnlock}>
-                دخول الأستاذ
-              </button>
-            )}
+
             <button
               type="button"
-              className="qp-util-link"
+              className="qp-side-ghost"
               disabled={regenerating}
               onClick={onRegenerate}
+              title="توليد نموذج آخر"
             >
-              {regenerating ? 'جاري التجهيز…' : 'نموذج آخر'}
+              <RefreshCw size={14} className={regenerating ? 'animate-spin' : ''} />
+              {!sidebarCollapsed && <span>{regenerating ? 'جاري التجهيز…' : 'توليد نموذج آخر'}</span>}
             </button>
+
+            {!hasEducatorAuth && (
+              <button
+                type="button"
+                className="qp-side-ghost"
+                onClick={onOpenEducatorUnlock}
+                title="دخول الأستاذ"
+              >
+                <Lock size={14} />
+                {!sidebarCollapsed && <span>دخول الأستاذ</span>}
+              </button>
+            )}
+          </div>
+        </div>
+
+        {/* Bottom: Export, Print & Back */}
+        <div className="qp-side-footer">
+          {exportError && !sidebarCollapsed && (
+            <div className="qp-side-error" role="alert">
+              {exportError}
+            </div>
+          )}
+
+          {!sidebarCollapsed && (
             <label className="qp-util-check">
               <input
                 type="checkbox"
                 checked={printAllDocs}
                 onChange={(e) => setPrintAllDocs(e.target.checked)}
-                style={{ accentColor: '#0A0E1A' }}
+                style={{ accentColor: '#25788C' }}
               />
-              <span>الكل</span>
+              <span>طباعة وتصدير كل المستندات</span>
             </label>
-            <button
-              type="button"
-              className="qp-util-link"
-              disabled={exportingPdf}
-              onClick={handleVectorPrint}
-              title="طباعة متّجهة عالية الدقة (PDF أصلي بنص عربي قابل للتحديد)"
-            >
-              <Printer size={13} />
-              <span>طباعة / PDF متّجه</span>
-            </button>
-            <button
-              type="button"
-              className="qp-print-btn"
-              disabled={exportingPdf}
-              onClick={() => void handleDownloadPdf()}
-            >
-              {exportingPdf ? (
-                <Loader2 size={14} className="animate-spin" />
-              ) : (
-                <Download size={14} />
-              )}
-              <span>{exportingPdf ? 'جاري إنشاء PDF…' : 'تحميل PDF'}</span>
-            </button>
-          </div>
+          )}
+
+          <button
+            type="button"
+            className="qp-side-print-outline"
+            disabled={exportingPdf}
+            onClick={handleVectorPrint}
+            title="طباعة / PDF متّجه"
+          >
+            <Printer size={15} />
+            {!sidebarCollapsed && <span>طباعة / PDF متّجه</span>}
+          </button>
+
+          <button
+            type="button"
+            className="qp-print-btn qp-side-btn-full"
+            disabled={exportingPdf}
+            onClick={() => void handleDownloadPdf()}
+            title="تحميل PDF"
+          >
+            {exportingPdf ? (
+              <Loader2 size={15} className="animate-spin" />
+            ) : (
+              <Download size={15} />
+            )}
+            {!sidebarCollapsed && <span>{exportingPdf ? 'جاري إنشاء PDF…' : 'تحميل PDF'}</span>}
+          </button>
+
+          <button
+            type="button"
+            className="qp-side-ghost qp-side-back-foot"
+            onClick={onBack}
+            title="العودة"
+          >
+            <ArrowRight size={14} />
+            {!sidebarCollapsed && <span>العودة إلى الإعداد</span>}
+          </button>
         </div>
-        {exportError && (
-          <div className="qp-bar-error" role="alert">
-            {exportError}
-          </div>
-        )}
-        {packet.publicationGate && packet.publicationGate.blockedCount > 0 && (
-          <div className="qp-bar-gate-note no-print">
-            {packet.publicationGate.noticeAr}
-          </div>
-        )}
-      </header>
+      </aside>
 
       {/* ==================== A4 PAPER STAGE ==================== */}
-      <main ref={stageRef} className="qp-stage">
+      <div className="qp-stage-wrap">
+        <main ref={stageRef} className="qp-stage">
         {/* ---------------- DOCUMENT 1: STUDENT PAPER (A4) ---------------- */}
         {showStudentDoc && (
           <article
@@ -1473,45 +1571,75 @@ export const PaperDiagnosticSheet: React.FC<PaperDiagnosticSheetProps> = ({
             <table className="qp-summary-table">
               <thead>
                 <tr>
-                  <th style={{ width: '32%' }}>إتقان مقدّر (أداء مستقل)</th>
-                  <th style={{ width: '32%' }}>أداء بمساعدة / دليل غير كافٍ</th>
-                  <th style={{ width: '36%' }}>فرضية تصوّر خاطئ / فجوة قبلية</th>
+                  <th style={{ width: '24%' }}>التمرين / الموضوع</th>
+                  {packet.packetMode === 'bem_20' ? (
+                    <>
+                      <th style={{ width: '16%' }}>التنقيط</th>
+                      <th style={{ width: '20%' }}>العلامة المحصّلة</th>
+                      <th style={{ width: '40%' }}>ملاحظات التصحيح والتوجيه</th>
+                    </>
+                  ) : (
+                    <>
+                      <th style={{ width: '18%' }}>متقن بمفرده</th>
+                      <th style={{ width: '18%' }}>بمساعدة</th>
+                      <th style={{ width: '18%' }}>للمراجعة</th>
+                      <th style={{ width: '22%' }}>ملاحظات الأستاذ</th>
+                    </>
+                  )}
                 </tr>
               </thead>
               <tbody>
-                <tr>
-                  <td>
-                    <div className="qp-summary-lines">
-                      {Array.from({ length: 10 }).map((_, i) => (
-                        <div key={i} />
-                      ))}
-                    </div>
-                  </td>
-                  <td>
-                    <div className="qp-summary-lines">
-                      {Array.from({ length: 10 }).map((_, i) => (
-                        <div key={i} />
-                      ))}
-                    </div>
-                  </td>
-                  <td>
-                    <div className="qp-summary-lines">
-                      {Array.from({ length: 10 }).map((_, i) => (
-                        <div key={i} />
-                      ))}
-                    </div>
-                  </td>
-                </tr>
+                {packet.studentItems.map((it, idx) => {
+                  const isSituation = packet.packetMode === 'bem_20' && it.points === 8;
+                  const exLabel = isSituation
+                    ? 'الوضعية الإدماجية'
+                    : `التمرين ${idx + 1}`;
+                  return (
+                    <tr key={it.questionNumber}>
+                      <td style={{ textAlign: 'right', padding: '8px 10px', fontWeight: 700 }}>
+                        {exLabel}
+                      </td>
+                      {packet.packetMode === 'bem_20' ? (
+                        <>
+                          <td style={{ textAlign: 'center', padding: '8px' }}>
+                            {it.points ?? '—'} ن
+                          </td>
+                          <td style={{ textAlign: 'center', padding: '8px', color: '#78716C' }}>
+                            ...... / {it.points ?? '—'}
+                          </td>
+                          <td style={{ padding: '8px 10px' }} />
+                        </>
+                      ) : (
+                        <>
+                          <td style={{ textAlign: 'center', padding: '8px' }}>☐</td>
+                          <td style={{ textAlign: 'center', padding: '8px' }}>☐</td>
+                          <td style={{ textAlign: 'center', padding: '8px' }}>☐</td>
+                          <td style={{ padding: '8px 10px' }} />
+                        </>
+                      )}
+                    </tr>
+                  );
+                })}
+                {packet.packetMode === 'bem_20' && (
+                  <tr>
+                    <td style={{ textAlign: 'right', padding: '9px 10px', fontWeight: 800 }}>
+                      المجموع العام
+                    </td>
+                    <td style={{ textAlign: 'center', padding: '9px', fontWeight: 800 }}>
+                      {packet.totalPoints ?? 20} ن
+                    </td>
+                    <td style={{ textAlign: 'center', padding: '9px', fontWeight: 800 }}>
+                      ...... / {packet.totalPoints ?? 20}
+                    </td>
+                    <td style={{ padding: '9px 10px' }} />
+                  </tr>
+                )}
               </tbody>
             </table>
 
             <div className="qp-footnote">
-              <strong>حلقة المعالجة المغلقة للفجوات المؤكّدة (رمز النموذج {packet.variantCode}): </strong>
-              مثال محلول ← تدريب موجّه بتلميحات متدرّجة ← مهمة انتقال مستقلة (0 تلميحات) ← فحص احتفاظ مؤجّل (5–7 أيام).
-              <div style={{ marginTop: 4 }}>
-                {packet.scientificNeutralityAr ||
-                  'ملاحظة علمية: التحقق الرمزي ومراجعة المحتوى يضمنان السلامة الرياضية والبيداغوجية للمنهاج، ولا يُعدّان بديلاً عن التحقق السيكومتري الميداني.'}
-              </div>
+              <strong>توجيهات المتابعة ({packet.variantCode}): </strong>
+              في حال تعثّر التلميذ في أحد التمارين، يُنصح بمراجعة درس المحور الموافق في الكتاب المدرسي ثم إعادة حلّ تمرين مشابه بمفرده.
             </div>
           </article>
         )}
@@ -1924,6 +2052,7 @@ export const PaperDiagnosticSheet: React.FC<PaperDiagnosticSheetProps> = ({
           </article>
         )}
       </main>
+      </div>
     </div>
   );
 };

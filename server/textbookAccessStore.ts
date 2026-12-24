@@ -1,0 +1,534 @@
+import crypto from 'node:crypto';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+export interface TextbookAccessGrant {
+  id: string;
+  code: string;
+  teacherName: string;
+  note: string;
+  active: boolean;
+  expiresAt: string | null;
+  /** null = all chapters (0..14); otherwise explicit allowed chapter numbers */
+  allowedChapters: number[] | null;
+  createdAt: string;
+  lastAccessAt: string | null;
+  lastChapter: number | null;
+  accessCount: number;
+}
+
+export type AccessStorageMode = 'firestore' | 'local_file' | 'memory';
+
+export interface VerifiedTextbookAccess {
+  authorized: boolean;
+  role: 'admin' | 'teacher' | 'none';
+  grantId?: string;
+  teacherName?: string;
+  allowedChapters: number[] | null;
+  expiresAt?: string | null;
+  reason?: 'missing' | 'invalid' | 'revoked' | 'expired' | 'chapter_locked';
+}
+
+interface SignedTeacherSessionPayload {
+  gid: string;
+  code: string;
+  name: string;
+  ch: number[] | null;
+  exp: number | null;
+  iat: number;
+}
+
+const FIRESTORE_COLLECTION = 'qed_textbook_4am_grants';
+const LOCAL_STORE_PATH = path.resolve(__dirname, './data/textbook_access_grants.json');
+const EPHEMERAL_FALLBACK_KEY = crypto.randomBytes(32);
+
+let memoryGrants = new Map<string, TextbookAccessGrant>();
+let detectedMode: AccessStorageMode | null = null;
+let firestoreAvailable: boolean | null = null;
+let localLoaded = false;
+
+function getFirebaseProjectId(): string | null {
+  const envId = process.env.FIREBASE_PROJECT_ID?.trim();
+  if (envId) return envId;
+  const candidates = [
+    path.resolve(__dirname, '../firebase-applet-config.json'),
+    path.resolve(process.cwd(), 'firebase-applet-config.json'),
+  ];
+  for (const p of candidates) {
+    try {
+      if (fs.existsSync(p)) {
+        const cfg = JSON.parse(fs.readFileSync(p, 'utf8')) as { projectId?: string };
+        if (cfg.projectId) return cfg.projectId;
+      }
+    } catch {
+      // ignore
+    }
+  }
+  return null;
+}
+
+function getSigningKey(): Buffer {
+  const material =
+    process.env.SESSION_SECRET?.trim() ||
+    process.env.EDUCATOR_PASSCODE?.trim() ||
+    process.env.GEMINI_API_KEY?.trim() ||
+    process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim() ||
+    process.env.VERCEL_URL?.trim() ||
+    '';
+  if (!material) return EPHEMERAL_FALLBACK_KEY;
+  return crypto.createHash('sha256').update(`qed-tb4-access-v1::${material}`).digest();
+}
+
+export function normalizeAccessCode(raw: string): string {
+  return raw.trim().toUpperCase().replace(/\s+/g, '');
+}
+
+function generateAccessCode(): string {
+  const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  const bytes = crypto.randomBytes(6);
+  let suffix = '';
+  for (let i = 0; i < 6; i++) {
+    suffix += alphabet[bytes[i] % alphabet.length];
+  }
+  return `QED-4AM-${suffix}`;
+}
+
+export function signTeacherAccessToken(grant: TextbookAccessGrant): string {
+  const expMs = grant.expiresAt ? Date.parse(grant.expiresAt) : null;
+  const payload: SignedTeacherSessionPayload = {
+    gid: grant.id,
+    code: grant.code,
+    name: grant.teacherName,
+    ch: grant.allowedChapters,
+    exp: expMs && Number.isFinite(expMs) ? expMs : null,
+    iat: Date.now(),
+  };
+  const payloadB64 = Buffer.from(JSON.stringify(payload), 'utf8').toString('base64url');
+  const sig = crypto.createHmac('sha256', getSigningKey()).update(payloadB64).digest('base64url');
+  return `tb4.${payloadB64}.${sig}`;
+}
+
+export function parseSignedTeacherAccessToken(token: string): SignedTeacherSessionPayload | null {
+  if (!token || !token.startsWith('tb4.') || token.length > 1024) return null;
+  const parts = token.split('.');
+  if (parts.length !== 3) return null;
+  const [, payloadB64, sigB64] = parts;
+  const expected = crypto.createHmac('sha256', getSigningKey()).update(payloadB64).digest();
+  let provided: Buffer;
+  try {
+    provided = Buffer.from(sigB64, 'base64url');
+  } catch {
+    return null;
+  }
+  if (provided.length !== expected.length || !crypto.timingSafeEqual(provided, expected)) {
+    return null;
+  }
+  try {
+    const parsed = JSON.parse(
+      Buffer.from(payloadB64, 'base64url').toString('utf8')
+    ) as SignedTeacherSessionPayload;
+    if (!parsed || typeof parsed.gid !== 'string' || typeof parsed.code !== 'string') return null;
+    return parsed;
+  } catch {
+    return null;
+  }
+}
+
+// ---------------- Firestore REST Helpers ----------------
+function toFirestoreDoc(grant: TextbookAccessGrant) {
+  const fields: Record<string, unknown> = {
+    id: { stringValue: grant.id },
+    code: { stringValue: grant.code },
+    teacherName: { stringValue: grant.teacherName },
+    note: { stringValue: grant.note },
+    active: { booleanValue: grant.active },
+    createdAt: { stringValue: grant.createdAt },
+    accessCount: { integerValue: String(grant.accessCount) },
+    expiresAt: grant.expiresAt ? { stringValue: grant.expiresAt } : { nullValue: null },
+    lastAccessAt: grant.lastAccessAt ? { stringValue: grant.lastAccessAt } : { nullValue: null },
+    lastChapter:
+      typeof grant.lastChapter === 'number'
+        ? { integerValue: String(grant.lastChapter) }
+        : { nullValue: null },
+    allowedChapters:
+      Array.isArray(grant.allowedChapters)
+        ? {
+            arrayValue: {
+              values: grant.allowedChapters.map((n) => ({ integerValue: String(n) })),
+            },
+          }
+        : { nullValue: null },
+  };
+  return { fields };
+}
+
+function fromFirestoreDoc(doc: { fields?: Record<string, Record<string, unknown>> }): TextbookAccessGrant | null {
+  const f = doc.fields;
+  if (!f || typeof f.id?.stringValue !== 'string' || typeof f.code?.stringValue !== 'string') {
+    return null;
+  }
+  const chValues = (f.allowedChapters?.arrayValue as { values?: Array<{ integerValue?: string }> } | undefined)
+    ?.values;
+  const allowedChapters = Array.isArray(chValues)
+    ? chValues
+        .map((v) => Number(v.integerValue))
+        .filter((n) => Number.isInteger(n) && n >= 0 && n <= 14)
+    : null;
+  return {
+    id: String(f.id.stringValue),
+    code: String(f.code.stringValue),
+    teacherName: String(f.teacherName?.stringValue ?? ''),
+    note: String(f.note?.stringValue ?? ''),
+    active: Boolean(f.active?.booleanValue),
+    expiresAt: typeof f.expiresAt?.stringValue === 'string' ? f.expiresAt.stringValue : null,
+    allowedChapters,
+    createdAt: String(f.createdAt?.stringValue ?? new Date().toISOString()),
+    lastAccessAt: typeof f.lastAccessAt?.stringValue === 'string' ? f.lastAccessAt.stringValue : null,
+    lastChapter:
+      typeof f.lastChapter?.integerValue === 'string' ? Number(f.lastChapter.integerValue) : null,
+    accessCount: Number(f.accessCount?.integerValue ?? 0) || 0,
+  };
+}
+
+function getFirestoreBaseUrl(): string | null {
+  const projectId = getFirebaseProjectId();
+  if (!projectId) return null;
+  return `https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents/${FIRESTORE_COLLECTION}`;
+}
+
+async function probeFirestore(): Promise<boolean> {
+  if (firestoreAvailable !== null) return firestoreAvailable;
+  const base = getFirestoreBaseUrl();
+  if (!base) {
+    firestoreAvailable = false;
+    return false;
+  }
+  try {
+    const res = await fetch(`${base}?pageSize=1`, { signal: AbortSignal.timeout(3000) });
+    if (res.ok) {
+      firestoreAvailable = true;
+      detectedMode = 'firestore';
+      return true;
+    }
+    firestoreAvailable = false;
+    return false;
+  } catch {
+    firestoreAvailable = false;
+    return false;
+  }
+}
+
+function ensureLocalLoaded(): void {
+  if (localLoaded) return;
+  localLoaded = true;
+  try {
+    if (fs.existsSync(LOCAL_STORE_PATH)) {
+      const raw = JSON.parse(fs.readFileSync(LOCAL_STORE_PATH, 'utf8')) as TextbookAccessGrant[];
+      if (Array.isArray(raw)) {
+        for (const g of raw) {
+          if (g?.id && g?.code) memoryGrants.set(g.id, g);
+        }
+      }
+      detectedMode = 'local_file';
+    }
+  } catch {
+    // non-fatal
+  }
+}
+
+function persistLocalBestEffort(): void {
+  try {
+    const dir = path.dirname(LOCAL_STORE_PATH);
+    if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(
+      LOCAL_STORE_PATH,
+      JSON.stringify(Array.from(memoryGrants.values()), null, 2) + '\n',
+      'utf8'
+    );
+    detectedMode = 'local_file';
+  } catch {
+    if (!detectedMode) detectedMode = 'memory';
+  }
+}
+
+export async function getAccessStorageMode(): Promise<AccessStorageMode> {
+  if (await probeFirestore()) return 'firestore';
+  ensureLocalLoaded();
+  return detectedMode || 'local_file';
+}
+
+export async function listTextbookGrants(): Promise<TextbookAccessGrant[]> {
+  if (await probeFirestore()) {
+    const base = getFirestoreBaseUrl()!;
+    try {
+      const res = await fetch(`${base}?pageSize=200`, { signal: AbortSignal.timeout(5000) });
+      if (res.ok) {
+        const json = (await res.json()) as {
+          documents?: Array<{ fields?: Record<string, Record<string, unknown>> }>;
+        };
+        const list = (json.documents ?? [])
+          .map(fromFirestoreDoc)
+          .filter((g): g is TextbookAccessGrant => Boolean(g));
+        memoryGrants = new Map(list.map((g) => [g.id, g]));
+        return list.sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+      }
+    } catch {
+      // fall back to cache
+    }
+  }
+  ensureLocalLoaded();
+  return Array.from(memoryGrants.values()).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+}
+
+export async function findGrantByCode(rawCode: string): Promise<TextbookAccessGrant | null> {
+  const norm = normalizeAccessCode(rawCode);
+  if (!norm) return null;
+  const all = await listTextbookGrants();
+  return all.find((g) => normalizeAccessCode(g.code) === norm) ?? null;
+}
+
+export async function findGrantById(id: string): Promise<TextbookAccessGrant | null> {
+  if (!id) return null;
+  const all = await listTextbookGrants();
+  return all.find((g) => g.id === id) ?? null;
+}
+
+async function saveGrant(grant: TextbookAccessGrant): Promise<TextbookAccessGrant> {
+  memoryGrants.set(grant.id, grant);
+  if (await probeFirestore()) {
+    const base = getFirestoreBaseUrl()!;
+    try {
+      const res = await fetch(`${base}/${encodeURIComponent(grant.id)}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(toFirestoreDoc(grant)),
+        signal: AbortSignal.timeout(5000),
+      });
+      if (res.ok) return grant;
+    } catch {
+      // fall through
+    }
+  }
+  ensureLocalLoaded();
+  memoryGrants.set(grant.id, grant);
+  persistLocalBestEffort();
+  return grant;
+}
+
+export async function createTextbookGrant(params: {
+  teacherName: string;
+  note?: string;
+  expiresAt?: string | null;
+  allowedChapters?: number[] | null;
+}): Promise<TextbookAccessGrant> {
+  const cleanName = params.teacherName.trim().slice(0, 100);
+  if (!cleanName) {
+    throw new Error('يُرجى إدخال اسم الأستاذ.');
+  }
+  const cleanChapters =
+    Array.isArray(params.allowedChapters) && params.allowedChapters.length > 0
+      ? Array.from(
+          new Set(
+            params.allowedChapters
+              .map((n) => Number(n))
+              .filter((n) => Number.isInteger(n) && n >= 0 && n <= 14)
+          )
+        ).sort((a, b) => a - b)
+      : null;
+
+  const grant: TextbookAccessGrant = {
+    id: `TBG-${crypto.randomBytes(4).toString('hex').toUpperCase()}`,
+    code: generateAccessCode(),
+    teacherName: cleanName,
+    note: (params.note || '').trim().slice(0, 160),
+    active: true,
+    expiresAt: params.expiresAt && Number.isFinite(Date.parse(params.expiresAt)) ? params.expiresAt : null,
+    allowedChapters: cleanChapters,
+    createdAt: new Date().toISOString(),
+    lastAccessAt: null,
+    lastChapter: null,
+    accessCount: 0,
+  };
+  return saveGrant(grant);
+}
+
+export async function updateTextbookGrant(
+  id: string,
+  patch: {
+    active?: boolean;
+    expiresAt?: string | null;
+    allowedChapters?: number[] | null;
+    note?: string;
+  }
+): Promise<TextbookAccessGrant | null> {
+  const existing = await findGrantById(id);
+  if (!existing) return null;
+
+  const updated: TextbookAccessGrant = {
+    ...existing,
+    active: typeof patch.active === 'boolean' ? patch.active : existing.active,
+    expiresAt:
+      patch.expiresAt !== undefined
+        ? patch.expiresAt && Number.isFinite(Date.parse(patch.expiresAt))
+          ? patch.expiresAt
+          : null
+        : existing.expiresAt,
+    allowedChapters:
+      patch.allowedChapters !== undefined
+        ? Array.isArray(patch.allowedChapters) && patch.allowedChapters.length > 0
+          ? Array.from(
+              new Set(
+                patch.allowedChapters
+                  .map((n) => Number(n))
+                  .filter((n) => Number.isInteger(n) && n >= 0 && n <= 14)
+              )
+            ).sort((a, b) => a - b)
+          : null
+        : existing.allowedChapters,
+    note: typeof patch.note === 'string' ? patch.note.trim().slice(0, 160) : existing.note,
+  };
+  return saveGrant(updated);
+}
+
+export async function deleteTextbookGrant(id: string): Promise<boolean> {
+  const existing = await findGrantById(id);
+  if (!existing) return false;
+  memoryGrants.delete(id);
+  if (await probeFirestore()) {
+    const base = getFirestoreBaseUrl()!;
+    try {
+      await fetch(`${base}/${encodeURIComponent(id)}`, {
+        method: 'DELETE',
+        signal: AbortSignal.timeout(5000),
+      });
+    } catch {
+      // ignore
+    }
+  }
+  ensureLocalLoaded();
+  memoryGrants.delete(id);
+  persistLocalBestEffort();
+  return true;
+}
+
+export async function recordTextbookAccessHit(
+  grantId: string,
+  chapterNum?: number
+): Promise<void> {
+  const existing = await findGrantById(grantId);
+  if (!existing) return;
+  const updated: TextbookAccessGrant = {
+    ...existing,
+    lastAccessAt: new Date().toISOString(),
+    lastChapter: typeof chapterNum === 'number' ? chapterNum : existing.lastChapter,
+    accessCount: (existing.accessCount || 0) + 1,
+  };
+  await saveGrant(updated);
+}
+
+export function isGrantExpired(grant: { expiresAt: string | null }): boolean {
+  if (!grant.expiresAt) return false;
+  const t = Date.parse(grant.expiresAt);
+  return Number.isFinite(t) && Date.now() > t;
+}
+
+export async function evaluateTeacherToken(
+  token: string,
+  requestedChapter?: number
+): Promise<VerifiedTextbookAccess> {
+  const parsed = parseSignedTeacherAccessToken(token);
+  if (!parsed) {
+    return { authorized: false, role: 'none', allowedChapters: null, reason: 'invalid' };
+  }
+
+  // Check live store first so revocations & chapter edits take effect immediately
+  const liveGrant = await findGrantById(parsed.gid);
+  if (liveGrant) {
+    if (!liveGrant.active) {
+      return {
+        authorized: false,
+        role: 'none',
+        grantId: liveGrant.id,
+        teacherName: liveGrant.teacherName,
+        allowedChapters: null,
+        reason: 'revoked',
+      };
+    }
+    if (isGrantExpired(liveGrant)) {
+      return {
+        authorized: false,
+        role: 'none',
+        grantId: liveGrant.id,
+        teacherName: liveGrant.teacherName,
+        allowedChapters: null,
+        expiresAt: liveGrant.expiresAt,
+        reason: 'expired',
+      };
+    }
+    if (
+      typeof requestedChapter === 'number' &&
+      requestedChapter > 0 &&
+      Array.isArray(liveGrant.allowedChapters) &&
+      !liveGrant.allowedChapters.includes(requestedChapter)
+    ) {
+      return {
+        authorized: false,
+        role: 'teacher',
+        grantId: liveGrant.id,
+        teacherName: liveGrant.teacherName,
+        allowedChapters: liveGrant.allowedChapters,
+        expiresAt: liveGrant.expiresAt,
+        reason: 'chapter_locked',
+      };
+    }
+    return {
+      authorized: true,
+      role: 'teacher',
+      grantId: liveGrant.id,
+      teacherName: liveGrant.teacherName,
+      allowedChapters: liveGrant.allowedChapters,
+      expiresAt: liveGrant.expiresAt,
+    };
+  }
+
+  // Stateless cryptographic fallback if store is empty on a cold Vercel instance without Firestore
+  if (parsed.exp && Date.now() > parsed.exp) {
+    return {
+      authorized: false,
+      role: 'none',
+      grantId: parsed.gid,
+      teacherName: parsed.name,
+      allowedChapters: null,
+      expiresAt: new Date(parsed.exp).toISOString(),
+      reason: 'expired',
+    };
+  }
+  if (
+    typeof requestedChapter === 'number' &&
+    requestedChapter > 0 &&
+    Array.isArray(parsed.ch) &&
+    !parsed.ch.includes(requestedChapter)
+  ) {
+    return {
+      authorized: false,
+      role: 'teacher',
+      grantId: parsed.gid,
+      teacherName: parsed.name,
+      allowedChapters: parsed.ch,
+      expiresAt: parsed.exp ? new Date(parsed.exp).toISOString() : null,
+      reason: 'chapter_locked',
+    };
+  }
+  return {
+    authorized: true,
+    role: 'teacher',
+    grantId: parsed.gid,
+    teacherName: parsed.name,
+    allowedChapters: parsed.ch,
+    expiresAt: parsed.exp ? new Date(parsed.exp).toISOString() : null,
+  };
+}

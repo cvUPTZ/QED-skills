@@ -99,6 +99,7 @@ interface SessionCurrentItem {
   points: number | null;
   titleAr: string;
   statementAr: string;
+  figureStatementAr?: string;
   hasFigure: boolean;
   actionVerbAr: string;
   cascadeRisk: boolean;
@@ -1009,8 +1010,13 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
       <div className="qv2">
         {renderTopBar()}
         <main className="qv2-page-wrap">
-          <div className="qv2-sheet">
-            <h1 className="qv2-h1">لنبدأ الاختبار</h1>
+          <div className="qv2-sheet qv2-opener-sheet">
+            <div className="qv2-opener-header">
+              <div className="qv2-opener-num" aria-hidden="true" />
+              <div className="qv2-opener-title-bar">
+                <h1 className="qv2-opener-h1">لنبدأ الاختبار</h1>
+              </div>
+            </div>
 
             {errorMsg && (
               <div className="qv2-notice warn" style={{ marginTop: 14 }} role="alert">
@@ -1055,26 +1061,14 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
               </div>
             )}
 
-            <div className="qv2-sec" style={{ borderTop: 0, marginTop: 14, paddingTop: 4 }}>
+            <div className="qv2-sec" style={{ borderTop: 0, marginTop: 14, paddingTop: 0 }}>
               {!pickingTrack ? (
-                <div
-                  style={{
-                    display: 'flex',
-                    flexWrap: 'wrap',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    gap: 10,
-                    padding: '12px 16px',
-                    borderRadius: 3,
-                    border: '1px solid var(--border)',
-                    background: 'var(--band)',
-                  }}
-                >
+                <div className="qv2-opener-year-box">
                   <div>
                     <span className="qv2-mini-label" style={{ display: 'block' }}>
                       سنتك الدراسية
                     </span>
-                    <strong style={{ fontFamily: "'Alexandria', sans-serif", fontSize: 16.5 }}>
+                    <strong style={{ fontFamily: 'var(--font-ar)', fontSize: 16.5 }}>
                       {activeTrackTitle}
                     </strong>
                   </div>
@@ -1153,7 +1147,7 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
               </div>
             </div>
 
-            <div className="qv2-sec">
+            <div className="qv2-opener-challenge-box">
               <h2 className="qv2-h2">ماذا تريد أن تراجع؟</h2>
               <div className="qv2-scopes">
                 <button
@@ -1252,16 +1246,7 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
               )}
             </div>
 
-            <div
-              className="qv2-sec"
-              style={{
-                display: 'flex',
-                flexWrap: 'wrap',
-                alignItems: 'center',
-                justifyContent: 'flex-end',
-                gap: 10,
-              }}
-            >
+            <div className="qv2-opener-actions">
               <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 10 }}>
                 <button
                   type="button"
@@ -1331,46 +1316,41 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
             <div className="qv2-kpi-grid">
               <div className="qv2-kpi">
                 <div className="v qv2-c-brand">{rep.summary.demonstrated}</div>
-                <div className="l">إتقان مقدّر (أداء مستقل)</div>
+                <div className="l">دروس متقنة بمفردك</div>
               </div>
               <div className="qv2-kpi">
                 <div className="v qv2-c-amber">{rep.summary.assisted}</div>
-                <div className="l">أداء مرصود بمساعدة (≠ إتقان)</div>
+                <div className="l">أُنجزت بمساعدة</div>
               </div>
               <div className="qv2-kpi">
                 <div className="v qv2-c-red">
                   {needsWorkCount + (rep.summary.insufficientEvidence ?? 0)}
                 </div>
-                <div className="l">فجوات مشتبه بها / مسبار مطلوب</div>
+                <div className="l">دروس تحتاج مراجعة</div>
               </div>
             </div>
 
-            {rep.epistemicLegendAr && (
+            {localEducatorToken && rep.epistemicLegendAr && (
               <div
                 className="qv2-notice info"
                 style={{ marginTop: 12, fontSize: 12.5, lineHeight: 1.7 }}
               >
                 <div style={{ fontWeight: 700, marginBottom: 4 }}>
-                  التمييز المنهجي في قراءة التقرير:
+                  التمييز المنهجي في قراءة التقرير (وضع الأستاذ):
                 </div>
                 <div>• {rep.epistemicLegendAr.observedPerformance}</div>
                 <div>• {rep.epistemicLegendAr.estimatedMastery}</div>
                 <div>• {rep.epistemicLegendAr.suspectedGap}</div>
                 <div>• {rep.epistemicLegendAr.misconceptionHypothesis}</div>
                 <div>• {rep.epistemicLegendAr.insufficientEvidence}</div>
-                <div style={{ marginTop: 6, paddingTop: 6, borderTop: '1px dashed var(--border)', opacity: 0.9 }}>
-                  {rep.scientificNeutralityAr ||
-                    'ملاحظة علمية: التحقق الرمزي ومراجعة المحتوى يضمنان السلامة الرياضية والبيداغوجية للمنهاج، ولا يُعدّان بديلاً عن التحقق السيكومتري الميداني.'}
-                </div>
               </div>
             )}
 
             <div className="qv2-sec">
-              <h2 className="qv2-h2">حلقة المعالجة المغلقة — ماذا تراجع أولاً؟</h2>
+              <h2 className="qv2-h2">خطة المراجعة — ماذا تراجع أولاً؟</h2>
               {rep.remediationPlan.length === 0 ? (
                 <div className="qv2-notice good">
-                  أحسنت! أجبت عن كل الدروس بشكل مستقل (0 تلميحات). يُنصح بفحص احتفاظ مؤجّل بعد 5–7
-                  أيام لتأكيد ثبات الإتقان.
+                  أحسنت! أجبت عن كل الدروس بشكل مستقل ودون تلميحات. يمكنك إعادة المحاولة بعد بضعة أيام لتثبيت إتقانك.
                 </div>
               ) : (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
@@ -1387,7 +1367,7 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
                           gap: 8,
                         }}
                       >
-                        <strong style={{ fontFamily: "'Alexandria', sans-serif", fontSize: 15 }}>
+                        <strong style={{ fontFamily: 'var(--font-ar)', fontSize: 15 }}>
                           {item.stepNumber}. {item.titleAr}
                         </strong>
                         <span className="qv2-mini-label">
@@ -1739,11 +1719,11 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
       {currentItem.cascadeRisk && isPhase1 && (
         <div className="qv2-iso-callout">
           <div>
-            <strong>معطى الدخول المعزول: </strong>
+            <strong>مساعدة الخطوة السابقة: </strong>
             <span>
               {currentItem.useIsolatedGivens
-                ? 'تم عزل معطيات هذه الخطوة لتفادي تراكم أخطاء الخطوات السابقة.'
-                : 'يمكنك تفعيل المعطى المعزول إذا لم تنجز الخطوة السابقة.'}
+                ? 'تم عرض معطيات جاهزة لهذه الخطوة حتى تواصل الحل مباشرة.'
+                : 'لم تُنجز الخطوة السابقة؟ يمكنك إظهار معطيات جاهزة للبدء مباشرة.'}
             </span>
           </div>
           <button
@@ -1752,7 +1732,7 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
             disabled={busy}
             onClick={() => void dispatchAction({ action: 'toggle_isolated' })}
           >
-            {currentItem.useIsolatedGivens ? 'النص الأصلي' : 'تفعيل المعطى المعزول'}
+            {currentItem.useIsolatedGivens ? 'العودة للنص الأصلي' : 'إظهار معطيات جاهزة'}
           </button>
         </div>
       )}
@@ -1760,7 +1740,10 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
       {/* Prompt-Only SVG Figure with Zoom Modal */}
       {!isDirectSvgMode && (
         <PromptFigureWithZoom
-          statementAr={[sharedIntroText, activeSub.text, ...activeSub.items].filter(Boolean).join('\n')}
+          statementAr={
+            currentItem.figureStatementAr ||
+            [sharedIntroText, activeSub.text, ...activeSub.items].filter(Boolean).join('\n')
+          }
           domainCode={/هندسة|أشكال|فضاء/.test(currentItem.domainAr) ? 'GEO' : undefined}
           hasFigure={currentItem.hasFigure}
           actionVerbAr={currentItem.actionVerbAr}

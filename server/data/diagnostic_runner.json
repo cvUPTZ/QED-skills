@@ -230,8 +230,8 @@
       "streamAr": "",
       "gOrd": 8,
       "skillCount": 17,
-      "examSkillCount": 13,
-      "examStepCount": 230,
+      "examSkillCount": 17,
+      "examStepCount": 238,
       "units": [
         1,
         2,
@@ -21037,8 +21037,8 @@
       "phase2DiscriminatingProbe": {
         "durationMin": 1,
         "hintsAllowed": 0,
-        "promptAr": "احسب −12 + 30 ثم حلّ 2y − 10 = −4.",
-        "expectedAnswerAr": "18 و y = 3",
+        "promptAr": "كم حلاً للمعادلة x² = 25 في الأعداد الحقيقية؟ اذكرهما.",
+        "expectedAnswerAr": "حلان هما 5 و −5 (لأن 25 > 0)",
         "commonTrapAr": "إبقاء الإشارة السالبة (−18 − 45 = −63) أو نسيان السالب أمام 18.",
         "errorCategory": "careless_slip",
         "misconceptionId": "DZ-4AM-MISC-002",
@@ -21083,7 +21083,7 @@
         ],
         "independentTransferTask": {
           "hintsAllowed": 0,
-          "promptAr": "بسّط A' = √18 + √90 = 3(√2 + √10)، وحلّ المعادلة 2x² − 50 = 0 (الحلان: 5 و −5)."
+          "promptAr": "حلّ في الأعداد الحقيقية المعادلة: 2x² − 50 = 0."
         },
         "workedExample": {
           "titleAr": "مثال محلول مطابق للمنهاج — حل المعادلة x² = a وتمييز الأعداد الناطقة وغير الناطقة",
@@ -22240,8 +22240,8 @@
       "descriptionAr": "حساب f(x) (الصورة) وحل f(x)=y (السابقة) وتمثيل f(x)=ax وتوظيف الزيادة/التخفيض (1±p/100)x.",
       "topoDepth": 34,
       "estimatedMinutes": 10,
-      "primaryDiagnosticSource": "kb_probe",
-      "examStepCount": 0,
+      "primaryDiagnosticSource": "real_exam_sympy",
+      "examStepCount": 2,
       "prereqSkillIds": [
         "3AM-015",
         "4AM-010"
@@ -22251,28 +22251,28 @@
         "1AS-L-002"
       ],
       "backtrackRule": "Backtrack_1",
-      "qaGate": "draft",
+      "qaGate": "published",
       "phase1InitialDiagnostic": {
-        "itemId": "STP-184",
-        "exerciseId": null,
-        "sourceLabelAr": "مسبار تشخيصي أولي (0 تلميحات)",
-        "points": null,
-        "titleAr": "تعيين وتمثيل الدالة الخطية f(x)=ax وحساب الصورة والسابقة والنسبة المئوية",
-        "statementAr": "مسبار فحص سريع (دقيقة واحدة) حول: تعيين وتمثيل الدالة الخطية f(x)=ax وحساب الصورة والسابقة والنسبة المئوية — حساب f(x) (الصورة) وحل f(x)=y (السابقة) وتمثيل f(x)=ax وتوظيف الزيادة/التخفيض (1±p/100)x.",
+        "itemId": "DZ-4AM-TB-CH06-E01-S1",
+        "exerciseId": "DZ-4AM-TB-CH06-E01",
+        "sourceLabelAr": "الكتاب المدرسي الرسمي 4AM — الباب 6: الدالة الخطية والتناسبية (ص 72)",
+        "points": 3,
+        "titleAr": "تعيين الدالة الخطية وحساب الصورة والسابقة",
+        "statementAr": "لتكن الدالة الخطية f حيث f(4) = −12. 1) عيّن العبارة الجبرية للدالة f. 2) احسب صورة العدد 5 بالدالة f. 3) أوجد العدد الذي صورته 18 بالدالة f.",
         "cascadeRisk": false,
-        "isolatedEntryGivensAr": "",
-        "expectedAnswerAr": "تحقق مستقل (0 تلميحات) من المعيار الأدائي لـ تعيين وتمثيل الدالة الخطية f(x)=ax وحساب الصورة والسابقة والنسبة المئوية.",
-        "acceptedAlternativesAr": "تُقبل أي طريقة رياضية بديلة سليمة.",
-        "triggerClueAr": "حساب f(x) (الصورة) وحل f(x)=y (السابقة) وتمثيل f(x)=ax وتوظيف الزيادة/التخفيض (1±p/100)x.",
+        "isolatedEntryGivensAr": "علماً أن f(x) = −3x، احسب f(5) ثم حل المعادلة −3x = 18.",
+        "expectedAnswerAr": "1) f(x) = −3x | 2) f(5) = −15 | 3) العدد هو x = −6",
+        "acceptedAlternativesAr": "أي طريقة حسابية صحيحة مع تبرير معامل التناسبية a = −3.",
+        "triggerClueAr": "معامل الدالة الخطية هو a = f(x)/x = −12/4 = −3؛ الصورة تعني التعويض، والسابقة تعني حل المعادلة.",
         "hintsAllowed": 0,
-        "sympyVerified": false
+        "sympyVerified": true
       },
       "phase2DiscriminatingProbe": {
         "durationMin": 1,
         "hintsAllowed": 0,
-        "promptAr": "مسبار فحص سريع (دقيقة واحدة) حول: تعيين وتمثيل الدالة الخطية f(x)=ax وحساب الصورة والسابقة والنسبة المئوية — حساب f(x) (الصورة) وحل f(x)=y (السابقة) وتمثيل f(x)=ax وتوظيف الزيادة/التخفيض (1±p/100)x.",
-        "expectedAnswerAr": "تحقق مستقل (0 تلميحات) من المعيار الأدائي لـ تعيين وتمثيل الدالة الخطية f(x)=ax وحساب الصورة والسابقة والنسبة المئوية.",
-        "commonTrapAr": "انتبه للصياغة: «صورة 17» تعني f(17)، أما «العدد الذي صورته 17» فيعني حل f(x) = 17 لإيجاد x!",
+        "promptAr": "إذا كانت g(x) = 4x، فما العدد الذي صورته 20؟",
+        "expectedAnswerAr": "5 (لأن 4x = 20 ⇒ x = 5)",
+        "commonTrapAr": "الخلط بين حساب «صورة 18» (التعويض بـ x = 18) وإيجاد «العدد الذي صورته 18» (حل −3x = 18).",
         "errorCategory": "Conceptual / Procedural Trap",
         "misconceptionId": "DZ-4AM-MISC-011",
         "slipCandidateRoute": {
@@ -22296,27 +22296,27 @@
           {
             "level": 1,
             "role": "attention",
-            "textAr": "في سؤال «العدد الذي صورته 17»، هل 17 هي x أم f(x)؟"
+            "textAr": "الدالة الخطية تُكتب دوماً على الشكل f(x) = ax."
           },
           {
             "level": 2,
             "role": "tool_selection",
-            "textAr": "اكتب المعادلة ax = 17."
+            "textAr": "احسب المعامل a بقسمة f(4) على 4: a = −12 ÷ 4."
           },
           {
             "level": 3,
             "role": "next_step",
-            "textAr": "اعزل x بالقسمة على a."
+            "textAr": "لإيجاد العدد الذي صورته 18، حلّ المعادلة −3x = 18."
           },
           {
             "level": 4,
             "role": "parallel_model",
-            "textAr": "مثال موازٍ بدون كشف الحل: راجع متطلب المهارة (3AM-015, 4AM-010) ثم أعد المحاولة بأرقام أبسط."
+            "textAr": "مثال موازٍ: إذا كان h(2) = −10 فإن h(x) = −5x والعدد الذي صورته 15 هو x = −3."
           }
         ],
         "independentTransferTask": {
           "hintsAllowed": 0,
-          "promptAr": "مهمة تحويل مستقلة (0 تلميحات) بأرقام جديدة تقيس: تعيين وتمثيل الدالة الخطية f(x)=ax وحساب الصورة والسابقة والنسبة المئوية."
+          "promptAr": "لتكن الدالة الخطية g حيث g(3) = −15. عيّن g(x)، احسب g(4)، وأوجد العدد الذي صورته 25."
         },
         "workedExample": {
           "titleAr": "مثال محلول مطابق للمنهاج — تعيين وتمثيل الدالة الخطية f(x)=ax وحساب الصورة والسابقة والنسبة المئوية",
@@ -22338,7 +22338,10 @@
           "criterionAr": "نجاح مستقل كامل دون أي تلميح (0 تلميحات) يرفع الثقة في الإتقان المقدّر؛ وأي تعثّر يُعيد تفعيل المسبار الفارق."
         }
       },
-      "linkedExamStepIds": [],
+      "linkedExamStepIds": [
+        "DZ-4AM-TB-CH06-E01-S1",
+        "DZ-4AM-TB-CH06-E02-S1"
+      ],
       "onpsReferenceAr": "الكتاب المدرسي الرسمي (ONPS) — السنة الرابعة متوسط · المحور 5: تنظيم المعطيات والدوال"
     },
     {
@@ -22597,8 +22600,8 @@
       "descriptionAr": "حساب 4πR² و (4/3)πR³ وتعيين مساحة/حجم مجسم مُصغَّر بنسبة k بالضرب في k² و k³.",
       "topoDepth": 32,
       "estimatedMinutes": 15,
-      "primaryDiagnosticSource": "kb_probe",
-      "examStepCount": 0,
+      "primaryDiagnosticSource": "real_exam_sympy",
+      "examStepCount": 2,
       "prereqSkillIds": [
         "3AM-014",
         "4AM-013",
@@ -22608,28 +22611,28 @@
         "1AS-011"
       ],
       "backtrackRule": "Backtrack_1",
-      "qaGate": "draft",
+      "qaGate": "published",
       "phase1InitialDiagnostic": {
-        "itemId": "STP-187",
-        "exerciseId": null,
-        "sourceLabelAr": "مسبار تشخيصي أولي (0 تلميحات)",
-        "points": null,
-        "titleAr": "حساب مساحة الكرة وحجم الجلة وأبعاد المقاطع المستوية وتأثير التكبير/التصغير (k², k³)",
-        "statementAr": "مسبار فحص سريع (دقيقة واحدة) حول: حساب مساحة الكرة وحجم الجلة وأبعاد المقاطع المستوية وتأثير التكبير/التصغير (k², k³) — حساب 4πR² و (4/3)πR³ وتعيين مساحة/حجم مجسم مُصغَّر بنسبة k بالضرب في k² و k³.",
+        "itemId": "DZ-4AM-TB-CH14-E01-S1",
+        "exerciseId": "DZ-4AM-TB-CH14-E01",
+        "sourceLabelAr": "الكتاب المدرسي الرسمي 4AM — الباب 14: الهندسة في الفضاء (ص 170)",
+        "points": 3,
+        "titleAr": "حساب مساحة الكرة وحجم الجلة (القيمة المضبوطة والمدوّرة)",
+        "statementAr": "كرة مركزها O ونصف قطرها R = 6 cm. 1) احسب القيمة المضبوطة ثم المدوّرة إلى 0,1 لمساحة الكرة (خذ π ≈ 3,14). 2) احسب القيمة المضبوطة ثم المدوّرة إلى الوحدة لحجم الجلة.",
         "cascadeRisk": false,
         "isolatedEntryGivensAr": "",
-        "expectedAnswerAr": "تحقق مستقل (0 تلميحات) من المعيار الأدائي لـ حساب مساحة الكرة وحجم الجلة وأبعاد المقاطع المستوية وتأثير التكبير/التصغير (k², k³).",
-        "acceptedAlternativesAr": "تُقبل أي طريقة رياضية بديلة سليمة.",
-        "triggerClueAr": "حساب 4πR² و (4/3)πR³ وتعيين مساحة/حجم مجسم مُصغَّر بنسبة k بالضرب في k² و k³.",
+        "expectedAnswerAr": "1) S = 144π cm² ≈ 452,2 cm² | 2) V = 288π cm³ ≈ 904 cm³",
+        "acceptedAlternativesAr": "تُقبل القيم المدوّرة باستعمال π بالآلة الحاسبة (452,4 cm² و 905 cm³) مع ذكر القيمة المضبوطة.",
+        "triggerClueAr": "مساحة الكرة S = 4πR² وحجم الجلة V = (4/3)πR³.",
         "hintsAllowed": 0,
-        "sympyVerified": false
+        "sympyVerified": true
       },
       "phase2DiscriminatingProbe": {
         "durationMin": 1,
         "hintsAllowed": 0,
-        "promptAr": "مسبار فحص سريع (دقيقة واحدة) حول: حساب مساحة الكرة وحجم الجلة وأبعاد المقاطع المستوية وتأثير التكبير/التصغير (k², k³) — حساب 4πR² و (4/3)πR³ وتعيين مساحة/حجم مجسم مُصغَّر بنسبة k بالضرب في k² و k³.",
-        "expectedAnswerAr": "تحقق مستقل (0 تلميحات) من المعيار الأدائي لـ حساب مساحة الكرة وحجم الجلة وأبعاد المقاطع المستوية وتأثير التكبير/التصغير (k², k³).",
-        "commonTrapAr": "الحجم بـ سم³ (3 أبعاد)، وعند تصغير كل بُعد بنسبة 1/2 يُضرب الحجم في (1/2)³ = 1/8! إذن V' = 80 × 1/8 = 10 سم³ (وليس 40!).",
+        "promptAr": "إذا كان نصف قطر كرة 3 cm، فما القيمة المضبوطة لمساحتها بدلالة π؟",
+        "expectedAnswerAr": "36π cm² (لأن 4 × π × 3² = 36π)",
+        "commonTrapAr": "الخلط بين مساحة القرص πR² ومساحة الكرة 4πR²، أو كتابة R² بدل R³ في قانون الحجم.",
         "errorCategory": "Conceptual / Procedural Trap",
         "misconceptionId": "DZ-4AM-MISC-014",
         "slipCandidateRoute": {
@@ -22654,27 +22657,27 @@
           {
             "level": 1,
             "role": "attention",
-            "textAr": "ما وحدة الحجم (سم¹ أم سم² أم سم³)؟"
+            "textAr": "تذكّر أن المساحة تحتوي على R² والحجم يحتوي على R³."
           },
           {
             "level": 2,
             "role": "tool_selection",
-            "textAr": "الأس 3 في سم³ يذكّرك بأن الحجم يُضرب في k³."
+            "textAr": "طبّق S = 4πR² و V = (4/3)πR³ مع R = 6 cm."
           },
           {
             "level": 3,
             "role": "next_step",
-            "textAr": "احسب (1/2)³ ثم اضرب في 80."
+            "textAr": "احسب 6² = 36 و 6³ = 216 ثم اضرب في 4 و 4/3 قبل التعويض بـ π ≈ 3,14."
           },
           {
             "level": 4,
             "role": "parallel_model",
-            "textAr": "مثال موازٍ بدون كشف الحل: راجع متطلب المهارة (3AM-014, 4AM-013, 4AM-004) ثم أعد المحاولة بأرقام أبسط."
+            "textAr": "مثال موازٍ: لكرة نصف قطرها 3 cm، المساحة 4π(9) = 36π cm² والحجم (4/3)π(27) = 36π cm³."
           }
         ],
         "independentTransferTask": {
           "hintsAllowed": 0,
-          "promptAr": "مهمة تحويل مستقلة (0 تلميحات) بأرقام جديدة تقيس: حساب مساحة الكرة وحجم الجلة وأبعاد المقاطع المستوية وتأثير التكبير/التصغير (k², k³)."
+          "promptAr": "كرة نصف قطرها R = 9 cm. احسب القيمة المضبوطة والمدوّرة لمساحتها وحجم جلتها."
         },
         "workedExample": {
           "titleAr": "مثال محلول مطابق للمنهاج — حساب مساحة الكرة وحجم الجلة وأبعاد المقاطع المستوية وتأثير التكبير/التصغير (k², k³)",
@@ -22696,7 +22699,10 @@
           "criterionAr": "نجاح مستقل كامل دون أي تلميح (0 تلميحات) يرفع الثقة في الإتقان المقدّر؛ وأي تعثّر يُعيد تفعيل المسبار الفارق."
         }
       },
-      "linkedExamStepIds": [],
+      "linkedExamStepIds": [
+        "DZ-4AM-TB-CH14-E01-S1",
+        "DZ-4AM-TB-CH14-E02-S1"
+      ],
       "onpsReferenceAr": "الكتاب المدرسي الرسمي (ONPS) — السنة الرابعة متوسط · المحور 6: المقادير والقياس"
     },
     {
@@ -22714,8 +22720,8 @@
       "descriptionAr": "حساب التكرارات المجمعة الصاعدة وتفسير دلالتها (عدد التلاميذ الذين تحصلوا على علامة ≤ قيمة معينة).",
       "topoDepth": 35,
       "estimatedMinutes": 10,
-      "primaryDiagnosticSource": "kb_probe",
-      "examStepCount": 0,
+      "primaryDiagnosticSource": "real_exam_sympy",
+      "examStepCount": 2,
       "prereqSkillIds": [
         "3AM-016"
       ],
@@ -22723,28 +22729,28 @@
         "4AM-016"
       ],
       "backtrackRule": "Backtrack_1",
-      "qaGate": "draft",
+      "qaGate": "published",
       "phase1InitialDiagnostic": {
-        "itemId": "STP-188",
-        "exerciseId": null,
-        "sourceLabelAr": "مسبار تشخيصي أولي (0 تلميحات)",
-        "points": null,
-        "titleAr": "حساب التكرار المجمع الصاعد/النازل والتواتر المجمع في جدول إحصائي",
-        "statementAr": "مسبار فحص سريع (دقيقة واحدة) حول: حساب التكرار المجمع الصاعد/النازل والتواتر المجمع في جدول إحصائي — حساب التكرارات المجمعة الصاعدة وتفسير دلالتها (عدد التلاميذ الذين تحصلوا على علامة ≤ قيمة معينة).",
+        "itemId": "DZ-4AM-TB-CH08-E01-S1",
+        "exerciseId": "DZ-4AM-TB-CH08-E01",
+        "sourceLabelAr": "الكتاب المدرسي الرسمي 4AM — الباب 8: الإحصاء (ص 98)",
+        "points": 3,
+        "titleAr": "حساب التكرار والتواتر المجمع الصاعد وتفسيره",
+        "statementAr": "توزيع علامات 20 تلميذاً في فرض الرياضيات كالآتي: العلامة 8 (تكرار 3)، العلامة 10 (تكرار 5)، العلامة 12 (تكرار 7)، العلامة 15 (تكرار 5). 1) احسب التكرار المجمع الصاعد لكل علامة. 2) احسب التواتر المجمع الصاعد للعلامة 12، ثم استنتج عدد التلاميذ الذين تحصلوا على علامة أصغر من أو تساوي 12.",
         "cascadeRisk": false,
         "isolatedEntryGivensAr": "",
-        "expectedAnswerAr": "تحقق مستقل (0 تلميحات) من المعيار الأدائي لـ حساب التكرار المجمع الصاعد/النازل والتواتر المجمع في جدول إحصائي.",
-        "acceptedAlternativesAr": "تُقبل أي طريقة رياضية بديلة سليمة.",
-        "triggerClueAr": "حساب التكرارات المجمعة الصاعدة وتفسير دلالتها (عدد التلاميذ الذين تحصلوا على علامة ≤ قيمة معينة).",
+        "expectedAnswerAr": "1) التكرارات المجمعة الصاعدة: 3 ؛ 8 ؛ 15 ؛ 20 | 2) التواتر المجمع الصاعد للعلامة 12 هو 0,75 (75%) وعدد التلاميذ 15 تلميذاً",
+        "acceptedAlternativesAr": "كتابة التواتر على شكل كسر 15/20 = 3/4 أو نسبة مئوية 75%.",
+        "triggerClueAr": "التكرار المجمع الصاعد يجمع التكرارات تدريجياً من الأصغر إلى الأكبر؛ التواتر المجمع الصاعد = التكرار المجمع الصاعد ÷ N.",
         "hintsAllowed": 0,
-        "sympyVerified": false
+        "sympyVerified": true
       },
       "phase2DiscriminatingProbe": {
         "durationMin": 1,
         "hintsAllowed": 0,
-        "promptAr": "مسبار تأكيدي سريع (دقيقة واحدة) بأرقام أبسط حول: حساب التكرار المجمع الصاعد/النازل والتواتر المجمع في جدول إحصائي",
-        "expectedAnswerAr": "تحقق مستقل (0 تلميحات) من المعيار الأدائي لـ حساب التكرار المجمع الصاعد/النازل والتواتر المجمع في جدول إحصائي.",
-        "commonTrapAr": "فحص مدى رسوخ المهارة مقابل زلّة عابرة أو فجوة قبلية.",
+        "promptAr": "في سلسلة من 25 تلميذاً، إذا كان التكرار المجمع الصاعد لقيمة هو 15، فما تواترها المجمع الصاعد؟",
+        "expectedAnswerAr": "15/25 = 0,6 (أو 60%)",
+        "commonTrapAr": "أخذ التكرار البسيط 7 بدل التكرار المجمع الصاعد 15 عند السؤال عن «أصغر من أو تساوي 12».",
         "errorCategory": "general_diagnostic",
         "misconceptionId": null,
         "slipCandidateRoute": {
@@ -22767,27 +22773,27 @@
           {
             "level": 1,
             "role": "attention",
-            "textAr": "اقرأ المطلوب بدقة وحدّد المعطيات الأساسية المتعلقة بـ «حساب التكرار المجمع الصاعد/النازل والتواتر المجمع في جدول إحصائي»."
+            "textAr": "العلامات مرتّبة تصاعدياً (8، 10، 12، 15) والتكرار الكلي N = 20."
           },
           {
             "level": 2,
             "role": "tool_selection",
-            "textAr": "استحضر القاعدة أو التمثيل الرياضي المناسب (تنظيم المعطيات والدوال)."
+            "textAr": "للحصول على كل تكرار مجمع صاعد، أضف تكرار الخانة الحالية إلى المجموع السابق."
           },
           {
             "level": 3,
             "role": "next_step",
-            "textAr": "طبّق الخطوة الأولى على معطيات المثال وتحقق من معقولية الناتج."
+            "textAr": "اقسم التكرار المجمع الصاعد للعلامة 12 (وهو 15) على التكرار الكلي 20."
           },
           {
             "level": 4,
             "role": "parallel_model",
-            "textAr": "مثال موازٍ بدون كشف الحل: راجع متطلب المهارة (3AM-016) ثم أعد المحاولة بأرقام أبسط."
+            "textAr": "مثال موازٍ: إذا كانت التكرارات 2، 4، 4 فإن المجمعة الصاعدة هي 2، 6، 10 وتواتر الثانية 6/10 = 0,6."
           }
         ],
         "independentTransferTask": {
           "hintsAllowed": 0,
-          "promptAr": "مهمة تحويل مستقلة (0 تلميحات) بأرقام جديدة تقيس: حساب التكرار المجمع الصاعد/النازل والتواتر المجمع في جدول إحصائي."
+          "promptAr": "لتوزيع 25 تلميذاً حسب العلامات 9 (4)، 11 (6)، 13 (10)، 16 (5): احسب التكرار المجمع الصاعد لكل علامة والتواتر المجمع الصاعد للعلامة 13."
         },
         "workedExample": {
           "titleAr": "مثال محلول مطابق للمنهاج — حساب التكرار المجمع الصاعد/النازل والتواتر المجمع في جدول إحصائي",
@@ -22809,7 +22815,10 @@
           "criterionAr": "نجاح مستقل كامل دون أي تلميح (0 تلميحات) يرفع الثقة في الإتقان المقدّر؛ وأي تعثّر يُعيد تفعيل المسبار الفارق."
         }
       },
-      "linkedExamStepIds": [],
+      "linkedExamStepIds": [
+        "DZ-4AM-TB-CH08-E01-S1",
+        "DZ-4AM-TB-CH08-E02-S1"
+      ],
       "onpsReferenceAr": "الكتاب المدرسي الرسمي (ONPS) — السنة الرابعة متوسط · المحور 7: تنظيم المعطيات والدوال"
     },
     {
@@ -22827,8 +22836,8 @@
       "descriptionAr": "ترتيب سلسلة أو استعمال التكرار المجمع لتعيين الوسيط وحساب المدى وتفسير الفرق بين الوسيط والمتوسط.",
       "topoDepth": 36,
       "estimatedMinutes": 14,
-      "primaryDiagnosticSource": "kb_probe",
-      "examStepCount": 0,
+      "primaryDiagnosticSource": "real_exam_sympy",
+      "examStepCount": 2,
       "prereqSkillIds": [
         "4AM-015"
       ],
@@ -22838,28 +22847,28 @@
         "1AS-L-007"
       ],
       "backtrackRule": "Backtrack_1",
-      "qaGate": "draft",
+      "qaGate": "published",
       "phase1InitialDiagnostic": {
-        "itemId": "STP-189",
-        "exerciseId": null,
-        "sourceLabelAr": "مسبار تشخيصي أولي (0 تلميحات)",
-        "points": null,
-        "titleAr": "تعيين الوسيط (N فردي وزوجي) والمدى والمتوسط لسلسلة إحصائية",
-        "statementAr": "مسبار فحص سريع (دقيقة واحدة) حول: تعيين الوسيط (N فردي وزوجي) والمدى والمتوسط لسلسلة إحصائية — ترتيب سلسلة أو استعمال التكرار المجمع لتعيين الوسيط وحساب المدى وتفسير الفرق بين الوسيط والمتوسط.",
+        "itemId": "DZ-4AM-TB-CH08-E03-S1",
+        "exerciseId": "DZ-4AM-TB-CH08-E03",
+        "sourceLabelAr": "الكتاب المدرسي الرسمي 4AM — الباب 8: الإحصاء (ص 100)",
+        "points": 3,
+        "titleAr": "تعيين الوسيط (N فردي) والمدى والمتوسط الحسابي",
+        "statementAr": "إليك سلسلة نقط تلميذ في 7 فروض: 14 ؛ 9 ؛ 16 ؛ 11 ؛ 14 ؛ 8 ؛ 12. 1) رتّب السلسلة تصاعدياً وعيّن الوسيط. 2) احسب المدى والمتوسط الحسابي لهذه السلسلة.",
         "cascadeRisk": false,
         "isolatedEntryGivensAr": "",
-        "expectedAnswerAr": "تحقق مستقل (0 تلميحات) من المعيار الأدائي لـ تعيين الوسيط (N فردي وزوجي) والمدى والمتوسط لسلسلة إحصائية.",
-        "acceptedAlternativesAr": "تُقبل أي طريقة رياضية بديلة سليمة.",
-        "triggerClueAr": "ترتيب سلسلة أو استعمال التكرار المجمع لتعيين الوسيط وحساب المدى وتفسير الفرق بين الوسيط والمتوسط.",
+        "expectedAnswerAr": "1) الترتيب: 8 ؛ 9 ؛ 11 ؛ 12 ؛ 14 ؛ 14 ؛ 16 والوسيط 12 | 2) المدى 8 والمتوسط 12",
+        "acceptedAlternativesAr": "الترتيب التنازلي يعطي نفس الوسيط 12.",
+        "triggerClueAr": "الترتيب التصاعدي إجباري قبل الوسيط؛ N = 7 فردي فالوسيط هو القيمة ذات الرتبة (7+1)/2 = 4.",
         "hintsAllowed": 0,
-        "sympyVerified": false
+        "sympyVerified": true
       },
       "phase2DiscriminatingProbe": {
         "durationMin": 1,
         "hintsAllowed": 0,
-        "promptAr": "مسبار فحص سريع (دقيقة واحدة) حول: تعيين الوسيط (N فردي وزوجي) والمدى والمتوسط لسلسلة إحصائية — ترتيب سلسلة أو استعمال التكرار المجمع لتعيين الوسيط وحساب المدى وتفسير الفرق بين الوسيط والمتوسط.",
-        "expectedAnswerAr": "تحقق مستقل (0 تلميحات) من المعيار الأدائي لـ تعيين الوسيط (N فردي وزوجي) والمدى والمتوسط لسلسلة إحصائية.",
-        "commonTrapAr": "العدد 8 هو «رتبة التلميذ الأوسط» في سطر التكرار المجمع، وليس علامته! لمعرفة الوسيط نصعد إلى سطر العلامات فنجد 10.",
+        "promptAr": "ما الخطوة الأولى الإجبارية قبل تعيين وسيط سلسلة إحصائية؟",
+        "expectedAnswerAr": "ترتيب القيم تصاعدياً (أو تنازلياً)",
+        "commonTrapAr": "أخذ القيمة الرابعة (11) قبل ترتيب السلسلة، أو الخلط بين الوسيط والمدى.",
         "errorCategory": "Rule Overgeneralization",
         "misconceptionId": "DZ-4AM-MISC-015",
         "slipCandidateRoute": {
@@ -22882,27 +22891,27 @@
           {
             "level": 1,
             "role": "attention",
-            "textAr": "هل العدد 8 يمثل علامة أم رتبة تلميذ؟"
+            "textAr": "السلسلة غير مرتّبة؛ ابدأ بترتيب القيم السبع من الأصغر إلى الأكبر."
           },
           {
             "level": 2,
             "role": "tool_selection",
-            "textAr": "في أي عمود يظهر التكرار المجمع 8؟"
+            "textAr": "بما أن N = 7 فردي، الوسيط هو القيمة الرابعة في السلسلة المرتّبة."
           },
           {
             "level": 3,
             "role": "next_step",
-            "textAr": "ما العلامة المكتوبة في أعلى ذلك العمود؟"
+            "textAr": "المدى = أكبر قيمة − أصغر قيمة (16 − 8)، والمتوسط = مجموع القيم ÷ 7."
           },
           {
             "level": 4,
             "role": "parallel_model",
-            "textAr": "مثال موازٍ بدون كشف الحل: راجع متطلب المهارة (4AM-015) ثم أعد المحاولة بأرقام أبسط."
+            "textAr": "مثال موازٍ: للسلسلة 5 ؛ 2 ؛ 9 المرتّبة 2 ؛ 5 ؛ 9، الوسيط 5 والمدى 7."
           }
         ],
         "independentTransferTask": {
           "hintsAllowed": 0,
-          "promptAr": "مهمة تحويل مستقلة (0 تلميحات) بأرقام جديدة تقيس: تعيين الوسيط (N فردي وزوجي) والمدى والمتوسط لسلسلة إحصائية."
+          "promptAr": "لسلسلة العلامات: 15 ؛ 7 ؛ 13 ؛ 10 ؛ 15. رتّب السلسلة وعيّن الوسيط ثم احسب المدى والمتوسط الحسابي."
         },
         "workedExample": {
           "titleAr": "مثال محلول مطابق للمنهاج — تعيين الوسيط (N فردي وزوجي) والمدى والمتوسط لسلسلة إحصائية",
@@ -22924,7 +22933,10 @@
           "criterionAr": "نجاح مستقل كامل دون أي تلميح (0 تلميحات) يرفع الثقة في الإتقان المقدّر؛ وأي تعثّر يُعيد تفعيل المسبار الفارق."
         }
       },
-      "linkedExamStepIds": [],
+      "linkedExamStepIds": [
+        "DZ-4AM-TB-CH08-E03-S1",
+        "DZ-4AM-TB-CH08-E04-S1"
+      ],
       "onpsReferenceAr": "الكتاب المدرسي الرسمي (ONPS) — السنة الرابعة متوسط · المحور 7: تنظيم المعطيات والدوال"
     },
     {
@@ -62043,7 +62055,7 @@
           "textAr": "مثال موازٍ: 18 و 24 غير أوليين للسبب نفسه."
         }
       ],
-      "transferVariantAr": "هل 412 و 286 أوليان؟ حلّ 3x² − 2 = 25 (±3)، واحسب 1/√3 + 1/√5/15).",
+      "transferVariantAr": "هل العددان 412 و 286 أوليان فيما بينهما؟ برّر إجابتك دون حساب PGCD.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
       "qaGate": "published"
@@ -62573,7 +62585,7 @@
       ],
       "cognitiveDemand": "application",
       "triggerClueAr": "معادلة تحوي x² فقط دون حدّ x تفعّل عزل x² في طرف مستقل.",
-      "expectedAnswerAr": "3x² = 27 ⇒ x² = 9",
+      "expectedAnswerAr": "3x² = 27 ⇒ x² = 9 ⇒ للمعادلة حلّان هما: x = 3 أو x = −3",
       "acceptedAlternativesAr": "القسمة على 3 أولاً (x² − 15 = −6) ثم النقل.",
       "commonTrapAr": "إبقاء الإشارة السالبة (−18 − 45 = −63) أو نسيان السالب أمام 18.",
       "errorCategory": "careless_slip",
@@ -62603,7 +62615,7 @@
           "textAr": "مثال موازٍ: 2x² − 20 = −2 ⇒ 2x² = 18 ⇒ x² = 9."
         }
       ],
-      "transferVariantAr": "بسّط A' = √18 + √90 = 3(√2 + √10)، وحلّ المعادلة 2x² − 50 = 0 (الحلان: 5 و −5).",
+      "transferVariantAr": "حلّ في الأعداد الحقيقية المعادلة: 2x² − 50 = 0.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
       "qaGate": "published"
@@ -62659,7 +62671,7 @@
           "textAr": "مثال موازٍ: حلول x² = 16 هما 4 و −4."
         }
       ],
-      "transferVariantAr": "بسّط A' = √18 + √90 = 3(√2 + √10)، وحلّ المعادلة 2x² − 50 = 0 (الحلان: 5 و −5).",
+      "transferVariantAr": "حلّ في الأعداد الحقيقية المعادلة: 2x² − 50 = 0.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
       "qaGate": "published"
@@ -63219,7 +63231,7 @@
           "textAr": "مثال موازٍ: (−2)² = 4 أيضاً."
         }
       ],
-      "transferVariantAr": "هل 412 و 286 أوليان؟ حلّ 3x² − 2 = 25 (±3)، واحسب 1/√3 + 1/√5/15).",
+      "transferVariantAr": "حلّ في الأعداد الحقيقية المعادلة: 3x² − 2 = 25.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
       "qaGate": "published"
@@ -63275,7 +63287,7 @@
           "textAr": "مثال موازٍ: √8 + √20 = 2√2 + 2√5 = 2(√2 + √5)."
         }
       ],
-      "transferVariantAr": "بسّط A' = √18 + √90 = 3(√2 + √10)، وحلّ المعادلة 2x² − 50 = 0 (الحلان: 5 و −5).",
+      "transferVariantAr": "بسّط العبارة A′ = √18 + √90 واكتبها على الشكل a(√2 + √10).",
       "sympyVerified": true,
       "assistedNeqMastery": true,
       "qaGate": "published"
@@ -63331,7 +63343,7 @@
           "textAr": "مثال موازٍ: (1 + √2)/√7 = (√7 + √14)/7."
         }
       ],
-      "transferVariantAr": "بسّط A' = √18 + √90 = 3(√2 + √10)، وحلّ المعادلة 2x² − 50 = 0 (الحلان: 5 و −5).",
+      "transferVariantAr": "اجعل مقام النسبة B′ = (1 + √5) / √2 عدداً ناطقاً.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
       "qaGate": "published"
@@ -63387,7 +63399,7 @@
           "textAr": "مثال موازٍ: إذا كان X = 2(√2 + √6) فإن (1/2)X = √2 + √6."
         }
       ],
-      "transferVariantAr": "بسّط A' = √18 + √90 = 3(√2 + √10)، وحلّ المعادلة 2x² − 50 = 0 (الحلان: 5 و −5).",
+      "transferVariantAr": "بسّط A′ = √18 + √90 و B′ = (1 + √5)/√2 ثم قارن بين (1/3)A′ و 2B′.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
       "qaGate": "published"
@@ -64171,7 +64183,7 @@
           "textAr": "مثال موازٍ: (2 + 3√2)/√5 = (2√5 + 3√10)/5."
         }
       ],
-      "transferVariantAr": "اكتب 25 × 10⁻³ × 10⁹ كتابة علمية، ونطّق مقام (2 + 3√5)/√3/3).",
+      "transferVariantAr": "اكتب العدد K = (2 + 3√5) / √3 على شكل نسبة مقامها عدد ناطق.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
       "qaGate": "published"
@@ -65011,7 +65023,7 @@
           "textAr": "مثال موازٍ: (3√2 + 2√3) / 6 ولا يُجمع الجذران المختلفان."
         }
       ],
-      "transferVariantAr": "هل 412 و 286 أوليان؟ حلّ 3x² − 2 = 25 (±3)، واحسب 1/√3 + 1/√5/15).",
+      "transferVariantAr": "اكتب العدد H = 1/√3 + 1/√5 على شكل نسبة مقامها عدد ناطق.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
       "qaGate": "published"
@@ -71003,7 +71015,7 @@
           "textAr": "مثال موازٍ: (−3) × (−5) = +15."
         }
       ],
-      "transferVariantAr": "انشر (4x − 3)(x + 2)، وحلّل 4x² + 5x − 6 − (4x − 3)²(−3x + 5))، واحسبها لـ x = 3/4.",
+      "transferVariantAr": "انشر وبسّط العبارة: M = (4x − 3)(x + 2).",
       "sympyVerified": true,
       "assistedNeqMastery": true,
       "qaGate": "published"
@@ -71059,7 +71071,7 @@
           "textAr": "مثال موازٍ: 18x − 10x = +8x."
         }
       ],
-      "transferVariantAr": "انشر (4x − 3)(x + 2)، وحلّل 4x² + 5x − 6 − (4x − 3)²(−3x + 5))، واحسبها لـ x = 3/4.",
+      "transferVariantAr": "حلّل العبارة N = (4x − 3)(x + 2) − (4x − 3)² إلى جداء عاملين.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
       "qaGate": "published"
@@ -71115,7 +71127,7 @@
           "textAr": "مثال موازٍ: −(6x − 5) = −6x + 5."
         }
       ],
-      "transferVariantAr": "انشر (4x − 3)(x + 2)، وحلّل 4x² + 5x − 6 − (4x − 3)²(−3x + 5))، واحسبها لـ x = 3/4.",
+      "transferVariantAr": "حلّل العبارة N = (4x − 3)(x + 2) − (4x − 3)² ثم احسب قيمتها من أجل x = 3/4.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
       "qaGate": "published"
@@ -71171,7 +71183,7 @@
           "textAr": "مثال موازٍ: 0 × (−10/3 + 8) = 0."
         }
       ],
-      "transferVariantAr": "انشر (4x − 3)(x + 2)، وحلّل 4x² + 5x − 6 − (4x − 3)²(−3x + 5))، واحسبها لـ x = 3/4.",
+      "transferVariantAr": "احسب قيمة العبارة N = (4x − 3)(−3x + 5) من أجل x = 3/4.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
       "qaGate": "published"
@@ -71283,7 +71295,7 @@
           "textAr": "مثال موازٍ: −10x − 11x = −21x و 25 − 20 = +5."
         }
       ],
-      "transferVariantAr": "للعبارة E' = (x − 3)² + (2x + 5)(x − 3): انشر، حلّل(3x + 2))، وحلّ E' = 0 (3 و −2/3).",
+      "transferVariantAr": "انشر وبسّط العبارة: E′ = (x − 3)² + (2x + 5)(x − 3).",
       "sympyVerified": true,
       "assistedNeqMastery": true,
       "qaGate": "published"
@@ -71339,7 +71351,7 @@
           "textAr": "يمكنك التحقق بنشر (x − 5)(4x − 1) لمطابقة 4x² − 21x + 5."
         }
       ],
-      "transferVariantAr": "للعبارة E' = (x − 3)² + (2x + 5)(x − 3): انشر، حلّل(3x + 2))، وحلّ E' = 0 (3 و −2/3).",
+      "transferVariantAr": "حلّل العبارة E′ = (x − 3)² + (2x + 5)(x − 3) إلى جداء عاملين.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
       "qaGate": "published"
@@ -71395,7 +71407,7 @@
           "textAr": "مثال موازٍ: −12x − 10x = −22x و 4 − 25 = −21."
         }
       ],
-      "transferVariantAr": "لـ D' = (2x − 1)² − (x + 4)²: انشر، حلّل(x − 5))، وحلّ D' = 0 (−1 و 5).",
+      "transferVariantAr": "انشر وبسّط العبارة: D′ = (2x − 1)² − (x + 4)².",
       "sympyVerified": true,
       "assistedNeqMastery": true,
       "qaGate": "published"
@@ -71451,7 +71463,7 @@
           "textAr": "مثال موازٍ: 3x − x = 2x و −2 − 5 = −7."
         }
       ],
-      "transferVariantAr": "لـ D' = (2x − 1)² − (x + 4)²: انشر، حلّل(x − 5))، وحلّ D' = 0 (−1 و 5).",
+      "transferVariantAr": "حلّل العبارة D′ = (2x − 1)² − (x + 4)² إلى جداء عاملين.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
       "qaGate": "published"
@@ -71507,7 +71519,7 @@
           "textAr": "مثال موازٍ: (2x + 1)² − 9 = 4x² + 4x − 8."
         }
       ],
-      "transferVariantAr": "لـ F' = (2x + 3)² − 16: انشر، حلّل(2x + 7))، وحلّ F' = 0 (1/2 و −7/2).",
+      "transferVariantAr": "انشر وبسّط العبارة: F′ = (2x + 3)² − 16.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
       "qaGate": "published"
@@ -71563,7 +71575,7 @@
           "textAr": "مثال موازٍ: (3x + 7)(3x − 3)."
         }
       ],
-      "transferVariantAr": "لـ F' = (2x + 3)² − 16: انشر، حلّل(2x + 7))، وحلّ F' = 0 (1/2 و −7/2).",
+      "transferVariantAr": "حلّل العبارة F′ = (2x + 3)² − 16 إلى جداء عاملين.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
       "qaGate": "published"
@@ -71619,7 +71631,7 @@
           "textAr": "مثال موازٍ: 4x = 1 تعطي x = 1/4."
         }
       ],
-      "transferVariantAr": "للعبارة E' = (x − 3)² + (2x + 5)(x − 3): انشر، حلّل(3x + 2))، وحلّ E' = 0 (3 و −2/3).",
+      "transferVariantAr": "حلّ المعادلة: (x − 3)(3x + 2) = 0.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
       "qaGate": "published"
@@ -71843,7 +71855,7 @@
           "textAr": "مثال موازٍ: الحلان هما −3/4 و 7/2."
         }
       ],
-      "transferVariantAr": "لـ D' = (2x − 1)² − (x + 4)²: انشر، حلّل(x − 5))، وحلّ D' = 0 (−1 و 5).",
+      "transferVariantAr": "حلّ المعادلة: (3x + 3)(x − 5) = 0.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
       "qaGate": "published"
@@ -71899,7 +71911,7 @@
           "textAr": "مثال موازٍ: الكسور الدورية تُترك على شكل كسر."
         }
       ],
-      "transferVariantAr": "لـ F' = (2x + 3)² − 16: انشر، حلّل(2x + 7))، وحلّ F' = 0 (1/2 و −7/2).",
+      "transferVariantAr": "حلّ المعادلة: (2x − 1)(2x + 7) = 0.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
       "qaGate": "published"
@@ -78894,6 +78906,454 @@
         }
       ],
       "transferVariantAr": "سحب 3 كرات دون إرجاع من 10 كرات وحل معادلة n²/(n+8)²=1/9 ⇒ n=4.",
+      "sympyVerified": true,
+      "assistedNeqMastery": true,
+      "qaGate": "published"
+    },
+    {
+      "stepId": "DZ-4AM-TB-CH06-E01-S1",
+      "skillId": "4AM-011",
+      "track": "4AM",
+      "grade": "4AM",
+      "unit": 5,
+      "exerciseId": "DZ-4AM-TB-CH06-E01",
+      "sourceAr": "الكتاب المدرسي الرسمي 4AM — الباب 6: الدالة الخطية والتناسبية (ص 72)",
+      "subQuestion": "1-3",
+      "actionVerbAr": "عيّن",
+      "points": 3,
+      "titleAr": "تعيين الدالة الخطية وحساب الصورة والسابقة",
+      "statementAr": "لتكن الدالة الخطية f حيث f(4) = −12. 1) عيّن العبارة الجبرية للدالة f. 2) احسب صورة العدد 5 بالدالة f. 3) أوجد العدد الذي صورته 18 بالدالة f.",
+      "hasFigure": false,
+      "cascadeRisk": false,
+      "isolatedEntryGivensAr": "علماً أن f(x) = −3x، احسب f(5) ثم حل المعادلة −3x = 18.",
+      "prereqSkillIds": [
+        "3AM-015"
+      ],
+      "cognitiveDemand": "application",
+      "triggerClueAr": "معامل الدالة الخطية هو a = f(x)/x = −12/4 = −3؛ الصورة تعني التعويض، والسابقة تعني حل المعادلة.",
+      "expectedAnswerAr": "1) f(x) = −3x | 2) f(5) = −15 | 3) العدد هو x = −6",
+      "acceptedAlternativesAr": "أي طريقة حسابية صحيحة مع تبرير معامل التناسبية a = −3.",
+      "commonTrapAr": "الخلط بين حساب «صورة 18» (التعويض بـ x = 18) وإيجاد «العدد الذي صورته 18» (حل −3x = 18).",
+      "errorCategory": "conceptual_confusion",
+      "discriminatingProbe": {
+        "promptAr": "إذا كانت g(x) = 4x، فما العدد الذي صورته 20؟",
+        "answerAr": "5 (لأن 4x = 20 ⇒ x = 5)"
+      },
+      "hints": [
+        {
+          "level": 1,
+          "role": "attention",
+          "textAr": "الدالة الخطية تُكتب دوماً على الشكل f(x) = ax."
+        },
+        {
+          "level": 2,
+          "role": "tool_selection",
+          "textAr": "احسب المعامل a بقسمة f(4) على 4: a = −12 ÷ 4."
+        },
+        {
+          "level": 3,
+          "role": "next_step",
+          "textAr": "لإيجاد العدد الذي صورته 18، حلّ المعادلة −3x = 18."
+        },
+        {
+          "level": 4,
+          "role": "parallel_model",
+          "textAr": "مثال موازٍ: إذا كان h(2) = −10 فإن h(x) = −5x والعدد الذي صورته 15 هو x = −3."
+        }
+      ],
+      "transferVariantAr": "لتكن الدالة الخطية g حيث g(3) = −15. عيّن g(x)، احسب g(4)، وأوجد العدد الذي صورته 25.",
+      "sympyVerified": true,
+      "assistedNeqMastery": true,
+      "qaGate": "published"
+    },
+    {
+      "stepId": "DZ-4AM-TB-CH06-E02-S1",
+      "skillId": "4AM-011",
+      "track": "4AM",
+      "grade": "4AM",
+      "unit": 5,
+      "exerciseId": "DZ-4AM-TB-CH06-E02",
+      "sourceAr": "الكتاب المدرسي الرسمي 4AM — الباب 6: الدالة الخطية والنسبة المئوية (ص 74)",
+      "subQuestion": "1-2",
+      "actionVerbAr": "احسب",
+      "points": 3,
+      "titleAr": "نمذجة التخفيض والزيادة بنسبة مئوية بدالة خطية",
+      "statementAr": "يبلغ سعر كتاب 1200 DA. خُفّض سعره بنسبة 15% ثم زيد السعر الجديد بنسبة 10%. 1) اكتب الدالة الخطية f التي تنمذج التخفيض بـ 15% واحسب السعر بعد التخفيض. 2) احسب السعر النهائي بعد الزيادة بـ 10%.",
+      "hasFigure": false,
+      "cascadeRisk": true,
+      "isolatedEntryGivensAr": "علماً أن السعر بعد التخفيض هو 1020 DA، احسب السعر النهائي بعد الزيادة بـ 10%.",
+      "prereqSkillIds": [
+        "3AM-015"
+      ],
+      "cognitiveDemand": "application",
+      "triggerClueAr": "التخفيض بـ p% يُنمذج بـ (1 − p/100)x، والزيادة بـ p% تُنمذج بـ (1 + p/100)x.",
+      "expectedAnswerAr": "1) f(x) = 0,85x والسعر بعد التخفيض 1020 DA | 2) السعر النهائي 1122 DA",
+      "acceptedAlternativesAr": "حساب قيمة التخفيض 180 DA وطرحها، ثم حساب الزيادة 102 DA وإضافتها.",
+      "commonTrapAr": "الظن أن التخفيض بـ 15% ثم الزيادة بـ 10% يكافئ تخفيضاً إجمالياً بـ 5% (فيحسب 1140 DA خطأً) أو ضرب السعر في 0,15 بدل 0,85.",
+      "errorCategory": "intelligent_overgeneralization",
+      "discriminatingProbe": {
+        "promptAr": "ما المعامل الخطي الموافق لتخفيض بنسبة 20%؟",
+        "answerAr": "0,8 (لأن 1 − 20/100 = 0,8)"
+      },
+      "hints": [
+        {
+          "level": 1,
+          "role": "attention",
+          "textAr": "عند التخفيض بـ 15%، ما النسبة المتبقية من السعر الأصلي؟"
+        },
+        {
+          "level": 2,
+          "role": "tool_selection",
+          "textAr": "استعمل المعامل (1 − 15/100) = 0,85 للتخفيض، و (1 + 10/100) = 1,1 للزيادة."
+        },
+        {
+          "level": 3,
+          "role": "next_step",
+          "textAr": "طبّق الزيادة بـ 10% على السعر الجديد 1020 DA وليس على 1200 DA."
+        },
+        {
+          "level": 4,
+          "role": "parallel_model",
+          "textAr": "مثال موازٍ: منتج بـ 1000 DA خُفّض بـ 10% (900 DA) ثم زيد بـ 10% يصبح 990 DA وليس 1000 DA."
+        }
+      ],
+      "transferVariantAr": "ثمن حقيبة 2000 DA، خُفّض بـ 20% ثم زيد السعر الجديد بـ 15%. اكتب الدالة الموافقة واحسب السعر النهائي.",
+      "sympyVerified": true,
+      "assistedNeqMastery": true,
+      "qaGate": "published"
+    },
+    {
+      "stepId": "DZ-4AM-TB-CH14-E01-S1",
+      "skillId": "4AM-014",
+      "track": "4AM",
+      "grade": "4AM",
+      "unit": 6,
+      "exerciseId": "DZ-4AM-TB-CH14-E01",
+      "sourceAr": "الكتاب المدرسي الرسمي 4AM — الباب 14: الهندسة في الفضاء (ص 170)",
+      "subQuestion": "1-2",
+      "actionVerbAr": "احسب",
+      "points": 3,
+      "titleAr": "حساب مساحة الكرة وحجم الجلة (القيمة المضبوطة والمدوّرة)",
+      "statementAr": "كرة مركزها O ونصف قطرها R = 6 cm. 1) احسب القيمة المضبوطة ثم المدوّرة إلى 0,1 لمساحة الكرة (خذ π ≈ 3,14). 2) احسب القيمة المضبوطة ثم المدوّرة إلى الوحدة لحجم الجلة.",
+      "hasFigure": false,
+      "cascadeRisk": false,
+      "isolatedEntryGivensAr": "",
+      "prereqSkillIds": [
+        "3AM-014"
+      ],
+      "cognitiveDemand": "application",
+      "triggerClueAr": "مساحة الكرة S = 4πR² وحجم الجلة V = (4/3)πR³.",
+      "expectedAnswerAr": "1) S = 144π cm² ≈ 452,2 cm² | 2) V = 288π cm³ ≈ 904 cm³",
+      "acceptedAlternativesAr": "تُقبل القيم المدوّرة باستعمال π بالآلة الحاسبة (452,4 cm² و 905 cm³) مع ذكر القيمة المضبوطة.",
+      "commonTrapAr": "الخلط بين مساحة القرص πR² ومساحة الكرة 4πR²، أو كتابة R² بدل R³ في قانون الحجم.",
+      "errorCategory": "formula_confusion",
+      "discriminatingProbe": {
+        "promptAr": "إذا كان نصف قطر كرة 3 cm، فما القيمة المضبوطة لمساحتها بدلالة π؟",
+        "answerAr": "36π cm² (لأن 4 × π × 3² = 36π)"
+      },
+      "hints": [
+        {
+          "level": 1,
+          "role": "attention",
+          "textAr": "تذكّر أن المساحة تحتوي على R² والحجم يحتوي على R³."
+        },
+        {
+          "level": 2,
+          "role": "tool_selection",
+          "textAr": "طبّق S = 4πR² و V = (4/3)πR³ مع R = 6 cm."
+        },
+        {
+          "level": 3,
+          "role": "next_step",
+          "textAr": "احسب 6² = 36 و 6³ = 216 ثم اضرب في 4 و 4/3 قبل التعويض بـ π ≈ 3,14."
+        },
+        {
+          "level": 4,
+          "role": "parallel_model",
+          "textAr": "مثال موازٍ: لكرة نصف قطرها 3 cm، المساحة 4π(9) = 36π cm² والحجم (4/3)π(27) = 36π cm³."
+        }
+      ],
+      "transferVariantAr": "كرة نصف قطرها R = 9 cm. احسب القيمة المضبوطة والمدوّرة لمساحتها وحجم جلتها.",
+      "sympyVerified": true,
+      "assistedNeqMastery": true,
+      "qaGate": "published"
+    },
+    {
+      "stepId": "DZ-4AM-TB-CH14-E02-S1",
+      "skillId": "4AM-014",
+      "track": "4AM",
+      "grade": "4AM",
+      "unit": 6,
+      "exerciseId": "DZ-4AM-TB-CH14-E02",
+      "sourceAr": "الكتاب المدرسي الرسمي 4AM — الباب 14: التكبير والتصغير (ص 172)",
+      "subQuestion": "1-2",
+      "actionVerbAr": "استنتج",
+      "points": 3,
+      "titleAr": "تأثير التكبير والتصغير (k² و k³) على المساحات والحجوم",
+      "statementAr": "مخروط دوران ارتفاعه h = 12 cm ومساحة قاعدته B = 45 cm²، نُجري له تصغيراً بنسبة k = 1/3. 1) احسب حجم المخروط الأصلي. 2) استنتج مساحة القاعدة وحجم المخروط المصغّر دون إعادة حساب نصف القطر.",
+      "hasFigure": false,
+      "cascadeRisk": true,
+      "isolatedEntryGivensAr": "علماً أن حجم المخروط الأصلي V = 180 cm³، استنتج B′ و V′ عند التصغير بنسبة k = 1/3.",
+      "prereqSkillIds": [
+        "3AM-014"
+      ],
+      "cognitiveDemand": "reasoning",
+      "triggerClueAr": "عند التصغير بنسبة k: المساحات تُضرب في k² = 1/9، والحجوم تُضرب في k³ = 1/27.",
+      "expectedAnswerAr": "1) V = 180 cm³ | 2) B′ = 5 cm² و V′ = 20/3 cm³ ≈ 6,67 cm³",
+      "acceptedAlternativesAr": "كتابة V′ = 6,7 cm³ عند التدوير إلى 0,1.",
+      "commonTrapAr": "ضرب المساحة والحجم في k = 1/3 مباشرة بدل k² = 1/9 للمساحة و k³ = 1/27 للحجم.",
+      "errorCategory": "proportionality_illusion",
+      "discriminatingProbe": {
+        "promptAr": "عند تكبير مجسم بنسبة k = 2، بكم يُضرب حجمه؟",
+        "answerAr": "يُضرب في 2³ = 8"
+      },
+      "hints": [
+        {
+          "level": 1,
+          "role": "attention",
+          "textAr": "حجم المخروط يساوي ثلث جداء مساحة القاعدة في الارتفاع."
+        },
+        {
+          "level": 2,
+          "role": "tool_selection",
+          "textAr": "في التصغير بنسبة k: الأطوال × k، المساحات × k²، الحجوم × k³."
+        },
+        {
+          "level": 3,
+          "role": "next_step",
+          "textAr": "احسب k² = (1/3)² = 1/9 لـ B′، و k³ = (1/3)³ = 1/27 لـ V′."
+        },
+        {
+          "level": 4,
+          "role": "parallel_model",
+          "textAr": "مثال موازٍ: هرم حجمه 80 cm³ صُغّر بنسبة k = 1/2 يصبح حجمه 80 × (1/8) = 10 cm³."
+        }
+      ],
+      "transferVariantAr": "هرم ارتفاعه 9 cm ومساحة قاعدته 32 cm²، نُجري له تصغيراً بنسبة k = 1/2. احسب حجمه الأصلي ثم مساحة قاعدته وحجمه بعد التصغير.",
+      "sympyVerified": true,
+      "assistedNeqMastery": true,
+      "qaGate": "published"
+    },
+    {
+      "stepId": "DZ-4AM-TB-CH08-E01-S1",
+      "skillId": "4AM-015",
+      "track": "4AM",
+      "grade": "4AM",
+      "unit": 7,
+      "exerciseId": "DZ-4AM-TB-CH08-E01",
+      "sourceAr": "الكتاب المدرسي الرسمي 4AM — الباب 8: الإحصاء (ص 98)",
+      "subQuestion": "1-2",
+      "actionVerbAr": "احسب",
+      "points": 3,
+      "titleAr": "حساب التكرار والتواتر المجمع الصاعد وتفسيره",
+      "statementAr": "توزيع علامات 20 تلميذاً في فرض الرياضيات كالآتي: العلامة 8 (تكرار 3)، العلامة 10 (تكرار 5)، العلامة 12 (تكرار 7)، العلامة 15 (تكرار 5). 1) احسب التكرار المجمع الصاعد لكل علامة. 2) احسب التواتر المجمع الصاعد للعلامة 12، ثم استنتج عدد التلاميذ الذين تحصلوا على علامة أصغر من أو تساوي 12.",
+      "hasFigure": false,
+      "cascadeRisk": false,
+      "isolatedEntryGivensAr": "",
+      "prereqSkillIds": [
+        "3AM-016"
+      ],
+      "cognitiveDemand": "application",
+      "triggerClueAr": "التكرار المجمع الصاعد يجمع التكرارات تدريجياً من الأصغر إلى الأكبر؛ التواتر المجمع الصاعد = التكرار المجمع الصاعد ÷ N.",
+      "expectedAnswerAr": "1) التكرارات المجمعة الصاعدة: 3 ؛ 8 ؛ 15 ؛ 20 | 2) التواتر المجمع الصاعد للعلامة 12 هو 0,75 (75%) وعدد التلاميذ 15 تلميذاً",
+      "acceptedAlternativesAr": "كتابة التواتر على شكل كسر 15/20 = 3/4 أو نسبة مئوية 75%.",
+      "commonTrapAr": "أخذ التكرار البسيط 7 بدل التكرار المجمع الصاعد 15 عند السؤال عن «أصغر من أو تساوي 12».",
+      "errorCategory": "conceptual_confusion",
+      "discriminatingProbe": {
+        "promptAr": "في سلسلة من 25 تلميذاً، إذا كان التكرار المجمع الصاعد لقيمة هو 15، فما تواترها المجمع الصاعد؟",
+        "answerAr": "15/25 = 0,6 (أو 60%)"
+      },
+      "hints": [
+        {
+          "level": 1,
+          "role": "attention",
+          "textAr": "العلامات مرتّبة تصاعدياً (8، 10، 12، 15) والتكرار الكلي N = 20."
+        },
+        {
+          "level": 2,
+          "role": "tool_selection",
+          "textAr": "للحصول على كل تكرار مجمع صاعد، أضف تكرار الخانة الحالية إلى المجموع السابق."
+        },
+        {
+          "level": 3,
+          "role": "next_step",
+          "textAr": "اقسم التكرار المجمع الصاعد للعلامة 12 (وهو 15) على التكرار الكلي 20."
+        },
+        {
+          "level": 4,
+          "role": "parallel_model",
+          "textAr": "مثال موازٍ: إذا كانت التكرارات 2، 4، 4 فإن المجمعة الصاعدة هي 2، 6، 10 وتواتر الثانية 6/10 = 0,6."
+        }
+      ],
+      "transferVariantAr": "لتوزيع 25 تلميذاً حسب العلامات 9 (4)، 11 (6)، 13 (10)، 16 (5): احسب التكرار المجمع الصاعد لكل علامة والتواتر المجمع الصاعد للعلامة 13.",
+      "sympyVerified": true,
+      "assistedNeqMastery": true,
+      "qaGate": "published"
+    },
+    {
+      "stepId": "DZ-4AM-TB-CH08-E02-S1",
+      "skillId": "4AM-015",
+      "track": "4AM",
+      "grade": "4AM",
+      "unit": 7,
+      "exerciseId": "DZ-4AM-TB-CH08-E02",
+      "sourceAr": "الكتاب المدرسي الرسمي 4AM — الباب 8: الإحصاء (ص 99)",
+      "subQuestion": "1-2",
+      "actionVerbAr": "احسب",
+      "points": 3,
+      "titleAr": "حساب التكرار المجمع النازل وتفسير «فأكثر»",
+      "statementAr": "في قسم من 25 تلميذاً توزّعت مدد المراجعة اليومية كالآتي: 30 دقيقة (4 تلاميذ)، 60 دقيقة (9 تلاميذ)، 90 دقيقة (7 تلاميذ)، 120 دقيقة (5 تلاميذ). 1) احسب التكرار المجمع النازل لكل قيمة. 2) استنتج نسبة التلاميذ الذين يراجعون 90 دقيقة فأكثر.",
+      "hasFigure": false,
+      "cascadeRisk": false,
+      "isolatedEntryGivensAr": "",
+      "prereqSkillIds": [
+        "3AM-016"
+      ],
+      "cognitiveDemand": "application",
+      "triggerClueAr": "التكرار المجمع النازل يبدأ من N = 25 ويطرح التكرارات تدريجياً (أو يجمع من الأكبر إلى الأصغر).",
+      "expectedAnswerAr": "1) التكرارات المجمعة النازلة: 25 ؛ 21 ؛ 12 ؛ 5 | 2) النسبة هي 12/25 = 48%",
+      "acceptedAlternativesAr": "كتابة التواتر المجمع النازل 0,48 أو 48%.",
+      "commonTrapAr": "بدء التكرار المجمع النازل من 4 بدل 25، أو نسيان إدراج تلاميذ 90 دقيقة ضمن «90 دقيقة فأكثر».",
+      "errorCategory": "procedural_inversion",
+      "discriminatingProbe": {
+        "promptAr": "ما القيمة التي نكتبها في الخانة الأولى للتكرار المجمع النازل؟",
+        "answerAr": "التكرار الكلي N"
+      },
+      "hints": [
+        {
+          "level": 1,
+          "role": "attention",
+          "textAr": "كم تلميذاً يراجع 30 دقيقة فأكثر؟ كل القسم (25 تلميذاً)."
+        },
+        {
+          "level": 2,
+          "role": "tool_selection",
+          "textAr": "لإيجاد التكرار المجمع النازل للخانة التالية، اطرح تكرار الخانة السابقة (25 − 4 = 21)."
+        },
+        {
+          "level": 3,
+          "role": "next_step",
+          "textAr": "اقسم عدد تلاميذ «90 دقيقة فأكثر» (12) على 25 ثم اضرب في 100."
+        },
+        {
+          "level": 4,
+          "role": "parallel_model",
+          "textAr": "مثال موازٍ: إذا كانت التكرارات 3، 5، 2 (N=10) فإن المجمعة النازلة هي 10، 7، 2."
+        }
+      ],
+      "transferVariantAr": "في فوج من 20 تلميذاً توزّعت أعداد الكتب المقروءة: 1 (3)، 2 (7)، 3 (6)، 4 (4). احسب التكرار المجمع النازل ونسبة من قرأ 3 كتب فأكثر.",
+      "sympyVerified": true,
+      "assistedNeqMastery": true,
+      "qaGate": "published"
+    },
+    {
+      "stepId": "DZ-4AM-TB-CH08-E03-S1",
+      "skillId": "4AM-016",
+      "track": "4AM",
+      "grade": "4AM",
+      "unit": 7,
+      "exerciseId": "DZ-4AM-TB-CH08-E03",
+      "sourceAr": "الكتاب المدرسي الرسمي 4AM — الباب 8: الإحصاء (ص 100)",
+      "subQuestion": "1-2",
+      "actionVerbAr": "عيّن",
+      "points": 3,
+      "titleAr": "تعيين الوسيط (N فردي) والمدى والمتوسط الحسابي",
+      "statementAr": "إليك سلسلة نقط تلميذ في 7 فروض: 14 ؛ 9 ؛ 16 ؛ 11 ؛ 14 ؛ 8 ؛ 12. 1) رتّب السلسلة تصاعدياً وعيّن الوسيط. 2) احسب المدى والمتوسط الحسابي لهذه السلسلة.",
+      "hasFigure": false,
+      "cascadeRisk": false,
+      "isolatedEntryGivensAr": "",
+      "prereqSkillIds": [
+        "4AM-015"
+      ],
+      "cognitiveDemand": "application",
+      "triggerClueAr": "الترتيب التصاعدي إجباري قبل الوسيط؛ N = 7 فردي فالوسيط هو القيمة ذات الرتبة (7+1)/2 = 4.",
+      "expectedAnswerAr": "1) الترتيب: 8 ؛ 9 ؛ 11 ؛ 12 ؛ 14 ؛ 14 ؛ 16 والوسيط 12 | 2) المدى 8 والمتوسط 12",
+      "acceptedAlternativesAr": "الترتيب التنازلي يعطي نفس الوسيط 12.",
+      "commonTrapAr": "أخذ القيمة الرابعة (11) قبل ترتيب السلسلة، أو الخلط بين الوسيط والمدى.",
+      "errorCategory": "skipped_precondition",
+      "discriminatingProbe": {
+        "promptAr": "ما الخطوة الأولى الإجبارية قبل تعيين وسيط سلسلة إحصائية؟",
+        "answerAr": "ترتيب القيم تصاعدياً (أو تنازلياً)"
+      },
+      "hints": [
+        {
+          "level": 1,
+          "role": "attention",
+          "textAr": "السلسلة غير مرتّبة؛ ابدأ بترتيب القيم السبع من الأصغر إلى الأكبر."
+        },
+        {
+          "level": 2,
+          "role": "tool_selection",
+          "textAr": "بما أن N = 7 فردي، الوسيط هو القيمة الرابعة في السلسلة المرتّبة."
+        },
+        {
+          "level": 3,
+          "role": "next_step",
+          "textAr": "المدى = أكبر قيمة − أصغر قيمة (16 − 8)، والمتوسط = مجموع القيم ÷ 7."
+        },
+        {
+          "level": 4,
+          "role": "parallel_model",
+          "textAr": "مثال موازٍ: للسلسلة 5 ؛ 2 ؛ 9 المرتّبة 2 ؛ 5 ؛ 9، الوسيط 5 والمدى 7."
+        }
+      ],
+      "transferVariantAr": "لسلسلة العلامات: 15 ؛ 7 ؛ 13 ؛ 10 ؛ 15. رتّب السلسلة وعيّن الوسيط ثم احسب المدى والمتوسط الحسابي.",
+      "sympyVerified": true,
+      "assistedNeqMastery": true,
+      "qaGate": "published"
+    },
+    {
+      "stepId": "DZ-4AM-TB-CH08-E04-S1",
+      "skillId": "4AM-016",
+      "track": "4AM",
+      "grade": "4AM",
+      "unit": 7,
+      "exerciseId": "DZ-4AM-TB-CH08-E04",
+      "sourceAr": "الكتاب المدرسي الرسمي 4AM — الباب 8: الإحصاء (ص 101)",
+      "subQuestion": "1-2",
+      "actionVerbAr": "عيّن",
+      "points": 3,
+      "titleAr": "تعيين الوسيط (N زوجي) والمدى والمتوسط الحسابي",
+      "statementAr": "إليك سلسلة أوزان 6 طرود بالكيلوغرام: 15 ؛ 10 ؛ 18 ؛ 12 ؛ 14 ؛ 21. 1) رتّب السلسلة تصاعدياً وعيّن الوسيط. 2) احسب المدى والمتوسط الحسابي.",
+      "hasFigure": false,
+      "cascadeRisk": false,
+      "isolatedEntryGivensAr": "",
+      "prereqSkillIds": [
+        "4AM-015"
+      ],
+      "cognitiveDemand": "application",
+      "triggerClueAr": "عندما يكون N = 6 زوجياً، الوسيط هو نصف مجموع القيمتين المركزيتين (الثالثة والرابعة).",
+      "expectedAnswerAr": "1) الترتيب: 10 ؛ 12 ؛ 14 ؛ 15 ؛ 18 ؛ 21 والوسيط 14,5 kg | 2) المدى 11 kg والمتوسط 15 kg",
+      "acceptedAlternativesAr": "كتابة الوسيط 29/2 = 14,5 kg.",
+      "commonTrapAr": "اختيار القيمة الثالثة (14) أو الرابعة (15) وحدها بدل أخذ متوسطهما (14 + 15) ÷ 2.",
+      "errorCategory": "boundary_case_error",
+      "discriminatingProbe": {
+        "promptAr": "لسلسلة مرتّبة من 6 قيم، كيف نحسب الوسيط؟",
+        "answerAr": "نصف مجموع القيمتين الثالثة والرابعة"
+      },
+      "hints": [
+        {
+          "level": 1,
+          "role": "attention",
+          "textAr": "رتّب الأوزان الستة تصاعدياً أولاً: 10 ؛ 12 ؛ 14 ؛ 15 ؛ 18 ؛ 21."
+        },
+        {
+          "level": 2,
+          "role": "tool_selection",
+          "textAr": "بما أن N = 6 زوجي، توجد قيمتان مركزيتان هما الثالثة (14) والرابعة (15)."
+        },
+        {
+          "level": 3,
+          "role": "next_step",
+          "textAr": "احسب الوسيط = (14 + 15) ÷ 2، والمدى = 21 − 10، والمتوسط = 90 ÷ 6."
+        },
+        {
+          "level": 4,
+          "role": "parallel_model",
+          "textAr": "مثال موازٍ: للسلسلة المرتّبة 4 ؛ 6 ؛ 8 ؛ 12، الوسيط هو (6 + 8) ÷ 2 = 7."
+        }
+      ],
+      "transferVariantAr": "لسلسلة درجات حرارة في 6 أيام: 19 ؛ 14 ؛ 22 ؛ 16 ؛ 18 ؛ 25. رتّب السلسلة وعيّن الوسيط والمدى والمتوسط.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
       "qaGate": "published"

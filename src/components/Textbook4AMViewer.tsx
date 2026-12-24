@@ -2,6 +2,9 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   ArrowRight,
   Contrast,
+  KeyRound,
+  Lock,
+  LogOut,
   PanelRightClose,
   PanelRightOpen,
   Printer,
@@ -16,12 +19,24 @@ import {
 } from '../lib/textbook4amMap';
 import {
   buildChapterFragment,
+  clearTextbookChapterCache,
   loadChapterBundle,
   prefetchTextbookChapter,
   resolveChapterNumForPage,
   searchFullTextbook,
+  TextbookAccessDeniedError,
   TextbookSearchResult,
 } from '../lib/textbook4amLoader';
+
+interface TextbookAccessState {
+  checked: boolean;
+  authorized: boolean;
+  role: 'admin' | 'teacher' | 'none';
+  teacherName?: string;
+  allowedChapters: number[] | null;
+  expiresAt?: string | null;
+  reason?: string;
+}
 
 export interface Textbook4AMActionPayload {
   action: 'diagnostic' | 'decortiqueur' | 'skill-map';
@@ -83,6 +98,173 @@ export const Textbook4AMViewer: React.FC<Textbook4AMViewerProps> = ({
   const [viewMode, setViewMode] = useState<'reader' | 'probes'>('reader');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [searchResults, setSearchResults] = useState<TextbookSearchResult[]>([]);
+
+  // Teacher / Admin Access Control State
+  const [accessState, setAccessState] = useState<TextbookAccessState>({
+    checked: embeddedInStudio,
+    authorized: embeddedInStudio,
+    role: embeddedInStudio ? 'admin' : 'none',
+    allowedChapters: null,
+  });
+  const [accessCodeInput, setAccessCodeInput] = useState<string>('');
+  const [unlockBusy, setUnlockBusy] = useState<boolean>(false);
+  const [unlockError, setUnlockError] = useState<string | null>(null);
+
+  const isChapterAllowed = useCallback(
+    (chNum: number): boolean => {
+      if (chNum === 0) return true;
+      if (!accessState.allowedChapters) return true;
+      return accessState.allowedChapters.includes(chNum);
+    },
+    [accessState.allowedChapters]
+  );
+
+  // Check teacher/admin access on mount + handle ?key=... invite links automatically
+  useEffect(() => {
+    if (embeddedInStudio) return;
+    let cancelled = false;
+
+    const checkAccess = async () => {
+      const hashQuery = window.location.hash.includes('?')
+        ? window.location.hash.split('?')[1]
+        : '';
+      const searchParams = new URLSearchParams(hashQuery || window.location.search);
+      const urlKey = (searchParams.get('key') || searchParams.get('code') || '').trim();
+
+      if (urlKey) {
+        try {
+          const unlockRes = await fetch('/api/textbook-4am/unlock', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'same-origin',
+            body: JSON.stringify(
+              urlKey.startsWith('tb4.') ? { inviteToken: urlKey } : { code: urlKey }
+            ),
+          });
+          const data = (await unlockRes.json().catch(() => ({}))) as Partial<TextbookAccessState> & {
+            error?: string;
+          };
+          // Strip ?key=... from URL cleanly
+          const cleanHash = window.location.hash.split('?')[0] || '#textbook-4am';
+          window.history.replaceState(null, '', cleanHash);
+
+          if (!cancelled) {
+            if (unlockRes.ok && data.authorized) {
+              clearTextbookChapterCache();
+              setAccessState({
+                checked: true,
+                authorized: true,
+                role: data.role || 'teacher',
+                teacherName: data.teacherName,
+                allowedChapters: data.allowedChapters ?? null,
+                expiresAt: data.expiresAt ?? null,
+              });
+              setUnlockError(null);
+              return;
+            }
+            setUnlockError(data.error || 'رابط الدعوة غير صالح أو منتهي الصلاحية.');
+          }
+        } catch {
+          if (!cancelled) {
+            setUnlockError('تعذّر التحقق من رابط الدعوة حالياً.');
+          }
+        }
+      }
+
+      try {
+        const res = await fetch('/api/textbook-4am/access-status', {
+          credentials: 'same-origin',
+        });
+        const data = (await res.json().catch(() => ({}))) as Partial<TextbookAccessState>;
+        if (!cancelled) {
+          setAccessState({
+            checked: true,
+            authorized: Boolean(data.authorized),
+            role: data.role || 'none',
+            teacherName: data.teacherName,
+            allowedChapters: data.allowedChapters ?? null,
+            expiresAt: data.expiresAt ?? null,
+            reason: data.reason,
+          });
+        }
+      } catch {
+        if (!cancelled) {
+          setAccessState({
+            checked: true,
+            authorized: false,
+            role: 'none',
+            allowedChapters: null,
+            reason: 'missing',
+          });
+        }
+      }
+    };
+
+    void checkAccess();
+    return () => {
+      cancelled = true;
+    };
+  }, [embeddedInStudio]);
+
+  const handleUnlockSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const clean = accessCodeInput.trim();
+    if (!clean) {
+      setUnlockError('يُرجى إدخال رمز الدخول.');
+      return;
+    }
+    setUnlockBusy(true);
+    setUnlockError(null);
+    try {
+      const res = await fetch('/api/textbook-4am/unlock', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'same-origin',
+        body: JSON.stringify(
+          clean.startsWith('tb4.') ? { inviteToken: clean } : { code: clean }
+        ),
+      });
+      const data = (await res.json().catch(() => ({}))) as Partial<TextbookAccessState> & {
+        error?: string;
+      };
+      if (!res.ok || !data.authorized) {
+        setUnlockError(data.error || 'رمز الدخول غير صحيح.');
+        return;
+      }
+      clearTextbookChapterCache();
+      renderedChapterRef.current = -1;
+      setAccessCodeInput('');
+      setAccessState({
+        checked: true,
+        authorized: true,
+        role: data.role || 'teacher',
+        teacherName: data.teacherName,
+        allowedChapters: data.allowedChapters ?? null,
+        expiresAt: data.expiresAt ?? null,
+      });
+    } catch {
+      setUnlockError('تعذّر الاتصال بالخادم. أعد المحاولة بعد قليل.');
+    } finally {
+      setUnlockBusy(false);
+    }
+  };
+
+  const handleTeacherLock = async () => {
+    try {
+      await fetch('/api/textbook-4am/lock', { method: 'POST', credentials: 'same-origin' });
+    } catch {
+      // ignore
+    }
+    clearTextbookChapterCache();
+    renderedChapterRef.current = -1;
+    setAccessState({
+      checked: true,
+      authorized: false,
+      role: 'none',
+      allowedChapters: null,
+      reason: 'missing',
+    });
+  };
 
   // Keep latest callbacks in refs for Shadow DOM click delegation
   const actionCallbacksRef = useRef({ onTextbookAction, onStartDiagnostic });
@@ -241,6 +423,7 @@ export const Textbook4AMViewer: React.FC<Textbook4AMViewerProps> = ({
 
   // Load single-request server-pre-rendered chapter directly into Shadow DOM
   useEffect(() => {
+    if (!accessState.checked || !accessState.authorized) return;
     let cancelled = false;
 
     const loadAndRender = async () => {
@@ -312,12 +495,29 @@ export const Textbook4AMViewer: React.FC<Textbook4AMViewerProps> = ({
           }
         });
 
-        // Silently warm up next chapter so switching chapters is instant
-        if (chapter.num < 14) {
+        // Silently warm up next chapter if allowed
+        if (chapter.num < 14 && isChapterAllowed(chapter.num + 1)) {
           window.setTimeout(() => prefetchTextbookChapter(chapter.num + 1), 250);
         }
       } catch (err) {
         if (!cancelled) {
+          if (err instanceof TextbookAccessDeniedError) {
+            if (err.reason === 'chapter_locked') {
+              setLoadError(err.message);
+              setLoading(false);
+              return;
+            }
+            setUnlockError(err.message);
+            setAccessState({
+              checked: true,
+              authorized: false,
+              role: 'none',
+              allowedChapters: null,
+              reason: err.reason,
+            });
+            setLoading(false);
+            return;
+          }
           console.error('Failed to load 4AM textbook chapter:', err);
           setLoadError('تعذّر تحميل صفحات هذا الباب. يُرجى المحاولة مجدداً.');
           setLoading(false);
@@ -329,7 +529,15 @@ export const Textbook4AMViewer: React.FC<Textbook4AMViewerProps> = ({
     return () => {
       cancelled = true;
     };
-  }, [activeChapterNum, targetPageReq, ensureShadowDom, scrollToShadowPage]);
+  }, [
+    accessState.checked,
+    accessState.authorized,
+    activeChapterNum,
+    targetPageReq,
+    ensureShadowDom,
+    scrollToShadowPage,
+    isChapterAllowed,
+  ]);
 
   // Trigger live full-book search (lazily indexed on first query)
   useEffect(() => {
@@ -370,28 +578,40 @@ export const Textbook4AMViewer: React.FC<Textbook4AMViewerProps> = ({
 
   const renderChapterRow = (ch: Textbook4AMChapter) => {
     const isActive = activeChapterNum === ch.chapterNumber;
+    const allowed = isChapterAllowed(ch.chapterNumber);
     const idxStr = String(ch.chapterNumber).padStart(2, '0');
     return (
       <li key={ch.chapterNumber}>
         <button
           type="button"
-          onClick={() => jumpToPage(ch.introPageId, false)}
-          className={`group flex w-full items-baseline justify-between gap-2.5 rounded px-2.5 py-2 text-right transition-colors ${
-            isActive
-              ? 'bg-[#EAE6DC] text-[#141413] dark:bg-[#1E232E] dark:text-[#F5F4F0]'
-              : 'text-[#3A3833] hover:bg-[#F1EEE6] hover:text-[#141413] dark:text-[#B4B2AA] dark:hover:bg-[#171B24] dark:hover:text-[#F5F4F0]'
+          disabled={!allowed}
+          onClick={() => allowed && jumpToPage(ch.introPageId, false)}
+          title={!allowed ? 'هذا الباب غير مشمول في صلاحية الدخول الحالية' : undefined}
+          className={`group flex w-full items-baseline justify-between gap-2.5 border-r-2 px-2.5 py-2 text-right transition-colors ${
+            !allowed
+              ? 'cursor-not-allowed border-transparent text-[#9A978E] opacity-60 dark:text-[#5B6170]'
+              : isActive
+                ? 'border-[#25788C] bg-[#EAE6DC] text-[#1B1B1A] dark:border-[#62C3D8] dark:bg-[#1E232E] dark:text-[#F5F4F0]'
+                : 'border-transparent text-[#3A3833] hover:bg-[#F1EEE6] hover:text-[#1B1B1A] dark:text-[#B4B2AA] dark:hover:bg-[#171B24] dark:hover:text-[#F5F4F0]'
           }`}
         >
           <span className="flex min-w-0 items-baseline gap-2">
-            <span className="shrink-0 font-mono text-[11px] tabular-nums text-[#7C7970] dark:text-[#787E8C]">
+            <span
+              className={`shrink-0 font-mono text-[11px] tabular-nums ${
+                isActive && allowed ? 'text-[#25788C] dark:text-[#62C3D8]' : 'text-[#7C7970] dark:text-[#787E8C]'
+              }`}
+            >
               {idxStr}
             </span>
             <span className={`truncate text-[13px] ${isActive ? 'font-bold' : 'font-medium'}`}>
               {ch.titleAr}
             </span>
           </span>
-          <span className="shrink-0 font-mono text-[11px] tabular-nums text-[#8A877E] dark:text-[#6E7482]">
-            {ch.startPage}–{ch.endPage}
+          <span className="inline-flex shrink-0 items-center gap-1 font-mono text-[11px] tabular-nums text-[#8A877E] dark:text-[#6E7482]">
+            {!allowed && <Lock className="h-3 w-3" />}
+            <span>
+              {ch.startPage}–{ch.endPage}
+            </span>
           </span>
         </button>
 
@@ -401,7 +621,7 @@ export const Textbook4AMViewer: React.FC<Textbook4AMViewerProps> = ({
             <button
               type="button"
               onClick={() => jumpToPage(ch.knowledgePageId, true)}
-              className="hover:text-[#141413] hover:underline dark:hover:text-[#F5F4F0]"
+              className="hover:text-[#25788C] hover:underline dark:hover:text-[#62C3D8]"
             >
               معارف
             </button>
@@ -411,7 +631,7 @@ export const Textbook4AMViewer: React.FC<Textbook4AMViewerProps> = ({
             <button
               type="button"
               onClick={() => jumpToPage(ch.methodsPageId, true)}
-              className="hover:text-[#141413] hover:underline dark:hover:text-[#F5F4F0]"
+              className="hover:text-[#25788C] hover:underline dark:hover:text-[#62C3D8]"
             >
               طرائق
             </button>
@@ -421,7 +641,7 @@ export const Textbook4AMViewer: React.FC<Textbook4AMViewerProps> = ({
             <button
               type="button"
               onClick={() => jumpToPage(ch.exercisesPageId, true)}
-              className="hover:text-[#141413] hover:underline dark:hover:text-[#F5F4F0]"
+              className="hover:text-[#25788C] hover:underline dark:hover:text-[#62C3D8]"
             >
               أوظّف
             </button>
@@ -431,7 +651,7 @@ export const Textbook4AMViewer: React.FC<Textbook4AMViewerProps> = ({
             <button
               type="button"
               onClick={() => jumpToPage(ch.checkPageId, true)}
-              className="hover:text-[#141413] hover:underline dark:hover:text-[#F5F4F0]"
+              className="hover:text-[#25788C] hover:underline dark:hover:text-[#62C3D8]"
             >
               أؤكّد
             </button>
@@ -441,36 +661,177 @@ export const Textbook4AMViewer: React.FC<Textbook4AMViewerProps> = ({
     );
   };
 
+  // Gate Screen when teacher/admin is not yet authorized
+  if (!embeddedInStudio && (!accessState.checked || !accessState.authorized)) {
+    return (
+      <div
+        dir="rtl"
+        className="flex min-h-screen flex-col bg-[#E5E3DC] text-[#1B1B1A] dark:bg-[#14171F] dark:text-[#F1EFEA]"
+        style={{ fontFamily: "'Cairo', 'IBM Plex Sans Arabic', 'Tahoma', sans-serif" }}
+      >
+        <header className="flex h-11 shrink-0 items-center justify-between border-b border-[#D4D1C7] bg-[#FAF9F5] px-4 dark:border-[#232732] dark:bg-[#12151C]">
+          <div className="flex items-center gap-2.5">
+            <button
+              type="button"
+              onClick={onBack}
+              className="inline-flex items-center gap-2 text-[#1B1B1A] hover:text-[#25788C] dark:text-[#F1EFEA]"
+            >
+              <span dir="ltr" className="inline-flex items-center gap-1.5 font-mono text-[15px] font-bold">
+                <span className="tracking-[0.22em]">QED</span>
+                <span className="inline-block h-[0.72em] w-[0.72em] rounded-[1px] bg-[#C83E2B]" />
+              </span>
+            </button>
+            <span className="h-[18px] w-px bg-[#D4D1C7] dark:bg-[#232732]" />
+            <span className="text-[13px] font-semibold text-[#4C4B47] dark:text-[#9BA5BE]">
+              الرابعة متوسط · كتاب الرياضيات
+            </span>
+            {onBack && (
+              <button
+                type="button"
+                onClick={onBack}
+                className="inline-flex h-8 items-center gap-1.5 px-2 text-[12.5px] font-semibold text-[#4C4B47] hover:bg-[#F4F5F2] hover:text-[#1B1B1A] dark:text-[#9BA5BE]"
+              >
+                <ArrowRight className="h-3.5 w-3.5" />
+                <span>{backLabel}</span>
+              </button>
+            )}
+          </div>
+          {onToggleDark && (
+            <button
+              type="button"
+              onClick={onToggleDark}
+              className="inline-flex h-8 w-8 items-center justify-center rounded-[3px] border border-[#B8B4A8] bg-white text-[#1B1B1A] dark:border-[#334155] dark:bg-[#11172A] dark:text-[#F1EFEA]"
+              aria-label="تبديل الوضع"
+            >
+              <Contrast className="h-[15px] w-[15px]" />
+            </button>
+          )}
+        </header>
+
+        <main className="mx-auto flex w-full max-w-[540px] flex-1 items-center px-4 py-10">
+          {!accessState.checked ? (
+            <div className="w-full border border-[#9EBCC7] bg-[#D4E6EB] p-8 text-center text-sm text-[#4C4B47] dark:border-[#3B5466] dark:bg-[#18232E] dark:text-[#9BA5BE]">
+              جاري التحقق من صلاحية الدخول…
+            </div>
+          ) : (
+            <section className="w-full border border-[#9EBCC7] bg-[#D4E6EB] p-6 sm:p-7 dark:border-[#3B5466] dark:bg-[#18232E]">
+              <div className="mb-5 flex items-stretch">
+                <div className="flex w-14 shrink-0 items-center justify-center bg-[#C83E2B] text-white">
+                  <Lock className="h-6 w-6" />
+                </div>
+                <div className="flex flex-1 items-center rounded-l-full bg-white px-5 py-2.5 dark:bg-[#11172A]">
+                  <h1 className="text-lg font-extrabold text-[#C83E2B] dark:text-[#FCA5A5]">
+                    الدخول إلى كتاب الرياضيات · 4AM
+                  </h1>
+                </div>
+              </div>
+
+              <div className="border border-[#B7CED6] bg-white p-4 text-sm leading-relaxed text-[#4C4B47] dark:border-[#324859] dark:bg-[#11172A] dark:text-[#9BA5BE]">
+                الوصول إلى النسخة الرقمية لكتاب السنة الرابعة متوسط محصور بالأساتذة المصرّح لهم.
+                أدخل رمز الدعوة الذي استلمته من المشرف أو افتح رابط الدعوة المباشر.
+              </div>
+
+              <form onSubmit={(e) => void handleUnlockSubmit(e)} className="mt-4 border border-[#9EBCC7] bg-[#BDD3DC] p-4 dark:border-[#3B5466] dark:bg-[#1E2C38]">
+                <label className="block text-xs font-bold text-[#C83E2B] dark:text-[#FCA5A5]">
+                  رمز دخول الأستاذ
+                </label>
+                <div className="mt-2 flex gap-2">
+                  <div className="relative flex-1">
+                    <KeyRound className="pointer-events-none absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 text-[#75726A]" />
+                    <input
+                      type="text"
+                      dir="ltr"
+                      value={accessCodeInput}
+                      onChange={(e) => setAccessCodeInput(e.target.value)}
+                      placeholder="QED-4AM-XXXXXX"
+                      autoFocus
+                      className="h-10 w-full border border-[#B7CED6] bg-white pr-9 pl-3 font-mono text-sm font-semibold text-[#1B1B1A] focus:border-[#C83E2B] focus:outline-none dark:border-[#324859] dark:bg-[#11172A] dark:text-[#F1EFEA]"
+                    />
+                  </div>
+                  <button
+                    type="submit"
+                    disabled={unlockBusy}
+                    className="h-10 shrink-0 bg-[#C83E2B] px-5 text-xs font-bold text-white transition-colors hover:bg-[#A93221] disabled:opacity-55"
+                  >
+                    {unlockBusy ? 'جاري التحقق…' : 'فتح الكتاب'}
+                  </button>
+                </div>
+
+                {unlockError && (
+                  <p className="mt-2.5 text-xs font-bold text-[#C83E2B] dark:text-[#FCA5A5]" role="alert">
+                    {unlockError}
+                  </p>
+                )}
+              </form>
+            </section>
+          )}
+        </main>
+      </div>
+    );
+  }
+
   return (
     <div
       dir="rtl"
-      className={`flex flex-col bg-[#F4F1EA] text-[#141413] dark:bg-[#0F1115] dark:text-[#F1EFEA] ${
+      className={`flex flex-col bg-[#E5E3DC] text-[#1B1B1A] dark:bg-[#14171F] dark:text-[#F1EFEA] ${
         embeddedInStudio ? 'h-screen' : 'h-screen min-h-screen'
       }`}
     >
-      {/* Calm 3-Zone Editorial Top Bar (48px single-row, hidden on print) */}
-      <header className="no-print flex h-12 shrink-0 items-center justify-between gap-6 border-b border-[#E0DDD3] bg-[#FAF9F5] px-4 dark:border-[#232732] dark:bg-[#12151C]">
-        {/* Zone 1: Navigation context & single-line book title */}
-        <div className="flex min-w-0 items-center gap-3">
+      {/* Unified QED Archival Top Bar (44px) — Exact Shell Match with Diagnostic Portal */}
+      <header className="no-print grid h-11 shrink-0 grid-cols-[1fr_auto_1fr] items-center gap-3 border-b border-[#D4D1C7] bg-[#FAF9F5] px-4 dark:border-[#232732] dark:bg-[#12151C]">
+        {/* Right (RTL Start): QED Wordmark + Red Square | Level Label | الصفحة الرئيسية | TOC Toggle */}
+        <div className="flex min-w-0 items-center gap-2.5">
+          {!embeddedInStudio && (
+            <>
+              <button
+                type="button"
+                onClick={onBack}
+                className="inline-flex shrink-0 items-center gap-2 text-[#1B1B1A] transition-colors hover:text-[#25788C] dark:text-[#F1EFEA] dark:hover:text-[#62C3D8]"
+                title="العودة إلى الصفحة الرئيسية"
+              >
+                <span
+                  dir="ltr"
+                  className="inline-flex items-center gap-1.5 font-mono text-[15px] font-bold leading-none"
+                >
+                  <span className="tracking-[0.22em]">QED</span>
+                  <span
+                    className="inline-block h-[0.72em] w-[0.72em] shrink-0 rounded-[1px] bg-[#C83E2B] dark:bg-[#FCA5A5]"
+                    aria-hidden="true"
+                  />
+                </span>
+              </button>
+
+              <span className="hidden h-[18px] w-px shrink-0 bg-[#D4D1C7] sm:inline-block dark:bg-[#232732]" aria-hidden="true" />
+            </>
+          )}
+
+          <div className="hidden min-w-0 items-baseline gap-1.5 sm:flex">
+            <span className="truncate whitespace-nowrap text-[13px] font-semibold text-[#4C4B47] dark:text-[#9BA5BE]">
+              الرابعة متوسط
+            </span>
+            <span
+              className="hidden truncate text-[11.5px] text-[#75726A] xl:inline dark:text-[#7E8492]"
+              aria-live="polite"
+            >
+              · {currentPageLabel}
+            </span>
+          </div>
+
           {!embeddedInStudio && onBack && (
             <button
               type="button"
               onClick={onBack}
-              className="inline-flex shrink-0 items-center gap-1.5 text-xs font-medium text-[#57554F] transition-colors hover:text-[#141413] dark:text-[#9CA1AC] dark:hover:text-[#F1EFEA]"
+              className="inline-flex h-8 shrink-0 items-center gap-1.5 px-2 text-[12.5px] font-semibold text-[#4C4B47] transition-colors hover:bg-[#F4F5F2] hover:text-[#1B1B1A] dark:text-[#9BA5BE] dark:hover:bg-[#1A223B] dark:hover:text-[#F1EFEA]"
             >
               <ArrowRight className="h-3.5 w-3.5" />
-              <span className="whitespace-nowrap">{backLabel}</span>
+              <span className="hidden whitespace-nowrap md:inline">{backLabel}</span>
             </button>
-          )}
-
-          {!embeddedInStudio && onBack && (
-            <span className="h-3.5 w-px bg-[#DAD6CB] dark:bg-[#2A2F3D]" aria-hidden="true" />
           )}
 
           <button
             type="button"
             onClick={() => setTocOpen((v) => !v)}
-            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded text-[#57554F] transition-colors hover:bg-[#ECE9E0] hover:text-[#141413] dark:text-[#9CA1AC] dark:hover:bg-[#1D222D] dark:hover:text-[#F1EFEA]"
+            className="inline-flex h-8 w-8 shrink-0 items-center justify-center text-[#4C4B47] transition-colors hover:bg-[#F4F5F2] hover:text-[#1B1B1A] dark:text-[#9BA5BE] dark:hover:bg-[#1A223B] dark:hover:text-[#F1EFEA]"
             title={tocOpen ? 'إخفاء الفهرس' : 'إظهار الفهرس'}
             aria-label={tocOpen ? 'إخفاء الفهرس' : 'إظهار الفهرس'}
           >
@@ -480,65 +841,53 @@ export const Textbook4AMViewer: React.FC<Textbook4AMViewerProps> = ({
               <PanelRightOpen className="h-4 w-4" />
             )}
           </button>
-
-          <div className="flex min-w-0 items-baseline gap-2">
-            <h1 className="truncate whitespace-nowrap text-sm font-bold tracking-tight text-[#141413] dark:text-[#F1EFEA]">
-              كتاب الرياضيات · 4AM
-            </h1>
-            <span
-              className="hidden truncate text-xs text-[#75726A] sm:inline dark:text-[#868B96]"
-              aria-live="polite"
-            >
-              · {currentPageLabel}
-            </span>
-          </div>
         </div>
 
-        {/* Zone 2: Clean typographic view tabs */}
-        <nav className="flex h-full shrink-0 items-center gap-5" aria-label="أوضاع عرض الكتاب">
+        {/* Center: Clean View Mode Tabs (aligned with Diagnostic's centered progress slot) */}
+        <nav className="flex h-full shrink-0 items-center justify-center gap-5" aria-label="أوضاع عرض الكتاب">
           <button
             type="button"
             onClick={() => setViewMode('reader')}
-            className={`relative flex h-full items-center whitespace-nowrap text-xs font-semibold transition-colors ${
+            className={`relative flex h-full items-center whitespace-nowrap text-xs transition-colors ${
               viewMode === 'reader'
-                ? 'text-[#141413] dark:text-[#F1EFEA]'
-                : 'text-[#6B6860] hover:text-[#141413] dark:text-[#8E939E] dark:hover:text-[#F1EFEA]'
+                ? 'font-bold text-[#25788C] dark:text-[#62C3D8]'
+                : 'font-medium text-[#4C4B47] hover:text-[#1B1B1A] dark:text-[#9BA5BE] dark:hover:text-[#F1EFEA]'
             }`}
           >
             <span>الصفحات</span>
             {viewMode === 'reader' && (
-              <span className="absolute inset-x-0 bottom-0 h-[2px] bg-[#141413] dark:bg-[#F1EFEA]" />
+              <span className="absolute inset-x-0 bottom-0 h-[2px] bg-[#25788C] dark:bg-[#62C3D8]" />
             )}
           </button>
 
           <button
             type="button"
             onClick={() => setViewMode('probes')}
-            className={`relative flex h-full items-center whitespace-nowrap text-xs font-semibold transition-colors ${
+            className={`relative flex h-full items-center whitespace-nowrap text-xs transition-colors ${
               viewMode === 'probes'
-                ? 'text-[#141413] dark:text-[#F1EFEA]'
-                : 'text-[#6B6860] hover:text-[#141413] dark:text-[#8E939E] dark:hover:text-[#F1EFEA]'
+                ? 'font-bold text-[#25788C] dark:text-[#62C3D8]'
+                : 'font-medium text-[#4C4B47] hover:text-[#1B1B1A] dark:text-[#9BA5BE] dark:hover:text-[#F1EFEA]'
             }`}
           >
-            <span>مسابير أؤكّد (105)</span>
+            <span>أؤكّد تعلّماتي</span>
             {viewMode === 'probes' && (
-              <span className="absolute inset-x-0 bottom-0 h-[2px] bg-[#141413] dark:bg-[#F1EFEA]" />
+              <span className="absolute inset-x-0 bottom-0 h-[2px] bg-[#25788C] dark:bg-[#62C3D8]" />
             )}
           </button>
         </nav>
 
-        {/* Zone 3: Quiet text utilities + single restrained ink primary action */}
-        <div className="flex shrink-0 items-center gap-4">
+        {/* Left (RTL End): Reader Utilities | Theme Toggle (exact qv2-icon-btn) | Filled Teal Primary Action */}
+        <div className="flex shrink-0 items-center justify-end gap-2.5">
           {viewMode === 'reader' && (
-            <div className="hidden items-center gap-3.5 text-xs md:flex">
+            <div className="hidden items-center gap-3 text-xs lg:flex">
               <button
                 type="button"
                 onClick={() => setQedLayerOn((v) => !v)}
                 aria-pressed={qedLayerOn}
                 className={`whitespace-nowrap transition-colors ${
                   qedLayerOn
-                    ? 'font-semibold text-[#1B3B6F] underline decoration-[#1B3B6F]/50 underline-offset-4 dark:text-[#93C5FD] dark:decoration-[#93C5FD]/50'
-                    : 'text-[#6B6860] hover:text-[#141413] dark:text-[#8E939E] dark:hover:text-[#F1EFEA]'
+                    ? 'font-semibold text-[#25788C] underline decoration-[#25788C]/50 underline-offset-4 dark:text-[#62C3D8]'
+                    : 'text-[#4C4B47] hover:text-[#1B1B1A] dark:text-[#9BA5BE] dark:hover:text-[#F1EFEA]'
                 }`}
                 title="إظهار أو إخفاء روابط التشخيص والتفكيك الذري داخل صفحات الكتاب"
               >
@@ -551,8 +900,8 @@ export const Textbook4AMViewer: React.FC<Textbook4AMViewerProps> = ({
                 aria-pressed={compareOn}
                 className={`whitespace-nowrap transition-colors ${
                   compareOn
-                    ? 'font-semibold text-[#1B3B6F] underline decoration-[#1B3B6F]/50 underline-offset-4 dark:text-[#93C5FD] dark:decoration-[#93C5FD]/50'
-                    : 'text-[#6B6860] hover:text-[#141413] dark:text-[#8E939E] dark:hover:text-[#F1EFEA]'
+                    ? 'font-semibold text-[#25788C] underline decoration-[#25788C]/50 underline-offset-4 dark:text-[#62C3D8]'
+                    : 'text-[#4C4B47] hover:text-[#1B1B1A] dark:text-[#9BA5BE] dark:hover:text-[#F1EFEA]'
                 }`}
                 title="مقارنة صفحة HTML بالنسخة الممسوحة الأصلية (متاحة للصفحات 75–174)"
               >
@@ -562,7 +911,7 @@ export const Textbook4AMViewer: React.FC<Textbook4AMViewerProps> = ({
               <button
                 type="button"
                 onClick={handlePrint}
-                className="inline-flex items-center gap-1 whitespace-nowrap text-[#57554F] transition-colors hover:text-[#141413] dark:text-[#9CA1AC] dark:hover:text-[#F1EFEA]"
+                className="inline-flex items-center gap-1 whitespace-nowrap text-[#4C4B47] transition-colors hover:text-[#1B1B1A] dark:text-[#9BA5BE] dark:hover:text-[#F1EFEA]"
                 title="طباعة الباب الحالي بصيغة A4"
               >
                 <Printer className="h-3.5 w-3.5" />
@@ -571,25 +920,25 @@ export const Textbook4AMViewer: React.FC<Textbook4AMViewerProps> = ({
             </div>
           )}
 
-          {onStartDiagnostic && (
-            <button
-              type="button"
-              onClick={() => onStartDiagnostic('4AM')}
-              className="whitespace-nowrap rounded bg-[#141413] px-3.5 py-1.5 text-xs font-semibold text-[#FAF9F5] transition-colors hover:bg-[#2B2A27] dark:bg-[#F1EFEA] dark:text-[#141413] dark:hover:bg-[#DCD9D0]"
-            >
-              تشخيص 4AM
-            </button>
-          )}
-
           {onToggleDark && !embeddedInStudio && (
             <button
               type="button"
               onClick={onToggleDark}
-              className="inline-flex h-8 w-8 items-center justify-center rounded text-[#57554F] transition-colors hover:bg-[#ECE9E0] hover:text-[#141413] dark:text-[#9CA1AC] dark:hover:bg-[#1D222D] dark:hover:text-[#F1EFEA]"
+              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[3px] border border-[#B8B4A8] bg-white text-[#1B1B1A] transition-colors hover:border-[#25788C] hover:bg-[#E5F3F6] hover:text-[#25788C] dark:border-[#334155] dark:bg-[#11172A] dark:text-[#F1EFEA] dark:hover:border-[#62C3D8] dark:hover:bg-[#62C3D8]/15 dark:hover:text-[#62C3D8]"
               title={darkMode ? 'الوضع النهاري' : 'الوضع الليلي'}
               aria-label={darkMode ? 'الوضع النهاري' : 'الوضع الليلي'}
             >
-              <Contrast className="h-3.5 w-3.5" />
+              <Contrast className="h-[15px] w-[15px]" />
+            </button>
+          )}
+
+          {onStartDiagnostic && (
+            <button
+              type="button"
+              onClick={() => onStartDiagnostic('4AM')}
+              className="inline-flex h-8 items-center whitespace-nowrap rounded-[3px] bg-[#25788C] px-3.5 text-[12.5px] font-semibold text-white transition-colors hover:bg-[#1B5E6F] dark:bg-[#62C3D8] dark:text-[#11172A] dark:hover:bg-[#8CC0CE]"
+            >
+              تشخيص 4AM
             </button>
           )}
         </div>
@@ -598,23 +947,23 @@ export const Textbook4AMViewer: React.FC<Textbook4AMViewerProps> = ({
       {/* Main Split Area: Flat Editorial TOC + Native Shadow-DOM Textbook Stage */}
       <div className="relative flex min-h-0 flex-1 overflow-hidden">
         {tocOpen && (
-          <aside className="no-print flex w-64 shrink-0 flex-col border-l border-[#E0DDD3] bg-[#FAF9F5] dark:border-[#232732] dark:bg-[#12151C]">
+          <aside className="no-print flex w-64 shrink-0 flex-col border-l border-[#D4D1C7] bg-[#FAF9F5] dark:border-[#232732] dark:bg-[#12151C]">
             {/* Minimal border-bottom search input */}
-            <div className="border-b border-[#E8E5DC] px-3 py-2.5 dark:border-[#212530]">
+            <div className="border-b border-[#E5E2D9] px-3 py-2 dark:border-[#212530]">
               <div className="relative">
-                <Search className="pointer-events-none absolute top-1/2 right-2 h-3.5 w-3.5 -translate-y-1/2 text-[#8A877E]" />
+                <Search className="pointer-events-none absolute top-1/2 right-2 h-3.5 w-3.5 -translate-y-1/2 text-[#7C7970]" />
                 <input
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="بحث في الصفحات…"
-                  className="h-8 w-full bg-transparent pr-7 pl-6 text-xs text-[#141413] placeholder:text-[#8A877E] focus:outline-none dark:text-[#F1EFEA] dark:placeholder:text-[#6E7482]"
+                  className="h-7 w-full bg-transparent pr-7 pl-6 text-xs text-[#1B1B1A] placeholder:text-[#7C7970] focus:outline-none dark:text-[#F1EFEA] dark:placeholder:text-[#6E7482]"
                 />
                 {searchQuery && (
                   <button
                     type="button"
                     onClick={() => setSearchQuery('')}
-                    className="absolute top-1/2 left-1.5 -translate-y-1/2 text-[#75726A] hover:text-[#141413] dark:hover:text-[#F1EFEA]"
+                    className="absolute top-1/2 left-1.5 -translate-y-1/2 text-[#75726A] hover:text-[#1B1B1A] dark:hover:text-[#F1EFEA]"
                     aria-label="مسح البحث"
                   >
                     <X className="h-3.5 w-3.5" />
@@ -643,7 +992,7 @@ export const Textbook4AMViewer: React.FC<Textbook4AMViewerProps> = ({
                             onClick={() => jumpToPage(r.pageId, true)}
                             className="block w-full px-2.5 py-2.5 text-right transition-colors hover:bg-[#F1EEE6] dark:hover:bg-[#171B24]"
                           >
-                            <div className="text-xs font-semibold text-[#1B3B6F] dark:text-[#93C5FD]">
+                            <div className="text-xs font-semibold text-[#25788C] dark:text-[#62C3D8]">
                               {r.label}
                             </div>
                             <p className="mt-0.5 line-clamp-2 text-[11px] leading-relaxed text-[#5C5A54] dark:text-[#989DA8]">
@@ -663,10 +1012,10 @@ export const Textbook4AMViewer: React.FC<Textbook4AMViewerProps> = ({
                       <button
                         type="button"
                         onClick={() => jumpToPage('page-cover', false)}
-                        className={`flex w-full items-baseline justify-between rounded px-2.5 py-1.5 text-right text-[13px] transition-colors ${
+                        className={`flex w-full items-baseline justify-between border-r-2 px-2.5 py-1.5 text-right text-[13px] transition-colors ${
                           activeChapterNum === 0
-                            ? 'bg-[#EAE6DC] font-bold text-[#141413] dark:bg-[#1E232E] dark:text-[#F5F4F0]'
-                            : 'font-medium text-[#3A3833] hover:bg-[#F1EEE6] dark:text-[#B4B2AA] dark:hover:bg-[#171B24]'
+                            ? 'border-[#25788C] bg-[#EAE6DC] font-bold text-[#1B1B1A] dark:border-[#62C3D8] dark:bg-[#1E232E] dark:text-[#F5F4F0]'
+                            : 'border-transparent font-medium text-[#3A3833] hover:bg-[#F1EEE6] dark:text-[#B4B2AA] dark:hover:bg-[#171B24]'
                         }`}
                       >
                         <span>الغلاف والفهرس</span>
@@ -695,6 +1044,36 @@ export const Textbook4AMViewer: React.FC<Textbook4AMViewerProps> = ({
                 </div>
               )}
             </nav>
+
+            {/* Quiet Teacher Session Footer in TOC */}
+            {!embeddedInStudio && accessState.role === 'teacher' && (
+              <div className="border-t border-[#D4D1C7] bg-[#F4F5F2] px-3 py-2.5 text-[11.5px] dark:border-[#232732] dark:bg-[#151923]">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="min-w-0">
+                    <div className="truncate font-bold text-[#1B1B1A] dark:text-[#F1EFEA]">
+                      {accessState.teacherName || 'أستاذ مصرّح له'}
+                    </div>
+                    <div className="text-[10.5px] text-[#75726A] dark:text-[#868B96]">
+                      {accessState.allowedChapters
+                        ? `${accessState.allowedChapters.length} أبواب متاحة`
+                        : 'كل الأبواب (14)'}
+                      {accessState.expiresAt
+                        ? ` · حتى ${new Date(accessState.expiresAt).toLocaleDateString('ar-DZ')}`
+                        : ''}
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => void handleTeacherLock()}
+                    className="inline-flex h-7 w-7 shrink-0 items-center justify-center text-[#4C4B47] hover:bg-[#EAE6DC] hover:text-[#C83E2B] dark:text-[#9BA5BE]"
+                    title="تسجيل خروج الأستاذ"
+                    aria-label="تسجيل خروج الأستاذ"
+                  >
+                    <LogOut className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+              </div>
+            )}
           </aside>
         )}
 
@@ -712,22 +1091,22 @@ export const Textbook4AMViewer: React.FC<Textbook4AMViewerProps> = ({
 
           {loading && viewMode === 'reader' && (
             <div className="no-print pointer-events-none absolute inset-0 z-10 flex items-center justify-center bg-[#E5E3DC]/80 dark:bg-[#14171F]/80">
-              <span className="text-xs font-medium text-[#57554F] dark:text-[#9CA1AC]">
+              <span className="text-xs font-medium text-[#4C4B47] dark:text-[#9CA1AC]">
                 جاري فتح الباب…
               </span>
             </div>
           )}
 
           {loadError && viewMode === 'reader' && (
-            <div className="no-print absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-[#F4F1EA] p-6 text-center dark:bg-[#0F1115]">
-              <p className="text-sm font-medium text-[#B53D32] dark:text-[#FCA5A5]">{loadError}</p>
+            <div className="no-print absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-[#E5E3DC] p-6 text-center dark:bg-[#14171F]">
+              <p className="text-sm font-medium text-[#C83E2B] dark:text-[#FCA5A5]">{loadError}</p>
               <button
                 type="button"
                 onClick={() => {
                   renderedChapterRef.current = -1;
                   setTargetPageReq((prev) => ({ ...prev, seq: prev.seq + 1 }));
                 }}
-                className="rounded bg-[#141413] px-4 py-1.5 text-xs font-semibold text-[#FAF9F5] dark:bg-[#F1EFEA] dark:text-[#141413]"
+                className="border border-[#1B1B1A] px-4 py-1.5 text-xs font-semibold text-[#1B1B1A] hover:bg-[#1B1B1A] hover:text-[#FAF9F5] dark:border-[#F1EFEA] dark:text-[#F1EFEA]"
               >
                 إعادة المحاولة
               </button>

@@ -1201,7 +1201,9 @@ export function classifySubQuestion(params: {
   const isCalculus =
     isHigh && /نهاية|مشتقة|أصلية|تكامل|ln|exp|e\^|أسية|لوغاريتم|متتالية|حد\s+عام/.test(localText);
   const isAlgebra =
-    /معادلة|انشر|بسّط|حلّل|متطابقة|دالة|جذر|PGCD|PPCM|x|y|عبارة\s+حرفية/.test(localText);
+    /معادلة|انشر|بسّط|حلّل|متطابقة|دالة|جذر|√|نطّق|مقام|ناطق|\/|PGCD|PPCM|x|y|عبارة\s+حرفية/.test(
+      localText
+    );
   const isGeometryCalc =
     /زاوية|مثلث|طالس|فيثاغورس|دائرة|مساحة|محيط|حجم|قطعة|طول|شعاع|معلم|مستقيم/.test(localText);
 
