@@ -192,7 +192,12 @@ export const TextbookAccessManager: React.FC<TextbookAccessManagerProps> = ({ ed
 
         <div className="flex items-center gap-3 text-xs">
           <span className="border border-[#D4D1C7] bg-[#FAF9F5] px-2.5 py-1 font-semibold text-[#4C4B47] dark:border-[#2A3150] dark:bg-[#12151C] dark:text-[#9BA5BE]">
-            التخزين: {storageMode === 'firestore' ? 'Firebase Firestore' : 'ملف محلي + رموز موقّعة'}
+            التخزين:{' '}
+            {storageMode === 'redis'
+              ? 'Upstash Redis'
+              : storageMode === 'firestore'
+                ? 'Firebase Firestore'
+                : 'ملف محلي + رموز موقّعة'}
           </span>
           <button
             type="button"

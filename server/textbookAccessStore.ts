@@ -21,7 +21,7 @@ export interface TextbookAccessGrant {
   accessCount: number;
 }
 
-export type AccessStorageMode = 'firestore' | 'local_file' | 'memory';
+export type AccessStorageMode = 'redis' | 'firestore' | 'local_file' | 'memory';
 
 export interface VerifiedTextbookAccess {
   authorized: boolean;
@@ -43,6 +43,7 @@ interface SignedTeacherSessionPayload {
 }
 
 const FIRESTORE_COLLECTION = 'qed_textbook_4am_grants';
+const REDIS_HASH_KEY = 'qed:tb4:grants';
 const LOCAL_STORE_PATH = path.resolve(__dirname, './data/textbook_access_grants.json');
 const EPHEMERAL_FALLBACK_KEY = crypto.randomBytes(32);
 
@@ -50,6 +51,42 @@ let memoryGrants = new Map<string, TextbookAccessGrant>();
 let detectedMode: AccessStorageMode | null = null;
 let firestoreAvailable: boolean | null = null;
 let localLoaded = false;
+
+function getUpstashConfig(): { url: string; token: string } | null {
+  const url = (
+    process.env.UPSTASH_REDIS_REST_URL ||
+    process.env.KV_REST_API_URL ||
+    ''
+  ).trim().replace(/\/+$/, '');
+  const token = (
+    process.env.UPSTASH_REDIS_REST_TOKEN ||
+    process.env.KV_REST_API_TOKEN ||
+    ''
+  ).trim();
+  if (!url || !token) return null;
+  return { url, token };
+}
+
+async function redisCommand<T = unknown>(command: string[]): Promise<T | null> {
+  const cfg = getUpstashConfig();
+  if (!cfg) return null;
+  try {
+    const res = await fetch(cfg.url, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${cfg.token}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(command),
+      signal: AbortSignal.timeout(5000),
+    });
+    if (!res.ok) return null;
+    const json = (await res.json()) as { result?: T };
+    return json.result ?? null;
+  } catch {
+    return null;
+  }
+}
 
 function getFirebaseProjectId(): string | null {
   const envId = process.env.FIREBASE_PROJECT_ID?.trim();
@@ -256,12 +293,29 @@ function persistLocalBestEffort(): void {
 }
 
 export async function getAccessStorageMode(): Promise<AccessStorageMode> {
+  if (getUpstashConfig()) return 'redis';
   if (await probeFirestore()) return 'firestore';
   ensureLocalLoaded();
   return detectedMode || 'local_file';
 }
 
 export async function listTextbookGrants(): Promise<TextbookAccessGrant[]> {
+  if (getUpstashConfig()) {
+    const rawList = await redisCommand<string[]>(['HVALS', REDIS_HASH_KEY]);
+    if (Array.isArray(rawList)) {
+      const list: TextbookAccessGrant[] = [];
+      for (const item of rawList) {
+        try {
+          const parsed = JSON.parse(item) as TextbookAccessGrant;
+          if (parsed?.id && parsed?.code) list.push(parsed);
+        } catch {
+          // ignore malformed entry
+        }
+      }
+      memoryGrants = new Map(list.map((g) => [g.id, g]));
+      return list.sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+    }
+  }
   if (await probeFirestore()) {
     const base = getFirestoreBaseUrl()!;
     try {
@@ -299,6 +353,10 @@ export async function findGrantById(id: string): Promise<TextbookAccessGrant | n
 
 async function saveGrant(grant: TextbookAccessGrant): Promise<TextbookAccessGrant> {
   memoryGrants.set(grant.id, grant);
+  if (getUpstashConfig()) {
+    const ok = await redisCommand(['HSET', REDIS_HASH_KEY, grant.id, JSON.stringify(grant)]);
+    if (ok !== null) return grant;
+  }
   if (await probeFirestore()) {
     const base = getFirestoreBaseUrl()!;
     try {
@@ -398,6 +456,10 @@ export async function deleteTextbookGrant(id: string): Promise<boolean> {
   const existing = await findGrantById(id);
   if (!existing) return false;
   memoryGrants.delete(id);
+  if (getUpstashConfig()) {
+    await redisCommand(['HDEL', REDIS_HASH_KEY, id]);
+    return true;
+  }
   if (await probeFirestore()) {
     const base = getFirestoreBaseUrl()!;
     try {
