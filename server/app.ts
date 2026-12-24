@@ -454,6 +454,8 @@ function requireEducatorAuth(req: Request, res: Response, next: NextFunction): v
 }
 
 function isEducatorRestrictedAssetPath(normalizedLowerPath: string): boolean {
+  // Student-facing 4AM textbook probes are public in production bundles too
+  if (normalizedLowerPath === '/src/data/textbook4amprobes.json') return false;
   // Production code-split Educator chunk
   if (normalizedLowerPath.startsWith('/assets/educatorstudioshell')) return true;
   // Dev-mode Educator-only modules & curriculum graph data
