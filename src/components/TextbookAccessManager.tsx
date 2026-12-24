@@ -261,7 +261,7 @@ export const TextbookAccessManager: React.FC<TextbookAccessManagerProps> = ({ ed
             <select
               value={expiryPreset}
               onChange={(e) => setExpiryPreset(e.target.value as '7' | '30' | '90' | 'never')}
-              className="h-9 w-full border border-[#B8B4A8] bg-[#FAF9F5] px-3 text-xs font-semibold focus:border-[#25788C] focus:outline-none dark:border-[#334155] dark:bg-[#151A2C]"
+              className="w-full border border-[#B8B4A8] bg-[#FAF9F5] px-3 py-2 text-xs leading-normal font-semibold focus:border-[#25788C] focus:outline-none dark:border-[#334155] dark:bg-[#151A2C]"
             >
               <option value="7">7 أيام</option>
               <option value="30">30 يوماً</option>

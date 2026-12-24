@@ -966,6 +966,8 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
           packet={paperPacket}
           hasEducatorAuth={Boolean(localEducatorToken)}
           regenerating={paperBusy}
+          darkMode={darkMode}
+          onToggleDark={onToggleDark}
           onRegenerate={() => void handleGeneratePaperPacket()}
           onSwitchPacketMode={(mode) => void handleGeneratePaperPacket(undefined, mode)}
           onOpenTextbookPage={onOpenTextbook4AM}

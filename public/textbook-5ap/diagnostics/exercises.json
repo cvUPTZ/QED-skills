@@ -1,0 +1,672 @@
+[
+  {
+    "id": "5AP-TB-CH01-EX01",
+    "grade": "5AP",
+    "chapter": 1,
+    "book_page": 22,
+    "section": "exercises",
+    "num": 1,
+    "skills": [
+      "5AP-001"
+    ]
+  },
+  {
+    "id": "5AP-TB-CH01-EX02",
+    "grade": "5AP",
+    "chapter": 1,
+    "book_page": 22,
+    "section": "exercises",
+    "num": 2,
+    "skills": [
+      "5AP-001"
+    ]
+  },
+  {
+    "id": "5AP-TB-CH01-EX03",
+    "grade": "5AP",
+    "chapter": 1,
+    "book_page": 22,
+    "section": "exercises",
+    "num": 3,
+    "skills": [
+      "5AP-002"
+    ]
+  },
+  {
+    "id": "5AP-TB-CH01-EX04",
+    "grade": "5AP",
+    "chapter": 1,
+    "book_page": 22,
+    "section": "exercises",
+    "num": 4,
+    "skills": [
+      "5AP-002"
+    ]
+  },
+  {
+    "id": "5AP-TB-CH01-EX05",
+    "grade": "5AP",
+    "chapter": 1,
+    "book_page": 22,
+    "section": "exercises",
+    "num": 5,
+    "skills": [
+      "5AP-004"
+    ]
+  },
+  {
+    "id": "5AP-TB-CH01-EX06",
+    "grade": "5AP",
+    "chapter": 1,
+    "book_page": 22,
+    "section": "exercises",
+    "num": 6,
+    "skills": [
+      "5AP-003",
+      "5AP-004"
+    ]
+  },
+  {
+    "id": "5AP-TB-CH01-EX07",
+    "grade": "5AP",
+    "chapter": 1,
+    "book_page": 34,
+    "section": "exercises",
+    "num": 7,
+    "skills": [
+      "5AP-001"
+    ]
+  },
+  {
+    "id": "5AP-TB-CH01-EX08",
+    "grade": "5AP",
+    "chapter": 1,
+    "book_page": 34,
+    "section": "exercises",
+    "num": 8,
+    "skills": [
+      "5AP-001"
+    ]
+  },
+  {
+    "id": "5AP-TB-CH01-EX09",
+    "grade": "5AP",
+    "chapter": 1,
+    "book_page": 34,
+    "section": "exercises",
+    "num": 9,
+    "skills": [
+      "5AP-002"
+    ]
+  },
+  {
+    "id": "5AP-TB-CH01-EX10",
+    "grade": "5AP",
+    "chapter": 1,
+    "book_page": 34,
+    "section": "exercises",
+    "num": 10,
+    "skills": [
+      "5AP-002"
+    ]
+  },
+  {
+    "id": "5AP-TB-CH01-EX11",
+    "grade": "5AP",
+    "chapter": 1,
+    "book_page": 34,
+    "section": "exercises",
+    "num": 11,
+    "skills": [
+      "5AP-004"
+    ]
+  },
+  {
+    "id": "5AP-TB-CH01-EX12",
+    "grade": "5AP",
+    "chapter": 1,
+    "book_page": 34,
+    "section": "exercises",
+    "num": 12,
+    "skills": [
+      "5AP-002",
+      "5AP-003"
+    ]
+  },
+  {
+    "id": "5AP-TB-CH02-EX01",
+    "grade": "5AP",
+    "chapter": 2,
+    "book_page": 46,
+    "section": "exercises",
+    "num": 1,
+    "skills": [
+      "5AP-008"
+    ]
+  },
+  {
+    "id": "5AP-TB-CH02-EX02",
+    "grade": "5AP",
+    "chapter": 2,
+    "book_page": 46,
+    "section": "exercises",
+    "num": 2,
+    "skills": [
+      "5AP-008"
+    ]
+  },
+  {
+    "id": "5AP-TB-CH02-EX03",
+    "grade": "5AP",
+    "chapter": 2,
+    "book_page": 46,
+    "section": "exercises",
+    "num": 3,
+    "skills": [
+      "5AP-001"
+    ]
+  },
+  {
+    "id": "5AP-TB-CH02-EX04",
+    "grade": "5AP",
+    "chapter": 2,
+    "book_page": 46,
+    "section": "exercises",
+    "num": 4,
+    "skills": [
+      "5AP-007"
+    ]
+  },
+  {
+    "id": "5AP-TB-CH02-EX05",
+    "grade": "5AP",
+    "chapter": 2,
+    "book_page": 46,
+    "section": "exercises",
+    "num": 5,
+    "skills": [
+      "5AP-007"
+    ]
+  },
+  {
+    "id": "5AP-TB-CH02-EX06",
+    "grade": "5AP",
+    "chapter": 2,
+    "book_page": 46,
+    "section": "exercises",
+    "num": 6,
+    "skills": [
+      "5AP-012"
+    ]
+  },
+  {
+    "id": "5AP-TB-CH02-EX07",
+    "grade": "5AP",
+    "chapter": 2,
+    "book_page": 46,
+    "section": "exercises",
+    "num": 7,
+    "skills": [
+      "5AP-010"
+    ]
+  },
+  {
+    "id": "5AP-TB-CH02-EX08",
+    "grade": "5AP",
+    "chapter": 2,
+    "book_page": 46,
+    "section": "exercises",
+    "num": 8,
+    "skills": [
+      "5AP-010",
+      "5AP-012"
+    ]
+  },
+  {
+    "id": "5AP-TB-CH02-EX01",
+    "grade": "5AP",
+    "chapter": 2,
+    "book_page": 60,
+    "section": "exercises",
+    "num": 1,
+    "skills": [
+      "5AP-006"
+    ]
+  },
+  {
+    "id": "5AP-TB-CH02-EX02",
+    "grade": "5AP",
+    "chapter": 2,
+    "book_page": 60,
+    "section": "exercises",
+    "num": 2,
+    "skills": [
+      "5AP-006"
+    ]
+  },
+  {
+    "id": "5AP-TB-CH02-EX03",
+    "grade": "5AP",
+    "chapter": 2,
+    "book_page": 60,
+    "section": "exercises",
+    "num": 3,
+    "skills": [
+      "5AP-007"
+    ]
+  },
+  {
+    "id": "5AP-TB-CH02-EX04",
+    "grade": "5AP",
+    "chapter": 2,
+    "book_page": 60,
+    "section": "exercises",
+    "num": 4,
+    "skills": [
+      "5AP-012"
+    ]
+  },
+  {
+    "id": "5AP-TB-CH02-EX05",
+    "grade": "5AP",
+    "chapter": 2,
+    "book_page": 60,
+    "section": "exercises",
+    "num": 5,
+    "skills": [
+      "5AP-015"
+    ]
+  },
+  {
+    "id": "5AP-TB-CH02-EX06",
+    "grade": "5AP",
+    "chapter": 2,
+    "book_page": 60,
+    "section": "exercises",
+    "num": 6,
+    "skills": [
+      "5AP-015"
+    ]
+  },
+  {
+    "id": "5AP-TB-CH02-EX07",
+    "grade": "5AP",
+    "chapter": 2,
+    "book_page": 60,
+    "section": "exercises",
+    "num": 7,
+    "skills": [
+      "5AP-008"
+    ]
+  },
+  {
+    "id": "5AP-TB-CH02-EX08",
+    "grade": "5AP",
+    "chapter": 2,
+    "book_page": 60,
+    "section": "exercises",
+    "num": 8,
+    "skills": [
+      "5AP-006",
+      "5AP-007"
+    ]
+  },
+  {
+    "id": "5AP-TB-CH03-EX01",
+    "grade": "5AP",
+    "chapter": 3,
+    "book_page": 73,
+    "section": "exercises",
+    "num": 1,
+    "skills": [
+      "5AP-010"
+    ]
+  },
+  {
+    "id": "5AP-TB-CH03-EX02",
+    "grade": "5AP",
+    "chapter": 3,
+    "book_page": 73,
+    "section": "exercises",
+    "num": 2,
+    "skills": [
+      "5AP-010"
+    ]
+  },
+  {
+    "id": "5AP-TB-CH03-EX03",
+    "grade": "5AP",
+    "chapter": 3,
+    "book_page": 73,
+    "section": "exercises",
+    "num": 3,
+    "skills": [
+      "5AP-011",
+      "5AP-012"
+    ]
+  },
+  {
+    "id": "5AP-TB-CH03-EX04",
+    "grade": "5AP",
+    "chapter": 3,
+    "book_page": 73,
+    "section": "exercises",
+    "num": 4,
+    "skills": [
+      "5AP-011"
+    ]
+  },
+  {
+    "id": "5AP-TB-CH03-EX05",
+    "grade": "5AP",
+    "chapter": 3,
+    "book_page": 73,
+    "section": "exercises",
+    "num": 5,
+    "skills": [
+      "5AP-013"
+    ]
+  },
+  {
+    "id": "5AP-TB-CH03-EX06",
+    "grade": "5AP",
+    "chapter": 3,
+    "book_page": 73,
+    "section": "exercises",
+    "num": 6,
+    "skills": [
+      "5AP-015"
+    ]
+  },
+  {
+    "id": "5AP-TB-CH03-EX07",
+    "grade": "5AP",
+    "chapter": 3,
+    "book_page": 73,
+    "section": "exercises",
+    "num": 7,
+    "skills": [
+      "5AP-009",
+      "5AP-017"
+    ]
+  },
+  {
+    "id": "5AP-TB-CH03-EX08",
+    "grade": "5AP",
+    "chapter": 3,
+    "book_page": 73,
+    "section": "exercises",
+    "num": 8,
+    "skills": [
+      "5AP-009",
+      "5AP-017"
+    ]
+  },
+  {
+    "id": "5AP-TB-CH03-EX09",
+    "grade": "5AP",
+    "chapter": 3,
+    "book_page": 86,
+    "section": "exercises",
+    "num": 9,
+    "skills": [
+      "5AP-011"
+    ]
+  },
+  {
+    "id": "5AP-TB-CH03-EX10",
+    "grade": "5AP",
+    "chapter": 3,
+    "book_page": 86,
+    "section": "exercises",
+    "num": 10,
+    "skills": [
+      "5AP-013"
+    ]
+  },
+  {
+    "id": "5AP-TB-CH03-EX11",
+    "grade": "5AP",
+    "chapter": 3,
+    "book_page": 86,
+    "section": "exercises",
+    "num": 11,
+    "skills": [
+      "5AP-015"
+    ]
+  },
+  {
+    "id": "5AP-TB-CH03-EX12",
+    "grade": "5AP",
+    "chapter": 3,
+    "book_page": 86,
+    "section": "exercises",
+    "num": 12,
+    "skills": [
+      "5AP-015"
+    ]
+  },
+  {
+    "id": "5AP-TB-CH03-EX13",
+    "grade": "5AP",
+    "chapter": 3,
+    "book_page": 86,
+    "section": "exercises",
+    "num": 13,
+    "skills": [
+      "5AP-006",
+      "5AP-012"
+    ]
+  },
+  {
+    "id": "5AP-TB-CH03-EX14",
+    "grade": "5AP",
+    "chapter": 3,
+    "book_page": 86,
+    "section": "exercises",
+    "num": 14,
+    "skills": [
+      "5AP-005"
+    ]
+  },
+  {
+    "id": "5AP-TB-CH03-EX15",
+    "grade": "5AP",
+    "chapter": 3,
+    "book_page": 86,
+    "section": "exercises",
+    "num": 15,
+    "skills": [
+      "5AP-005",
+      "5AP-010"
+    ]
+  },
+  {
+    "id": "5AP-TB-CH03-EX16",
+    "grade": "5AP",
+    "chapter": 3,
+    "book_page": 86,
+    "section": "exercises",
+    "num": 16,
+    "skills": [
+      "5AP-014"
+    ]
+  },
+  {
+    "id": "5AP-TB-CH04-EX01",
+    "grade": "5AP",
+    "chapter": 4,
+    "book_page": 98,
+    "section": "exercises",
+    "num": 1,
+    "skills": [
+      "5AP-018"
+    ]
+  },
+  {
+    "id": "5AP-TB-CH04-EX02",
+    "grade": "5AP",
+    "chapter": 4,
+    "book_page": 98,
+    "section": "exercises",
+    "num": 2,
+    "skills": [
+      "5AP-018"
+    ]
+  },
+  {
+    "id": "5AP-TB-CH04-EX03",
+    "grade": "5AP",
+    "chapter": 4,
+    "book_page": 98,
+    "section": "exercises",
+    "num": 3,
+    "skills": [
+      "5AP-008"
+    ]
+  },
+  {
+    "id": "5AP-TB-CH04-EX04",
+    "grade": "5AP",
+    "chapter": 4,
+    "book_page": 98,
+    "section": "exercises",
+    "num": 4,
+    "skills": [
+      "5AP-012"
+    ]
+  },
+  {
+    "id": "5AP-TB-CH04-EX05",
+    "grade": "5AP",
+    "chapter": 4,
+    "book_page": 98,
+    "section": "exercises",
+    "num": 5,
+    "skills": [
+      "5AP-019"
+    ]
+  },
+  {
+    "id": "5AP-TB-CH04-EX06",
+    "grade": "5AP",
+    "chapter": 4,
+    "book_page": 98,
+    "section": "exercises",
+    "num": 6,
+    "skills": [
+      "5AP-019"
+    ]
+  },
+  {
+    "id": "5AP-TB-CH04-EX07",
+    "grade": "5AP",
+    "chapter": 4,
+    "book_page": 98,
+    "section": "exercises",
+    "num": 7,
+    "skills": [
+      "5AP-014"
+    ]
+  },
+  {
+    "id": "5AP-TB-CH04-EX08",
+    "grade": "5AP",
+    "chapter": 4,
+    "book_page": 98,
+    "section": "exercises",
+    "num": 8,
+    "skills": [
+      "5AP-014"
+    ]
+  },
+  {
+    "id": "5AP-TB-CH04-EX01",
+    "grade": "5AP",
+    "chapter": 4,
+    "book_page": 108,
+    "section": "exercises",
+    "num": 1,
+    "skills": [
+      "5AP-012"
+    ]
+  },
+  {
+    "id": "5AP-TB-CH04-EX02",
+    "grade": "5AP",
+    "chapter": 4,
+    "book_page": 108,
+    "section": "exercises",
+    "num": 2,
+    "skills": [
+      "5AP-012"
+    ]
+  },
+  {
+    "id": "5AP-TB-CH04-EX03",
+    "grade": "5AP",
+    "chapter": 4,
+    "book_page": 108,
+    "section": "exercises",
+    "num": 3,
+    "skills": [
+      "5AP-016"
+    ]
+  },
+  {
+    "id": "5AP-TB-CH04-EX04",
+    "grade": "5AP",
+    "chapter": 4,
+    "book_page": 108,
+    "section": "exercises",
+    "num": 4,
+    "skills": [
+      "5AP-016"
+    ]
+  },
+  {
+    "id": "5AP-TB-CH04-EX05",
+    "grade": "5AP",
+    "chapter": 4,
+    "book_page": 108,
+    "section": "exercises",
+    "num": 5,
+    "skills": [
+      "5AP-014"
+    ]
+  },
+  {
+    "id": "5AP-TB-CH04-EX06",
+    "grade": "5AP",
+    "chapter": 4,
+    "book_page": 108,
+    "section": "exercises",
+    "num": 6,
+    "skills": [
+      "5AP-014"
+    ]
+  },
+  {
+    "id": "5AP-TB-CH04-EX07",
+    "grade": "5AP",
+    "chapter": 4,
+    "book_page": 108,
+    "section": "exercises",
+    "num": 7,
+    "skills": [
+      "5AP-019",
+      "5AP-020"
+    ]
+  },
+  {
+    "id": "5AP-TB-CH04-EX08",
+    "grade": "5AP",
+    "chapter": 4,
+    "book_page": 108,
+    "section": "exercises",
+    "num": 8,
+    "skills": [
+      "5AP-020"
+    ]
+  }
+]

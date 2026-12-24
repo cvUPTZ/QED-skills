@@ -456,12 +456,12 @@ export const Textbook4AMProbesPanel: React.FC<Textbook4AMProbesPanelProps> = ({
                         key={idx}
                         type="button"
                         onClick={() => handleSelectOption(probe.id, idx)}
-                        className={`flex items-start gap-2 border px-3 py-2.5 text-right text-sm text-[#1B1B1A] transition-colors dark:text-[#F1EFEA] ${optionStyle}`}
+                        className={`flex items-start gap-2 border px-2.5 py-2.5 text-right text-[13.5px] text-[#1B1B1A] transition-colors dark:text-[#F1EFEA] ${optionStyle}`}
                       >
                         <span className="mt-0.5 shrink-0 font-mono text-xs font-extrabold tabular-nums text-[#4C4B47] dark:text-[#9BA5BE]">
                           ({idx + 1})
                         </span>
-                        <div className="min-w-0 flex-1 overflow-x-auto leading-snug">
+                        <div className="min-w-0 flex-1 overflow-x-auto leading-snug [text-wrap:pretty]">
                           <SafeProbeContent html={optHtml} idPrefix={`${probe.id}-opt-${idx}`} />
                         </div>
                         {isAnswered && isSelected && (

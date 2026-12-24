@@ -1,0 +1,19 @@
+{
+  "grade": "5AP",
+  "title": "كتاب الرياضيات · السنة الخامسة ابتدائي (الجيل الثاني)",
+  "cycle": "primary",
+  "source_pdf": "كتاب الرياضيات للسنة الخامسة ابتدائي - الجيل الثاني.pdf",
+  "pdf_pages": 113,
+  "page_size_mm": [
+    208.0,
+    295.0
+  ],
+  "pdf_page_offset": 1,
+  "chapter_files": [
+    "chapters/front-matter.html",
+    "chapters/chapter-01.html",
+    "chapters/chapter-02.html",
+    "chapters/chapter-03.html",
+    "chapters/chapter-04.html"
+  ]
+}

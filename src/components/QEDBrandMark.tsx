@@ -21,35 +21,35 @@ interface TonePalette {
 const PALETTES: Record<BrandLogoTone, TonePalette> = {
   full: {
     tileBg: null,
-    frame: '#0A0E1A',
-    halmos: '#E5484D',
-    wordmark: '#0A0E1A',
-    subtext: '#3B4256',
-    rule: '#DED9CE',
+    frame: '#1B1B1A',
+    halmos: '#C83E2B',
+    wordmark: '#1B1B1A',
+    subtext: '#4C4B47',
+    rule: '#D4D1C7',
   },
   'full-dark': {
     tileBg: null,
-    frame: '#F3F4F6',
-    halmos: '#FF8A80',
-    wordmark: '#F3F4F6',
+    frame: '#F1EFEA',
+    halmos: '#FCA5A5',
+    wordmark: '#F1EFEA',
     subtext: '#9BA5BE',
-    rule: '#2A3150',
+    rule: '#232732',
   },
   'accent-tile': {
-    tileBg: '#9B27E0',
-    frame: '#FFFDF8',
-    halmos: '#E5484D',
-    wordmark: '#0A0E1A',
-    subtext: '#3B4256',
-    rule: '#DED9CE',
+    tileBg: '#25788C',
+    frame: '#FAF9F5',
+    halmos: '#C83E2B',
+    wordmark: '#1B1B1A',
+    subtext: '#4C4B47',
+    rule: '#D4D1C7',
   },
   'mono-ink': {
     tileBg: null,
-    frame: '#0A0E1A',
-    halmos: '#0A0E1A',
-    wordmark: '#0A0E1A',
-    subtext: '#0A0E1A',
-    rule: '#0A0E1A',
+    frame: '#1B1B1A',
+    halmos: '#1B1B1A',
+    wordmark: '#1B1B1A',
+    subtext: '#1B1B1A',
+    rule: '#1B1B1A',
   },
   'mono-white': {
     tileBg: null,
@@ -112,9 +112,9 @@ export const QEDSymbolSvg: React.FC<QEDSymbolSvgProps> = ({
           y="0"
           width="64"
           height="64"
-          rx="10"
+          rx="4"
           fill={tileFill}
-          stroke={tone === 'full' ? '#E2DDD2' : undefined}
+          stroke={tone === 'full' ? '#D4D1C7' : undefined}
           strokeWidth={tone === 'full' ? '1.5' : undefined}
         />
       )}
@@ -127,7 +127,7 @@ export const QEDSymbolSvg: React.FC<QEDSymbolSvgProps> = ({
           width="48"
           height="48"
           fill="none"
-          stroke="#6C22A6"
+          stroke="#25788C"
           strokeWidth="0.9"
           strokeDasharray="3 2"
           opacity="0.7"
@@ -143,8 +143,8 @@ export const QEDSymbolSvg: React.FC<QEDSymbolSvgProps> = ({
               <line x1="0" y1={n} x2="64" y2={n} />
             </React.Fragment>
           ))}
-          <line x1="16" y1="16" x2="48" y2="48" stroke="#9B27E0" strokeDasharray="2 2" />
-          <circle cx="32" cy="32" r="16" fill="none" stroke="#E5484D" strokeDasharray="2 2" />
+          <line x1="16" y1="16" x2="48" y2="48" stroke="#25788C" strokeDasharray="2 2" />
+          <circle cx="32" cy="32" r="16" fill="none" stroke="#C83E2B" strokeDasharray="2 2" />
         </g>
       )}
 
@@ -152,7 +152,7 @@ export const QEDSymbolSvg: React.FC<QEDSymbolSvgProps> = ({
       <path d="M16 16H48V38H40V24H24V40H32V48H16Z" fill={pal.frame} />
 
       {/* Solid Halmos Proof Tombstone (∎) */}
-      <rect x="36" y="36" width="12" height="12" rx="2" fill={pal.halmos} />
+      <rect x="36" y="36" width="12" height="12" rx="1" fill={pal.halmos} />
     </svg>
   );
 };
@@ -307,7 +307,7 @@ export function buildQEDLogoSvgString(
   tone: BrandLogoTone = 'full'
 ): string {
   const pal = PALETTES[tone];
-  const tileBg = pal.tileBg ?? (tone === 'full-dark' ? '#171D2E' : '#6C22A6');
+  const tileBg = pal.tileBg ?? (tone === 'full-dark' ? '#12151C' : '#25788C');
 
   if (variant === 'symbol') {
     return `<?xml version="1.0" encoding="UTF-8"?>
@@ -344,7 +344,7 @@ export function buildQEDLogoSvgString(
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="360" height="360" fill="none">
   <title>QED Vertical Lockup</title>
   <g transform="translate(58 18)">
-    <rect width="64" height="64" rx="10" fill="${tone === 'full-dark' ? '#171D2E' : '#6C22A6'}"/>
+    <rect width="64" height="64" rx="4" fill="${tone === 'full-dark' ? '#12151C' : '#25788C'}"/>
     <path d="M16 16H48V38H40V24H24V40H32V48H16Z" fill="#FAF8F3"/>
     <rect x="36" y="36" width="12" height="12" fill="#FAF8F3"/>
   </g>

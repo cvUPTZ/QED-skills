@@ -27,7 +27,6 @@ import {
   Users,
   X,
 } from 'lucide-react';
-import { QEDSymbolSvg } from './QEDBrandMark';
 import { BrandSubTab } from './BrandSystemView';
 
 export type StudioTab =
@@ -172,12 +171,23 @@ export const AppSidebar: React.FC<AppSidebarProps> = ({
             }}
             className="flex items-center gap-2 overflow-hidden text-right"
           >
-            <QEDSymbolSvg size={26} tone="accent-tile" className="shrink-0" />
             <div className="min-w-0">
-              <div className="truncate text-xs font-bold leading-tight text-[#17161B] dark:text-[#F3F4F6]">
-                استوديو QED
+              <div className="flex items-center gap-2">
+                <span
+                  dir="ltr"
+                  className="inline-flex items-center gap-1.5 font-mono text-[14px] font-bold tracking-[0.2em] text-[#1B1B1A] dark:text-[#F1EFEA]"
+                >
+                  <span>QED</span>
+                  <span
+                    className="inline-block h-[0.72em] w-[0.72em] rounded-[1px] bg-[#C83E2B] dark:bg-[#FCA5A5]"
+                    aria-hidden="true"
+                  />
+                </span>
+                <span className="text-[10.5px] font-semibold text-[#4C4B47] dark:text-[#9BA5BE]">
+                  استوديو
+                </span>
               </div>
-              <div className="truncate text-[10px] text-[#64606E] dark:text-[#94A3B8]">
+              <div className="mt-0.5 truncate text-[10px] text-[#75726A] dark:text-[#868B96]">
                 المنهاج الجزائري 1AP–3AS
               </div>
             </div>
@@ -188,7 +198,7 @@ export const AppSidebar: React.FC<AppSidebarProps> = ({
           <button
             type="button"
             onClick={onToggleCollapse}
-            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-[#64606E] transition-colors hover:bg-[#EFEAE0] hover:text-[#17161B] dark:text-[#94A3B8] dark:hover:bg-[#1E2436] dark:hover:text-[#F3F4F6]"
+            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[3px] text-[#4C4B47] transition-colors hover:bg-[#EAE6DC] hover:text-[#1B1B1A] dark:text-[#9BA5BE] dark:hover:bg-[#1E232E] dark:hover:text-[#F1EFEA]"
             title={isCollapsed ? 'توسيع الشريط الجانبي' : 'طيّ إلى شريط الأيقونات'}
             aria-label={isCollapsed ? 'توسيع الشريط الجانبي' : 'طيّ إلى شريط الأيقونات'}
           >
@@ -204,7 +214,7 @@ export const AppSidebar: React.FC<AppSidebarProps> = ({
           <button
             type="button"
             onClick={closeMobile}
-            className="inline-flex h-8 w-8 items-center justify-center rounded text-[#64606E] hover:text-[#17161B] dark:text-[#94A3B8] dark:hover:text-[#F3F4F6]"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-[3px] text-[#4C4B47] hover:text-[#1B1B1A] dark:text-[#9BA5BE] dark:hover:text-[#F1EFEA]"
             aria-label="إغلاق القائمة"
           >
             <X className="h-4 w-4" />
@@ -215,9 +225,9 @@ export const AppSidebar: React.FC<AppSidebarProps> = ({
       {/* Scrollable Rail Clusters */}
       <nav
         aria-label="التنقل الرئيسي"
-        className={`flex-1 overflow-y-auto py-2.5 ${isCollapsed ? 'px-1.5' : 'px-2.5'}`}
+        className={`flex-1 overflow-y-auto py-2.5 ${isCollapsed ? 'px-1.5' : 'px-2'}`}
       >
-        {/* Quick Search Trigger (top of cluster, just like the Atlas studio rail) */}
+        {/* Quick Search Trigger */}
         <button
           type="button"
           onClick={() => {
@@ -227,7 +237,7 @@ export const AppSidebar: React.FC<AppSidebarProps> = ({
             closeMobile?.();
           }}
           title="بحث سريع في 314 مهارة (/)"
-          className={`mb-1.5 flex w-full items-center gap-2.5 rounded-md py-2 text-xs font-medium text-[#64606E] transition-colors hover:bg-[#EFEAE0]/80 hover:text-[#17161B] dark:text-[#94A3B8] dark:hover:bg-[#171D2E] dark:hover:text-[#F3F4F6] ${
+          className={`mb-1.5 flex w-full items-center gap-2.5 rounded-[3px] py-2 text-xs font-medium text-[#4C4B47] transition-colors hover:bg-[#EAE6DC]/80 hover:text-[#1B1B1A] dark:text-[#9BA5BE] dark:hover:bg-[#171B24] dark:hover:text-[#F1EFEA] ${
             isCollapsed ? 'justify-center px-0' : 'px-2.5 text-right'
           }`}
         >
@@ -256,17 +266,17 @@ export const AppSidebar: React.FC<AppSidebarProps> = ({
                     }
                   }}
                   title={isCollapsed ? item.label : undefined}
-                  className={`group flex w-full items-center gap-2.5 rounded-md py-2 text-xs font-semibold transition-colors ${
+                  className={`group flex w-full items-center gap-2.5 border-r-2 py-2 text-xs font-semibold transition-colors ${
                     active
-                      ? 'bg-[#EFEAE0] text-[#17161B] dark:bg-[#1E2436] dark:text-[#F3F4F6]'
-                      : 'text-[#64606E] hover:bg-[#EFEAE0]/60 hover:text-[#17161B] dark:text-[#94A3B8] dark:hover:bg-[#171D2E] dark:hover:text-[#F3F4F6]'
+                      ? 'border-[#25788C] bg-[#EAE6DC] text-[#1B1B1A] dark:border-[#62C3D8] dark:bg-[#1E232E] dark:text-[#F1EFEA]'
+                      : 'border-transparent text-[#4C4B47] hover:bg-[#F1EEE6] hover:text-[#1B1B1A] dark:text-[#9BA5BE] dark:hover:bg-[#171B24] dark:hover:text-[#F1EFEA]'
                   } ${isCollapsed ? 'justify-center px-0' : 'px-2.5 text-right'}`}
                 >
                   <Icon
                     className={`h-4 w-4 shrink-0 ${
                       active
-                        ? 'text-[#6C22A6] dark:text-[#C084FC]'
-                        : 'text-[#64606E] group-hover:text-[#17161B] dark:text-[#94A3B8] dark:group-hover:text-[#F3F4F6]'
+                        ? 'text-[#25788C] dark:text-[#62C3D8]'
+                        : 'text-[#4C4B47] group-hover:text-[#1B1B1A] dark:text-[#9BA5BE] dark:group-hover:text-[#F1EFEA]'
                     }`}
                   />
                   {!isCollapsed && <span className="truncate">{item.label}</span>}
@@ -274,7 +284,7 @@ export const AppSidebar: React.FC<AppSidebarProps> = ({
 
                 {/* Expanded Nested Sub-Items for Modules */}
                 {!isCollapsed && item.id === 'decomposition' && active && (
-                  <div className="mt-1 mr-4 space-y-0.5 border-r border-[#E2DDD2] pr-2.5 dark:border-[#242C40]">
+                  <div className="mt-1 mr-4 space-y-0.5 border-r border-[#D4D1C7] pr-2.5 dark:border-[#232732]">
                     {DECOMPOSITION_SUBS.map((sub) => {
                       const subActive = decompositionSubTab === sub.id;
                       return (
@@ -285,10 +295,10 @@ export const AppSidebar: React.FC<AppSidebarProps> = ({
                             onSelectDecompositionSubTab(sub.id);
                             closeMobile?.();
                           }}
-                          className={`flex w-full items-center gap-2 rounded px-2 py-1.5 text-right text-[11.5px] transition-colors ${
+                          className={`flex w-full items-center gap-2 px-2 py-1.5 text-right text-[11.5px] transition-colors ${
                             subActive
-                              ? 'font-bold text-[#6C22A6] dark:text-[#C084FC]'
-                              : 'font-medium text-[#64606E] hover:text-[#17161B] dark:text-[#94A3B8] dark:hover:text-[#F3F4F6]'
+                              ? 'font-bold text-[#25788C] dark:text-[#62C3D8]'
+                              : 'font-medium text-[#4C4B47] hover:text-[#1B1B1A] dark:text-[#9BA5BE] dark:hover:text-[#F1EFEA]'
                           }`}
                         >
                           <span className="truncate">{sub.label}</span>
@@ -299,7 +309,7 @@ export const AppSidebar: React.FC<AppSidebarProps> = ({
                 )}
 
                 {!isCollapsed && item.id === 'diagnostics' && active && (
-                  <div className="mt-1 mr-4 space-y-0.5 border-r border-[#E2DDD2] pr-2.5 dark:border-[#242C40]">
+                  <div className="mt-1 mr-4 space-y-0.5 border-r border-[#D4D1C7] pr-2.5 dark:border-[#232732]">
                     {DIAGNOSTICS_SUBS.map((sub) => {
                       const subActive = diagnosticsSubTab === sub.id;
                       return (
@@ -310,10 +320,10 @@ export const AppSidebar: React.FC<AppSidebarProps> = ({
                             onSelectDiagnosticsSubTab(sub.id);
                             closeMobile?.();
                           }}
-                          className={`flex w-full items-center gap-2 rounded px-2 py-1.5 text-right text-[11.5px] transition-colors ${
+                          className={`flex w-full items-center gap-2 px-2 py-1.5 text-right text-[11.5px] transition-colors ${
                             subActive
-                              ? 'font-bold text-[#6C22A6] dark:text-[#C084FC]'
-                              : 'font-medium text-[#64606E] hover:text-[#17161B] dark:text-[#94A3B8] dark:hover:text-[#F3F4F6]'
+                              ? 'font-bold text-[#25788C] dark:text-[#62C3D8]'
+                              : 'font-medium text-[#4C4B47] hover:text-[#1B1B1A] dark:text-[#9BA5BE] dark:hover:text-[#F1EFEA]'
                           }`}
                         >
                           <span className="truncate">{sub.label}</span>
@@ -324,7 +334,7 @@ export const AppSidebar: React.FC<AppSidebarProps> = ({
                 )}
 
                 {!isCollapsed && item.id === 'brand' && active && (
-                  <div className="mt-1 mr-4 space-y-0.5 border-r border-[#E2DDD2] pr-2.5 dark:border-[#242C40]">
+                  <div className="mt-1 mr-4 space-y-0.5 border-r border-[#D4D1C7] pr-2.5 dark:border-[#232732]">
                     {BRAND_SUBS.map((sub) => {
                       const subActive = brandSubTab === sub.id;
                       return (
@@ -335,10 +345,10 @@ export const AppSidebar: React.FC<AppSidebarProps> = ({
                             onSelectBrandSubTab(sub.id);
                             closeMobile?.();
                           }}
-                          className={`flex w-full items-center gap-2 rounded px-2 py-1.5 text-right text-[11.5px] transition-colors ${
+                          className={`flex w-full items-center gap-2 px-2 py-1.5 text-right text-[11.5px] transition-colors ${
                             subActive
-                              ? 'font-bold text-[#6C22A6] dark:text-[#C084FC]'
-                              : 'font-medium text-[#64606E] hover:text-[#17161B] dark:text-[#94A3B8] dark:hover:text-[#F3F4F6]'
+                              ? 'font-bold text-[#25788C] dark:text-[#62C3D8]'
+                              : 'font-medium text-[#4C4B47] hover:text-[#1B1B1A] dark:text-[#9BA5BE] dark:hover:text-[#F1EFEA]'
                           }`}
                         >
                           <span className="truncate">{sub.label}</span>
@@ -352,9 +362,9 @@ export const AppSidebar: React.FC<AppSidebarProps> = ({
           })}
         </div>
 
-        {/* Cluster 2: Universe Perspective Modes (always reachable in collapsed OR expanded rail when on Universe!) */}
+        {/* Cluster 2: Universe Perspective Modes */}
         {activeTab === 'universe' && (
-          <div className="mt-3 space-y-1 border-t border-[#E2DDD2] pt-3 dark:border-[#242C40]">
+          <div className="mt-3 space-y-1 border-t border-[#D4D1C7] pt-3 dark:border-[#232732]">
             {UNIVERSE_SUBS.map((sub) => {
               const SubIcon = sub.icon;
               const subActive = universeMode === sub.id;
@@ -367,10 +377,10 @@ export const AppSidebar: React.FC<AppSidebarProps> = ({
                     closeMobile?.();
                   }}
                   title={isCollapsed ? sub.label : undefined}
-                  className={`flex w-full items-center gap-2.5 rounded-md py-2 text-xs font-semibold transition-colors ${
+                  className={`flex w-full items-center gap-2.5 rounded-[3px] py-2 text-xs font-semibold transition-colors ${
                     subActive
-                      ? 'bg-[#17161B] text-white dark:bg-[#B779FF] dark:text-[#0A0E1A]'
-                      : 'border border-transparent text-[#64606E] hover:bg-[#EFEAE0]/70 hover:text-[#17161B] dark:text-[#94A3B8] dark:hover:bg-[#171D2E] dark:hover:text-[#F3F4F6]'
+                      ? 'bg-[#25788C] text-white dark:bg-[#62C3D8] dark:text-[#11172A]'
+                      : 'border border-transparent text-[#4C4B47] hover:bg-[#EAE6DC]/70 hover:text-[#1B1B1A] dark:text-[#9BA5BE] dark:hover:bg-[#171B24] dark:hover:text-[#F1EFEA]'
                   } ${isCollapsed ? 'justify-center px-0' : 'px-2.5 text-right'}`}
                 >
                   <SubIcon className="h-4 w-4 shrink-0" />
@@ -381,9 +391,9 @@ export const AppSidebar: React.FC<AppSidebarProps> = ({
           </div>
         )}
 
-        {/* Cluster 3: Universe Interactive Canvas Tools (Pulse, Filter, Layers, Import, Reset) */}
+        {/* Cluster 3: Universe Interactive Canvas Tools */}
         {activeTab === 'universe' && (universeMode === 'explore' || universeMode === 'tour') && (
-          <div className="mt-3 space-y-0.5 border-t border-[#E2DDD2] pt-3 dark:border-[#242C40]">
+          <div className="mt-3 space-y-0.5 border-t border-[#D4D1C7] pt-3 dark:border-[#232732]">
             {CANVAS_TOOLS.map((tool) => {
               const ToolIcon = tool.icon;
               return (
@@ -395,7 +405,7 @@ export const AppSidebar: React.FC<AppSidebarProps> = ({
                     closeMobile?.();
                   }}
                   title={isCollapsed ? tool.label : undefined}
-                  className={`flex w-full items-center gap-2.5 rounded-md py-2 text-xs font-medium text-[#64606E] transition-colors hover:bg-[#EFEAE0]/70 hover:text-[#17161B] dark:text-[#94A3B8] dark:hover:bg-[#171D2E] dark:hover:text-[#F3F4F6] ${
+                  className={`flex w-full items-center gap-2.5 rounded-[3px] py-2 text-xs font-medium text-[#4C4B47] transition-colors hover:bg-[#EAE6DC]/70 hover:text-[#1B1B1A] dark:text-[#9BA5BE] dark:hover:bg-[#171B24] dark:hover:text-[#F1EFEA] ${
                     isCollapsed ? 'justify-center px-0' : 'px-2.5 text-right'
                   }`}
                 >
@@ -409,17 +419,17 @@ export const AppSidebar: React.FC<AppSidebarProps> = ({
 
         {/* Quick Compact Sub-Tab Switcher when Collapsed on Multi-View Modules */}
         {isCollapsed && activeTab === 'decomposition' && (
-          <div className="mt-3 space-y-1 border-t border-[#E2DDD2] pt-3 dark:border-[#242C40]">
+          <div className="mt-3 space-y-1 border-t border-[#D4D1C7] pt-3 dark:border-[#232732]">
             {DECOMPOSITION_SUBS.map((sub, i) => (
               <button
                 key={sub.id}
                 type="button"
                 onClick={() => onSelectDecompositionSubTab(sub.id)}
                 title={sub.label}
-                className={`font-mono-math flex h-8 w-full items-center justify-center rounded-md text-[10px] font-bold transition-colors ${
+                className={`font-mono-math flex h-8 w-full items-center justify-center rounded-[3px] text-[10px] font-bold transition-colors ${
                   decompositionSubTab === sub.id
-                    ? 'bg-[#17161B] text-white dark:bg-[#B779FF] dark:text-[#0A0E1A]'
-                    : 'text-[#64606E] hover:bg-[#EFEAE0] dark:text-[#94A3B8] dark:hover:bg-[#171D2E]'
+                    ? 'bg-[#25788C] text-white dark:bg-[#62C3D8] dark:text-[#11172A]'
+                    : 'text-[#4C4B47] hover:bg-[#EAE6DC] dark:text-[#9BA5BE] dark:hover:bg-[#171B24]'
                 }`}
               >
                 {i === 0 ? 'K12' : 'AP'}
@@ -429,17 +439,17 @@ export const AppSidebar: React.FC<AppSidebarProps> = ({
         )}
 
         {isCollapsed && activeTab === 'diagnostics' && (
-          <div className="mt-3 space-y-1 border-t border-[#E2DDD2] pt-3 dark:border-[#242C40]">
+          <div className="mt-3 space-y-1 border-t border-[#D4D1C7] pt-3 dark:border-[#232732]">
             {DIAGNOSTICS_SUBS.map((sub, i) => (
               <button
                 key={sub.id}
                 type="button"
                 onClick={() => onSelectDiagnosticsSubTab(sub.id)}
                 title={sub.label}
-                className={`font-mono-math flex h-8 w-full items-center justify-center rounded-md text-[10px] font-bold transition-colors ${
+                className={`font-mono-math flex h-8 w-full items-center justify-center rounded-[3px] text-[10px] font-bold transition-colors ${
                   diagnosticsSubTab === sub.id
-                    ? 'bg-[#17161B] text-white dark:bg-[#B779FF] dark:text-[#0A0E1A]'
-                    : 'text-[#64606E] hover:bg-[#EFEAE0] dark:text-[#94A3B8] dark:hover:bg-[#171D2E]'
+                    ? 'bg-[#25788C] text-white dark:bg-[#62C3D8] dark:text-[#11172A]'
+                    : 'text-[#4C4B47] hover:bg-[#EAE6DC] dark:text-[#9BA5BE] dark:hover:bg-[#171B24]'
                 }`}
               >
                 0{i + 1}
@@ -449,17 +459,17 @@ export const AppSidebar: React.FC<AppSidebarProps> = ({
         )}
 
         {isCollapsed && activeTab === 'brand' && (
-          <div className="mt-3 space-y-1 border-t border-[#E2DDD2] pt-3 dark:border-[#242C40]">
+          <div className="mt-3 space-y-1 border-t border-[#D4D1C7] pt-3 dark:border-[#232732]">
             {BRAND_SUBS.map((sub, i) => (
               <button
                 key={sub.id}
                 type="button"
                 onClick={() => onSelectBrandSubTab(sub.id)}
                 title={sub.label}
-                className={`font-mono-math flex h-8 w-full items-center justify-center rounded-md text-[10px] font-bold transition-colors ${
+                className={`font-mono-math flex h-8 w-full items-center justify-center rounded-[3px] text-[10px] font-bold transition-colors ${
                   brandSubTab === sub.id
-                    ? 'bg-[#17161B] text-white dark:bg-[#B779FF] dark:text-[#0A0E1A]'
-                    : 'text-[#64606E] hover:bg-[#EFEAE0] dark:text-[#94A3B8] dark:hover:bg-[#171D2E]'
+                    ? 'bg-[#25788C] text-white dark:bg-[#62C3D8] dark:text-[#11172A]'
+                    : 'text-[#4C4B47] hover:bg-[#EAE6DC] dark:text-[#9BA5BE] dark:hover:bg-[#171B24]'
                 }`}
               >
                 0{i + 1}
@@ -470,7 +480,7 @@ export const AppSidebar: React.FC<AppSidebarProps> = ({
       </nav>
 
       {/* Bottom Footer: Portal Controls + Contrast Theme Switch */}
-      <div className="shrink-0 space-y-1 border-t border-[#E2DDD2] p-2 dark:border-[#242C40]">
+      <div className="shrink-0 space-y-1 border-t border-[#D4D1C7] p-2 dark:border-[#232732]">
         {onOpenStudentPortal && (
           <button
             type="button"
@@ -479,7 +489,7 @@ export const AppSidebar: React.FC<AppSidebarProps> = ({
               closeMobile?.();
             }}
             title="فتح بوابة التلميذ المعزولة"
-            className={`flex h-8 w-full items-center gap-2 rounded-md text-xs font-semibold text-[#6C22A6] transition-colors hover:bg-[#EFEAE0] dark:text-[#C084FC] dark:hover:bg-[#1E2436] ${
+            className={`flex h-8 w-full items-center gap-2 rounded-[3px] text-xs font-semibold text-[#25788C] transition-colors hover:bg-[#EAE6DC] dark:text-[#62C3D8] dark:hover:bg-[#1E232E] ${
               isCollapsed ? 'justify-center px-0' : 'px-2.5'
             }`}
           >
@@ -495,7 +505,7 @@ export const AppSidebar: React.FC<AppSidebarProps> = ({
               closeMobile?.();
             }}
             title="الخروج إلى الصفحة الرئيسية"
-            className={`flex h-8 w-full items-center gap-2 rounded-md text-xs font-medium text-[#64606E] transition-colors hover:bg-[#EFEAE0] hover:text-[#17161B] dark:text-[#94A3B8] dark:hover:bg-[#1E2436] dark:hover:text-[#F3F4F6] ${
+            className={`flex h-8 w-full items-center gap-2 rounded-[3px] text-xs font-medium text-[#4C4B47] transition-colors hover:bg-[#EAE6DC] hover:text-[#1B1B1A] dark:text-[#9BA5BE] dark:hover:bg-[#1E232E] dark:hover:text-[#F1EFEA] ${
               isCollapsed ? 'justify-center px-0' : 'px-2.5'
             }`}
           >
@@ -507,7 +517,7 @@ export const AppSidebar: React.FC<AppSidebarProps> = ({
           type="button"
           onClick={onToggleDark}
           title={darkMode ? 'التبديل إلى الوضع النهاري' : 'التبديل إلى الوضع الداكن'}
-          className={`flex h-9 w-full items-center gap-2 rounded-md text-xs font-medium text-[#17161B] transition-colors hover:bg-[#EFEAE0] dark:text-[#E6E9F0] dark:hover:bg-[#1E2436] ${
+          className={`flex h-9 w-full items-center gap-2 rounded-[3px] text-xs font-medium text-[#1B1B1A] transition-colors hover:bg-[#EAE6DC] dark:text-[#F1EFEA] dark:hover:bg-[#1E232E] ${
             isCollapsed ? 'justify-center px-0' : 'px-2.5'
           }`}
         >
@@ -521,18 +531,27 @@ export const AppSidebar: React.FC<AppSidebarProps> = ({
   return (
     <>
       {/* Mobile Compact Header Bar (< lg) */}
-      <header className="no-print sticky top-0 z-30 flex h-13 items-center justify-between border-b border-[#E2DDD2] bg-[#FDFBF7] px-4 lg:hidden dark:border-[#242C40] dark:bg-[#080C18]">
+      <header className="no-print sticky top-0 z-30 flex h-11 items-center justify-between border-b border-[#D4D1C7] bg-[#FAF9F5] px-4 lg:hidden dark:border-[#232732] dark:bg-[#12151C]">
         <div className="flex items-center gap-2.5">
           <button
             type="button"
             onClick={() => setMobileOpen(true)}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[#E2DDD2] bg-[#FFFFFF] text-[#17161B] dark:border-[#242C40] dark:bg-[#111624] dark:text-[#F3F4F6]"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-[3px] border border-[#B8B4A8] bg-white text-[#1B1B1A] dark:border-[#334155] dark:bg-[#11172A] dark:text-[#F1EFEA]"
             aria-label="فتح القائمة"
           >
             <Menu className="h-4 w-4" />
           </button>
-          <QEDSymbolSvg size={24} tone="accent-tile" className="shrink-0" />
-          <span className="text-xs font-semibold text-[#17161B] dark:text-[#F3F4F6]">
+          <span
+            dir="ltr"
+            className="inline-flex items-center gap-1.5 font-mono text-[14px] font-bold tracking-[0.2em] text-[#1B1B1A] dark:text-[#F1EFEA]"
+          >
+            <span>QED</span>
+            <span
+              className="inline-block h-[0.72em] w-[0.72em] rounded-[1px] bg-[#C83E2B] dark:bg-[#FCA5A5]"
+              aria-hidden="true"
+            />
+          </span>
+          <span className="text-xs font-semibold text-[#4C4B47] dark:text-[#9BA5BE]">
             {MAIN_NAV.find((n) => n.id === activeTab)?.label}
           </span>
         </div>
@@ -540,7 +559,7 @@ export const AppSidebar: React.FC<AppSidebarProps> = ({
         <button
           type="button"
           onClick={onToggleDark}
-          className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[#E2DDD2] bg-[#FFFFFF] text-[#17161B] dark:border-[#242C40] dark:bg-[#111624] dark:text-[#F3F4F6]"
+          className="inline-flex h-8 w-8 items-center justify-center rounded-[3px] border border-[#B8B4A8] bg-white text-[#1B1B1A] dark:border-[#334155] dark:bg-[#11172A] dark:text-[#F1EFEA]"
           aria-label="تبديل المظهر"
         >
           <Contrast className="h-4 w-4" />
@@ -550,11 +569,11 @@ export const AppSidebar: React.FC<AppSidebarProps> = ({
       {/* Mobile Drawer Overlay */}
       {mobileOpen && (
         <div
-          className="no-print fixed inset-0 z-50 flex bg-[#17161B]/50 lg:hidden"
+          className="no-print fixed inset-0 z-50 flex bg-[#1B1B1A]/50 lg:hidden"
           onClick={() => setMobileOpen(false)}
         >
           <aside
-            className="h-full w-64 border-l border-[#E2DDD2] bg-[#FFFFFF] dark:border-[#242C40] dark:bg-[#111624]"
+            className="h-full w-64 border-l border-[#D4D1C7] bg-[#FAF9F5] dark:border-[#232732] dark:bg-[#12151C]"
             onClick={(e) => e.stopPropagation()}
           >
             {renderNavBody(false, () => setMobileOpen(false))}
@@ -562,9 +581,9 @@ export const AppSidebar: React.FC<AppSidebarProps> = ({
         </div>
       )}
 
-      {/* Desktop Ultra-Slim Sticky Right-Edge Studio Icon Rail (52px collapsed by default, 232px expanded) */}
+      {/* Desktop Archival Right-Edge Studio Sidebar (52px collapsed, 232px expanded) */}
       <aside
-        className={`no-print sticky top-0 hidden h-screen shrink-0 border-l border-[#E2DDD2] bg-[#FFFFFF] transition-[width] duration-200 lg:block dark:border-[#242C40] dark:bg-[#0D1322] ${
+        className={`no-print sticky top-0 hidden h-screen shrink-0 border-l border-[#D4D1C7] bg-[#FAF9F5] transition-[width] duration-200 lg:block dark:border-[#232732] dark:bg-[#12151C] ${
           collapsed ? 'w-[52px]' : 'w-[232px]'
         }`}
       >

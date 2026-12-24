@@ -3,6 +3,7 @@ import {
   ArrowRight,
   CheckSquare,
   ClipboardCheck,
+  Contrast,
   Download,
   FileText,
   Grid3x3,
@@ -162,11 +163,35 @@ interface PaperDiagnosticSheetProps {
   packet: PaperDiagnosticPacket;
   hasEducatorAuth: boolean;
   regenerating: boolean;
+  darkMode?: boolean;
+  onToggleDark?: () => void;
   onRegenerate: () => void;
   onSwitchPacketMode?: (mode: PaperPacketMode) => void;
   onOpenTextbookPage?: (pageId: string) => void;
   onOpenEducatorUnlock: () => void;
   onBack: () => void;
+}
+
+/**
+ * Prevents bidi scrambling and orphan-letter wrapping on mixed codes
+ * like "BEM4-نموذج 61-أ" or "P-نموذج 11-و".
+ */
+function renderVariantCode(code: string): React.ReactNode {
+  const m = code.match(/^([A-Za-z0-9]+)-(.+)$/);
+  if (!m) {
+    return (
+      <span dir="rtl" style={{ unicodeBidi: 'isolate', whiteSpace: 'nowrap' }}>
+        {code}
+      </span>
+    );
+  }
+  return (
+    <span dir="rtl" style={{ unicodeBidi: 'isolate', whiteSpace: 'nowrap' }}>
+      <span>{m[2]}</span>
+      <span aria-hidden="true"> · </span>
+      <bdi dir="ltr">{m[1]}</bdi>
+    </span>
+  );
 }
 
 const ARABIC_ORDINALS = [
@@ -807,6 +832,8 @@ export const PaperDiagnosticSheet: React.FC<PaperDiagnosticSheetProps> = ({
   packet,
   hasEducatorAuth,
   regenerating,
+  darkMode,
+  onToggleDark,
   onRegenerate,
   onSwitchPacketMode,
   onOpenTextbookPage,
@@ -1193,7 +1220,7 @@ export const PaperDiagnosticSheet: React.FC<PaperDiagnosticSheetProps> = ({
               <div className="qp-side-sub">
                 <span>{packet.termLabelAr}</span>
                 <span aria-hidden="true">·</span>
-                <span dir="ltr">{packet.variantCode}</span>
+                {renderVariantCode(packet.variantCode)}
               </div>
             </div>
           )}
@@ -1374,6 +1401,18 @@ export const PaperDiagnosticSheet: React.FC<PaperDiagnosticSheetProps> = ({
             {!sidebarCollapsed && <span>{exportingPdf ? 'جاري إنشاء PDF…' : 'تحميل PDF'}</span>}
           </button>
 
+          {onToggleDark && (
+            <button
+              type="button"
+              className="qp-side-ghost"
+              onClick={onToggleDark}
+              title={darkMode ? 'التبديل إلى الوضع النهاري' : 'التبديل إلى الوضع الداكن'}
+            >
+              <Contrast size={14} />
+              {!sidebarCollapsed && <span>{darkMode ? 'الوضع النهاري' : 'الوضع الداكن'}</span>}
+            </button>
+          )}
+
           <button
             type="button"
             className="qp-side-ghost qp-side-back-foot"
@@ -1396,16 +1435,16 @@ export const PaperDiagnosticSheet: React.FC<PaperDiagnosticSheetProps> = ({
           >
             <header className="qp-masthead">
               <div className="qp-head-row">
-                <div className="qp-head-right">
+                <div className="qp-head-right" style={{ whiteSpace: 'nowrap' }}>
                   <strong>الرياضيات</strong>
                   <span> — {packet.trackLabelAr}</span>
                 </div>
-                <div className="qp-head-left">
-                  <span>{packet.schoolYearAr} · {packet.termLabelAr}</span>
+                <div className="qp-head-left" style={{ flexWrap: 'wrap', justifyContent: 'flex-end', gap: '4px 10px' }}>
+                  <span style={{ whiteSpace: 'nowrap' }}>{packet.schoolYearAr} · {packet.termLabelAr}</span>
                   {packet.packetMode === 'bem_20' && packet.totalPoints === 20 && (
-                    <span className="qp-ex-meta" dir="rtl">التنقيط: 20 ن</span>
+                    <span className="qp-ex-meta" dir="rtl" style={{ whiteSpace: 'nowrap' }}>التنقيط: 20 ن</span>
                   )}
-                  <span className="qp-mono-ref">{packet.variantCode}</span>
+                  <span className="qp-mono-ref">{renderVariantCode(packet.variantCode)}</span>
                 </div>
               </div>
 
@@ -1548,7 +1587,7 @@ export const PaperDiagnosticSheet: React.FC<PaperDiagnosticSheetProps> = ({
                 </div>
                 <div className="qp-head-left">
                   <span>{packet.schoolYearAr}</span>
-                  <span className="qp-mono-ref">{packet.variantCode}</span>
+                  <span className="qp-mono-ref">{renderVariantCode(packet.variantCode)}</span>
                 </div>
               </div>
 
@@ -1605,7 +1644,9 @@ export const PaperDiagnosticSheet: React.FC<PaperDiagnosticSheetProps> = ({
                             {it.points ?? '—'} ن
                           </td>
                           <td style={{ textAlign: 'center', padding: '8px', color: '#78716C' }}>
-                            ...... / {it.points ?? '—'}
+                            <span dir="ltr" style={{ unicodeBidi: 'isolate', whiteSpace: 'nowrap' }}>
+                              ...... / {it.points ?? '—'}
+                            </span>
                           </td>
                           <td style={{ padding: '8px 10px' }} />
                         </>
@@ -1629,7 +1670,9 @@ export const PaperDiagnosticSheet: React.FC<PaperDiagnosticSheetProps> = ({
                       {packet.totalPoints ?? 20} ن
                     </td>
                     <td style={{ textAlign: 'center', padding: '9px', fontWeight: 800 }}>
-                      ...... / {packet.totalPoints ?? 20}
+                      <span dir="ltr" style={{ unicodeBidi: 'isolate', whiteSpace: 'nowrap' }}>
+                        ...... / {packet.totalPoints ?? 20}
+                      </span>
                     </td>
                     <td style={{ padding: '9px 10px' }} />
                   </tr>
@@ -1638,7 +1681,7 @@ export const PaperDiagnosticSheet: React.FC<PaperDiagnosticSheetProps> = ({
             </table>
 
             <div className="qp-footnote">
-              <strong>توجيهات المتابعة ({packet.variantCode}): </strong>
+              <strong>توجيهات المتابعة ({renderVariantCode(packet.variantCode)}): </strong>
               في حال تعثّر التلميذ في أحد التمارين، يُنصح بمراجعة درس المحور الموافق في الكتاب المدرسي ثم إعادة حلّ تمرين مشابه بمفرده.
             </div>
           </article>

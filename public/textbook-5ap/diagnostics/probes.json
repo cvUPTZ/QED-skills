@@ -1,0 +1,1299 @@
+[
+  {
+    "id": "5AP-CH01-READY-01",
+    "grade": "5AP",
+    "chapter": 1,
+    "book_page": 10,
+    "kind": "readiness_tf",
+    "prompt": "العدد «أربعة وثلاثون ألفاً وخمسمئة وستة» يُكتب بالأرقام: <span class=\"math-inline\">$34\\,506$</span>.",
+    "skills": [
+      "5AP-001",
+      "5AP-002",
+      "5AP-003",
+      "5AP-004"
+    ]
+  },
+  {
+    "id": "5AP-CH01-READY-02",
+    "grade": "5AP",
+    "chapter": 1,
+    "book_page": 10,
+    "kind": "readiness_tf",
+    "prompt": "في العدد <span class=\"math-inline\">$78\\,420$</span>، رقم الآلاف هو <span class=\"math-inline\">$8$</span> وعدد الآلاف هو <span class=\"math-inline\">$78$</span>.",
+    "skills": [
+      "5AP-001",
+      "5AP-002",
+      "5AP-003",
+      "5AP-004"
+    ]
+  },
+  {
+    "id": "5AP-CH01-READY-03",
+    "grade": "5AP",
+    "chapter": 1,
+    "book_page": 10,
+    "kind": "readiness_tf",
+    "prompt": "نتيجة الجمع <span class=\"math-inline\">$4\\,350 + 1\\,650$</span> تساوي <span class=\"math-inline\">$5\\,900$</span>.",
+    "skills": [
+      "5AP-001",
+      "5AP-002",
+      "5AP-003",
+      "5AP-004"
+    ]
+  },
+  {
+    "id": "5AP-CH01-READY-04",
+    "grade": "5AP",
+    "chapter": 1,
+    "book_page": 10,
+    "kind": "readiness_tf",
+    "prompt": "الفرق <span class=\"math-inline\">$5\\,000 - 1\\,250$</span> يساوي <span class=\"math-inline\">$3\\,750$</span>.",
+    "skills": [
+      "5AP-001",
+      "5AP-002",
+      "5AP-003",
+      "5AP-004"
+    ]
+  },
+  {
+    "id": "5AP-CH01-READY-05",
+    "grade": "5AP",
+    "chapter": 1,
+    "book_page": 10,
+    "kind": "readiness_tf",
+    "prompt": "طول <span class=\"math-inline\">$3\\text{ m } 45\\text{ cm}$</span> يساوي <span class=\"math-inline\">$345\\text{ cm}$</span>.",
+    "skills": [
+      "5AP-001",
+      "5AP-002",
+      "5AP-003",
+      "5AP-004"
+    ]
+  },
+  {
+    "id": "5AP-CH01-READY-06",
+    "grade": "5AP",
+    "chapter": 1,
+    "book_page": 10,
+    "kind": "readiness_tf",
+    "prompt": "مستقيمان يتقاطعان ويشكّلان زاوية قائمة هما مستقيمان متوازيان.",
+    "skills": [
+      "5AP-001",
+      "5AP-002",
+      "5AP-003",
+      "5AP-004"
+    ]
+  },
+  {
+    "id": "5AP-CH01-MCQ-01",
+    "grade": "5AP",
+    "chapter": 1,
+    "book_page": 23,
+    "kind": "mcq",
+    "prompt": "العدد «ستمئة وأربعة آلاف وثمانون» يُكتب بالأرقام:",
+    "choices": [
+      "<span class=\"math-inline\">$640\\,080$</span>",
+      "<span class=\"math-inline\">$604\\,080$</span>",
+      "<span class=\"math-inline\">$604\\,800$</span>"
+    ],
+    "ref_page": "12",
+    "skills": [
+      "5AP-001"
+    ]
+  },
+  {
+    "id": "5AP-CH01-MCQ-02",
+    "grade": "5AP",
+    "chapter": 1,
+    "book_page": 23,
+    "kind": "mcq",
+    "prompt": "في العدد <span class=\"math-inline\">$753\\,219$</span>، عدد الآلاف هو:",
+    "choices": [
+      "<span class=\"math-inline\">$3$</span>",
+      "<span class=\"math-inline\">$75$</span>",
+      "<span class=\"math-inline\">$753$</span>"
+    ],
+    "ref_page": "12",
+    "skills": [
+      "5AP-001"
+    ]
+  },
+  {
+    "id": "5AP-CH01-MCQ-03",
+    "grade": "5AP",
+    "chapter": 1,
+    "book_page": 23,
+    "kind": "mcq",
+    "prompt": "حصر العدد <span class=\"math-inline\">$289\\,640$</span> بين ألفين متتاليين هو:",
+    "choices": [
+      "<span class=\"math-inline\">$289\\,000 < 289\\,640 < 290\\,000$</span>",
+      "<span class=\"math-inline\">$288\\,000 < 289\\,640 < 290\\,000$</span>",
+      "<span class=\"math-inline\">$280\\,000 < 289\\,640 < 290\\,000$</span>"
+    ],
+    "ref_page": "15",
+    "skills": [
+      "5AP-001"
+    ]
+  },
+  {
+    "id": "5AP-CH01-MCQ-04",
+    "grade": "5AP",
+    "chapter": 1,
+    "book_page": 23,
+    "kind": "mcq",
+    "prompt": "ناتج العملية <span class=\"math-inline\">$50\\,000 - 12\\,450$</span> يساوي:",
+    "choices": [
+      "<span class=\"math-inline\">$38\\,550$</span>",
+      "<span class=\"math-inline\">$37\\,550$</span>",
+      "<span class=\"math-inline\">$37\\,650$</span>"
+    ],
+    "ref_page": "16",
+    "skills": [
+      "5AP-002"
+    ]
+  },
+  {
+    "id": "5AP-CH01-MCQ-05",
+    "grade": "5AP",
+    "chapter": 1,
+    "book_page": 23,
+    "kind": "mcq",
+    "prompt": "العدد الذي هو مضاعف لكل من <span class=\"math-inline\">$2$</span> و<span class=\"math-inline\">$5$</span> و<span class=\"math-inline\">$10$</span> معاً هو:",
+    "choices": [
+      "<span class=\"math-inline\">$425$</span>",
+      "<span class=\"math-inline\">$318$</span>",
+      "<span class=\"math-inline\">$640$</span>"
+    ],
+    "ref_page": "20",
+    "skills": [
+      "5AP-002"
+    ]
+  },
+  {
+    "id": "5AP-CH01-MCQ-06",
+    "grade": "5AP",
+    "chapter": 1,
+    "book_page": 23,
+    "kind": "mcq",
+    "prompt": "الطول <span class=\"math-inline\">$4\\text{ km } 60\\text{ m}$</span> يساوي بالمتر:",
+    "choices": [
+      "<span class=\"math-inline\">$4\\,060\\text{ m}$</span>",
+      "<span class=\"math-inline\">$4\\,600\\text{ m}$</span>",
+      "<span class=\"math-inline\">$460\\text{ m}$</span>"
+    ],
+    "ref_page": "21",
+    "skills": [
+      "5AP-004"
+    ]
+  },
+  {
+    "id": "5AP-CH01-MCQ-07",
+    "grade": "5AP",
+    "chapter": 1,
+    "book_page": 23,
+    "kind": "mcq",
+    "prompt": "إذا كانت النقطة <span class=\"math-inline\">$M$</span> منتصف القطعة <span class=\"math-inline\">$[AB]$</span> وكان <span class=\"math-inline\">$AM = 45\\text{ mm}$</span> فإنّ طول <span class=\"math-inline\">$[AB]$</span> هو:",
+    "choices": [
+      "<span class=\"math-inline\">$4\\text{ cm } 5\\text{ mm}$</span>",
+      "<span class=\"math-inline\">$9\\text{ cm}$</span>",
+      "<span class=\"math-inline\">$8\\text{ cm}$</span>"
+    ],
+    "ref_page": "19",
+    "skills": [
+      "5AP-004"
+    ]
+  },
+  {
+    "id": "5AP-CH01-MCQ-01",
+    "grade": "5AP",
+    "chapter": 1,
+    "book_page": 35,
+    "kind": "mcq",
+    "prompt": "ناتج الجداء <span class=\"math-inline\">$325 \\times 24$</span> يساوي:",
+    "choices": [
+      "<span class=\"math-inline\">$7\\,800$</span>",
+      "<span class=\"math-inline\">$6\\,800$</span>",
+      "<span class=\"math-inline\">$7\\,600$</span>"
+    ],
+    "ref_page": "24",
+    "skills": [
+      "5AP-002"
+    ]
+  },
+  {
+    "id": "5AP-CH01-MCQ-02",
+    "grade": "5AP",
+    "chapter": 1,
+    "book_page": 35,
+    "kind": "mcq",
+    "prompt": "ناتج الجداء <span class=\"math-inline\">$412 \\times 203$</span> يساوي:",
+    "choices": [
+      "<span class=\"math-inline\">$9\\,476$</span>",
+      "<span class=\"math-inline\">$83\\,636$</span>",
+      "<span class=\"math-inline\">$82\\,636$</span>"
+    ],
+    "ref_page": "25",
+    "skills": [
+      "5AP-002"
+    ]
+  },
+  {
+    "id": "5AP-CH01-MCQ-03",
+    "grade": "5AP",
+    "chapter": 1,
+    "book_page": 35,
+    "kind": "mcq",
+    "prompt": "العدد «سبعة وثلاثون مليوناً ومئتا ألف وخمسة» يُكتب بالأرقام:",
+    "choices": [
+      "<span class=\"math-inline\">$37\\,200\\,005$</span>",
+      "<span class=\"math-inline\">$37\\,020\\,005$</span>",
+      "<span class=\"math-inline\">$37\\,200\\,500$</span>"
+    ],
+    "ref_page": "28",
+    "skills": [
+      "5AP-001"
+    ]
+  },
+  {
+    "id": "5AP-CH01-MCQ-04",
+    "grade": "5AP",
+    "chapter": 1,
+    "book_page": 35,
+    "kind": "mcq",
+    "prompt": "حصر العدد <span class=\"math-inline\">$64\\,820\\,000$</span> بين مليونين متتاليين هو:",
+    "choices": [
+      "<span class=\"math-inline\">$64\\,000\\,000 < 64\\,820\\,000 < 65\\,000\\,000$</span>",
+      "<span class=\"math-inline\">$60\\,000\\,000 < 64\\,820\\,000 < 70\\,000\\,000$</span>",
+      "<span class=\"math-inline\">$64\\,800\\,000 < 64\\,820\\,000 < 64\\,900\\,000$</span>"
+    ],
+    "ref_page": "29",
+    "skills": [
+      "5AP-001"
+    ]
+  },
+  {
+    "id": "5AP-CH01-MCQ-05",
+    "grade": "5AP",
+    "chapter": 1,
+    "book_page": 35,
+    "kind": "mcq",
+    "prompt": "إذا كان المستقيمان <span class=\"math-inline\">$(d_1)$</span> و<span class=\"math-inline\">$(d_2)$</span> عموديين على نفس المستقيم <span class=\"math-inline\">$(d_3)$</span>، فإنّهما:",
+    "choices": [
+      "متعامدان",
+      "متوازيان",
+      "متقاطعان في نقطة واحدة"
+    ],
+    "ref_page": "27",
+    "skills": [
+      "5AP-004"
+    ]
+  },
+  {
+    "id": "5AP-CH01-MCQ-06",
+    "grade": "5AP",
+    "chapter": 1,
+    "book_page": 35,
+    "kind": "mcq",
+    "prompt": "اللمسة التي تُضيف العدد المعروض على الشاشة إلى ذاكرة الحاسبة هي:",
+    "choices": [
+      "<span class=\"calc-key\">MRC</span>",
+      "<span class=\"calc-key\">M-</span>",
+      "<span class=\"calc-key\">M+</span>"
+    ],
+    "ref_page": "30",
+    "skills": [
+      "5AP-002"
+    ]
+  },
+  {
+    "id": "5AP-CH01-MCQ-07",
+    "grade": "5AP",
+    "chapter": 1,
+    "book_page": 35,
+    "kind": "mcq",
+    "prompt": "عدد المئات في العدد <span class=\"math-inline\">$45\\,780$</span> هو:",
+    "choices": [
+      "<span class=\"math-inline\">$7$</span>",
+      "<span class=\"math-inline\">$457$</span>",
+      "<span class=\"math-inline\">$45$</span>"
+    ],
+    "ref_page": "31",
+    "skills": [
+      "5AP-001"
+    ]
+  },
+  {
+    "id": "5AP-CH02-READY-01",
+    "grade": "5AP",
+    "chapter": 2,
+    "book_page": 36,
+    "kind": "readiness_tf",
+    "prompt": "الزاوية القائمة أصغر من الزاوية المنفرجة وأكبر من الزاوية الحادة.",
+    "skills": [
+      "5AP-006",
+      "5AP-007",
+      "5AP-008",
+      "5AP-010",
+      "5AP-015"
+    ]
+  },
+  {
+    "id": "5AP-CH02-READY-02",
+    "grade": "5AP",
+    "chapter": 2,
+    "book_page": 36,
+    "kind": "readiness_tf",
+    "prompt": "في العدد <span class=\"math-inline\">$45\\,280$</span>، رقم الآلاف هو <span class=\"math-inline\">$5$</span>.",
+    "skills": [
+      "5AP-006",
+      "5AP-007",
+      "5AP-008",
+      "5AP-010",
+      "5AP-015"
+    ]
+  },
+  {
+    "id": "5AP-CH02-READY-03",
+    "grade": "5AP",
+    "chapter": 2,
+    "book_page": 36,
+    "kind": "readiness_tf",
+    "prompt": "إذا قسّمنا شريطاً إلى <span class=\"math-inline\">$4$</span> أجزاء متساوية ولوّنّا جزءاً واحداً فإنّه يمثّل الربع <span class=\"math-inline\">$\\frac{1}{4}$</span>.",
+    "skills": [
+      "5AP-006",
+      "5AP-007",
+      "5AP-008",
+      "5AP-010",
+      "5AP-015"
+    ]
+  },
+  {
+    "id": "5AP-CH02-READY-04",
+    "grade": "5AP",
+    "chapter": 2,
+    "book_page": 36,
+    "kind": "readiness_tf",
+    "prompt": "محيط مربع طول ضلعه <span class=\"math-inline\">$6\\text{ cm}$</span> يساوي <span class=\"math-inline\">$24\\text{ cm}$</span>.",
+    "skills": [
+      "5AP-006",
+      "5AP-007",
+      "5AP-008",
+      "5AP-010",
+      "5AP-015"
+    ]
+  },
+  {
+    "id": "5AP-CH02-READY-05",
+    "grade": "5AP",
+    "chapter": 2,
+    "book_page": 36,
+    "kind": "readiness_tf",
+    "prompt": "في المساواة <span class=\"math-inline\">$29 = 4 \\times 7 + 1$</span>، باقي القسمة الإقليدية للعدد <span class=\"math-inline\">$29$</span> على <span class=\"math-inline\">$4$</span> هو <span class=\"math-inline\">$1$</span>.",
+    "skills": [
+      "5AP-006",
+      "5AP-007",
+      "5AP-008",
+      "5AP-010",
+      "5AP-015"
+    ]
+  },
+  {
+    "id": "5AP-CH02-READY-06",
+    "grade": "5AP",
+    "chapter": 2,
+    "book_page": 36,
+    "kind": "readiness_tf",
+    "prompt": "للمربع أربعة محاور تناظر، بينما للمستطيل غير المربع محورا تناظر فقط.",
+    "skills": [
+      "5AP-006",
+      "5AP-007",
+      "5AP-008",
+      "5AP-010",
+      "5AP-015"
+    ]
+  },
+  {
+    "id": "5AP-CH02-MCQ-01",
+    "grade": "5AP",
+    "chapter": 2,
+    "book_page": 47,
+    "kind": "mcq",
+    "prompt": "الزاوية التي انفراجها أكبر من الزاوية القائمة تُسمّى:",
+    "choices": [
+      "زاوية حادة",
+      "زاوية منفرجة",
+      "زاوية قائمة"
+    ],
+    "ref_page": "38",
+    "skills": [
+      "5AP-008"
+    ]
+  },
+  {
+    "id": "5AP-CH02-MCQ-02",
+    "grade": "5AP",
+    "chapter": 2,
+    "book_page": 47,
+    "kind": "mcq",
+    "prompt": "عدد المئات في العدد <span class=\"math-inline\">$47\\,350$</span> هو:",
+    "choices": [
+      "<span class=\"math-inline\">$3$</span>",
+      "<span class=\"math-inline\">$473$</span>",
+      "<span class=\"math-inline\">$47$</span>"
+    ],
+    "ref_page": "40",
+    "skills": [
+      "5AP-001"
+    ]
+  },
+  {
+    "id": "5AP-CH02-MCQ-03",
+    "grade": "5AP",
+    "chapter": 2,
+    "book_page": 47,
+    "kind": "mcq",
+    "prompt": "الكسر <span class=\"math-inline\">$\\frac{15}{4}$</span> يساوي:",
+    "choices": [
+      "<span class=\"math-inline\">$3 + \\frac{3}{4}$</span>",
+      "<span class=\"math-inline\">$4 + \\frac{1}{4}$</span>",
+      "<span class=\"math-inline\">$2 + \\frac{7}{4}$</span>"
+    ],
+    "ref_page": "42",
+    "skills": [
+      "5AP-007"
+    ]
+  },
+  {
+    "id": "5AP-CH02-MCQ-04",
+    "grade": "5AP",
+    "chapter": 2,
+    "book_page": 47,
+    "kind": "mcq",
+    "prompt": "الكتابة العشرية للكسر <span class=\"math-inline\">$\\frac{508}{100}$</span> هي:",
+    "choices": [
+      "<span class=\"math-inline\">$50,8$</span>",
+      "<span class=\"math-inline\">$0,508$</span>",
+      "<span class=\"math-inline\">$5,08$</span>"
+    ],
+    "ref_page": "43",
+    "skills": [
+      "5AP-007"
+    ]
+  },
+  {
+    "id": "5AP-CH02-MCQ-05",
+    "grade": "5AP",
+    "chapter": 2,
+    "book_page": 47,
+    "kind": "mcq",
+    "prompt": "إذا كان ثمن <span class=\"math-inline\">$5$</span> دفاتر هو <span class=\"math-inline\">$300\\text{ DA}$</span>، فإنّ ثمن <span class=\"math-inline\">$10$</span> دفاتر هو:",
+    "choices": [
+      "<span class=\"math-inline\">$450\\text{ DA}$</span>",
+      "<span class=\"math-inline\">$600\\text{ DA}$</span>",
+      "<span class=\"math-inline\">$900\\text{ DA}$</span>"
+    ],
+    "ref_page": "44",
+    "skills": [
+      "5AP-012"
+    ]
+  },
+  {
+    "id": "5AP-CH02-MCQ-06",
+    "grade": "5AP",
+    "chapter": 2,
+    "book_page": 47,
+    "kind": "mcq",
+    "prompt": "محيط مستطيل طوله <span class=\"math-inline\">$14\\text{ cm}$</span> وعرضه <span class=\"math-inline\">$6\\text{ cm}$</span> يساوي:",
+    "choices": [
+      "<span class=\"math-inline\">$20\\text{ cm}$</span>",
+      "<span class=\"math-inline\">$40\\text{ cm}$</span>",
+      "<span class=\"math-inline\">$84\\text{ cm}$</span>"
+    ],
+    "ref_page": "45",
+    "skills": [
+      "5AP-010"
+    ]
+  },
+  {
+    "id": "5AP-CH02-MCQ-01",
+    "grade": "5AP",
+    "chapter": 2,
+    "book_page": 61,
+    "kind": "mcq",
+    "prompt": "في القسمة الإقليدية للعدد <span class=\"math-inline\">$67$</span> على <span class=\"math-inline\">$8$</span>، الحاصل والباقي هما:",
+    "choices": [
+      "<span class=\"math-inline\">$q = 8\\;،\\;r = 3$</span>",
+      "<span class=\"math-inline\">$q = 7\\;،\\;r = 11$</span>",
+      "<span class=\"math-inline\">$q = 9\\;،\\;r = 5$</span>"
+    ],
+    "ref_page": "48",
+    "skills": [
+      "5AP-006"
+    ]
+  },
+  {
+    "id": "5AP-CH02-MCQ-02",
+    "grade": "5AP",
+    "chapter": 2,
+    "book_page": 61,
+    "kind": "mcq",
+    "prompt": "عدد أرقام حاصل القسمة <span class=\"math-inline\">$945 \\div 12$</span> هو:",
+    "choices": [
+      "رقم واحد",
+      "رقمان",
+      "ثلاثة أرقام"
+    ],
+    "ref_page": "49",
+    "skills": [
+      "5AP-006"
+    ]
+  },
+  {
+    "id": "5AP-CH02-MCQ-03",
+    "grade": "5AP",
+    "chapter": 2,
+    "book_page": 61,
+    "kind": "mcq",
+    "prompt": "عدد محاور تناظر المستطيل (غير المربع) هو:",
+    "choices": [
+      "<span class=\"math-inline\">$4$</span>",
+      "<span class=\"math-inline\">$2$</span>",
+      "<span class=\"math-inline\">$1$</span>"
+    ],
+    "ref_page": "50",
+    "skills": [
+      "5AP-015"
+    ]
+  },
+  {
+    "id": "5AP-CH02-MCQ-04",
+    "grade": "5AP",
+    "chapter": 2,
+    "book_page": 61,
+    "kind": "mcq",
+    "prompt": "في جدول تناسبية معامله <span class=\"math-inline\">$\\times 15$</span>، العدد الموافق للعدد <span class=\"math-inline\">$8$</span> هو:",
+    "choices": [
+      "<span class=\"math-inline\">$120$</span>",
+      "<span class=\"math-inline\">$95$</span>",
+      "<span class=\"math-inline\">$23$</span>"
+    ],
+    "ref_page": "51",
+    "skills": [
+      "5AP-012"
+    ]
+  },
+  {
+    "id": "5AP-CH02-MCQ-05",
+    "grade": "5AP",
+    "chapter": 2,
+    "book_page": 61,
+    "kind": "mcq",
+    "prompt": "نتيجة العملية <span class=\"math-inline\">$42 - 15,65$</span> تساوي:",
+    "choices": [
+      "<span class=\"math-inline\">$27,65$</span>",
+      "<span class=\"math-inline\">$26,35$</span>",
+      "<span class=\"math-inline\">$26,45$</span>"
+    ],
+    "ref_page": "53",
+    "skills": [
+      "5AP-007"
+    ]
+  },
+  {
+    "id": "5AP-CH02-MCQ-06",
+    "grade": "5AP",
+    "chapter": 2,
+    "book_page": 61,
+    "kind": "mcq",
+    "prompt": "الرباعي الذي أضلاعه الأربعة متقايسة وقطراه متعامدان دون زوايا قائمة هو:",
+    "choices": [
+      "المستطيل",
+      "المربع",
+      "المعيّن"
+    ],
+    "ref_page": "57",
+    "skills": [
+      "5AP-008"
+    ]
+  },
+  {
+    "id": "5AP-CH03-READY-01",
+    "grade": "5AP",
+    "chapter": 3,
+    "book_page": 62,
+    "kind": "readiness_tf",
+    "prompt": "في العدد العشري <span class=\"math-inline\">$47,38$</span>، رقم الأجزاء من مئة هو <span class=\"math-inline\">$3$</span>.",
+    "skills": [
+      "5AP-011",
+      "5AP-012",
+      "5AP-013",
+      "5AP-009",
+      "5AP-017",
+      "5AP-006",
+      "5AP-005"
+    ]
+  },
+  {
+    "id": "5AP-CH03-READY-02",
+    "grade": "5AP",
+    "chapter": 3,
+    "book_page": 62,
+    "kind": "readiness_tf",
+    "prompt": "العدد <span class=\"math-inline\">$5,4$</span> يساوي العدد <span class=\"math-inline\">$5,40$</span>.",
+    "skills": [
+      "5AP-011",
+      "5AP-012",
+      "5AP-013",
+      "5AP-009",
+      "5AP-017",
+      "5AP-006",
+      "5AP-005"
+    ]
+  },
+  {
+    "id": "5AP-CH03-READY-03",
+    "grade": "5AP",
+    "chapter": 3,
+    "book_page": 62,
+    "kind": "readiness_tf",
+    "prompt": "ناتج <span class=\"math-inline\">$36 \\times 100$</span> هو <span class=\"math-inline\">$3600$</span>.",
+    "skills": [
+      "5AP-011",
+      "5AP-012",
+      "5AP-013",
+      "5AP-009",
+      "5AP-017",
+      "5AP-006",
+      "5AP-005"
+    ]
+  },
+  {
+    "id": "5AP-CH03-READY-04",
+    "grade": "5AP",
+    "chapter": 3,
+    "book_page": 62,
+    "kind": "readiness_tf",
+    "prompt": "محيط مستطيل طوله <span class=\"math-inline\">$8\\text{ cm}$</span> وعرضه <span class=\"math-inline\">$5\\text{ cm}$</span> يساوي <span class=\"math-inline\">$26\\text{ cm}$</span>.",
+    "skills": [
+      "5AP-011",
+      "5AP-012",
+      "5AP-013",
+      "5AP-009",
+      "5AP-017",
+      "5AP-006",
+      "5AP-005"
+    ]
+  },
+  {
+    "id": "5AP-CH03-READY-05",
+    "grade": "5AP",
+    "chapter": 3,
+    "book_page": 62,
+    "kind": "readiness_tf",
+    "prompt": "الكيلوغرام الواحد (<span class=\"math-inline\">$1\\text{ kg}$</span>) يساوي <span class=\"math-inline\">$100\\text{ g}$</span>.",
+    "skills": [
+      "5AP-011",
+      "5AP-012",
+      "5AP-013",
+      "5AP-009",
+      "5AP-017",
+      "5AP-006",
+      "5AP-005"
+    ]
+  },
+  {
+    "id": "5AP-CH03-READY-06",
+    "grade": "5AP",
+    "chapter": 3,
+    "book_page": 62,
+    "kind": "readiness_tf",
+    "prompt": "في كل مربّع، الأضلاع الأربعة متقايسة والزوايا الأربع قائمة.",
+    "skills": [
+      "5AP-011",
+      "5AP-012",
+      "5AP-013",
+      "5AP-009",
+      "5AP-017",
+      "5AP-006",
+      "5AP-005"
+    ]
+  },
+  {
+    "id": "5AP-CH03-MCQ-01",
+    "grade": "5AP",
+    "chapter": 3,
+    "book_page": 74,
+    "kind": "mcq",
+    "prompt": "العدد العشري المحصور بين <span class=\"math-inline\">$7,3$</span> و<span class=\"math-inline\">$7,4$</span> هو:",
+    "choices": [
+      "<span class=\"math-inline\">$7,035$</span>",
+      "<span class=\"math-inline\">$7,35$</span>",
+      "<span class=\"math-inline\">$7,45$</span>"
+    ],
+    "ref_page": "64",
+    "skills": [
+      "5AP-010"
+    ]
+  },
+  {
+    "id": "5AP-CH03-MCQ-02",
+    "grade": "5AP",
+    "chapter": 3,
+    "book_page": 74,
+    "kind": "mcq",
+    "prompt": "أكبر عدد بين الأعداد <span class=\"math-inline\">$4,7\\text{ ; }4,69\\text{ ; }4,099$</span> هو:",
+    "choices": [
+      "<span class=\"math-inline\">$4,69$</span>",
+      "<span class=\"math-inline\">$4,099$</span>",
+      "<span class=\"math-inline\">$4,7$</span>"
+    ],
+    "ref_page": "65",
+    "skills": [
+      "5AP-010"
+    ]
+  },
+  {
+    "id": "5AP-CH03-MCQ-03",
+    "grade": "5AP",
+    "chapter": 3,
+    "book_page": 74,
+    "kind": "mcq",
+    "prompt": "ناتج العملية <span class=\"math-inline\">$18,4 \\div 100$</span> يساوي:",
+    "choices": [
+      "<span class=\"math-inline\">$1,84$</span>",
+      "<span class=\"math-inline\">$0,184$</span>",
+      "<span class=\"math-inline\">$1840$</span>"
+    ],
+    "ref_page": "66",
+    "skills": [
+      "5AP-012"
+    ]
+  },
+  {
+    "id": "5AP-CH03-MCQ-04",
+    "grade": "5AP",
+    "chapter": 3,
+    "book_page": 74,
+    "kind": "mcq",
+    "prompt": "إذا كان ثمن <span class=\"math-inline\">$5\\text{ kg}$</span> من التفاح <span class=\"math-inline\">$1250\\text{ DA}$</span>، فإنّ ثمن <span class=\"math-inline\">$3\\text{ kg}$</span> هو:",
+    "choices": [
+      "<span class=\"math-inline\">$750\\text{ DA}$</span>",
+      "<span class=\"math-inline\">$625\\text{ DA}$</span>",
+      "<span class=\"math-inline\">$900\\text{ DA}$</span>"
+    ],
+    "ref_page": "67",
+    "skills": [
+      "5AP-013"
+    ]
+  },
+  {
+    "id": "5AP-CH03-MCQ-05",
+    "grade": "5AP",
+    "chapter": 3,
+    "book_page": 74,
+    "kind": "mcq",
+    "prompt": "ناتج الجداء <span class=\"math-inline\">$6,25 \\times 8$</span> يساوي:",
+    "choices": [
+      "<span class=\"math-inline\">$50$</span>",
+      "<span class=\"math-inline\">$48,25$</span>",
+      "<span class=\"math-inline\">$500$</span>"
+    ],
+    "ref_page": "68",
+    "skills": [
+      "5AP-011"
+    ]
+  },
+  {
+    "id": "5AP-CH03-MCQ-06",
+    "grade": "5AP",
+    "chapter": 3,
+    "book_page": 74,
+    "kind": "mcq",
+    "prompt": "المثلث الذي له ضلعان متقايسان وزاوية قائمة يُسمّى:",
+    "choices": [
+      "متقايس الأضلاع",
+      "قائماً ومتساوي الساقين",
+      "كيفياً"
+    ],
+    "ref_page": "70",
+    "skills": [
+      "5AP-015"
+    ]
+  },
+  {
+    "id": "5AP-CH03-MCQ-07",
+    "grade": "5AP",
+    "chapter": 3,
+    "book_page": 74,
+    "kind": "mcq",
+    "prompt": "مساحة مستطيل طوله <span class=\"math-inline\">$14\\text{ m}$</span> وعرضه <span class=\"math-inline\">$6\\text{ m}$</span> تساوي:",
+    "choices": [
+      "<span class=\"math-inline\">$40\\text{ m}^2$</span>",
+      "<span class=\"math-inline\">$84\\text{ m}^2$</span>",
+      "<span class=\"math-inline\">$84\\text{ cm}^2$</span>"
+    ],
+    "ref_page": "72",
+    "skills": [
+      "5AP-009",
+      "5AP-017"
+    ]
+  },
+  {
+    "id": "5AP-CH03-MCQ-01",
+    "grade": "5AP",
+    "chapter": 3,
+    "book_page": 87,
+    "kind": "mcq",
+    "prompt": "متمّم العدد <span class=\"math-inline\">$4,75$</span> إلى العدد الطبيعي <span class=\"math-inline\">$5$</span> هو:",
+    "choices": [
+      "<span class=\"math-inline\">$0,35$</span>",
+      "<span class=\"math-inline\">$0,25$</span>",
+      "<span class=\"math-inline\">$1,25$</span>"
+    ],
+    "ref_page": "75",
+    "skills": [
+      "5AP-011"
+    ]
+  },
+  {
+    "id": "5AP-CH03-MCQ-02",
+    "grade": "5AP",
+    "chapter": 3,
+    "book_page": 87,
+    "kind": "mcq",
+    "prompt": "نسبة <span class=\"math-inline\">$20\\%$</span> من مبلغ <span class=\"math-inline\">$3500\\text{ DA}$</span> تساوي:",
+    "choices": [
+      "<span class=\"math-inline\">$700\\text{ DA}$</span>",
+      "<span class=\"math-inline\">$350\\text{ DA}$</span>",
+      "<span class=\"math-inline\">$175\\text{ DA}$</span>"
+    ],
+    "ref_page": "76",
+    "skills": [
+      "5AP-013"
+    ]
+  },
+  {
+    "id": "5AP-CH03-MCQ-03",
+    "grade": "5AP",
+    "chapter": 3,
+    "book_page": 87,
+    "kind": "mcq",
+    "prompt": "الرباعي الذي أضلاعه الأربعة متقايسة وقطراه متعامدان وغير متقايسين هو:",
+    "choices": [
+      "المستطيل",
+      "المربّع",
+      "المعيّن"
+    ],
+    "ref_page": "77",
+    "skills": [
+      "5AP-015"
+    ]
+  },
+  {
+    "id": "5AP-CH03-MCQ-04",
+    "grade": "5AP",
+    "chapter": 3,
+    "book_page": 87,
+    "kind": "mcq",
+    "prompt": "في القسمة الإقليدية <span class=\"math-inline\">$625 \\div 24$</span>، الحاصل والباقي هما:",
+    "choices": [
+      "<span class=\"math-inline\">$q=26\\text{ ، }r=1$</span>",
+      "<span class=\"math-inline\">$q=25\\text{ ، }r=25$</span>",
+      "<span class=\"math-inline\">$q=26\\text{ ، }r=5$</span>"
+    ],
+    "ref_page": "78",
+    "skills": [
+      "5AP-006"
+    ]
+  },
+  {
+    "id": "5AP-CH03-MCQ-05",
+    "grade": "5AP",
+    "chapter": 3,
+    "book_page": 87,
+    "kind": "mcq",
+    "prompt": "الكتلة <span class=\"math-inline\">$2\\text{ t } 5\\text{ q}$</span> تساوي بالكيلوغرام:",
+    "choices": [
+      "<span class=\"math-inline\">$250\\text{ kg}$</span>",
+      "<span class=\"math-inline\">$2050\\text{ kg}$</span>",
+      "<span class=\"math-inline\">$2500\\text{ kg}$</span>"
+    ],
+    "ref_page": "79",
+    "skills": [
+      "5AP-005"
+    ]
+  },
+  {
+    "id": "5AP-CH03-MCQ-06",
+    "grade": "5AP",
+    "chapter": 3,
+    "book_page": 87,
+    "kind": "mcq",
+    "prompt": "دائرة نصف قطرها <span class=\"math-inline\">$4,5\\text{ cm}$</span>، إذن طول قطرها يساوي:",
+    "choices": [
+      "<span class=\"math-inline\">$2,25\\text{ cm}$</span>",
+      "<span class=\"math-inline\">$9\\text{ cm}$</span>",
+      "<span class=\"math-inline\">$13,5\\text{ cm}$</span>"
+    ],
+    "ref_page": "81",
+    "skills": [
+      "5AP-015"
+    ]
+  },
+  {
+    "id": "5AP-CH03-MCQ-07",
+    "grade": "5AP",
+    "chapter": 3,
+    "book_page": 87,
+    "kind": "mcq",
+    "prompt": "الحاصل التام للقسمة <span class=\"math-inline\">$27 \\div 4$</span> هو:",
+    "choices": [
+      "<span class=\"math-inline\">$6,75$</span>",
+      "<span class=\"math-inline\">$6,5$</span>",
+      "<span class=\"math-inline\">$6,25$</span>"
+    ],
+    "ref_page": "82",
+    "skills": [
+      "5AP-012"
+    ]
+  },
+  {
+    "id": "5AP-CH04-READY-01",
+    "grade": "5AP",
+    "chapter": 4,
+    "book_page": 88,
+    "kind": "readiness_tf",
+    "prompt": "للمكعّب <span class=\"math-inline\">$6$</span> أوجه مربّعة متقايسة و<span class=\"math-inline\">$8$</span> رؤوس و<span class=\"math-inline\">$12$</span> حرفاً.",
+    "skills": [
+      "5AP-018",
+      "5AP-008",
+      "5AP-012",
+      "5AP-014",
+      "5AP-016",
+      "5AP-019",
+      "5AP-020"
+    ]
+  },
+  {
+    "id": "5AP-CH04-READY-02",
+    "grade": "5AP",
+    "chapter": 4,
+    "book_page": 88,
+    "kind": "readiness_tf",
+    "prompt": "ساعة واحدة ونصف تساوي <span class=\"math-inline\">$90$</span> دقيقة (<span class=\"math-inline\">$1\\text{ h }30\\text{ min} = 90\\text{ min}$</span>).",
+    "skills": [
+      "5AP-018",
+      "5AP-008",
+      "5AP-012",
+      "5AP-014",
+      "5AP-016",
+      "5AP-019",
+      "5AP-020"
+    ]
+  },
+  {
+    "id": "5AP-CH04-READY-03",
+    "grade": "5AP",
+    "chapter": 4,
+    "book_page": 88,
+    "kind": "readiness_tf",
+    "prompt": "العدد العشري <span class=\"math-inline\">$3{,}45$</span> يساوي الكسر العشري <span class=\"math-inline\">$\\frac{345}{100}$</span>.",
+    "skills": [
+      "5AP-018",
+      "5AP-008",
+      "5AP-012",
+      "5AP-014",
+      "5AP-016",
+      "5AP-019",
+      "5AP-020"
+    ]
+  },
+  {
+    "id": "5AP-CH04-READY-04",
+    "grade": "5AP",
+    "chapter": 4,
+    "book_page": 88,
+    "kind": "readiness_tf",
+    "prompt": "لتر واحد (<span class=\"math-inline\">$1\\text{ L}$</span>) يساوي <span class=\"math-inline\">$100\\text{ cL}$</span> ويساوي أيضاً <span class=\"math-inline\">$1000\\text{ mL}$</span>.",
+    "skills": [
+      "5AP-018",
+      "5AP-008",
+      "5AP-012",
+      "5AP-014",
+      "5AP-016",
+      "5AP-019",
+      "5AP-020"
+    ]
+  },
+  {
+    "id": "5AP-CH04-READY-05",
+    "grade": "5AP",
+    "chapter": 4,
+    "book_page": 88,
+    "kind": "readiness_tf",
+    "prompt": "إذا قطعت سيارة <span class=\"math-inline\">$70\\text{ km}$</span> في ساعة واحدة، فإنّها تقطع <span class=\"math-inline\">$210\\text{ km}$</span> في <span class=\"math-inline\">$3$</span> ساعات بنفس السرعة.",
+    "skills": [
+      "5AP-018",
+      "5AP-008",
+      "5AP-012",
+      "5AP-014",
+      "5AP-016",
+      "5AP-019",
+      "5AP-020"
+    ]
+  },
+  {
+    "id": "5AP-CH04-READY-06",
+    "grade": "5AP",
+    "chapter": 4,
+    "book_page": 88,
+    "kind": "readiness_tf",
+    "prompt": "أقطار المربّع متقايسة ومتعامدة وتتقاطع في منتصفها.",
+    "skills": [
+      "5AP-018",
+      "5AP-008",
+      "5AP-012",
+      "5AP-014",
+      "5AP-016",
+      "5AP-019",
+      "5AP-020"
+    ]
+  },
+  {
+    "id": "5AP-CH04-MCQ-01",
+    "grade": "5AP",
+    "chapter": 4,
+    "book_page": 99,
+    "kind": "mcq",
+    "prompt": "عدد أحرف البلاطة القائمة (متوازي المستطيلات) هو:",
+    "choices": [
+      "<span class=\"math-inline\">$8$</span> أحرف",
+      "<span class=\"math-inline\">$12$</span> حرفاً",
+      "<span class=\"math-inline\">$6$</span> أحرف"
+    ],
+    "ref_page": "90",
+    "skills": [
+      "5AP-018"
+    ]
+  },
+  {
+    "id": "5AP-CH04-MCQ-02",
+    "grade": "5AP",
+    "chapter": 4,
+    "book_page": 99,
+    "kind": "mcq",
+    "prompt": "يتكوّن تصميم المكعّب دائماً من:",
+    "choices": [
+      "<span class=\"math-inline\">$6$</span> مربّعات متقايسة",
+      "<span class=\"math-inline\">$4$</span> مربّعات ومستطيلين",
+      "<span class=\"math-inline\">$8$</span> مربّعات متقايسة"
+    ],
+    "ref_page": "91",
+    "skills": [
+      "5AP-018"
+    ]
+  },
+  {
+    "id": "5AP-CH04-MCQ-03",
+    "grade": "5AP",
+    "chapter": 4,
+    "book_page": 99,
+    "kind": "mcq",
+    "prompt": "لنقل <span class=\"math-inline\">$75$</span> تلميذاً في حافلات سعة الواحدة <span class=\"math-inline\">$20$</span> راكباً، نحتاج على الأقل إلى:",
+    "choices": [
+      "<span class=\"math-inline\">$3$</span> حافلات",
+      "<span class=\"math-inline\">$4$</span> حافلات",
+      "<span class=\"math-inline\">$5$</span> حافلات"
+    ],
+    "ref_page": "92",
+    "skills": [
+      "5AP-019"
+    ]
+  },
+  {
+    "id": "5AP-CH04-MCQ-04",
+    "grade": "5AP",
+    "chapter": 4,
+    "book_page": 99,
+    "kind": "mcq",
+    "prompt": "الكتابة العشرية للكسر <span class=\"math-inline\">$\\frac{405}{100}$</span> هي:",
+    "choices": [
+      "<span class=\"math-inline\">$40{,}5$</span>",
+      "<span class=\"math-inline\">$4{,}05$</span>",
+      "<span class=\"math-inline\">$0{,}405$</span>"
+    ],
+    "ref_page": "95",
+    "skills": [
+      "5AP-012"
+    ]
+  },
+  {
+    "id": "5AP-CH04-MCQ-05",
+    "grade": "5AP",
+    "chapter": 4,
+    "book_page": 99,
+    "kind": "mcq",
+    "prompt": "الكتابة العشرية للكسر <span class=\"math-inline\">$\\frac{3}{4}$</span> هي:",
+    "choices": [
+      "<span class=\"math-inline\">$0{,}75$</span>",
+      "<span class=\"math-inline\">$3{,}4$</span>",
+      "<span class=\"math-inline\">$0{,}34$</span>"
+    ],
+    "ref_page": "95",
+    "skills": [
+      "5AP-012"
+    ]
+  },
+  {
+    "id": "5AP-CH04-MCQ-06",
+    "grade": "5AP",
+    "chapter": 4,
+    "book_page": 99,
+    "kind": "mcq",
+    "prompt": "مجموع المدّتين <span class=\"math-inline\">$1\\text{ h }45\\text{ min} + 2\\text{ h }30\\text{ min}$</span> يساوي:",
+    "choices": [
+      "<span class=\"math-inline\">$3\\text{ h }75\\text{ min}$</span>",
+      "<span class=\"math-inline\">$4\\text{ h }15\\text{ min}$</span>",
+      "<span class=\"math-inline\">$3\\text{ h }15\\text{ min}$</span>"
+    ],
+    "ref_page": "97",
+    "skills": [
+      "5AP-014"
+    ]
+  },
+  {
+    "id": "5AP-CH04-MCQ-07",
+    "grade": "5AP",
+    "chapter": 4,
+    "book_page": 99,
+    "kind": "mcq",
+    "prompt": "انطلق سباق على <span class=\"math-inline\">$09\\text{ h }40\\text{ min}$</span> وانتهى على <span class=\"math-inline\">$11\\text{ h }15\\text{ min}$</span>. مدّته هي:",
+    "choices": [
+      "<span class=\"math-inline\">$1\\text{ h }35\\text{ min}$</span>",
+      "<span class=\"math-inline\">$2\\text{ h }25\\text{ min}$</span>",
+      "<span class=\"math-inline\">$1\\text{ h }55\\text{ min}$</span>"
+    ],
+    "ref_page": "97",
+    "skills": [
+      "5AP-014"
+    ]
+  },
+  {
+    "id": "5AP-CH04-MCQ-01",
+    "grade": "5AP",
+    "chapter": 4,
+    "book_page": 109,
+    "kind": "mcq",
+    "prompt": "العدد العشري الموافق للتفكيك <span class=\"math-inline\">$(5 \\times 10) + (3 \\times 1) + (4 \\times 0{,}01)$</span> هو:",
+    "choices": [
+      "<span class=\"math-inline\">$53{,}4$</span>",
+      "<span class=\"math-inline\">$53{,}04$</span>",
+      "<span class=\"math-inline\">$503{,}04$</span>"
+    ],
+    "ref_page": "100",
+    "skills": [
+      "5AP-012"
+    ]
+  },
+  {
+    "id": "5AP-CH04-MCQ-02",
+    "grade": "5AP",
+    "chapter": 4,
+    "book_page": 109,
+    "kind": "mcq",
+    "prompt": "على خريطة مقياسها <span class=\"math-inline\">$\\frac{1}{100\\,000}$</span>، طول <span class=\"math-inline\">$7\\text{ cm}$</span> يمثّل في الحقيقة:",
+    "choices": [
+      "<span class=\"math-inline\">$7\\text{ km}$</span>",
+      "<span class=\"math-inline\">$70\\text{ km}$</span>",
+      "<span class=\"math-inline\">$700\\text{ m}$</span>"
+    ],
+    "ref_page": "101",
+    "skills": [
+      "5AP-016"
+    ]
+  },
+  {
+    "id": "5AP-CH04-MCQ-03",
+    "grade": "5AP",
+    "chapter": 4,
+    "book_page": 109,
+    "kind": "mcq",
+    "prompt": "السعة <span class=\"math-inline\">$2{,}4\\text{ L}$</span> تساوي بالسنتيلتر:",
+    "choices": [
+      "<span class=\"math-inline\">$24\\text{ cL}$</span>",
+      "<span class=\"math-inline\">$240\\text{ cL}$</span>",
+      "<span class=\"math-inline\">$2\\,400\\text{ cL}$</span>"
+    ],
+    "ref_page": "102",
+    "skills": [
+      "5AP-014"
+    ]
+  },
+  {
+    "id": "5AP-CH04-MCQ-04",
+    "grade": "5AP",
+    "chapter": 4,
+    "book_page": 109,
+    "kind": "mcq",
+    "prompt": "السعة <span class=\"math-inline\">$1{,}5\\text{ hL}$</span> تساوي باللتر:",
+    "choices": [
+      "<span class=\"math-inline\">$15\\text{ L}$</span>",
+      "<span class=\"math-inline\">$150\\text{ L}$</span>",
+      "<span class=\"math-inline\">$1\\,500\\text{ L}$</span>"
+    ],
+    "ref_page": "102",
+    "skills": [
+      "5AP-014"
+    ]
+  },
+  {
+    "id": "5AP-CH04-MCQ-05",
+    "grade": "5AP",
+    "chapter": 4,
+    "book_page": 109,
+    "kind": "mcq",
+    "prompt": "قطعت سيارة <span class=\"math-inline\">$180\\text{ km}$</span> في ساعتين (<span class=\"math-inline\">$2\\text{ h}$</span>). سرعتها المتوسطة هي:",
+    "choices": [
+      "<span class=\"math-inline\">$90\\text{ km/h}$</span>",
+      "<span class=\"math-inline\">$360\\text{ km/h}$</span>",
+      "<span class=\"math-inline\">$60\\text{ km/h}$</span>"
+    ],
+    "ref_page": "104",
+    "skills": [
+      "5AP-016"
+    ]
+  },
+  {
+    "id": "5AP-CH04-MCQ-06",
+    "grade": "5AP",
+    "chapter": 4,
+    "book_page": 109,
+    "kind": "mcq",
+    "prompt": "في العدد <span class=\"math-inline\">$36{,}748$</span>، قيمة الرقم <span class=\"math-inline\">$4$</span> هي:",
+    "choices": [
+      "<span class=\"math-inline\">$4$</span> أعشار (<span class=\"math-inline\">$0{,}4$</span>)",
+      "<span class=\"math-inline\">$4$</span> أجزاء من مئة (<span class=\"math-inline\">$0{,}04$</span>)",
+      "<span class=\"math-inline\">$4$</span> أجزاء من ألف (<span class=\"math-inline\">$0{,}004$</span>)"
+    ],
+    "ref_page": "105",
+    "skills": [
+      "5AP-012"
+    ]
+  },
+  {
+    "id": "5AP-CH04-MCQ-07",
+    "grade": "5AP",
+    "chapter": 4,
+    "book_page": 109,
+    "kind": "mcq",
+    "prompt": "عدد الأعشار في العدد العشري <span class=\"math-inline\">$12{,}65$</span> هو:",
+    "choices": [
+      "<span class=\"math-inline\">$6$</span>",
+      "<span class=\"math-inline\">$126$</span>",
+      "<span class=\"math-inline\">$1\\,265$</span>"
+    ],
+    "ref_page": "105",
+    "skills": [
+      "5AP-012"
+    ]
+  }
+]

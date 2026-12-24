@@ -102,62 +102,62 @@ function getFallbackAlgiersPeriod(): LandingPeriodCopy {
 
 const CSS = `
 .ql{
-  --bg:#F3F0E8;
-  --band:#ECE8DE;
-  --surface:#FFFDF8;
-  --ink:#0A0E1A;
-  --muted:#3B4256;
-  --rule:#DED9CE;
-  --rule-strong:#C9C3B6;
-  --brand:#9B27E0;
-  --brand-hover:#7E1CB8;
-  --brand-tint:#F6EDFC;
-  --ochre:#B45309;
-  --carmine:#E5484D;
-  --cobalt:#4F46E5;
+  --bg:var(--qed-desk, #FAF9F5);
+  --band:var(--qed-canvas, #E5E3DC);
+  --surface:var(--qed-surface, #FFFFFF);
+  --ink:var(--qed-ink, #1B1B1A);
+  --muted:var(--qed-ink-muted, #4C4B47);
+  --rule:var(--qed-border, #D4D1C7);
+  --rule-strong:var(--qed-border-strong, #B8B4A8);
+  --brand:var(--qed-accent, #25788C);
+  --brand-hover:var(--qed-accent-strong, #1B5E6F);
+  --brand-tint:var(--qed-accent-soft, #E5F3F6);
+  --ochre:var(--qed-warning, #8A4B08);
+  --carmine:var(--qed-stamp, #C83E2B);
+  --cobalt:var(--qed-accent, #25788C);
   /* Shared tokens for embedded MathAnswerInput */
   --paper:var(--bg);
   --sheet:var(--surface);
   --border:var(--rule);
   --blue:var(--cobalt);
   --teal:var(--brand);
-  --teal-ink:#FFFDF8;
+  --teal-ink:#FFFFFF;
   --red:var(--carmine);
   background:var(--bg);
   color:var(--ink);
   min-height:100vh;
-  font-family:'Tajawal',system-ui,sans-serif;
-  font-size:17px;
-  line-height:1.75;
+  font-family:var(--qed-font-ar, 'IBM Plex Sans Arabic', system-ui, sans-serif);
+  font-size:16px;
+  line-height:1.7;
 }
 .ql[data-theme=dark]{
-  --bg:#0A0E1A;
-  --band:#172038;
-  --surface:#11172A;
-  --ink:#F3F4F6;
-  --muted:#9BA5BE;
-  --rule:#2A3150;
-  --rule-strong:#394469;
-  --brand:#C9A0F0;
-  --brand-hover:#B47EE8;
-  --brand-tint:rgba(201,160,240,0.15);
-  --ochre:#F5B942;
-  --carmine:#FF8A80;
-  --cobalt:#93C5FD;
+  --bg:var(--qed-desk, #12151C);
+  --band:var(--qed-canvas, #14171F);
+  --surface:var(--qed-surface, #11172A);
+  --ink:var(--qed-ink, #F1EFEA);
+  --muted:var(--qed-ink-muted, #9BA5BE);
+  --rule:var(--qed-border, #232732);
+  --rule-strong:var(--qed-border-strong, #334155);
+  --brand:var(--qed-accent, #62C3D8);
+  --brand-hover:var(--qed-accent-strong, #8CC0CE);
+  --brand-tint:var(--qed-accent-soft, rgba(98,195,216,0.14));
+  --ochre:var(--qed-warning, #F5B942);
+  --carmine:var(--qed-stamp, #FCA5A5);
+  --cobalt:var(--qed-accent, #62C3D8);
   --paper:var(--bg);
   --sheet:var(--surface);
   --border:var(--rule);
   --blue:var(--cobalt);
   --teal:var(--brand);
-  --teal-ink:#0A0E1A;
+  --teal-ink:#11172A;
   --red:var(--carmine);
 }
 .ql *{box-sizing:border-box}
 .ql a{color:inherit;text-decoration:none}
-.ql button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+:where(.ql button){font:inherit;color:inherit;cursor:pointer;background:none;border:0}
 .ql :focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 .ql h1,.ql h2,.ql h3,.ql p{margin:0}
-.ql h1,.ql h2,.ql h3,.ql .ql-disp{font-family:'Alexandria',sans-serif}
+.ql h1,.ql h2,.ql h3,.ql .ql-disp{font-family:var(--qed-font-ar, 'IBM Plex Sans Arabic', system-ui, sans-serif)}
 .ql-wrap{max-width:1120px;margin:0 auto;padding:0 24px}
 @media(max-width:640px){.ql-wrap{padding:0 16px}}
 .ql-muted{color:var(--muted)}
@@ -169,13 +169,21 @@ const CSS = `
   backdrop-filter:blur(8px);
   border-bottom:1px solid var(--rule);
 }
-.ql-bar-in{display:flex;align-items:center;justify-content:space-between;gap:28px;height:64px}
+.ql-bar-in{display:flex;align-items:center;justify-content:space-between;gap:28px;height:56px}
+.ql-bar-actions{display:inline-flex;align-items:center;gap:8px;flex-shrink:0}
+.ql-icon-btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:34px;height:34px;border-radius:3px;
+  border:1px solid var(--rule-strong);background:var(--surface);color:var(--ink);
+  transition:border-color 120ms ease,background-color 120ms ease,color 120ms ease;
+}
+.ql-icon-btn:hover{border-color:var(--brand);background:var(--brand-tint);color:var(--brand)}
 .ql-brand{
   display:inline-flex;align-items:center;gap:10px;
-  font-family:'Alexandria',sans-serif;font-weight:700;font-size:17px;
+  font-family:var(--qed-font-ar, 'IBM Plex Sans Arabic', system-ui, sans-serif);font-weight:700;font-size:16px;
   white-space:nowrap;flex-shrink:0;
 }
-.ql-nav{display:none;align-items:center;gap:28px;font-family:'Alexandria',sans-serif;font-size:14px;font-weight:500;color:var(--muted)}
+.ql-nav{display:none;align-items:center;gap:28px;font-family:var(--qed-font-ar, 'IBM Plex Sans Arabic', system-ui, sans-serif);font-size:14px;font-weight:500;color:var(--muted)}
 .ql-nav a{white-space:nowrap;flex-shrink:0;padding:4px 0;border-bottom:1.5px solid transparent;transition:color 120ms ease,border-color 120ms ease}
 .ql-nav a:hover{color:var(--ink);border-bottom-color:var(--brand)}
 @media(min-width:760px){.ql-nav{display:flex}}
@@ -183,19 +191,19 @@ const CSS = `
 /* Simple, High-Contrast Student Buttons */
 .ql-btn{
   display:inline-flex;align-items:center;justify-content:center;gap:9px;
-  min-height:48px;padding:0 24px;border-radius:4px;
-  background:var(--brand);border:1.5px solid var(--brand);color:var(--teal-ink);
-  font-family:'Alexandria',sans-serif;font-weight:600;font-size:15px;
+  min-height:46px;padding:0 22px;border-radius:3px;
+  background:var(--brand);border:1px solid var(--brand);color:var(--teal-ink);
+  font-family:var(--qed-font-ar, 'IBM Plex Sans Arabic', system-ui, sans-serif);font-weight:600;font-size:15px;
   white-space:nowrap;flex-shrink:0;
   transition:background-color 120ms ease,border-color 120ms ease;
 }
 .ql-btn:hover:not(:disabled){background:var(--brand-hover);border-color:var(--brand-hover)}
 .ql-btn:disabled{opacity:.48;cursor:not-allowed}
-.ql-btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--rule-strong)}
-.ql-btn.ghost:hover:not(:disabled){border-color:var(--ink);background:var(--band)}
-.ql-btn.sm{min-height:38px;padding:0 16px;font-size:13.5px}
+.ql-btn.ghost{background:var(--surface);color:var(--ink);border:1px solid var(--rule-strong)}
+.ql-btn.ghost:hover:not(:disabled){border-color:var(--brand);color:var(--brand);background:var(--brand-tint)}
+.ql-btn.sm{min-height:34px;padding:0 15px;font-size:13px}
 .ql-link{
-  font-family:'Alexandria',sans-serif;font-weight:600;font-size:14px;color:var(--brand);
+  font-family:var(--qed-font-ar, 'IBM Plex Sans Arabic', system-ui, sans-serif);font-weight:600;font-size:14px;color:var(--brand);
   border-bottom:1.5px solid color-mix(in srgb, var(--brand) 45%, transparent);padding-bottom:2px;
 }
 .ql-link:hover{border-bottom-color:var(--brand)}
@@ -206,19 +214,19 @@ const CSS = `
 .ql-hero-grid{display:grid;gap:36px;align-items:center}
 @media(min-width:940px){.ql-hero-grid{grid-template-columns:1.12fr 0.88fr;gap:52px}}
 
-.ql-kicker{font-family:'Alexandria',sans-serif;font-size:13px;font-weight:600;color:var(--brand);margin-bottom:10px}
+.ql-kicker{font-family:var(--qed-font-ar, 'IBM Plex Sans Arabic', system-ui, sans-serif);font-size:13px;font-weight:600;color:var(--brand);margin-bottom:10px}
 .ql-h1{
   font-size:clamp(2rem,3.6vw,3rem);
-  line-height:1.25;font-weight:800;letter-spacing:-.015em;
+  line-height:1.25;font-weight:700;letter-spacing:-.01em;
   text-wrap:balance;margin-bottom:14px;
 }
-.ql-lead{font-size:17.5px;color:var(--muted);max-width:34em;margin-bottom:26px}
+.ql-lead{font-size:17px;color:var(--muted);max-width:34em;margin-bottom:26px}
 
 /* Clean Unboxed Grade Picker */
 .ql-picker{border-top:1.5px solid var(--ink);padding-top:18px}
 .ql-tabs{display:inline-flex;gap:22px;border-bottom:1px solid var(--rule);margin-bottom:16px}
 .ql-tabs button{
-  font-family:'Alexandria',sans-serif;font-size:15px;font-weight:600;color:var(--muted);
+  font-family:var(--qed-font-ar, 'IBM Plex Sans Arabic', system-ui, sans-serif);font-size:15px;font-weight:600;color:var(--muted);
   padding:4px 0 9px;margin-bottom:-1px;border-bottom:2px solid transparent;
   white-space:nowrap;flex-shrink:0;transition:color 120ms ease,border-color 120ms ease;
 }
@@ -227,9 +235,9 @@ const CSS = `
 
 .ql-grades{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
 .ql-grade-btn{
-  min-height:42px;padding:0 15px;border-radius:4px;
+  min-height:40px;padding:0 15px;border-radius:3px;
   border:1px solid var(--rule-strong);background:var(--surface);color:var(--ink);
-  font-family:'Alexandria',sans-serif;font-size:14px;font-weight:500;
+  font-family:var(--qed-font-ar, 'IBM Plex Sans Arabic', system-ui, sans-serif);font-size:14px;font-weight:500;
   white-space:nowrap;transition:border-color 120ms ease,background-color 120ms ease,color 120ms ease;
 }
 .ql-grade-btn:hover{border-color:var(--brand);color:var(--brand);background:var(--brand-tint)}
@@ -239,7 +247,7 @@ const CSS = `
 .ql-note{margin-top:12px;font-size:14px;color:var(--muted)}
 
 .ql-photo{
-  overflow:hidden;border-radius:4px;border:1px solid var(--rule);
+  overflow:hidden;border-radius:3px;border:1px solid var(--rule);
   background:var(--band);aspect-ratio:4/3;
 }
 .ql-photo img{width:100%;height:100%;object-fit:cover;display:block}
@@ -269,7 +277,7 @@ const CSS = `
 .ql-try-grid{display:grid;gap:36px;align-items:start}
 @media(min-width:900px){.ql-try-grid{grid-template-columns:0.9fr 1.1fr;gap:48px}}
 .ql-demo-picks{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:16px 0 26px}
-.ql-demo-picks span{font-family:'Alexandria',sans-serif;font-size:13px;font-weight:600;color:var(--muted)}
+.ql-demo-picks span{font-family:var(--qed-font-ar, 'IBM Plex Sans Arabic', system-ui, sans-serif);font-size:13px;font-weight:600;color:var(--muted)}
 .ql-demo-picks button{
   padding:3px 0;border-bottom:1.5px solid var(--rule-strong);
   font-size:15.5px;color:var(--cobalt);transition:border-color 120ms ease,color 120ms ease;
@@ -278,7 +286,7 @@ const CSS = `
 
 .ql-qas{border-top:1px solid var(--rule)}
 .ql-qa{padding:14px 0;border-bottom:1px solid var(--rule)}
-.ql-qa b{display:block;font-family:'Alexandria',sans-serif;font-size:14.5px;margin-bottom:3px;color:var(--ink)}
+.ql-qa b{display:block;font-family:var(--qed-font-ar, 'IBM Plex Sans Arabic', system-ui, sans-serif);font-size:14.5px;margin-bottom:3px;color:var(--ink)}
 .ql-qa p{font-size:15px;color:var(--muted)}
 
 /* Quiet Footer */
@@ -287,7 +295,7 @@ const CSS = `
 .ql-foot-actions{display:flex;flex-wrap:wrap;align-items:center;gap:20px}
 .ql-foot-btn{
   display:inline-flex;align-items:center;gap:6px;
-  font-family:'Alexandria',sans-serif;font-size:13.5px;font-weight:500;color:var(--muted);
+  font-family:var(--qed-font-ar, 'IBM Plex Sans Arabic', system-ui, sans-serif);font-size:13.5px;font-weight:500;color:var(--muted);
   white-space:nowrap;transition:color 120ms ease;
 }
 .ql-foot-btn:hover{color:var(--brand)}
@@ -296,9 +304,9 @@ const CSS = `
   margin-top:18px;padding-top:18px;border-top:1px solid var(--rule);
   display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px;
 }
-.ql-edu-drawer label{min-width:220px;font-family:'Alexandria',sans-serif;font-size:13.5px;font-weight:600;color:var(--ink)}
+.ql-edu-drawer label{min-width:220px;font-family:var(--qed-font-ar, 'IBM Plex Sans Arabic', system-ui, sans-serif);font-size:13.5px;font-weight:600;color:var(--ink)}
 .ql-edu-drawer input{
-  display:block;width:100%;height:40px;margin-top:6px;padding:0 12px;border-radius:4px;
+  display:block;width:100%;height:40px;margin-top:6px;padding:0 12px;border-radius:3px;
   border:1px solid var(--rule-strong);background:var(--surface);color:var(--ink);font-size:15px;
 }
 .ql-err{flex-basis:100%;color:var(--carmine);font-weight:600;font-size:14px}
@@ -489,13 +497,24 @@ export const LandingPortalView: React.FC<LandingPortalViewProps> = ({
             )}
           </nav>
 
-          <button
-            type="button"
-            className="ql-btn sm"
-            onClick={() => onStartStudentDiagnostic(selectedTrack)}
-          >
-            ابدأ الآن
-          </button>
+          <div className="ql-bar-actions">
+            <button
+              type="button"
+              className="ql-icon-btn"
+              onClick={onToggleDark}
+              title={darkMode ? 'الوضع النهاري' : 'الوضع الليلي'}
+              aria-label={darkMode ? 'الوضع النهاري' : 'الوضع الليلي'}
+            >
+              <Contrast size={15} />
+            </button>
+            <button
+              type="button"
+              className="ql-btn sm"
+              onClick={() => onStartStudentDiagnostic(selectedTrack)}
+            >
+              ابدأ الآن
+            </button>
+          </div>
         </div>
       </header>
 

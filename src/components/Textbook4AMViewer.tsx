@@ -420,13 +420,19 @@ export const Textbook4AMViewer: React.FC<Textbook4AMViewerProps> = ({
     };
   }, [ensureShadowDom, jumpToChapter, jumpToPage]);
 
-  // Toggle QED layer & original-scan comparison classes on Shadow DOM root
+  // Toggle QED layer, original-scan comparison, & dark-mode desk on Shadow DOM root
   useEffect(() => {
     const tbRoot = tbRootRef.current;
     if (!tbRoot) return;
+    const isDark = Boolean(darkMode || document.documentElement.classList.contains('dark'));
     tbRoot.classList.toggle('show-qed-layer', !isTeacherOnly && qedLayerOn);
     tbRoot.classList.toggle('qa-compare', compareOn);
-  }, [qedLayerOn, compareOn, isTeacherOnly]);
+    tbRoot.style.setProperty('--desk-bg', isDark ? '#14171F' : '#E5E3DC');
+    tbRoot.style.backgroundColor = isDark ? '#14171F' : '';
+    if (stageRef.current) {
+      stageRef.current.style.backgroundColor = isDark ? '#14171F' : '';
+    }
+  }, [qedLayerOn, compareOn, isTeacherOnly, darkMode]);
 
   // Load single-request server-pre-rendered chapter directly into Shadow DOM
   useEffect(() => {
@@ -440,8 +446,12 @@ export const Textbook4AMViewer: React.FC<Textbook4AMViewerProps> = ({
         return;
       }
       const { shadow, tbRoot, stage } = dom;
+      const isDark = Boolean(darkMode || document.documentElement.classList.contains('dark'));
       tbRoot.classList.toggle('show-qed-layer', !isTeacherOnly && qedLayerOn);
       tbRoot.classList.toggle('qa-compare', compareOn);
+      tbRoot.style.setProperty('--desk-bg', isDark ? '#14171F' : '#E5E3DC');
+      tbRoot.style.backgroundColor = isDark ? '#14171F' : '';
+      stage.style.backgroundColor = isDark ? '#14171F' : '';
 
       // Fast path: already rendered this chapter — just scroll to requested page
       if (renderedChapterRef.current === activeChapterNum && stage.childNodes.length > 0) {

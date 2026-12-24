@@ -43,8 +43,8 @@
   --opener-bio-border: #B7CED6;
   --opener-challenge-border: #9EBCC7;
 
-  /* Official Textbook Font Token (from public/textbook-4am/css/tokens.css) */
-  --font-ar: 'Cairo', 'IBM Plex Sans Arabic', 'Tahoma', 'Segoe UI', sans-serif;
+  /* Unified QED Arabic UI Font Token */
+  --font-ar: var(--qed-font-ar, 'IBM Plex Sans Arabic', 'Tahoma', 'Segoe UI', sans-serif);
 
   background: var(--paper);
   color: var(--ink);
