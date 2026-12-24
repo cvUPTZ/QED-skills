@@ -1,4 +1,4 @@
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowRight,
   CheckSquare,
@@ -10,10 +10,14 @@ import {
   Layers,
   Loader2,
   Lock,
+  Menu,
   PanelRightClose,
   PanelRightOpen,
   Printer,
   RefreshCw,
+  X,
+  ZoomIn,
+  ZoomOut,
 } from 'lucide-react';
 import '../styles/paperDiagnostic.css';
 import { MathExpr, MathText, SolutionStepLines } from './MathText';
@@ -841,12 +845,58 @@ export const PaperDiagnosticSheet: React.FC<PaperDiagnosticSheetProps> = ({
   onBack,
 }) => {
   const [activeTab, setActiveTab] = useState<PaperDocTab>('student');
+  const [isMobile, setIsMobile] = useState<boolean>(() =>
+    typeof window !== 'undefined' ? window.innerWidth < 1024 : false
+  );
+  const [mobileDrawerOpen, setMobileDrawerOpen] = useState<boolean>(false);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [stageWidth, setStageWidth] = useState<number>(() =>
+    typeof window !== 'undefined' ? window.innerWidth : 1024
+  );
+  const [zoomMode, setZoomMode] = useState<'fit' | number>('fit');
   const [printAllDocs, setPrintAllDocs] = useState<boolean>(false);
   const [exportingPdf, setExportingPdf] = useState<boolean>(false);
   const [exportError, setExportError] = useState<string | null>(null);
   const [subOutcomes, setSubOutcomes] = useState<Record<string, SubOutcomeState>>({});
+  const stageWrapRef = useRef<HTMLDivElement | null>(null);
   const stageRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const mq = window.matchMedia('(max-width: 1023px)');
+    const onChange = (e: MediaQueryListEvent | MediaQueryList) => {
+      setIsMobile(e.matches);
+      if (!e.matches) setMobileDrawerOpen(false);
+    };
+    onChange(mq);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
+  useEffect(() => {
+    const el = stageWrapRef.current;
+    if (!el || typeof ResizeObserver === 'undefined') return;
+    const updateWidth = () => {
+      const w = el.clientWidth;
+      if (w > 0) setStageWidth(w);
+    };
+    updateWidth();
+    const ro = new ResizeObserver(updateWidth);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  const fitScale = useMemo(() => {
+    if (!stageWidth || stageWidth >= 840) return 1;
+    return Math.min(1, Math.max(0.36, (stageWidth - 16) / 804));
+  }, [stageWidth]);
+
+  const effectiveScale = zoomMode === 'fit' ? fitScale : zoomMode;
+
+  const selectDocTab = (tab: PaperDocTab) => {
+    setActiveTab(tab);
+    if (isMobile) setMobileDrawerOpen(false);
+  };
 
   const toggleSubOutcome = (subQuestionId: string, nextState: SubOutcomeState) => {
     const key = `${packet.variantCode}:${subQuestionId}`;
@@ -875,7 +925,9 @@ export const PaperDiagnosticSheet: React.FC<PaperDiagnosticSheetProps> = ({
     if (exportingPdf) return;
     setExportingPdf(true);
     setExportError(null);
+    const prevZoom = stageRef.current?.style.zoom ?? '';
     try {
+      if (stageRef.current) stageRef.current.style.zoom = '1';
       const tabSuffix = printAllDocs ? 'all' : activeTab;
       const safeTrack = packet.track.replace(/[^A-Za-z0-9_-]/g, '');
       const fileName = `QED-${safeTrack}-${packet.variantCode}-${tabSuffix}.pdf`;
@@ -885,6 +937,7 @@ export const PaperDiagnosticSheet: React.FC<PaperDiagnosticSheetProps> = ({
         err instanceof Error ? err.message : 'تعذّر إنشاء ملف PDF حالياً.'
       );
     } finally {
+      if (stageRef.current) stageRef.current.style.zoom = prevZoom;
       setExportingPdf(false);
     }
   };
@@ -1184,17 +1237,95 @@ export const PaperDiagnosticSheet: React.FC<PaperDiagnosticSheetProps> = ({
     return cards;
   }, [packet.educatorItems, packet.variantCode]);
 
+  const activeTabTitleAr =
+    activeTab === 'student'
+      ? packet.packetMode === 'bem_20'
+        ? 'موضوع BEM (20 ن)'
+        : 'ورقة التلميذ (A4)'
+      : activeTab === 'summary'
+        ? 'خلاصة التقييم'
+        : activeTab === 'blueprint'
+          ? 'خريطة المهارات'
+          : activeTab === 'educator'
+            ? 'التصحيح النموذجي'
+            : 'بطاقات المعالجة';
+
+  const sidebarExpanded = isMobile ? true : !sidebarCollapsed;
+
   return (
     <div className="qp-studio">
-      {/* ==================== SCREEN-ONLY COLLAPSIBLE ARCHIVAL SIDEBAR ==================== */}
+      {/* ==================== MOBILE COMPACT TOP BAR (< 1024px) ==================== */}
+      {isMobile && (
+        <header className="qp-mobile-bar no-print">
+          <div className="qp-mobile-bar-group">
+            <button
+              type="button"
+              className="qp-side-collapse-btn"
+              onClick={() => setMobileDrawerOpen(true)}
+              aria-label="فتح قائمة النسخة الورقية"
+              title="فتح القائمة"
+            >
+              <Menu size={17} />
+            </button>
+            <button
+              type="button"
+              className="qp-side-collapse-btn"
+              onClick={onBack}
+              aria-label="العودة إلى الإعداد"
+              title="العودة إلى الإعداد"
+            >
+              <ArrowRight size={16} />
+            </button>
+            <span dir="ltr" className="qp-side-brand" aria-hidden="true">
+              <span>QED</span>
+              <span className="qp-side-stamp" />
+            </span>
+          </div>
+
+          <span className="qp-mobile-bar-title">{activeTabTitleAr}</span>
+
+          <div className="qp-mobile-bar-group">
+            {onToggleDark && (
+              <button
+                type="button"
+                className="qp-side-collapse-btn"
+                onClick={onToggleDark}
+                aria-label={darkMode ? 'الوضع النهاري' : 'الوضع الداكن'}
+                title={darkMode ? 'الوضع النهاري' : 'الوضع الداكن'}
+              >
+                <Contrast size={15} />
+              </button>
+            )}
+            <button
+              type="button"
+              className="qp-print-btn qp-mobile-pdf-btn"
+              disabled={exportingPdf}
+              onClick={() => void handleDownloadPdf()}
+              aria-label="تحميل PDF"
+              title="تحميل PDF"
+            >
+              {exportingPdf ? <Loader2 size={14} className="animate-spin" /> : <Download size={14} />}
+              <span>PDF</span>
+            </button>
+          </div>
+        </header>
+      )}
+
+      {/* ==================== SCREEN-ONLY COLLAPSIBLE ARCHIVAL SIDEBAR (DRAWER ON MOBILE) ==================== */}
+      {(!isMobile || mobileDrawerOpen) && (
+      <div
+        className={isMobile ? 'qp-drawer-backdrop no-print' : 'qp-sidebar-host no-print'}
+        onClick={isMobile ? () => setMobileDrawerOpen(false) : undefined}
+      >
       <aside
-        className={`qp-sidebar no-print ${sidebarCollapsed ? 'collapsed' : ''}`}
+        className={`qp-sidebar no-print ${!sidebarExpanded ? 'collapsed' : ''} ${isMobile ? 'is-mobile-drawer' : ''}`}
         aria-label="أدوات النسخة الورقية"
+        onClick={isMobile ? (e) => e.stopPropagation() : undefined}
       >
         <div className="qp-side-top">
-          {/* Top Rail Header: Brand + Collapse Toggle (matches #studio AppSidebar) */}
+          {/* Top Rail Header: Brand + Collapse / Close Toggle */}
           <div className="qp-side-head">
-            {!sidebarCollapsed && (
+            {sidebarExpanded && (
               <div className="qp-side-brand-wrap">
                 <span dir="ltr" className="qp-side-brand" aria-hidden="true">
                   <span>QED</span>
@@ -1203,18 +1334,30 @@ export const PaperDiagnosticSheet: React.FC<PaperDiagnosticSheetProps> = ({
                 <span className="qp-side-brand-sub">{packet.track}</span>
               </div>
             )}
-            <button
-              type="button"
-              className="qp-side-collapse-btn"
-              onClick={() => setSidebarCollapsed((c) => !c)}
-              title={sidebarCollapsed ? 'توسيع الشريط الجانبي' : 'طيّ إلى شريط الأيقونات'}
-              aria-label={sidebarCollapsed ? 'توسيع الشريط الجانبي' : 'طيّ إلى شريط الأيقونات'}
-            >
-              {sidebarCollapsed ? <PanelRightOpen size={16} /> : <PanelRightClose size={16} />}
-            </button>
+            {isMobile ? (
+              <button
+                type="button"
+                className="qp-side-collapse-btn"
+                onClick={() => setMobileDrawerOpen(false)}
+                title="إغلاق القائمة"
+                aria-label="إغلاق القائمة"
+              >
+                <X size={16} />
+              </button>
+            ) : (
+              <button
+                type="button"
+                className="qp-side-collapse-btn"
+                onClick={() => setSidebarCollapsed((c) => !c)}
+                title={sidebarCollapsed ? 'توسيع الشريط الجانبي' : 'طيّ إلى شريط الأيقونات'}
+                aria-label={sidebarCollapsed ? 'توسيع الشريط الجانبي' : 'طيّ إلى شريط الأيقونات'}
+              >
+                {sidebarCollapsed ? <PanelRightOpen size={16} /> : <PanelRightClose size={16} />}
+              </button>
+            )}
           </div>
 
-          {!sidebarCollapsed && (
+          {sidebarExpanded && (
             <div className="qp-side-meta">
               <div className="qp-side-track">{packet.trackLabelAr}</div>
               <div className="qp-side-sub">
@@ -1227,33 +1370,33 @@ export const PaperDiagnosticSheet: React.FC<PaperDiagnosticSheetProps> = ({
 
           {/* Section 1: Documents */}
           <div className="qp-side-section">
-            {!sidebarCollapsed && <div className="qp-side-label">المستندات</div>}
+            {sidebarExpanded && <div className="qp-side-label">المستندات</div>}
             <nav className="qp-side-nav" role="tablist" aria-orientation="vertical">
               <button
                 type="button"
                 role="tab"
                 aria-selected={activeTab === 'student'}
                 className={`qp-side-item ${activeTab === 'student' ? 'active' : ''}`}
-                onClick={() => setActiveTab('student')}
+                onClick={() => selectDocTab('student')}
                 title="ورقة التلميذ (A4)"
               >
                 <span className="qp-side-item-main">
                   <FileText size={15} className="qp-side-ico" />
-                  {!sidebarCollapsed && <span>ورقة التلميذ</span>}
+                  {sidebarExpanded && <span>ورقة التلميذ</span>}
                 </span>
-                {!sidebarCollapsed && <span className="qp-side-tag">A4</span>}
+                {sidebarExpanded && <span className="qp-side-tag">A4</span>}
               </button>
               <button
                 type="button"
                 role="tab"
                 aria-selected={activeTab === 'summary'}
                 className={`qp-side-item ${activeTab === 'summary' ? 'active' : ''}`}
-                onClick={() => setActiveTab('summary')}
+                onClick={() => selectDocTab('summary')}
                 title="خلاصة التقييم"
               >
                 <span className="qp-side-item-main">
                   <ClipboardCheck size={15} className="qp-side-ico" />
-                  {!sidebarCollapsed && <span>خلاصة التقييم</span>}
+                  {sidebarExpanded && <span>خلاصة التقييم</span>}
                 </span>
               </button>
               <button
@@ -1261,42 +1404,42 @@ export const PaperDiagnosticSheet: React.FC<PaperDiagnosticSheetProps> = ({
                 role="tab"
                 aria-selected={activeTab === 'blueprint'}
                 className={`qp-side-item ${activeTab === 'blueprint' ? 'active' : ''}`}
-                onClick={() => setActiveTab('blueprint')}
+                onClick={() => selectDocTab('blueprint')}
                 title="خريطة المهارات"
               >
                 <span className="qp-side-item-main">
                   <Grid3x3 size={15} className="qp-side-ico" />
-                  {!sidebarCollapsed && <span>خريطة المهارات</span>}
+                  {sidebarExpanded && <span>خريطة المهارات</span>}
                 </span>
-                {!sidebarCollapsed && !hasEducatorPack && <Lock size={12} className="qp-side-lock" />}
+                {sidebarExpanded && !hasEducatorPack && <Lock size={12} className="qp-side-lock" />}
               </button>
               <button
                 type="button"
                 role="tab"
                 aria-selected={activeTab === 'educator'}
                 className={`qp-side-item ${activeTab === 'educator' ? 'active' : ''}`}
-                onClick={() => setActiveTab('educator')}
+                onClick={() => selectDocTab('educator')}
                 title="التصحيح النموذجي"
               >
                 <span className="qp-side-item-main">
                   <CheckSquare size={15} className="qp-side-ico" />
-                  {!sidebarCollapsed && <span>التصحيح النموذجي</span>}
+                  {sidebarExpanded && <span>التصحيح النموذجي</span>}
                 </span>
-                {!sidebarCollapsed && !hasEducatorPack && <Lock size={12} className="qp-side-lock" />}
+                {sidebarExpanded && !hasEducatorPack && <Lock size={12} className="qp-side-lock" />}
               </button>
               <button
                 type="button"
                 role="tab"
                 aria-selected={activeTab === 'cards'}
                 className={`qp-side-item ${activeTab === 'cards' ? 'active' : ''}`}
-                onClick={() => setActiveTab('cards')}
+                onClick={() => selectDocTab('cards')}
                 title="بطاقات المعالجة (A6)"
               >
                 <span className="qp-side-item-main">
                   <Layers size={15} className="qp-side-ico" />
-                  {!sidebarCollapsed && <span>بطاقات المعالجة</span>}
+                  {sidebarExpanded && <span>بطاقات المعالجة</span>}
                 </span>
-                {!sidebarCollapsed && (
+                {sidebarExpanded && (
                   <span className="qp-side-tag">
                     {!hasEducatorPack ? <Lock size={12} className="qp-side-lock" /> : 'A6'}
                   </span>
@@ -1307,14 +1450,17 @@ export const PaperDiagnosticSheet: React.FC<PaperDiagnosticSheetProps> = ({
 
           {/* Section 2: Packet Mode (4AM) + Regenerate */}
           <div className="qp-side-section">
-            {!sidebarCollapsed && <div className="qp-side-label">النموذج</div>}
-            {!sidebarCollapsed && packet.track === '4AM' && onSwitchPacketMode && (
+            {sidebarExpanded && <div className="qp-side-label">النموذج</div>}
+            {sidebarExpanded && packet.track === '4AM' && onSwitchPacketMode && (
               <div className="qp-side-mode-list">
                 <button
                   type="button"
                   className={`qp-side-item ${packet.packetMode !== 'bem_20' ? 'active' : ''}`}
                   disabled={regenerating}
-                  onClick={() => onSwitchPacketMode('diagnostic')}
+                  onClick={() => {
+                    onSwitchPacketMode('diagnostic');
+                    if (isMobile) setMobileDrawerOpen(false);
+                  }}
                 >
                   <span>بطاقة تشخيصية</span>
                 </button>
@@ -1322,7 +1468,10 @@ export const PaperDiagnosticSheet: React.FC<PaperDiagnosticSheetProps> = ({
                   type="button"
                   className={`qp-side-item ${packet.packetMode === 'bem_20' ? 'active' : ''}`}
                   disabled={regenerating}
-                  onClick={() => onSwitchPacketMode('bem_20')}
+                  onClick={() => {
+                    onSwitchPacketMode('bem_20');
+                    if (isMobile) setMobileDrawerOpen(false);
+                  }}
                 >
                   <span>موضوع BEM</span>
                   <span className="qp-side-tag">20 ن</span>
@@ -1334,22 +1483,28 @@ export const PaperDiagnosticSheet: React.FC<PaperDiagnosticSheetProps> = ({
               type="button"
               className="qp-side-ghost"
               disabled={regenerating}
-              onClick={onRegenerate}
+              onClick={() => {
+                onRegenerate();
+                if (isMobile) setMobileDrawerOpen(false);
+              }}
               title="توليد نموذج آخر"
             >
               <RefreshCw size={14} className={regenerating ? 'animate-spin' : ''} />
-              {!sidebarCollapsed && <span>{regenerating ? 'جاري التجهيز…' : 'توليد نموذج آخر'}</span>}
+              {sidebarExpanded && <span>{regenerating ? 'جاري التجهيز…' : 'توليد نموذج آخر'}</span>}
             </button>
 
             {!hasEducatorAuth && (
               <button
                 type="button"
                 className="qp-side-ghost"
-                onClick={onOpenEducatorUnlock}
+                onClick={() => {
+                  onOpenEducatorUnlock();
+                  if (isMobile) setMobileDrawerOpen(false);
+                }}
                 title="دخول الأستاذ"
               >
                 <Lock size={14} />
-                {!sidebarCollapsed && <span>دخول الأستاذ</span>}
+                {sidebarExpanded && <span>دخول الأستاذ</span>}
               </button>
             )}
           </div>
@@ -1357,13 +1512,13 @@ export const PaperDiagnosticSheet: React.FC<PaperDiagnosticSheetProps> = ({
 
         {/* Bottom: Export, Print & Back */}
         <div className="qp-side-footer">
-          {exportError && !sidebarCollapsed && (
+          {exportError && sidebarExpanded && (
             <div className="qp-side-error" role="alert">
               {exportError}
             </div>
           )}
 
-          {!sidebarCollapsed && (
+          {sidebarExpanded && (
             <label className="qp-util-check">
               <input
                 type="checkbox"
@@ -1383,7 +1538,7 @@ export const PaperDiagnosticSheet: React.FC<PaperDiagnosticSheetProps> = ({
             title="طباعة / PDF متّجه"
           >
             <Printer size={15} />
-            {!sidebarCollapsed && <span>طباعة / PDF متّجه</span>}
+            {sidebarExpanded && <span>طباعة / PDF متّجه</span>}
           </button>
 
           <button
@@ -1398,7 +1553,7 @@ export const PaperDiagnosticSheet: React.FC<PaperDiagnosticSheetProps> = ({
             ) : (
               <Download size={15} />
             )}
-            {!sidebarCollapsed && <span>{exportingPdf ? 'جاري إنشاء PDF…' : 'تحميل PDF'}</span>}
+            {sidebarExpanded && <span>{exportingPdf ? 'جاري إنشاء PDF…' : 'تحميل PDF'}</span>}
           </button>
 
           {onToggleDark && (
@@ -1409,7 +1564,7 @@ export const PaperDiagnosticSheet: React.FC<PaperDiagnosticSheetProps> = ({
               title={darkMode ? 'التبديل إلى الوضع النهاري' : 'التبديل إلى الوضع الداكن'}
             >
               <Contrast size={14} />
-              {!sidebarCollapsed && <span>{darkMode ? 'الوضع النهاري' : 'الوضع الداكن'}</span>}
+              {sidebarExpanded && <span>{darkMode ? 'الوضع النهاري' : 'الوضع الداكن'}</span>}
             </button>
           )}
 
@@ -1420,14 +1575,27 @@ export const PaperDiagnosticSheet: React.FC<PaperDiagnosticSheetProps> = ({
             title="العودة"
           >
             <ArrowRight size={14} />
-            {!sidebarCollapsed && <span>العودة إلى الإعداد</span>}
+            {sidebarExpanded && <span>العودة إلى الإعداد</span>}
           </button>
         </div>
       </aside>
+      </div>
+      )}
 
       {/* ==================== A4 PAPER STAGE ==================== */}
-      <div className="qp-stage-wrap">
-        <main ref={stageRef} className="qp-stage">
+      <div ref={stageWrapRef} className="qp-stage-wrap">
+        <main
+          ref={stageRef}
+          className="qp-stage"
+          style={
+            effectiveScale !== 1
+              ? {
+                  zoom: effectiveScale,
+                  padding: effectiveScale < 0.85 ? '10px 6px 84px' : undefined,
+                }
+              : undefined
+          }
+        >
         {/* ---------------- DOCUMENT 1: STUDENT PAPER (A4) ---------------- */}
         {showStudentDoc && (
           <article
@@ -2095,6 +2263,58 @@ export const PaperDiagnosticSheet: React.FC<PaperDiagnosticSheetProps> = ({
           </article>
         )}
       </main>
+
+      {(isMobile || fitScale < 0.98 || zoomMode !== 'fit') && (
+        <div className="qp-floating-zoom no-print">
+          <div className="qp-floating-zoom-bar">
+            <button
+              type="button"
+              className={`qp-zoom-btn ${activeTab === 'student' ? 'active' : ''}`}
+              onClick={() => setActiveTab('student')}
+            >
+              الورقة
+            </button>
+            <button
+              type="button"
+              className={`qp-zoom-btn ${activeTab === 'summary' ? 'active' : ''}`}
+              onClick={() => setActiveTab('summary')}
+            >
+              الخلاصة
+            </button>
+            <span className="qp-zoom-sep" aria-hidden="true" />
+            <button
+              type="button"
+              className="qp-zoom-btn"
+              onClick={() =>
+                setZoomMode(Math.max(0.36, Number((effectiveScale - 0.15).toFixed(2))))
+              }
+              title="تصغير الورقة"
+              aria-label="تصغير الورقة"
+            >
+              <ZoomOut size={14} />
+            </button>
+            <button
+              type="button"
+              className="qp-zoom-btn accent"
+              onClick={() => setZoomMode((prev) => (prev === 'fit' ? 1 : 'fit'))}
+              title={zoomMode === 'fit' ? 'تكبير إلى الحجم الأصلي 100%' : 'ملاءمة عرض الشاشة'}
+            >
+              {zoomMode === 'fit' ? 'ملاءمة' : `${Math.round(effectiveScale * 100)}%`}
+            </button>
+            <button
+              type="button"
+              className="qp-zoom-btn"
+              onClick={() =>
+                setZoomMode(Math.min(1.6, Number((effectiveScale + 0.15).toFixed(2))))
+              }
+              title="تكبير الورقة"
+              aria-label="تكبير الورقة"
+            >
+              <ZoomIn size={14} />
+            </button>
+          </div>
+        </div>
+      )}
       </div>
     </div>
   );
