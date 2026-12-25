@@ -8,6 +8,7 @@ import {
   CheckCircle2,
   ChevronDown,
   ChevronLeft,
+  Clock,
   Contrast,
   Eye,
   HelpCircle,
@@ -23,6 +24,7 @@ import {
 } from 'lucide-react';
 import '../styles/diagnosticV2.css';
 import { QEDMonogramV2 } from './QEDBrandMark';
+import { StudentRemediationLoopPanel } from './StudentRemediationLoopPanel';
 import { MathText, SolutionStepLines } from './MathText';
 import { EMPTY_GEO_DRAWING, GeoDrawingSnapshot, GeoGraphPad, hasGeoDrawingContent } from './GeoGraphPad';
 import { extractExerciseStructure } from '../lib/examLineFormatter';
@@ -50,6 +52,9 @@ type CycleFilter = 'Primary' | 'Middle' | 'High';
 type ScopeMode = 'term' | 'quick' | 'unit' | 'full';
 type AcademicTermCode = 'T1' | 'T2' | 'T3' | 'all';
 type RequestedTermCode = 'auto' | AcademicTermCode;
+type TimingSignal = 'impulsive_slip' | 'fluent_mastery' | 'normal' | 'deliberate' | 'stalled';
+
+const IMPULSIVE_SLIP_BADGE_AR = 'إجابة سريعة — تحقّق من التركيز قبل المتابعة';
 
 interface AcademicPeriodInfo {
   term: AcademicTermCode;
@@ -81,6 +86,7 @@ interface SessionProgressPip {
 }
 
 interface SessionCurrentItem {
+  skillId?: string;
   questionNumber: number;
   lessonTitleAr: string;
   unit: number;
@@ -110,7 +116,10 @@ interface SessionCurrentItem {
   isKbDraftStub?: boolean;
   qaGate?: string;
   qaBadgeAr?: string;
-  feedback: { tone: 'good' | 'warn' | 'info'; message: string } | null;
+  elapsedMs?: number | null;
+  timingSignal?: TimingSignal | null;
+  timingNoteAr?: string | null;
+  feedback: { tone: 'good' | 'warn' | 'info'; message: string; timingSignal?: TimingSignal | null } | null;
   modelSolution: {
     expectedAnswerAr: string;
     acceptedAlternativesAr: string;
@@ -178,6 +187,11 @@ interface SanitizedReport {
     insufficientEvidence: string;
   };
   scientificNeutralityAr?: string;
+  timingSummary?: {
+    avgElapsedMs: number | null;
+    impulsiveSlipCount: number;
+    stalledCount: number;
+  } | null;
   remediationPlan: Array<{
     stepNumber: number;
     titleAr: string;
@@ -192,9 +206,12 @@ interface SanitizedReport {
     prereqNeededAr: string | null;
     alternativeTipAr: string | null;
     remediationLoop?: RemediationLoopPlan;
+    elapsedMs?: number | null;
+    timingSignal?: TimingSignal | null;
   }>;
   allItems: Array<{
     index: number;
+    skillId?: string;
     titleAr: string;
     unit: number;
     domainAr: string;
@@ -205,6 +222,8 @@ interface SanitizedReport {
     epistemicCategory?: string;
     epistemicLabelAr?: string;
     hintsUsed: number;
+    elapsedMs?: number | null;
+    timingSignal?: TimingSignal | null;
   }>;
 }
 
@@ -218,6 +237,7 @@ interface SessionViewResponse {
   trackLabelAr: string;
   totalQuestions: number;
   currentIndex: number;
+  currentSkill?: { skillId?: string } | null;
   progressPips: SessionProgressPip[];
   publicationGate?: {
     previewMode: 'student_published_only' | 'educator_preview';
@@ -365,6 +385,20 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
   const [reportPdfBusy, setReportPdfBusy] = useState<boolean>(false);
   const reportSheetRef = useRef<HTMLDivElement | null>(null);
 
+  // Per-item response latency tracking (QED Diagnostic Charter Priority 1)
+  const itemStartMsRef = useRef<number>(Date.now());
+  const getElapsedMs = useCallback(() => Math.max(0, Date.now() - itemStartMsRef.current), []);
+
+  useEffect(() => {
+    itemStartMsRef.current = Date.now();
+  }, [
+    session?.currentIndex,
+    session?.currentSkill?.skillId,
+    session?.currentItem?.skillId,
+    session?.currentItem?.altIndex,
+    session?.currentItem?.phase,
+  ]);
+
   // Per-sub-question student work
   const [activeSubIdx, setActiveSubIdx] = useState<number>(0);
   const [subAnswers, setSubAnswers] = useState<Record<string, string>>({});
@@ -417,6 +451,7 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
   }, [session?.screen, session?.currentIndex, activeSubIdx]);
 
   const resetLocalDrafts = useCallback(() => {
+    itemStartMsRef.current = Date.now();
     setActiveSubIdx(0);
     setSubAnswers({});
     setSubDrawings({});
@@ -637,6 +672,18 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
     if (!session) return;
     setBusy(true);
     setErrorMsg(null);
+    const submissionActions = new Set([
+      'submit_phase1',
+      'submit_probe',
+      'submit_backtrack',
+      'resolve_transfer',
+    ]);
+    const finalPayload: Record<string, unknown> =
+      typeof payload.action === 'string' &&
+      submissionActions.has(payload.action) &&
+      payload.elapsedMs === undefined
+        ? { ...payload, elapsedMs: getElapsedMs() }
+        : payload;
     try {
       const res = await fetch('/api/diag/sessions/action', {
         method: 'POST',
@@ -644,7 +691,7 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
           'Content-Type': 'application/json',
           'X-Diag-Session': session.sessionToken,
         },
-        body: JSON.stringify(payload),
+        body: JSON.stringify(finalPayload),
       });
       const data = await safeReadJson<SessionViewResponse & { error?: string }>(res);
       if (!res.ok || !data) {
@@ -1300,6 +1347,9 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
   if (session.screen === 'report' && session.report) {
     const rep = session.report;
     const needsWorkCount = rep.summary.misconception + rep.summary.prereqGap;
+    const impulsiveSlipCount =
+      rep.timingSummary?.impulsiveSlipCount ??
+      rep.allItems.filter((item) => item.timingSignal === 'impulsive_slip').length;
     const greetingName =
       rep.studentName && rep.studentName !== 'تلميذ' ? ` يا ${rep.studentName}` : '';
 
@@ -1348,6 +1398,27 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
               </div>
             </div>
 
+            {impulsiveSlipCount > 0 && (
+              <div
+                style={{
+                  marginTop: 12,
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: 6,
+                  padding: '5px 10px',
+                  borderRadius: 6,
+                  border: '1px solid var(--border)',
+                  background: 'var(--amber-soft)',
+                  color: 'var(--amber)',
+                  fontSize: 12.5,
+                  fontWeight: 600,
+                }}
+              >
+                <Clock size={13} aria-hidden="true" />
+                <span>{IMPULSIVE_SLIP_BADGE_AR}</span>
+              </div>
+            )}
+
             {localEducatorToken && rep.epistemicLegendAr && (
               <div
                 className="qv2-notice info"
@@ -1363,6 +1434,25 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
                 <div>• {rep.epistemicLegendAr.insufficientEvidence}</div>
               </div>
             )}
+
+            <div style={{ marginTop: 16 }}>
+              <StudentRemediationLoopPanel
+                track={session.track}
+                outcomes={rep.allItems.map((it) => {
+                  const planMatch = rep.remediationPlan.find((p) => p.titleAr === it.titleAr);
+                  return {
+                    skillId: it.skillId || `${session.track}-item-${it.index}`,
+                    titleAr: it.titleAr,
+                    state: it.statusCode,
+                    prereqTitleAr: planMatch?.prereqNeededAr ?? null,
+                    delayedRetentionCheckAr:
+                      planMatch?.remediationLoop?.delayedRetentionCheckAr ?? null,
+                    transferPromptAr:
+                      planMatch?.remediationLoop?.independentTransferTaskAr ?? null,
+                  };
+                })}
+              />
+            </div>
 
             <div className="qv2-sec">
               <h2 className="qv2-h2">خطة المراجعة — ماذا تراجع أولاً؟</h2>
@@ -1393,6 +1483,26 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
                           {item.epistemicLabelAr ? ` · ${item.epistemicLabelAr}` : ''}
                         </span>
                       </div>
+                      {item.timingSignal === 'impulsive_slip' && (
+                        <div
+                          style={{
+                            marginTop: 6,
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: 5,
+                            padding: '2px 8px',
+                            borderRadius: 5,
+                            border: '1px solid var(--border)',
+                            background: 'var(--amber-soft)',
+                            color: 'var(--amber)',
+                            fontSize: 12,
+                            fontWeight: 600,
+                          }}
+                        >
+                          <Clock size={12} aria-hidden="true" />
+                          <span>{IMPULSIVE_SLIP_BADGE_AR}</span>
+                        </div>
+                      )}
                       {item.prereqNeededAr && (
                         <p className="qv2-sm qv2-c-red" style={{ marginTop: 6, fontWeight: 700 }}>
                           فجوة مشتبه بها — راجع أولاً هذه القاعدة القبلية: {item.prereqNeededAr}
@@ -1537,6 +1647,26 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
                             }
                           >
                             {row.epistemicLabelAr || row.statusLabelAr}
+                            {row.timingSignal === 'impulsive_slip' && (
+                              <span
+                                style={{
+                                  display: 'inline-flex',
+                                  alignItems: 'center',
+                                  gap: 4,
+                                  marginInlineStart: 8,
+                                  padding: '1px 7px',
+                                  borderRadius: 5,
+                                  border: '1px solid var(--border)',
+                                  background: 'var(--amber-soft)',
+                                  color: 'var(--amber)',
+                                  fontSize: 11.5,
+                                  fontWeight: 600,
+                                }}
+                              >
+                                <Clock size={11} aria-hidden="true" />
+                                <span>{IMPULSIVE_SLIP_BADGE_AR}</span>
+                              </span>
+                            )}
                           </td>
                         </tr>
                       ))}
@@ -1640,6 +1770,7 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
       action: 'submit_phase1',
       answer: composedFullAnswer,
       hasDrawing: anyDrawingPresent,
+      elapsedMs: getElapsedMs(),
     });
   };
 
@@ -1962,6 +2093,29 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
                   </div>
                 )}
 
+                {(currentItem.timingSignal === 'impulsive_slip' ||
+                  currentItem.feedback?.timingSignal === 'impulsive_slip') && (
+                  <div
+                    role="status"
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: 6,
+                      alignSelf: 'flex-start',
+                      padding: '4px 10px',
+                      borderRadius: 6,
+                      border: '1px solid var(--border)',
+                      background: 'var(--amber-soft)',
+                      color: 'var(--amber)',
+                      fontSize: 12.5,
+                      fontWeight: 600,
+                    }}
+                  >
+                    <Clock size={13} aria-hidden="true" />
+                    <span>{IMPULSIVE_SLIP_BADGE_AR}</span>
+                  </div>
+                )}
+
                 {/* ============ PHASE 1: CLEAN FLAT ANSWER DESK ============ */}
                 {isPhase1 && (
                   <>
@@ -2192,14 +2346,26 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
                       }
                       suggestedUnits={probeClassification?.suggestedUnits ?? []}
                       onInputFocus={() => setMobileFocused(true)}
-                      onSubmit={() => void dispatchAction({ action: 'submit_probe', answer: probeInput })}
+                      onSubmit={() =>
+                        void dispatchAction({
+                          action: 'submit_probe',
+                          answer: probeInput,
+                          elapsedMs: getElapsedMs(),
+                        })
+                      }
                     />
                     <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
                       <button
                         type="button"
                         className="qv2-btn-pri"
                         disabled={busy}
-                        onClick={() => void dispatchAction({ action: 'submit_probe', answer: probeInput })}
+                        onClick={() =>
+                          void dispatchAction({
+                            action: 'submit_probe',
+                            answer: probeInput,
+                            elapsedMs: getElapsedMs(),
+                          })
+                        }
                       >
                         تحقّق من الإجابة
                         <ArrowLeft size={16} />
@@ -2268,7 +2434,11 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
                       suggestedUnits={backtrackClassification?.suggestedUnits ?? []}
                       onInputFocus={() => setMobileFocused(true)}
                       onSubmit={() =>
-                        void dispatchAction({ action: 'submit_backtrack', answer: backtrackInput })
+                        void dispatchAction({
+                          action: 'submit_backtrack',
+                          answer: backtrackInput,
+                          elapsedMs: getElapsedMs(),
+                        })
                       }
                     />
                     <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
@@ -2277,7 +2447,11 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
                         className="qv2-btn-pri"
                         disabled={busy}
                         onClick={() =>
-                          void dispatchAction({ action: 'submit_backtrack', answer: backtrackInput })
+                          void dispatchAction({
+                            action: 'submit_backtrack',
+                            answer: backtrackInput,
+                            elapsedMs: getElapsedMs(),
+                          })
                         }
                       >
                         تحقّق من القاعدة السابقة
@@ -2407,6 +2581,7 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
                             action: 'resolve_transfer',
                             passed: true,
                             answer: transferInput,
+                            elapsedMs: getElapsedMs(),
                           })
                         }
                       >
@@ -2422,6 +2597,7 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
                             action: 'resolve_transfer',
                             passed: false,
                             answer: transferInput,
+                            elapsedMs: getElapsedMs(),
                           })
                         }
                       >

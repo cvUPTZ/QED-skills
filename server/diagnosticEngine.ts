@@ -16,6 +16,11 @@ import {
 } from './preflightQa.js';
 import { getCanonical4amFigure } from '../src/lib/textbook4amFigures.js';
 import { TEXTBOOK_4AM_BY_SKILL } from '../src/lib/textbook4amMap.js';
+import {
+  classifyResponseTiming,
+  summarizeSessionTiming,
+  TimingSignal,
+} from './diagnosticLatency.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -417,6 +422,9 @@ interface InternalOutcome {
   transferPassed: boolean | null;
   usedStepId: string | null;
   usedIsolatedGivens: boolean;
+  elapsedMs?: number | null;
+  timingSignal?: TimingSignal;
+  timingNoteAr?: string | null;
   updatedAt: number;
 }
 
@@ -426,10 +434,11 @@ interface ActiveItemRuntime {
   useIsolatedGivens: boolean;
   revealedHints: number;
   phase1Answer: string;
+  phase1ElapsedMs?: number | null;
   probeAnswer: string;
   backtrackAnswer: string;
   transferAnswer: string;
-  feedback: { tone: 'good' | 'warn' | 'info'; message: string } | null;
+  feedback: { tone: 'good' | 'warn' | 'info'; message: string; timingSignal?: TimingSignal; timingNoteAr?: string | null } | null;
 }
 
 interface ServerDiagnosticSession {
@@ -2091,6 +2100,7 @@ function buildSanitizedReport(index: DiagnosticIndex, session: ServerDiagnosticS
     const meta = STATE_META[st];
     return {
       index: idx + 1,
+      skillId: sid,
       titleAr: sk?.skillNameAr || `تمرين ${idx + 1}`,
       unit: sk?.unit ?? 1,
       domainAr: sk?.domainAr || '',
@@ -2101,9 +2111,13 @@ function buildSanitizedReport(index: DiagnosticIndex, session: ServerDiagnosticS
       epistemicCategory: meta.epistemicCategory,
       epistemicLabelAr: meta.epistemicLabelAr,
       hintsUsed: out?.hintsUsed ?? 0,
+      elapsedMs: out?.elapsedMs ?? null,
+      timingSignal: out?.timingSignal,
+      timingNoteAr: out?.timingNoteAr ?? null,
     };
   });
 
+  const timingSummary = summarizeSessionTiming(allItems);
   const endMs = session.completedAt ?? Date.now();
   const durationMinutes = Math.max(1, Math.round((endMs - session.startedAt) / 60000));
 
@@ -2111,6 +2125,7 @@ function buildSanitizedReport(index: DiagnosticIndex, session: ServerDiagnosticS
     studentName: session.studentName,
     completedAt: session.completedAt,
     durationMinutes,
+    timingSummary,
     summary: {
       total: session.queueSkillIds.length,
       tested,
@@ -2547,11 +2562,11 @@ export function getDiagnosticSessionView(token: string) {
 export type DiagnosticActionPayload =
   | { action: 'switch_alt' }
   | { action: 'toggle_isolated' }
-  | { action: 'submit_phase1'; answer?: string; hasDrawing?: boolean }
+  | { action: 'submit_phase1'; answer?: string; hasDrawing?: boolean; elapsedMs?: number }
   | { action: 'rubric_phase1'; passed: boolean }
-  | { action: 'submit_probe'; answer?: string }
+  | { action: 'submit_probe'; answer?: string; elapsedMs?: number }
   | { action: 'rubric_probe'; passed: boolean }
-  | { action: 'submit_backtrack'; answer?: string }
+  | { action: 'submit_backtrack'; answer?: string; elapsedMs?: number }
   | { action: 'rubric_backtrack'; passed: boolean }
   | { action: 'reveal_hint' }
   | { action: 'skip_to_transfer' }
@@ -2612,18 +2627,34 @@ export function applyDiagnosticSessionAction(token: string, payload: DiagnosticA
       if (rt.phase !== 'phase1') break;
       const answer = typeof payload.answer === 'string' ? payload.answer.slice(0, 4000) : '';
       const hasDrawing = Boolean(payload.hasDrawing);
+      const elapsedMs =
+        typeof payload.elapsedMs === 'number' && Number.isFinite(payload.elapsedMs)
+          ? Math.max(0, Math.round(payload.elapsedMs))
+          : null;
       rt.phase1Answer = answer;
+      rt.phase1ElapsedMs = elapsedMs;
 
       const check = checkStudentResponseServer(answer, prompt.expectedAnswerAr, prompt.acceptedAlternativesAr);
       if (check.verdict === 'exact_match' && !hasDrawing) {
+        const timing = classifyResponseTiming({
+          elapsedMs,
+          isCorrect: true,
+          hintsUsed: 0,
+          track: session.track,
+        });
         recordOutcome(session, skill.skillId, prompt.stepId, {
           state: 'demonstrated',
           hintsUsed: 0,
           phase1Answer: answer,
+          elapsedMs,
+          timingSignal: timing.signal,
+          timingNoteAr: timing.noteAr,
         });
         rt.feedback = {
           tone: 'good',
           message: `أحسنت! إجابتك صحيحة تماماً (${check.matchedCandidate ?? prompt.expectedAnswerAr}) وبمفردك دون أي تلميح.`,
+          timingSignal: timing.signal,
+          timingNoteAr: timing.noteAr,
         };
         rt.phase = 'resolved';
       } else {
@@ -2640,15 +2671,26 @@ export function applyDiagnosticSessionAction(token: string, payload: DiagnosticA
 
     case 'rubric_phase1': {
       if (rt.phase !== 'phase1_rubric') break;
+      const timing = classifyResponseTiming({
+        elapsedMs: rt.phase1ElapsedMs ?? null,
+        isCorrect: Boolean(payload.passed),
+        hintsUsed: 0,
+        track: session.track,
+      });
       if (payload.passed) {
         recordOutcome(session, skill.skillId, prompt.stepId, {
           state: 'demonstrated',
           hintsUsed: 0,
           phase1Answer: rt.phase1Answer,
+          elapsedMs: rt.phase1ElapsedMs ?? null,
+          timingSignal: timing.signal,
+          timingNoteAr: timing.noteAr,
         });
         rt.feedback = {
           tone: 'good',
           message: 'ممتاز! هذا الدرس متقن بمفردك.',
+          timingSignal: timing.signal,
+          timingNoteAr: timing.noteAr,
         };
         rt.phase = 'resolved';
       } else {
@@ -2656,10 +2698,18 @@ export function applyDiagnosticSessionAction(token: string, payload: DiagnosticA
           state: 'insufficient_evidence',
           hintsUsed: 0,
           phase1Answer: rt.phase1Answer,
+          elapsedMs: rt.phase1ElapsedMs ?? null,
+          timingSignal: timing.signal,
+          timingNoteAr: timing.noteAr,
         });
         rt.feedback = {
           tone: 'warn',
-          message: 'خطأ واحد لا يكفي للحكم — جرّب هذا السؤال القصير لنتأكد إن كانت مجرد زلة حسابية أو قاعدة تحتاج مراجعة.',
+          message:
+            timing.signal === 'impulsive_slip' && timing.noteAr
+              ? timing.noteAr
+              : 'خطأ واحد لا يكفي للحكم — جرّب هذا السؤال القصير لنتأكد إن كانت مجرد زلة حسابية أو قاعدة تحتاج مراجعة.',
+          timingSignal: timing.signal,
+          timingNoteAr: timing.noteAr,
         };
         rt.phase = 'phase2_probe';
       }
