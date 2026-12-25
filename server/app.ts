@@ -47,12 +47,15 @@ import {
   getAccessStorageMode,
   isGrantExpired,
   listTextbookGrants,
+  normalizeBookChapters,
   normalizeGrantScopes,
   parseSignedTeacherAccessToken,
   recordTextbookAccessHit,
   resetGrantDevices,
   signTeacherAccessToken,
+  BookChapterMap,
   TeacherAccessScope,
+  TextbookScope,
   updateTextbookGrant,
   VerifiedTextbookAccess,
 } from './textbookAccessStore.js';
@@ -450,7 +453,8 @@ function clearTextbookAccessCookie(req: Request, res: Response): void {
 
 async function verifyTextbookRequestAccess(
   req: Request,
-  requestedChapter?: number
+  requestedChapter?: number,
+  bookScope?: TextbookScope
 ): Promise<VerifiedTextbookAccess> {
   const eduToken = extractBearerToken(req) || extractCookieValue(req, EDUCATOR_GATE_COOKIE);
   if (isValidEducatorToken(eduToken)) {
@@ -459,7 +463,7 @@ async function verifyTextbookRequestAccess(
       role: 'admin',
       teacherName: 'المشرف (وضع الأستاذ)',
       allowedChapters: null,
-      scopes: ['textbook_4am', 'textbook_1as', 'diagnostic'],
+      scopes: ['textbook_4am', 'textbook_1as', 'textbook_2as', 'diagnostic'],
       expiresAt: null,
     };
   }
@@ -470,7 +474,7 @@ async function verifyTextbookRequestAccess(
     return { authorized: false, role: 'none', allowedChapters: null, scopes: [], reason: 'missing' };
   }
   const devId = extractCookieValue(req, TEXTBOOK_DEVICE_COOKIE) || null;
-  return evaluateTeacherToken(tbToken, requestedChapter, devId);
+  return evaluateTeacherToken(tbToken, requestedChapter, devId, bookScope);
 }
 
 function extractCookieValue(req: Request, name: string): string {
@@ -1467,6 +1471,7 @@ export function createApiApp(): Express {
       const allowedChapters = Array.isArray(body.allowedChapters)
         ? body.allowedChapters.map(Number).filter((n) => Number.isInteger(n) && n >= 0 && n <= 14)
         : null;
+      const bookChapters = normalizeBookChapters(body.bookChapters);
       const scopes: TeacherAccessScope[] = normalizeGrantScopes(body.scopes);
       const maxDevices =
         body.maxDevices === null
@@ -1480,6 +1485,7 @@ export function createApiApp(): Express {
         note,
         expiresAt,
         allowedChapters: allowedChapters && allowedChapters.length > 0 ? allowedChapters : null,
+        bookChapters,
         scopes,
         maxDevices,
       });
@@ -1501,19 +1507,43 @@ export function createApiApp(): Express {
       const id = sanitizePlainString(req.params.id, 40);
       const body = (req.body || {}) as Record<string, unknown>;
       const patch: {
+        teacherName?: string;
         active?: boolean;
         expiresAt?: string | null;
         allowedChapters?: number[] | null;
+        bookChapters?: BookChapterMap;
+        scopes?: TeacherAccessScope[];
+        maxDevices?: number | null;
         note?: string;
       } = {};
+      if (typeof body.teacherName === 'string' && body.teacherName.trim()) {
+        patch.teacherName = body.teacherName.trim();
+      }
       if (typeof body.active === 'boolean') patch.active = body.active;
       if (body.expiresAt !== undefined) {
         patch.expiresAt = typeof body.expiresAt === 'string' && body.expiresAt.trim() ? body.expiresAt.trim() : null;
+      } else if (body.expiresInDays !== undefined) {
+        const days = typeof body.expiresInDays === 'number' && body.expiresInDays > 0 ? Math.min(365, body.expiresInDays) : null;
+        patch.expiresAt = days ? new Date(Date.now() + days * 24 * 60 * 60 * 1000).toISOString() : null;
       }
       if (body.allowedChapters !== undefined) {
         patch.allowedChapters = Array.isArray(body.allowedChapters)
           ? body.allowedChapters.map(Number).filter((n) => Number.isInteger(n) && n >= 0 && n <= 14)
           : null;
+      }
+      if (body.bookChapters !== undefined) {
+        patch.bookChapters = normalizeBookChapters(body.bookChapters);
+      }
+      if (body.scopes !== undefined) {
+        patch.scopes = normalizeGrantScopes(body.scopes);
+      }
+      if (body.maxDevices !== undefined) {
+        patch.maxDevices =
+          body.maxDevices === null
+            ? null
+            : typeof body.maxDevices === 'number' && Number.isInteger(body.maxDevices) && body.maxDevices >= 1 && body.maxDevices <= 20
+              ? body.maxDevices
+              : undefined;
       }
       if (typeof body.note === 'string') patch.note = body.note;
 
@@ -1574,7 +1604,7 @@ export function createApiApp(): Express {
     const chapterNum = Number.isFinite(rawNum) && rawNum >= 0 && rawNum <= 14 ? rawNum : 0;
     const includeCss = req.query.css === '1' || req.query.css === 'true';
     try {
-      const access = await verifyTextbookRequestAccess(req, chapterNum);
+      const access = await verifyTextbookRequestAccess(req, chapterNum, 'textbook_2as');
       const has2asScope =
         access.authorized && (access.role === 'admin' || access.scopes.includes('textbook_2as'));
       if (!has2asScope) {
@@ -1631,7 +1661,7 @@ export function createApiApp(): Express {
     const chapterNum = Number.isFinite(rawNum) && rawNum >= 0 && rawNum <= 9 ? rawNum : 1;
     const includeCss = req.query.css === '1' || req.query.css === 'true';
     try {
-      const access = await verifyTextbookRequestAccess(req, chapterNum);
+      const access = await verifyTextbookRequestAccess(req, chapterNum, 'textbook_1as');
       const has1asScope =
         access.authorized && (access.role === 'admin' || access.scopes.includes('textbook_1as'));
       if (!has1asScope) {
@@ -1688,7 +1718,7 @@ export function createApiApp(): Express {
     const chapterNum = Number.isFinite(rawNum) && rawNum >= 0 && rawNum <= 14 ? rawNum : 0;
     const includeCss = req.query.css === '1' || req.query.css === 'true';
     try {
-      const access = await verifyTextbookRequestAccess(req, chapterNum);
+      const access = await verifyTextbookRequestAccess(req, chapterNum, 'textbook_4am');
       if (!access.authorized) {
         const msg =
           access.reason === 'chapter_locked'

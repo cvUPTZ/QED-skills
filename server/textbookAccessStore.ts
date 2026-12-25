@@ -6,7 +6,41 @@ import { fileURLToPath } from 'node:url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-export type TeacherAccessScope = 'textbook_4am' | 'textbook_1as' | 'textbook_2as' | 'diagnostic';
+export type TextbookScope = 'textbook_4am' | 'textbook_1as' | 'textbook_2as';
+export type TeacherAccessScope = TextbookScope | 'diagnostic';
+export type BookChapterMap = Partial<Record<TextbookScope, number[] | null>>;
+
+const BOOK_MAX_CHAPTER: Record<TextbookScope, number> = {
+  textbook_4am: 14,
+  textbook_1as: 9,
+  textbook_2as: 14,
+};
+
+export function normalizeBookChapters(raw?: unknown): BookChapterMap | undefined {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return undefined;
+  const src = raw as Record<string, unknown>;
+  const out: BookChapterMap = {};
+  let hasAny = false;
+  for (const key of ['textbook_4am', 'textbook_1as', 'textbook_2as'] as TextbookScope[]) {
+    if (!Object.prototype.hasOwnProperty.call(src, key)) continue;
+    hasAny = true;
+    const val = src[key];
+    if (val === null) {
+      out[key] = null;
+    } else if (Array.isArray(val)) {
+      const maxCh = BOOK_MAX_CHAPTER[key];
+      const cleaned = Array.from(
+        new Set(
+          val
+            .map((n) => Number(n))
+            .filter((n) => Number.isInteger(n) && n >= 0 && n <= maxCh)
+        )
+      ).sort((a, b) => a - b);
+      out[key] = cleaned.length > 0 ? cleaned : null;
+    }
+  }
+  return hasAny ? out : undefined;
+}
 
 export interface TextbookAccessGrant {
   id: string;
@@ -15,8 +49,10 @@ export interface TextbookAccessGrant {
   note: string;
   active: boolean;
   expiresAt: string | null;
-  /** null = all chapters (0..14); otherwise explicit allowed chapter numbers */
+  /** Legacy global chapter filter (fallback when bookChapters[book] is unset) */
   allowedChapters: number[] | null;
+  /** Per-textbook chapter permissions: null = all chapters for that book, number[] = explicit subset */
+  bookChapters?: BookChapterMap;
   /** Allowed product scopes for this teacher grant (default: ['textbook_4am']) */
   scopes?: TeacherAccessScope[];
   /** Max unique browser/device IDs allowed to use this grant (null = unlimited; default 2) */
@@ -47,6 +83,7 @@ export interface VerifiedTextbookAccess {
   grantId?: string;
   teacherName?: string;
   allowedChapters: number[] | null;
+  bookChapters?: BookChapterMap;
   scopes: TeacherAccessScope[];
   expiresAt?: string | null;
   reason?: 'missing' | 'invalid' | 'revoked' | 'expired' | 'chapter_locked' | 'device_limit';
@@ -57,6 +94,7 @@ interface SignedTeacherSessionPayload {
   code: string;
   name: string;
   ch: number[] | null;
+  bc?: BookChapterMap;
   sc?: TeacherAccessScope[];
   exp: number | null;
   iat: number;
@@ -426,6 +464,7 @@ export async function createTextbookGrant(params: {
   note?: string;
   expiresAt?: string | null;
   allowedChapters?: number[] | null;
+  bookChapters?: BookChapterMap;
   scopes?: TeacherAccessScope[];
   maxDevices?: number | null;
 }): Promise<TextbookAccessGrant> {
@@ -444,6 +483,8 @@ export async function createTextbookGrant(params: {
         ).sort((a, b) => a - b)
       : null;
 
+  const cleanBookChapters = normalizeBookChapters(params.bookChapters);
+
   const cleanMaxDevices =
     params.maxDevices === null
       ? null
@@ -460,6 +501,7 @@ export async function createTextbookGrant(params: {
     active: true,
     expiresAt: params.expiresAt && Number.isFinite(Date.parse(params.expiresAt)) ? params.expiresAt : null,
     allowedChapters: cleanChapters,
+    ...(cleanBookChapters ? { bookChapters: cleanBookChapters } : {}),
     scopes: normalizedScopes,
     maxDevices: cleanMaxDevices,
     boundDevices: [],
@@ -505,17 +547,42 @@ export async function bindOrVerifyGrantDevice(
 export async function updateTextbookGrant(
   id: string,
   patch: {
+    teacherName?: string;
     active?: boolean;
     expiresAt?: string | null;
     allowedChapters?: number[] | null;
+    bookChapters?: BookChapterMap;
+    scopes?: TeacherAccessScope[];
+    maxDevices?: number | null;
     note?: string;
   }
 ): Promise<TextbookAccessGrant | null> {
   const existing = await findGrantById(id);
   if (!existing) return null;
 
+  const nextBookChapters =
+    patch.bookChapters !== undefined
+      ? normalizeBookChapters(patch.bookChapters)
+      : existing.bookChapters;
+
+  const nextMaxDevices =
+    patch.maxDevices !== undefined
+      ? patch.maxDevices === null
+        ? null
+        : typeof patch.maxDevices === 'number' &&
+            Number.isInteger(patch.maxDevices) &&
+            patch.maxDevices >= 1 &&
+            patch.maxDevices <= 20
+          ? patch.maxDevices
+          : existing.maxDevices
+      : existing.maxDevices;
+
   const updated: TextbookAccessGrant = {
     ...existing,
+    teacherName:
+      typeof patch.teacherName === 'string' && patch.teacherName.trim()
+        ? patch.teacherName.trim().slice(0, 100)
+        : existing.teacherName,
     active: typeof patch.active === 'boolean' ? patch.active : existing.active,
     expiresAt:
       patch.expiresAt !== undefined
@@ -535,6 +602,9 @@ export async function updateTextbookGrant(
             ).sort((a, b) => a - b)
           : null
         : existing.allowedChapters,
+    ...(nextBookChapters ? { bookChapters: nextBookChapters } : {}),
+    scopes: patch.scopes !== undefined ? normalizeGrantScopes(patch.scopes) : existing.scopes,
+    maxDevices: nextMaxDevices,
     note: typeof patch.note === 'string' ? patch.note.trim().slice(0, 160) : existing.note,
   };
   return saveGrant(updated);
@@ -589,7 +659,8 @@ export function isGrantExpired(grant: { expiresAt: string | null }): boolean {
 export async function evaluateTeacherToken(
   token: string,
   requestedChapter?: number,
-  deviceId?: string | null
+  deviceId?: string | null,
+  bookScope?: TextbookScope
 ): Promise<VerifiedTextbookAccess> {
   const parsed = parseSignedTeacherAccessToken(token);
   if (!parsed) {
@@ -638,18 +709,26 @@ export async function evaluateTeacherToken(
         };
       }
     }
+    const effectiveChapters =
+      bookScope &&
+      liveGrant.bookChapters &&
+      Object.prototype.hasOwnProperty.call(liveGrant.bookChapters, bookScope)
+        ? (liveGrant.bookChapters[bookScope] ?? null)
+        : liveGrant.allowedChapters;
+
     if (
       typeof requestedChapter === 'number' &&
       requestedChapter > 0 &&
-      Array.isArray(liveGrant.allowedChapters) &&
-      !liveGrant.allowedChapters.includes(requestedChapter)
+      Array.isArray(effectiveChapters) &&
+      !effectiveChapters.includes(requestedChapter)
     ) {
       return {
         authorized: false,
         role: 'teacher',
         grantId: liveGrant.id,
         teacherName: liveGrant.teacherName,
-        allowedChapters: liveGrant.allowedChapters,
+        allowedChapters: effectiveChapters,
+        bookChapters: liveGrant.bookChapters,
         scopes,
         expiresAt: liveGrant.expiresAt,
         reason: 'chapter_locked',
@@ -660,7 +739,8 @@ export async function evaluateTeacherToken(
       role: 'teacher',
       grantId: liveGrant.id,
       teacherName: liveGrant.teacherName,
-      allowedChapters: liveGrant.allowedChapters,
+      allowedChapters: effectiveChapters,
+      bookChapters: liveGrant.bookChapters,
       scopes,
       expiresAt: liveGrant.expiresAt,
     };
