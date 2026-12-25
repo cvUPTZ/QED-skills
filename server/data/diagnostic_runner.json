@@ -51,7 +51,7 @@
     "examBackedSkills": 205,
     "kbOnlySkills": 109,
     "totalRealExamExercises": 392,
-    "totalRealExamSteps": 756,
+    "totalRealExamSteps": 768,
     "totalDagBacktrackRoutes": 544,
     "totalMisconceptions": 244,
     "pendingKbSyncCount": 0,
@@ -38285,7 +38285,7 @@
       "actionVerbAr": "اكتب",
       "points": 1,
       "titleAr": "نقل أسعار الأدوات الأربع (25، 30، 45، 60) بدقة في الجدول",
-      "statementAr": "اقرأ أسعار الأدوات (25، 30، 45، 60 DA) وسجلها في الجدول المقابل.",
+      "statementAr": "اقرأ أسعار الأدوات (25، 30، 45، 60 DA) وسجلها في الجدول التالي.",
       "hasFigure": true,
       "cascadeRisk": false,
       "isolatedEntryGivensAr": "",
@@ -38719,7 +38719,7 @@
       "transferVariantAr": "اقرأ الساعات التامة: 03:00، 09:00، 11:00.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-1AP-T3-D01-E03-S1",
@@ -39055,7 +39055,7 @@
       "transferVariantAr": "جمع طفل 34 صدفة ثم 25 صدفة وأهدى لأخيه 17 صدفة.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-2AP-T1-M01-E03-S1",
@@ -39279,7 +39279,7 @@
       "transferVariantAr": "في نادٍ 54 لاعب كرة قدم و 25 لاعب سباحة، غاب 12 من كرة القدم ⇒ حضر 42.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-2AP-T1-M04-E05-S1",
@@ -39335,7 +39335,7 @@
       "transferVariantAr": "في مزرعة 58 دجاجة و 31 بطة؛ بيع 24 دجاجة ⇒ بقيت 34 دجاجة.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-2AP-T1-M06-E05-S1",
@@ -39391,7 +39391,7 @@
       "transferVariantAr": "جمع قسم 36 قارورة ثم 43 قارورة ووضع 60 في الحاوية ⇒ بقيت 19 قارورة.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-2AP-T1-M01-E04-S1",
@@ -40175,7 +40175,7 @@
       "transferVariantAr": "شراء 4 علب عصير بـ 60 DA للعلبة (في كل علبة 5 قارورات ⇒ 20 قارورة) وخبز بـ 110 DA ⇒ 240+110 = 350 DA.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-2AP-T3-M01-E01-S1",
@@ -40623,7 +40623,7 @@
       "transferVariantAr": "شراء قاموس 485 DA وكراس 265 DA والدفع بـ 900 DA ⇒ الباقي 150 DA.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-3AP-T1-M03-E04-S1",
@@ -40959,7 +40959,7 @@
       "transferVariantAr": "يملك كريم 5600 DA أعطى لأخيه 1800 DA ولأخته 750 DA ⇒ بقي معه 3050 DA.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-3AP-T2-D01-E03-S1",
@@ -41239,7 +41239,7 @@
       "transferVariantAr": "شراء 6 كراريس بـ 100 DA للواحد ومحفظة بـ 1800 DA ⇒ المجموع 2400 DA.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-3AP-T2-M02-E05-S1",
@@ -41295,7 +41295,7 @@
       "transferVariantAr": "شراء 3kg بطاطا بـ 75 DA/kg و 4kg بصل بـ 60 DA/kg ⇒ المجموع 465 DA.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-3AP-T3-M01-E03-S1",
@@ -41631,7 +41631,7 @@
       "transferVariantAr": "خزان 18000 L؛ بيع اليوم الأول 2750 L والثاني ضعفه (5500 L) ⇒ المجموع 8250 L والمتبقي 9750 L.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-4AP-T1-M08-E03-S1",
@@ -41855,7 +41855,7 @@
       "transferVariantAr": "خزان 18000 L؛ بيع اليوم الأول 2750 L والثاني ضعفه (5500 L) ⇒ المجموع 8250 L والمتبقي 9750 L.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-4AP-T2-M02-E01-S1",
@@ -41967,7 +41967,7 @@
       "transferVariantAr": "شراء 6m قماش بـ 650 DA/m والدفع بـ 5000 DA ⇒ الباقي 1100 DA.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-4AP-T2-M02-E03-S1",
@@ -42415,7 +42415,7 @@
       "transferVariantAr": "أرض طولها 240m وعرضها ربعها (60m، المساحة 14400m²)، مربع ضلعه 30m (900m²، المتبقي 13500m²)، 5 عمال بـ 75000 DA.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-4AP-T3-D01-E01-S1",
@@ -42695,7 +42695,7 @@
       "transferVariantAr": "أرض 80m×35m، 4 عمال بـ 16400 DA، 40 صندوقاً×25kg، نقل 3000+1500.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-4AP-T3-M02-E05-S1",
@@ -42751,7 +42751,7 @@
       "transferVariantAr": "أرض طولها 240m وعرضها ربعها (60m، المساحة 14400m²)، مربع ضلعه 30m (900m²، المتبقي 13500m²)، 5 عمال بـ 75000 DA.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-5AP-T1-M09-E02-S1",
@@ -43031,7 +43031,7 @@
       "transferVariantAr": "رحلة لـ 40 تلميذاً: تذكرة 300 DA (12000)، غداء 250 DA (10000)، مرشد 2000 DA (الكلي 24000)، المتبقي من 25000 DA هو 1000 DA.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-5AP-T1-M10-E05-S2",
@@ -43087,7 +43087,7 @@
       "transferVariantAr": "مدرسة 500 تلميذ (3/5 صباحية=300، مسائية=200)، اشتراك 150 DA، إنفاق 48500 DA ⇒ الباقي 26500 DA.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-5AP-T3-M01-E02-S1",
@@ -43199,7 +43199,7 @@
       "transferVariantAr": "رحلة لـ 40 تلميذاً: تذكرة 300 DA (12000)، غداء 250 DA (10000)، مرشد 2000 DA (الكلي 24000)، المتبقي من 25000 DA هو 1000 DA.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-5AP-T1-M10-E01-S1",
@@ -43367,7 +43367,7 @@
       "transferVariantAr": "دفعة أولى 20 000 DA + 5 دفعات بـ 5 000 DA؛ الطابعة 18 500 ⇒ الحاسوب 26 500 DA.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-5AP-T3-M01-E05-S1",
@@ -43423,7 +43423,7 @@
       "transferVariantAr": "مع الأب 9000 DA: 4 محافظ بـ 1500 DA (6000) و 5 مآزر بـ 300 DA (1500) ⇒ المتبقي 1500 DA.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-5AP-T2-D01-E04-S1",
@@ -43815,7 +43815,7 @@
       "transferVariantAr": "أرض 60m×35m، زيتون 180,5m² (برتقال 1919,5m²)، 4 عمال بـ 12400 DA، سياج+باب 15000+20000.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-5AP-T1-M10-E03-S1",
@@ -43927,7 +43927,7 @@
       "transferVariantAr": "عمر الأب 60 سنة: 3/4، 2/5، 1/6.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-5AP-T3-M02-E03-S1",
@@ -44319,7 +44319,7 @@
       "transferVariantAr": "أرض 60m×35m، زيتون 180,5m² (برتقال 1919,5m²)، 4 عمال بـ 12400 DA، سياج+باب 15000+20000.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-5AP-T3-M01-E01-S1",
@@ -45887,7 +45887,7 @@
       "transferVariantAr": "واجهة 10m×4m بباب 2m×1,2m ونافذتين مربعتين ضلع 1m (المتبقي 35,6m²) مع 300 بلاطة بـ 70 DA وأجرة 3500 DA.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-1AM-T1-M07-E05-S6",
@@ -45943,7 +45943,7 @@
       "transferVariantAr": "واجهة 10m×4m بباب 2m×1,2m ونافذتين مربعتين ضلع 1m (المتبقي 35,6m²) مع 300 بلاطة بـ 70 DA وأجرة 3500 DA.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-1AM-T1-M20-E05-S1",
@@ -45999,7 +45999,7 @@
       "transferVariantAr": "قطعة أرض 42,5m × 18,4m، محصول 345,6kg + 512,75kg، وبيع 289,4kg من الثاني (المتبقي 223,35kg).",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-1AM-T1-M20-E05-S2",
@@ -46055,7 +46055,7 @@
       "transferVariantAr": "قطعة أرض 42,5m × 18,4m، محصول 345,6kg + 512,75kg، وبيع 289,4kg من الثاني (المتبقي 223,35kg).",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-1AM-T1-M20-E05-S3",
@@ -46111,7 +46111,7 @@
       "transferVariantAr": "قطعة أرض 42,5m × 18,4m، محصول 345,6kg + 512,75kg، وبيع 289,4kg من الثاني (المتبقي 223,35kg).",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-1AM-T1-M43-E02-S1",
@@ -46531,8 +46531,8 @@
       "commonTrapAr": "طرح ثمن الشراء 61725 بدل كلفة الشراء 66825 (فيُضخّم الربح بـ 5100 DA).",
       "errorCategory": "modelling",
       "discriminatingProbe": {
-        "promptAr": "بعت سلعة بـ 15000 DA وكلّفتك شرائها ونقلها 12500 DA؛ ما ربحك الصافي؟",
-        "answerAr": "2500 DA"
+        "promptAr": "بعت سلعة بـ 18000 DA وكلّفتك شرائها ونقلها 13400 DA؛ ما ربحك الصافي؟",
+        "answerAr": "4600 DA"
       },
       "hints": [
         {
@@ -46671,7 +46671,7 @@
       "transferVariantAr": "أرض 40m×20m فيها مربع 10m×10m ومثلث 12m×10m (المتبقي 640m²)؛ إنفاق 30000 + 4250,25 من 45000 DA.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-1AM-T1-M07-E03-S1",
@@ -47623,7 +47623,7 @@
       "transferVariantAr": "واجهة 10m×4m بباب 2m×1,2m ونافذتين مربعتين ضلع 1m (المتبقي 35,6m²) مع 300 بلاطة بـ 70 DA وأجرة 3500 DA.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-1AM-T1-M07-E05-S2",
@@ -47679,7 +47679,7 @@
       "transferVariantAr": "واجهة 10m×4m بباب 2m×1,2m ونافذتين مربعتين ضلع 1m (المتبقي 35,6m²) مع 300 بلاطة بـ 70 DA وأجرة 3500 DA.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-1AM-T1-M07-E05-S3",
@@ -47735,7 +47735,7 @@
       "transferVariantAr": "واجهة 10m×4m بباب 2m×1,2m ونافذتين مربعتين ضلع 1m (المتبقي 35,6m²) مع 300 بلاطة بـ 70 DA وأجرة 3500 DA.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-1AM-T1-M07-E05-S4",
@@ -47791,7 +47791,7 @@
       "transferVariantAr": "واجهة 10m×4m بباب 2m×1,2m ونافذتين مربعتين ضلع 1m (المتبقي 35,6m²) مع 300 بلاطة بـ 70 DA وأجرة 3500 DA.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-1AM-T1-M20-E04-S1",
@@ -48183,7 +48183,7 @@
       "transferVariantAr": "أرض 40m×20m فيها مربع 10m×10m ومثلث 12m×10m (المتبقي 640m²)؛ إنفاق 30000 + 4250,25 من 45000 DA.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-1AM-T2-M01-E05-S2",
@@ -48239,7 +48239,7 @@
       "transferVariantAr": "أرض 40m×20m فيها مربع 10m×10m ومثلث 12m×10m (المتبقي 640m²)؛ إنفاق 30000 + 4250,25 من 45000 DA.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-1AM-T2-M01-E05-S3",
@@ -48295,7 +48295,7 @@
       "transferVariantAr": "أرض 40m×20m فيها مربع 10m×10m ومثلث 12m×10m (المتبقي 640m²)؛ إنفاق 30000 + 4250,25 من 45000 DA.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-1AM-T2-M02-E05-S1",
@@ -48351,7 +48351,7 @@
       "transferVariantAr": "ميزانية 720000 DA موزعة 3/8 و 1/8 و 2/8 والباقي 2/8.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-1AM-T2-D01-E01-S1",
@@ -49975,7 +49975,7 @@
       "transferVariantAr": "ميزانية 720000 DA موزعة 3/8 و 1/8 و 2/8 والباقي 2/8.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-1AM-T2-M02-E05-S3",
@@ -50031,7 +50031,7 @@
       "transferVariantAr": "ميزانية 720000 DA موزعة 3/8 و 1/8 و 2/8 والباقي 2/8.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-1AM-T3-D01-E01-S1",
@@ -51431,7 +51431,7 @@
       "transferVariantAr": "أرض 30×30 + 50×20؛ تقسيم 1200m² إلى 1/2 و 1/6 والباقي 1/3.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-2AM-T1-M45-E01-S1",
@@ -51991,7 +51991,7 @@
       "transferVariantAr": "أرض 600m×400m: 1/3، 1/6، 1/4، 1/8 (المجموع 21/24، المتبقي 1/8، السكنات 80000m²).",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-2AM-T1-M46-E02-S1",
@@ -52215,7 +52215,7 @@
       "transferVariantAr": "أرض 30×30 + 50×20؛ تقسيم 1200m² إلى 1/2 و 1/6 والباقي 1/3.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-2AM-T1-M32-E05-S3",
@@ -52271,7 +52271,7 @@
       "transferVariantAr": "أرض 30×30 + 50×20؛ تقسيم 1200m² إلى 1/2 و 1/6 والباقي 1/3.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-2AM-T1-M45-E05-S2",
@@ -52327,7 +52327,7 @@
       "transferVariantAr": "أرض 600m×400m: 1/3، 1/6، 1/4، 1/8 (المجموع 21/24، المتبقي 1/8، السكنات 80000m²).",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-2AM-T1-M45-E05-S3",
@@ -52383,7 +52383,7 @@
       "transferVariantAr": "أرض 600m×400m: 1/3، 1/6، 1/4، 1/8 (المجموع 21/24، المتبقي 1/8، السكنات 80000m²).",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-2AM-T1-M46-E05-S1",
@@ -52439,7 +52439,7 @@
       "transferVariantAr": "ضيعة 90m×(2/3×90)=5400m² بمعدل شجرة/30m²، وزكاة 1/10 وعصر 3/5 ⇒ البيع 3/10.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-2AM-T1-M46-E05-S3",
@@ -52495,7 +52495,7 @@
       "transferVariantAr": "ضيعة 90m×(2/3×90)=5400m² بمعدل شجرة/30m²، وزكاة 1/10 وعصر 3/5 ⇒ البيع 3/10.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-2AM-T1-M32-E04-S1",
@@ -52887,7 +52887,7 @@
       "transferVariantAr": "ضيعة 90m×(2/3×90)=5400m² بمعدل شجرة/30m²، وزكاة 1/10 وعصر 3/5 ⇒ البيع 3/10.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-2AM-T2-D02-E01-S1",
@@ -53027,8 +53027,8 @@
       "commonTrapAr": "خلط الزاويتين المتماثلتين بالمتكاملتين.",
       "errorCategory": "prototyping",
       "discriminatingProbe": {
-        "promptAr": "زاويتان متقابلتان بالرأس إحداهما 22°؛ ما قيس الأخرى؟",
-        "answerAr": "22°"
+        "promptAr": "زاويتان متقابلتان بالرأس إحداهما 37°؛ هل قيس الأخرى 37° أم 143°؟",
+        "answerAr": "37°"
       },
       "hints": [
         {
@@ -53391,7 +53391,7 @@
       "transferVariantAr": "مستطيل 80m×x ومثلث قائم ضلعاه 20m و15m (وتر 25m): P=2x+180، لـ P=220 ⇒ x=20، و S=80x+150.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-2AM-T3-M01-E02-S2",
@@ -53727,7 +53727,7 @@
       "transferVariantAr": "مستطيل 80m×x ومثلث قائم ضلعاه 20m و15m (وتر 25m): P=2x+180، لـ P=220 ⇒ x=20، و S=80x+150.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-2AM-T2-M02-E05-S2",
@@ -53783,7 +53783,7 @@
       "transferVariantAr": "مستطيل 80m×x ومثلث قائم ضلعاه 20m و15m (وتر 25m): P=2x+180، لـ P=220 ⇒ x=20، و S=80x+150.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-2AM-T2-M02-E05-S4",
@@ -53839,7 +53839,7 @@
       "transferVariantAr": "مستطيل 80m×x ومثلث قائم ضلعاه 20m و15m (وتر 25m): P=2x+180، لـ P=220 ⇒ x=20، و S=80x+150.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-2AM-T3-D01-E02-S1",
@@ -55071,7 +55071,7 @@
       "transferVariantAr": "مستطيل أبعاده 80m × 60m (قطره BD = 100m)، DE = (1/4)AD = 15m (EF = 20m, DF = 25m, S2 = 2250m²)، وتوزيع جديد مختلف كلياً عن التمرين الأول: 168 بقرة و 420 رأس غنم (PGCD = 84 عاملاً: بقرتان و 5 رؤوس غنم).",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-4AM-T1-M02-E01-S1",
@@ -55295,7 +55295,7 @@
       "transferVariantAr": "مسار بنفس الهندسة مع AC = 2 km و CE = 20 km و EG = 5 km لتطبيق مستقل خالٍ من التلميحات.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-4AM-T1-M04-E01-S2",
@@ -55911,7 +55911,7 @@
       "transferVariantAr": "مصاريف 1/5 و 1/3 و 2/5 (المجموع 14/15 < 1، المتبقي 1/15)؛ وتناسبية أطوال لحساب ارتفاع برج 80m.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-3AM-T1-M40-E05-S2",
@@ -55967,7 +55967,7 @@
       "transferVariantAr": "مشروع 1200 مسكن (1/4، 1/3، 1/2 المجموع، والباقي 1/8 = 150 مسكناً) مع عمولة 2/10 من 2000 DA.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-3AM-T1-D07-E02-S1",
@@ -56247,7 +56247,7 @@
       "transferVariantAr": "مشروع 1200 مسكن (1/4، 1/3، 1/2 المجموع، والباقي 1/8 = 150 مسكناً) مع عمولة 2/10 من 2000 DA.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-3AM-T2-M14-E01-S1",
@@ -56695,7 +56695,7 @@
       "transferVariantAr": "مصاريف 1/5 و 1/3 و 2/5 (المجموع 14/15 < 1، المتبقي 1/15)؛ وتناسبية أطوال لحساب ارتفاع برج 80m.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-3AM-T1-M40-E03-S2",
@@ -56863,7 +56863,7 @@
       "transferVariantAr": "مسار طائرة مشابه بـ cos 60° و طالس وفيثاغورس ومقارنة طولي مسارين واستهلاك 5 L/km.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-3AM-T3-M05-E05-S3",
@@ -56919,7 +56919,7 @@
       "transferVariantAr": "بستان 80 شجرة + خزان هرم مربع 3×3×2 ومتوازي مستطيلات قاعدته 9m² لبلوغ 24000 L.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-4AM-T1-M02-E01-S3",
@@ -57983,7 +57983,7 @@
       "transferVariantAr": "مستطيل أبعاده 80m × 60m (قطره BD = 100m)، DE = (1/4)AD = 15m (EF = 20m, DF = 25m, S2 = 2250m²)، وتوزيع جديد مختلف كلياً عن التمرين الأول: 168 بقرة و 420 رأس غنم (PGCD = 84 عاملاً: بقرتان و 5 رؤوس غنم).",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-4AM-T1-M02-E03-S2",
@@ -58095,7 +58095,7 @@
       "transferVariantAr": "مطبخ 3,60 m × 2,40 m (بلاطة 60 cm ← 24 بلاطة) وأنبوب بطول 7,50 m بسعر 1500 DA/m مع 2500 DA مصاريف.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-4AM-T1-M03-E04-S1",
@@ -58263,7 +58263,7 @@
       "transferVariantAr": "جسر بدرج صاعد 10 m وزاوية 30° (ارتفاع 5 m) وممر 15 m ودرج نازل 13 m (SD = 12 m)؛ احسب المسافة عند MD = 3 m.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-4AM-T1-M08-E04-S1",
@@ -58431,7 +58431,7 @@
       "transferVariantAr": "مستطيل 400 m × 300 m مع AS = 100 m وزاوية 45° (AL = 100 m, SL = 100√2, SB = 300 m ⇒ MB = 300 m).",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-4AM-T1-M14-E03-S1",
@@ -58543,7 +58543,7 @@
       "transferVariantAr": "إنتاج 240 صغيرة و 200 كبيرة (PGCD = 40 زبوناً: 6 و 5)، وفحص توازي أرجل طاولة بمقارنة نسبتين غير متساويتين.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-4AM-T1-M19-E04-S1",
@@ -58655,7 +58655,7 @@
       "transferVariantAr": "مثلث قائم 150-120-90 m (PGCD = 30 ← 12 مصباحاً) ومسلكان في مثلث 300-400-500 m.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-4AM-T1-M20-E04-S3",
@@ -58683,7 +58683,7 @@
       "commonTrapAr": "إثبات التوازي والتوقف دون خطوة نقل التعامد.",
       "errorCategory": "prototyping",
       "discriminatingProbe": {
-        "promptAr": "إذا كان (d₁) ∥ (d₂) و (Δ) ⊥ (d₁)، ما علاقة (Δ) بـ (d₂)؟ (الجواب: (Δ) ⊥ (d₂))",
+        "promptAr": "إذا كان (d₁) ∥ (d₂) و (Δ) ⊥ (d₁)، ما علاقة (Δ) بـ (d₂)؟⊥ (d₂))",
         "answerAr": "تحقق من معيار الجواب"
       },
       "hints": [
@@ -58823,7 +58823,7 @@
       "transferVariantAr": "بنفس البنية مع BG = 120 m (BC = 60 m) و AB = 90 m ⇒ PGCD = 30 m ← 10 أعمدة، وخصم مدخل 6 m.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-4AM-T3-M02-E04-S2",
@@ -58991,7 +58991,7 @@
       "transferVariantAr": "مسار طائرة مشابه بـ cos 60° و طالس وفيثاغورس ومقارنة طولي مسارين واستهلاك 5 L/km.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-3AM-T2-M14-E05-S4",
@@ -59047,7 +59047,7 @@
       "transferVariantAr": "مسار طائرة مشابه بـ cos 60° و طالس وفيثاغورس ومقارنة طولي مسارين واستهلاك 5 L/km.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-3AM-T3-M05-E04-S1",
@@ -59663,7 +59663,7 @@
       "transferVariantAr": "مسار طائرة مشابه بـ cos 60° و طالس وفيثاغورس ومقارنة طولي مسارين واستهلاك 5 L/km.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-3AM-T3-D06-E02-S1",
@@ -60111,7 +60111,7 @@
       "transferVariantAr": "بستان 80 شجرة + خزان هرم مربع 3×3×2 ومتوازي مستطيلات قاعدته 9m² لبلوغ 24000 L.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-3AM-T3-M05-E05-S4",
@@ -60167,7 +60167,7 @@
       "transferVariantAr": "بستان 80 شجرة + خزان هرم مربع 3×3×2 ومتوازي مستطيلات قاعدته 9m² لبلوغ 24000 L.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-3AM-T3-D06-E03-S2",
@@ -60447,7 +60447,7 @@
       "transferVariantAr": "بستان 80 شجرة + خزان هرم مربع 3×3×2 ومتوازي مستطيلات قاعدته 9m² لبلوغ 24000 L.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-3AM-T3-M04-E02-S2",
@@ -60559,7 +60559,7 @@
       "transferVariantAr": "مسافة 3330 km بسرعة 37 km/h + جدول 3 فئات مجموعه 10000 ومدرج تكراري.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-3AM-T3-M05-E02-S1",
@@ -60727,7 +60727,7 @@
       "transferVariantAr": "مسافة 3330 km بسرعة 37 km/h + جدول 3 فئات مجموعه 10000 ومدرج تكراري.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-4AM-T1-M01-E01-S1",
@@ -60895,7 +60895,7 @@
       "transferVariantAr": "مستطيل أبعاده 80m × 60m (قطره BD = 100m)، DE = (1/4)AD = 15m (EF = 20m, DF = 25m, S2 = 2250m²)، وتوزيع جديد مختلف كلياً عن التمرين الأول: 168 بقرة و 420 رأس غنم (PGCD = 84 عاملاً: بقرتان و 5 رؤوس غنم).",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-4AM-T1-M01-E05-S8",
@@ -60951,7 +60951,7 @@
       "transferVariantAr": "مستطيل أبعاده 80m × 60m (قطره BD = 100m)، DE = (1/4)AD = 15m (EF = 20m, DF = 25m, S2 = 2250m²)، وتوزيع جديد مختلف كلياً عن التمرين الأول: 168 بقرة و 420 رأس غنم (PGCD = 84 عاملاً: بقرتان و 5 رؤوس غنم).",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-4AM-T1-M02-E05-S1",
@@ -61007,7 +61007,7 @@
       "transferVariantAr": "مطبخ 3,60 m × 2,40 m (بلاطة 60 cm ← 24 بلاطة) وأنبوب بطول 7,50 m بسعر 1500 DA/m مع 2500 DA مصاريف.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-4AM-T1-M03-E01-S1",
@@ -61287,7 +61287,7 @@
       "transferVariantAr": "2400 ذكر و 3600 عاملة (PGCD = 1200)، إنتاج شهر بـ 0,5g/يوم وسعر 4000 DA/kg، ومسافة طالس x/(x+120) = 300/500.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-4AM-T1-M08-E05-S2",
@@ -61343,7 +61343,7 @@
       "transferVariantAr": "2400 ذكر و 3600 عاملة (PGCD = 1200)، إنتاج شهر بـ 0,5g/يوم وسعر 4000 DA/kg، ومسافة طالس x/(x+120) = 300/500.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-4AM-T1-M12-E01-S1",
@@ -61427,7 +61427,7 @@
       "commonTrapAr": "التوقف عند 1030 أو أخذ الحاصل 2 بدل 515.",
       "errorCategory": "prototyping",
       "discriminatingProbe": {
-        "promptAr": "في 1030 = 515 × 2 + 0، ما القاسم المشترك الأكبر؟",
+        "promptAr": "في القسمة الإقليدية 1030 = 515 × 2 + 0، هل القاسم المشترك الأكبر هو 515 أم 2 أم 0؟",
         "answerAr": "515"
       },
       "hints": [
@@ -61623,7 +61623,7 @@
       "transferVariantAr": "إنتاج 240 صغيرة و 200 كبيرة (PGCD = 40 زبوناً: 6 و 5)، وفحص توازي أرجل طاولة بمقارنة نسبتين غير متساويتين.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-4AM-T1-M17-E01-S1",
@@ -61791,7 +61791,7 @@
       "transferVariantAr": "قاعة مساحتها 96 m² وعرضها (2/3) طولها (12 m × 8 m)، وبلاط 40 cm (600 بلاطة) بصناديق 6 بلاطات بـ 700 DA مع 25000 DA تركيباً.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-4AM-T1-M19-E01-S1",
@@ -61959,7 +61959,7 @@
       "transferVariantAr": "مثلث قائم 150-120-90 m (PGCD = 30 ← 12 مصباحاً) ومسلكان في مثلث 300-400-500 m.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-4AM-T1-M20-E01-S1",
@@ -62127,7 +62127,7 @@
       "transferVariantAr": "بنفس البنية مع BG = 120 m (BC = 60 m) و AB = 90 m ⇒ PGCD = 30 m ← 10 أعمدة، وخصم مدخل 6 m.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-4AM-T1-M21-E05-S5",
@@ -62183,7 +62183,7 @@
       "transferVariantAr": "بنفس البنية مع BG = 120 m (BC = 60 m) و AB = 90 m ⇒ PGCD = 30 m ← 10 أعمدة، وخصم مدخل 6 m.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-4AM-T1-M22-E01-S1",
@@ -62547,7 +62547,7 @@
       "commonTrapAr": "أخذ الحاصل 12 بدل القاسم 126.",
       "errorCategory": "careless_slip",
       "discriminatingProbe": {
-        "promptAr": "في 1512 = 126 × 12 + 0، ما القاسم المشترك الأكبر؟",
+        "promptAr": "في القسمة الإقليدية 1512 = 126 × 12 + 0، هل القاسم المشترك الأكبر هو 126 أم 12 أم 0؟",
         "answerAr": "126"
       },
       "hints": [
@@ -62799,7 +62799,7 @@
       "transferVariantAr": "مربع مساحته 400 m² (ضلعه 20 m) ومثلث قائم FJ = 30 m بزاوية 45° (FB = 30 m، مساحته 450 m²).",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-4AM-T1-M12-E02-S3",
@@ -63079,7 +63079,7 @@
       "transferVariantAr": "قاعة مساحتها 96 m² وعرضها (2/3) طولها (12 m × 8 m)، وبلاط 40 cm (600 بلاطة) بصناديق 6 بلاطات بـ 700 DA مع 25000 DA تركيباً.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-4AM-T1-M19-E01-S3",
@@ -63387,7 +63387,7 @@
       "commonTrapAr": "ضرب المقام 3 في 3 بدل الاختزال أو افتراض المساواة منذ السطر الأول.",
       "errorCategory": "prototyping",
       "discriminatingProbe": {
-        "promptAr": "بسّط العبارة 5 × (a + b) / 5.",
+        "promptAr": "عند اختزال الكسر 5(a + b) / 5، هل الناتج (a + b) أم 5a + b؟",
         "answerAr": "a + b"
       },
       "hints": [
@@ -64227,8 +64227,8 @@
       "commonTrapAr": "نسيان الحد الأوسط 28√2 أو تربيع 2√2 = 4 بدل 8.",
       "errorCategory": "intelligent_overgeneralization",
       "discriminatingProbe": {
-        "promptAr": "إذا كان (a + b)² = 57 + 28√2 مع a + b > 0 فما قيمة √(57 + 28√2)؟",
-        "answerAr": "a + b"
+        "promptAr": "إذا كان x > 0، هل √(x²) يساوي x أم x² أم 2x؟",
+        "answerAr": "x"
       },
       "hints": [
         {
@@ -64675,7 +64675,7 @@
       "commonTrapAr": "ضرب المساحة في الطول بدل القسمة، أو الاختزال الجزئي على 3 لحد واحد فقط في البسط!",
       "errorCategory": "prototyping",
       "discriminatingProbe": {
-        "promptAr": "اختزل (6√3 − 3) / 6 على 3. (الجواب: (2√3 − 1) / 2)",
+        "promptAr": "اختزل (6√3 − 3) / 6 على 3./ 2)",
         "answerAr": "تحقق من معيار الجواب"
       },
       "hints": [
@@ -65879,7 +65879,7 @@
       "transferVariantAr": "مستطيل أبعاده 80m × 60m (قطره BD = 100m)، DE = (1/4)AD = 15m (EF = 20m, DF = 25m, S2 = 2250m²)، وتوزيع جديد مختلف كلياً عن التمرين الأول: 168 بقرة و 420 رأس غنم (PGCD = 84 عاملاً: بقرتان و 5 رؤوس غنم).",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-4AM-T1-M01-E05-S4",
@@ -65935,7 +65935,7 @@
       "transferVariantAr": "مستطيل أبعاده 80m × 60m (قطره BD = 100m)، DE = (1/4)AD = 15m (EF = 20m, DF = 25m, S2 = 2250m²)، وتوزيع جديد مختلف كلياً عن التمرين الأول: 168 بقرة و 420 رأس غنم (PGCD = 84 عاملاً: بقرتان و 5 رؤوس غنم).",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-4AM-T1-M02-E03-S4",
@@ -66019,7 +66019,7 @@
       "commonTrapAr": "قلب النسبة إلى (1,6 × 1,2) / 3.",
       "errorCategory": "intelligent_overgeneralization",
       "discriminatingProbe": {
-        "promptAr": "إذا كان 1,6 / 3 = 1,2 / x فكيف نحسب x؟ (الجواب: (3 × 1,2) ÷ 1,6)",
+        "promptAr": "إذا كان 1,6 / 3 = 1,2 / x فكيف نحسب x؟÷ 1,6)",
         "answerAr": "تحقق من معيار الجواب"
       },
       "hints": [
@@ -66047,7 +66047,7 @@
       "transferVariantAr": "مطبخ 3,60 m × 2,40 m (بلاطة 60 cm ← 24 بلاطة) وأنبوب بطول 7,50 m بسعر 1500 DA/m مع 2500 DA مصاريف.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-4AM-T1-M03-E03-S1",
@@ -66159,7 +66159,7 @@
       "transferVariantAr": "مسار بنفس الهندسة مع AC = 2 km و CE = 20 km و EG = 5 km لتطبيق مستقل خالٍ من التلميحات.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-4AM-T1-M03-E05-S3",
@@ -66215,7 +66215,7 @@
       "transferVariantAr": "مسار بنفس الهندسة مع AC = 2 km و CE = 20 km و EG = 5 km لتطبيق مستقل خالٍ من التلميحات.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-4AM-T1-M04-E03-S1",
@@ -66243,7 +66243,7 @@
       "commonTrapAr": "محاولة البحث عن نسب لحساب عكس طالس رغم شرط «دون حساب».",
       "errorCategory": "prototyping",
       "discriminatingProbe": {
-        "promptAr": "إذا كان (AB) ⊥ (BD) و (CD) ⊥ (BD)، ماذا نستنتج؟ (الجواب: (AB) ∥ (CD))",
+        "promptAr": "إذا كان (AB) ⊥ (BD) و (CD) ⊥ (BD)، ماذا نستنتج؟∥ (CD))",
         "answerAr": "تحقق من معيار الجواب"
       },
       "hints": [
@@ -66495,7 +66495,7 @@
       "transferVariantAr": "جسر بدرج صاعد 10 m وزاوية 30° (ارتفاع 5 m) وممر 15 m ودرج نازل 13 m (SD = 12 m)؛ احسب المسافة عند MD = 3 m.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-4AM-T1-M04-E05-S4",
@@ -66551,7 +66551,7 @@
       "transferVariantAr": "جسر بدرج صاعد 10 m وزاوية 30° (ارتفاع 5 m) وممر 15 m ودرج نازل 13 m (SD = 12 m)؛ احسب المسافة عند MD = 3 m.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-4AM-T1-M05-E04-S4",
@@ -66663,7 +66663,7 @@
       "transferVariantAr": "مربع مساحته 400 m² (ضلعه 20 m) ومثلث قائم FJ = 30 m بزاوية 45° (FB = 30 m، مساحته 450 m²).",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-4AM-T1-M08-E03-S1",
@@ -66887,7 +66887,7 @@
       "transferVariantAr": "2400 ذكر و 3600 عاملة (PGCD = 1200)، إنتاج شهر بـ 0,5g/يوم وسعر 4000 DA/kg، ومسافة طالس x/(x+120) = 300/500.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-4AM-T1-M12-E04-S2",
@@ -66999,7 +66999,7 @@
       "transferVariantAr": "مستطيل 400 m × 300 m مع AS = 100 m وزاوية 45° (AL = 100 m, SL = 100√2, SB = 300 m ⇒ MB = 300 m).",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-4AM-T1-M12-E05-S5",
@@ -67055,7 +67055,7 @@
       "transferVariantAr": "مستطيل 400 m × 300 m مع AS = 100 m وزاوية 45° (AL = 100 m, SL = 100√2, SB = 300 m ⇒ MB = 300 m).",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-4AM-T1-M14-E03-S2",
@@ -67167,7 +67167,7 @@
       "transferVariantAr": "إنتاج 240 صغيرة و 200 كبيرة (PGCD = 40 زبوناً: 6 و 5)، وفحص توازي أرجل طاولة بمقارنة نسبتين غير متساويتين.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-4AM-T1-M17-E03-S1",
@@ -67615,7 +67615,7 @@
       "transferVariantAr": "على مسافة 250 cm وبزاوية رؤية 12° (نصفها 6° ⇒ BO ≈ 26,3 cm ⇒ العرض الأنسب 52 cm)، مع حامل بطالس.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-4AM-T1-M21-E03-S2",
@@ -67727,7 +67727,7 @@
       "transferVariantAr": "بنفس البنية مع BG = 120 m (BC = 60 m) و AB = 90 m ⇒ PGCD = 30 m ← 10 أعمدة، وخصم مدخل 6 m.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-4AM-T1-M22-E05-S3",
@@ -67783,7 +67783,7 @@
       "transferVariantAr": "مساران مع DH = 10 km وزاوية 60° (FD = 5 km, FH ≈ 9 km) و MS = 12, HS = 18 (MH = 30) ⇒ مقارنة المسارين.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-4AM-T1-M22-E05-S4",
@@ -67839,7 +67839,7 @@
       "transferVariantAr": "مساران مع DH = 10 km وزاوية 60° (FD = 5 km, FH ≈ 9 km) و MS = 12, HS = 18 (MH = 30) ⇒ مقارنة المسارين.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-4AM-T1-D03-E03-S1",
@@ -68567,7 +68567,7 @@
       "transferVariantAr": "مطبخ 3,60 m × 2,40 m (بلاطة 60 cm ← 24 بلاطة) وأنبوب بطول 7,50 m بسعر 1500 DA/m مع 2500 DA مصاريف.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-4AM-T1-M03-E03-S2",
@@ -68847,7 +68847,7 @@
       "transferVariantAr": "مسار بنفس الهندسة مع AC = 2 km و CE = 20 km و EG = 5 km لتطبيق مستقل خالٍ من التلميحات.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-4AM-T1-M04-E03-S3",
@@ -68959,7 +68959,7 @@
       "transferVariantAr": "جسر بدرج صاعد 10 m وزاوية 30° (ارتفاع 5 m) وممر 15 m ودرج نازل 13 m (SD = 12 m)؛ احسب المسافة عند MD = 3 m.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-4AM-T1-M05-E03-S1",
@@ -69295,7 +69295,7 @@
       "transferVariantAr": "مربع مساحته 400 m² (ضلعه 20 m) ومثلث قائم FJ = 30 m بزاوية 45° (FB = 30 m، مساحته 450 m²).",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-4AM-T1-M05-E05-S4",
@@ -69351,7 +69351,7 @@
       "transferVariantAr": "مربع مساحته 400 m² (ضلعه 20 m) ومثلث قائم FJ = 30 m بزاوية 45° (FB = 30 m، مساحته 450 m²).",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-4AM-T1-M08-E04-S3",
@@ -69519,7 +69519,7 @@
       "transferVariantAr": "مستطيل 400 m × 300 m مع AS = 100 m وزاوية 45° (AL = 100 m, SL = 100√2, SB = 300 m ⇒ MB = 300 m).",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-4AM-T1-M14-E04-S3",
@@ -69631,7 +69631,7 @@
       "transferVariantAr": "إنتاج 240 صغيرة و 200 كبيرة (PGCD = 40 زبوناً: 6 و 5)، وفحص توازي أرجل طاولة بمقارنة نسبتين غير متساويتين.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-4AM-T1-M17-E04-S1",
@@ -69967,7 +69967,7 @@
       "transferVariantAr": "مثلث قائم 150-120-90 m (PGCD = 30 ← 12 مصباحاً) ومسلكان في مثلث 300-400-500 m.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-4AM-T1-M20-E03-S1",
@@ -70135,7 +70135,7 @@
       "transferVariantAr": "على مسافة 250 cm وبزاوية رؤية 12° (نصفها 6° ⇒ BO ≈ 26,3 cm ⇒ العرض الأنسب 52 cm)، مع حامل بطالس.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-4AM-T1-M20-E05-S2",
@@ -70191,7 +70191,7 @@
       "transferVariantAr": "على مسافة 250 cm وبزاوية رؤية 12° (نصفها 6° ⇒ BO ≈ 26,3 cm ⇒ العرض الأنسب 52 cm)، مع حامل بطالس.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-4AM-T1-M21-E03-S3",
@@ -70415,7 +70415,7 @@
       "transferVariantAr": "بنفس البنية مع BG = 120 m (BC = 60 m) و AB = 90 m ⇒ PGCD = 30 m ← 10 أعمدة، وخصم مدخل 6 m.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-4AM-T1-M22-E03-S2",
@@ -70555,8 +70555,8 @@
       "commonTrapAr": "التدوير إلى 0,1 أو 0,01 بدل 3 أرقام بعد الفاصلة (10⁻³).",
       "errorCategory": "careless_slip",
       "discriminatingProbe": {
-        "promptAr": "دوّر العدد 1,12815 إلى 10⁻³.",
-        "answerAr": "1,128"
+        "promptAr": "ما مدوّر العدد 2,3476 إلى 10⁻³؟",
+        "answerAr": "2,348"
       },
       "hints": [
         {
@@ -70639,7 +70639,7 @@
       "transferVariantAr": "مساران مع DH = 10 km وزاوية 60° (FD = 5 km, FH ≈ 9 km) و MS = 12, HS = 18 (MH = 30) ⇒ مقارنة المسارين.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-4AM-T1-M22-E05-S2",
@@ -70695,7 +70695,7 @@
       "transferVariantAr": "مساران مع DH = 10 km وزاوية 60° (FD = 5 km, FH ≈ 9 km) و MS = 12, HS = 18 (MH = 30) ⇒ مقارنة المسارين.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-4AM-T3-M01-E03-S3",
@@ -70947,7 +70947,7 @@
       "commonTrapAr": "كتابة (9x + 1)² بنسيان أخذ جذر 9.",
       "errorCategory": "careless_slip",
       "discriminatingProbe": {
-        "promptAr": "حلّل 4x² + 4x + 1. (الجواب: (2x + 1)²)",
+        "promptAr": "حلّل 4x² + 4x + 1.²)",
         "answerAr": "تحقق من معيار الجواب"
       },
       "hints": [
@@ -71983,7 +71983,7 @@
       "transferVariantAr": "جملة x+y=15 و (x+3)/y=0,8 (x=5, y=10) ومتراجحة ميزانية بمساحة 105m².",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-4AM-T2-D01-E02-S1",
@@ -72263,7 +72263,7 @@
       "transferVariantAr": "مع M(−1;4)، R(3;0)، P(5;−4) و g(x)=x+1: أوجد f(x)=−2x+6، نقطة التقاطع T(5/3 ; 8/3) والمسافة الحقيقية.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-4AM-T3-M01-E05-S4",
@@ -72319,7 +72319,7 @@
       "transferVariantAr": "مع M(−1;4)، R(3;0)، P(5;−4) و g(x)=x+1: أوجد f(x)=−2x+6، نقطة التقاطع T(5/3 ; 8/3) والمسافة الحقيقية.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-4AM-T3-M02-E04-S1",
@@ -72487,7 +72487,7 @@
       "transferVariantAr": "جملة x+y=15 و (x+3)/y=0,8 (x=5, y=10) ومتراجحة ميزانية بمساحة 105m².",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-4AM-T3-M02-E05-S2",
@@ -72543,7 +72543,7 @@
       "transferVariantAr": "جملة x+y=15 و (x+3)/y=0,8 (x=5, y=10) ومتراجحة ميزانية بمساحة 105m².",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-4AM-T3-M01-E05-S2",
@@ -72599,7 +72599,7 @@
       "transferVariantAr": "مع M(−1;4)، R(3;0)، P(5;−4) و g(x)=x+1: أوجد f(x)=−2x+6، نقطة التقاطع T(5/3 ; 8/3) والمسافة الحقيقية.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-4AM-T3-M01-E05-S3",
@@ -72655,7 +72655,7 @@
       "transferVariantAr": "مع M(−1;4)، R(3;0)، P(5;−4) و g(x)=x+1: أوجد f(x)=−2x+6، نقطة التقاطع T(5/3 ; 8/3) والمسافة الحقيقية.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-4AM-T3-M01-E03-S1",
@@ -75581,7 +75581,7 @@
       "transferVariantAr": "عدد قواسم 500، قواسم 45، و a≡-1[9] ⇒ a¹⁰⁰≡1[9].",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-3AS-LP-T2-D01-E02-S1",
@@ -75637,7 +75637,7 @@
       "transferVariantAr": "مع a=2025 (≡1[8]) و b=1447 (≡7[8]): أثبت a+b≡0[8] و a⁵+b³≡0[8].",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-3AS-LP-BAC2026-S1-E01-S1",
@@ -76309,7 +76309,7 @@
       "transferVariantAr": "نفس الدراسة لـ f(x)=(1/3)x³-(1/2)x²-2x+1 (f'(x)=(x-2)(x+1)، انعطاف عند x=1/2).",
       "sympyVerified": true,
       "assistedNeqMastery": true,
-      "qaGate": "published"
+      "qaGate": "draft"
     },
     {
       "stepId": "DZ-3AS-M-BAC2026-S2-E04-S1",
@@ -79935,6 +79935,522 @@
         }
       ],
       "transferVariantAr": "في محاكاة رمي زهرة نرد متوازنة (p = 1/6 ≈ 0,167)، ظهر الرقم 6: 5 مرات في 25 رمية، و 36 مرة في 200 رمية، و 332 مرة في 2000 رمية. احسب التواترات وفسّر سلوكها.",
+      "sympyVerified": true,
+      "assistedNeqMastery": true,
+      "qaGate": "published"
+    },
+    {
+      "stepId": "DZ-1AP-ATOMIC-1AP-034-S1",
+      "skillId": "1AP-034",
+      "track": "1AP",
+      "grade": "1AP",
+      "unit": 2,
+      "exerciseId": "DZ-1AP-ATOMIC-1AP-034-E01",
+      "sourceAr": "بنك التشخيص الذري المعتمد (1AP)",
+      "subQuestion": "1",
+      "actionVerbAr": "احسب",
+      "points": 2,
+      "titleAr": "قراءة الساعة التامة",
+      "statementAr": "اكتب الوقت الذي تشير إليه الساعة عندما يكون العقرب الصغير على 4 والكبير على 12.",
+      "hasFigure": false,
+      "cascadeRisk": false,
+      "isolatedEntryGivensAr": "",
+      "prereqSkillIds": [
+        "1AP-027"
+      ],
+      "cognitiveDemand": "تطبيق",
+      "triggerClueAr": "قراءة الساعة التامة",
+      "expectedAnswerAr": "04:00",
+      "acceptedAlternativesAr": [
+        "4:00",
+        "الرابعة تماماً"
+      ],
+      "commonTrapAr": "خلط بين عقرب الساعات وعقرب الدقائق",
+      "errorCategory": "procedural",
+      "discriminatingProbe": {
+        "promptAr": "إذا كان العقرب الكبير على 12 والصغير على 9، هل الساعة 09:00 أم 12:09؟",
+        "answerAr": "09:00"
+      },
+      "hints": [
+        "اقرأ المعطيات بعناية وحدّد المطلوب بدقة.",
+        "اختر القاعدة أو العملية المناسبة قبل الشروع في الحساب.",
+        "نفّذ الحساب خطوة بخطوة وتحقق من الإشارات والوحدات.",
+        "راجع النتيجة النهائية وتأكد من معقوليتها مع معطيات المسألة."
+      ],
+      "transferVariantAr": "اكتب الوقت عندما يكون العقرب الصغير على 7 والكبير على 12.",
+      "sympyVerified": true,
+      "assistedNeqMastery": true,
+      "qaGate": "published"
+    },
+    {
+      "stepId": "DZ-1AP-ATOMIC-1AP-041-S1",
+      "skillId": "1AP-041",
+      "track": "1AP",
+      "grade": "1AP",
+      "unit": 3,
+      "exerciseId": "DZ-1AP-ATOMIC-1AP-041-E01",
+      "sourceAr": "بنك التشخيص الذري المعتمد (1AP)",
+      "subQuestion": "1",
+      "actionVerbAr": "احسب",
+      "points": 2,
+      "titleAr": "استثمار معطيات عددية لحل مشكل جمعي",
+      "statementAr": "قرأت مريم 15 صفحة في الصباح ثم 23 صفحة في المساء. احسب عدد الصفحات التي قرأتها مريم.",
+      "hasFigure": false,
+      "cascadeRisk": false,
+      "isolatedEntryGivensAr": "",
+      "prereqSkillIds": [
+        "1AP-037",
+        "1AP-028"
+      ],
+      "cognitiveDemand": "تطبيق",
+      "triggerClueAr": "استثمار معطيات عددية لحل مشكل جمعي",
+      "expectedAnswerAr": "38 صفحة",
+      "acceptedAlternativesAr": [
+        "38"
+      ],
+      "commonTrapAr": "الخطأ في جمع الوحدات والعشرات",
+      "errorCategory": "procedural",
+      "discriminatingProbe": {
+        "promptAr": "في الجمع 15 + 23، هل نجمع 5 + 3 للوحدات أم 5 + 2؟",
+        "answerAr": "5 + 3"
+      },
+      "hints": [
+        "اقرأ المعطيات بعناية وحدّد المطلوب بدقة.",
+        "اختر القاعدة أو العملية المناسبة قبل الشروع في الحساب.",
+        "نفّذ الحساب خطوة بخطوة وتحقق من الإشارات والوحدات.",
+        "راجع النتيجة النهائية وتأكد من معقوليتها مع معطيات المسألة."
+      ],
+      "transferVariantAr": "جمع أمين 24 طابعاً ثم أضاف إليها 31 طابعاً. كم طابعاً صار لديه؟",
+      "sympyVerified": true,
+      "assistedNeqMastery": true,
+      "qaGate": "published"
+    },
+    {
+      "stepId": "DZ-2AP-ATOMIC-2AP-003-S1",
+      "skillId": "2AP-003",
+      "track": "2AP",
+      "grade": "2AP",
+      "unit": 1,
+      "exerciseId": "DZ-2AP-ATOMIC-2AP-003-E01",
+      "sourceAr": "بنك التشخيص الذري المعتمد (2AP)",
+      "subQuestion": "1",
+      "actionVerbAr": "احسب",
+      "points": 2,
+      "titleAr": "حل مشكل جمعي بسيط",
+      "statementAr": "في حديقة 14 عصفوراً، انضم إليها 12 عصفوراً آخر. احسب العدد الإجمالي للعصافير.",
+      "hasFigure": false,
+      "cascadeRisk": false,
+      "isolatedEntryGivensAr": "",
+      "prereqSkillIds": [
+        "2AP-002"
+      ],
+      "cognitiveDemand": "تطبيق",
+      "triggerClueAr": "حل مشكل جمعي بسيط",
+      "expectedAnswerAr": "26 عصفوراً",
+      "acceptedAlternativesAr": [
+        "26"
+      ],
+      "commonTrapAr": "اختيار الطرح بدل الجمع",
+      "errorCategory": "procedural",
+      "discriminatingProbe": {
+        "promptAr": "عندما ينضم 12 عصفوراً جديداً إلى المجموعة، هل نجمع أم نطرح؟",
+        "answerAr": "نجمع"
+      },
+      "hints": [
+        "اقرأ المعطيات بعناية وحدّد المطلوب بدقة.",
+        "اختر القاعدة أو العملية المناسبة قبل الشروع في الحساب.",
+        "نفّذ الحساب خطوة بخطوة وتحقق من الإشارات والوحدات.",
+        "راجع النتيجة النهائية وتأكد من معقوليتها مع معطيات المسألة."
+      ],
+      "transferVariantAr": "لدى سلمى 13 قلماً واشترت 15 قلماً إضافياً. كم قلماً أصبح لديها؟",
+      "sympyVerified": true,
+      "assistedNeqMastery": true,
+      "qaGate": "published"
+    },
+    {
+      "stepId": "DZ-3AP-ATOMIC-3AP-003-S1",
+      "skillId": "3AP-003",
+      "track": "3AP",
+      "grade": "3AP",
+      "unit": 1,
+      "exerciseId": "DZ-3AP-ATOMIC-3AP-003-E01",
+      "sourceAr": "بنك التشخيص الذري المعتمد (3AP)",
+      "subQuestion": "1",
+      "actionVerbAr": "احسب",
+      "points": 2,
+      "titleAr": "فرز المعطيات وحساب المجموع",
+      "statementAr": "اشترى أمجد كتاباً بـ 365 DA وقصة بـ 475 DA. احسب المبلغ الإجمالي الذي دفعه أمجد.",
+      "hasFigure": false,
+      "cascadeRisk": false,
+      "isolatedEntryGivensAr": "",
+      "prereqSkillIds": [
+        "3AP-002",
+        "2AP-012"
+      ],
+      "cognitiveDemand": "تطبيق",
+      "triggerClueAr": "فرز المعطيات وحساب المجموع",
+      "expectedAnswerAr": "840 DA",
+      "acceptedAlternativesAr": [
+        "840"
+      ],
+      "commonTrapAr": "نسيان الاحتفاظ في الجمع العمودي",
+      "errorCategory": "procedural",
+      "discriminatingProbe": {
+        "promptAr": "في الجمع 365 + 475، عند جمع 5 + 5 = 10، هل نكتب 0 ونحتفظ بـ 1 أم نكتب 10؟",
+        "answerAr": "نكتب 0 ونحتفظ بـ 1"
+      },
+      "hints": [
+        "اقرأ المعطيات بعناية وحدّد المطلوب بدقة.",
+        "اختر القاعدة أو العملية المناسبة قبل الشروع في الحساب.",
+        "نفّذ الحساب خطوة بخطوة وتحقق من الإشارات والوحدات.",
+        "راجع النتيجة النهائية وتأكد من معقوليتها مع معطيات المسألة."
+      ],
+      "transferVariantAr": "اشترت ليلى محفظة بـ 480 DA وكراساً بـ 265 DA. احسب المجموع.",
+      "sympyVerified": true,
+      "assistedNeqMastery": true,
+      "qaGate": "published"
+    },
+    {
+      "stepId": "DZ-3AP-ATOMIC-3AP-012-S1",
+      "skillId": "3AP-012",
+      "track": "3AP",
+      "grade": "3AP",
+      "unit": 3,
+      "exerciseId": "DZ-3AP-ATOMIC-3AP-012-E01",
+      "sourceAr": "بنك التشخيص الذري المعتمد (3AP)",
+      "subQuestion": "1",
+      "actionVerbAr": "احسب",
+      "points": 2,
+      "titleAr": "الضرب في 10 و 100 و 1000",
+      "statementAr": "احسب ذهنياً ما يلي: 37 × 10 ؛ 45 × 100 ؛ 8 × 1000.",
+      "hasFigure": false,
+      "cascadeRisk": false,
+      "isolatedEntryGivensAr": "",
+      "prereqSkillIds": [
+        "3AP-011",
+        "3AP-008"
+      ],
+      "cognitiveDemand": "تطبيق",
+      "triggerClueAr": "الضرب في 10 و 100 و 1000",
+      "expectedAnswerAr": "370 ؛ 4500 ؛ 8000",
+      "acceptedAlternativesAr": [
+        "370, 4500, 8000"
+      ],
+      "commonTrapAr": "إضافة عدد خاطئ من الأصفار",
+      "errorCategory": "procedural",
+      "discriminatingProbe": {
+        "promptAr": "عند ضرب 45 في 100، هل نضيف صفراً واحداً أم صفرين على يمين العدد؟",
+        "answerAr": "صفرين"
+      },
+      "hints": [
+        "اقرأ المعطيات بعناية وحدّد المطلوب بدقة.",
+        "اختر القاعدة أو العملية المناسبة قبل الشروع في الحساب.",
+        "نفّذ الحساب خطوة بخطوة وتحقق من الإشارات والوحدات.",
+        "راجع النتيجة النهائية وتأكد من معقوليتها مع معطيات المسألة."
+      ],
+      "transferVariantAr": "احسب ذهنياً: 62 × 10 ؛ 19 × 100 ؛ 5 × 1000.",
+      "sympyVerified": true,
+      "assistedNeqMastery": true,
+      "qaGate": "published"
+    },
+    {
+      "stepId": "DZ-3AP-ATOMIC-3AP-013-S1",
+      "skillId": "3AP-013",
+      "track": "3AP",
+      "grade": "3AP",
+      "unit": 2,
+      "exerciseId": "DZ-3AP-ATOMIC-3AP-013-E01",
+      "sourceAr": "بنك التشخيص الذري المعتمد (3AP)",
+      "subQuestion": "1",
+      "actionVerbAr": "احسب",
+      "points": 2,
+      "titleAr": "حل مشكل ضربي بسيط",
+      "statementAr": "اشترى أمين 4 kg من الطماطم بسعر 65 DA للكيلوغرام الواحد. احسب ثمن الطماطم.",
+      "hasFigure": false,
+      "cascadeRisk": false,
+      "isolatedEntryGivensAr": "",
+      "prereqSkillIds": [
+        "3AP-012"
+      ],
+      "cognitiveDemand": "تطبيق",
+      "triggerClueAr": "حل مشكل ضربي بسيط",
+      "expectedAnswerAr": "260 DA",
+      "acceptedAlternativesAr": [
+        "260"
+      ],
+      "commonTrapAr": "الجمع بدل الضرب (65 + 4)",
+      "errorCategory": "procedural",
+      "discriminatingProbe": {
+        "promptAr": "لحساب ثمن 4 kg بسعر 65 DA للواحد، هل نحسب 65 × 4 أم 65 + 4؟",
+        "answerAr": "65 × 4"
+      },
+      "hints": [
+        "اقرأ المعطيات بعناية وحدّد المطلوب بدقة.",
+        "اختر القاعدة أو العملية المناسبة قبل الشروع في الحساب.",
+        "نفّذ الحساب خطوة بخطوة وتحقق من الإشارات والوحدات.",
+        "راجع النتيجة النهائية وتأكد من معقوليتها مع معطيات المسألة."
+      ],
+      "transferVariantAr": "اشترت الأم 5 kg من البطاطا بسعر 75 DA للكيلوغرام. احسب الثمن الإجمالي.",
+      "sympyVerified": true,
+      "assistedNeqMastery": true,
+      "qaGate": "published"
+    },
+    {
+      "stepId": "DZ-4AP-ATOMIC-4AP-002-S1",
+      "skillId": "4AP-002",
+      "track": "4AP",
+      "grade": "4AP",
+      "unit": 1,
+      "exerciseId": "DZ-4AP-ATOMIC-4AP-002-E01",
+      "sourceAr": "بنك التشخيص الذري المعتمد (4AP)",
+      "subQuestion": "1",
+      "actionVerbAr": "احسب",
+      "points": 2,
+      "titleAr": "آلية الطرح العمودي بالاستلاف",
+      "statementAr": "خزان سعته 22000 L، باع منه التاجر 3650 L. احسب كمية الماء المتبقية في الخزان.",
+      "hasFigure": false,
+      "cascadeRisk": false,
+      "isolatedEntryGivensAr": "",
+      "prereqSkillIds": [
+        "4AP-001",
+        "3AP-007"
+      ],
+      "cognitiveDemand": "تطبيق",
+      "triggerClueAr": "آلية الطرح العمودي بالاستلاف",
+      "expectedAnswerAr": "18350 L",
+      "acceptedAlternativesAr": [
+        "18350"
+      ],
+      "commonTrapAr": "خطأ في الاستلاف عبر الأصفار المتتالية",
+      "errorCategory": "procedural",
+      "discriminatingProbe": {
+        "promptAr": "في الطرح 22000 − 3650، هل 0 − 5 يعطي 5 مباشرة أم نستلف من المرتبة الموالية؟",
+        "answerAr": "نستلف من المرتبة الموالية"
+      },
+      "hints": [
+        "اقرأ المعطيات بعناية وحدّد المطلوب بدقة.",
+        "اختر القاعدة أو العملية المناسبة قبل الشروع في الحساب.",
+        "نفّذ الحساب خطوة بخطوة وتحقق من الإشارات والوحدات.",
+        "راجع النتيجة النهائية وتأكد من معقوليتها مع معطيات المسألة."
+      ],
+      "transferVariantAr": "خزان سعته 15000 L، استُهلك منه 4280 L. كم لتراً بقي؟",
+      "sympyVerified": true,
+      "assistedNeqMastery": true,
+      "qaGate": "published"
+    },
+    {
+      "stepId": "DZ-4AP-ATOMIC-4AP-020-S1",
+      "skillId": "4AP-020",
+      "track": "4AP",
+      "grade": "4AP",
+      "unit": 3,
+      "exerciseId": "DZ-4AP-ATOMIC-4AP-020-E01",
+      "sourceAr": "بنك التشخيص الذري المعتمد (4AP)",
+      "subQuestion": "1",
+      "actionVerbAr": "احسب",
+      "points": 2,
+      "titleAr": "حساب مساحة ومحيط مستطيل",
+      "statementAr": "قطعة أرض مستطيلة الشكل طولها 90 m وعرضها 45 m. احسب محيطها ومساحتها.",
+      "hasFigure": false,
+      "cascadeRisk": false,
+      "isolatedEntryGivensAr": "",
+      "prereqSkillIds": [
+        "4AP-009",
+        "4AP-018",
+        "3AP-020"
+      ],
+      "cognitiveDemand": "تطبيق",
+      "triggerClueAr": "حساب مساحة ومحيط مستطيل",
+      "expectedAnswerAr": "المحيط = 270 m ؛ المساحة = 4050 m²",
+      "acceptedAlternativesAr": [
+        "270 m و 4050 m²"
+      ],
+      "commonTrapAr": "الخلط بين قانون المحيط وقانون المساحة",
+      "errorCategory": "procedural",
+      "discriminatingProbe": {
+        "promptAr": "لحساب مساحة المستطيل، هل نضرب الطول في العرض أم نجمعهما ونضرب في 2؟",
+        "answerAr": "نضرب الطول في العرض"
+      },
+      "hints": [
+        "اقرأ المعطيات بعناية وحدّد المطلوب بدقة.",
+        "اختر القاعدة أو العملية المناسبة قبل الشروع في الحساب.",
+        "نفّذ الحساب خطوة بخطوة وتحقق من الإشارات والوحدات.",
+        "راجع النتيجة النهائية وتأكد من معقوليتها مع معطيات المسألة."
+      ],
+      "transferVariantAr": "حديقة مستطيلة طولها 80 m وعرضها 35 m. احسب محيطها ومساحتها.",
+      "sympyVerified": true,
+      "assistedNeqMastery": true,
+      "qaGate": "published"
+    },
+    {
+      "stepId": "DZ-5AP-ATOMIC-5AP-006-S1",
+      "skillId": "5AP-006",
+      "track": "5AP",
+      "grade": "5AP",
+      "unit": 1,
+      "exerciseId": "DZ-5AP-ATOMIC-5AP-006-E01",
+      "sourceAr": "بنك التشخيص الذري المعتمد (5AP)",
+      "subQuestion": "1",
+      "actionVerbAr": "احسب",
+      "points": 2,
+      "titleAr": "القسمة الإقليدية على عدد من رقمين",
+      "statementAr": "أنجز القسمة الإقليدية للعدد 875 على 25 ثم اكتب المساواة المعبّرة عنها.",
+      "hasFigure": false,
+      "cascadeRisk": false,
+      "isolatedEntryGivensAr": "",
+      "prereqSkillIds": [
+        "4AP-012",
+        "5AP-002"
+      ],
+      "cognitiveDemand": "تطبيق",
+      "triggerClueAr": "القسمة الإقليدية على عدد من رقمين",
+      "expectedAnswerAr": "875 = 25 × 35 + 0",
+      "acceptedAlternativesAr": [
+        "الحاصل 35 والباقي 0"
+      ],
+      "commonTrapAr": "خطأ في تقدير رقم الحاصل أو الباقي",
+      "errorCategory": "procedural",
+      "discriminatingProbe": {
+        "promptAr": "في القسمة الإقليدية على 25، هل يمكن أن يكون الباقي أكبر من أو يساوي 25؟",
+        "answerAr": "لا، الباقي أصغر تماماً من 25"
+      },
+      "hints": [
+        "اقرأ المعطيات بعناية وحدّد المطلوب بدقة.",
+        "اختر القاعدة أو العملية المناسبة قبل الشروع في الحساب.",
+        "نفّذ الحساب خطوة بخطوة وتحقق من الإشارات والوحدات.",
+        "راجع النتيجة النهائية وتأكد من معقوليتها مع معطيات المسألة."
+      ],
+      "transferVariantAr": "أنجز القسمة الإقليدية للعدد 936 على 24.",
+      "sympyVerified": true,
+      "assistedNeqMastery": true,
+      "qaGate": "published"
+    },
+    {
+      "stepId": "DZ-3AM-ATOMIC-3AM-016-S1",
+      "skillId": "3AM-016",
+      "track": "3AM",
+      "grade": "3AM",
+      "unit": 3,
+      "exerciseId": "DZ-3AM-ATOMIC-3AM-016-E01",
+      "sourceAr": "بنك التشخيص الذري المعتمد (3AM)",
+      "subQuestion": "1",
+      "actionVerbAr": "احسب",
+      "points": 2,
+      "titleAr": "حساب المتوسط المتوازن لسلسلة إحصائية",
+      "statementAr": "سلسلة علامات تلميذ هي: العلامة 10 بتكرار 2، العلامة 14 بتكرار 3، العلامة 16 بتكرار 5. احسب المتوسط المتوازن لهذه السلسلة.",
+      "hasFigure": false,
+      "cascadeRisk": false,
+      "isolatedEntryGivensAr": "",
+      "prereqSkillIds": [
+        "2AM-015",
+        "3AM-015"
+      ],
+      "cognitiveDemand": "تطبيق",
+      "triggerClueAr": "حساب المتوسط المتوازن لسلسلة إحصائية",
+      "expectedAnswerAr": "14,2",
+      "acceptedAlternativesAr": [
+        "14.2",
+        "142/10"
+      ],
+      "commonTrapAr": "القسمة على عدد القيم (3) بدل مجموع التكرارات (10)",
+      "errorCategory": "procedural",
+      "discriminatingProbe": {
+        "promptAr": "لحساب المتوسط المتوازن، هل نقسم مجموع الجداءات على 3 أم على مجموع التكرارات 10؟",
+        "answerAr": "على مجموع التكرارات 10"
+      },
+      "hints": [
+        "اقرأ المعطيات بعناية وحدّد المطلوب بدقة.",
+        "اختر القاعدة أو العملية المناسبة قبل الشروع في الحساب.",
+        "نفّذ الحساب خطوة بخطوة وتحقق من الإشارات والوحدات.",
+        "راجع النتيجة النهائية وتأكد من معقوليتها مع معطيات المسألة."
+      ],
+      "transferVariantAr": "احسب المتوسط المتوازن للقيم: 8 بتكرار 2، 12 بتكرار 5، 15 بتكرار 3.",
+      "sympyVerified": true,
+      "assistedNeqMastery": true,
+      "qaGate": "published"
+    },
+    {
+      "stepId": "DZ-4AM-ATOMIC-4AM-010-S1",
+      "skillId": "4AM-010",
+      "track": "4AM",
+      "grade": "4AM",
+      "unit": 3,
+      "exerciseId": "DZ-4AM-ATOMIC-4AM-010-E01",
+      "sourceAr": "بنك التشخيص الذري المعتمد (4AM)",
+      "subQuestion": "1",
+      "actionVerbAr": "احسب",
+      "points": 2,
+      "titleAr": "حل جملة معادلتين من الدرجة الأولى بمجهولين",
+      "statementAr": "حلّ جملة المعادلتين التالية: x + y = 25 و 2x + 5y = 80.",
+      "hasFigure": false,
+      "cascadeRisk": false,
+      "isolatedEntryGivensAr": "",
+      "prereqSkillIds": [
+        "3AM-012"
+      ],
+      "cognitiveDemand": "تطبيق",
+      "triggerClueAr": "حل جملة معادلتين من الدرجة الأولى بمجهولين",
+      "expectedAnswerAr": "(15 ; 10)",
+      "acceptedAlternativesAr": [
+        "x = 15 و y = 10"
+      ],
+      "commonTrapAr": "خطأ إشارة عند الجمع أو التعويض",
+      "errorCategory": "procedural",
+      "discriminatingProbe": {
+        "promptAr": "إذا كان x + y = 25، هل y = 25 − x أم y = 25 + x؟",
+        "answerAr": "y = 25 − x"
+      },
+      "hints": [
+        "اقرأ المعطيات بعناية وحدّد المطلوب بدقة.",
+        "اختر القاعدة أو العملية المناسبة قبل الشروع في الحساب.",
+        "نفّذ الحساب خطوة بخطوة وتحقق من الإشارات والوحدات.",
+        "راجع النتيجة النهائية وتأكد من معقوليتها مع معطيات المسألة."
+      ],
+      "transferVariantAr": "حلّ الجملة: x + y = 18 و 3x + y = 40.",
+      "sympyVerified": true,
+      "assistedNeqMastery": true,
+      "qaGate": "published"
+    },
+    {
+      "stepId": "DZ-4AM-ATOMIC-4AM-012-S1",
+      "skillId": "4AM-012",
+      "track": "4AM",
+      "grade": "4AM",
+      "unit": 3,
+      "exerciseId": "DZ-4AM-ATOMIC-4AM-012-E01",
+      "sourceAr": "بنك التشخيص الذري المعتمد (4AM)",
+      "subQuestion": "1",
+      "actionVerbAr": "احسب",
+      "points": 2,
+      "titleAr": "تعيين الدالة التآلفية ومقارنة صيغتين",
+      "statementAr": "نعتبر الدالتين التآلفيتين f(x) = 80x + 400 و g(x) = 100x. احسب قيمة x التي تتساوى من أجلها الصيغتان f(x) = g(x).",
+      "hasFigure": false,
+      "cascadeRisk": false,
+      "isolatedEntryGivensAr": "",
+      "prereqSkillIds": [
+        "4AM-011",
+        "4AM-007",
+        "4AM-010"
+      ],
+      "cognitiveDemand": "تطبيق",
+      "triggerClueAr": "تعيين الدالة التآلفية ومقارنة صيغتين",
+      "expectedAnswerAr": "x = 20",
+      "acceptedAlternativesAr": [
+        "20"
+      ],
+      "commonTrapAr": "الخطأ في نقل الحدود عند حل 80x + 400 = 100x",
+      "errorCategory": "procedural",
+      "discriminatingProbe": {
+        "promptAr": "لحل المعادلة 80x + 400 = 100x، هل 20x = 400 أم 180x = 400؟",
+        "answerAr": "20x = 400"
+      },
+      "hints": [
+        "اقرأ المعطيات بعناية وحدّد المطلوب بدقة.",
+        "اختر القاعدة أو العملية المناسبة قبل الشروع في الحساب.",
+        "نفّذ الحساب خطوة بخطوة وتحقق من الإشارات والوحدات.",
+        "راجع النتيجة النهائية وتأكد من معقوليتها مع معطيات المسألة."
+      ],
+      "transferVariantAr": "أوجد قيمة x التي تحقق 60x + 300 = 90x.",
       "sympyVerified": true,
       "assistedNeqMastery": true,
       "qaGate": "published"
