@@ -36,11 +36,21 @@ interface AuditPreflightIssue {
   messageAr: string;
 }
 
+interface RelatedSkillInfo {
+  skillId: string;
+  skillNameAr: string;
+  domainAr: string;
+  role: 'primary' | 'prerequisite';
+}
+
 interface TeacherQAItem {
   recordType: 'step' | 'skill';
   recordId: string;
   exerciseId: string | null;
   skillId: string;
+  skillNameAr?: string;
+  domainAr?: string;
+  relatedSkills?: RelatedSkillInfo[];
   track: string;
   grade: string;
   unit: number;
@@ -65,6 +75,7 @@ interface TeacherAuditReportRecord {
   skillId: string;
   track: string;
   verdict: 'approve_for_admin' | 'needs_revision' | 'flag_error';
+  customCriterion?: { label: string; passed: boolean } | null;
   issueTags: string[];
   notes: string;
   createdAt: string;
@@ -133,6 +144,9 @@ export const TeacherPortalView: React.FC<TeacherPortalViewProps> = ({
   const [checkMapping, setCheckMapping] = useState(false);
   const [checkLanguage, setCheckLanguage] = useState(false);
   const [checkRubric, setCheckRubric] = useState(false);
+  const [hasCustomCriterion, setHasCustomCriterion] = useState(false);
+  const [customCriterionLabel, setCustomCriterionLabel] = useState('');
+  const [customCriterionPassed, setCustomCriterionPassed] = useState(false);
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
   const [notes, setNotes] = useState('');
   const [suggestedStatement, setSuggestedStatement] = useState('');
@@ -270,6 +284,9 @@ export const TeacherPortalView: React.FC<TeacherPortalViewProps> = ({
     setCheckMapping(false);
     setCheckLanguage(false);
     setCheckRubric(false);
+    setHasCustomCriterion(false);
+    setCustomCriterionLabel('');
+    setCustomCriterionPassed(false);
     setSelectedTags([]);
     setNotes('');
     setSuggestedStatement('');
@@ -288,6 +305,14 @@ export const TeacherPortalView: React.FC<TeacherPortalViewProps> = ({
 
   const handleSubmitAudit = async (verdict: 'approve_for_admin' | 'flag_error') => {
     if (!selectedItem) return;
+    const cleanCustomLabel = hasCustomCriterion ? customCriterionLabel.trim() : '';
+    if (hasCustomCriterion && !cleanCustomLabel) {
+      setSubmitFeedback({
+        ok: false,
+        msg: 'يُرجى كتابة وصف المعيار الإضافي الذي اكتشفته أو إلغاء تفعيله.',
+      });
+      return;
+    }
     if (verdict === 'approve_for_admin' && !(checkMath && checkMapping && checkLanguage && checkRubric)) {
       setSubmitFeedback({
         ok: false,
@@ -295,10 +320,17 @@ export const TeacherPortalView: React.FC<TeacherPortalViewProps> = ({
       });
       return;
     }
-    if (verdict === 'flag_error' && selectedTags.length === 0 && !notes.trim()) {
+    if (verdict === 'approve_for_admin' && cleanCustomLabel && !customCriterionPassed) {
       setSubmitFeedback({
         ok: false,
-        msg: 'يُرجى اختيار نوع الخلل أو كتابة ملاحظة واضحة للمشرف.',
+        msg: 'المعيار الإضافي الذي أضفته غير مطابق — اختر «إبلاغ المشرف عن خلل» أو عدّل حالته.',
+      });
+      return;
+    }
+    if (verdict === 'flag_error' && selectedTags.length === 0 && !notes.trim() && !cleanCustomLabel) {
+      setSubmitFeedback({
+        ok: false,
+        msg: 'يُرجى اختيار نوع الخلل أو ذكر المعيار المكتشف أو كتابة ملاحظة واضحة للمشرف.',
       });
       return;
     }
@@ -322,6 +354,9 @@ export const TeacherPortalView: React.FC<TeacherPortalViewProps> = ({
             rubric_ok: checkRubric,
             language_ok: checkLanguage,
           },
+          customCriterion: cleanCustomLabel
+            ? { label: cleanCustomLabel, passed: customCriterionPassed }
+            : null,
           issueTags: selectedTags,
           notes,
           suggestedStatementAr: suggestedStatement,
@@ -670,6 +705,11 @@ export const TeacherPortalView: React.FC<TeacherPortalViewProps> = ({
                         <div className="mt-1 line-clamp-2 text-xs font-semibold">
                           {it.titleAr || it.statementAr.slice(0, 80)}
                         </div>
+                        {it.skillNameAr && (
+                          <div className="mt-0.5 line-clamp-1 text-[11px] text-[#25788C] dark:text-[#62C3D8]">
+                            المهارة: {it.skillNameAr}
+                          </div>
+                        )}
                         <div className="mt-1 flex items-center gap-2 text-[10.5px] text-[#75726A] dark:text-[#868B96]">
                           <span dir="ltr">{it.recordId}</span>
                           {repCount > 0 && (
@@ -700,9 +740,48 @@ export const TeacherPortalView: React.FC<TeacherPortalViewProps> = ({
                             {selectedItem.recordId}
                           </span>
                           <span className="mx-2">·</span>
-                          <span>المهارة: {selectedItem.skillId}</span>
+                          <span>{selectedItem.track}</span>
                         </div>
                         <span>التحقق الرياضي: {selectedItem.sympyVerified ? 'مؤكد' : 'غير مؤكد'}</span>
+                      </div>
+
+                      {/* Related Skills & Prerequisites Strip */}
+                      <div className="mb-3 border-y border-[#E8E5DC] py-2.5 text-xs dark:border-[#1F2430]">
+                        <div className="text-[11px] font-bold text-[#5C5A54] dark:text-[#9BA5BE]">
+                          المهارات المرتبطة بهذا التمرين:
+                        </div>
+                        {selectedItem.relatedSkills && selectedItem.relatedSkills.length > 0 ? (
+                          <div className="mt-1.5 space-y-1">
+                            {selectedItem.relatedSkills.map((sk) => (
+                              <div key={`${sk.role}-${sk.skillId}`} className="flex flex-wrap items-baseline gap-2">
+                                <span
+                                  className={`text-[10.5px] font-bold ${
+                                    sk.role === 'primary'
+                                      ? 'text-[#25788C] dark:text-[#62C3D8]'
+                                      : 'text-[#5C5A54] dark:text-[#9BA5BE]'
+                                  }`}
+                                >
+                                  {sk.role === 'primary' ? 'مهارة رئيسية:' : 'متطلب قبلي:'}
+                                </span>
+                                <span className="font-bold text-[#1B1B1A] dark:text-[#F1EFEA]">
+                                  {sk.skillNameAr}
+                                </span>
+                                <span className="font-mono text-[10.5px] text-[#75726A] dark:text-[#868B96]" dir="ltr">
+                                  {sk.skillId}
+                                </span>
+                                {sk.domainAr && (
+                                  <span className="text-[10.5px] text-[#75726A] dark:text-[#868B96]">
+                                    ({sk.domainAr})
+                                  </span>
+                                )}
+                              </div>
+                            ))}
+                          </div>
+                        ) : (
+                          <div className="mt-1 font-mono text-[11px] text-[#25788C] dark:text-[#62C3D8]" dir="ltr">
+                            {selectedItem.skillId}
+                          </div>
+                        )}
                       </div>
 
                       <div className="border-r-2 border-[#25788C] pr-4 text-sm leading-relaxed dark:border-[#62C3D8]">
@@ -777,6 +856,54 @@ export const TeacherPortalView: React.FC<TeacherPortalViewProps> = ({
                             <span>{label}</span>
                           </label>
                         ))}
+                      </div>
+
+                      {/* 5th Criterion: Teacher-Discovered Criterion */}
+                      <div className="mt-2.5 border-y border-[#E5E2D9] py-2.5 text-xs dark:border-[#232732]">
+                        <label className="flex cursor-pointer items-center gap-2 font-bold text-[#1B1B1A] dark:text-[#F1EFEA]">
+                          <input
+                            type="checkbox"
+                            checked={hasCustomCriterion}
+                            onChange={(e) => setHasCustomCriterion(e.target.checked)}
+                            style={{ accentColor: '#25788C' }}
+                          />
+                          <span>معيار إضافي مكتشف من طرف الأستاذ (غير موجود في القائمة أعلاه)</span>
+                        </label>
+                        {hasCustomCriterion && (
+                          <div className="mt-2 flex flex-wrap items-center gap-2">
+                            <input
+                              type="text"
+                              value={customCriterionLabel}
+                              onChange={(e) => setCustomCriterionLabel(e.target.value)}
+                              placeholder="اذكر المعيار الذي اكتشفته (مثال: ملاءمة زمن الحل، وضوح الوحدات، التدرج...)"
+                              className="min-w-[240px] flex-1 border border-[#B8B4A8] bg-[#FAF9F5] px-2.5 py-1.5 text-xs focus:border-[#25788C] focus:outline-none dark:border-[#334155] dark:bg-[#10131A]"
+                            />
+                            <div className="inline-flex border border-[#D4D1C7] text-[11px] font-bold dark:border-[#334155]">
+                              <button
+                                type="button"
+                                onClick={() => setCustomCriterionPassed(true)}
+                                className={`px-2.5 py-1.5 ${
+                                  customCriterionPassed
+                                    ? 'bg-[#2D6A4F] text-white'
+                                    : 'text-[#5C5A54] dark:text-[#9BA5BE]'
+                                }`}
+                              >
+                                مطابق
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => setCustomCriterionPassed(false)}
+                                className={`px-2.5 py-1.5 ${
+                                  !customCriterionPassed
+                                    ? 'bg-[#C83E2B] text-white'
+                                    : 'text-[#5C5A54] dark:text-[#9BA5BE]'
+                                }`}
+                              >
+                                غير مطابق
+                              </button>
+                            </div>
+                          </div>
+                        )}
                       </div>
 
                       {/* Issue Tags */}
@@ -903,6 +1030,11 @@ export const TeacherPortalView: React.FC<TeacherPortalViewProps> = ({
                         )}
                       </td>
                       <td className="px-3 py-2.5 text-[11.5px] text-[#4C4B47] dark:text-[#9BA5BE]">
+                        {r.customCriterion?.label && (
+                          <div className="font-bold text-[#25788C] dark:text-[#62C3D8]">
+                            معيار إضافي: {r.customCriterion.label} ({r.customCriterion.passed ? 'مطابق' : 'غير مطابق'})
+                          </div>
+                        )}
                         {r.issueTags.length > 0 && <div className="font-bold">{r.issueTags.join(' · ')}</div>}
                         <div>{r.notes || '—'}</div>
                       </td>

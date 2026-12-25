@@ -20,6 +20,11 @@ export interface TeacherAuditChecklist {
   language_ok: boolean;
 }
 
+export interface TeacherCustomCriterion {
+  label: string;
+  passed: boolean;
+}
+
 export interface TeacherAuditReport {
   id: string;
   recordType: 'step' | 'skill';
@@ -30,6 +35,7 @@ export interface TeacherAuditReport {
   teacherName: string;
   verdict: TeacherAuditVerdict;
   checklist: TeacherAuditChecklist;
+  customCriterion?: TeacherCustomCriterion | null;
   issueTags: string[];
   notes: string;
   suggestedStatementAr: string;
@@ -170,6 +176,7 @@ export async function createTeacherAuditReport(params: {
   teacherName: string;
   verdict: TeacherAuditVerdict;
   checklist: TeacherAuditChecklist;
+  customCriterion?: TeacherCustomCriterion | null;
   issueTags?: string[];
   notes?: string;
   suggestedStatementAr?: string;
@@ -181,6 +188,14 @@ export async function createTeacherAuditReport(params: {
         .filter(Boolean)
         .slice(0, 10)
     : [];
+
+  const customLabel = (params.customCriterion?.label || '').trim().slice(0, 240);
+  const customCriterion: TeacherCustomCriterion | null = customLabel
+    ? {
+        label: customLabel,
+        passed: Boolean(params.customCriterion?.passed),
+      }
+    : null;
 
   const report: TeacherAuditReport = {
     id: `TAR-${crypto.randomBytes(4).toString('hex').toUpperCase()}`,
@@ -197,6 +212,7 @@ export async function createTeacherAuditReport(params: {
       rubric_ok: Boolean(params.checklist?.rubric_ok),
       language_ok: Boolean(params.checklist?.language_ok),
     },
+    customCriterion,
     issueTags: cleanTags,
     notes: (params.notes || '').trim().slice(0, 1200),
     suggestedStatementAr: (params.suggestedStatementAr || '').trim().slice(0, 1600),

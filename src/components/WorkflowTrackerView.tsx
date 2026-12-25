@@ -124,6 +124,7 @@ interface AdminTeacherAuditReport {
   teacherName: string;
   verdict: 'approve_for_admin' | 'needs_revision' | 'flag_error';
   checklist: { math_ok: boolean; mapping_ok: boolean; rubric_ok: boolean; language_ok: boolean };
+  customCriterion?: { label: string; passed: boolean } | null;
   issueTags: string[];
   notes: string;
   suggestedStatementAr: string;
@@ -694,6 +695,17 @@ export const WorkflowTrackerView: React.FC<WorkflowTrackerViewProps> = ({
                         </div>
                       </td>
                       <td className="px-3 py-2.5 text-[11.5px] text-[#4C4B47] dark:text-[#9BA5BE]">
+                        {r.customCriterion?.label && (
+                          <div
+                            className={`font-bold ${
+                              r.customCriterion.passed
+                                ? 'text-[#2D6A4F] dark:text-[#6EE7B7]'
+                                : 'text-[#9E2D1E] dark:text-[#FCA5A5]'
+                            }`}
+                          >
+                            معيار الأستاذ: {r.customCriterion.label} ({r.customCriterion.passed ? 'مطابق' : 'غير مطابق'})
+                          </div>
+                        )}
                         {r.issueTags.length > 0 && (
                           <div className="font-bold text-[#9E2D1E] dark:text-[#FCA5A5]">
                             {r.issueTags.join(' · ')}

@@ -1085,9 +1085,49 @@ export function createApiApp(): Express {
         reportsByRecord.set(r.recordId, (reportsByRecord.get(r.recordId) || 0) + 1);
       }
 
+      // Enrich each exercise with its full primary & prerequisite skills from diagnosticMaster
+      const ds = getEducatorRawDiagnosticDataset();
+      const skillMap = new Map(ds.diagnosticMaster.map((s) => [s.skillId, s]));
+      const enrichedItems = data.items.map((item) => {
+        const primary = skillMap.get(item.skillId);
+        const relatedSkills: Array<{
+          skillId: string;
+          skillNameAr: string;
+          domainAr: string;
+          role: 'primary' | 'prerequisite';
+        }> = [];
+        if (primary) {
+          relatedSkills.push({
+            skillId: primary.skillId,
+            skillNameAr: primary.skillNameAr,
+            domainAr: primary.domainAr,
+            role: 'primary',
+          });
+          const prereqIds = Array.isArray(primary.prereqSkillIds) ? primary.prereqSkillIds : [];
+          for (const pid of prereqIds) {
+            const pSkill = skillMap.get(pid);
+            if (pSkill) {
+              relatedSkills.push({
+                skillId: pSkill.skillId,
+                skillNameAr: pSkill.skillNameAr,
+                domainAr: pSkill.domainAr,
+                role: 'prerequisite',
+              });
+            }
+          }
+        }
+        return {
+          ...item,
+          skillNameAr: primary?.skillNameAr || '',
+          domainAr: primary?.domainAr || '',
+          relatedSkills,
+        };
+      });
+
       res.setHeader('Cache-Control', 'no-store');
       res.json({
         ...data,
+        items: enrichedItems,
         teacherName: access.teacherName || 'الأستاذ',
         reportCountsByRecord: Object.fromEntries(reportsByRecord),
       });
@@ -1135,6 +1175,15 @@ export function createApiApp(): Express {
         rubric_ok: rawChecklist.rubric_ok === true,
         language_ok: rawChecklist.language_ok === true,
       };
+      const rawCustom = body.customCriterion as Record<string, unknown> | null | undefined;
+      const customLabel =
+        rawCustom && typeof rawCustom.label === 'string'
+          ? rawCustom.label.trim().slice(0, 240)
+          : '';
+      const customCriterion = customLabel
+        ? { label: customLabel, passed: rawCustom?.passed === true }
+        : null;
+
       const issueTags = Array.isArray(body.issueTags)
         ? body.issueTags.map((t) => sanitizePlainString(t, 60)).filter(Boolean)
         : [];
@@ -1148,8 +1197,8 @@ export function createApiApp(): Express {
           ? body.suggestedAnswerAr.trim().slice(0, 800)
           : '';
 
-      if (verdict !== 'approve_for_admin' && issueTags.length === 0 && !notes) {
-        res.status(400).json({ error: 'يُرجى تحديد نوع الملاحظة أو كتابة تقرير مختصر للمشرف.' });
+      if (verdict !== 'approve_for_admin' && issueTags.length === 0 && !notes && !customCriterion) {
+        res.status(400).json({ error: 'يُرجى تحديد نوع الملاحظة أو ذكر المعيار المكتشف أو كتابة تقرير مختصر للمشرف.' });
         return;
       }
 
@@ -1162,6 +1211,7 @@ export function createApiApp(): Express {
         teacherName: access.teacherName || 'أستاذ مراجع',
         verdict,
         checklist,
+        customCriterion,
         issueTags,
         notes,
         suggestedStatementAr,
