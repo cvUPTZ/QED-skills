@@ -39,6 +39,14 @@ import {
 } from './textbook2asService.js';
 import { buildWorkflowDashboardOverview } from './workflowDashboardService.js';
 import {
+  createTeacherAuditReport,
+  findTeacherAuditReportById,
+  listTeacherAuditReports,
+  resolveTeacherAuditReport,
+  type AdminResolutionStatus,
+  type TeacherAuditVerdict,
+} from './teacherAuditStore.js';
+import {
   bindOrVerifyGrantDevice,
   createTextbookGrant,
   deleteTextbookGrant,
@@ -1003,6 +1011,244 @@ export function createApiApp(): Express {
         error: 'تعذّر تحميل لوحة متابعة المسار والجودة.',
         detail: err instanceof Error ? err.message : String(err),
       });
+    }
+  });
+
+  // --------------------------------------------------------------------------
+  // Teacher Human Audit & Review Workbench APIs (Scoped Teacher -> Admin Inbox)
+  // --------------------------------------------------------------------------
+  app.get('/api/teacher/qa/items', async (req: Request, res: Response) => {
+    try {
+      const access = await verifyTextbookRequestAccess(req);
+      const canAudit =
+        access.authorized &&
+        (access.role === 'admin' ||
+          access.scopes.includes('qa_review') ||
+          access.scopes.includes('diagnostic'));
+      if (!canAudit) {
+        res.status(403).json({ error: 'صلاحية مراجعة وتحكيم التمارين مخصّصة للأساتذة المصرّح لهم فقط.' });
+        return;
+      }
+
+      const track = sanitizePlainString(req.query.track, 24);
+      const qaGate = sanitizePlainString(req.query.qaGate, 32);
+      const recordTypeRaw = sanitizePlainString(req.query.recordType, 16);
+      const recordType: 'step' | 'skill' | 'all' =
+        recordTypeRaw === 'skill' || recordTypeRaw === 'all' ? recordTypeRaw : 'step';
+      const query = sanitizePlainString(req.query.q, 120);
+      const limit = Number(req.query.limit ?? 50);
+      const offset = Number(req.query.offset ?? 0);
+
+      const data = getEducatorQAOverview({
+        track: track && track !== 'ALL' ? track : undefined,
+        qaGate: qaGate && qaGate !== 'all' ? qaGate : undefined,
+        recordType,
+        query: query || undefined,
+        limit: Number.isFinite(limit) ? limit : 50,
+        offset: Number.isFinite(offset) ? offset : 0,
+      });
+
+      const reports = await listTeacherAuditReports({
+        track: track && track !== 'ALL' ? track : undefined,
+      });
+      const reportsByRecord = new Map<string, number>();
+      for (const r of reports) {
+        reportsByRecord.set(r.recordId, (reportsByRecord.get(r.recordId) || 0) + 1);
+      }
+
+      res.setHeader('Cache-Control', 'no-store');
+      res.json({
+        ...data,
+        teacherName: access.teacherName || 'الأستاذ',
+        reportCountsByRecord: Object.fromEntries(reportsByRecord),
+      });
+    } catch {
+      res.status(500).json({ error: 'تعذّر تحميل تمارين التحكيم.' });
+    }
+  });
+
+  app.post('/api/teacher/qa/report', async (req: Request, res: Response) => {
+    try {
+      const access = await verifyTextbookRequestAccess(req);
+      const canAudit =
+        access.authorized &&
+        (access.role === 'admin' ||
+          access.scopes.includes('qa_review') ||
+          access.scopes.includes('diagnostic'));
+      if (!canAudit) {
+        res.status(403).json({ error: 'غير مصرّح لك بإرسال تقارير التحكيم.' });
+        return;
+      }
+
+      const body = (req.body || {}) as Record<string, unknown>;
+      const recordTypeRaw = sanitizePlainString(body.recordType, 16);
+      const recordType: 'step' | 'skill' = recordTypeRaw === 'skill' ? 'skill' : 'step';
+      const recordId = sanitizePlainString(body.recordId, 80);
+      const skillId = sanitizePlainString(body.skillId, 40);
+      const track = sanitizePlainString(body.track, 24);
+      const verdictRaw = sanitizePlainString(body.verdict, 32);
+      const verdict: TeacherAuditVerdict =
+        verdictRaw === 'approve_for_admin' ||
+        verdictRaw === 'needs_revision' ||
+        verdictRaw === 'flag_error'
+          ? verdictRaw
+          : 'needs_revision';
+
+      if (!VALID_QA_RECORD_ID_RE.test(recordId)) {
+        res.status(400).json({ error: 'معرّف التمرين غير صالح.' });
+        return;
+      }
+
+      const rawChecklist = (body.checklist || {}) as Record<string, unknown>;
+      const checklist = {
+        math_ok: rawChecklist.math_ok === true,
+        mapping_ok: rawChecklist.mapping_ok === true,
+        rubric_ok: rawChecklist.rubric_ok === true,
+        language_ok: rawChecklist.language_ok === true,
+      };
+      const issueTags = Array.isArray(body.issueTags)
+        ? body.issueTags.map((t) => sanitizePlainString(t, 60)).filter(Boolean)
+        : [];
+      const notes = typeof body.notes === 'string' ? body.notes.trim().slice(0, 1200) : '';
+      const suggestedStatementAr =
+        typeof body.suggestedStatementAr === 'string'
+          ? body.suggestedStatementAr.trim().slice(0, 1600)
+          : '';
+      const suggestedAnswerAr =
+        typeof body.suggestedAnswerAr === 'string'
+          ? body.suggestedAnswerAr.trim().slice(0, 800)
+          : '';
+
+      if (verdict !== 'approve_for_admin' && issueTags.length === 0 && !notes) {
+        res.status(400).json({ error: 'يُرجى تحديد نوع الملاحظة أو كتابة تقرير مختصر للمشرف.' });
+        return;
+      }
+
+      const report = await createTeacherAuditReport({
+        recordType,
+        recordId,
+        skillId,
+        track,
+        teacherGrantId: access.grantId || 'ADMIN',
+        teacherName: access.teacherName || 'أستاذ مراجع',
+        verdict,
+        checklist,
+        issueTags,
+        notes,
+        suggestedStatementAr,
+        suggestedAnswerAr,
+      });
+
+      // Enforce QED Lifecycle: teacher approval promotes to teacher_reviewed (NEVER directly to published)
+      if (verdict === 'approve_for_admin') {
+        try {
+          updateDiagnosticItemQA({
+            recordType,
+            recordId,
+            qaGate: 'teacher_reviewed' as PublicationGateStatus,
+            checklist,
+            reviewer: access.teacherName || 'أستاذ مراجع',
+            reviewerNotes: notes || 'تمت مراجعة الأستاذ — بانتظار اعتماد المشرف النهائي.',
+          });
+        } catch {
+          // keep report saved even if item is already published
+        }
+      }
+
+      res.status(201).json({ report });
+    } catch {
+      res.status(500).json({ error: 'تعذّر حفظ تقرير التحكيم.' });
+    }
+  });
+
+  app.get('/api/teacher/qa/my-reports', async (req: Request, res: Response) => {
+    try {
+      const access = await verifyTextbookRequestAccess(req);
+      if (!access.authorized) {
+        res.status(403).json({ error: 'يُرجى تسجيل الدخول أولاً.' });
+        return;
+      }
+      const reports = await listTeacherAuditReports({
+        teacherGrantId: access.role === 'admin' ? undefined : access.grantId,
+      });
+      res.setHeader('Cache-Control', 'no-store');
+      res.json({ reports });
+    } catch {
+      res.status(500).json({ reports: [] });
+    }
+  });
+
+  app.get('/api/educator/teacher-audits', requireEducatorAuth, async (req: Request, res: Response) => {
+    try {
+      const statusRaw = sanitizePlainString(req.query.status, 32);
+      const adminStatus =
+        statusRaw === 'pending_admin' ||
+        statusRaw === 'approved_published' ||
+        statusRaw === 'rejected' ||
+        statusRaw === 'dismissed'
+          ? statusRaw
+          : 'all';
+      const reports = await listTeacherAuditReports({ adminStatus });
+      const all = adminStatus === 'all' ? reports : await listTeacherAuditReports();
+      res.setHeader('Cache-Control', 'no-store');
+      res.json({
+        counts: {
+          total: all.length,
+          pending: all.filter((r) => r.adminStatus === 'pending_admin').length,
+          approved: all.filter((r) => r.adminStatus === 'approved_published').length,
+          rejected: all.filter((r) => r.adminStatus === 'rejected').length,
+        },
+        reports,
+      });
+    } catch {
+      res.status(500).json({ error: 'تعذّر تحميل تقارير تحكيم الأساتذة.' });
+    }
+  });
+
+  app.post('/api/educator/teacher-audits/:id/resolve', requireEducatorAuth, async (req: Request, res: Response) => {
+    try {
+      const id = sanitizePlainString(req.params.id, 40);
+      const body = (req.body || {}) as Record<string, unknown>;
+      const actionRaw = sanitizePlainString(body.action, 32);
+      const adminNote = typeof body.adminNote === 'string' ? body.adminNote.trim().slice(0, 600) : '';
+      const existing = await findTeacherAuditReportById(id);
+      if (!existing) {
+        res.status(404).json({ error: 'تقرير التحكيم غير موجود.' });
+        return;
+      }
+
+      const nextStatus: AdminResolutionStatus =
+        actionRaw === 'approve_publish'
+          ? 'approved_published'
+          : actionRaw === 'reject'
+            ? 'rejected'
+            : 'dismissed';
+
+      if (nextStatus === 'approved_published') {
+        updateDiagnosticItemQA({
+          recordType: existing.recordType,
+          recordId: existing.recordId,
+          qaGate: 'published' as PublicationGateStatus,
+          checklist: existing.checklist,
+          reviewer: `المشرف (بناءً على تحكيم ${existing.teacherName})`,
+          reviewerNotes: adminNote || existing.notes || 'تم الاعتماد والنشر بعد تحكيم الأستاذ.',
+        });
+      } else if (nextStatus === 'rejected') {
+        updateDiagnosticItemQA({
+          recordType: existing.recordType,
+          recordId: existing.recordId,
+          qaGate: 'draft' as PublicationGateStatus,
+          checklist: existing.checklist,
+          reviewer: `المشرف (ملاحظة ${existing.teacherName})`,
+          reviewerNotes: adminNote || existing.notes || 'أُعيد للمسودة بناءً على تقرير الأستاذ.',
+          rejectReason: existing.issueTags.join('، ') || adminNote || 'يحتاج تصحيحاً',
+        });
+      }
+
+      const updated = await resolveTeacherAuditReport(id, nextStatus, adminNote);
+      res.json({ report: updated });
+    } catch {
+      res.status(500).json({ error: 'تعذّر تنفيذ قرار المشرف.' });
     }
   });
 

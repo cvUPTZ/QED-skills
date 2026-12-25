@@ -19,7 +19,7 @@ import { TEXTBOOK_1AS_CHAPTERS } from '../lib/textbook1asMap';
 import { TEXTBOOK_2AS_CHAPTERS } from '../lib/textbook2asMap';
 
 type TextbookScope = 'textbook_4am' | 'textbook_1as' | 'textbook_2as';
-type TeacherAccessScope = TextbookScope | 'diagnostic';
+type TeacherAccessScope = TextbookScope | 'diagnostic' | 'qa_review';
 type BookChapterMap = Partial<Record<TextbookScope, number[] | null>>;
 
 interface GrantRecord {
@@ -127,6 +127,7 @@ export const TextbookAccessManager: React.FC<TextbookAccessManagerProps> = ({ ed
   const [expiryPreset, setExpiryPreset] = useState<'keep' | '7' | '30' | '90' | 'never'>('30');
   const [booksState, setBooksState] = useState<BooksFormState>(DEFAULT_BOOKS_STATE);
   const [allowDiagnostic, setAllowDiagnostic] = useState(true);
+  const [allowQaReview, setAllowQaReview] = useState(true);
   const [maxDevicesPreset, setMaxDevicesPreset] = useState<'1' | '2' | '3' | 'unlimited'>('2');
   const [saving, setSaving] = useState(false);
 
@@ -169,6 +170,7 @@ export const TextbookAccessManager: React.FC<TextbookAccessManagerProps> = ({ ed
     setExpiryPreset('30');
     setBooksState(DEFAULT_BOOKS_STATE);
     setAllowDiagnostic(true);
+    setAllowQaReview(true);
     setMaxDevicesPreset('2');
     setError(null);
   };
@@ -199,6 +201,7 @@ export const TextbookAccessManager: React.FC<TextbookAccessManagerProps> = ({ ed
     setExpiryPreset('keep');
     setBooksState(nextBooks);
     setAllowDiagnostic(scopes.includes('diagnostic'));
+    setAllowQaReview(scopes.includes('qa_review') || scopes.includes('diagnostic'));
     setMaxDevicesPreset(
       g.maxDevices === null
         ? 'unlimited'
@@ -262,6 +265,7 @@ export const TextbookAccessManager: React.FC<TextbookAccessManagerProps> = ({ ed
 
     const scopes: TeacherAccessScope[] = enabledBooks.map((b) => b.scope);
     if (allowDiagnostic) scopes.push('diagnostic');
+    if (allowQaReview) scopes.push('qa_review');
 
     const maxDevices = maxDevicesPreset === 'unlimited' ? null : Number(maxDevicesPreset);
 
@@ -543,15 +547,26 @@ export const TextbookAccessManager: React.FC<TextbookAccessManagerProps> = ({ ed
               <BookOpen className="h-3.5 w-3.5 text-[#25788C] dark:text-[#62C3D8]" />
               <span>الكتب المسموحة للأستاذ (يمكن اختيار أكثر من كتاب وتحديد أبواب كل كتاب بشكل مستقل):</span>
             </span>
-            <label className="inline-flex cursor-pointer items-center gap-1.5 border border-[#D4D1C7] bg-[#FAF9F5] px-2.5 py-1 text-xs font-bold dark:border-[#334155] dark:bg-[#10131A]">
-              <input
-                type="checkbox"
-                checked={allowDiagnostic}
-                onChange={(e) => setAllowDiagnostic(e.target.checked)}
-                style={{ accentColor: '#25788C' }}
-              />
-              <span>التشخيص والورقة A4 + التصحيح</span>
-            </label>
+            <div className="flex flex-wrap items-center gap-2">
+              <label className="inline-flex cursor-pointer items-center gap-1.5 border border-[#D4D1C7] bg-[#FAF9F5] px-2.5 py-1 text-xs font-bold dark:border-[#334155] dark:bg-[#10131A]">
+                <input
+                  type="checkbox"
+                  checked={allowDiagnostic}
+                  onChange={(e) => setAllowDiagnostic(e.target.checked)}
+                  style={{ accentColor: '#25788C' }}
+                />
+                <span>التشخيص والورقة A4 + التصحيح</span>
+              </label>
+              <label className="inline-flex cursor-pointer items-center gap-1.5 border border-[#D4D1C7] bg-[#FAF9F5] px-2.5 py-1 text-xs font-bold dark:border-[#334155] dark:bg-[#10131A]">
+                <input
+                  type="checkbox"
+                  checked={allowQaReview}
+                  onChange={(e) => setAllowQaReview(e.target.checked)}
+                  style={{ accentColor: '#2D6A4F' }}
+                />
+                <span>تحكيم ومراجعة التمارين قبل النشر</span>
+              </label>
+            </div>
           </div>
 
           <div className="space-y-2.5">
@@ -767,6 +782,11 @@ export const TextbookAccessManager: React.FC<TextbookAccessManagerProps> = ({ ed
                           {scopes.includes('diagnostic') && (
                             <span className="inline-block border border-[#25788C] bg-[#E5F3F6] px-1.5 py-0.5 text-[10px] font-bold text-[#1B5E6F] dark:border-[#62C3D8] dark:bg-[#132933] dark:text-[#62C3D8]">
                               + التشخيص والورقة A4
+                            </span>
+                          )}
+                          {scopes.includes('qa_review') && (
+                            <span className="inline-block border border-[#2D6A4F] bg-[#D7EED8] px-1.5 py-0.5 text-[10px] font-bold text-[#1B4332] dark:border-[#6EE7B7] dark:bg-[#143528] dark:text-[#6EE7B7]">
+                              + تحكيم التمارين
                             </span>
                           )}
                         </div>

@@ -113,7 +113,25 @@ interface WorkflowTrackerViewProps {
   onOpenStudentDiagnostic?: (track?: string) => void;
 }
 
-type ViewTab = 'tracks' | 'gates' | 'books_access';
+type ViewTab = 'tracks' | 'gates' | 'books_access' | 'teacher_audits';
+
+interface AdminTeacherAuditReport {
+  id: string;
+  recordType: 'step' | 'skill';
+  recordId: string;
+  skillId: string;
+  track: string;
+  teacherName: string;
+  verdict: 'approve_for_admin' | 'needs_revision' | 'flag_error';
+  checklist: { math_ok: boolean; mapping_ok: boolean; rubric_ok: boolean; language_ok: boolean };
+  issueTags: string[];
+  notes: string;
+  suggestedStatementAr: string;
+  suggestedAnswerAr: string;
+  createdAt: string;
+  adminStatus: 'pending_admin' | 'approved_published' | 'rejected' | 'dismissed';
+  adminNote: string;
+}
 
 const SCOPE_LABELS: Record<string, string> = {
   textbook_4am: '4AM',
@@ -138,6 +156,45 @@ export const WorkflowTrackerView: React.FC<WorkflowTrackerViewProps> = ({
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
   const [activeSubTab, setActiveSubTab] = useState<ViewTab>('tracks');
+  const [teacherAudits, setTeacherAudits] = useState<AdminTeacherAuditReport[]>([]);
+  const [pendingAuditCount, setPendingAuditCount] = useState<number>(0);
+  const [resolvingAuditId, setResolvingAuditId] = useState<string | null>(null);
+
+  const fetchTeacherAudits = useCallback(async () => {
+    try {
+      const res = await fetch('/api/educator/teacher-audits', {
+        headers: { Authorization: `Bearer ${educatorToken}` },
+      });
+      if (!res.ok) return;
+      const json = (await res.json()) as {
+        counts?: { pending: number };
+        reports?: AdminTeacherAuditReport[];
+      };
+      setTeacherAudits(Array.isArray(json.reports) ? json.reports : []);
+      setPendingAuditCount(json.counts?.pending ?? 0);
+    } catch {
+      // ignore
+    }
+  }, [educatorToken]);
+
+  const handleResolveAudit = async (id: string, action: 'approve_publish' | 'reject') => {
+    setResolvingAuditId(id);
+    try {
+      const res = await fetch(`/api/educator/teacher-audits/${encodeURIComponent(id)}/resolve`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${educatorToken}`,
+        },
+        body: JSON.stringify({ action }),
+      });
+      if (res.ok) {
+        await Promise.all([fetchTeacherAudits(), fetchOverview()]);
+      }
+    } finally {
+      setResolvingAuditId(null);
+    }
+  };
 
   const fetchOverview = useCallback(async () => {
     setLoading(true);
@@ -161,7 +218,8 @@ export const WorkflowTrackerView: React.FC<WorkflowTrackerViewProps> = ({
 
   useEffect(() => {
     void fetchOverview();
-  }, [fetchOverview, qaRevision]);
+    void fetchTeacherAudits();
+  }, [fetchOverview, fetchTeacherAudits, qaRevision]);
 
   if (loading && !data) {
     return (
@@ -275,6 +333,10 @@ export const WorkflowTrackerView: React.FC<WorkflowTrackerViewProps> = ({
               `البوابات والفحص الحي${data.charterTotals.totalBlockers > 0 ? ` (${data.charterTotals.totalBlockers})` : ''}`,
             ],
             ['books_access', `الكتب والأساتذة (${data.accessSummary.totalGrants})`],
+            [
+              'teacher_audits',
+              `تقارير تحكيم الأساتذة${pendingAuditCount > 0 ? ` (${pendingAuditCount} معلق)` : ` (${teacherAudits.length})`}`,
+            ],
           ] as Array<[ViewTab, string]>
         ).map(([id, label]) => (
           <button
@@ -590,6 +652,107 @@ export const WorkflowTrackerView: React.FC<WorkflowTrackerViewProps> = ({
               </table>
             )}
           </div>
+        </div>
+      )}
+
+      {/* VIEW 4: Admin Inbox for Teacher Human Audit Reports */}
+      {activeSubTab === 'teacher_audits' && (
+        <div className="mt-2">
+          {teacherAudits.length === 0 ? (
+            <p className="py-6 text-xs text-[#5C5A54] dark:text-[#9BA5BE]">
+              لا توجد تقارير تحكيم مرسلة من الأساتذة بعد. عندما يراجع أستاذ تمريناً من فضائه (`#teacher`)، يظهر تقريره هنا للاعتماد النهائي أو الرفض.
+            </p>
+          ) : (
+            <table className="w-full border-collapse text-right text-xs">
+              <thead>
+                <tr className="border-b border-[#D4D1C7] text-[11px] text-[#5C5A54] dark:border-[#232732] dark:text-[#9BA5BE]">
+                  <th className="py-2 pl-3 font-bold">التمرين / الأستاذ</th>
+                  <th className="px-3 py-2 font-bold">التقييم والفحص</th>
+                  <th className="px-3 py-2 font-bold">التقرير والاقتراح</th>
+                  <th className="py-2 pr-3 font-bold">قرار المشرف</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#E8E5DC] dark:divide-[#1F2430]">
+                {teacherAudits.map((r) => {
+                  const score =
+                    (r.checklist.math_ok ? 1 : 0) +
+                    (r.checklist.mapping_ok ? 1 : 0) +
+                    (r.checklist.rubric_ok ? 1 : 0) +
+                    (r.checklist.language_ok ? 1 : 0);
+                  return (
+                    <tr key={r.id}>
+                      <td className="py-2.5 pl-3">
+                        <div className="font-mono text-[11px] font-bold text-[#25788C] dark:text-[#62C3D8]" dir="ltr">
+                          {r.track} · {r.recordId}
+                        </div>
+                        <div className="mt-0.5 text-[11px] font-bold">{r.teacherName}</div>
+                      </td>
+                      <td className="px-3 py-2.5 text-[11px]">
+                        <div className="font-bold">
+                          {r.verdict === 'approve_for_admin' ? (
+                            <span className="text-[#2D6A4F] dark:text-[#6EE7B7]">توصية بالنشر</span>
+                          ) : (
+                            <span className="text-[#C83E2B] dark:text-[#FCA5A5]">إبلاغ عن خلل</span>
+                          )}
+                        </div>
+                        <div className="font-mono text-[10.5px] text-[#5C5A54] dark:text-[#9BA5BE]">
+                          قائمة الفحص: {score}/4
+                        </div>
+                      </td>
+                      <td className="px-3 py-2.5 text-[11.5px] text-[#4C4B47] dark:text-[#9BA5BE]">
+                        {r.issueTags.length > 0 && (
+                          <div className="font-bold text-[#9E2D1E] dark:text-[#FCA5A5]">
+                            {r.issueTags.join(' · ')}
+                          </div>
+                        )}
+                        {r.notes && <div>{r.notes}</div>}
+                        {r.suggestedStatementAr && (
+                          <div className="mt-0.5 text-[11px] text-[#25788C] dark:text-[#62C3D8]">
+                            صياغة مقترحة: {r.suggestedStatementAr}
+                          </div>
+                        )}
+                        {r.suggestedAnswerAr && (
+                          <div className="mt-0.5 text-[11px] text-[#2D6A4F] dark:text-[#6EE7B7]">
+                            إجابة مقترحة: {r.suggestedAnswerAr}
+                          </div>
+                        )}
+                      </td>
+                      <td className="py-2.5 pr-3">
+                        {r.adminStatus === 'pending_admin' ? (
+                          <div className="flex flex-wrap items-center gap-2">
+                            <button
+                              type="button"
+                              disabled={resolvingAuditId === r.id}
+                              onClick={() => void handleResolveAudit(r.id, 'approve_publish')}
+                              className="border border-[#2D6A4F] bg-[#2D6A4F] px-2.5 py-1 text-[11px] font-bold text-white hover:bg-[#23553E] disabled:opacity-50"
+                            >
+                              اعتماد ونشر
+                            </button>
+                            <button
+                              type="button"
+                              disabled={resolvingAuditId === r.id}
+                              onClick={() => void handleResolveAudit(r.id, 'reject')}
+                              className="border border-[#C83E2B] bg-transparent px-2.5 py-1 text-[11px] font-bold text-[#9E2D1E] hover:bg-[#FDECE9] disabled:opacity-50 dark:border-[#FCA5A5] dark:text-[#FCA5A5]"
+                            >
+                              رفض (مسودة)
+                            </button>
+                          </div>
+                        ) : r.adminStatus === 'approved_published' ? (
+                          <span className="font-bold text-[#2D6A4F] dark:text-[#6EE7B7]">
+                            معتمد ومنشور
+                          </span>
+                        ) : (
+                          <span className="font-bold text-[#C83E2B] dark:text-[#FCA5A5]">
+                            أُعيد للمسودة
+                          </span>
+                        )}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          )}
         </div>
       )}
     </div>

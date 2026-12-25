@@ -7,7 +7,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 export type TextbookScope = 'textbook_4am' | 'textbook_1as' | 'textbook_2as';
-export type TeacherAccessScope = TextbookScope | 'diagnostic';
+export type TeacherAccessScope = TextbookScope | 'diagnostic' | 'qa_review';
 export type BookChapterMap = Partial<Record<TextbookScope, number[] | null>>;
 
 const BOOK_MAX_CHAPTER: Record<TextbookScope, number> = {
@@ -69,7 +69,15 @@ export function normalizeGrantScopes(raw?: unknown): TeacherAccessScope[] {
   if (!Array.isArray(raw)) return ['textbook_4am'];
   const set = new Set<TeacherAccessScope>();
   for (const v of raw) {
-    if (v === 'textbook_4am' || v === 'textbook_1as' || v === 'textbook_2as' || v === 'diagnostic') set.add(v);
+    if (
+      v === 'textbook_4am' ||
+      v === 'textbook_1as' ||
+      v === 'textbook_2as' ||
+      v === 'diagnostic' ||
+      v === 'qa_review'
+    ) {
+      set.add(v);
+    }
   }
   if (set.size === 0) set.add('textbook_4am');
   return Array.from(set);

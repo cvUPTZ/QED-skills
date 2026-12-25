@@ -11,6 +11,7 @@ interface LandingPortalViewProps {
   onOpenTextbook4AM?: (pageId?: string) => void;
   onOpenTextbook1AS?: (pageId?: string) => void;
   onOpenTextbook2AS?: (pageId?: string) => void;
+  onEnterTeacherPortal?: () => void;
   darkMode: boolean;
   onToggleDark: () => void;
 }
@@ -321,6 +322,7 @@ export const LandingPortalView: React.FC<LandingPortalViewProps> = ({
   onOpenTextbook4AM,
   onOpenTextbook1AS,
   onOpenTextbook2AS,
+  onEnterTeacherPortal,
   darkMode,
   onToggleDark,
 }) => {
@@ -334,6 +336,7 @@ export const LandingPortalView: React.FC<LandingPortalViewProps> = ({
   const [educatorStatus, setEducatorStatus] = useState<'unknown' | 'configured' | 'unclaimed'>(
     'unknown'
   );
+  const [loginRole, setLoginRole] = useState<'teacher' | 'admin'>('teacher');
   const [educatorBusy, setEducatorBusy] = useState<boolean>(false);
   const [passcodeInput, setPasscodeInput] = useState<string>('');
   const [passcodeConfirm, setPasscodeConfirm] = useState<string>('');
@@ -432,9 +435,36 @@ export const LandingPortalView: React.FC<LandingPortalViewProps> = ({
     e.preventDefault();
     const clean = passcodeInput.trim();
     if (!clean) {
-      setPasscodeError('يُرجى إدخال رمز الدخول.');
+      setPasscodeError(loginRole === 'teacher' ? 'يُرجى إدخال رمز الأستاذ (مثل QED-TCH-...).' : 'يُرجى إدخال رمز المشرف.');
       return;
     }
+
+    if (loginRole === 'teacher') {
+      setEducatorBusy(true);
+      setPasscodeError(null);
+      try {
+        const res = await fetch('/api/textbook-4am/unlock', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'same-origin',
+          body: JSON.stringify({ code: clean }),
+        });
+        const data = (await res.json().catch(() => ({}))) as { authorized?: boolean; error?: string };
+        if (!res.ok || !data.authorized) {
+          setPasscodeError(data.error || 'رمز الأستاذ غير صالح أو منتهي الصلاحية.');
+          return;
+        }
+        setPasscodeInput('');
+        setEducatorOpen(false);
+        onEnterTeacherPortal?.();
+      } catch {
+        setPasscodeError('تعذّر الاتصال بالخادم حالياً.');
+      } finally {
+        setEducatorBusy(false);
+      }
+      return;
+    }
+
     if (educatorStatus === 'unclaimed') {
       if (clean.length < 6) {
         setPasscodeError('اختر رمزاً من 6 أحرف أو أرقام على الأقل.');
@@ -794,34 +824,78 @@ export const LandingPortalView: React.FC<LandingPortalViewProps> = ({
                 className="ql-foot-btn"
                 onClick={() => void handleToggleEducator()}
               >
-                <span>دخول الأستاذ</span>
+                <span>بوابة الدخول (الأستاذ / المشرف)</span>
               </button>
             </div>
           </div>
 
           {educatorOpen && (
             <form onSubmit={(e) => void handleEducatorSubmit(e)} className="ql-edu-drawer">
-              {educatorStatus === 'unclaimed' && (
+              <div style={{ flexBasis: '100%', display: 'flex', gap: 8, marginBottom: 6 }}>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setLoginRole('teacher');
+                    setPasscodeInput('');
+                    setPasscodeError(null);
+                  }}
+                  style={{
+                    padding: '6px 12px',
+                    fontSize: 13,
+                    fontWeight: 700,
+                    border: '1px solid currentColor',
+                    background: loginRole === 'teacher' ? 'var(--brand,#25788C)' : 'transparent',
+                    color: loginRole === 'teacher' ? '#fff' : 'inherit',
+                    cursor: 'pointer',
+                  }}
+                >
+                  دخول الأستاذ (الكتب والتحكيم)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setLoginRole('admin');
+                    setPasscodeInput('');
+                    setPasscodeError(null);
+                  }}
+                  style={{
+                    padding: '6px 12px',
+                    fontSize: 13,
+                    fontWeight: 700,
+                    border: '1px solid currentColor',
+                    background: loginRole === 'admin' ? 'var(--brand,#25788C)' : 'transparent',
+                    color: loginRole === 'admin' ? '#fff' : 'inherit',
+                    cursor: 'pointer',
+                  }}
+                >
+                  دخول المشرف (إدارة المنصة)
+                </button>
+              </div>
+              {loginRole === 'admin' && educatorStatus === 'unclaimed' && (
                 <p className="ql-muted" style={{ flexBasis: '100%', fontSize: 14 }}>
-                  الإعداد الأولي: عيّن رمزاً خاصاً لحماية فضاء الأستاذ (6 أحرف أو أرقام على الأقل).
+                  الإعداد الأولي: عيّن رمزاً خاصاً لحماية فضاء المشرف (6 أحرف أو أرقام على الأقل).
                 </p>
               )}
               <label>
-                {educatorStatus === 'unclaimed' ? 'رمز الأستاذ الجديد' : 'رمز الأستاذ'}
+                {loginRole === 'teacher'
+                  ? 'رمز دعوة الأستاذ (QED-...)'
+                  : educatorStatus === 'unclaimed'
+                    ? 'رمز المشرف الجديد'
+                    : 'رمز المشرف'}
                 <input
-                  type="password"
+                  type={loginRole === 'teacher' ? 'text' : 'password'}
                   dir="ltr"
                   value={passcodeInput}
                   onChange={(e) => {
                     setPasscodeInput(e.target.value);
                     if (passcodeError) setPasscodeError(null);
                   }}
-                  placeholder="••••••"
+                  placeholder={loginRole === 'teacher' ? 'QED-TCH-XXXXXX' : '••••••'}
                   autoFocus
                   autoComplete="off"
                 />
               </label>
-              {educatorStatus === 'unclaimed' && (
+              {loginRole === 'admin' && educatorStatus === 'unclaimed' && (
                 <label>
                   تأكيد الرمز
                   <input
@@ -840,9 +914,11 @@ export const LandingPortalView: React.FC<LandingPortalViewProps> = ({
               <button type="submit" className="ql-btn sm" disabled={educatorBusy}>
                 {educatorBusy
                   ? 'جاري التحقق…'
-                  : educatorStatus === 'unclaimed'
-                    ? 'حفظ ودخول'
-                    : 'دخول'}
+                  : loginRole === 'teacher'
+                    ? 'دخول فضاء الأستاذ'
+                    : educatorStatus === 'unclaimed'
+                      ? 'حفظ ودخول'
+                      : 'دخول الإدارة'}
               </button>
               <button
                 type="button"
