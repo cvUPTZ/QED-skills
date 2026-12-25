@@ -175,8 +175,6 @@ export function analyzeQuestionWorkspace(params: {
     recommendedBoard = 'grid';
   } else if (isAngleOrConstruction) {
     recommendedBoard = 'geometry';
-  } else if (high) {
-    recommendedBoard = 'plane';
   } else if (primary) {
     recommendedBoard = 'grid';
   } else {

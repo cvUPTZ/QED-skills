@@ -985,8 +985,13 @@ export const PaperDiagnosticSheet: React.FC<PaperDiagnosticSheetProps> = ({
       const isGeoDomain = /هندسة|أشكال|فضاء/.test(item.domainAr);
 
       const hasCanonicalSvg = Boolean(item.figureSvg);
+      // If the exercise asks the student to construct/draw the figure themselves ("أنشئ الشكل"),
+      // never auto-inject a partial procedural fallback SVG on the intro or subsequent sub-questions.
+      const hasStudentConstructionSub = structure.subQuestions.some((s) =>
+        /أنشئ\s+الشكل|ارسم\s+الشكل|أنجز\s+الشكل|مثّل\s+الشكل/.test(s.text)
+      );
       const introGeoDet =
-        !hasCanonicalSvg && structure.isMultiPart && sharedIntroText
+        !hasCanonicalSvg && !hasStudentConstructionSub && structure.isMultiPart && sharedIntroText
           ? detectGeoContext(
               sharedIntroText,
               isGeoDomain ? 'GEO' : undefined,
@@ -995,7 +1000,10 @@ export const PaperDiagnosticSheet: React.FC<PaperDiagnosticSheetProps> = ({
               item.lessonTitleAr
             )
           : null;
-      const showIntroFigure = !hasCanonicalSvg && Boolean(introGeoDet && hasRenderableGeoVisual(introGeoDet));
+      const showIntroFigure =
+        !hasCanonicalSvg &&
+        !hasStudentConstructionSub &&
+        Boolean(introGeoDet && hasRenderableGeoVisual(introGeoDet));
 
       const subEntries = structure.subQuestions.map((sub) => {
         const classification = classifySubQuestion({
@@ -1010,7 +1018,8 @@ export const PaperDiagnosticSheet: React.FC<PaperDiagnosticSheetProps> = ({
           isMultiPart: structure.isMultiPart,
         });
         // Bind sub-question figures strictly to the sub-question's own prompt text/symbols
-        // and NEVER render a fallback procedural figure when a verified canonical SVG is attached.
+        // and NEVER render a fallback procedural figure when a verified canonical SVG is attached
+        // or when the student is asked to construct the figure themselves.
         const geoDet = detectGeoContext(
           structure.isMultiPart ? sub.text : item.statementAr,
           isGeoDomain ? 'GEO' : undefined,
@@ -1020,6 +1029,7 @@ export const PaperDiagnosticSheet: React.FC<PaperDiagnosticSheetProps> = ({
         );
         const isDuplicateOfIntro =
           hasCanonicalSvg ||
+          hasStudentConstructionSub ||
           (showIntroFigure &&
             introGeoDet &&
             geoDet.schematic !== null &&
@@ -1028,7 +1038,11 @@ export const PaperDiagnosticSheet: React.FC<PaperDiagnosticSheetProps> = ({
           sub,
           classification,
           geoDet,
-          showFigure: !hasCanonicalSvg && !isDuplicateOfIntro && hasRenderableGeoVisual(geoDet),
+          showFigure:
+            !hasCanonicalSvg &&
+            !hasStudentConstructionSub &&
+            !isDuplicateOfIntro &&
+            hasRenderableGeoVisual(geoDet),
         };
       });
 

@@ -1191,7 +1191,8 @@ function pickWeightedDistinct<T>(
 }
 
 const SELF_CONTAINED_DRAWING_RE = /ارسم|علّم\s+النقط|في\s+معلم\s+متعامد|أنشئ/;
-const REFERENCES_EXTERNAL_FIGURE_RE = /الشكل\s*(?:المقابل|أدناه|المرسوم|المرفق)|في\s+الشكل/;
+const REFERENCES_EXTERNAL_FIGURE_RE =
+  /الشكل\s*(?:المقابل|أدناه|المرسوم|المرفق|التالي)|في\s+الشكل|بالاعتماد\s+على\s+التمثيل\s+البياني|من\s+التمثيل\s+البياني|بقراءة\s+بيانية|المنحنى\s*(?:المقابل|المرسوم|أدناه|المرفق)|البيان\s*(?:المقابل|أدناه|المرفق)|الجدول\s*(?:المقابل|أدناه|المرفق)/;
 const INTEGRATIVE_SITUATION_STMT_RE = /الجزء\s*2|ثالثاً/;
 
 function stepRequiresMissingFigure(step: RealExamDiagnosticStep): boolean {
@@ -1241,13 +1242,9 @@ function getLinkedStepsForSkill(
     const atomicSolvable = solvable.filter((st) => !isMultiSkillIntegrativeStep(st));
     if (atomicSolvable.length > 0) return atomicSolvable;
   }
-  if (solvable.length > 0) return solvable;
-
-  if (!isSynthesisSkill) {
-    const atomicOnly = published.filter((st) => !isMultiSkillIntegrativeStep(st));
-    if (atomicOnly.length > 0) return atomicOnly;
-  }
-  return published;
+  // Never fall back to unsolvable missing-figure/missing-graph steps:
+  // returning [] lets the engine skip them or use self-contained text items.
+  return solvable;
 }
 
 function pickAntiCollisionStepOffset(

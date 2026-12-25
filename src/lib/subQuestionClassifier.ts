@@ -931,7 +931,7 @@ export function classifySubQuestion(params: {
   );
 
   const workspaceProfile = analyzeQuestionWorkspace({
-    statementAr: isMultiPart ? localText : fullText,
+    statementAr: isMultiPart ? `${sharedIntro || ''} ${localText}`.trim() : fullText,
     domainAr,
     track,
     hasFigure: hasFigure && !isMultiPart,

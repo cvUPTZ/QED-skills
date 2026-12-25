@@ -665,7 +665,7 @@ function classify(core: string): Tk['c'] {
   if (SKILL_ID_RE.test(core) || TRACK_CODE_RE.test(core)) return 'code';
   if (/\.\.|…|__/.test(core)) return 'math';
   if (/[0-9\u0660-\u0669]/.test(core) || OPS.test(core) || /[()[\]{}]/.test(core)) return 'math';
-  if (/^[A-Za-z]$/.test(core) || /^[A-Z]{2,3}$/.test(core)) return 'letters';
+  if (/^[A-Za-z]$/.test(core) || /^[A-Z]{2,3}$/.test(core) || /^[DC][fgh]$/.test(core)) return 'letters';
   return 'text';
 }
 
