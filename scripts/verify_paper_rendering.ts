@@ -269,6 +269,13 @@ function runUnitRegressionAssertions(): string[] {
     failures.push(`Unit R9b failed: outer Arabic parenthesis trapped in math segment: ${JSON.stringify(setSegs)}`);
   }
 
+  // 6. Givens (المعطيات) and request (المطلوب) must be separated onto distinct lines
+  const grPrompt = 'ليكن x عدداً حقيقياً من المجال [0 ; π/2] حيث cos(x) = 3/5، احسب القيمة المضبوطة لـ sin(x).';
+  const grLines = parseExamStatement(grPrompt);
+  if (grLines.length < 2 || grLines[0].kind !== 'context' || grLines[1].kind !== 'question') {
+    failures.push(`Unit R10 failed: expected givens(context) + request(question) on separate lines, got ${JSON.stringify(grLines)}`);
+  }
+
   return failures;
 }
 

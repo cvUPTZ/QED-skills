@@ -276,9 +276,60 @@ export function sanitizeStudentExamPrompt(raw: string): string {
   return out.replace(/\s{2,}/g, ' ').replace(/\s+([.,؛،؟!:])/g, '$1').trim();
 }
 
+const LEADING_TASK_VERB_RE =
+  /^(?:و\s+|ثم\s+|ف)?(?:احسب|أحسب|بيّن|بين|برهن|أثبت|اثبت|عيّن|عين|حدّد|حدد|استنتج|حلّ|حل|انشر|حلّل|حلل|بسّط|بسط|اختزل|قارن|رتّب|رتب|ارسم|أنشئ|انشئ|علّم|علم|مثّل|مثل|جد|أوجد|اكتب|ادرس|شكّل|شكل|تحقق|اختبر|أكمل|اكمل|أتمم|اتمم|املأ|ضع|حوّل|حول|فكّك|فكك|صنّف|صنف|فسّر|فسر|ناقش|اذكر|سمِّ|سمّ|استخرج|احصر|انقل|أنجز|انجز|أعط|اعط|أجب|اجب|هل\s|ما\s|كم\s|لماذا\s|كيف\s)/;
+
+const REQUEST_START_AFTER_SEP_RE =
+  /^\s*(?:ف(?=(?:احسب|أحسب|بيّن|برهن|أثبت|عيّن|حدّد|استنتج|جد|أوجد|اكتب|ما\s|كم\s|هل\s))|احسب|أحسب|بيّن|بين|برهن|أثبت|اثبت|عيّن|عين|حدّد|حدد|استنتج|حلّ|حل|انشر|حلّل|حلل|بسّط|بسط|اختزل|قارن|رتّب|رتب|ارسم|أنشئ|انشئ|علّم|علم|مثّل|مثل|جد|أوجد|اكتب|ادرس|شكّل|شكل|تحقق|اختبر|أكمل|اكمل|أتمم|اتمم|املأ|ضع|حوّل|حول|فكّك|فكك|صنّف|صنف|فسّر|فسر|ناقش|اذكر|سمِّ|سمّ|استخرج|احصر|انقل|أنجز|انجز|أعط|اعط|أجب|اجب|هل\s|ما\s|كم\s|لماذا\s|كيف\s)/;
+
+/**
+ * Separates declarative givens (المعطيات) from the action/question (المطلوب)
+ * when both appear in the same paragraph/sentence, e.g.:
+ *   "ليكن x عدداً حقيقياً من المجال [0 ; π/2] حيث cos(x) = 3/5، احسب القيمة المضبوطة لـ sin(x)."
+ *   -> givens:  "ليكن x عدداً حقيقياً من المجال [0 ; π/2] حيث cos(x) = 3/5،"
+ *   -> request: "احسب القيمة المضبوطة لـ sin(x)."
+ * Never splits inside parentheses/brackets or when the line already begins with a task verb.
+ */
+export function splitGivensAndRequest(text: string): { givens: string; request: string } | null {
+  const trimmed = text.trim();
+  if (trimmed.length < 24) return null;
+  if (LEADING_TASK_VERB_RE.test(trimmed)) return null;
+
+  const masked = maskIntervalsAndRays(trimmed);
+  let depthParen = 0;
+  let depthBracket = 0;
+
+  for (let i = 0; i < trimmed.length; i++) {
+    const mCh = masked[i];
+    if (mCh === '(') { depthParen++; continue; }
+    if (mCh === ')' && depthParen > 0) { depthParen--; continue; }
+    if (mCh === '[') { depthBracket++; continue; }
+    if (mCh === ']' && depthBracket > 0) { depthBracket--; continue; }
+
+    const ch = trimmed[i];
+    const isTopLevel = depthParen === 0 && depthBracket === 0 && mCh === ch;
+    if (!isTopLevel) continue;
+
+    // Candidate boundary: sentence punctuation ('.', '،', '؛', ':') followed by whitespace
+    if ((ch === '.' || ch === '،' || ch === '؛' || ch === ':') && i + 1 < trimmed.length && /\s/.test(trimmed[i + 1])) {
+      // Do not split inside decimal numbers or ellipses
+      if (ch === '.' && (trimmed[i + 1] === '.' || (i > 0 && /\d/.test(trimmed[i - 1]) && /\d/.test(trimmed[i + 1] || '')))) {
+        continue;
+      }
+      const left = trimmed.slice(0, i + 1).trim();
+      const right = trimmed.slice(i + 1).trim();
+      if (left.length >= 12 && right.length >= 6 && REQUEST_START_AFTER_SEP_RE.test(right)) {
+        return { givens: left, request: right };
+      }
+    }
+  }
+  return null;
+}
+
 /**
  * Converts any raw diagnostic statement into structured lines where every
- * part, question, sub-question, and multi-item calculation gets a dedicated line.
+ * part, question, sub-question, givens/request pair, and multi-item calculation
+ * gets a dedicated line.
  */
 export function parseExamStatement(raw: string): ExamStatementLine[] {
   const cleanedRaw = sanitizeStudentExamPrompt(raw || '');
@@ -308,11 +359,27 @@ export function parseExamStatement(raw: string): ExamStatementLine[] {
           });
         }
       } else if (chunk.body || chunk.marker) {
-        result.push({
-          kind,
-          marker: chunk.marker || undefined,
-          text: chunk.body,
-        });
+        // Separate givens (المعطيات) from the asked task (المطلوب) onto dedicated lines
+        const splitGR =
+          (kind === 'context' || kind === 'question' || kind === 'subquestion') && chunk.body
+            ? splitGivensAndRequest(chunk.body)
+            : null;
+        if (splitGR && kind === 'context') {
+          result.push({ kind: 'context', text: splitGR.givens });
+          result.push({ kind: 'question', text: splitGR.request });
+        } else if (splitGR) {
+          result.push({
+            kind,
+            marker: chunk.marker || undefined,
+            text: `${splitGR.givens}\n${splitGR.request}`,
+          });
+        } else {
+          result.push({
+            kind,
+            marker: chunk.marker || undefined,
+            text: chunk.body,
+          });
+        }
       }
     }
   }
@@ -414,9 +481,12 @@ export function extractExerciseStructure(raw: string): ParsedExerciseStructure {
           : stemHeading;
         continue;
       }
+      const totalQuestionLines = lines.filter(
+        (l) => l.kind === 'question' || l.kind === 'subquestion'
+      ).length;
       subQuestions.push({
         id: `q-${subQuestions.length}`,
-        marker: line.marker || `${subQuestions.length + 1})`,
+        marker: line.marker || (totalQuestionLines > 1 ? `${subQuestions.length + 1})` : ''),
         text: line.text,
         items: [],
         partHeading: pendingPartHeading,
