@@ -775,31 +775,33 @@ export const Textbook2ASViewer: React.FC<Textbook2ASViewerProps> = ({
         </nav>
 
         <div className="flex shrink-0 items-center justify-end gap-2.5">
-          <div className="hidden items-center gap-3 text-xs lg:flex">
-            <button
-              type="button"
-              onClick={() => setCompareOn((v) => !v)}
-              aria-pressed={compareOn}
-              className={`whitespace-nowrap transition-colors ${
-                compareOn
-                  ? 'font-semibold text-[#25788C] underline decoration-[#25788C]/50 underline-offset-4 dark:text-[#62C3D8]'
-                  : 'text-[#4C4B47] hover:text-[#1B1B1A] dark:text-[#9BA5BE] dark:hover:text-[#F1EFEA]'
-              }`}
-              title="مقارنة الصفحة بالنسخة الممسوحة الأصلية"
-            >
-              مقارنة بالأصل
-            </button>
+          {viewMode === 'reader' && (
+            <div className="hidden items-center gap-3 text-xs lg:flex">
+              <button
+                type="button"
+                onClick={() => setCompareOn((v) => !v)}
+                aria-pressed={compareOn}
+                className={`whitespace-nowrap transition-colors ${
+                  compareOn
+                    ? 'font-semibold text-[#25788C] underline decoration-[#25788C]/50 underline-offset-4 dark:text-[#62C3D8]'
+                    : 'text-[#4C4B47] hover:text-[#1B1B1A] dark:text-[#9BA5BE] dark:hover:text-[#F1EFEA]'
+                }`}
+                title="مقارنة الصفحة بالنسخة الممسوحة الأصلية"
+              >
+                مقارنة بالأصل
+              </button>
 
-            <button
-              type="button"
-              onClick={() => window.print()}
-              className="inline-flex items-center gap-1 whitespace-nowrap text-[#4C4B47] transition-colors hover:text-[#1B1B1A] dark:text-[#9BA5BE] dark:hover:text-[#F1EFEA]"
-              title="طباعة الباب الحالي بصيغة A4"
-            >
-              <Printer className="h-3.5 w-3.5" />
-              <span>طباعة A4</span>
-            </button>
-          </div>
+              <button
+                type="button"
+                onClick={() => window.print()}
+                className="inline-flex items-center gap-1 whitespace-nowrap text-[#4C4B47] transition-colors hover:text-[#1B1B1A] dark:text-[#9BA5BE] dark:hover:text-[#F1EFEA]"
+                title="طباعة الباب الحالي بصيغة A4"
+              >
+                <Printer className="h-3.5 w-3.5" />
+                <span>طباعة A4</span>
+              </button>
+            </div>
+          )}
 
           {onToggleDark && !embeddedInStudio && (
             <button
