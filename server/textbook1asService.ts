@@ -30,7 +30,7 @@ export const SERVER_TEXTBOOK_1AS_MANIFEST: ServerTextbookChapterMeta[] = [
   {
     num: 2,
     title: 'الباب 2: الترتيب - المجالات - القيمة المطلقة',
-    startPage: 25,
+    startPage: 26,
     endPage: 48,
     files: ['chapters/chapter-02-a.html', 'chapters/chapter-02-b.html'],
   },
@@ -38,54 +38,55 @@ export const SERVER_TEXTBOOK_1AS_MANIFEST: ServerTextbookChapterMeta[] = [
     num: 3,
     title: 'الباب 3: عموميات على الدوال',
     startPage: 49,
-    endPage: 82,
+    endPage: 83,
     files: ['chapters/chapter-03-a.html', 'chapters/chapter-03-b.html'],
   },
   {
     num: 4,
     title: 'الباب 4: الدّوال المرجعية',
-    startPage: 83,
-    endPage: 112,
+    startPage: 84,
+    endPage: 113,
     files: ['chapters/chapter-04-a.html', 'chapters/chapter-04-b.html'],
   },
   {
     num: 5,
     title: 'الباب 5: المعادلات والمتراجحات',
-    startPage: 113,
-    endPage: 140,
+    startPage: 114,
+    endPage: 139,
     files: ['chapters/chapter-05-a.html', 'chapters/chapter-05-b.html'],
   },
   {
     num: 6,
     title: 'الباب 6: الإحصاء',
     startPage: 141,
-    endPage: 184,
+    endPage: 183,
     files: ['chapters/chapter-06-a.html', 'chapters/chapter-06-b.html'],
   },
   {
     num: 7,
     title: 'الباب 7: الهندسة الفضائية',
     startPage: 185,
-    endPage: 212,
+    endPage: 215,
     files: ['chapters/chapter-07-a.html', 'chapters/chapter-07-b.html'],
   },
   {
     num: 8,
     title: 'الباب 8: الهندسة المستوية',
-    startPage: 213,
-    endPage: 250,
+    startPage: 216,
+    endPage: 251,
     files: ['chapters/chapter-08-a.html', 'chapters/chapter-08-b.html'],
   },
   {
     num: 9,
     title: 'الباب 9: الحساب الشعاعي والهندسة التحليلية',
-    startPage: 251,
+    startPage: 252,
     endPage: 279,
     files: ['chapters/chapter-09-a.html', 'chapters/chapter-09-b.html'],
   },
 ];
 
 let resolvedBaseDir: string | null = null;
+let cached1asCssBundle: { shadowCss: string; fontCss: string } | null = null;
 const cachedChapterHtml = new Map<number, string>();
 let cachedSearchIndex: Array<{ pageId: string; label: string; text: string; lower: string }> | null =
   null;
@@ -204,6 +205,40 @@ function prerender1asHtml(html: string): string {
   return out.join('');
 }
 
+function getTextbook1asCssBundle(): { shadowCss: string; fontCss: string } {
+  if (cached1asCssBundle) return cached1asCssBundle;
+  const base4am = getTextbook4amCssBundle();
+  const cssFiles = [
+    'css/tokens.css',
+    'css/typography.css',
+    'css/layout.css',
+    'css/components.css',
+    'css/print.css',
+  ];
+  const ownParts = cssFiles
+    .map((rel) => read1asFile(rel))
+    .filter(Boolean)
+    .map((css) =>
+      css
+        .replace(/:root\s*\{/g, ':host, .tb-root {')
+        .replace(/\bhtml\s*\{/g, ':host {')
+        .replace(/\bbody\s*\{/g, '.tb-root {')
+        .replace(/\bbody\.(qa-compare|show-qed-layer|qed-embedded)\b/g, '.tb-root.$1')
+    );
+
+  if (ownParts.length === 0) {
+    cached1asCssBundle = base4am;
+    return cached1asCssBundle;
+  }
+
+  // Layer 1AS-specific CSS on top of KaTeX + base Shadow DOM styles
+  cached1asCssBundle = {
+    shadowCss: `${base4am.shadowCss}\n/* === 1AS-ST Dedicated Stylesheet === */\n${ownParts.join('\n')}`,
+    fontCss: base4am.fontCss,
+  };
+  return cached1asCssBundle;
+}
+
 export function getTextbook1asChapterPayload(
   rawChapterNum: number,
   includeCss: boolean
@@ -220,7 +255,7 @@ export function getTextbook1asChapterPayload(
   }
 
   if (includeCss) {
-    const { shadowCss, fontCss } = getTextbook4amCssBundle();
+    const { shadowCss, fontCss } = getTextbook1asCssBundle();
     return {
       chapter,
       html,

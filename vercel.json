@@ -3,7 +3,7 @@
     "api/index.ts": {
       "memory": 1024,
       "maxDuration": 30,
-      "includeFiles": "{server/data/**,server/exports/**,src/data/curriculumGraph.json,firebase-applet-config.json,public/textbook-4am/chapters/**,public/textbook-4am/css/**,public/textbook-4am/vendor/katex/katex.min.css,public/1as-st/chapters/**}"
+      "includeFiles": "{server/data/**,server/exports/**,src/data/curriculumGraph.json,firebase-applet-config.json,public/textbook-4am/chapters/**,public/textbook-4am/css/**,public/textbook-4am/vendor/katex/katex.min.css,public/1as-st/chapters/**,public/1as-st/css/**}"
     }
   },
   "rewrites": [

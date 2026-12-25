@@ -44,7 +44,7 @@ function parsePortalFromHash(hasEducatorSession: boolean): {
     const pageRaw = routePart.split('/')[1]?.trim();
     return {
       mode: 'textbook-1as',
-      textbookPageId: pageRaw ? normalizeTextbook1ASPageId(pageRaw) : 'page-p1',
+      textbookPageId: pageRaw ? normalizeTextbook1ASPageId(pageRaw) : 'page-p001',
     };
   }
   if (lower === 'studio' && hasEducatorSession) {
