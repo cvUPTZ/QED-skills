@@ -277,13 +277,13 @@ export default function App() {
         onToggleDark={() => setDarkMode((d) => !d)}
         onBack={() => {
           if (textbookReturnPortal === 'student') {
-            navigateToStudentDiagnostic('2AS-SE');
+            navigateToStudentDiagnostic('2AS-SCI');
           } else {
             navigateToLanding();
           }
         }}
         backLabel={textbookReturnPortal === 'student' ? 'العودة إلى التشخيص' : 'الصفحة الرئيسية'}
-        onStartDiagnostic={(trackId) => navigateToStudentDiagnostic(trackId || '2AS-SE')}
+        onStartDiagnostic={(trackId) => navigateToStudentDiagnostic(trackId || '2AS-SCI')}
       />
     );
   }
@@ -337,6 +337,8 @@ export default function App() {
         onToggleDark={() => setDarkMode((d) => !d)}
         onNavigateLanding={() => navigateToLanding(false)}
         onOpenTextbook4AM={(pageId) => navigateToTextbook4AM(pageId, 'student')}
+        onOpenTextbook1AS={(pageId) => navigateToTextbook1AS(pageId, 'student')}
+        onOpenTextbook2AS={(pageId) => navigateToTextbook2AS(pageId, 'student')}
         educatorToken={educatorToken}
         onEducatorAuthenticated={(token) => setEducatorToken(token)}
       />

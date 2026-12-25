@@ -91,6 +91,131 @@
   --opener-challenge-border: #3B5466;
 }
 
+/* ==================== COHESIVE PER-TEXTBOOK COVER THEMES ==================== */
+/* 2AS — Official ONPS Emerald Green Cover (public/2as-st/css/tokens.css) */
+.qv2[data-book-theme='2as'] {
+  --brand: #1E7A4C;
+  --brand-hover: #165D39;
+  --brand-soft: #DCECE8;
+  --blue: #1E7A4C;
+  --opener-bg: #DCECE8;
+  --opener-red: #1E7A4C;
+  --opener-red-hover: #165D39;
+  --opener-peach-head: #4A9A78;
+  --opener-peach-bg: #EEF6F4;
+  --opener-challenge-bg: #D0E5DF;
+  --opener-bio-border: #A9CFC2;
+  --opener-challenge-border: #8BBCA9;
+}
+
+.dark .qv2[data-book-theme='2as'] {
+  --brand: #52C58E;
+  --brand-hover: #7AD6AA;
+  --brand-soft: rgba(82, 197, 142, 0.16);
+  --blue: #52C58E;
+  --opener-bg: #14261E;
+  --opener-red: #43B57E;
+  --opener-red-hover: #2E9564;
+  --opener-peach-head: #3B8363;
+  --opener-peach-bg: #182E24;
+  --opener-challenge-bg: #1A3328;
+  --opener-bio-border: #2B5240;
+  --opener-challenge-border: #33634D;
+}
+
+/* 1AS — Official ONPS Sky-Slate, Academic Navy & Magenta (public/1as-st/css/tokens.css) */
+.qv2[data-book-theme='1as'] {
+  --brand: #1B3B6F;
+  --brand-hover: #132C54;
+  --brand-soft: #DCE6F2;
+  --blue: #1B3B6F;
+  --opener-bg: #D8E8EE;
+  --opener-red: #B83B78;
+  --opener-red-hover: #972B60;
+  --opener-peach-head: #6CA6B8;
+  --opener-peach-bg: #EEF5F8;
+  --opener-challenge-bg: #CBE0E8;
+  --opener-bio-border: #A9C7D3;
+  --opener-challenge-border: #8FB6C6;
+}
+
+.dark .qv2[data-book-theme='1as'] {
+  --brand: #7CA6DE;
+  --brand-hover: #9BBCE8;
+  --brand-soft: rgba(124, 166, 222, 0.16);
+  --blue: #7CA6DE;
+  --opener-bg: #17222D;
+  --opener-red: #D9649D;
+  --opener-red-hover: #B83B78;
+  --opener-peach-head: #4E869A;
+  --opener-peach-bg: #1A2833;
+  --opener-challenge-bg: #1C2C38;
+  --opener-bio-border: #2F4658;
+  --opener-challenge-border: #38556B;
+}
+
+/* 3AS (BAC) — Deep Academic Navy & Amber Gold */
+.qv2[data-book-theme='3as'] {
+  --brand: #1E3A5F;
+  --brand-hover: #142843;
+  --brand-soft: #DDE5F0;
+  --blue: #1E3A5F;
+  --opener-bg: #DDE5F0;
+  --opener-red: #1E3A5F;
+  --opener-red-hover: #142843;
+  --opener-peach-head: #B88625;
+  --opener-peach-bg: #F6EFE0;
+  --opener-challenge-bg: #CFDCEB;
+  --opener-bio-border: #AEBFDB;
+  --opener-challenge-border: #96AED0;
+}
+
+.dark .qv2[data-book-theme='3as'] {
+  --brand: #7FA8D9;
+  --brand-hover: #A2C2E6;
+  --brand-soft: rgba(127, 168, 217, 0.16);
+  --blue: #7FA8D9;
+  --opener-bg: #151F2E;
+  --opener-red: #7FA8D9;
+  --opener-red-hover: #5E8EC7;
+  --opener-peach-head: #B88625;
+  --opener-peach-bg: #292217;
+  --opener-challenge-bg: #1B273A;
+  --opener-bio-border: #2D405C;
+  --opener-challenge-border: #374E6E;
+}
+
+/* Primary (1AP–5AP) — Warm Coastal Teal & Sunlit Ochre */
+.qv2[data-book-theme='primary'] {
+  --brand: #1E7A8C;
+  --brand-hover: #155C6A;
+  --brand-soft: #E0EFEA;
+  --blue: #1E7A8C;
+  --opener-bg: #E0EFEA;
+  --opener-red: #C85A2B;
+  --opener-red-hover: #A6461D;
+  --opener-peach-head: #D89A4E;
+  --opener-peach-bg: #FAF0DF;
+  --opener-challenge-bg: #D2E7E0;
+  --opener-bio-border: #B3D2C8;
+  --opener-challenge-border: #9AC2B5;
+}
+
+.dark .qv2[data-book-theme='primary'] {
+  --brand: #63C3D4;
+  --brand-hover: #8BD4E1;
+  --brand-soft: rgba(99, 195, 212, 0.16);
+  --blue: #63C3D4;
+  --opener-bg: #162624;
+  --opener-red: #E47A4C;
+  --opener-red-hover: #C85A2B;
+  --opener-peach-head: #B57D39;
+  --opener-peach-bg: #2C2318;
+  --opener-challenge-bg: #1C302D;
+  --opener-bio-border: #2D4D48;
+  --opener-challenge-border: #375E58;
+}
+
 .qv2 *,
 .qv2 *::before,
 .qv2 *::after {

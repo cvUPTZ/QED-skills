@@ -256,8 +256,28 @@ export interface StudentDiagnosticPortalProps {
   onToggleDark?: () => void;
   onNavigateLanding?: () => void;
   onOpenTextbook4AM?: (pageId?: string) => void;
+  onOpenTextbook1AS?: (pageId?: string) => void;
+  onOpenTextbook2AS?: (pageId?: string) => void;
   educatorToken?: string | null;
   onEducatorAuthenticated?: (token: string) => void;
+}
+
+function normalizeDiagnosticTrackId(raw?: string): string | undefined {
+  if (!raw) return undefined;
+  const up = raw.trim().toUpperCase();
+  if (up === '2AS-SE' || up === '2AS-M' || up === '2AS-TM') return '2AS-SCI';
+  if (up === '1AS') return '1AS-ST';
+  return raw.trim();
+}
+
+function resolveBookThemeForTrack(track?: string): '4am' | '1as' | '2as' | '3as' | 'primary' {
+  if (!track) return '4am';
+  const up = track.toUpperCase();
+  if (up.startsWith('2AS')) return '2as';
+  if (up.startsWith('1AS')) return '1as';
+  if (up.startsWith('3AS')) return '3as';
+  if (up.endsWith('AP')) return 'primary';
+  return '4am';
 }
 
 const CYCLE_META: Array<{ key: CycleFilter; labelAr: string }> = [
@@ -341,9 +361,12 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
   onToggleDark,
   onNavigateLanding,
   onOpenTextbook4AM,
+  onOpenTextbook1AS,
+  onOpenTextbook2AS,
   educatorToken: externalEducatorToken = null,
   onEducatorAuthenticated,
 }) => {
+  const normalizedInitialTrack = normalizeDiagnosticTrackId(initialTrack);
   const [tracks, setTracks] = useState<PublicTrackMeta[]>([]);
   const [currentPeriod, setCurrentPeriod] = useState<AcademicPeriodInfo | null>(null);
   const [loadingCatalog, setLoadingCatalog] = useState<boolean>(true);
@@ -351,8 +374,8 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
 
   // Setup state
   const [selectedCycle, setSelectedCycle] = useState<CycleFilter>('Middle');
-  const [selectedTrack, setSelectedTrack] = useState<string>(initialTrack || '4AM');
-  const [pickingTrack, setPickingTrack] = useState<boolean>(!initialTrack);
+  const [selectedTrack, setSelectedTrack] = useState<string>(normalizedInitialTrack || '4AM');
+  const [pickingTrack, setPickingTrack] = useState<boolean>(!normalizedInitialTrack);
   const [scope, setScope] = useState<ScopeMode>('term');
   const [selectedTerm, setSelectedTerm] = useState<RequestedTermCode>('auto');
   const [showTermPicker, setShowTermPicker] = useState<boolean>(false);
@@ -490,7 +513,7 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
       if (data.currentPeriod) setCurrentPeriod(data.currentPeriod);
       setTracks(data.tracks);
       const preferred =
-        (initialTrack && data.tracks.find((t) => t.track === initialTrack)) ||
+        (normalizedInitialTrack && data.tracks.find((t) => t.track === normalizedInitialTrack)) ||
         data.tracks.find((t) => t.track === '4AM') ||
         data.tracks[0];
       if (preferred) {
@@ -904,6 +927,32 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
               <span className="qv2-hide-sm">كتاب 4AM</span>
             </button>
           )}
+
+          {onOpenTextbook1AS &&
+            (session?.track || selectedTrack).startsWith('1AS') && (
+              <button
+                type="button"
+                className="qv2-top-btn quiet"
+                onClick={() => onOpenTextbook1AS()}
+                title="فتح كتاب الرياضيات الرقمي للسنة الأولى ثانوي"
+              >
+                <BookOpen size={14} />
+                <span className="qv2-hide-sm">كتاب 1AS</span>
+              </button>
+            )}
+
+          {onOpenTextbook2AS &&
+            (session?.track || selectedTrack).startsWith('2AS') && (
+              <button
+                type="button"
+                className="qv2-top-btn quiet"
+                onClick={() => onOpenTextbook2AS()}
+                title="فتح كتاب الرياضيات الرقمي للسنة الثانية ثانوي"
+              >
+                <BookOpen size={14} />
+                <span className="qv2-hide-sm">كتاب 2AS</span>
+              </button>
+            )}
         </div>
 
         {/* Center: Clean Slim Progress Bar + Explicit Arabic Question Counter */}
@@ -987,10 +1036,12 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
     />
   );
 
+  const activeBookTheme = resolveBookThemeForTrack(session?.track || selectedTrack);
+
   // ==================== LOADING & ERROR STATES ====================
   if (loadingCatalog) {
     return (
-      <div className="qv2">
+      <div className="qv2" data-book-theme={activeBookTheme}>
         {renderTopBar()}
         <div className="qv2-center">
           <Loader2 size={24} className="animate-spin qv2-accent-ic" />
@@ -1003,7 +1054,7 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
 
   if (!session && tracks.length === 0) {
     return (
-      <div className="qv2">
+      <div className="qv2" data-book-theme={activeBookTheme}>
         {renderTopBar()}
         <div className="qv2-center">
           <AlertCircle size={28} className="qv2-c-red" />
@@ -1024,7 +1075,7 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
   // ==================== PRINTABLE PAPER DIAGNOSTIC STUDIO (A4) ====================
   if (!session && paperPacket) {
     return (
-      <div className="qv2">
+      <div className="qv2" data-book-theme={activeBookTheme}>
         <PaperDiagnosticSheet
           packet={paperPacket}
           hasEducatorAuth={Boolean(localEducatorToken) || teacherDiagnosticAccess}
@@ -1072,7 +1123,7 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
         : (selectedTrackMeta?.quickCount ?? 7);
 
     return (
-      <div className="qv2">
+      <div className="qv2" data-book-theme={activeBookTheme}>
         {renderTopBar()}
         <main className="qv2-page-wrap">
           <div className="qv2-sheet qv2-opener-sheet">
@@ -1354,7 +1405,7 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
       rep.studentName && rep.studentName !== 'تلميذ' ? ` يا ${rep.studentName}` : '';
 
     return (
-      <div className="qv2">
+      <div className="qv2" data-book-theme={activeBookTheme}>
         {renderTopBar()}
         <main className="qv2-page-wrap">
           <div ref={reportSheetRef} className="qv2-sheet">
@@ -1726,7 +1777,7 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
   // ==================== RUNNING SCREEN — CLEAN EDITORIAL SPLIT-PANE ====================
   if (!currentItem || !activeSub || !activeClassification) {
     return (
-      <div className="qv2">
+      <div className="qv2" data-book-theme={activeBookTheme}>
         {renderTopBar()}
         <div className="qv2-center">جاري تجهيز السؤال…</div>
         {renderDrawer()}
@@ -1959,7 +2010,10 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
   );
 
   return (
-    <div className={`qv2 ${isEarlyPrimary ? 'qv2-primary-touch' : ''}`}>
+    <div
+      className={`qv2 ${isEarlyPrimary ? 'qv2-primary-touch' : ''}`}
+      data-book-theme={activeBookTheme}
+    >
       {renderTopBar()}
 
       <div
