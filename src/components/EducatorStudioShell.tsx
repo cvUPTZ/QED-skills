@@ -19,6 +19,7 @@ import { BrandSubTab, BrandSystemView } from './BrandSystemView';
 import { Textbook4AMActionPayload, Textbook4AMViewer } from './Textbook4AMViewer';
 import { Textbook1ASViewer } from './Textbook1ASViewer';
 import { Textbook2ASViewer } from './Textbook2ASViewer';
+import { WorkflowTrackerView } from './WorkflowTrackerView';
 import { TextbookAccessManager } from './TextbookAccessManager';
 import { buildDefaultDemoMastery } from '../lib/curriculum';
 import { normalizeTextbookPageId } from '../lib/textbook4amMap';
@@ -209,6 +210,15 @@ const EducatorStudioShell: React.FC<EducatorStudioShellProps> = ({
       />
 
       <main className={`min-w-0 flex-1 ${isFullBleedCanvas ? '' : 'pb-10'}`}>
+        {activeTab === 'workflow' && (
+          <WorkflowTrackerView
+            educatorToken={educatorToken}
+            qaRevision={qaRevision}
+            onNavigateTab={setActiveTab}
+            onOpenStudentDiagnostic={(track) => onOpenStudentPortal(track)}
+          />
+        )}
+
         {activeTab === 'universe' && (
           <SkillUniverseView
             mode={universeMode}

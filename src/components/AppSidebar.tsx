@@ -30,6 +30,7 @@ import {
 import { BrandSubTab } from './BrandSystemView';
 
 export type StudioTab =
+  | 'workflow'
   | 'universe'
   | 'path'
   | 'student-diagnostic'
@@ -107,6 +108,7 @@ const MAIN_NAV: Array<{
   label: string;
   icon: React.FC<{ className?: string }>;
 }> = [
+  { id: 'workflow', label: 'متابعة المسار والجودة', icon: Activity },
   { id: 'universe', label: 'الخريطة الوطنية', icon: Map },
   { id: 'path', label: 'المسار التعلّمي', icon: Route },
   { id: 'student-diagnostic', label: 'اختبار التلميذ التشخيصي', icon: GraduationCap },

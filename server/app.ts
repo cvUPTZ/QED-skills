@@ -37,6 +37,7 @@ import {
   getTextbook2asChapterPayload,
   searchTextbook2as,
 } from './textbook2asService.js';
+import { buildWorkflowDashboardOverview } from './workflowDashboardService.js';
 import {
   bindOrVerifyGrantDevice,
   createTextbookGrant,
@@ -985,6 +986,19 @@ export function createApiApp(): Express {
       res.json(report);
     } catch {
       res.status(500).json({ error: 'تعذّر تشغيل فحص ما قبل النشر.' });
+    }
+  });
+
+  app.get('/api/educator/workflow-overview', requireEducatorAuth, async (_req: Request, res: Response) => {
+    try {
+      const overview = await buildWorkflowDashboardOverview();
+      res.setHeader('Cache-Control', 'no-store');
+      res.json(overview);
+    } catch (err) {
+      res.status(500).json({
+        error: 'تعذّر تحميل لوحة متابعة المسار والجودة.',
+        detail: err instanceof Error ? err.message : String(err),
+      });
     }
   });
 
