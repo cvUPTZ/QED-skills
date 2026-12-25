@@ -136,9 +136,9 @@ function prerender1asHtml(html: string): string {
     .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '')
     .replace(/\bsrc=(["'])assets\//gi, 'src=$1/1as-st/assets/')
     .replace(/\bhref=(["'])assets\//gi, 'href=$1/1as-st/assets/')
-    // Pre-render explicit math-inline/math-display spans first so bare `<` inequalities (e.g. $x_1 < x_2$) never split HTML tokenization
+    // Pre-render explicit math-inline/math-display spans (including extra attributes like dir="ltr")
     .replace(
-      /<span\s+class="math-(inline|display)">\s*(\$\$?[\s\S]*?\$\$?)\s*<\/span>/gi,
+      /<span\b[^>]*\bclass="[^"]*\bmath-(inline|display)\b[^"]*"[^>]*>\s*(\$\$?[\s\S]*?\$\$?)\s*<\/span>/gi,
       (full, kind: string, expr: string) => {
         const isDisplay = kind.toLowerCase() === 'display' || expr.startsWith('$$');
         const inner = expr.replace(/^\$\$?/, '').replace(/\$\$?$/, '').trim();
@@ -150,7 +150,7 @@ function prerender1asHtml(html: string): string {
             throwOnError: false,
             strict: false,
           });
-          return `<span class="math-${kind}">${rendered}</span>`;
+          return `<span class="math-${kind}" dir="ltr">${rendered}</span>`;
         } catch {
           return full;
         }

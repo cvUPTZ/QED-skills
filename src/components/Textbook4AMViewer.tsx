@@ -496,10 +496,11 @@ export const Textbook4AMViewer: React.FC<Textbook4AMViewerProps> = ({
     tbRoot.classList.toggle('show-qed-layer', hasDiagnosticScope && qedLayerOn);
     tbRoot.classList.toggle('qa-compare', compareOn);
     tbRoot.style.setProperty('--desk-bg', isDark ? '#14171F' : '#E5E3DC');
+    tbRoot.style.setProperty('--tb-zoom', String(effectiveScale));
     tbRoot.style.backgroundColor = isDark ? '#14171F' : '';
     if (stageRef.current) {
       stageRef.current.style.backgroundColor = isDark ? '#14171F' : '';
-      stageRef.current.style.zoom = String(effectiveScale);
+      stageRef.current.style.zoom = '';
       stageRef.current.style.padding =
         effectiveScale < 0.85 ? '10px 6px 76px' : '20px 12px 64px';
     }
@@ -521,9 +522,10 @@ export const Textbook4AMViewer: React.FC<Textbook4AMViewerProps> = ({
       tbRoot.classList.toggle('show-qed-layer', hasDiagnosticScope && qedLayerOn);
       tbRoot.classList.toggle('qa-compare', compareOn);
       tbRoot.style.setProperty('--desk-bg', isDark ? '#14171F' : '#E5E3DC');
+      tbRoot.style.setProperty('--tb-zoom', String(effectiveScale));
       tbRoot.style.backgroundColor = isDark ? '#14171F' : '';
       stage.style.backgroundColor = isDark ? '#14171F' : '';
-      stage.style.zoom = String(effectiveScale);
+      stage.style.zoom = '';
       stage.style.padding =
         effectiveScale < 0.85 ? '10px 6px 76px' : '20px 12px 64px';
 

@@ -213,9 +213,15 @@ export function getTextbook4amCssBundle(): { shadowCss: string; fontCss: string 
       background: var(--desk-bg, #E5E3DC);
       color: var(--ink, #1B1B1A);
     }
+    .book-stage {
+      width: 100%;
+      box-sizing: border-box;
+    }
     .page-spread {
       content-visibility: auto;
       contain-intrinsic-size: 210mm 297mm;
+      zoom: var(--tb-zoom, 1);
+      margin-inline: auto;
     }
     @media print {
       .tb-root {
@@ -223,6 +229,7 @@ export function getTextbook4amCssBundle(): { shadowCss: string; fontCss: string 
       }
       .page-spread {
         content-visibility: visible !important;
+        zoom: 1 !important;
       }
       .no-print {
         display: none !important;
