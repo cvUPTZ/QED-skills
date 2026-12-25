@@ -304,8 +304,11 @@ const CSS = `
 .ql-foot-btn:hover{color:var(--brand)}
 
 .ql-edu-drawer{
-  margin-top:18px;padding-top:18px;border-top:1px solid var(--rule);
+  padding:16px 0 18px;border-top:1px solid var(--rule);
   display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px;
+}
+.ql-edu-bar{
+  background:var(--surface);border-bottom:1px solid var(--rule-strong);
 }
 .ql-edu-drawer label{min-width:220px;font-family:var(--qed-font-ar, 'IBM Plex Sans Arabic', system-ui, sans-serif);font-size:13.5px;font-weight:600;color:var(--ink)}
 .ql-edu-drawer input{
@@ -556,6 +559,14 @@ export const LandingPortalView: React.FC<LandingPortalViewProps> = ({
           <div className="ql-bar-actions">
             <button
               type="button"
+              className="ql-btn sm ghost"
+              onClick={() => void handleToggleEducator()}
+              aria-expanded={educatorOpen}
+            >
+              بوابة الدخول
+            </button>
+            <button
+              type="button"
               className="ql-icon-btn"
               onClick={onToggleDark}
               title={darkMode ? 'الوضع النهاري' : 'الوضع الليلي'}
@@ -572,6 +583,146 @@ export const LandingPortalView: React.FC<LandingPortalViewProps> = ({
             </button>
           </div>
         </div>
+
+        {educatorOpen && (
+          <div className="ql-edu-bar">
+            <div className="ql-wrap">
+              <form onSubmit={(e) => void handleEducatorSubmit(e)} className="ql-edu-drawer">
+                <div
+                  style={{
+                    flexBasis: '100%',
+                    display: 'flex',
+                    flexWrap: 'wrap',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    gap: 10,
+                    marginBottom: 4,
+                  }}
+                >
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setLoginRole('teacher');
+                        setPasscodeInput('');
+                        setPasscodeError(null);
+                      }}
+                      style={{
+                        padding: '6px 12px',
+                        fontSize: 13,
+                        fontWeight: 700,
+                        border: '1px solid var(--rule-strong)',
+                        background: loginRole === 'teacher' ? 'var(--brand,#25788C)' : 'transparent',
+                        color: loginRole === 'teacher' ? 'var(--teal-ink,#fff)' : 'inherit',
+                        cursor: 'pointer',
+                      }}
+                    >
+                      دخول الأستاذ (الكتب والتحكيم)
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setLoginRole('admin');
+                        setPasscodeInput('');
+                        setPasscodeError(null);
+                      }}
+                      style={{
+                        padding: '6px 12px',
+                        fontSize: 13,
+                        fontWeight: 700,
+                        border: '1px solid var(--rule-strong)',
+                        background: loginRole === 'admin' ? 'var(--brand,#25788C)' : 'transparent',
+                        color: loginRole === 'admin' ? 'var(--teal-ink,#fff)' : 'inherit',
+                        cursor: 'pointer',
+                      }}
+                    >
+                      دخول المشرف (إدارة المنصة)
+                    </button>
+                  </div>
+
+                  {loginRole === 'teacher' && onEnterTeacherPortal && (
+                    <button
+                      type="button"
+                      className="ql-link"
+                      style={{ fontSize: 13.5 }}
+                      onClick={() => {
+                        setEducatorOpen(false);
+                        onEnterTeacherPortal();
+                      }}
+                    >
+                      قراءة دليل الأستاذ المبسط والدخول من فضاء الأستاذ ←
+                    </button>
+                  )}
+                </div>
+
+                {loginRole === 'admin' && educatorStatus === 'unclaimed' && (
+                  <p className="ql-muted" style={{ flexBasis: '100%', fontSize: 14 }}>
+                    الإعداد الأولي: عيّن رمزاً خاصاً لحماية فضاء المشرف (6 أحرف أو أرقام على الأقل).
+                  </p>
+                )}
+                <label>
+                  {loginRole === 'teacher'
+                    ? 'رمز دعوة الأستاذ (QED-...)'
+                    : educatorStatus === 'unclaimed'
+                      ? 'رمز المشرف الجديد'
+                      : 'رمز المشرف'}
+                  <input
+                    type={loginRole === 'teacher' ? 'text' : 'password'}
+                    dir="ltr"
+                    value={passcodeInput}
+                    onChange={(e) => {
+                      setPasscodeInput(e.target.value);
+                      if (passcodeError) setPasscodeError(null);
+                    }}
+                    placeholder={loginRole === 'teacher' ? 'QED-TCH-XXXXXX' : '••••••'}
+                    autoFocus
+                    autoComplete="off"
+                  />
+                </label>
+                {loginRole === 'admin' && educatorStatus === 'unclaimed' && (
+                  <label>
+                    تأكيد الرمز
+                    <input
+                      type="password"
+                      dir="ltr"
+                      value={passcodeConfirm}
+                      onChange={(e) => {
+                        setPasscodeConfirm(e.target.value);
+                        if (passcodeError) setPasscodeError(null);
+                      }}
+                      placeholder="••••••"
+                      autoComplete="off"
+                    />
+                  </label>
+                )}
+                <button type="submit" className="ql-btn sm" disabled={educatorBusy}>
+                  {educatorBusy
+                    ? 'جاري التحقق…'
+                    : loginRole === 'teacher'
+                      ? 'دخول فضاء الأستاذ'
+                      : educatorStatus === 'unclaimed'
+                        ? 'حفظ ودخول'
+                        : 'دخول الإدارة'}
+                </button>
+                <button
+                  type="button"
+                  className="ql-btn sm ghost"
+                  onClick={() => {
+                    setEducatorOpen(false);
+                    setPasscodeError(null);
+                  }}
+                >
+                  إلغاء
+                </button>
+                {passcodeError && (
+                  <p className="ql-err" role="alert">
+                    {passcodeError}
+                  </p>
+                )}
+              </form>
+            </div>
+          </div>
+        )}
       </header>
 
       <main id="top">
@@ -818,125 +969,8 @@ export const LandingPortalView: React.FC<LandingPortalViewProps> = ({
                 <Contrast size={14} />
                 <span>{darkMode ? 'الوضع النهاري' : 'الوضع الليلي'}</span>
               </button>
-
-              <button
-                type="button"
-                className="ql-foot-btn"
-                onClick={() => void handleToggleEducator()}
-              >
-                <span>بوابة الدخول (الأستاذ / المشرف)</span>
-              </button>
             </div>
           </div>
-
-          {educatorOpen && (
-            <form onSubmit={(e) => void handleEducatorSubmit(e)} className="ql-edu-drawer">
-              <div style={{ flexBasis: '100%', display: 'flex', gap: 8, marginBottom: 6 }}>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setLoginRole('teacher');
-                    setPasscodeInput('');
-                    setPasscodeError(null);
-                  }}
-                  style={{
-                    padding: '6px 12px',
-                    fontSize: 13,
-                    fontWeight: 700,
-                    border: '1px solid currentColor',
-                    background: loginRole === 'teacher' ? 'var(--brand,#25788C)' : 'transparent',
-                    color: loginRole === 'teacher' ? '#fff' : 'inherit',
-                    cursor: 'pointer',
-                  }}
-                >
-                  دخول الأستاذ (الكتب والتحكيم)
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setLoginRole('admin');
-                    setPasscodeInput('');
-                    setPasscodeError(null);
-                  }}
-                  style={{
-                    padding: '6px 12px',
-                    fontSize: 13,
-                    fontWeight: 700,
-                    border: '1px solid currentColor',
-                    background: loginRole === 'admin' ? 'var(--brand,#25788C)' : 'transparent',
-                    color: loginRole === 'admin' ? '#fff' : 'inherit',
-                    cursor: 'pointer',
-                  }}
-                >
-                  دخول المشرف (إدارة المنصة)
-                </button>
-              </div>
-              {loginRole === 'admin' && educatorStatus === 'unclaimed' && (
-                <p className="ql-muted" style={{ flexBasis: '100%', fontSize: 14 }}>
-                  الإعداد الأولي: عيّن رمزاً خاصاً لحماية فضاء المشرف (6 أحرف أو أرقام على الأقل).
-                </p>
-              )}
-              <label>
-                {loginRole === 'teacher'
-                  ? 'رمز دعوة الأستاذ (QED-...)'
-                  : educatorStatus === 'unclaimed'
-                    ? 'رمز المشرف الجديد'
-                    : 'رمز المشرف'}
-                <input
-                  type={loginRole === 'teacher' ? 'text' : 'password'}
-                  dir="ltr"
-                  value={passcodeInput}
-                  onChange={(e) => {
-                    setPasscodeInput(e.target.value);
-                    if (passcodeError) setPasscodeError(null);
-                  }}
-                  placeholder={loginRole === 'teacher' ? 'QED-TCH-XXXXXX' : '••••••'}
-                  autoFocus
-                  autoComplete="off"
-                />
-              </label>
-              {loginRole === 'admin' && educatorStatus === 'unclaimed' && (
-                <label>
-                  تأكيد الرمز
-                  <input
-                    type="password"
-                    dir="ltr"
-                    value={passcodeConfirm}
-                    onChange={(e) => {
-                      setPasscodeConfirm(e.target.value);
-                      if (passcodeError) setPasscodeError(null);
-                    }}
-                    placeholder="••••••"
-                    autoComplete="off"
-                  />
-                </label>
-              )}
-              <button type="submit" className="ql-btn sm" disabled={educatorBusy}>
-                {educatorBusy
-                  ? 'جاري التحقق…'
-                  : loginRole === 'teacher'
-                    ? 'دخول فضاء الأستاذ'
-                    : educatorStatus === 'unclaimed'
-                      ? 'حفظ ودخول'
-                      : 'دخول الإدارة'}
-              </button>
-              <button
-                type="button"
-                className="ql-btn sm ghost"
-                onClick={() => {
-                  setEducatorOpen(false);
-                  setPasscodeError(null);
-                }}
-              >
-                إلغاء
-              </button>
-              {passcodeError && (
-                <p className="ql-err" role="alert">
-                  {passcodeError}
-                </p>
-              )}
-            </form>
-          )}
         </div>
       </footer>
     </div>

@@ -408,54 +408,245 @@ export const TeacherPortalView: React.FC<TeacherPortalViewProps> = ({
     return (
       <div
         dir="rtl"
-        className="flex min-h-screen items-center justify-center bg-[#FAF9F5] p-6 text-[#1B1B1A] dark:bg-[#12151C] dark:text-[#F1EFEA]"
+        className="min-h-screen bg-[#FAF9F5] text-[#1B1B1A] dark:bg-[#12151C] dark:text-[#F1EFEA]"
         style={{ fontFamily: "'IBM Plex Sans Arabic', 'Cairo', 'Tahoma', sans-serif" }}
       >
-        <div className="w-full max-w-sm border-t-2 border-[#25788C] pt-5 dark:border-[#62C3D8]">
-          <div className="mb-1 flex items-center justify-between">
-            <span className="inline-flex items-center gap-1.5 font-mono text-xs font-extrabold tracking-widest" dir="ltr">
-              <span className="inline-block h-2.5 w-2.5 bg-[#C83E2B]" />
-              QED
-            </span>
-            <button
-              type="button"
-              onClick={onBackLanding}
-              className="text-xs font-bold text-[#5C5A54] hover:underline dark:text-[#9BA5BE]"
-            >
-              الرئيسية
-            </button>
+        {/* Top Bar */}
+        <header className="sticky top-0 z-20 border-b border-[#D4D1C7] bg-[#FAF9F5]/95 backdrop-blur dark:border-[#232732] dark:bg-[#12151C]/95">
+          <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-3">
+            <div className="flex items-center gap-3">
+              <span
+                className="inline-flex items-center gap-1.5 font-mono text-xs font-extrabold tracking-widest"
+                dir="ltr"
+              >
+                <span className="inline-block h-2.5 w-2.5 bg-[#C83E2B]" />
+                QED
+              </span>
+              <span className="text-[#D4D1C7] dark:text-[#232732]">|</span>
+              <span className="text-xs font-extrabold text-[#25788C] dark:text-[#62C3D8]">
+                بوابة الأستاذ
+              </span>
+            </div>
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                onClick={onToggleDark}
+                className="border border-[#D4D1C7] p-1.5 hover:border-[#25788C] dark:border-[#232732]"
+                title="تبديل المظهر"
+              >
+                <Contrast className="h-3.5 w-3.5" />
+              </button>
+              <button
+                type="button"
+                onClick={onBackLanding}
+                className="inline-flex items-center gap-1 text-xs font-bold text-[#5C5A54] hover:text-[#1B1B1A] dark:text-[#9BA5BE] dark:hover:text-[#F1EFEA]"
+              >
+                <ArrowRight className="h-3.5 w-3.5" />
+                <span>الرئيسية</span>
+              </button>
+            </div>
           </div>
-          <h1 className="mt-3 text-lg font-extrabold">دخول فضاء الأستاذ</h1>
-          <p className="mt-1 text-xs text-[#5C5A54] dark:text-[#9BA5BE]">
-            أدخل رمز الدعوة الخاص بك للوصول إلى كتبك الرقمية والتشخيص وأداة تحكيم التمارين.
-          </p>
-          <form onSubmit={(e) => void handleCodeUnlock(e)} className="mt-4 space-y-3">
-            <input
-              type="text"
-              dir="ltr"
-              value={codeInput}
-              onChange={(e) => {
-                setCodeInput(e.target.value);
-                if (unlockError) setUnlockError(null);
-              }}
-              placeholder="QED-TCH-XXXXXX"
-              autoFocus
-              className="w-full border border-[#B8B4A8] bg-white px-3 py-2 font-mono text-sm font-bold focus:border-[#25788C] focus:outline-none dark:border-[#334155] dark:bg-[#14171F]"
-            />
-            {unlockError && (
-              <div className="text-xs font-bold text-[#C83E2B] dark:text-[#FCA5A5]">
-                {unlockError}
+        </header>
+
+        <main className="mx-auto max-w-6xl px-5 py-8">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
+            {/* Sticky Login Column */}
+            <aside className="lg:sticky lg:top-20 lg:col-span-4">
+              <div className="border-t-2 border-[#25788C] pt-5 dark:border-[#62C3D8]">
+                <h1 className="text-xl font-extrabold tracking-tight">دخول فضاء الأستاذ</h1>
+                <p className="mt-1.5 text-sm leading-relaxed text-[#5C5A54] dark:text-[#9BA5BE]">
+                  أدخل رمز الدعوة الخاص بك للوصول إلى كتبك الرقمية والتشخيص وأداة تحكيم التمارين.
+                </p>
+                <form onSubmit={(e) => void handleCodeUnlock(e)} className="mt-5 space-y-3">
+                  <div>
+                    <label
+                      htmlFor="teacher-code-input"
+                      className="mb-1.5 block text-xs font-bold text-[#5C5A54] dark:text-[#9BA5BE]"
+                    >
+                      رمز الدعوة
+                    </label>
+                    <input
+                      id="teacher-code-input"
+                      type="text"
+                      dir="ltr"
+                      value={codeInput}
+                      onChange={(e) => {
+                        setCodeInput(e.target.value);
+                        if (unlockError) setUnlockError(null);
+                      }}
+                      placeholder="QED-TCH-XXXXXX"
+                      autoFocus
+                      className="w-full border border-[#B8B4A8] bg-white px-3 py-2.5 font-mono text-sm font-bold focus:border-[#25788C] focus:outline-none dark:border-[#334155] dark:bg-[#14171F]"
+                    />
+                  </div>
+                  {unlockError && (
+                    <div className="text-xs font-bold text-[#C83E2B] dark:text-[#FCA5A5]">
+                      {unlockError}
+                    </div>
+                  )}
+                  <button
+                    type="submit"
+                    disabled={unlockBusy}
+                    className="w-full border border-[#25788C] bg-[#25788C] py-2.5 text-sm font-extrabold text-white hover:bg-[#1D6375] disabled:opacity-50 dark:border-[#62C3D8] dark:bg-[#62C3D8] dark:text-[#0E1117]"
+                  >
+                    {unlockBusy ? 'جاري التحقق...' : 'دخول إلى ملفي'}
+                  </button>
+                </form>
               </div>
-            )}
-            <button
-              type="submit"
-              disabled={unlockBusy}
-              className="w-full border border-[#25788C] bg-[#25788C] py-2 text-xs font-extrabold text-white hover:bg-[#1D6375] disabled:opacity-50 dark:border-[#62C3D8] dark:bg-[#62C3D8] dark:text-[#0E1117]"
-            >
-              {unlockBusy ? 'جاري التحقق...' : 'دخول إلى ملفي'}
-            </button>
-          </form>
-        </div>
+            </aside>
+
+            {/* Important Teacher Guide Column */}
+            <article className="border-t border-[#D4D1C7] pt-6 dark:border-[#232732] lg:col-span-8 lg:border-r lg:border-t-0 lg:pr-10 lg:pt-0">
+              <div className="border-b-2 border-[#1B1B1A] pb-4 dark:border-[#F1EFEA]">
+                <p className="text-xs font-extrabold tracking-wide text-[#C83E2B] dark:text-[#FCA5A5]">
+                  توضيح هام قبل الدخول
+                </p>
+                <h2 className="mt-1 text-2xl font-extrabold leading-snug">
+                  دليل الأستاذ المبسط: مشروع QED وبيداغوجيا التشخيص
+                </h2>
+              </div>
+
+              {/* Section 1 */}
+              <section className="border-b border-[#D4D1C7] py-6 dark:border-[#232732]">
+                <h3 className="text-base font-extrabold text-[#25788C] dark:text-[#62C3D8]">
+                  1. ما هو مشروع QED باختصار؟
+                </h3>
+                <p className="mt-2.5 text-[15px] leading-8 text-[#1B1B1A] dark:text-[#E5E7EB]">
+                  مشروع QED هو أداة مساعدة لأستاذ الرياضيات في التعليم الثانوي (مثل 1AS-ST)، تهدف
+                  إلى تحويل الفروض والتقويمات من «نقطة نهائية فقط» إلى خريطة واضحة للفهم والتعثّر،
+                  ثم ربط كل تلميذ بخطوة علاجية مناسبة وتحقّق لاحق من بقاء الأثر.
+                </p>
+              </section>
+
+              {/* Section 2 */}
+              <section className="border-b border-[#D4D1C7] py-6 dark:border-[#232732]">
+                <h3 className="text-base font-extrabold text-[#25788C] dark:text-[#62C3D8]">
+                  2. الفرق العملي بين السؤال العادي والسؤال التشخيصي
+                </h3>
+                <div className="mt-3 overflow-x-auto">
+                  <table className="w-full border-collapse text-right text-sm leading-7">
+                    <thead>
+                      <tr className="border-b-2 border-[#D4D1C7] text-xs font-extrabold text-[#5C5A54] dark:border-[#232732] dark:text-[#9BA5BE]">
+                        <th className="py-2.5 pl-4 pr-0 font-extrabold">الجانب</th>
+                        <th className="py-2.5 px-4 font-extrabold">
+                          السؤال العادي / الفرض التقليدي
+                        </th>
+                        <th className="py-2.5 pr-4 pl-0 font-extrabold text-[#25788C] dark:text-[#62C3D8]">
+                          السؤال التشخيصي في QED
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-[#D4D1C7] dark:divide-[#232732]">
+                      <tr>
+                        <td className="whitespace-nowrap py-3 pl-4 pr-0 font-bold">ماذا يقيس؟</td>
+                        <td className="py-3 px-4 text-[#4C4B47] dark:text-[#CBD5E1]">
+                          هل وصل التلميذ إلى النتيجة الصحيحة وكم يستحق من علامة
+                        </td>
+                        <td className="py-3 pr-4 pl-0 font-medium">
+                          لماذا أخطأ التلميذ: سهو عابر، أم نقص مكتسب قبلي، أم قاعدة ذهنية خاطئة
+                        </td>
+                      </tr>
+                      <tr>
+                        <td className="whitespace-nowrap py-3 pl-4 pr-0 font-bold">
+                          الخيارات أو الفخاخ
+                        </td>
+                        <td className="py-3 px-4 text-[#4C4B47] dark:text-[#CBD5E1]">
+                          أرقام قريبة أو عشوائية لاختبار الدقة
+                        </td>
+                        <td className="py-3 pr-4 pl-0 font-medium">
+                          أخطاء مقصودة تعكس مسارات تفكير شائعة (مثلاً: نسيان عكس الاتجاه عند الضرب
+                          في سالب)
+                        </td>
+                      </tr>
+                      <tr>
+                        <td className="whitespace-nowrap py-3 pl-4 pr-0 font-bold">
+                          طريقة التصحيح
+                        </td>
+                        <td className="py-3 px-4 text-[#4C4B47] dark:text-[#CBD5E1]">
+                          غالباً على النتيجة النهائية أو خطوات عامة
+                        </td>
+                        <td className="py-3 pr-4 pl-0 font-medium">
+                          على الخطوات مع قبول الطرق الصحيحة البديلة
+                        </td>
+                      </tr>
+                      <tr>
+                        <td className="whitespace-nowrap py-3 pl-4 pr-0 font-bold">
+                          النتيجة التربوية
+                        </td>
+                        <td className="py-3 px-4 text-[#4C4B47] dark:text-[#CBD5E1]">
+                          علامة (مثلاً 11/20) أو ترتيب القسم
+                        </td>
+                        <td className="py-3 pr-4 pl-0 font-medium">
+                          قرار عملي: تثبيت، أم سؤال قصير حاسم، أم ترميم مكتسب سابق
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+
+              {/* Section 3 */}
+              <section className="border-b border-[#D4D1C7] py-6 dark:border-[#232732]">
+                <h3 className="text-base font-extrabold text-[#25788C] dark:text-[#62C3D8]">
+                  3. لماذا لا نكتفي بالتمرين العادي في التشخيص؟
+                </h3>
+                <p className="mt-2.5 text-[15px] leading-8 text-[#1B1B1A] dark:text-[#E5E7EB]">
+                  لأن التمرين المركّب قد يجمع بين عدّة مهارات في آنٍ واحد (مثل الحساب، الإشارات،
+                  والتمثيل)، فإذا أخطأ التلميذ لا نعرف وحده أيّ حلقة انقطعت. لذلك يعتمد QED على
+                  تدرّج خفيف:
+                </p>
+                <ol className="mt-3 list-decimal space-y-2 pr-5 text-[15px] leading-8 text-[#1B1B1A] marker:font-bold marker:text-[#25788C] dark:text-[#E5E7EB] dark:marker:text-[#62C3D8]">
+                  <li>سؤال افتتاحي مألوف يمسح المهارات بسرعة.</li>
+                  <li>
+                    سؤال تمييزي قصير (نحو دقيقة) عند الغموض، للفصل بين «زلة عابرة» و«فجوة حقيقية».
+                  </li>
+                  <li>
+                    مسار علاجي قصير يبدأ بالمكتسب القبلي إن كان هو العائق، يليه مثال مشروح وتدريب
+                    موجّه، ثم محاولة مستقلة دون تلميحات.
+                  </li>
+                </ol>
+              </section>
+
+              {/* Section 4 */}
+              <section className="border-b border-[#D4D1C7] py-6 dark:border-[#232732]">
+                <h3 className="text-base font-extrabold text-[#25788C] dark:text-[#62C3D8]">
+                  4. ثلاث قواعد ذهبية للأستاذ أثناء المراجعة
+                </h3>
+                <ul className="mt-3 space-y-3 text-[15px] leading-8">
+                  <li className="border-r-2 border-[#25788C] pr-3.5 dark:border-[#62C3D8]">
+                    <span className="font-extrabold">خطأ واحد لا يعني حكماً نهائياً:</span> نُسجّله
+                    كـ احتمال يحتاج تثبيتاً لا كوصمة ثابتة.
+                  </li>
+                  <li className="border-r-2 border-[#25788C] pr-3.5 dark:border-[#62C3D8]">
+                    <span className="font-extrabold">المساعدة ليست إتقاناً:</span> إذا حلّ التلميذ
+                    بتلميح أو إرشاد فهذا تقدّم جيد، لكن الحُكم بالإتقان يتطلّب محاولة مستقلة لاحقة.
+                  </li>
+                  <li className="border-r-2 border-[#25788C] pr-3.5 dark:border-[#62C3D8]">
+                    <span className="font-extrabold">التثبّت المؤجّل مهم:</span> مراجعة سريعة بعد
+                    أيام تبيّن هل الفهم ثبت أم كان حفظاً لحظياً.
+                  </li>
+                </ul>
+              </section>
+
+              {/* Section 5 */}
+              <section className="pt-6">
+                <h3 className="text-base font-extrabold text-[#25788C] dark:text-[#62C3D8]">
+                  5. دور الأستاذ في المشروع (بدون إرهاق)
+                </h3>
+                <ul className="mt-3 list-disc space-y-2 pr-5 text-[15px] leading-8 marker:text-[#C83E2B] dark:marker:text-[#FCA5A5]">
+                  <li>
+                    التحقّق من ملاءمة السؤال للتدرّج الفصلي (هل الدرس قُدّم فعلاً قبل التشخيص؟).
+                  </li>
+                  <li>مراجعة وضوح الصياغة والرموز وسلّم التصحيح الجزئي.</li>
+                  <li>
+                    اعتماد البنود الصالحة للنشر بعد التأكد من صحتها الرياضية، وإحالة أي تمرين فيه
+                    غموض أو خطأ إلى التعديل.
+                  </li>
+                </ul>
+              </section>
+            </article>
+          </div>
+        </main>
       </div>
     );
   }
