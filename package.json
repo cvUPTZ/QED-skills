@@ -10,8 +10,10 @@
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit",
+    "verify:diagnostics": "python scripts/validate_diagnostics.py",
     "verify:paper": "tsx scripts/verify_paper_rendering.ts",
-    "verify:charter": "tsx scripts/verify_charter_gate.ts"
+    "verify:charter": "tsx scripts/verify_charter_gate.ts",
+    "verify:all": "python scripts/validate_diagnostics.py --strict && npm run verify:paper && npm run lint"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",

@@ -1,0 +1,59 @@
+name: QED Diagnostic Pre-Export Gates
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'server/data/diagnostic_runner.json'
+      - 'server/**'
+      - 'src/lib/mathSegment.ts'
+      - 'src/lib/subQuestionClassifier.ts'
+      - 'src/lib/geoWorkspaceProfile.ts'
+      - 'src/components/MathText.tsx'
+      - 'src/components/GeoGraphFigure.tsx'
+      - 'src/components/PaperDiagnosticSheet.tsx'
+      - 'scripts/**'
+  pull_request:
+    paths:
+      - 'server/data/diagnostic_runner.json'
+      - 'server/**'
+      - 'src/lib/mathSegment.ts'
+      - 'src/lib/subQuestionClassifier.ts'
+      - 'src/lib/geoWorkspaceProfile.ts'
+      - 'src/components/MathText.tsx'
+      - 'src/components/GeoGraphFigure.tsx'
+      - 'src/components/PaperDiagnosticSheet.tsx'
+      - 'scripts/**'
+
+jobs:
+  validate-diagnostics:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install Node dependencies
+        run: npm ci
+
+      - name: Setup Python & SymPy
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install SymPy
+        run: pip install sympy
+
+      - name: Gate 1 — Upstream SymPy, Schema, String & SVG Validation (1AP–3AS)
+        run: python scripts/validate_diagnostics.py --strict
+
+      - name: Gate 2 — 20-Track Paper Rendering, BiDi, Classifier & SVG Regression Gate
+        run: npm run verify:paper
+
+      - name: Gate 3 — TypeScript Typecheck
+        run: npm run lint
