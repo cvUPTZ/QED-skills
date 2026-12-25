@@ -28,6 +28,7 @@ import {
   search1ASTextbook,
   Textbook1ASSearchResult,
 } from '../lib/textbook1asLoader';
+import { TextbookTrackProbesPanel } from './TextbookTrackProbesPanel';
 
 interface Textbook1ASAccessState {
   checked: boolean;
@@ -92,6 +93,7 @@ export const Textbook1ASViewer: React.FC<Textbook1ASViewerProps> = ({
     typeof window !== 'undefined' ? window.innerWidth : 1024
   );
   const [zoomMode, setZoomMode] = useState<'fit' | number>('fit');
+  const [viewMode, setViewMode] = useState<'reader' | 'probes'>('reader');
   const [compareOn, setCompareOn] = useState<boolean>(false);
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [searchResults, setSearchResults] = useState<Textbook1ASSearchResult[]>([]);
@@ -737,9 +739,37 @@ export const Textbook1ASViewer: React.FC<Textbook1ASViewerProps> = ({
           </button>
         </div>
 
-        <div className="flex items-center justify-center text-xs font-bold text-[#25788C] dark:text-[#62C3D8]">
-          كتاب 1AS الرقمي
-        </div>
+        <nav className="flex h-full shrink-0 items-center justify-center gap-4 sm:gap-6" aria-label="أوضاع عرض الكتاب">
+          <button
+            type="button"
+            onClick={() => setViewMode('reader')}
+            className={`relative flex h-full items-center whitespace-nowrap text-xs transition-colors ${
+              viewMode === 'reader'
+                ? 'font-bold text-[#25788C] dark:text-[#62C3D8]'
+                : 'font-medium text-[#4C4B47] hover:text-[#1B1B1A] dark:text-[#9BA5BE] dark:hover:text-[#F1EFEA]'
+            }`}
+          >
+            <span>الصفحات</span>
+            {viewMode === 'reader' && (
+              <span className="absolute inset-x-0 bottom-0 h-[2px] bg-[#25788C] dark:bg-[#62C3D8]" />
+            )}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setViewMode('probes')}
+            className={`relative flex h-full items-center whitespace-nowrap text-xs transition-colors ${
+              viewMode === 'probes'
+                ? 'font-bold text-[#25788C] dark:text-[#62C3D8]'
+                : 'font-medium text-[#4C4B47] hover:text-[#1B1B1A] dark:text-[#9BA5BE] dark:hover:text-[#F1EFEA]'
+            }`}
+          >
+            <span>أؤكّد تعلّماتي</span>
+            {viewMode === 'probes' && (
+              <span className="absolute inset-x-0 bottom-0 h-[2px] bg-[#25788C] dark:bg-[#62C3D8]" />
+            )}
+          </button>
+        </nav>
 
         <div className="flex shrink-0 items-center justify-end gap-2.5">
           <div className="hidden items-center gap-3 text-xs lg:flex">
@@ -805,7 +835,7 @@ export const Textbook1ASViewer: React.FC<Textbook1ASViewerProps> = ({
           >
             <aside
               className={`no-print flex flex-col border-l border-[#D4D1C7] bg-[#FAF9F5] dark:border-[#232732] dark:bg-[#12151C] ${
-                isMobile ? 'h-full w-[84vw] max-w-[300px] shadow-lg' : 'w-64 shrink-0'
+                isMobile ? 'h-full w-[84vw] max-w-[300px]' : 'w-64 shrink-0'
               }`}
               onClick={isMobile ? (e) => e.stopPropagation() : undefined}
             >
@@ -962,7 +992,22 @@ export const Textbook1ASViewer: React.FC<Textbook1ASViewerProps> = ({
 
         {/* Textbook Stage */}
         <div className="relative min-w-0 flex-1 bg-[#E5E3DC] dark:bg-[#14171F]">
-          {loading && (
+          {viewMode === 'probes' && (
+            <div className="no-print absolute inset-0 z-20">
+              <TextbookTrackProbesPanel
+                track="1AS-ST"
+                levelLabelAr="السنة الأولى ثانوي"
+                chapters={TEXTBOOK_1AS_CHAPTERS}
+                onJumpToPage={(pageId) => {
+                  setViewMode('reader');
+                  jumpToPage(pageId, true);
+                }}
+                onStartDiagnostic={hasDiagnosticScope ? onStartDiagnostic : undefined}
+              />
+            </div>
+          )}
+
+          {loading && viewMode === 'reader' && (
             <div className="no-print pointer-events-none absolute inset-0 z-10 flex items-center justify-center bg-[#E5E3DC]/80 dark:bg-[#14171F]/80">
               <span className="text-xs font-medium text-[#4C4B47] dark:text-[#9CA1AC]">
                 جاري فتح الباب…

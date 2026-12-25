@@ -113,6 +113,9 @@ export const TeacherPortalView: React.FC<TeacherPortalViewProps> = ({
 }) => {
   const [status, setStatus] = useState<TeacherAccessStatus | null>(null);
   const [loadingStatus, setLoadingStatus] = useState(true);
+  const [codeInput, setCodeInput] = useState('');
+  const [unlockBusy, setUnlockBusy] = useState(false);
+  const [unlockError, setUnlockError] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<'workspace' | 'audit' | 'reports'>('workspace');
 
   // Human Audit Workbench state
@@ -144,6 +147,20 @@ export const TeacherPortalView: React.FC<TeacherPortalViewProps> = ({
   const loadAccessStatus = useCallback(async () => {
     setLoadingStatus(true);
     try {
+      const hashRaw = window.location.hash || '';
+      const qIdx = hashRaw.indexOf('?');
+      const keyParam = qIdx >= 0 ? new URLSearchParams(hashRaw.slice(qIdx + 1)).get('key') : null;
+      if (keyParam) {
+        const unlockRes = await fetch('/api/textbook-4am/unlock', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'same-origin',
+          body: JSON.stringify({ key: keyParam }),
+        });
+        if (unlockRes.ok) {
+          window.history.replaceState(null, '', '#teacher');
+        }
+      }
       const res = await fetch('/api/textbook-4am/access-status', { credentials: 'same-origin' });
       const data = (await res.json().catch(() => ({}))) as TeacherAccessStatus;
       setStatus(data);
@@ -153,6 +170,36 @@ export const TeacherPortalView: React.FC<TeacherPortalViewProps> = ({
       setLoadingStatus(false);
     }
   }, []);
+
+  const handleCodeUnlock = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const clean = codeInput.trim();
+    if (!clean) {
+      setUnlockError('يُرجى إدخال رمز الأستاذ.');
+      return;
+    }
+    setUnlockBusy(true);
+    setUnlockError(null);
+    try {
+      const res = await fetch('/api/textbook-4am/unlock', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'same-origin',
+        body: JSON.stringify({ code: clean }),
+      });
+      const data = (await res.json().catch(() => ({}))) as { authorized?: boolean; error?: string };
+      if (!res.ok || !data.authorized) {
+        setUnlockError(data.error || 'رمز الأستاذ غير صالح أو منتهي الصلاحية.');
+        return;
+      }
+      setCodeInput('');
+      await loadAccessStatus();
+    } catch {
+      setUnlockError('تعذّر الاتصال بالخادم.');
+    } finally {
+      setUnlockBusy(false);
+    }
+  };
 
   useEffect(() => {
     void loadAccessStatus();
@@ -324,19 +371,55 @@ export const TeacherPortalView: React.FC<TeacherPortalViewProps> = ({
 
   if (!status?.authorized) {
     return (
-      <div dir="rtl" className="flex min-h-screen items-center justify-center bg-[#FAF9F5] p-6 dark:bg-[#12151C]">
-        <div className="max-w-md border border-[#D4D1C7] bg-white p-6 text-center dark:border-[#232732] dark:bg-[#14171F]">
-          <h1 className="text-base font-extrabold">جلسة الأستاذ غير نشطة</h1>
-          <p className="mt-2 text-xs text-[#5C5A54] dark:text-[#9BA5BE]">
-            يُرجى تسجيل الدخول برمز الأستاذ من البوابة الرئيسية للوصول إلى الكتب الرقمية وأداة التحكيم.
+      <div
+        dir="rtl"
+        className="flex min-h-screen items-center justify-center bg-[#FAF9F5] p-6 text-[#1B1B1A] dark:bg-[#12151C] dark:text-[#F1EFEA]"
+        style={{ fontFamily: "'IBM Plex Sans Arabic', 'Cairo', 'Tahoma', sans-serif" }}
+      >
+        <div className="w-full max-w-sm border-t-2 border-[#25788C] pt-5 dark:border-[#62C3D8]">
+          <div className="mb-1 flex items-center justify-between">
+            <span className="inline-flex items-center gap-1.5 font-mono text-xs font-extrabold tracking-widest" dir="ltr">
+              <span className="inline-block h-2.5 w-2.5 bg-[#C83E2B]" />
+              QED
+            </span>
+            <button
+              type="button"
+              onClick={onBackLanding}
+              className="text-xs font-bold text-[#5C5A54] hover:underline dark:text-[#9BA5BE]"
+            >
+              الرئيسية
+            </button>
+          </div>
+          <h1 className="mt-3 text-lg font-extrabold">دخول فضاء الأستاذ</h1>
+          <p className="mt-1 text-xs text-[#5C5A54] dark:text-[#9BA5BE]">
+            أدخل رمز الدعوة الخاص بك للوصول إلى كتبك الرقمية والتشخيص وأداة تحكيم التمارين.
           </p>
-          <button
-            type="button"
-            onClick={onBackLanding}
-            className="mt-4 border border-[#25788C] bg-[#25788C] px-4 py-2 text-xs font-bold text-white"
-          >
-            العودة إلى بوابة الدخول
-          </button>
+          <form onSubmit={(e) => void handleCodeUnlock(e)} className="mt-4 space-y-3">
+            <input
+              type="text"
+              dir="ltr"
+              value={codeInput}
+              onChange={(e) => {
+                setCodeInput(e.target.value);
+                if (unlockError) setUnlockError(null);
+              }}
+              placeholder="QED-TCH-XXXXXX"
+              autoFocus
+              className="w-full border border-[#B8B4A8] bg-white px-3 py-2 font-mono text-sm font-bold focus:border-[#25788C] focus:outline-none dark:border-[#334155] dark:bg-[#14171F]"
+            />
+            {unlockError && (
+              <div className="text-xs font-bold text-[#C83E2B] dark:text-[#FCA5A5]">
+                {unlockError}
+              </div>
+            )}
+            <button
+              type="submit"
+              disabled={unlockBusy}
+              className="w-full border border-[#25788C] bg-[#25788C] py-2 text-xs font-extrabold text-white hover:bg-[#1D6375] disabled:opacity-50 dark:border-[#62C3D8] dark:bg-[#62C3D8] dark:text-[#0E1117]"
+            >
+              {unlockBusy ? 'جاري التحقق...' : 'دخول إلى ملفي'}
+            </button>
+          </form>
         </div>
       </div>
     );

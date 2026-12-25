@@ -722,6 +722,35 @@ export function createApiApp(): Express {
   const diagSessionLimiter = createRateLimiter(15 * 60 * 1000, 35);
   const diagActionLimiter = createRateLimiter(15 * 60 * 1000, 260);
 
+  app.get('/api/diag/track-probes/:track', (req: Request, res: Response) => {
+    try {
+      const rawTrack = sanitizePlainString(req.params.track, 24);
+      const track = rawTrack === '2AS-SE' || rawTrack === '2AS-M' ? '2AS-SCI' : rawTrack;
+      const ds = getEducatorRawDiagnosticDataset();
+      const skills = ds.diagnosticMaster.filter((s) => s.track === track);
+      const probes = skills.map((s, idx) => {
+        const p2 = s.phase2DiscriminatingProbe;
+        const p3 = s.phase3RemediationAndTransfer;
+        return {
+          id: `${s.skillId}-probe`,
+          index: idx + 1,
+          skillId: s.skillId,
+          skillNameAr: s.skillNameAr,
+          unit: s.unit,
+          domainAr: s.domainAr,
+          promptAr: p2?.promptAr || s.phase1InitialDiagnostic?.statementAr || s.skillNameAr,
+          expectedAnswerAr: p2?.expectedAnswerAr || s.phase1InitialDiagnostic?.expectedAnswerAr || '',
+          commonTrapAr: p2?.commonTrapAr || '',
+          hints: Array.isArray(p3?.hints) ? p3.hints.slice(0, 3) : [],
+        };
+      });
+      res.setHeader('Cache-Control', 'public, max-age=300');
+      res.json({ track, count: probes.length, probes });
+    } catch {
+      res.status(500).json({ error: 'تعذّر تحميل مسابير التحقق.' });
+    }
+  });
+
   app.get('/api/diag/catalog', (_req: Request, res: Response) => {
     try {
       res.json(getPublicDiagnosticCatalog());

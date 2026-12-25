@@ -393,8 +393,7 @@ export const TextbookAccessManager: React.FC<TextbookAccessManagerProps> = ({ ed
     window.setTimeout(() => setCopiedId((curr) => (curr === tag ? null : curr)), 1800);
   };
 
-  const buildInviteUrl = (g: GrantRecord, routeSlug: BookMeta['routeSlug']) =>
-    `${window.location.origin}/#${routeSlug}?key=${encodeURIComponent(g.inviteToken)}`;
+  const buildTeacherPortalUrl = () => `${window.location.origin}/#teacher`;
 
   const getBookChapterSummary = (g: GrantRecord, meta: BookMeta): string => {
     const perBook =
@@ -650,7 +649,7 @@ export const TextbookAccessManager: React.FC<TextbookAccessManagerProps> = ({ ed
               <UserPlus className="h-3.5 w-3.5" />
             )}
             <span>
-              {editingGrantId ? 'حفظ التعديلات على نفس الرمز' : 'إنشاء رمز وروابط الدعوة'}
+              {editingGrantId ? 'حفظ التعديلات على نفس الرمز' : 'إنشاء رمز الدعوة'}
             </span>
           </button>
         </div>
@@ -674,7 +673,7 @@ export const TextbookAccessManager: React.FC<TextbookAccessManagerProps> = ({ ed
               <thead>
                 <tr className="border-b border-[#D4D1C7] bg-[#FAF9F5] text-[11px] text-[#5C5A54] dark:border-[#232732] dark:bg-[#10131A] dark:text-[#9BA5BE]">
                   <th className="px-3.5 py-2.5 font-bold">الأستاذ</th>
-                  <th className="px-3.5 py-2.5 font-bold">الرمز والروابط المباشرة</th>
+                  <th className="px-3.5 py-2.5 font-bold">الرمز ورابط الدعوة</th>
                   <th className="px-3.5 py-2.5 font-bold">الكتب والأبواب</th>
                   <th className="px-3.5 py-2.5 font-bold">الحالة والصلاحية</th>
                   <th className="px-3.5 py-2.5 font-bold">سجل الدخول</th>
@@ -728,24 +727,21 @@ export const TextbookAccessManager: React.FC<TextbookAccessManagerProps> = ({ ed
                           </button>
                         </div>
                         <div className="mt-1.5 flex flex-wrap gap-1">
-                          {activeBooks.map((meta) => (
-                            <button
-                              key={meta.scope}
-                              type="button"
-                              onClick={() => copyText(buildInviteUrl(g, meta.routeSlug), `${g.id}-${meta.scope}`)}
-                              className={`inline-flex items-center gap-1 border px-2 py-0.5 text-[11px] font-bold ${meta.linkCls}`}
-                              title={`نسخ رابط الدعوة المباشر لكتاب ${meta.shortLabel}`}
-                            >
-                              {copiedId === `${g.id}-${meta.scope}` ? (
-                                <Check className="h-3 w-3" />
-                              ) : (
-                                <Link2 className="h-3 w-3" />
-                              )}
-                              <span>
-                                {copiedId === `${g.id}-${meta.scope}` ? 'تم النسخ' : `رابط ${meta.shortLabel}`}
-                              </span>
-                            </button>
-                          ))}
+                          <button
+                            type="button"
+                            onClick={() => copyText(buildTeacherPortalUrl(), `${g.id}-portal-link`)}
+                            className="inline-flex items-center gap-1 border border-[#25788C] bg-[#E5F3F6] px-2 py-0.5 text-[11px] font-bold text-[#1B5E6F] hover:bg-[#25788C] hover:text-white dark:border-[#62C3D8] dark:bg-[#132933] dark:text-[#62C3D8]"
+                            title="نسخ رابط فضاء الأستاذ الموحّد"
+                          >
+                            {copiedId === `${g.id}-portal-link` ? (
+                              <Check className="h-3 w-3" />
+                            ) : (
+                              <Link2 className="h-3 w-3" />
+                            )}
+                            <span>
+                              {copiedId === `${g.id}-portal-link` ? 'تم النسخ' : 'رابط فضاء الأستاذ'}
+                            </span>
+                          </button>
                         </div>
                       </td>
 
