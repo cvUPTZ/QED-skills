@@ -525,9 +525,9 @@ export const TeacherPortalView: React.FC<TeacherPortalViewProps> = ({
                 onChange={(e) => setGateFilter(e.target.value)}
                 className="border border-[#B8B4A8] bg-white px-2.5 py-1.5 font-bold dark:border-[#334155] dark:bg-[#14171F]"
               >
-                <option value="draft">مسودات بانتظار التحكيم (Draft)</option>
-                <option value="teacher_reviewed">تم تحكيمها (بانتظار المشرف)</option>
-                <option value="published">منشورة للتلاميذ (Published)</option>
+                <option value="draft">مسودات بانتظار التحكيم</option>
+                <option value="teacher_reviewed">تم تحكيمها</option>
+                <option value="published">منشورة للتلاميذ</option>
                 <option value="all">جميع الحالات</option>
               </select>
 
@@ -609,27 +609,20 @@ export const TeacherPortalView: React.FC<TeacherPortalViewProps> = ({
                   </div>
                 ) : (
                   <>
-                    {/* Live Student Preview */}
-                    <div className="border border-[#D4D1C7] bg-white p-5 dark:border-[#232732] dark:bg-[#14171F]">
-                      <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E2D9] pb-2.5 text-xs dark:border-[#232732]">
+                    {/* Live Student Preview (Flat Hairline Layout — Zero Nested Cards) */}
+                    <div className="border-b border-[#D4D1C7] pb-5 dark:border-[#232732]">
+                      <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs text-[#5C5A54] dark:text-[#9BA5BE]">
                         <div>
-                          <span className="font-mono font-extrabold text-[#25788C] dark:text-[#62C3D8]" dir="ltr">
+                          <span className="font-mono font-bold text-[#25788C] dark:text-[#62C3D8]" dir="ltr">
                             {selectedItem.recordId}
                           </span>
-                          <span className="mx-2 text-[#75726A]">|</span>
-                          <span className="font-bold">المهارة: {selectedItem.skillId}</span>
-                          <span className="mx-2 text-[#75726A]">|</span>
-                          <span className="text-[#5C5A54] dark:text-[#9BA5BE]">{selectedItem.sourceAr}</span>
+                          <span className="mx-2">·</span>
+                          <span>المهارة: {selectedItem.skillId}</span>
                         </div>
-                        <span className="font-mono text-[11px] font-bold">
-                          SymPy: {selectedItem.sympyVerified ? '✓' : '—'}
-                        </span>
+                        <span>التحقق الرياضي: {selectedItem.sympyVerified ? 'مؤكد' : 'غير مؤكد'}</span>
                       </div>
 
-                      <div className="mb-2 text-[11px] font-bold text-[#5C5A54] dark:text-[#9BA5BE]">
-                        معاينة نص التمرين كما يظهر للتلميذ:
-                      </div>
-                      <div className="border border-[#E5E2D9] bg-[#FAF9F5] p-4 text-sm leading-relaxed dark:border-[#232732] dark:bg-[#10131A]">
+                      <div className="border-r-2 border-[#25788C] pr-4 text-sm leading-relaxed dark:border-[#62C3D8]">
                         <ExamStatementLines text={selectedItem.statementAr} extraMarginLines={0} />
                         {selectedGeo && hasRenderableGeoVisual(selectedGeo) && (
                           <div className="mt-3">
@@ -641,24 +634,24 @@ export const TeacherPortalView: React.FC<TeacherPortalViewProps> = ({
                         )}
                       </div>
 
-                      <div className="mt-4 grid gap-3 sm:grid-cols-2">
-                        <div className="border border-[#E5E2D9] p-3 dark:border-[#232732]">
+                      <div className="mt-4 grid gap-4 border-t border-[#E8E5DC] pt-3 sm:grid-cols-2 dark:border-[#1F2430]">
+                        <div>
                           <div className="text-[11px] font-bold text-[#2D6A4F] dark:text-[#6EE7B7]">
-                            الإجابة النموذجية المرجعية
+                            الإجابة النموذجية
                           </div>
                           <div className="mt-1 text-xs leading-relaxed">
                             <MathText text={selectedItem.expectedAnswerAr || '—'} />
                           </div>
                         </div>
 
-                        <div className="border border-[#E5E2D9] p-3 dark:border-[#232732]">
+                        <div>
                           <div className="text-[11px] font-bold text-[#5C5A54] dark:text-[#9BA5BE]">
-                            فحص النظام الآلي (Preflight)
+                            الفحص الآلي
                           </div>
                           {selectedItem.preflight.blockers.length === 0 ? (
                             <div className="mt-1 flex items-center gap-1 text-xs font-bold text-[#2D6A4F] dark:text-[#6EE7B7]">
                               <CheckCircle2 className="h-3.5 w-3.5" />
-                              <span>لا توجد أخطاء آلية مسجّلة</span>
+                              <span>سليم</span>
                             </div>
                           ) : (
                             <ul className="mt-1 space-y-1 text-[11px] text-[#C83E2B] dark:text-[#FCA5A5]">
@@ -674,11 +667,9 @@ export const TeacherPortalView: React.FC<TeacherPortalViewProps> = ({
                       </div>
                     </div>
 
-                    {/* Teacher Human Audit Form */}
-                    <div className="border border-[#D4D1C7] bg-white p-5 dark:border-[#232732] dark:bg-[#14171F]">
-                      <h3 className="text-xs font-extrabold">
-                        بطاقة التحكيم البشري — تقرير الأستاذ إلى المشرف
-                      </h3>
+                    {/* Teacher Human Audit Form (Flat — Zero Boxed Card) */}
+                    <div className="pt-1">
+                      <h3 className="text-xs font-extrabold">تقرير التحكيم للمشرف</h3>
 
                       {/* 4-Point Checklist */}
                       <div className="mt-3 grid gap-2 sm:grid-cols-2 text-xs">

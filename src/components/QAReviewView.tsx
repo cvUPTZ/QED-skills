@@ -231,7 +231,7 @@ export const QAReviewView: React.FC<QAReviewViewProps> = ({
     if ((targetGate === 'published' || targetGate === 'approved') && !activeServerItem.preflight.ok) {
       setFeedback({
         type: 'err',
-        text: 'لا يمكن النشر قبل معالجة عوائق فحص ما قبل النشر (Pre-flight).',
+        text: 'لا يمكن النشر قبل معالجة عوائق الفحص الآلي.',
       });
       return;
     }
@@ -289,7 +289,7 @@ export const QAReviewView: React.FC<QAReviewViewProps> = ({
           targetGate === 'rejected'
             ? `تم رفض البند (${effectiveRejectReason || 'مع ملاحظة'}) وحجبه فوراً عن التلميذ.`
             : targetGate === 'published' || targetGate === 'approved'
-              ? 'تم اعتماد البند ونشره بنجاح في diagnostic_runner.json (مفعّل فوراً في بوابة النشر).'
+              ? 'تم اعتماد البند ونشره بنجاح.'
               : 'تم تحديث حالة البند في المصدر الموحد وحجبه عن واجهة التلميذ.',
       });
       onQAChanged();
@@ -435,23 +435,23 @@ export const QAReviewView: React.FC<QAReviewViewProps> = ({
   const checklistRows: Array<{ key: keyof QAChecklist; label: string; desc: string }> = [
     {
       key: 'math_ok',
-      label: 'صحة الحل الرياضي (math_ok)',
-      desc: 'المعطيات والنتائج النهائية خالية من أخطاء الحساب ومن تسريب الجواب.',
+      label: 'صحة الحل الرياضي',
+      desc: 'المعطيات والنتائج خالية من أخطاء الحساب ومن تسريب الجواب.',
     },
     {
       key: 'mapping_ok',
-      label: 'مطابقة المهارات والقبليات (mapping_ok)',
-      desc: 'التمرين مرتبط بدقة بمهارات المنهاج الجزائري ومسارات التراجع القاعدي.',
+      label: 'مطابقة المهارات والقبليات',
+      desc: 'التمرين مرتبط بالمهارة المناسبة والمتطلبات القبلية.',
     },
     {
       key: 'rubric_ok',
-      label: 'سلم التصحيح والمسبار والتلميحات (rubric_ok)',
-      desc: 'الخطوات وسلّم التلميحات والمسبار الفارق متسقة مع سلم التنقيط.',
+      label: 'سلم التصحيح والمسبار والتلميحات',
+      desc: 'الخطوات والتلميحات والمسبار الفارق متسقة.',
     },
     {
       key: 'language_ok',
-      label: 'سلامة الصياغة العربية (language_ok)',
-      desc: 'فعل أمر واضح في كل سؤال فرعي، بلا ملاحظات داخلية أو رموز معطوبة.',
+      label: 'سلامة الصياغة العربية',
+      desc: 'فعل أمر واضح بلا ملاحظات داخلية أو رموز معطوبة.',
     },
   ];
 
@@ -461,44 +461,36 @@ export const QAReviewView: React.FC<QAReviewViewProps> = ({
   return (
     <section className="mx-auto max-w-[1440px] px-4 py-5 sm:px-6">
       {/* Header */}
-      <div className="mb-5 flex flex-wrap items-end justify-between gap-4 border-b border-[#E2DDD2] pb-4 dark:border-[#242C40]">
-        <div>
-          <h1 className="text-xl font-bold tracking-tight text-[#17161B] sm:text-2xl dark:text-[#F3F4F6]">
-            لوحة مراجعة الأستاذ وبوابة النشر (QA Gate)
-          </h1>
-          <p className="mt-0.5 text-xs text-[#64606E] dark:text-[#94A3B8]">
-            مصدر الحقيقة الوحيد: <span className="font-mono-math">server/data/diagnostic_runner.json</span> — لا يُعرض للتلميذ رقمياً ولا ورقياً (A4) إلا البنود المعتمدة والناجحة في فحص ما قبل النشر.
-          </p>
-          <p className="mt-0.5 text-[11px] text-[#64606E] dark:text-[#94A3B8]">
-            حياد علمي: التحقق الرمزي ومراجعة المحتوى يضمنان السلامة الرياضية والبيداغوجية للمنهاج، ولا يُعدّان بديلاً عن التحقق السيكومتري الميداني.
-          </p>
-        </div>
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-4 border-b border-[#D4D1C7] pb-3 dark:border-[#232732]">
+        <h1 className="text-lg font-extrabold tracking-tight text-[#1B1B1A] dark:text-[#F1EFEA]">
+          مراجعة التمارين والاعتماد
+        </h1>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-3 text-xs">
           {educatorToken && (
             <>
-              <div className="inline-flex overflow-hidden rounded-md border border-[#E2DDD2] bg-[#FAF8F3] text-xs dark:border-[#242C40] dark:bg-[#0A0E1A]">
+              <div className="inline-flex border border-[#D4D1C7] text-xs dark:border-[#232732]">
                 <button
                   type="button"
                   onClick={() => setSourceMode('server')}
-                  className={`px-3 py-1.5 font-semibold transition-colors ${
+                  className={`px-3 py-1 font-bold transition-colors ${
                     sourceMode === 'server'
                       ? 'bg-[#25788C] text-white'
-                      : 'text-[#64606E] hover:text-[#17161B] dark:text-[#94A3B8]'
+                      : 'text-[#5C5A54] hover:text-[#1B1B1A] dark:text-[#9BA5BE]'
                   }`}
                 >
-                  المصدر الموحد (JSON)
+                  البنك الرسمي
                 </button>
                 <button
                   type="button"
                   onClick={() => setSourceMode('local')}
-                  className={`px-3 py-1.5 font-semibold transition-colors ${
+                  className={`px-3 py-1 font-bold transition-colors ${
                     sourceMode === 'local'
                       ? 'bg-[#25788C] text-white'
-                      : 'text-[#64606E] hover:text-[#17161B] dark:text-[#94A3B8]'
+                      : 'text-[#5C5A54] hover:text-[#1B1B1A] dark:text-[#9BA5BE]'
                   }`}
                 >
-                  بنك التمارين المحلي
+                  المسودات المحلية
                 </button>
               </div>
 
@@ -506,14 +498,14 @@ export const QAReviewView: React.FC<QAReviewViewProps> = ({
                 type="button"
                 disabled={exportingXlsx}
                 onClick={() => void handleExportRelationalXlsx()}
-                className="inline-flex h-8 items-center gap-1.5 rounded-md border border-[#25788C] bg-[#25788C]/8 px-3 text-xs font-semibold text-[#25788C] hover:bg-[#25788C]/15 disabled:opacity-50 dark:border-[#62C3D8] dark:text-[#62C3D8]"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#25788C] hover:underline disabled:opacity-50 dark:text-[#62C3D8]"
               >
                 {exportingXlsx ? (
                   <Loader2 className="h-3.5 w-3.5 animate-spin" />
                 ) : (
                   <Download className="h-3.5 w-3.5" />
                 )}
-                <span>تصدير Excel علائقي (.xlsx)</span>
+                <span>تصدير Excel</span>
               </button>
             </>
           )}
@@ -522,16 +514,16 @@ export const QAReviewView: React.FC<QAReviewViewProps> = ({
             <button
               type="button"
               onClick={handleResetLocalOverrides}
-              className="inline-flex h-8 items-center gap-1.5 rounded-md border border-[#E2DDD2] px-3 text-xs font-medium text-[#64606E] hover:border-[#B42318] hover:text-[#B42318] dark:border-[#242C40] dark:text-[#94A3B8]"
+              className="inline-flex items-center gap-1 text-xs font-bold text-[#9E2D1E] hover:underline dark:text-[#FCA5A5]"
             >
               <RotateCcw className="h-3.5 w-3.5" />
-              <span>إعادة ضبط القرارات المحلية</span>
+              <span>إعادة الضبط</span>
             </button>
           )}
         </div>
       </div>
 
-      {/* ==================== MODE 1: UNIFIED SERVER DIAGNOSTIC_RUNNER.JSON ==================== */}
+      {/* ==================== MODE 1: UNIFIED SERVER BANK ==================== */}
       {sourceMode === 'server' && educatorToken ? (
         <div>
           {/* Summary Strip & Pre-Flight Status */}
@@ -563,7 +555,7 @@ export const QAReviewView: React.FC<QAReviewViewProps> = ({
                   </strong>
                 </span>
                 <span>
-                  فحص ما قبل النشر (Pre-flight):{' '}
+                  الفحص الآلي:{' '}
                   <strong
                     className={`font-mono-math text-sm ${
                       serverData.preflightSummary.blockerCount === 0
@@ -603,18 +595,18 @@ export const QAReviewView: React.FC<QAReviewViewProps> = ({
                 <select
                   value={serverRecordType}
                   onChange={(e) => setServerRecordType(e.target.value as 'step' | 'skill')}
-                  className="h-9 rounded-md border border-[#E2DDD2] bg-[#FFFFFF] px-2.5 text-xs font-semibold text-[#17161B] focus:border-[#25788C] focus:outline-none dark:border-[#242C40] dark:bg-[#111624] dark:text-[#F3F4F6]"
+                  className="h-8 border border-[#D4D1C7] bg-white px-2.5 text-xs font-bold text-[#1B1B1A] focus:border-[#25788C] focus:outline-none dark:border-[#232732] dark:bg-[#14171F] dark:text-[#F1EFEA]"
                 >
-                  <option value="step">خطوات الامتحانات (Steps · 738)</option>
-                  <option value="skill">مهارات الجدول المرجعي (Skills · 314)</option>
+                  <option value="step">التمارين</option>
+                  <option value="skill">المهارات</option>
                 </select>
 
                 <select
                   value={serverTrack}
                   onChange={(e) => setServerTrack(e.target.value)}
-                  className="h-9 rounded-md border border-[#E2DDD2] bg-[#FFFFFF] px-2.5 text-xs font-medium text-[#17161B] focus:border-[#25788C] focus:outline-none dark:border-[#242C40] dark:bg-[#111624] dark:text-[#F3F4F6]"
+                  className="h-8 border border-[#D4D1C7] bg-white px-2.5 text-xs font-medium text-[#1B1B1A] focus:border-[#25788C] focus:outline-none dark:border-[#232732] dark:bg-[#14171F] dark:text-[#F1EFEA]"
                 >
-                  <option value="ALL">كل المسارات</option>
+                  <option value="ALL">كل المستويات</option>
                   {(serverData?.tracks ?? []).map((t) => (
                     <option key={t.track} value={t.track}>
                       {t.track} — {t.cycleAr}
@@ -625,36 +617,36 @@ export const QAReviewView: React.FC<QAReviewViewProps> = ({
                 <select
                   value={serverGateFilter}
                   onChange={(e) => setServerGateFilter(e.target.value)}
-                  className="h-9 rounded-md border border-[#E2DDD2] bg-[#FFFFFF] px-2.5 text-xs font-medium text-[#17161B] focus:border-[#25788C] focus:outline-none dark:border-[#242C40] dark:bg-[#111624] dark:text-[#F3F4F6]"
+                  className="h-8 border border-[#D4D1C7] bg-white px-2.5 text-xs font-medium text-[#1B1B1A] focus:border-[#25788C] focus:outline-none dark:border-[#232732] dark:bg-[#14171F] dark:text-[#F1EFEA]"
                 >
                   <option value="all">كل الحالات</option>
-                  <option value="published">منشور (published)</option>
-                  <option value="approved">معتمد (approved)</option>
-                  <option value="draft">مسودة (draft)</option>
-                  <option value="rejected">مرفوض (rejected)</option>
-                  <option value="retired">مؤرشف (retired)</option>
+                  <option value="published">منشور</option>
+                  <option value="approved">معتمد</option>
+                  <option value="draft">مسودة</option>
+                  <option value="rejected">مرفوض</option>
+                  <option value="retired">مؤرشف</option>
                 </select>
 
-                <div className="relative flex-1 min-w-[160px]">
+                <div className="relative min-w-[160px] flex-1">
                   <Search className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#64606E]" />
                   <input
                     type="text"
                     value={serverQuery}
                     onChange={(e) => setServerQuery(e.target.value)}
-                    placeholder="بحث بالمعرّف أو النص..."
-                    className="h-9 w-full rounded-md border border-[#E2DDD2] bg-[#FFFFFF] pr-8 pl-2.5 text-xs text-[#17161B] focus:border-[#25788C] focus:outline-none dark:border-[#242C40] dark:bg-[#111624] dark:text-[#F3F4F6]"
+                    placeholder="بحث..."
+                    className="h-8 w-full border border-[#D4D1C7] bg-white pr-8 pl-2.5 text-xs text-[#1B1B1A] focus:border-[#25788C] focus:outline-none dark:border-[#232732] dark:bg-[#14171F] dark:text-[#F1EFEA]"
                   />
                 </div>
               </div>
 
-              <div className="max-h-[650px] divide-y divide-[#EFEAE0] overflow-y-auto rounded-lg border border-[#E2DDD2] bg-[#FFFFFF] dark:divide-[#1E2436] dark:border-[#242C40] dark:bg-[#111624]">
+              <div className="max-h-[650px] divide-y divide-[#E8E5DC] overflow-y-auto border-y border-[#D4D1C7] dark:divide-[#1F2430] dark:border-[#232732]">
                 {serverLoading && !serverData ? (
-                  <div className="p-6 text-center text-xs text-[#64606E]">
-                    جاري تحميل البنود من المصدر الموحد...
+                  <div className="py-6 text-center text-xs text-[#5C5A54]">
+                    جاري التحميل...
                   </div>
                 ) : (serverData?.items ?? []).length === 0 ? (
-                  <div className="p-6 text-center text-xs text-[#64606E]">
-                    لا توجد بنود مطابقة للتصفية الحالية.
+                  <div className="py-6 text-center text-xs text-[#5C5A54]">
+                    لا توجد بنود في هذا النطاق.
                   </div>
                 ) : (
                   (serverData?.items ?? []).map((item) => {
@@ -766,7 +758,7 @@ export const QAReviewView: React.FC<QAReviewViewProps> = ({
                       <div className="flex items-center gap-1.5 font-semibold">
                         <ShieldCheck className="h-4 w-4 shrink-0" />
                         <span>
-                          اجتاز فحص ما قبل النشر (Pre-flight): لا ملاحظات داخلية، لا تسريب إجابة، فعل أمر واضح، وسلامة المراجع الأجنبية.
+                          اجتاز الفحص الآلي بنجاح.
                         </span>
                       </div>
                     ) : (

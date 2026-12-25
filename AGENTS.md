@@ -28,3 +28,9 @@ For every task:
 - **Plan**: list target files, producer/consumer ID contracts, and affected DB tables/migrations.
 - **Implement**: apply minimal, reversible changes with explicit error handling and RTL/LTR math safety.
 - **Verify**: run tests, SymPy/schema validators, and call-path checks; report exact pass/fail outputs and remaining risks/blockers.
+
+# Anti-Slop UI & Copy Rules (Enforced Automatically by `.agents/hooks.json`)
+1. **No generic AI cards or nested cards**: use flat, hairline-divided (`1px`) editorial layouts — never boxes inside boxes, KPI card walls, or empty floating rounded containers (`rounded-2xl`/`3xl`, `shadow-lg`/`xl`).
+2. **No coded wording or version noise**: never display internal file paths (`server/data/...`), `.json`, `(QA Gate)`, `(Steps)`, `(Pre-flight)`, `(Draft)`, `(Published)`, `(JSON)`, `Upstash Redis`, or dataset version strings (`KB-Master-v5.1`) in user-facing UI. Write clean, direct Arabic.
+3. **No marketing or preachy filler prose**: no AI essay subtitles, disclaimers (`حياد علمي...`), or explanatory paragraphs where a 3-word label suffices.
+4. **Restrained controls**: at most one quiet primary action per view; use plain text links or subtle hairline buttons for secondary actions; never exaggerate button count or size.

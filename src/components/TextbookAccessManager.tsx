@@ -414,43 +414,29 @@ export const TextbookAccessManager: React.FC<TextbookAccessManagerProps> = ({ ed
       style={{ fontFamily: "'IBM Plex Sans Arabic', 'Cairo', 'Tahoma', sans-serif" }}
     >
       {/* Header */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#D4D1C7] pb-4 dark:border-[#232732]">
-        <div>
-          <div className="flex items-center gap-2">
-            <KeyRound className="h-5 w-5 text-[#25788C] dark:text-[#62C3D8]" />
-            <h1 className="text-xl font-extrabold tracking-tight">
-              إدارة صلاحيات الأساتذة — الكتب الرقمية (4AM / 1AS / 2AS)
-            </h1>
-          </div>
-          <p className="mt-1 text-xs text-[#5C5A54] dark:text-[#9BA5BE]">
-            رمز واحد لكل أستاذ يفتح جميع الكتب المخصّصة له، مع تحكم مستقل في أبواب كل كتاب وإمكانية التعديل في أي وقت دون تكرار السجل.
-          </p>
-        </div>
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#D4D1C7] pb-3 dark:border-[#232732]">
         <div className="flex items-center gap-2">
-          {storageMode && (
-            <span className="border border-[#D4D1C7] bg-[#FAF9F5] px-2.5 py-1 text-[11px] font-bold text-[#5C5A54] dark:border-[#232732] dark:bg-[#14171F] dark:text-[#9BA5BE]">
-              التخزين: {storageMode === 'redis' ? 'Upstash Redis' : storageMode}
-            </span>
-          )}
-          <button
-            type="button"
-            onClick={() => void fetchGrants()}
-            disabled={loading}
-            className="inline-flex items-center gap-1.5 border border-[#B8B4A8] bg-white px-3 py-1.5 text-xs font-bold text-[#1B1B1A] hover:bg-[#F1EEE6] disabled:opacity-50 dark:border-[#334155] dark:bg-[#151A2C] dark:text-[#F1EFEA]"
-          >
-            <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
-            <span>تحديث</span>
-          </button>
+          <KeyRound className="h-4 w-4 text-[#25788C] dark:text-[#62C3D8]" />
+          <h1 className="text-lg font-extrabold tracking-tight">
+            صلاحيات الأساتذة
+          </h1>
         </div>
+        <button
+          type="button"
+          onClick={() => void fetchGrants()}
+          disabled={loading}
+          className="inline-flex items-center gap-1.5 text-xs font-bold text-[#5C5A54] hover:text-[#1B1B1A] disabled:opacity-50 dark:text-[#9BA5BE]"
+        >
+          <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
+          <span>تحديث</span>
+        </button>
       </div>
 
-      {/* Create / Edit Teacher Form */}
+      {/* Create / Edit Teacher Form (Flat — Zero Boxed Card) */}
       <form
         onSubmit={handleSubmit}
-        className={`border p-5 ${
-          editingGrantId
-            ? 'border-[#25788C] bg-[#F5FAFB] dark:border-[#62C3D8] dark:bg-[#121D24]'
-            : 'border-[#D4D1C7] bg-white dark:border-[#232732] dark:bg-[#14171F]'
+        className={`border-b border-[#D4D1C7] pb-6 dark:border-[#232732] ${
+          editingGrantId ? 'border-r-2 border-r-[#25788C] pr-4 dark:border-r-[#62C3D8]' : ''
         }`}
       >
         <div className="mb-4 flex items-center justify-between gap-2">
@@ -569,17 +555,13 @@ export const TextbookAccessManager: React.FC<TextbookAccessManagerProps> = ({ ed
             </div>
           </div>
 
-          <div className="space-y-2.5">
+          <div className="divide-y divide-[#E8E5DC] border-y border-[#E8E5DC] dark:divide-[#1F2430] dark:border-[#1F2430]">
             {BOOK_CATALOG.map((meta) => {
               const st = booksState[meta.scope];
               return (
                 <div
                   key={meta.scope}
-                  className={`border p-3 transition-colors ${
-                    st.enabled
-                      ? 'border-[#25788C]/60 bg-[#FAF9F5] dark:border-[#62C3D8]/50 dark:bg-[#101620]'
-                      : 'border-[#E5E2D9] bg-white opacity-75 dark:border-[#232732] dark:bg-[#14171F]'
-                  }`}
+                  className={`py-2.5 ${st.enabled ? '' : 'opacity-70'}`}
                 >
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <label className="inline-flex cursor-pointer items-center gap-2 text-xs font-extrabold">
@@ -674,9 +656,9 @@ export const TextbookAccessManager: React.FC<TextbookAccessManagerProps> = ({ ed
         </div>
       </form>
 
-      {/* Grants Table */}
-      <div className="border border-[#D4D1C7] bg-white dark:border-[#232732] dark:bg-[#14171F]">
-        <div className="border-b border-[#D4D1C7] px-4 py-3 text-xs font-extrabold dark:border-[#232732]">
+      {/* Grants Table (Flat — Zero Outer Card Box) */}
+      <div>
+        <div className="mb-2 text-xs font-extrabold text-[#5C5A54] dark:text-[#9BA5BE]">
           الأساتذة المصرّح لهم ({grants.length})
         </div>
 

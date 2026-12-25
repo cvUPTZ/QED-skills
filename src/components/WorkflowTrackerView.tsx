@@ -252,14 +252,8 @@ export const WorkflowTrackerView: React.FC<WorkflowTrackerViewProps> = ({
         <div className="flex flex-wrap items-baseline justify-between gap-3">
           <div>
             <h1 className="text-lg font-extrabold tracking-tight">
-              متابعة المسار والجودة — QED
+              متابعة المسار والجودة
             </h1>
-            <p className="mt-0.5 text-[11.5px] text-[#5C5A54] dark:text-[#9BA5BE]">
-              {data.datasetMeta.kbVersion} · {data.datasetMeta.examsVersion} · فحص حي في{' '}
-              <span className="font-mono" dir="ltr">
-                {data.computeMs}ms
-              </span>
-            </p>
           </div>
           <button
             type="button"
@@ -363,7 +357,7 @@ export const WorkflowTrackerView: React.FC<WorkflowTrackerViewProps> = ({
                 <th className="py-2.5 pl-3 font-bold">المسار</th>
                 <th className="px-3 py-2.5 font-bold">المهارات</th>
                 <th className="px-3 py-2.5 font-bold">المنشور / الإجمالي</th>
-                <th className="px-3 py-2.5 font-bold">SymPy</th>
+                <th className="px-3 py-2.5 font-bold">التحقق الرياضي</th>
                 <th className="px-3 py-2.5 font-bold">الميثاق</th>
                 <th className="py-2.5 pr-3 font-bold">إجراءات مباشرة</th>
               </tr>
@@ -474,13 +468,13 @@ export const WorkflowTrackerView: React.FC<WorkflowTrackerViewProps> = ({
                     <td className="px-3 py-2.5 text-[11px] text-[#5C5A54] dark:text-[#9BA5BE]">
                       {LAYER_LABEL[g.realityLayer]}
                     </td>
-                    <td className="px-3 py-2.5 font-mono text-[11px] font-bold">
+                    <td className="px-3 py-2.5 text-[11px] font-bold">
                       {g.status === 'pass' ? (
-                        <span className="text-[#2D6A4F] dark:text-[#6EE7B7]">PASS</span>
+                        <span className="text-[#2D6A4F] dark:text-[#6EE7B7]">سليم</span>
                       ) : g.status === 'fail' ? (
-                        <span className="text-[#C83E2B] dark:text-[#FCA5A5]">FAIL</span>
+                        <span className="text-[#C83E2B] dark:text-[#FCA5A5]">خلل</span>
                       ) : (
-                        <span className="text-[#B87314] dark:text-[#FCD34D]">PENDING</span>
+                        <span className="text-[#B87314] dark:text-[#FCD34D]">قيد الميدان</span>
                       )}
                     </td>
                     <td className="px-3 py-2.5 font-mono text-[11px] tabular-nums text-[#5C5A54] dark:text-[#9BA5BE]" dir="ltr">
@@ -552,7 +546,7 @@ export const WorkflowTrackerView: React.FC<WorkflowTrackerViewProps> = ({
         <div className="mt-2 space-y-8">
           <div>
             <h2 className="mb-2 text-xs font-extrabold text-[#5C5A54] dark:text-[#9BA5BE]">
-              الكتب الرقمية الرسمية (ONPS)
+              الكتب الرقمية الرسمية
             </h2>
             <table className="w-full border-collapse text-right text-xs">
               <thead>

@@ -1,0 +1,24 @@
+{
+  "qed-anti-slop-guard": {
+    "enabled": true,
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "python -c \"import json; print(json.dumps({'injectSteps': [{'systemMessage': {'systemMessage': 'QED ANTI-SLOP UI RULE ACTIVE: Before editing or creating any UI file in src/components/, strictly enforce: (1) NO generic AI card grids or nested cards — use flat hairline-divided editorial layouts; (2) NO coded/developer jargon or English parentheticals in Arabic UI (never show file paths, JSON, Steps, Pre-flight, QA Gate, Draft/Published, version numbers, or Redis/DB names); (3) NO preachy filler/marketing/disclaimer paragraphs; (4) NO button exaggeration (1 restrained primary action per view, plain text links for secondary actions); (5) NO rounded-2xl/3xl, heavy shadows, or violet/purple slop.'}}]}))\"",
+        "timeout": 10
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "edit_file|write_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python ../scripts/anti_slop_guard.py",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
