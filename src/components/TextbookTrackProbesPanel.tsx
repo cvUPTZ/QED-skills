@@ -1,255 +1,423 @@
-import React, { useEffect, useMemo, useState } from 'react';
-import { BookOpen, Check, Eye, EyeOff, RotateCcw } from 'lucide-react';
+import React, { useMemo, useState } from 'react';
+import { BookOpen, Check, RotateCcw, Shuffle, X } from 'lucide-react';
+import probes1asData from '../data/textbook1asProbes.json';
+import probes2asData from '../data/textbook2asProbes.json';
 import { MathText } from './MathText';
 
-interface TrackProbeItem {
+export interface TextbookTrackProbe {
   id: string;
-  index: number;
+  chapterNumber: number;
+  chapterTitleAr: string;
+  questionNumber: number;
   skillId: string;
-  skillNameAr: string;
-  unit: number;
-  domainAr: string;
-  promptAr: string;
-  expectedAnswerAr: string;
-  commonTrapAr: string;
-  hints: string[];
+  checkPageNumber: number;
+  returnPages: number[];
+  primaryReturnPage: number;
+  primaryReturnPageId: string;
+  questionHtml: string;
+  optionsHtml: string[];
+  correctIndices: number[];
+  explanationAr: string;
+}
+
+const PROBES_BY_TRACK: Record<'1AS-ST' | '2AS-SCI', TextbookTrackProbe[]> = {
+  '1AS-ST': (probes1asData as { probes: TextbookTrackProbe[] }).probes,
+  '2AS-SCI': (probes2asData as { probes: TextbookTrackProbe[] }).probes,
+};
+
+function pickMixedSprintProbes(allProbes: TextbookTrackProbe[]): TextbookTrackProbe[] {
+  const shuffled = [...allProbes].sort(() => Math.random() - 0.5);
+  const picked: TextbookTrackProbe[] = [];
+  const usedChapters = new Set<number>();
+  for (const p of shuffled) {
+    if (!usedChapters.has(p.chapterNumber)) {
+      usedChapters.add(p.chapterNumber);
+      picked.push(p);
+      if (picked.length === 7) break;
+    }
+  }
+  return picked.sort((a, b) => a.chapterNumber - b.chapterNumber);
 }
 
 export interface TextbookTrackProbesPanelProps {
   track: '1AS-ST' | '2AS-SCI';
   levelLabelAr: string;
-  chapters: Array<{ chapterNumber: number; titleAr: string; introPageId: string }>;
+  initialChapter?: number | null;
+  chapters: Array<{
+    chapterNumber: number;
+    titleAr: string;
+    introPageId: string;
+    exercisesPageId?: string;
+  }>;
   onJumpToPage: (pageId: string) => void;
   onStartDiagnostic?: (trackId?: string) => void;
 }
 
 export const TextbookTrackProbesPanel: React.FC<TextbookTrackProbesPanelProps> = ({
   track,
-  levelLabelAr,
+  initialChapter,
   chapters,
   onJumpToPage,
   onStartDiagnostic,
 }) => {
-  const [probes, setProbes] = useState<TrackProbeItem[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-  const [selectedDomain, setSelectedDomain] = useState<string>('ALL');
-  const [revealedIds, setRevealedIds] = useState<Record<string, boolean>>({});
-  const [checkedIds, setCheckedIds] = useState<Record<string, 'ok' | 'retry'>>({});
+  const allProbes = PROBES_BY_TRACK[track];
+  const shortTrackLabel = track === '1AS-ST' ? '1AS' : '2AS';
+  const [mode, setMode] = useState<'chapter' | 'sprint'>('chapter');
+  const [selectedChapter, setSelectedChapter] = useState<number>(initialChapter || 1);
+  const [sprintProbes, setSprintProbes] = useState<TextbookTrackProbe[]>(() =>
+    pickMixedSprintProbes(allProbes)
+  );
+  const [answers, setAnswers] = useState<Record<string, number>>({});
 
-  useEffect(() => {
-    let active = true;
-    setLoading(true);
-    setError(null);
-    void fetch(`/api/diag/track-probes/${encodeURIComponent(track)}`)
-      .then((res) => (res.ok ? res.json() : Promise.reject(new Error('load'))))
-      .then((data: { probes?: TrackProbeItem[] }) => {
-        if (!active) return;
-        setProbes(Array.isArray(data.probes) ? data.probes : []);
-      })
-      .catch(() => {
-        if (!active) return;
-        setError('تعذّر تحميل مسابير التحقق.');
-      })
-      .finally(() => {
-        if (active) setLoading(false);
-      });
-    return () => {
-      active = false;
+  const activeProbes = useMemo(() => {
+    if (mode === 'sprint') return sprintProbes;
+    return allProbes.filter((p) => p.chapterNumber === selectedChapter);
+  }, [allProbes, mode, selectedChapter, sprintProbes]);
+
+  const stats = useMemo(() => {
+    let answered = 0;
+    let correct = 0;
+    const reviewPages = new Map<number, { page: number; pageId: string; chapter: number }>();
+
+    for (const p of activeProbes) {
+      const choice = answers[p.id];
+      if (choice === undefined) continue;
+      answered++;
+      if (p.correctIndices.includes(choice)) {
+        correct++;
+      } else if (!reviewPages.has(p.primaryReturnPage)) {
+        reviewPages.set(p.primaryReturnPage, {
+          page: p.primaryReturnPage,
+          pageId: p.primaryReturnPageId,
+          chapter: p.chapterNumber,
+        });
+      }
+    }
+    return {
+      total: activeProbes.length,
+      answered,
+      correct,
+      wrong: answered - correct,
+      reviewPages: [...reviewPages.values()].sort((a, b) => a.page - b.page),
     };
-  }, [track]);
+  }, [activeProbes, answers]);
 
-  const domains = useMemo(
-    () => Array.from(new Set(probes.map((p) => p.domainAr).filter(Boolean))),
-    [probes]
-  );
-
-  const visibleProbes = useMemo(
-    () => (selectedDomain === 'ALL' ? probes : probes.filter((p) => p.domainAr === selectedDomain)),
-    [probes, selectedDomain]
-  );
-
-  const masteredCount = useMemo(
-    () => Object.values(checkedIds).filter((v) => v === 'ok').length,
-    [checkedIds]
-  );
-
-  const toggleReveal = (id: string) => {
-    setRevealedIds((prev) => ({ ...prev, [id]: !prev[id] }));
+  const handleSelectOption = (probeId: string, optionIdx: number) => {
+    setAnswers((prev) => ({ ...prev, [probeId]: optionIdx }));
   };
 
-  const resetAll = () => {
-    setRevealedIds({});
-    setCheckedIds({});
+  const handleResetActive = () => {
+    setAnswers((prev) => {
+      const next = { ...prev };
+      for (const p of activeProbes) {
+        delete next[p.id];
+      }
+      return next;
+    });
   };
+
+  const handleNewSprint = () => {
+    setSprintProbes(pickMixedSprintProbes(allProbes));
+    setMode('sprint');
+  };
+
+  const activeChapterMeta = chapters.find((c) => c.chapterNumber === selectedChapter);
+  const activeBookPageId = activeChapterMeta?.exercisesPageId || activeChapterMeta?.introPageId || '';
+  const activeBookPageNum = activeBookPageId.replace(/^page-p0*/, '');
 
   return (
     <div
       dir="rtl"
-      className="h-full w-full overflow-y-auto bg-[#FAF9F5] text-[#1B1B1A] dark:bg-[#12151C] dark:text-[#F1EFEA]"
-      style={{ fontFamily: "'IBM Plex Sans Arabic', 'Cairo', 'Tahoma', sans-serif" }}
+      className="h-full overflow-y-auto bg-[#E5E3DC] px-2 py-3 text-[#1B1B1A] sm:px-4 sm:py-6 dark:bg-[#14171F] dark:text-[#F1EFEA]"
     >
-      <div className="mx-auto max-w-4xl px-5 py-6">
-        {/* Flat Editorial Header */}
-        <header className="flex flex-wrap items-baseline justify-between gap-3 border-b border-[#D4D1C7] pb-4 dark:border-[#232732]">
-          <div>
-            <h1 className="text-lg font-extrabold tracking-tight">
-              أؤكّد تعلّماتي — {levelLabelAr}
-            </h1>
-            <div className="mt-1 flex flex-wrap items-center gap-4 text-xs text-[#5C5A54] dark:text-[#9BA5BE]">
-              <span>المسابير: <strong className="font-mono text-[#1B1B1A] dark:text-[#F1EFEA]">{probes.length}</strong></span>
-              <span>تم التحقق: <strong className="font-mono text-[#2D6A4F] dark:text-[#6EE7B7]">{masteredCount}/{probes.length}</strong></span>
-            </div>
+      {/* Official Printed A4 Textbook Assessment Sheet (أؤكّد تعلّماتي) — Identical to 4AM */}
+      <section
+        aria-label="أؤكّد تعلّماتي"
+        className="mx-auto max-w-[210mm] border border-[#D4D1C7] bg-white px-3.5 py-4 shadow-xs sm:px-8 sm:py-7 dark:border-[#2A3150] dark:bg-[#11172A]"
+      >
+        {/* Official Section Tab + Inline Tally */}
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+          <div className="inline-block rounded-l-full bg-[#7F827B] py-1.5 pr-4 pl-6 text-sm font-extrabold tracking-tight text-white">
+            أؤكّد تعلّماتي
           </div>
 
-          <div className="flex items-center gap-3 text-xs font-bold">
-            <button
-              type="button"
-              onClick={resetAll}
-              className="inline-flex items-center gap-1 text-[#5C5A54] hover:text-[#1B1B1A] dark:text-[#9BA5BE] dark:hover:text-[#F1EFEA]"
-            >
-              <RotateCcw className="h-3.5 w-3.5" />
-              <span>إعادة</span>
-            </button>
-            {onStartDiagnostic && (
-              <button
-                type="button"
-                onClick={() => onStartDiagnostic(track)}
-                className="border border-[#25788C] bg-[#25788C] px-3 py-1.5 text-white hover:bg-[#1D6375] dark:border-[#62C3D8] dark:bg-[#62C3D8] dark:text-[#0E1117]"
-              >
-                بدء الاختبار التشخيصي
-              </button>
+          <div className="flex items-center gap-2.5 text-xs tabular-nums text-[#4C4B47] dark:text-[#9BA5BE]">
+            <span>
+              المُجاب {stats.answered}/{stats.total}
+            </span>
+            <span aria-hidden="true">·</span>
+            <span className="font-bold text-[#2D6A4F] dark:text-[#6EE7B7]">
+              صحيح {stats.correct}
+            </span>
+            {stats.wrong > 0 && (
+              <>
+                <span aria-hidden="true">·</span>
+                <span className="font-bold text-[#C83E2B] dark:text-[#FCA5A5]">
+                  للمراجعة {stats.wrong}
+                </span>
+              </>
+            )}
+            {stats.answered > 0 && (
+              <>
+                <span aria-hidden="true">·</span>
+                <button
+                  type="button"
+                  onClick={handleResetActive}
+                  className="inline-flex items-center gap-1 font-semibold text-[#4C4B47] hover:text-[#1B1B1A] dark:text-[#9BA5BE] dark:hover:text-white"
+                >
+                  <RotateCcw className="h-3 w-3" />
+                  <span>إعادة</span>
+                </button>
+              </>
             )}
           </div>
-        </header>
+        </div>
 
-        {/* Clean Underline Domain Filter */}
-        {domains.length > 1 && (
-          <div className="flex flex-wrap items-center gap-5 border-b border-[#E8E5DC] text-xs font-bold dark:border-[#1F2430]">
+        {/* Quiet Inline Mode & Chapter Controls inside the sheet */}
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-y border-[#E5E2D9] py-2.5 text-xs dark:border-[#232732]">
+          <div className="flex flex-wrap items-center gap-3">
             <button
               type="button"
-              onClick={() => setSelectedDomain('ALL')}
-              className={`-mb-px border-b-2 py-2.5 ${
-                selectedDomain === 'ALL'
-                  ? 'border-[#25788C] text-[#1B1B1A] dark:border-[#62C3D8] dark:text-[#F1EFEA]'
-                  : 'border-transparent text-[#5C5A54] hover:text-[#1B1B1A] dark:text-[#9BA5BE]'
+              onClick={() => setMode('chapter')}
+              className={`whitespace-nowrap transition-colors ${
+                mode === 'chapter'
+                  ? 'font-bold text-[#1B1B1A] underline decoration-[#25788C] decoration-2 underline-offset-6 dark:text-[#F1EFEA]'
+                  : 'font-medium text-[#6B6860] hover:text-[#1B1B1A] dark:text-[#9BA5BE]'
               }`}
             >
-              الكل ({probes.length})
+              حسب الباب
             </button>
-            {domains.map((dom) => (
-              <button
-                key={dom}
-                type="button"
-                onClick={() => setSelectedDomain(dom)}
-                className={`-mb-px border-b-2 py-2.5 ${
-                  selectedDomain === dom
-                    ? 'border-[#25788C] text-[#1B1B1A] dark:border-[#62C3D8] dark:text-[#F1EFEA]'
-                    : 'border-transparent text-[#5C5A54] hover:text-[#1B1B1A] dark:text-[#9BA5BE]'
-                }`}
+            <span aria-hidden="true" className="text-[#C2BEB3] dark:text-[#3A404D]">
+              /
+            </span>
+            <button
+              type="button"
+              onClick={handleNewSprint}
+              className={`inline-flex items-center gap-1 whitespace-nowrap transition-colors ${
+                mode === 'sprint'
+                  ? 'font-bold text-[#1B1B1A] underline decoration-[#25788C] decoration-2 underline-offset-6 dark:text-[#F1EFEA]'
+                  : 'font-medium text-[#6B6860] hover:text-[#1B1B1A] dark:text-[#9BA5BE]'
+              }`}
+            >
+              <Shuffle className="h-3 w-3" />
+              <span>مختلط (7)</span>
+            </button>
+
+            {mode === 'chapter' && (
+              <select
+                aria-label="اختيار الباب"
+                value={selectedChapter}
+                onChange={(e) => setSelectedChapter(Number(e.target.value))}
+                className="mr-1 border-b border-[#4E788A]/60 bg-transparent py-0.5 pr-1 pl-4 text-xs font-bold text-[#1B1B1A] focus:border-[#25788C] focus:outline-none dark:border-[#475569] dark:bg-[#11172A] dark:text-[#F1EFEA]"
               >
-                {dom}
-              </button>
-            ))}
+                {chapters.map((ch) => {
+                  const count = allProbes.filter(
+                    (p) => p.chapterNumber === ch.chapterNumber
+                  ).length;
+                  return (
+                    <option key={ch.chapterNumber} value={ch.chapterNumber}>
+                      الباب {ch.chapterNumber}: {ch.titleAr} ({count})
+                    </option>
+                  );
+                })}
+              </select>
+            )}
           </div>
-        )}
 
-        {/* Probes Ledger (Flat Hairline Rows — Zero Cards) */}
-        {loading ? (
-          <div className="py-10 text-center text-xs text-[#5C5A54]">جاري التحميل...</div>
-        ) : error ? (
-          <div className="py-10 text-center text-xs font-bold text-[#C83E2B]">{error}</div>
-        ) : (
-          <ol className="divide-y divide-[#D4D1C7] dark:divide-[#232732]">
-            {visibleProbes.map((p) => {
-              const revealed = Boolean(revealedIds[p.id]);
-              const mark = checkedIds[p.id];
-              const matchingChapter = chapters[Math.min(chapters.length - 1, Math.max(0, (p.unit || 1) - 1))];
+          {mode === 'chapter' && activeChapterMeta && activeBookPageId ? (
+            <button
+              type="button"
+              onClick={() => onJumpToPage(activeBookPageId)}
+              className="inline-flex items-center gap-1 font-semibold text-[#25788C] hover:underline dark:text-[#62C3D8]"
+            >
+              <BookOpen className="h-3.5 w-3.5" />
+              <span>صفحة الكتاب (ص {activeBookPageNum})</span>
+            </button>
+          ) : (
+            <span className="text-[11.5px] text-[#6B6860] dark:text-[#9BA5BE]">
+              7 أسئلة عشوائية من أبواب مختلفة
+            </span>
+          )}
+        </div>
 
-              return (
-                <li key={p.id} className="py-5">
-                  <div className="flex flex-wrap items-baseline justify-between gap-2 text-xs">
-                    <div className="flex items-baseline gap-2">
-                      <span className="font-mono font-extrabold text-[#25788C] dark:text-[#62C3D8]">
-                        {String(p.index).padStart(2, '0')}
-                      </span>
-                      <span className="font-extrabold">{p.skillNameAr}</span>
-                    </div>
-                    <span className="text-[11px] text-[#5C5A54] dark:text-[#9BA5BE]">
-                      {p.domainAr}
+        <p className="mb-4 text-[13.5px] font-bold text-[#1B1B1A] dark:text-[#F1EFEA]">
+          في كل حالة مما يلي انقر على الإجابة أو الإجابات الصحيحة، وبرّر اختيارك.
+        </p>
+
+        {/* Clean Flat Editorial Question Stream — Official Textbook Tokens */}
+        <ol className="divide-y divide-[#D4D1C7] border-t border-[#D4D1C7] dark:divide-[#2A3150] dark:border-[#2A3150]">
+          {activeProbes.map((probe) => {
+            const chosen = answers[probe.id];
+            const isAnswered = chosen !== undefined;
+            const isCorrect = isAnswered && probe.correctIndices.includes(chosen);
+
+            const colBaseStyle = [
+              'border-[#4E788A]/55 bg-[#62C3D8]/25 hover:bg-[#62C3D8]/45 dark:border-[#62C3D8]/35 dark:bg-[#62C3D8]/12 dark:hover:bg-[#62C3D8]/25',
+              'border-[#4E788A]/55 bg-[#F0D9C0]/45 hover:bg-[#F0D9C0]/75 dark:border-[#F0D9C0]/35 dark:bg-[#F0D9C0]/12 dark:hover:bg-[#F0D9C0]/25',
+              'border-[#4E788A]/55 bg-[#B9B8D8]/35 hover:bg-[#B9B8D8]/65 dark:border-[#B9B8D8]/35 dark:bg-[#B9B8D8]/12 dark:hover:bg-[#B9B8D8]/25',
+            ];
+
+            return (
+              <li key={probe.id} className="py-5">
+                {/* Flat Metadata & Return-to-Page Line */}
+                <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-xs text-[#4C4B47] dark:text-[#9BA5BE]">
+                  <div className="flex flex-wrap items-center gap-2 tabular-nums">
+                    <span className="font-extrabold text-[#B44B38] dark:text-[#FCA5A5]">
+                      س {probe.questionNumber}
                     </span>
-                  </div>
-
-                  <div className="mt-2.5 border-r-2 border-[#25788C] pr-3.5 text-sm leading-relaxed dark:border-[#62C3D8]">
-                    <MathText text={p.promptAr} />
-                  </div>
-
-                  <div className="mt-3 flex flex-wrap items-center gap-4 text-xs font-bold">
-                    <button
-                      type="button"
-                      onClick={() => toggleReveal(p.id)}
-                      className="inline-flex items-center gap-1 text-[#25788C] hover:underline dark:text-[#62C3D8]"
-                    >
-                      {revealed ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
-                      <span>{revealed ? 'إخفاء التصحيح' : 'إظهار التصحيح'}</span>
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setCheckedIds((prev) => ({
-                          ...prev,
-                          [p.id]: prev[p.id] === 'ok' ? 'retry' : 'ok',
-                        }))
-                      }
-                      className={`inline-flex items-center gap-1 ${
-                        mark === 'ok'
-                          ? 'text-[#2D6A4F] dark:text-[#6EE7B7]'
-                          : 'text-[#5C5A54] hover:text-[#2D6A4F] dark:text-[#9BA5BE]'
-                      }`}
-                    >
-                      <Check className="h-3.5 w-3.5" />
-                      <span>{mark === 'ok' ? 'تم الفهم' : 'تحديد كمفهوم'}</span>
-                    </button>
-
-                    {matchingChapter && (
-                      <button
-                        type="button"
-                        onClick={() => onJumpToPage(matchingChapter.introPageId)}
-                        className="inline-flex items-center gap-1 text-[#5C5A54] hover:text-[#1B1B1A] hover:underline dark:text-[#9BA5BE] dark:hover:text-[#F1EFEA]"
-                      >
-                        <BookOpen className="h-3.5 w-3.5" />
-                        <span>العودة إلى الدرس</span>
-                      </button>
+                    <span aria-hidden="true">·</span>
+                    <span>الباب {probe.chapterNumber}</span>
+                    <span aria-hidden="true">·</span>
+                    <span className="font-mono text-[11px]">{probe.skillId}</span>
+                    {probe.correctIndices.length > 1 && (
+                      <>
+                        <span aria-hidden="true">·</span>
+                        <span>أكثر من إجابة متكافئة صحيحة</span>
+                      </>
                     )}
                   </div>
 
-                  {revealed && (
-                    <div className="mt-3 space-y-2 border-t border-[#E8E5DC] pt-3 text-xs dark:border-[#1F2430]">
+                  <button
+                    type="button"
+                    onClick={() => onJumpToPage(probe.primaryReturnPageId)}
+                    className="bg-[#B9C0DA]/60 px-2 py-0.5 text-[11.5px] font-bold text-[#1B1B1A] transition-colors hover:bg-[#B9C0DA] dark:bg-[#2A3352] dark:text-[#E2E8F0] dark:hover:bg-[#364166]"
+                    title={`العودة إلى صفحة ${probe.primaryReturnPage} في الكتاب`}
+                  >
+                    المرجع: ص {probe.returnPages.join(' و ')}
+                  </button>
+                </div>
+
+                {/* Question Stem */}
+                <div className="mb-3.5 text-[15px] font-bold leading-relaxed text-[#1B1B1A] dark:text-[#F1EFEA]">
+                  <MathText text={probe.questionHtml} inlineOnly />
+                </div>
+
+                {/* 3 Flat Hairline Answer Strips (Official Column Tints) */}
+                <div className="grid gap-2 sm:grid-cols-3">
+                  {probe.optionsHtml.map((optText, idx) => {
+                    const isSelected = chosen === idx;
+                    const isOptionCorrect = probe.correctIndices.includes(idx);
+
+                    let optionStyle = colBaseStyle[idx] || colBaseStyle[0];
+                    if (isAnswered) {
+                      if (isSelected && isOptionCorrect) {
+                        optionStyle =
+                          'border-[#2D6A4F] bg-[#D7EED8] text-[#1B4332] ring-1 ring-inset ring-[#2D6A4F] dark:border-[#34D399] dark:bg-[#143528] dark:text-[#D1FAE5] dark:ring-[#34D399]';
+                      } else if (isSelected && !isOptionCorrect) {
+                        optionStyle =
+                          'border-[#C83E2B] bg-[#FCE2DF] text-[#7F1D1D] ring-1 ring-inset ring-[#C83E2B] dark:border-[#F87171] dark:bg-[#3B1518] dark:text-[#FECACA] dark:ring-[#F87171]';
+                      } else if (isOptionCorrect) {
+                        optionStyle =
+                          'border-dashed border-[#2D6A4F] bg-[#EBF7EC] text-[#1B1B1A] dark:border-[#34D399] dark:bg-[#143528]/50 dark:text-[#F1EFEA]';
+                      } else {
+                        optionStyle = `${colBaseStyle[idx] || colBaseStyle[0]} opacity-50`;
+                      }
+                    }
+
+                    return (
+                      <button
+                        key={idx}
+                        type="button"
+                        onClick={() => handleSelectOption(probe.id, idx)}
+                        className={`flex items-start gap-2 border px-2.5 py-2.5 text-right text-[13.5px] text-[#1B1B1A] transition-colors dark:text-[#F1EFEA] ${optionStyle}`}
+                      >
+                        <span className="mt-0.5 shrink-0 font-mono text-xs font-extrabold tabular-nums text-[#4C4B47] dark:text-[#9BA5BE]">
+                          ({idx + 1})
+                        </span>
+                        <div className="min-w-0 flex-1 overflow-x-auto leading-snug [text-wrap:pretty]">
+                          <MathText text={optText} inlineOnly />
+                        </div>
+                        {isAnswered && isSelected && (
+                          <span className="mt-0.5 shrink-0">
+                            {isOptionCorrect ? (
+                              <Check className="h-3.5 w-3.5" />
+                            ) : (
+                              <X className="h-3.5 w-3.5" />
+                            )}
+                          </span>
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {/* Flat Inline Justification Strip (Official #F7F2D9 Paper Tint) */}
+                {isAnswered && (
+                  <div className="mt-3 flex flex-wrap items-baseline justify-between gap-2 border-r-2 border-[#4E788A] bg-[#F7F2D9] px-3 py-2 text-xs leading-relaxed text-[#1B1B1A] dark:bg-[#1E2538] dark:text-[#E2E8F0]">
+                    <div className="flex items-start gap-1.5">
+                      {isCorrect ? (
+                        <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#2D6A4F] dark:text-[#6EE7B7]" />
+                      ) : (
+                        <X className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#C83E2B] dark:text-[#FCA5A5]" />
+                      )}
                       <div>
-                        <span className="font-bold text-[#2D6A4F] dark:text-[#6EE7B7]">الإجابة: </span>
-                        <MathText text={p.expectedAnswerAr || '—'} />
+                        <span
+                          className={`ml-1.5 font-extrabold ${
+                            isCorrect
+                              ? 'text-[#2D6A4F] dark:text-[#6EE7B7]'
+                              : 'text-[#C83E2B] dark:text-[#FCA5A5]'
+                          }`}
+                        >
+                          {isCorrect
+                            ? 'إجابة صحيحة —'
+                            : `إجابة خاطئة (الصحيح: ${probe.correctIndices.map((i) => `(${i + 1})`).join(' أو ')}) —`}
+                        </span>
+                        <MathText text={probe.explanationAr} inlineOnly />
                       </div>
-                      {p.commonTrapAr && (
-                        <div className="text-[#9E2D1E] dark:text-[#FCA5A5]">
-                          <span className="font-bold">تنبيه من خطأ شائع: </span>
-                          <MathText text={p.commonTrapAr} />
-                        </div>
-                      )}
-                      {p.hints.length > 0 && (
-                        <div className="text-[#5C5A54] dark:text-[#9BA5BE]">
-                          <span className="font-bold">توجيه: </span>
-                          <MathText text={p.hints[0]} />
-                        </div>
-                      )}
                     </div>
-                  )}
-                </li>
-              );
-            })}
-          </ol>
+
+                    {!isCorrect && (
+                      <div className="flex shrink-0 items-center gap-3 font-bold">
+                        <button
+                          type="button"
+                          onClick={() => onJumpToPage(probe.primaryReturnPageId)}
+                          className="text-[#25788C] underline underline-offset-4 hover:text-[#1B3B6F] dark:text-[#62C3D8]"
+                        >
+                          أعود إلى ص {probe.primaryReturnPage} ←
+                        </button>
+                        {onStartDiagnostic && (
+                          <button
+                            type="button"
+                            onClick={() => onStartDiagnostic(track)}
+                            className="text-[#4C4B47] hover:text-[#1B1B1A] hover:underline dark:text-[#9BA5BE]"
+                          >
+                            تشخيص {shortTrackLabel}
+                          </button>
+                        )}
+                      </div>
+                    )}
+                  </div>
+                )}
+              </li>
+            );
+          })}
+        </ol>
+
+        {/* Flat Review Strip inside the sheet when mistakes exist */}
+        {stats.reviewPages.length > 0 && (
+          <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-[#D4D1C7] pt-3 text-xs dark:border-[#2A3150]">
+            <span className="font-extrabold text-[#B44B38] dark:text-[#FCA5A5]">
+              عند الحاجة أعود إلى الصفحات:
+            </span>
+            {stats.reviewPages.map((rp, i) => (
+              <React.Fragment key={rp.page}>
+                {i > 0 && (
+                  <span aria-hidden="true" className="text-[#7F827B]">
+                    ·
+                  </span>
+                )}
+                <button
+                  type="button"
+                  onClick={() => onJumpToPage(rp.pageId)}
+                  className="font-bold text-[#25788C] underline underline-offset-4 hover:text-[#1B3B6F] dark:text-[#62C3D8]"
+                >
+                  ص {rp.page} (الباب {rp.chapter})
+                </button>
+              </React.Fragment>
+            ))}
+          </div>
         )}
-      </div>
+      </section>
     </div>
   );
 };

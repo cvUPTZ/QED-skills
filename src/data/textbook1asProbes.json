@@ -1,0 +1,869 @@
+{
+  "track": "1AS-ST",
+  "probes": [
+    {
+      "id": "1as-ch01-q01",
+      "chapterNumber": 1,
+      "chapterTitleAr": "الأعداد والحساب",
+      "questionNumber": 1,
+      "skillId": "1AS-001",
+      "checkPageNumber": 18,
+      "returnPages": [
+        10,
+        11
+      ],
+      "primaryReturnPage": 10,
+      "primaryReturnPageId": "page-p010",
+      "questionHtml": "ما هي أصغر مجموعة عددية ينتمي إليها العدد $\\sqrt{49}$؟",
+      "optionsHtml": [
+        "$\\mathbb{Q}$",
+        "$\\mathbb{R}$",
+        "$\\mathbb{N}$"
+      ],
+      "correctIndices": [
+        2
+      ],
+      "explanationAr": "لأن $\\sqrt{49} = 7$ وهو عدد طبيعي موجب، فأصغر مجموعة ينتمي إليها هي $\\mathbb{N}$ (وليس وجود رمز الجذر يعني أنه أصمّ)."
+    },
+    {
+      "id": "1as-ch01-q02",
+      "chapterNumber": 1,
+      "chapterTitleAr": "الأعداد والحساب",
+      "questionNumber": 2,
+      "skillId": "1AS-002",
+      "checkPageNumber": 18,
+      "returnPages": [
+        11,
+        14
+      ],
+      "primaryReturnPage": 11,
+      "primaryReturnPageId": "page-p011",
+      "questionHtml": "إذا كان $x = 2^3 \\times 3^2$ و $y = 2^2 \\times 3 \\times 5$، فإن $\\mathrm{PGCD}(x ; y)$ يساوي:",
+      "optionsHtml": [
+        "$2^3 \\times 3^2 \\times 5 = 360$",
+        "$2^2 \\times 3 = 12$",
+        "$2 \\times 3 = 6$"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "explanationAr": "لحساب القاسم المشترك الأكبر نأخذ العوامل الأولية المشتركة فقط وبأصغر أس: $2^2 \\times 3 = 12$، أما $360$ فهو المضاعف المشترك الأصغر $\\mathrm{PPCM}$."
+    },
+    {
+      "id": "1as-ch01-q03",
+      "chapterNumber": 1,
+      "chapterTitleAr": "الأعداد والحساب",
+      "questionNumber": 3,
+      "skillId": "1AS-003",
+      "checkPageNumber": 18,
+      "returnPages": [
+        12,
+        15
+      ],
+      "primaryReturnPage": 12,
+      "primaryReturnPageId": "page-p012",
+      "questionHtml": "الكتابة العلمية الصحيحة للعدد $45 \\times 10^{-3}$ هي:",
+      "optionsHtml": [
+        "$0,45 \\times 10^{-1}$",
+        "$4,5 \\times 10^{-2}$",
+        "$4,5 \\times 10^{-4}$"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "explanationAr": "لدينا $45 \\times 10^{-3} = (4,5 \\times 10^1) \\times 10^{-3} = 4,5 \\times 10^{1-3} = 4,5 \\times 10^{-2}$ لأن الجزء العشري يجب أن ينتمي إلى $[1 ; 10[$."
+    },
+    {
+      "id": "1as-ch01-q04",
+      "chapterNumber": 1,
+      "chapterTitleAr": "الأعداد والحساب",
+      "questionNumber": 4,
+      "skillId": "1AS-003",
+      "checkPageNumber": 18,
+      "returnPages": [
+        13,
+        15
+      ],
+      "primaryReturnPage": 13,
+      "primaryReturnPageId": "page-p013",
+      "questionHtml": "العبارة $\\sqrt{18} + \\sqrt{8} - \\sqrt{32}$ تساوي:",
+      "optionsHtml": [
+        "$\\sqrt{6}$",
+        "$\\sqrt{2}$",
+        "$3\\sqrt{2}$"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "explanationAr": "بتبسيط كل جذر: $\\sqrt{18} = 3\\sqrt{2}$ و $\\sqrt{8} = 2\\sqrt{2}$ و $\\sqrt{32} = 4\\sqrt{2}$، ومنه $(3 + 2 - 4)\\sqrt{2} = \\sqrt{2}$."
+    },
+    {
+      "id": "1as-ch02-q01",
+      "chapterNumber": 2,
+      "chapterTitleAr": "الترتيب - المجالات - القيمة المطلقة",
+      "questionNumber": 1,
+      "skillId": "1AS-004",
+      "checkPageNumber": 43,
+      "returnPages": [
+        36,
+        39
+      ],
+      "primaryReturnPage": 36,
+      "primaryReturnPageId": "page-p036",
+      "questionHtml": "إذا كان $2 \\le x \\le 5$ و $1 \\le y \\le 3$، فإن حصر الفرق $x - y$ هو:",
+      "optionsHtml": [
+        "$-1 \\le x - y \\le 2$",
+        "$1 \\le x - y \\le 2$",
+        "$-1 \\le x - y \\le 4$"
+      ],
+      "correctIndices": [
+        2
+      ],
+      "explanationAr": "لا نطرح المتباينتين طرفاً لطرف؛ نحصر أولاً $-3 \\le -y \\le -1$ ثم نجمعها مع $2 \\le x \\le 5$ فنجد $-1 \\le x - y \\le 4$."
+    },
+    {
+      "id": "1as-ch02-q02",
+      "chapterNumber": 2,
+      "chapterTitleAr": "الترتيب - المجالات - القيمة المطلقة",
+      "questionNumber": 2,
+      "skillId": "1AS-005",
+      "checkPageNumber": 43,
+      "returnPages": [
+        37,
+        40
+      ],
+      "primaryReturnPage": 37,
+      "primaryReturnPageId": "page-p037",
+      "questionHtml": "مركز $c$ ونصف قطر $r$ المجال $[-3 ; 7]$ هما على الترتيب:",
+      "optionsHtml": [
+        "$c = 2$ و $r = 5$",
+        "$c = 2$ و $r = 10$",
+        "$c = 5$ و $r = 2$"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "explanationAr": "المركز $c = \\frac{-3 + 7}{2} = 2$ ونصف القطر $r = \\frac{7 - (-3)}{2} = 5$، ومنه $x \\in [-3;7] \\iff |x - 2| \\le 5$."
+    },
+    {
+      "id": "1as-ch02-q03",
+      "chapterNumber": 2,
+      "chapterTitleAr": "الترتيب - المجالات - القيمة المطلقة",
+      "questionNumber": 3,
+      "skillId": "1AS-004",
+      "checkPageNumber": 43,
+      "returnPages": [
+        37,
+        39
+      ],
+      "primaryReturnPage": 37,
+      "primaryReturnPageId": "page-p037",
+      "questionHtml": "تقاطع المجالين $I = ]-2 ; 4]$ و $J = [1 ; 6[$ هو:",
+      "optionsHtml": [
+        "$]1 ; 4[$",
+        "$]-2 ; 6[$",
+        "$[1 ; 4]$"
+      ],
+      "correctIndices": [
+        2
+      ],
+      "explanationAr": "التقاطع $I \\cap J$ يضم الأعداد المشتركة بين المجالين معاً، وهي $[1 ; 4]$، بينما $]-2 ; 6[$ هو الاتحاد $I \\cup J$."
+    },
+    {
+      "id": "1as-ch02-q04",
+      "chapterNumber": 2,
+      "chapterTitleAr": "الترتيب - المجالات - القيمة المطلقة",
+      "questionNumber": 4,
+      "skillId": "1AS-005",
+      "checkPageNumber": 43,
+      "returnPages": [
+        38,
+        41
+      ],
+      "primaryReturnPage": 38,
+      "primaryReturnPageId": "page-p038",
+      "questionHtml": "مجموعة حلول المتراجحة $|x + 1| \\le 3$ في $\\mathbb{R}$ هي:",
+      "optionsHtml": [
+        "$[-4 ; 2]$",
+        "$[-2 ; 4]$",
+        "$[-3 ; 3]$"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "explanationAr": "$|x + 1| \\le 3 \\iff -3 \\le x + 1 \\le 3 \\iff -4 \\le x \\le 2$، أي المجال $[-4 ; 2]$."
+    },
+    {
+      "id": "1as-ch03-q01",
+      "chapterNumber": 3,
+      "chapterTitleAr": "عموميات على الدوال",
+      "questionNumber": 1,
+      "skillId": "1AS-006",
+      "checkPageNumber": 74,
+      "returnPages": [
+        63,
+        69
+      ],
+      "primaryReturnPage": 63,
+      "primaryReturnPageId": "page-p063",
+      "questionHtml": "مجموعة تعريف الدالة $k(x) = \\frac{1}{\\sqrt{x - 5}}$ هي:",
+      "optionsHtml": [
+        "$[5 ; +\\infty[$",
+        "$]5 ; +\\infty[$",
+        "$\\mathbb{R} \\setminus \\{5\\}$"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "explanationAr": "يجب أن يكون ما تحت الجذر موجباً تماماً لأنه في المقام: $x - 5 > 0 \\iff x > 5$، ومنه $D_k = ]5 ; +\\infty[$."
+    },
+    {
+      "id": "1as-ch03-q02",
+      "chapterNumber": 3,
+      "chapterTitleAr": "عموميات على الدوال",
+      "questionNumber": 2,
+      "skillId": "1AS-006",
+      "checkPageNumber": 74,
+      "returnPages": [
+        65,
+        70
+      ],
+      "primaryReturnPage": 65,
+      "primaryReturnPageId": "page-p065",
+      "questionHtml": "إذا كانت $f$ دالة فردية ومعرّفة على $[-4 ; 4]$ وكان $f(2) = -3$، فإن $f(-2)$ يساوي:",
+      "optionsHtml": [
+        "$3$",
+        "$0$",
+        "$-3$"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "explanationAr": "الدالة الفردية تحقق $f(-x) = -f(x)$ لكل $x$ من $D_f$، ومنه $f(-2) = -f(2) = -(-3) = 3$."
+    },
+    {
+      "id": "1as-ch03-q03",
+      "chapterNumber": 3,
+      "chapterTitleAr": "عموميات على الدوال",
+      "questionNumber": 3,
+      "skillId": "1AS-006",
+      "checkPageNumber": 74,
+      "returnPages": [
+        66,
+        71
+      ],
+      "primaryReturnPage": 66,
+      "primaryReturnPageId": "page-p066",
+      "questionHtml": "إذا كانت $f$ متناقصة تماماً على $[1 ; 5]$ وكان $2 < 4$، فإن:",
+      "optionsHtml": [
+        "$f(2) < f(4)$",
+        "$f(2) > f(4)$",
+        "$f(2) = f(4)$"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "explanationAr": "الدالة المتناقصة تماماً تعكس الترتيب: بما أن $2 < 4$ فإن $f(2) > f(4)$."
+    },
+    {
+      "id": "1as-ch03-q04",
+      "chapterNumber": 3,
+      "chapterTitleAr": "عموميات على الدوال",
+      "questionNumber": 4,
+      "skillId": "1AS-006",
+      "checkPageNumber": 74,
+      "returnPages": [
+        64,
+        69
+      ],
+      "primaryReturnPage": 64,
+      "primaryReturnPageId": "page-p064",
+      "questionHtml": "من أجل $f(x) = (x - 2)^2 - 1$ على $\\mathbb{R}$، القيمة الحدية الصغرى للدالة $f$ هي:",
+      "optionsHtml": [
+        "$2$ وتُبلغ عند $x = -1$",
+        "$1$ وتُبلغ عند $x = 2$",
+        "$-1$ وتُبلغ عند $x = 2$"
+      ],
+      "correctIndices": [
+        2
+      ],
+      "explanationAr": "بما أن $(x - 2)^2 \\ge 0$ فإن $f(x) \\ge -1$ لكل $x \\in \\mathbb{R}$ وتُبلغ عند $x = 2$، إذن القيمة الصغرى هي $-1$."
+    },
+    {
+      "id": "1as-ch04-q01",
+      "chapterNumber": 4,
+      "chapterTitleAr": "الدّوال المرجعية",
+      "questionNumber": 1,
+      "skillId": "1AS-007",
+      "checkPageNumber": 106,
+      "returnPages": [
+        92,
+        101
+      ],
+      "primaryReturnPage": 92,
+      "primaryReturnPageId": "page-p092",
+      "questionHtml": "إذا كان $a < b < 0$، فإن العلاقة الصحيحة بين $a^2$ و $b^2$ هي:",
+      "optionsHtml": [
+        "$a^2 = b^2$",
+        "$a^2 < b^2$",
+        "$a^2 > b^2$"
+      ],
+      "correctIndices": [
+        2
+      ],
+      "explanationAr": "الدالة مربع متناقصة تماماً على $]-\\infty ; 0]$، لذا فهي تعكس ترتيب العددين السالبين: $a < b < 0 \\implies a^2 > b^2$."
+    },
+    {
+      "id": "1as-ch04-q02",
+      "chapterNumber": 4,
+      "chapterTitleAr": "الدّوال المرجعية",
+      "questionNumber": 2,
+      "skillId": "1AS-007",
+      "checkPageNumber": 106,
+      "returnPages": [
+        94,
+        102
+      ],
+      "primaryReturnPage": 94,
+      "primaryReturnPageId": "page-p094",
+      "questionHtml": "إذا كان $0 < a < b$، فإن العلاقة الصحيحة بين $\\frac{1}{a}$ و $\\frac{1}{b}$ هي:",
+      "optionsHtml": [
+        "$\\frac{1}{a} \\le \\frac{1}{b}$",
+        "$\\frac{1}{a} > \\frac{1}{b}$",
+        "$\\frac{1}{a} < \\frac{1}{b}$"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "explanationAr": "الدالة مقلوب $x \\mapsto \\frac{1}{x}$ متناقصة تماماً على $]0 ; +\\infty[$، إذن تعكس الترتيب بين عددين موجبين."
+    },
+    {
+      "id": "1as-ch04-q03",
+      "chapterNumber": 4,
+      "chapterTitleAr": "الدّوال المرجعية",
+      "questionNumber": 3,
+      "skillId": "1AS-007",
+      "checkPageNumber": 106,
+      "returnPages": [
+        96,
+        103
+      ],
+      "primaryReturnPage": 96,
+      "primaryReturnPageId": "page-p096",
+      "questionHtml": "قيمة $\\cos\\left(\\frac{\\pi}{3}\\right)$ و $\\sin\\left(\\frac{\\pi}{6}\\right)$ على الدائرة المثلثية هي:",
+      "optionsHtml": [
+        "$\\frac{\\sqrt{3}}{2}$ لكلتيهما",
+        "$\\frac{\\sqrt{2}}{2}$ لكلتيهما",
+        "$\\frac{1}{2}$ لكلتيهما"
+      ],
+      "correctIndices": [
+        2
+      ],
+      "explanationAr": "بما أن $\\frac{\\pi}{3} + \\frac{\\pi}{6} = \\frac{\\pi}{2}$ فهما متتامتان، ولدينا $\\cos\\left(\\frac{\\pi}{3}\\right) = \\sin\\left(\\frac{\\pi}{6}\\right) = \\frac{1}{2}$."
+    },
+    {
+      "id": "1as-ch04-q04",
+      "chapterNumber": 4,
+      "chapterTitleAr": "الدّوال المرجعية",
+      "questionNumber": 4,
+      "skillId": "1AS-007",
+      "checkPageNumber": 106,
+      "returnPages": [
+        93,
+        101
+      ],
+      "primaryReturnPage": 93,
+      "primaryReturnPageId": "page-p093",
+      "questionHtml": "المنحنى البياني للدالة $g(x) = (x - 3)^2 + 1$ هو صورة منحنى الدالة مربع بانسحاب شعاعه:",
+      "optionsHtml": [
+        "$\\vec{u}(3 ; -1)$",
+        "$\\vec{u}(3 ; 1)$",
+        "$\\vec{u}(-3 ; 1)$"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "explanationAr": "الانتقال من $x^2$ إلى $(x - a)^2 + b$ يوافق انسحاباً بشعاع $\\vec{u}(a ; b)$، هنا $a = 3$ و $b = 1$."
+    },
+    {
+      "id": "1as-ch05-q01",
+      "chapterNumber": 5,
+      "chapterTitleAr": "المعادلات والمتراجحات",
+      "questionNumber": 1,
+      "skillId": "1AS-008",
+      "checkPageNumber": 134,
+      "returnPages": [
+        125,
+        129
+      ],
+      "primaryReturnPage": 125,
+      "primaryReturnPageId": "page-p125",
+      "questionHtml": "مجموعة حلول المعادلة $x^2 - 5x + 6 = 0$ في $\\mathbb{R}$ هي:",
+      "optionsHtml": [
+        "$\\{-2 ; -3\\}$",
+        "$\\{2 ; 3\\}$",
+        "$\\{1 ; 6\\}$"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "explanationAr": "بالتحليل نجد $(x - 2)(x - 3) = 0$ (أو بالمميّز $\\Delta = 25 - 24 = 1$)، ومنه الحلان هما $2$ و $3$."
+    },
+    {
+      "id": "1as-ch05-q02",
+      "chapterNumber": 5,
+      "chapterTitleAr": "المعادلات والمتراجحات",
+      "questionNumber": 2,
+      "skillId": "1AS-008",
+      "checkPageNumber": 134,
+      "returnPages": [
+        126,
+        130
+      ],
+      "primaryReturnPage": 126,
+      "primaryReturnPageId": "page-p126",
+      "questionHtml": "بعد اختزال $(x - 2)$ في العبارة $f(x) = \\frac{x^2 + x - 6}{x^2 - 4}$، هل تبقى $x = 2$ قيمة ممنوعة؟",
+      "optionsHtml": [
+        "تكون ممنوعة فقط إذا كان البسط موجباً",
+        "نعم، تبقى قيمة ممنوعة",
+        "لا، تصبح مقبولة بعد الاختزال"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "explanationAr": "القيم الممنوعة تُعيَّن دائماً من العبارة الأصلية قبل أي اختزال؛ لأن $x = 2$ تعدم المقام الأصلي $x^2 - 4$."
+    },
+    {
+      "id": "1as-ch05-q03",
+      "chapterNumber": 5,
+      "chapterTitleAr": "المعادلات والمتراجحات",
+      "questionNumber": 3,
+      "skillId": "1AS-009",
+      "checkPageNumber": 134,
+      "returnPages": [
+        127,
+        131
+      ],
+      "primaryReturnPage": 127,
+      "primaryReturnPageId": "page-p127",
+      "questionHtml": "مجموعة حلول المتراجحة $\\frac{x - 1}{x + 2} \\ge 0$ في $\\mathbb{R}$ هي:",
+      "optionsHtml": [
+        "$]-\\infty ; -2[ \\cup [1 ; +\\infty[$",
+        "$]-\\infty ; -2] \\cup [1 ; +\\infty[$",
+        "$]-2 ; 1]$"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "explanationAr": "بجدول الإشارة: حاصل القسمة موجب أو معدوم خارج الجذرين، مع استثناء القيمة الممنوعة $x = -2$ وإدخال $x = 1$."
+    },
+    {
+      "id": "1as-ch05-q04",
+      "chapterNumber": 5,
+      "chapterTitleAr": "المعادلات والمتراجحات",
+      "questionNumber": 4,
+      "skillId": "1AS-008",
+      "checkPageNumber": 134,
+      "returnPages": [
+        125,
+        129
+      ],
+      "primaryReturnPage": 125,
+      "primaryReturnPageId": "page-p125",
+      "questionHtml": "حلول المعادلة $2x^2 - 3x - 2 = 0$ في $\\mathbb{R}$ هي:",
+      "optionsHtml": [
+        "$\\{1 ; 2\\}$",
+        "$\\left\\{-\\frac{1}{2} ; 2\\right\\}$",
+        "$\\left\\{\\frac{1}{2} ; -2\\right\\}$"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "explanationAr": "المميّز $\\Delta = (-3)^2 - 4(2)(-2) = 25 = 5^2$، ومنه $x_1 = \\frac{3 - 5}{4} = -\\frac{1}{2}$ و $x_2 = \\frac{3 + 5}{4} = 2$."
+    },
+    {
+      "id": "1as-ch06-q01",
+      "chapterNumber": 6,
+      "chapterTitleAr": "الإحصاء",
+      "questionNumber": 1,
+      "skillId": "1AS-014",
+      "checkPageNumber": 174,
+      "returnPages": [
+        150,
+        166
+      ],
+      "primaryReturnPage": 150,
+      "primaryReturnPageId": "page-p150",
+      "questionHtml": "سلسلتان إحصائيتان لهما نفس الوسط الحسابي $\\bar{x} = 12$، انحراف الأولى $\\sigma_1 = 1,5$ وانحراف الثانية $\\sigma_2 = 4,2$. أيهما أكثر تجانساً؟",
+      "optionsHtml": [
+        "السلسلة الأولى",
+        "السلسلة الثانية",
+        "لهما نفس التجانس لأن الوسط متساوٍ"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "explanationAr": "كلّما كان الانحراف المعياري $\\sigma$ أصغر كان تشتّت القيم حول الوسط أقل، وبالتالي السلسلة الأولى أكثر تجانساً."
+    },
+    {
+      "id": "1as-ch06-q02",
+      "chapterNumber": 6,
+      "chapterTitleAr": "الإحصاء",
+      "questionNumber": 2,
+      "skillId": "1AS-014",
+      "checkPageNumber": 174,
+      "returnPages": [
+        152,
+        167
+      ],
+      "primaryReturnPage": 152,
+      "primaryReturnPageId": "page-p152",
+      "questionHtml": "للسلسلة المرتّبة $8 ; 10 ; 12 ; 14 ; 16$، الوسط الحسابي $\\bar{x}$ والتباين $V$ هما:",
+      "optionsHtml": [
+        "$\\bar{x} = 12$ و $V = 4$",
+        "$\\bar{x} = 12$ و $V = 8$",
+        "$\\bar{x} = 10$ و $V = 8$"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "explanationAr": "الوسط $\\bar{x} = \\frac{60}{5} = 12$، والتباين $V = \\frac{(-4)^2 + (-2)^2 + 0^2 + 2^2 + 4^2}{5} = \\frac{40}{5} = 8$."
+    },
+    {
+      "id": "1as-ch06-q03",
+      "chapterNumber": 6,
+      "chapterTitleAr": "الإحصاء",
+      "questionNumber": 3,
+      "skillId": "1AS-014",
+      "checkPageNumber": 174,
+      "returnPages": [
+        154,
+        168
+      ],
+      "primaryReturnPage": 154,
+      "primaryReturnPageId": "page-p154",
+      "questionHtml": "إذا أضفنا العدد $3$ إلى كل قيمة في سلسلة إحصائية وسطها $\\bar{x}$ وانحرافها $\\sigma$، فإن:",
+      "optionsHtml": [
+        "يبقى كل من الوسط والانحراف ثابتين",
+        "الوسط يصبح $\\bar{x} + 3$ والانحراف يبقى $\\sigma$",
+        "الوسط يصبح $\\bar{x} + 3$ والانحراف يصبح $\\sigma + 3$"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "explanationAr": "إضافة ثابت لكل القيم يُزيح الوسط الحسابي بنفس الثابت، بينما لا يغيّر المسافات بين القيم والوسط فيبقى الانحراف المعياري $\\sigma$ ثابتاً."
+    },
+    {
+      "id": "1as-ch06-q04",
+      "chapterNumber": 6,
+      "chapterTitleAr": "الإحصاء",
+      "questionNumber": 4,
+      "skillId": "1AS-015",
+      "checkPageNumber": 174,
+      "returnPages": [
+        160,
+        170
+      ],
+      "primaryReturnPage": 160,
+      "primaryReturnPageId": "page-p160",
+      "questionHtml": "عند رمي زهرة نرد متوازنة $6000$ مرة، نتوقع ظهور الوجه «6»:",
+      "optionsHtml": [
+        "بتواتر قريب من $\\frac{1}{6}$ مع تذبذب طبيعي",
+        "$1000$ مرة بالضبط حتماً",
+        "بتواتر يتناقص كلما زاد عدد الرميات"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "explanationAr": "بسبب تذبذب العينات لا يُشترط ظهور الوجه 1000 مرة بالضبط، لكن التواتر يستقر قريباً من الاحتمال النظري $\\frac{1}{6}$ كلما كبر حجم العينة."
+    },
+    {
+      "id": "1as-ch07-q01",
+      "chapterNumber": 7,
+      "chapterTitleAr": "الهندسة الفضائية",
+      "questionNumber": 1,
+      "skillId": "1AS-011",
+      "checkPageNumber": 206,
+      "returnPages": [
+        188,
+        195
+      ],
+      "primaryReturnPage": 188,
+      "primaryReturnPageId": "page-p188",
+      "questionHtml": "لكي يكون مستقيم $(d)$ عمودياً على مستوٍ $(P)$، يكفي أن يكون $(d)$ عمودياً على:",
+      "optionsHtml": [
+        "مستقيمين متقاطعين محتويين في $(P)$",
+        "مستقيمين متوازيين محتويين في $(P)$",
+        "مستقيم واحد محتوى في $(P)$"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "explanationAr": "شرط تعامد مستقيم مع مستوٍ هو تعامده مع مستقيمين متقاطعين (غير متوازيين) محتويين في ذلك المستوي."
+    },
+    {
+      "id": "1as-ch07-q02",
+      "chapterNumber": 7,
+      "chapterTitleAr": "الهندسة الفضائية",
+      "questionNumber": 2,
+      "skillId": "1AS-011",
+      "checkPageNumber": 206,
+      "returnPages": [
+        189,
+        196
+      ],
+      "primaryReturnPage": 189,
+      "primaryReturnPageId": "page-p189",
+      "questionHtml": "مستقيمان في الفضاء ليسا من نفس المستوي يُسمّيان:",
+      "optionsHtml": [
+        "مستقيمين متقاطعين",
+        "مستقيمين ليسا من نفس المستوي (لا يتقاطعان ولا يتوازيان)",
+        "مستقيمين متوازيين"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "explanationAr": "في الفضاء، إذا لم يشترك مستقيمان في مستوٍ واحد فهما لا يتقاطعان ولا يتوازيان."
+    },
+    {
+      "id": "1as-ch07-q03",
+      "chapterNumber": 7,
+      "chapterTitleAr": "الهندسة الفضائية",
+      "questionNumber": 3,
+      "skillId": "1AS-011",
+      "checkPageNumber": 206,
+      "returnPages": [
+        190,
+        197
+      ],
+      "primaryReturnPage": 190,
+      "primaryReturnPageId": "page-p190",
+      "questionHtml": "إذا كان المستوي $(P)$ يوازي المستوي $(Q)$ وقطعهما مستوٍ ثالث $(R)$، فإن مستقيمي التقاطع:",
+      "optionsHtml": [
+        "متوازيان",
+        "متقاطعان حتماً",
+        "متعامدان حتماً"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "explanationAr": "كل مستوٍ يقطع مستويين متوازيين يقطعهما وفق مستقيمين متوازيين."
+    },
+    {
+      "id": "1as-ch07-q04",
+      "chapterNumber": 7,
+      "chapterTitleAr": "الهندسة الفضائية",
+      "questionNumber": 4,
+      "skillId": "1AS-011",
+      "checkPageNumber": 206,
+      "returnPages": [
+        191,
+        198
+      ],
+      "primaryReturnPage": 191,
+      "primaryReturnPageId": "page-p191",
+      "questionHtml": "في مكعب $ABCDEFGH$، المستقيم $(AE)$ بالنسبة للمستوي $(EFGH)$ يكون:",
+      "optionsHtml": [
+        "عمودياً عليه",
+        "محتوى فيه",
+        "موازياً له تماماً"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "explanationAr": "الحرف $(AE)$ عمودي على $(EF)$ و $(EH)$ المتقاطعين في $E$ والمحتويين في القاعدة $(EFGH)$، إذن $(AE) \\perp (EFGH)$."
+    },
+    {
+      "id": "1as-ch08-q01",
+      "chapterNumber": 8,
+      "chapterTitleAr": "الهندسة المستوية",
+      "questionNumber": 1,
+      "skillId": "1AS-010",
+      "checkPageNumber": 242,
+      "returnPages": [
+        226,
+        236
+      ],
+      "primaryReturnPage": 226,
+      "primaryReturnPageId": "page-p226",
+      "questionHtml": "إذا كان مثلثان متشابهين بنسبة تشابه $k = 3$، فإن نسبة مساحتيهما تساوي:",
+      "optionsHtml": [
+        "$9$",
+        "$6$",
+        "$3$"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "explanationAr": "عند تشابه مثلثين بنسبة $k$ تضرب الأطوال في $k$ وتُضرب المساحات في $k^2 = 3^2 = 9$."
+    },
+    {
+      "id": "1as-ch08-q02",
+      "chapterNumber": 8,
+      "chapterTitleAr": "الهندسة المستوية",
+      "questionNumber": 2,
+      "skillId": "1AS-010",
+      "checkPageNumber": 242,
+      "returnPages": [
+        227,
+        237
+      ],
+      "primaryReturnPage": 227,
+      "primaryReturnPageId": "page-p227",
+      "questionHtml": "لإثبات تشابه مثلثين، يكفي إثبات:",
+      "optionsHtml": [
+        "تقايس زاويتين من الأول مع زاويتين من الثاني",
+        "تساوي مساحتيهما فقط",
+        "تقايس ضلع واحد وزاوية واحدة"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "explanationAr": "الحالة الأولى لتشابه مثلثين: إذا تقايست زاويتان من مثلث مع زاويتين من مثلث آخر فالمثلثان متشابهان."
+    },
+    {
+      "id": "1as-ch08-q03",
+      "chapterNumber": 8,
+      "chapterTitleAr": "الهندسة المستوية",
+      "questionNumber": 3,
+      "skillId": "1AS-010",
+      "checkPageNumber": 242,
+      "returnPages": [
+        228,
+        238
+      ],
+      "primaryReturnPage": 228,
+      "primaryReturnPageId": "page-p228",
+      "questionHtml": "في مثلثين متشابهين $ABC$ (قائم في $A$) و $EDC$ (قائم في $E$) مع تقايس $\\widehat{ACB} = \\widehat{ECD}$، الضلع المناظر لـ $[AC]$ هو:",
+      "optionsHtml": [
+        "$[DC]$",
+        "$[EC]$",
+        "$[ED]$"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "explanationAr": "الرؤوس المتناظرة هي $A \\leftrightarrow E$ و $C \\leftrightarrow C$ و $B \\leftrightarrow D$، ومنه الضلع المناظر لـ $[AC]$ هو $[EC]$."
+    },
+    {
+      "id": "1as-ch08-q04",
+      "chapterNumber": 8,
+      "chapterTitleAr": "الهندسة المستوية",
+      "questionNumber": 4,
+      "skillId": "1AS-010",
+      "checkPageNumber": 242,
+      "returnPages": [
+        229,
+        239
+      ],
+      "primaryReturnPage": 229,
+      "primaryReturnPageId": "page-p229",
+      "questionHtml": "في كل رباعي مرسوم داخل دائرة (رباعي دائري)، مجموع قيسي كل زاويتين متقابلتين يساوي:",
+      "optionsHtml": [
+        "$180^\\circ$",
+        "$90^\\circ$",
+        "$360^\\circ$"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "explanationAr": "في كل رباعي مرسوم داخل دائرة، كل زاويتين متقابلتين متكاملتان أي مجموع قيسيهما $180^\\circ$."
+    },
+    {
+      "id": "1as-ch09-q01",
+      "chapterNumber": 9,
+      "chapterTitleAr": "الحساب الشعاعي والهندسة التحليلية",
+      "questionNumber": 1,
+      "skillId": "1AS-012",
+      "checkPageNumber": 274,
+      "returnPages": [
+        264,
+        269
+      ],
+      "primaryReturnPage": 264,
+      "primaryReturnPageId": "page-p264",
+      "questionHtml": "لكي يكون الرباعي $ABCD$ متوازي أضلاع، نتحقق من المساواة الشعاعية:",
+      "optionsHtml": [
+        "$\\overrightarrow{AB} = \\overrightarrow{CD}$",
+        "$\\overrightarrow{AC} = \\overrightarrow{BD}$",
+        "$\\overrightarrow{AB} = \\overrightarrow{DC}$"
+      ],
+      "correctIndices": [
+        2
+      ],
+      "explanationAr": "انتبه لترتيب الرؤوس: في متوازي الأضلاع $ABCD$ يكون $\\overrightarrow{AB} = \\overrightarrow{DC}$، بينما $\\overrightarrow{AB} = \\overrightarrow{CD}$ يعطي $ABDC$."
+    },
+    {
+      "id": "1as-ch09-q02",
+      "chapterNumber": 9,
+      "chapterTitleAr": "الحساب الشعاعي والهندسة التحليلية",
+      "questionNumber": 2,
+      "skillId": "1AS-012",
+      "checkPageNumber": 274,
+      "returnPages": [
+        265,
+        270
+      ],
+      "primaryReturnPage": 265,
+      "primaryReturnPageId": "page-p265",
+      "questionHtml": "الشعاعان $\\vec{u}(2 ; -3)$ و $\\vec{v}(-4 ; 6)$ هما:",
+      "optionsHtml": [
+        "متعامدان لأن إحداثياتهما مختلفة الإشارة",
+        "غير مرتبطين خطياً",
+        "مرتبطان خطياً لأن $2(6) - (-3)(-4) = 0$"
+      ],
+      "correctIndices": [
+        2
+      ],
+      "explanationAr": "شرط الارتباط الخطي هو $xy' - x'y = 0$: هنا $2 \\times 6 - (-3) \\times (-4) = 0$ (كما أن $\\vec{v} = -2\\vec{u}$)."
+    },
+    {
+      "id": "1as-ch09-q03",
+      "chapterNumber": 9,
+      "chapterTitleAr": "الحساب الشعاعي والهندسة التحليلية",
+      "questionNumber": 3,
+      "skillId": "1AS-013",
+      "checkPageNumber": 274,
+      "returnPages": [
+        266,
+        271
+      ],
+      "primaryReturnPage": 266,
+      "primaryReturnPageId": "page-p266",
+      "questionHtml": "معامل توجيه المستقيم المار بالنقطتين $A(-2 ; 2)$ و $C(4 ; 0)$ هو:",
+      "optionsHtml": [
+        "$-\\frac{1}{3}$",
+        "$\\frac{1}{3}$",
+        "$-3$"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "explanationAr": "معامل التوجيه $a = \\frac{y_C - y_A}{x_C - x_A} = \\frac{0 - 2}{4 - (-2)} = \\frac{-2}{6} = -\\frac{1}{3}$."
+    },
+    {
+      "id": "1as-ch09-q04",
+      "chapterNumber": 9,
+      "chapterTitleAr": "الحساب الشعاعي والهندسة التحليلية",
+      "questionNumber": 4,
+      "skillId": "1AS-013",
+      "checkPageNumber": 274,
+      "returnPages": [
+        267,
+        272
+      ],
+      "primaryReturnPage": 267,
+      "primaryReturnPageId": "page-p267",
+      "questionHtml": "شعاع توجيه المستقيم ذي المعادلة الديكارتية $2x - 3y + 5 = 0$ هو:",
+      "optionsHtml": [
+        "$\\vec{u}(2 ; -3)$",
+        "$\\vec{u}(3 ; 2)$",
+        "$\\vec{u}(-3 ; 2)$"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "explanationAr": "للمستقيم $ax + by + c = 0$ شعاع توجيه $\\vec{u}(-b ; a)$، هنا $a = 2$ و $b = -3$ فيكون $\\vec{u}(3 ; 2)$."
+    }
+  ]
+}

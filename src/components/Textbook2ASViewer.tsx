@@ -1000,6 +1000,7 @@ export const Textbook2ASViewer: React.FC<Textbook2ASViewerProps> = ({
               <TextbookTrackProbesPanel
                 track="2AS-SCI"
                 levelLabelAr="السنة الثانية ثانوي"
+                initialChapter={activeChapterNum}
                 chapters={TEXTBOOK_2AS_CHAPTERS}
                 onJumpToPage={(pageId) => {
                   setViewMode('reader');

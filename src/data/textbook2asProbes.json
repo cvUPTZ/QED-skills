@@ -1,0 +1,1013 @@
+{
+  "track": "2AS-SCI",
+  "probes": [
+    {
+      "id": "2as-ch01-q01",
+      "chapterNumber": 1,
+      "chapterTitleAr": "الدوال العددية",
+      "questionNumber": 1,
+      "skillId": "2AS-001",
+      "checkPageNumber": 26,
+      "returnPages": [
+        10,
+        22
+      ],
+      "primaryReturnPage": 10,
+      "primaryReturnPageId": "page-p010",
+      "questionHtml": "إذا كانت $u(x) = x - 3$ و $v(x) = \\sqrt{x}$، فإن مجموعة تعريف الدالة المركّبة $v \\circ u$ هي:",
+      "optionsHtml": [
+        "$[0 ; +\\infty[$",
+        "$[3 ; +\\infty[$",
+        "$\\mathbb{R}$"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "explanationAr": "$x \\in D_{v \\circ u} \\iff x \\in D_u$ و $u(x) \\in D_v$، أي $x - 3 \\ge 0 \\iff x \\ge 3$، ومنه $D_{v \\circ u} = [3 ; +\\infty[$."
+    },
+    {
+      "id": "2as-ch01-q02",
+      "chapterNumber": 1,
+      "chapterTitleAr": "الدوال العددية",
+      "questionNumber": 2,
+      "skillId": "2AS-001",
+      "checkPageNumber": 26,
+      "returnPages": [
+        12,
+        22
+      ],
+      "primaryReturnPage": 12,
+      "primaryReturnPageId": "page-p012",
+      "questionHtml": "إذا كانت $u$ متناقصة تماماً على $I$ وكانت $v$ متناقصة تماماً على $u(I)$، فإن الدالة المركّبة $v \\circ u$ تكون على $I$:",
+      "optionsHtml": [
+        "ثابتة",
+        "متناقصة تماماً",
+        "متزايدة تماماً"
+      ],
+      "correctIndices": [
+        2
+      ],
+      "explanationAr": "تركيب دالتين لهما نفس اتجاه التغير (كلتاهما متزايدتان أو كلتاهما متناقصتان) يعطي دالة متزايدة تماماً."
+    },
+    {
+      "id": "2as-ch01-q03",
+      "chapterNumber": 1,
+      "chapterTitleAr": "الدوال العددية",
+      "questionNumber": 3,
+      "skillId": "2AS-001",
+      "checkPageNumber": 26,
+      "returnPages": [
+        14,
+        23
+      ],
+      "primaryReturnPage": 14,
+      "primaryReturnPageId": "page-p014",
+      "questionHtml": "إذا كان $f(x) = u(x - 2) + 5$، فإن $(C_f)$ هو صورة $(C_u)$ بالانسحاب الذي شعاعه:",
+      "optionsHtml": [
+        "$\\vec{w}(-2 ; 5)$",
+        "$\\vec{w}(2 ; 5)$",
+        "$\\vec{w}(2 ; -5)$"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "explanationAr": "العلاقة $f(x) = u(x - a) + b$ تقابل انسحاباً بشعاع $\\vec{w}(a ; b)$، هنا $\\vec{w}(2 ; 5)$."
+    },
+    {
+      "id": "2as-ch02-q01",
+      "chapterNumber": 2,
+      "chapterTitleAr": "الدوال كثيرات الحدود",
+      "questionNumber": 1,
+      "skillId": "2AS-002",
+      "checkPageNumber": 52,
+      "returnPages": [
+        38,
+        48
+      ],
+      "primaryReturnPage": 38,
+      "primaryReturnPageId": "page-p038",
+      "questionHtml": "إذا كان لثلاثي الحدود $ax^2 + bx + c$ ($a \\ne 0$) مميّز $\\Delta < 0$، فإن إشارته على $\\mathbb{R}$ تكون:",
+      "optionsHtml": [
+        "من نفس إشارة $a$ على كل $\\mathbb{R}$",
+        "معدومة عند $x = -\\frac{b}{2a}$",
+        "عكس إشارة $a$ على كل $\\mathbb{R}$"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "explanationAr": "عندما $\\Delta < 0$ لا ينعدم ثلاثي الحدود أبداً في $\\mathbb{R}$ ويحتفظ بإشارة معامله الرئيسي $a$ على كل $\\mathbb{R}$."
+    },
+    {
+      "id": "2as-ch02-q02",
+      "chapterNumber": 2,
+      "chapterTitleAr": "الدوال كثيرات الحدود",
+      "questionNumber": 2,
+      "skillId": "2AS-003",
+      "checkPageNumber": 52,
+      "returnPages": [
+        40,
+        49
+      ],
+      "primaryReturnPage": 40,
+      "primaryReturnPageId": "page-p040",
+      "questionHtml": "من أجل كثير الحدود $P(x) = x^3 - 3x + 2$، بما أن $P(1) = 0$ فإن $P(x)$ يقبل القسمة على:",
+      "optionsHtml": [
+        "$(x + 1)$",
+        "$(x - 1)$",
+        "$(x - 2)$"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "explanationAr": "إذا كان $\\alpha$ جذراً لكثير حدود $P(x)$ (أي $P(\\alpha) = 0$) فإنه يقبل التحليل $P(x) = (x - \\alpha)Q(x)$، هنا $(x - 1)$."
+    },
+    {
+      "id": "2as-ch02-q03",
+      "chapterNumber": 2,
+      "chapterTitleAr": "الدوال كثيرات الحدود",
+      "questionNumber": 3,
+      "skillId": "2AS-002",
+      "checkPageNumber": 52,
+      "returnPages": [
+        42,
+        48
+      ],
+      "primaryReturnPage": 42,
+      "primaryReturnPageId": "page-p042",
+      "questionHtml": "إذا كان $x_1$ و $x_2$ جذرَي المعادلة $2x^2 - 7x + 3 = 0$، فإن مجموعهما $S$ وجداءهما $P$ هما:",
+      "optionsHtml": [
+        "$S = 7$ و $P = 3$",
+        "$S = -\\frac{7}{2}$ و $P = \\frac{3}{2}$",
+        "$S = \\frac{7}{2}$ و $P = \\frac{3}{2}$"
+      ],
+      "correctIndices": [
+        2
+      ],
+      "explanationAr": "مجموع الجذرين $S = -\\frac{b}{a} = \\frac{7}{2}$ وجداؤهما $P = \\frac{c}{a} = \\frac{3}{2}$."
+    },
+    {
+      "id": "2as-ch03-q01",
+      "chapterNumber": 3,
+      "chapterTitleAr": "الاشتقاقية",
+      "questionNumber": 1,
+      "skillId": "2AS-004",
+      "checkPageNumber": 82,
+      "returnPages": [
+        64,
+        78
+      ],
+      "primaryReturnPage": 64,
+      "primaryReturnPageId": "page-p064",
+      "questionHtml": "من أجل الدالة $f(x) = \\frac{x^2 - 3x + 3}{x - 2}$، قيمتا $f(0)$ و $f'(0)$ هما:",
+      "optionsHtml": [
+        "$f(0) = \\frac{3}{2}$ و $f'(0) = -\\frac{3}{4}$",
+        "$f(0) = -\\frac{3}{2}$ و $f'(0) = \\frac{3}{4}$",
+        "$f(0) = -\\frac{3}{2}$ و $f'(0) = -\\frac{3}{4}$"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "explanationAr": "$f(0) = \\frac{3}{-2} = -\\frac{3}{2}$، و $f'(x) = \\frac{x^2 - 4x + 3}{(x - 2)^2}$ ومنه $f'(0) = \\frac{3}{4}$."
+    },
+    {
+      "id": "2as-ch03-q02",
+      "chapterNumber": 3,
+      "chapterTitleAr": "الاشتقاقية",
+      "questionNumber": 2,
+      "skillId": "2AS-004",
+      "checkPageNumber": 82,
+      "returnPages": [
+        66,
+        78
+      ],
+      "primaryReturnPage": 66,
+      "primaryReturnPageId": "page-p066",
+      "questionHtml": "معادلة المماس $(T)$ لمنحنى دالة $f$ عند النقطة ذات الفاصلة $x_0$ هي:",
+      "optionsHtml": [
+        "$y = f(x_0)(x - x_0) + f'(x_0)$",
+        "$y = f'(x_0)x + f(x_0)$",
+        "$y = f'(x_0)(x - x_0) + f(x_0)$"
+      ],
+      "correctIndices": [
+        2
+      ],
+      "explanationAr": "المماس عند $x_0$ معامل توجيهه $f'(x_0)$ ويمر بـ $(x_0 ; f(x_0))$، فمعادلته $y = f'(x_0)(x - x_0) + f(x_0)$."
+    },
+    {
+      "id": "2as-ch03-q03",
+      "chapterNumber": 3,
+      "chapterTitleAr": "الاشتقاقية",
+      "questionNumber": 3,
+      "skillId": "2AS-005",
+      "checkPageNumber": 82,
+      "returnPages": [
+        70,
+        79
+      ],
+      "primaryReturnPage": 70,
+      "primaryReturnPageId": "page-p070",
+      "questionHtml": "مشتقة الدالة $g(x) = \\frac{1}{x - 2}$ على $\\mathbb{R} \\setminus \\{2\\}$ هي:",
+      "optionsHtml": [
+        "$g'(x) = \\frac{1}{(x - 2)^2}$",
+        "$g'(x) = \\frac{-1}{(x - 2)^2}$",
+        "$g'(x) = \\frac{-2}{(x - 2)^2}$"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "explanationAr": "باستعمال قاعدة مشتقة المقلوب $\\left(\\frac{1}{v}\\right)' = \\frac{-v'}{v^2}$ ومع $v'(x) = 1$ نجد $g'(x) = \\frac{-1}{(x - 2)^2}$."
+    },
+    {
+      "id": "2as-ch04-q01",
+      "chapterNumber": 4,
+      "chapterTitleAr": "تطبيقات الاشتقاقية",
+      "questionNumber": 1,
+      "skillId": "2AS-005",
+      "checkPageNumber": 103,
+      "returnPages": [
+        94,
+        100
+      ],
+      "primaryReturnPage": 94,
+      "primaryReturnPageId": "page-p094",
+      "questionHtml": "تقبل الدالة $f$ قيمة حدية محلية عند $x_0$ إذا انعدمت $f'$ عند $x_0$:",
+      "optionsHtml": [
+        "فقط إذا كان $f(x_0) = 0$",
+        "مع تغيير إشارتها عند $x_0$",
+        "دون اشتراط تغيير الإشارة"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "explanationAr": "انعدام $f'(x_0)$ وحده لا يكفي (مثال $x^3$ عند $0$)؛ بل يجب أن تنعدم $f'$ وتغيّر إشارتها عند $x_0$."
+    },
+    {
+      "id": "2as-ch04-q02",
+      "chapterNumber": 4,
+      "chapterTitleAr": "تطبيقات الاشتقاقية",
+      "questionNumber": 2,
+      "skillId": "2AS-005",
+      "checkPageNumber": 103,
+      "returnPages": [
+        95,
+        100
+      ],
+      "primaryReturnPage": 95,
+      "primaryReturnPageId": "page-p095",
+      "questionHtml": "إذا كانت $f'(x) < 0$ لكل $x \\in ]a ; b[$، فإن الدالة $f$ تكون على $[a ; b]$:",
+      "optionsHtml": [
+        "سالبة تماماً",
+        "متناقصة تماماً",
+        "متزايدة تماماً"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "explanationAr": "إشارة $f'$ تحدد اتجاه تغير $f$ (وليست إشارة $f$)؛ بما أن $f'(x) < 0$ فإن $f$ متناقصة تماماً."
+    },
+    {
+      "id": "2as-ch04-q03",
+      "chapterNumber": 4,
+      "chapterTitleAr": "تطبيقات الاشتقاقية",
+      "questionNumber": 3,
+      "skillId": "2AS-005",
+      "checkPageNumber": 103,
+      "returnPages": [
+        96,
+        101
+      ],
+      "primaryReturnPage": 96,
+      "primaryReturnPageId": "page-p096",
+      "questionHtml": "إذا كانت $f(x) = x^3 - 3x$، فإن $f'(x) = 3(x - 1)(x + 1)$، ومنه للدالة $f$ قيمة حدية صغرى محلية عند:",
+      "optionsHtml": [
+        "$x = 1$",
+        "$x = -1$",
+        "$x = 0$"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "explanationAr": "$f'$ سالبة على $]-1 ; 1[$ وموجبة على $]1 ; +\\infty[$، أي تتناقص ثم تتزايد عند $x = 1$ فهي قيمة حدية صغرى محلية."
+    },
+    {
+      "id": "2as-ch05-q01",
+      "chapterNumber": 5,
+      "chapterTitleAr": "النهايات",
+      "questionNumber": 1,
+      "skillId": "2AS-006",
+      "checkPageNumber": 131,
+      "returnPages": [
+        112,
+        128
+      ],
+      "primaryReturnPage": 112,
+      "primaryReturnPageId": "page-p112",
+      "questionHtml": "نهاية الدالة الناطقة $\\lim_{x \\to +\\infty} \\frac{2x^2 - 3x + 1}{x^2 + 5}$ تساوي:",
+      "optionsHtml": [
+        "$2$",
+        "$+\\infty$",
+        "$\\frac{1}{5}$"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "explanationAr": "نهاية دالة ناطقة عند $\\pm\\infty$ هي نهاية حاصل قسمة أكبر حدّين: $\\lim_{x \\to +\\infty} \\frac{2x^2}{x^2} = 2$."
+    },
+    {
+      "id": "2as-ch05-q02",
+      "chapterNumber": 5,
+      "chapterTitleAr": "النهايات",
+      "questionNumber": 2,
+      "skillId": "2AS-007",
+      "checkPageNumber": 131,
+      "returnPages": [
+        118,
+        129
+      ],
+      "primaryReturnPage": 118,
+      "primaryReturnPageId": "page-p118",
+      "questionHtml": "إذا كانت $\\lim_{x \\to 2^+} f(x) = +\\infty$، فإن $(C_f)$ يقبل:",
+      "optionsHtml": [
+        "مقارباً عمودياً معادلته $x = 2$",
+        "مقارباً مائلاً معادلته $y = 2x$",
+        "مقارباً أفقياً معادلته $y = 2$"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "explanationAr": "عندما تؤول $f(x)$ إلى $\\pm\\infty$ بجوار عدد حقيقي $x_0 = 2$، يكون المستقيم $x = 2$ مقارباً عمودياً لـ $(C_f)$."
+    },
+    {
+      "id": "2as-ch05-q03",
+      "chapterNumber": 5,
+      "chapterTitleAr": "النهايات",
+      "questionNumber": 3,
+      "skillId": "2AS-007",
+      "checkPageNumber": 131,
+      "returnPages": [
+        120,
+        129
+      ],
+      "primaryReturnPage": 120,
+      "primaryReturnPageId": "page-p120",
+      "questionHtml": "إذا كُتبت $f(x) = x - 1 + \\frac{1}{x - 2}$، فإن المستقيم المقارب المائل لـ $(C_f)$ عند $\\pm\\infty$ معادلته:",
+      "optionsHtml": [
+        "$y = x - 1$",
+        "$y = x - 2$",
+        "$y = x + 1$"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "explanationAr": "لأن $\\lim_{x \\to \\pm\\infty} [f(x) - (x - 1)] = \\lim_{x \\to \\pm\\infty} \\frac{1}{x - 2} = 0$، فالمستقيم $y = x - 1$ مقارب مائل."
+    },
+    {
+      "id": "2as-ch06-q01",
+      "chapterNumber": 6,
+      "chapterTitleAr": "المتتاليات العددية",
+      "questionNumber": 1,
+      "skillId": "2AS-008",
+      "checkPageNumber": 166,
+      "returnPages": [
+        146,
+        160
+      ],
+      "primaryReturnPage": 146,
+      "primaryReturnPageId": "page-p146",
+      "questionHtml": "المتتالية المعرّفة بـ $u_n = 3 + 2n$ هي متتالية:",
+      "optionsHtml": [
+        "هندسية أساسها $q = 2$ وحدها الأول $u_0 = 3$",
+        "حسابية أساسها $r = 3$ وحدها الأول $u_0 = 2$",
+        "حسابية أساسها $r = 2$ وحدها الأول $u_0 = 3$"
+      ],
+      "correctIndices": [
+        2
+      ],
+      "explanationAr": "الفرق $u_{n+1} - u_n = 2$ ثابت، إذن هي حسابية أساسها $r = 2$ وحدها الأول $u_0 = 3$."
+    },
+    {
+      "id": "2as-ch06-q02",
+      "chapterNumber": 6,
+      "chapterTitleAr": "المتتاليات العددية",
+      "questionNumber": 2,
+      "skillId": "2AS-009",
+      "checkPageNumber": 166,
+      "returnPages": [
+        150,
+        161
+      ],
+      "primaryReturnPage": 150,
+      "primaryReturnPageId": "page-p150",
+      "questionHtml": "مجموع الحدود العشرة الأولى $S = u_0 + u_1 + \\dots + u_9$ للمتتالية الحسابية $u_n = 3 + 2n$ يساوي:",
+      "optionsHtml": [
+        "$108$",
+        "$120$",
+        "$240$"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "explanationAr": "عدد الحدود $10$، $u_0 = 3$ و $u_9 = 21$، ومنه $S = 10 \\times \\frac{3 + 21}{2} = 10 \\times 12 = 120$."
+    },
+    {
+      "id": "2as-ch06-q03",
+      "chapterNumber": 6,
+      "chapterTitleAr": "المتتاليات العددية",
+      "questionNumber": 3,
+      "skillId": "2AS-009",
+      "checkPageNumber": 166,
+      "returnPages": [
+        154,
+        162
+      ],
+      "primaryReturnPage": 154,
+      "primaryReturnPageId": "page-p154",
+      "questionHtml": "المتتالية الهندسية $v_n = 5 \\times \\left(\\frac{1}{2}\\right)^n$ متقاربة نحو:",
+      "optionsHtml": [
+        "$0$",
+        "$\\frac{1}{2}$",
+        "$5$"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "explanationAr": "بما أن الأساس $q = \\frac{1}{2}$ يحقق $-1 < q < 1$ فإن $\\lim_{n \\to +\\infty} q^n = 0$ ومنه $\\lim v_n = 0$."
+    },
+    {
+      "id": "2as-ch07-q01",
+      "chapterNumber": 7,
+      "chapterTitleAr": "المرجح في المستوي",
+      "questionNumber": 1,
+      "skillId": "2AS-010",
+      "checkPageNumber": 193,
+      "returnPages": [
+        180,
+        190
+      ],
+      "primaryReturnPage": 180,
+      "primaryReturnPageId": "page-p180",
+      "questionHtml": "شرط وجود ووحدانية مرجح الجملة المثقلة $\\{(A, \\alpha) ; (B, \\beta) ; (C, \\gamma)\\}$ هو:",
+      "optionsHtml": [
+        "$\\alpha + \\beta + \\gamma \\ne 0$",
+        "$\\alpha \\cdot \\beta \\cdot \\gamma > 0$",
+        "$\\alpha + \\beta + \\gamma = 0$"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "explanationAr": "تقبل الجملة مرجحاً وحيداً إذا وفقط إذا كان مجموع المعاملات غير معدوم: $\\alpha + \\beta + \\gamma \\ne 0$."
+    },
+    {
+      "id": "2as-ch07-q02",
+      "chapterNumber": 7,
+      "chapterTitleAr": "المرجح في المستوي",
+      "questionNumber": 2,
+      "skillId": "2AS-010",
+      "checkPageNumber": 193,
+      "returnPages": [
+        182,
+        190
+      ],
+      "primaryReturnPage": 182,
+      "primaryReturnPageId": "page-p182",
+      "questionHtml": "إذا كانت $G$ مرجح $\\{(A, 2) ; (B, 1)\\}$، فإن الشعاع $\\overrightarrow{AG}$ يساوي:",
+      "optionsHtml": [
+        "$\\frac{1}{2}\\overrightarrow{AB}$",
+        "$\\frac{2}{3}\\overrightarrow{AB}$",
+        "$\\frac{1}{3}\\overrightarrow{AB}$"
+      ],
+      "correctIndices": [
+        2
+      ],
+      "explanationAr": "لدينا $\\overrightarrow{AG} = \\frac{\\beta}{\\alpha + \\beta}\\overrightarrow{AB} = \\frac{1}{2 + 1}\\overrightarrow{AB} = \\frac{1}{3}\\overrightarrow{AB}$."
+    },
+    {
+      "id": "2as-ch07-q03",
+      "chapterNumber": 7,
+      "chapterTitleAr": "المرجح في المستوي",
+      "questionNumber": 3,
+      "skillId": "2AS-011",
+      "checkPageNumber": 193,
+      "returnPages": [
+        185,
+        191
+      ],
+      "primaryReturnPage": 185,
+      "primaryReturnPageId": "page-p185",
+      "questionHtml": "مجموعة النقط $M$ من المستوي التي تحقق $3MG = BC$ (حيث $G$ نقطة ثابتة و $BC > 0$) هي:",
+      "optionsHtml": [
+        "محور القطعة $[BC]$",
+        "الدائرة التي قطرها $[BC]$",
+        "الدائرة التي مركزها $G$ ونصف قطرها $\\frac{BC}{3}$"
+      ],
+      "correctIndices": [
+        2
+      ],
+      "explanationAr": "العلاقة تكافئ $MG = \\frac{BC}{3}$ (مسافة ثابتة موجبة عن النقطة الثابتة $G$) فهي دائرة مركزها $G$ ونصف قطرها $\\frac{BC}{3}$."
+    },
+    {
+      "id": "2as-ch08-q01",
+      "chapterNumber": 8,
+      "chapterTitleAr": "الزوايا الموجّهة",
+      "questionNumber": 1,
+      "skillId": "2AS-012",
+      "checkPageNumber": 227,
+      "returnPages": [
+        212,
+        224
+      ],
+      "primaryReturnPage": 212,
+      "primaryReturnPageId": "page-p212",
+      "questionHtml": "القيس الرئيسي للزاوية الموجّهة التي أحد أقياسها $\\frac{13\\pi}{6}$ هو:",
+      "optionsHtml": [
+        "$\\frac{5\\pi}{6}$",
+        "$\\frac{\\pi}{6}$",
+        "$-\\frac{\\pi}{6}$"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "explanationAr": "$\\frac{13\\pi}{6} = 2\\pi + \\frac{\\pi}{6}$ وبما أن $\\frac{\\pi}{6} \\in ]-\\pi ; \\pi]$ فهو القيس الرئيسي."
+    },
+    {
+      "id": "2as-ch08-q02",
+      "chapterNumber": 8,
+      "chapterTitleAr": "الزوايا الموجّهة",
+      "questionNumber": 2,
+      "skillId": "2AS-012",
+      "checkPageNumber": 227,
+      "returnPages": [
+        216,
+        224
+      ],
+      "primaryReturnPage": 216,
+      "primaryReturnPageId": "page-p216",
+      "questionHtml": "حسب دستور الجمع، العبارة $\\cos(a + b)$ تساوي:",
+      "optionsHtml": [
+        "$\\cos a \\cos b - \\sin a \\sin b$",
+        "$\\sin a \\cos b + \\cos a \\sin b$",
+        "$\\cos a \\cos b + \\sin a \\sin b$"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "explanationAr": "دستور جيب التمام لمجموع زاويتين يعكس الإشارة: $\\cos(a + b) = \\cos a \\cos b - \\sin a \\sin b$."
+    },
+    {
+      "id": "2as-ch08-q03",
+      "chapterNumber": 8,
+      "chapterTitleAr": "الزوايا الموجّهة",
+      "questionNumber": 3,
+      "skillId": "2AS-012",
+      "checkPageNumber": 227,
+      "returnPages": [
+        218,
+        225
+      ],
+      "primaryReturnPage": 218,
+      "primaryReturnPageId": "page-p218",
+      "questionHtml": "حلول المعادلة $\\cos x = \\frac{1}{2}$ في المجال $]-\\pi ; \\pi]$ هي:",
+      "optionsHtml": [
+        "$\\left\\{-\\frac{\\pi}{3} ; \\frac{\\pi}{3}\\right\\}$",
+        "$\\left\\{\\frac{\\pi}{3} ; \\frac{2\\pi}{3}\\right\\}$",
+        "$\\left\\{\\frac{\\pi}{6} ; -\\frac{\\pi}{6}\\right\\}$"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "explanationAr": "$\\cos x = \\cos\\frac{\\pi}{3} \\iff x = \\pm\\frac{\\pi}{3} + 2k\\pi$، فالحلان في $]-\\pi ; \\pi]$ هما $-\\frac{\\pi}{3}$ و $\\frac{\\pi}{3}$."
+    },
+    {
+      "id": "2as-ch09-q01",
+      "chapterNumber": 9,
+      "chapterTitleAr": "المقاطع المستوية — الأشعة في الفضاء",
+      "questionNumber": 1,
+      "skillId": "2AS-010",
+      "checkPageNumber": 253,
+      "returnPages": [
+        240,
+        250
+      ],
+      "primaryReturnPage": 240,
+      "primaryReturnPageId": "page-p240",
+      "questionHtml": "ثلاثة أشعة $\\vec{u}, \\vec{v}, \\vec{w}$ في الفضاء تكون من نفس المستوي إذا وفقط إذا وُجد عددان حقيقيان $a, b$ بحيث:",
+      "optionsHtml": [
+        "$\\|\\vec{u}\\| = \\|\\vec{v}\\| = \\|\\vec{w}\\|$",
+        "$\\vec{w} = a\\vec{u} + b\\vec{v}$ (مع $\\vec{u}, \\vec{v}$ غير مرتبطين خطياً)",
+        "$\\vec{u} + \\vec{v} + \\vec{w} = \\vec{0}$ فقط"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "explanationAr": "تكون الأشعة الثلاثة من نفس المستوي إذا أمكن كتابة أحدها كتركيبة خطية للآخرين غير المرتبطين خطياً."
+    },
+    {
+      "id": "2as-ch09-q02",
+      "chapterNumber": 9,
+      "chapterTitleAr": "المقاطع المستوية — الأشعة في الفضاء",
+      "questionNumber": 2,
+      "skillId": "2AS-010",
+      "checkPageNumber": 253,
+      "returnPages": [
+        242,
+        250
+      ],
+      "primaryReturnPage": 242,
+      "primaryReturnPageId": "page-p242",
+      "questionHtml": "مقطع مكعب بمستوٍ موازٍ لأحد أوجهه هو:",
+      "optionsHtml": [
+        "مثلث متساوي الأضلاع",
+        "شبه منحرف",
+        "مربع يطابق ذلك الوجه"
+      ],
+      "correctIndices": [
+        2
+      ],
+      "explanationAr": "المستوي الموازي لأحد أوجه المكعب يقطع الأوجه الأربعة المجاورة في أربع قطع متوازية ومتقايسة تشكّل مربعاً مطابقاً للوجه."
+    },
+    {
+      "id": "2as-ch09-q03",
+      "chapterNumber": 9,
+      "chapterTitleAr": "المقاطع المستوية — الأشعة في الفضاء",
+      "questionNumber": 3,
+      "skillId": "2AS-010",
+      "checkPageNumber": 253,
+      "returnPages": [
+        244,
+        251
+      ],
+      "primaryReturnPage": 244,
+      "primaryReturnPageId": "page-p244",
+      "questionHtml": "أربع نقط $A, B, C, D$ من الفضاء تكون في نفس المستوي إذا كانت الأشعة $\\overrightarrow{AB}, \\overrightarrow{AC}, \\overrightarrow{AD}$:",
+      "optionsHtml": [
+        "متعامدة مثنى مثنى",
+        "متساوية الطول",
+        "من نفس المستوي"
+      ],
+      "correctIndices": [
+        2
+      ],
+      "explanationAr": "انتماء أربع نقط إلى مستوٍ واحد يكافئ كون الأشعة $\\overrightarrow{AB}, \\overrightarrow{AC}, \\overrightarrow{AD}$ من نفس المستوي."
+    },
+    {
+      "id": "2as-ch10-q01",
+      "chapterNumber": 10,
+      "chapterTitleAr": "التعليم في الفضاء",
+      "questionNumber": 1,
+      "skillId": "2AS-010",
+      "checkPageNumber": 272,
+      "returnPages": [
+        262,
+        270
+      ],
+      "primaryReturnPage": 262,
+      "primaryReturnPageId": "page-p262",
+      "questionHtml": "في معلم متعامد ومتجانس للفضاء، المسافة بين $A(1; 0; 2)$ و $B(1; 3; 6)$ هي:",
+      "optionsHtml": [
+        "$5$",
+        "$25$",
+        "$7$"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "explanationAr": "$AB = \\sqrt{(1 - 1)^2 + (3 - 0)^2 + (6 - 2)^2} = \\sqrt{0 + 9 + 16} = \\sqrt{25} = 5$."
+    },
+    {
+      "id": "2as-ch10-q02",
+      "chapterNumber": 10,
+      "chapterTitleAr": "التعليم في الفضاء",
+      "questionNumber": 2,
+      "skillId": "2AS-010",
+      "checkPageNumber": 272,
+      "returnPages": [
+        264,
+        270
+      ],
+      "primaryReturnPage": 264,
+      "primaryReturnPageId": "page-p264",
+      "questionHtml": "معادلة المستوي الموازي لمستوي الإحداثيات $(xOy)$ والمار بالنقطة $A(2 ; -1 ; 4)$ هي:",
+      "optionsHtml": [
+        "$z = 4$",
+        "$y = -1$",
+        "$x = 2$"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "explanationAr": "كل مستوٍ موازٍ للمستوي $(xOy)$ له رقْم ثابت $z = z_A$، ومنه معادلته $z = 4$."
+    },
+    {
+      "id": "2as-ch10-q03",
+      "chapterNumber": 10,
+      "chapterTitleAr": "التعليم في الفضاء",
+      "questionNumber": 3,
+      "skillId": "2AS-010",
+      "checkPageNumber": 272,
+      "returnPages": [
+        265,
+        270
+      ],
+      "primaryReturnPage": 265,
+      "primaryReturnPageId": "page-p265",
+      "questionHtml": "المعادلة $x^2 + y^2 + z^2 = 9$ في معلم متعامد ومتجانس للفضاء هي معادلة:",
+      "optionsHtml": [
+        "كرة مركزها $O(0;0;0)$ ونصف قطرها $3$",
+        "دائرة في المستوي $(xOy)$",
+        "كرة مركزها $O(0;0;0)$ ونصف قطرها $9$"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "explanationAr": "معادلة سطح الكرة التي مركزها $O$ ونصف قطرها $R$ هي $x^2 + y^2 + z^2 = R^2$، وهنا $R = \\sqrt{9} = 3$."
+    },
+    {
+      "id": "2as-ch11-q01",
+      "chapterNumber": 11,
+      "chapterTitleAr": "الجداء السلمي",
+      "questionNumber": 1,
+      "skillId": "2AS-013",
+      "checkPageNumber": 298,
+      "returnPages": [
+        282,
+        294
+      ],
+      "primaryReturnPage": 282,
+      "primaryReturnPageId": "page-p282",
+      "questionHtml": "الجداء السلمي للشعاعين $\\vec{u}(2 ; -1)$ و $\\vec{v}(3 ; 6)$ في معلم متعامد ومتجانس يساوي:",
+      "optionsHtml": [
+        "$0$ (فهما متعامدان)",
+        "$-12$",
+        "$12$"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "explanationAr": "$\\vec{u} \\cdot \\vec{v} = 2(3) + (-1)(6) = 6 - 6 = 0$، وبما أن الجداء السلمي معدوم فالشعاعان متعامدان."
+    },
+    {
+      "id": "2as-ch11-q02",
+      "chapterNumber": 11,
+      "chapterTitleAr": "الجداء السلمي",
+      "questionNumber": 2,
+      "skillId": "2AS-013",
+      "checkPageNumber": 298,
+      "returnPages": [
+        286,
+        295
+      ],
+      "primaryReturnPage": 286,
+      "primaryReturnPageId": "page-p286",
+      "questionHtml": "شعاع ناظمي للمستقيم $(d)$ ذي المعادلة $3x - 4y + 7 = 0$ هو:",
+      "optionsHtml": [
+        "$\\vec{n}(-4 ; 3)$",
+        "$\\vec{n}(4 ; 3)$",
+        "$\\vec{n}(3 ; -4)$"
+      ],
+      "correctIndices": [
+        2
+      ],
+      "explanationAr": "للمستقيم $ax + by + c = 0$ شعاع ناظمي $\\vec{n}(a ; b)$، هنا $\\vec{n}(3 ; -4)$ (بينما $(4;3)$ شعاع توجيه)."
+    },
+    {
+      "id": "2as-ch11-q03",
+      "chapterNumber": 11,
+      "chapterTitleAr": "الجداء السلمي",
+      "questionNumber": 3,
+      "skillId": "2AS-013",
+      "checkPageNumber": 298,
+      "returnPages": [
+        288,
+        296
+      ],
+      "primaryReturnPage": 288,
+      "primaryReturnPageId": "page-p288",
+      "questionHtml": "مجموعة النقط $M$ من المستوي التي تحقق $\\overrightarrow{MA} \\cdot \\overrightarrow{MB} = 0$ هي:",
+      "optionsHtml": [
+        "الدائرة التي قطرها $[AB]$",
+        "محور القطعة $[AB]$",
+        "المستقيم $(AB)$"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "explanationAr": "تتعامد القطعتان $[MA]$ و $[MB]$ عندما تنتمي $M$ إلى الدائرة التي قطرها $[AB]$ (مع $M = A$ و $M = B$)."
+    },
+    {
+      "id": "2as-ch12-q01",
+      "chapterNumber": 12,
+      "chapterTitleAr": "التحويلات النقطية في المستوي (التحاكي)",
+      "questionNumber": 1,
+      "skillId": "2AS-011",
+      "checkPageNumber": 327,
+      "returnPages": [
+        314,
+        322
+      ],
+      "primaryReturnPage": 314,
+      "primaryReturnPageId": "page-p314",
+      "questionHtml": "إذا كان $h$ تحاكياً نسبته $k = -2$ وكان طول القطعة $[AB]$ يساوي $3\\text{ cm}$، فإن طول صورتها $[A'B']$ هو:",
+      "optionsHtml": [
+        "$6\\text{ cm}$",
+        "$1,5\\text{ cm}$",
+        "$-6\\text{ cm}$"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "explanationAr": "التحاكي يضرب الأطوال في $|k|$: لدينا $A'B' = |-2| \\times AB = 2 \\times 3 = 6\\text{ cm}$ (الأطوال موجبة دائماً)."
+    },
+    {
+      "id": "2as-ch12-q02",
+      "chapterNumber": 12,
+      "chapterTitleAr": "التحويلات النقطية في المستوي (التحاكي)",
+      "questionNumber": 2,
+      "skillId": "2AS-011",
+      "checkPageNumber": 327,
+      "returnPages": [
+        316,
+        323
+      ],
+      "primaryReturnPage": 316,
+      "primaryReturnPageId": "page-p316",
+      "questionHtml": "صورة مستقيم $(d)$ بتحاكٍ مركزه $\\Omega$ ونسبته $k \\ne 0$ هي:",
+      "optionsHtml": [
+        "مستقيم يوازي $(d)$",
+        "قطعة مستقيم فقط",
+        "مستقيم عمودي على $(d)$"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "explanationAr": "التحاكي يحافظ على التوازي؛ فصورة أي مستقيم هي مستقيم يوازيه (وينطبق عليه إذا مرّ بالمركز $\\Omega$)."
+    },
+    {
+      "id": "2as-ch12-q03",
+      "chapterNumber": 12,
+      "chapterTitleAr": "التحويلات النقطية في المستوي (التحاكي)",
+      "questionNumber": 3,
+      "skillId": "2AS-011",
+      "checkPageNumber": 327,
+      "returnPages": [
+        317,
+        324
+      ],
+      "primaryReturnPage": 317,
+      "primaryReturnPageId": "page-p317",
+      "questionHtml": "النقطة الصامدة الوحيدة لتحاكٍ مركزه $\\Omega$ ونسبته $k \\ne 1$ هي:",
+      "optionsHtml": [
+        "لا توجد نقطة صامدة",
+        "كل نقط المستوي",
+        "المركز $\\Omega$"
+      ],
+      "correctIndices": [
+        2
+      ],
+      "explanationAr": "$h(M) = M \\iff \\overrightarrow{\\Omega M} = k\\overrightarrow{\\Omega M} \\iff (1 - k)\\overrightarrow{\\Omega M} = \\vec{0}$ وبما أن $k \\ne 1$ فإن $M = \\Omega$."
+    },
+    {
+      "id": "2as-ch13-q01",
+      "chapterNumber": 13,
+      "chapterTitleAr": "الإحصاء",
+      "questionNumber": 1,
+      "skillId": "2AS-015",
+      "checkPageNumber": 359,
+      "returnPages": [
+        340,
+        352
+      ],
+      "primaryReturnPage": 340,
+      "primaryReturnPageId": "page-p340",
+      "questionHtml": "الربعيان $Q_1$ و $Q_3$ ومخطط العلبة يعبّران عن:",
+      "optionsHtml": [
+        "أكبر وأصغر قيمة فقط",
+        "تشتّت الـ $50\\%$ الوسطى من قيم السلسلة",
+        "الوسط الحسابي والتباين فقط"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "explanationAr": "المجال الربعي $[Q_1 ; Q_3]$ يحتوي على الأقل على نصف ($50\\%$) مفردات السلسلة المركّزة حول الوسيط."
+    },
+    {
+      "id": "2as-ch13-q02",
+      "chapterNumber": 13,
+      "chapterTitleAr": "الإحصاء",
+      "questionNumber": 2,
+      "skillId": "2AS-015",
+      "checkPageNumber": 359,
+      "returnPages": [
+        344,
+        353
+      ],
+      "primaryReturnPage": 344,
+      "primaryReturnPageId": "page-p344",
+      "questionHtml": "العلاقة الصحيحة بين التباين $V$ والانحراف المعياري $\\sigma$ لسلسلة إحصائية هي:",
+      "optionsHtml": [
+        "$\\sigma = \\sqrt{V}$",
+        "$V = \\sqrt{\\sigma}$",
+        "$\\sigma = \\frac{V}{2}$"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "explanationAr": "الانحراف المعياري هو الجذر التربيعي الموجب للتباين: $\\sigma = \\sqrt{V}$ (وبنفس وحدة قيم السلسلة)."
+    },
+    {
+      "id": "2as-ch13-q03",
+      "chapterNumber": 13,
+      "chapterTitleAr": "الإحصاء",
+      "questionNumber": 3,
+      "skillId": "2AS-015",
+      "checkPageNumber": 359,
+      "returnPages": [
+        346,
+        354
+      ],
+      "primaryReturnPage": 346,
+      "primaryReturnPageId": "page-p346",
+      "questionHtml": "إذا ضربنا كل قيم سلسلة إحصائية في العدد $2$، فإن تباينها الجديد يساوي:",
+      "optionsHtml": [
+        "$2V$",
+        "$V$",
+        "$4V$"
+      ],
+      "correctIndices": [
+        2
+      ],
+      "explanationAr": "بضرب القيم في $a = 2$ يُضرب الانحراف في $|a| = 2$ ويُضرب التباين في $a^2 = 4$."
+    },
+    {
+      "id": "2as-ch14-q01",
+      "chapterNumber": 14,
+      "chapterTitleAr": "الاحتمالات",
+      "questionNumber": 1,
+      "skillId": "2AS-014",
+      "checkPageNumber": 383,
+      "returnPages": [
+        370,
+        380
+      ],
+      "primaryReturnPage": 370,
+      "primaryReturnPageId": "page-p370",
+      "questionHtml": "عند سحب بطاقتين «في آنٍ واحد» من بين $5$ بطاقات مرقّمة ومتميزة، عدد الحالات الممكنة هو:",
+      "optionsHtml": [
+        "$20$",
+        "$25$",
+        "$10$"
+      ],
+      "correctIndices": [
+        2
+      ],
+      "explanationAr": "الترتيب غير مهم في السحب الآني، إذن عدد الحالات هو التوفيقة $C_5^2 = \\frac{5 \\times 4}{2} = 10$."
+    },
+    {
+      "id": "2as-ch14-q02",
+      "chapterNumber": 14,
+      "chapterTitleAr": "الاحتمالات",
+      "questionNumber": 2,
+      "skillId": "2AS-014",
+      "checkPageNumber": 383,
+      "returnPages": [
+        372,
+        380
+      ],
+      "primaryReturnPage": 372,
+      "primaryReturnPageId": "page-p372",
+      "questionHtml": "لأي حادثتين $A$ و $B$، احتمال اتحادهما $P(A \\cup B)$ يساوي دائماً:",
+      "optionsHtml": [
+        "$P(A) + P(B)$",
+        "$P(A) \\times P(B)$",
+        "$P(A) + P(B) - P(A \\cap B)$"
+      ],
+      "correctIndices": [
+        2
+      ],
+      "explanationAr": "نطرح $P(A \\cap B)$ لتفادي عدّ الحادثة المشتركة مرتين (ولا يساوي $P(A)+P(B)$ إلا إذا كانتا غير متلائمتين)."
+    },
+    {
+      "id": "2as-ch14-q03",
+      "chapterNumber": 14,
+      "chapterTitleAr": "الاحتمالات",
+      "questionNumber": 3,
+      "skillId": "2AS-015",
+      "checkPageNumber": 383,
+      "returnPages": [
+        375,
+        381
+      ],
+      "primaryReturnPage": 375,
+      "primaryReturnPageId": "page-p375",
+      "questionHtml": "الشرط الأساسي للتحقق من صحة جدول قانون احتمال متغير عشوائي $X$ هو:",
+      "optionsHtml": [
+        "الأمل الرياضياتي $E(X)$ يساوي $1$",
+        "مجموع كل الاحتمالات $p_i$ يساوي $1$ (مع $0 \\le p_i \\le 1$)",
+        "قيم $x_i$ كلها موجبة"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "explanationAr": "في كل قانون احتمال يجب أن تكون $p_i \\in [0;1]$ وأن يكون $\\sum p_i = 1$، بينما يمكن لـ $x_i$ و $E(X)$ أن تكون سالبة أو أكبر من $1$."
+    }
+  ]
+}
