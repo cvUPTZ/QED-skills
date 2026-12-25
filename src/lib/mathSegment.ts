@@ -15,7 +15,7 @@ const SKILL_ID_RE = /^[1-5]A[PMS](?:-[A-Z]{1,3})?-\d{3}$/;
 const TRACK_CODE_RE = /^[1-5]A[PMS](?:-[A-Z]{1,3})?$/;
 
 const AR = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]/;
-const OPS = /[=+\-−×÷*/^_<>≤≥≠≈√π⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿⁱ₀₁₂₃₄₅₆₇₈₉₊₋ₙᵢ∞%°∈∉⊂∪∩⇒⇔→⊥∥∠ΔΓαβγθλμΩ'’′″∫|]/;
+const OPS = /[=+\-−×÷*/^_<>≤≥≠≈√π⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿⁱ₀₁₂₃₄₅₆₇₈₉₊₋ₙᵢ∞%°∈∉⊂∪∩⇒⇔→⊥∥∠ΔΓαβγθλμΩ'’′″∫|ℕℤ𝔻ℚℝℂ]/;
 const ACRONYM = /^\(?[A-Z]{2,}[a-z]*\)?$/;
 const DASH = /^[-–—]$/;
 const AR_POINT_TAG_RE = /(\(\s*\d+(?:[.,]\d+)?\s*ن\s*\))/g;
@@ -27,6 +27,44 @@ function classify(core: string): Tk['c'] {
   if (/[0-9\u0660-\u0669]/.test(core) || OPS.test(core) || /[()[\]{}]/.test(core)) return 'math';
   if (/^[A-Za-z]$/.test(core) || /^[A-Z]{2,3}$/.test(core) || /^[DC][fgh]$/.test(core)) return 'letters';
   return 'text';
+}
+
+const SET_SYMBOL_MAP: Record<string, string> = {
+  N: 'ℕ',
+  Z: 'ℤ',
+  D: '𝔻',
+  Q: 'ℚ',
+  R: 'ℝ',
+  C: 'ℂ',
+};
+
+function normalizeSetSymbols(raw: string): string {
+  let s = raw;
+  // 1. Explicit lists of 2+ number-set letters: "N ، Z ، D ، Q ، R" or "N ⊂ Z ⊂ D ⊂ Q ⊂ R"
+  s = s.replace(
+    /(?<![A-Za-z])([NZDQR])((?:\s*(?:،|,|؛|و|⊂)\s*[NZDQR])+)(?![A-Za-z])/g,
+    (_m, first: string, rest: string) =>
+      (SET_SYMBOL_MAP[first] ?? first) +
+      rest.replace(/[NZDQR]/g, (ch) => SET_SYMBOL_MAP[ch] ?? ch)
+  );
+  // 2. Explicit set membership or domain phrases (avoiding geometric points like "قائم في C" or "في D")
+  s = s.replace(
+    /([∈∉⊂]\s*)([NZDQR])(?![A-Za-z0-9_])/g,
+    (_m, prefix: string, ch: string) => prefix + (SET_SYMBOL_MAP[ch] ?? ch)
+  );
+  s = s.replace(
+    /((?:على|في|المجموعة|مجموعة)\s+)(R)(?![A-Za-z0-9_])/g,
+    (_m, prefix: string) => prefix + 'ℝ'
+  );
+  s = s.replace(
+    /((?:حلّ|حل|المجموعة|مجموعة)\s+(?:في\s+)?)(C)(?![A-Za-z0-9_])/g,
+    (_m, prefix: string) => prefix + 'ℂ'
+  );
+  s = s.replace(
+    /(?<![A-Za-z])([NZDQR])(\*|\+|−(?=\s|$|[،؛.])|\\\{)/g,
+    (_m, ch: string, suffix: string) => (SET_SYMBOL_MAP[ch] ?? ch) + suffix
+  );
+  return s;
 }
 
 function normalizeAngleNotations(raw: string): string {
@@ -61,14 +99,16 @@ export function segmentMathLine(rawLine: string): MathSegment[] {
     return merged;
   }
 
-  // Normalize geometric parallel notation `//` -> `∥`, angle hats, and keep PGCD/PPCM arguments atomic LTR
+  // Normalize geometric parallel notation `//` -> `∥`, number sets, angle hats, and keep PGCD/PPCM arguments atomic LTR
   const line = normalizeAngleNotations(
-    rawLine
-      .replace(/(?<!:)\/\//g, '∥')
-      .replace(/\b(PGCD|PPCM)\s*\(\s*([^()]+?)\s*\)/g, (_m, fn: string, inner: string) => {
-        const compactInner = inner.replace(/\s*;\s*/g, ';');
-        return `${fn}(${compactInner})`;
-      })
+    normalizeSetSymbols(
+      rawLine
+        .replace(/(?<!:)\/\//g, '∥')
+        .replace(/\b(PGCD|PPCM)\s*\(\s*([^()]+?)\s*\)/g, (_m, fn: string, inner: string) => {
+          const compactInner = inner.replace(/\s*;\s*/g, ';');
+          return `${fn}(${compactInner})`;
+        })
+    )
   );
 
   const rawParts = line.split(/(\s+)/).filter((x) => x !== '');
@@ -173,9 +213,34 @@ export function segmentMathLine(rawLine: string): MathSegment[] {
       after = ' ' + run[run.length - 1].v + after;
       run = run.slice(0, -1);
     }
+    let joined = run.map((t) => t.v).join(' ');
+    // Strip unmatched outer parentheses that belong to surrounding Arabic RTL prose
+    // (e.g. "(من بين ℕ ، ℤ ، 𝔻 ، ℚ ، ℝ)" or "(36، 60، 120 kg)"), while preserving rays like "[AB)".
+    const isRaySuffix = /\[[A-Za-z][A-Za-z0-9'′]{1,2}\)$/.test(joined);
+    while (joined.startsWith('(')) {
+      const opens = (joined.match(/\(/g) || []).length;
+      const closes = (joined.match(/\)/g) || []).length;
+      if (opens > closes) {
+        before += '(';
+        joined = joined.slice(1).trimStart();
+      } else {
+        break;
+      }
+    }
+    while (joined.endsWith(')') && !isRaySuffix) {
+      const opens = (joined.match(/\(/g) || []).length;
+      const closes = (joined.match(/\)/g) || []).length;
+      if (closes > opens) {
+        after = ')' + after;
+        joined = joined.slice(0, -1).trimEnd();
+      } else {
+        break;
+      }
+    }
     pushText(before);
-    const joined = run.map((t) => t.v).join(' ');
-    if (run.length === 1 && DASH.test(run[0].v)) {
+    if (!joined) {
+      // Nothing left after stripping outer punctuation
+    } else if (run.length === 1 && DASH.test(run[0].v)) {
       pushText(run[0].v);
     } else {
       segs.push({ t: run.every((t) => ACRONYM.test(t.v)) ? 'word' : 'math', v: joined });

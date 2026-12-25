@@ -92,6 +92,28 @@ function checkPrompt(
     }
   }
 
+  // R9: No unmatched outer Arabic parentheses trapped inside a math segment (excluding rays like [AB))
+  for (const line of promptAr.split(/\n+/)) {
+    if (!line.includes('(') && !line.includes(')')) continue;
+    const segs = segmentMathLine(line);
+    for (const seg of segs) {
+      if (seg.t !== 'math') continue;
+      if (/\[[A-Za-z][A-Za-z0-9'′]{1,2}\)$/.test(seg.v)) continue;
+      const opens = (seg.v.match(/\(/g) || []).length;
+      const closes = (seg.v.match(/\)/g) || []).length;
+      if ((seg.v.startsWith('(') && opens > closes) || (seg.v.endsWith(')') && closes > opens)) {
+        violations.push({
+          track,
+          itemId,
+          rule: 'R9_UNMATCHED_OUTER_PAREN_IN_MATH',
+          detail: `Unmatched outer parenthesis trapped in LTR math segment "${seg.v}"`,
+          snippet: line.slice(0, 110),
+        });
+        break;
+      }
+    }
+  }
+
   // R7: No bogus right_triangle SVG on unit-circle / real-number trigonometry
   const geo = detectGeoContext(promptAr, domainCode, false);
   if (
@@ -234,6 +256,17 @@ function runUnitRegressionAssertions(): string[] {
   const geoTrig = detectGeoContext(trigPrompt);
   if (geoTrig.schematic === 'right_triangle') {
     failures.push(`Unit R7 failed: right_triangle triggered on unit-circle trig prompt`);
+  }
+
+  // 5. Set symbols (N, Z, D, Q, R) normalized to blackboard bold & outer Arabic parens stay in RTL text
+  const setPrompt = 'بسّط كل عدد مما يلي ثم عيّن أصغر مجموعة عددية (من بين N ، Z ، D ، Q ، R) ينتمي إليها:';
+  const setSegs = segmentMathLine(setPrompt);
+  const mathVals = setSegs.filter((s) => s.t === 'math').map((s) => s.v);
+  if (!mathVals.includes('ℕ') || !mathVals.includes('ℝ')) {
+    failures.push(`Unit R9a failed: expected ℕ..ℝ blackboard bold set symbols, got ${JSON.stringify(mathVals)}`);
+  }
+  if (setSegs.some((s) => s.t === 'math' && (s.v.includes('(') || s.v.includes(')')))) {
+    failures.push(`Unit R9b failed: outer Arabic parenthesis trapped in math segment: ${JSON.stringify(setSegs)}`);
   }
 
   return failures;
