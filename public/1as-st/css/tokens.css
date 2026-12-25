@@ -1,0 +1,97 @@
+/* ==========================================================================
+   QED 4AM Official Textbook — Visual & Structural Design Tokens
+   Source: كتاب الرياضيات للسنة الرابعة متوسط — منشورات الشهاب (2019)
+   Exact A4 Print Geometry: 210mm x 297mm
+   ========================================================================== */
+
+:root {
+  /* Page Geometry */
+  --page-w: 210mm;
+  --page-h: 297mm;
+  --page-pad-top: 16mm;
+  --page-pad-bottom: 14mm;
+  --page-pad-inner: 13mm;
+  --page-pad-outer: 15mm;
+
+  /* Base Paper & Ink */
+  --desk-bg: #E5E3DC;
+  --paper: #FFFFFF;
+  --ink: #1B1B1A;
+  --ink-muted: #4C4B47;
+  --rule-hairline: #D4D1C7;
+
+  /* Section 1: تقديم الباب (Chapter Opener — Chapter 1 Sky/Slate & Brick) */
+  --opener-bg: #D4E6EB;
+  --opener-red: #C83E2B;
+  --opener-peach-head: #DFA67C;
+  --opener-peach-bg: #F6DFC9;
+  --opener-challenge-bg: #BDD3DC;
+  --opener-ready-bg: #C1D7DF;
+  --opener-ready-rule: #79B7C5;
+
+  /* Section 2: أنشطة (Activities — Terracotta) */
+  --act-accent: #C5523D;
+  --act-tab-bg: #EBD3C6;
+  --act-table-head: #E8B8A2;
+  --act-table-border: #C5523D;
+
+  /* Section 3: معارف (Knowledge — Periwinkle / Lavender) */
+  --know-accent: #475285;
+  --know-tab-bg: #D5D8EB;
+  --know-box-bg: #DCD9EA;
+  --know-box-alt: #CDD6E8;
+  --know-label: #C5523D;
+  --know-dot: #8D8AA6;
+
+  /* Section 4: طرائق (Methods — Olive Green) */
+  --meth-accent: #3C6E3B;
+  --meth-tab-bg: #D7E5D1;
+  --meth-rule-bg: #88AE89;
+  --meth-rule-dark: #5D825E;
+  --meth-label: #C5523D;
+
+  /* Section 5: أوظّف تعلّماتي (Exercises — Teal) */
+  --ex-accent: #25788C;
+  --ex-tab-bg: #D2E6EC;
+  --ex-head-bg: #4A8FA1;
+  --ex-stripe: #D6EDF0;
+  --ex-num-bg: #2C869B;
+
+  /* Section 6: أؤكّد تعلّماتي & أدمج تعلّماتي (Assessment & Integration) */
+  --assess-tab-bg: #7F827B;
+  --assess-col1: #62C3D8;
+  --assess-col2: #F0D9C0;
+  --assess-col3: #B9B8D8;
+  --assess-ref: #B9C0DA;
+  --integ-bg: #DFD8C8;
+  --integ-box: #F7F2D9;
+
+  /* Section 7: أتعمّق (Deepening — Emerald Green) */
+  --deep-accent: #3B7B49;
+  --deep-tab-bg: #D7EED8;
+  --deep-stripe: #DDF0DF;
+  --deep-num-bg: #488E56;
+
+  /* Section 8: أوظّف تكنولوجيات الإعلام والاتصال (ICT — Slate Violet) */
+  --ict-accent: #5C4978;
+  --ict-tab-bg: #DFD5EB;
+  --ict-head-bg: #C5B4D4;
+  --ict-border: #7A6894;
+
+  /* Page Number Tab & Vertical Chapter Sidebar */
+  --pagenum-bg: #8CC0CE;
+  --sidebar-bg: #4393AC;
+  --sidebar-text: #FFFFFF;
+
+  /* QED Studio Chrome (Screen Only — Hidden on @media print) */
+  --qed-bar-bg: #141413;
+  --qed-bar-ink: #F8F7F4;
+  --qed-accent: #1B3B6F;
+  --qed-gap: #B5453A;
+  --qed-mastery: #2D6A4F;
+
+  /* Typography */
+  --font-ar: 'Cairo', 'IBM Plex Sans Arabic', 'Tahoma', 'Segoe UI', sans-serif;
+  --font-display: 'Amiri', 'Cairo', serif;
+  --font-mono: 'IBM Plex Mono', 'Consolas', monospace;
+}

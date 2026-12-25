@@ -1,0 +1,1840 @@
+<!-- =========================================================================
+     الباب 1: الأعداد والحساب — الصفحات 13 إلى 18 (1AS TC_ST)
+     ========================================================================= -->
+
+<!-- ==================== ص 13 — تعلّم البرهنة (1) ==================== -->
+<div class="page-spread" id="page-p013" data-page-label="ص 13 — تعلّم البرهنة: البرهان على صحة مساواة">
+  <section class="textbook-page" aria-label="الصفحة 13">
+    <div style="text-align:center; background:#D7ECEC; color:#1E2A30; font-size:15pt; font-weight:900; padding:2.2mm 4mm; border-bottom:2px solid #7FA8AA; margin-bottom:3mm;">
+      تعلّم البرهنة
+    </div>
+
+    <div class="method-topic" style="margin-bottom:2.5mm;">
+      <div class="method-head" style="margin-bottom:1.2mm;">
+        <span style="display:inline-flex; align-items:center; justify-content:center; width:5.5mm; height:5.5mm; border:1.5px solid #B83F66; color:#B83F66; border-radius:50%; font-weight:800; font-size:9.5pt;">1</span>
+        <span class="method-title" style="color:#B83F66;">البرهان على صحة مساواة</span>
+        <span class="method-line" style="background:#B83F66;"></span>
+      </div>
+      <p style="margin:0 0 2.5mm; font-size:9.6pt;">
+        للبرهان على صحة مساواة <span class="math-inline">$A = B$</span> حيث <span class="math-inline">$A$</span> و<span class="math-inline">$B$</span> عددان أو عبارتان، يمكن إتباع إحدى الطرق التالية .
+      </p>
+
+      <table style="width:100%; border-collapse:collapse; font-size:9.4pt; line-height:1.55;">
+        <tbody>
+          <!-- الطريقة الأولى -->
+          <tr>
+            <td style="width:31%; background:#DCE2E8; border:1px solid #B8C4CF; padding:3mm 3mm; vertical-align:top; font-weight:600;">
+              • ننطلق من أحد الطرفين <span class="math-inline">$A$</span> أو <span class="math-inline">$B$</span> ونحول كتابته بتطبيق قواعد الحساب ضمن عدد معيّن من المراحل المتتابعة إلى أن نفضي إلى الطرف الآخر.
+            </td>
+            <td style="width:69%; border-bottom:1px dashed #9EB0BF; padding:2.5mm 3.5mm; vertical-align:top;">
+              <!-- ملاحظة: الكتاب الأصلي يطبع 9×10^-9 في نص المثال و6×10^-9 في سطور الحل (خطأ مطبعي أصلي، نُسخ حرفياً) -->
+              <div style="margin-bottom:1.2mm;">
+                <strong style="color:#2C4A52; text-decoration:underline;">مثال</strong> : نبرهن أنّ، <span class="math-inline">$\dfrac{1000 - 0,00003^2 - 10^3}{9 \times 10^{-9}} = -0,15$</span> .
+              </div>
+              <div style="margin-bottom:1mm;">
+                نضع <span class="math-inline">$A = \dfrac{1000 - 0,00003^2 - 10^3}{9 \times 10^{-9}}$</span> و <span class="math-inline">$B = -0,15$</span> .
+              </div>
+              <div style="margin-bottom:1mm;">لدينا:</div>
+              <div style="text-align:center; direction:ltr; margin:1.2mm 0;">
+                <span class="math-inline">$A = \dfrac{1000 - 0,00003^2 - 10^3}{6 \times 10^{-9}} = \dfrac{10^3 - (3 \times 10^{-5})^2 - 10^3}{6 \times 10^{-9}}$</span>
+              </div>
+              <div style="text-align:center; direction:ltr; margin:1.2mm 0;">
+                <span class="math-inline">$= -\dfrac{9 \times 10^{-10}}{6 \times 10^{-9}} = -\dfrac{3 \times 10^{-1}}{2} = -1,5 \times 10^{-1} = -0,15 = B$</span>
+              </div>
+            </td>
+          </tr>
+
+          <!-- الطريقة الثانية -->
+          <tr>
+            <td style="background:#DCE2E8; border:1px solid #B8C4CF; padding:3mm 3mm; vertical-align:top; font-weight:600;">
+              • نحول كتابتي الطرفين <span class="math-inline">$A$</span> و<span class="math-inline">$B$</span> إلى أن نفضي إلى نفس العبارة <span class="math-inline">$C$</span>.
+            </td>
+            <td style="border-bottom:1px dashed #9EB0BF; padding:2.5mm 3.5mm; vertical-align:top;">
+              <div style="margin-bottom:1.2mm;">
+                <strong style="color:#2C4A52; text-decoration:underline;">مثال</strong> : نبرهن أنّ، من أجل كلّ عدد حقيقي <span class="math-inline">$x$</span>،
+              </div>
+              <div style="text-align:center; direction:ltr; margin:1mm 0;">
+                <span class="math-inline">$(x + 2)^2 - 5 = (x - 1)(x + 5) + 4$</span> .
+              </div>
+              <div style="margin-bottom:1mm;">
+                نضع <span class="math-inline">$A = (x + 2)^2 - 5$</span> و <span class="math-inline">$B = (x - 1)(x + 5) + 4$</span>
+              </div>
+              <div style="margin-bottom:0.8mm;">لدينا:</div>
+              <div style="text-align:center; direction:ltr; margin:1mm 0;">
+                <span class="math-inline">$A = (x + 2)^2 - 5 = x^2 + 4x + 4 - 5 = x^2 + 4x - 1$</span>
+              </div>
+              <div style="margin:0.8mm 0;">من جهة، ومن جهة أخرى،</div>
+              <div style="text-align:center; direction:ltr; margin:1mm 0;">
+                <span class="math-inline">$B = (x - 1)(x + 5) + 4 = x^2 + 5x - x - 5 + 4 = x^2 + 4x - 1$</span>
+              </div>
+              <div style="margin-top:1.2mm;">
+                بوضع <span class="math-inline">$C = x^2 + 4x - 1$</span>، وجدنا <span class="math-inline">$A = C$</span> و <span class="math-inline">$B = C$</span> . نستخلص <span class="math-inline">$A = B$</span> .
+              </div>
+            </td>
+          </tr>
+
+          <!-- الطريقة الثالثة -->
+          <tr>
+            <td style="background:#DCE2E8; border:1px solid #B8C4CF; padding:3mm 3mm; vertical-align:top; font-weight:600;">
+              • نبرهن أنّ <span class="math-inline">$A - B = 0$</span>
+            </td>
+            <td style="padding:2.5mm 3.5mm; vertical-align:top;">
+              <div style="margin-bottom:1.2mm;">
+                <strong style="color:#2C4A52; text-decoration:underline;">مثال</strong> : برهن أنّ <span class="math-inline">$\dfrac{5 - \sqrt{2}}{23} = \dfrac{1}{5 + \sqrt{2}}$</span> .
+              </div>
+              <div style="margin-bottom:1mm;">
+                نسمي <span class="math-inline">$A$</span> الطرف الأول و <span class="math-inline">$B$</span> الطرف الثاني. نعتبر <span class="math-inline">$A - B$</span> .
+              </div>
+              <div style="margin-bottom:0.8mm;">لدينا:</div>
+              <div style="text-align:center; direction:ltr; margin:1mm 0;">
+                <span class="math-inline">$A - B = \dfrac{5 - \sqrt{2}}{23} - \dfrac{1}{5 + \sqrt{2}}$</span>
+              </div>
+              <div style="text-align:center; direction:ltr; margin:1mm 0;">
+                <span class="math-inline">$= \dfrac{(5 + \sqrt{2})(5 - \sqrt{2}) - 23}{23(5 + \sqrt{2})}$</span>
+              </div>
+              <div style="text-align:center; direction:ltr; margin:1mm 0;">
+                <span class="math-inline">$= \dfrac{25 - 2 - 23}{23(5 + \sqrt{2})} = 0$</span>
+              </div>
+              <div style="margin-top:1.2mm;">
+                من <span class="math-inline">$A - B = 0$</span> نستخلص <span class="math-inline">$A = B$</span> .
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div style="margin-top:4mm; border-top:2px solid #B83F66; padding-top:2mm;">
+      <div style="color:#B83F66; font-weight:800; font-size:10.5pt; margin-bottom:1.2mm;">إعادة استثمار</div>
+      <p style="margin:0 0 1.2mm; font-size:9.6pt;">
+        برهن، باستعمال الطرق الثلاث السابقة، أنّه:
+      </p>
+      <p style="margin:0; font-size:9.6pt;">
+        من أجل كلّ عدد حقيقي <span class="math-inline">$x$</span> غير معدوم، <span class="math-inline">$x + 2 - \dfrac{3}{x} = \dfrac{(x - 1)(x + 3)}{x}$</span>
+      </p>
+    </div>
+
+    <div class="page-num-tab pos-left">13</div>
+  </section>
+  <aside class="pdf-scan-panel">
+    <span class="pdf-scan-badge">PDF p. 17 · Book p. 13</span>
+    <img src="assets/scans/p013.jpg" alt="الصفحة 13 الأصلية">
+  </aside>
+</div>
+
+<!-- ==================== ص 14 — تعلّم البرهنة (2) ==================== -->
+<div class="page-spread" id="page-p014" data-page-label="ص 14 — تعلّم البرهنة: معرفة إن كان نصّ رياضي صحيحا أو خاطئا">
+  <section class="textbook-page" aria-label="الصفحة 14">
+    <div class="method-topic" style="margin-bottom:2.5mm;">
+      <div class="method-head" style="margin-bottom:1.5mm;">
+        <span style="display:inline-flex; align-items:center; justify-content:center; width:5.5mm; height:5.5mm; border:1.5px solid #B83F66; color:#B83F66; border-radius:50%; font-weight:800; font-size:9.5pt;">2</span>
+        <span class="method-title" style="color:#B83F66;">معرفة إن كان نصّ رياضي صحيحا أو خاطئا</span>
+        <span class="method-line" style="background:#B83F66;"></span>
+      </div>
+      <p style="margin:0 0 2.5mm; font-size:9.5pt; line-height:1.55;">
+        نصادف أحيانا نصوصا استفهامية تصاغ على الشكل: هل ... ؟ هذه النصوص تحتمل الإجابة بنعم أو لا والإجابة عليها تحتاج في الحالتين إلى تبرير حتى وإن كان ذلك غير مطلوب في النصّ صراحة.
+      </p>
+
+      <p style="margin:0 0 1mm; font-size:9.5pt; line-height:1.5;">
+        <strong>مثال 1:</strong> إليك النصّ الآتي " هل يكون مربع عدد حقيقي <span class="math-inline">$a$</span> أكبر من أو يساوي <span class="math-inline">$a$</span> دائما ؟"
+      </p>
+      <p style="margin:0 0 2.5mm; font-size:9.5pt;">
+        ناقش الحوار الآتي الذي جرى بين تلميذين عند تبادلهما للحوار فيما بينهما حول هذا النصّ ثمّ حرّر إجابتك.
+      </p>
+
+      <div style="border:1.2px solid #6B7B86; padding:3mm 4mm; margin-bottom:4mm; background:#FAFBFD; font-size:9.4pt; line-height:1.6;">
+        <p style="margin:0 0 1.2mm;">
+          • <strong>عمر:</strong> " جرّبت أعدادا موجبة وأخرى سالبة ووجدت أن مربعات هذه الأعداد أكبر من أو تساوي هذه الأعداد:
+        </p>
+        <div style="padding-right:6mm; margin-bottom:1.5mm;">
+          <div>من أجل <span class="math-inline">$1$</span> : <span class="math-inline">$1^2 = 1$</span> و <span class="math-inline">$1 \ge 1$</span></div>
+          <div>من أجل <span class="math-inline">$5$</span> : <span class="math-inline">$5^2 = 25$</span> و <span class="math-inline">$25 \ge 5$</span></div>
+          <!-- ملاحظة: الكتاب الأصلي يطبع 1≥1 هنا (خطأ مطبعي أصلي بدلاً من 1≥-1، نُسخ حرفياً) -->
+          <div>من أجل <span class="math-inline">$-1$</span> : <span class="math-inline">$(-1)^2 = 1$</span> و <span class="math-inline">$1 \ge 1$</span></div>
+          <div>من أجل <span class="math-inline">$-5$</span> : <span class="math-inline">$(-5)^2 = 25$</span> و <span class="math-inline">$25 \ge -5$</span></div>
+          <div>ثم جرّبت عددا أكبر: <span class="math-inline">$100^2 = 10000$</span> و <span class="math-inline">$10\,000 \ge 100$</span></div>
+        </div>
+        <p style="margin:0 0 2mm;">
+          منه أستخلص أن النصّ السابق صحيح ".
+        </p>
+        <p style="margin:0;">
+          • <strong>حكيم:</strong> " أظن أنك أخطأت. لا أعرف خطأك بالضبط، لكن عندما جرّبت العدد الحقيقي <span class="math-inline">$\dfrac{1}{2}$</span>، وجدت أنّ: <span class="math-inline">$\left(\dfrac{1}{2}\right)^2 = \dfrac{1}{4}$</span> و <span class="math-inline">$\dfrac{1}{4} \le \dfrac{1}{2}$</span> " ؟!
+        </p>
+      </div>
+
+      <p style="margin:0 0 2mm; font-size:9.5pt;">
+        <strong>مثال 2:</strong> طرح على تلميذ السؤال " هل مجموع عددين فرديين هو عدد زوجي ؟ " فكانت إجابته كالآتي:
+      </p>
+
+      <!-- محاكاة مسودة التلميذ المسطّرة وملاحظة الأستاذ -->
+      <div style="border:1px solid #9CB4C9; background:#FFFFFF; padding:3.5mm 5mm; margin-bottom:3mm; font-size:9.6pt; line-height:2.05; position:relative;">
+        <svg viewBox="0 0 360 120" preserveAspectRatio="none" aria-hidden="true" style="position:absolute; inset:0; width:100%; height:100%; pointer-events:none; opacity:0.65;">
+          <line x1="0" y1="24" x2="360" y2="24" stroke="#DCE6F0" stroke-width="0.7"/>
+          <line x1="0" y1="48" x2="360" y2="48" stroke="#DCE6F0" stroke-width="0.7"/>
+          <line x1="0" y1="72" x2="360" y2="72" stroke="#DCE6F0" stroke-width="0.7"/>
+          <line x1="0" y1="96" x2="360" y2="96" stroke="#DCE6F0" stroke-width="0.7"/>
+          <line x1="36" y1="0" x2="36" y2="120" stroke="#DCE6F0" stroke-width="0.7"/>
+          <line x1="72" y1="0" x2="72" y2="120" stroke="#DCE6F0" stroke-width="0.7"/>
+          <line x1="108" y1="0" x2="108" y2="120" stroke="#DCE6F0" stroke-width="0.7"/>
+          <line x1="144" y1="0" x2="144" y2="120" stroke="#DCE6F0" stroke-width="0.7"/>
+          <line x1="180" y1="0" x2="180" y2="120" stroke="#DCE6F0" stroke-width="0.7"/>
+          <line x1="216" y1="0" x2="216" y2="120" stroke="#DCE6F0" stroke-width="0.7"/>
+          <line x1="252" y1="0" x2="252" y2="120" stroke="#DCE6F0" stroke-width="0.7"/>
+          <line x1="288" y1="0" x2="288" y2="120" stroke="#DCE6F0" stroke-width="0.7"/>
+          <line x1="324" y1="0" x2="324" y2="120" stroke="#DCE6F0" stroke-width="0.7"/>
+        </svg>
+        <div style="position:relative; z-index:1;">
+        <div style="color:#2A343D;">
+          أجرّب العددين الفرديين <span class="math-inline">$1$</span> و <span class="math-inline">$3$</span> : <span class="math-inline">$1 + 3 = 4$</span> ، <span class="math-inline">$4$</span> عدد زوجي .
+        </div>
+        <div style="color:#2A343D;">
+          أجرّب عددين فرديين أكبر <span class="math-inline">$105$</span> و <span class="math-inline">$123$</span> : <span class="math-inline">$105 + 123 = 228$</span> ، <span class="math-inline">$228$</span> عدد زوجي .
+        </div>
+        <div style="color:#2A343D;">
+          أستخلص أنّ مجموع كلّ عددين فرديين هو عدد زوجي .
+        </div>
+        <div style="display:inline-block; margin-top:2.5mm; margin-right:6mm; padding:2.5mm 5.5mm; border:1.5px solid #B54656; border-radius:50%; color:#B54656; font-size:8.8pt; line-height:1.45; text-align:center;">
+          هذا صحيح ، لكنه غير كاف<br>
+          لأنك لم تبرر الإجابة بعد المحاولة<br>
+          مع اعتبار العدد الفردي في الحالة العامة
+        </div>
+        </div>
+      </div>
+
+      <p style="margin:0 0 3mm; font-size:9.5pt;">
+        ناقش هذه الإجابة ثمّ حرّر إجابتك مستفيدا من ملاحظات الأستاذ.
+      </p>
+    </div>
+
+    <div style="margin-top:4mm; border-top:2px solid #B83F66; padding-top:2mm;">
+      <div style="color:#B83F66; font-weight:800; font-size:10.5pt; margin-bottom:1.5mm;">إعادة استثمار</div>
+      <ol style="margin:0; padding-right:5mm; font-size:9.5pt; line-height:1.7;">
+        <li>هل مجموع ثلاث أعداد طبيعية متتابعة مضاعف للعدد <span class="math-inline">$3$</span> ؟</li>
+        <li>هل مربع مجموع عددين يساوي مجموع مربعي هذين العددين ؟</li>
+      </ol>
+    </div>
+
+    <div class="page-num-tab pos-left">14</div>
+  </section>
+  <aside class="pdf-scan-panel">
+    <span class="pdf-scan-badge">PDF p. 18 · Book p. 14</span>
+    <img src="assets/scans/p014.jpg" alt="الصفحة 14 الأصلية">
+  </aside>
+</div>
+
+<!-- ==================== ص 15 — استعمال تكنولوجيات والإعلام الاتصال ==================== -->
+<div class="page-spread" id="page-p015" data-page-label="ص 15 — استعمال تكنولوجيات الإعلام والاتصال (الحاسبة)">
+  <section class="textbook-page" aria-label="الصفحة 15">
+    <div style="text-align:center; background:#D7ECEC; color:#1E2A30; font-size:14.5pt; font-weight:900; padding:2.2mm 4mm; border-bottom:2px solid #7FA8AA; margin-bottom:2.5mm;">
+      استعمال تكنولوجيات والإعلام الاتصال
+    </div>
+
+    <div style="color:#2B7A8C; font-weight:800; font-size:10.5pt; margin-bottom:1.5mm;">
+      • استعمال الحاسبة
+    </div>
+
+    <!-- ① أنظم حسابا -->
+    <div style="margin-bottom:3.5mm;">
+      <div style="display:flex; align-items:center; gap:2mm; margin-bottom:1.5mm;">
+        <span style="display:inline-flex; align-items:center; justify-content:center; width:5.2mm; height:5.2mm; border:1.5px solid #B83F66; color:#B83F66; border-radius:50%; font-weight:800; font-size:9pt;">1</span>
+        <span style="color:#B83F66; font-weight:800; font-size:10.8pt;">أنظم حسابا</span>
+      </div>
+      <p style="margin:0 0 1.8mm; font-size:9.5pt;">
+        1) احسب ما يلي:
+        <span class="math-inline">$A = (-15 + 8) \times 2 + 10$</span>
+        ؛
+        <span class="math-inline">$B = \dfrac{9 \times 2 - 10}{12 - 8}$</span>
+      </p>
+      <p style="margin:0 0 2mm; font-size:9.5pt;">
+        2) اكتب الحساب الموافق للبرنامج التالي:
+      </p>
+      <div style="direction:ltr; unicode-bidi:isolate; display:flex; flex-wrap:wrap; gap:1.8mm; justify-content:center; margin:2mm 0 2.5mm; padding:2mm; background:#F3F5F7; border:1px solid #C6D0D8;">
+        <span style="display:inline-block; min-width:8mm; text-align:center; padding:1.2mm 2mm; background:#4A5359; color:#FFFFFF; font-family:var(--font-mono); font-size:8.5pt; font-weight:700; border-radius:1mm;">(</span>
+        <span style="display:inline-block; min-width:8mm; text-align:center; padding:1.2mm 2mm; background:#D5DADE; color:#1E2428; font-family:var(--font-mono); font-size:8.5pt; font-weight:700; border:1px solid #8A949C; border-radius:1mm;">1</span>
+        <span style="display:inline-block; min-width:8mm; text-align:center; padding:1.2mm 2mm; background:#8C5266; color:#FFFFFF; font-family:var(--font-mono); font-size:8.5pt; font-weight:700; border-radius:1mm;">+</span>
+        <span style="display:inline-block; min-width:9mm; text-align:center; padding:1.2mm 2mm; background:#C99345; color:#FFFFFF; font-family:var(--font-mono); font-size:8.2pt; font-weight:700; border-radius:1mm;">2nd</span>
+        <span style="display:inline-block; min-width:8mm; text-align:center; padding:1.2mm 2mm; background:#4A5359; color:#FFFFFF; font-family:var(--font-mono); font-size:8.2pt; font-weight:700; border-radius:1mm;">x²</span>
+        <span style="display:inline-block; min-width:8mm; text-align:center; padding:1.2mm 2mm; background:#D5DADE; color:#1E2428; font-family:var(--font-mono); font-size:8.5pt; font-weight:700; border:1px solid #8A949C; border-radius:1mm;">2</span>
+        <span style="display:inline-block; min-width:8mm; text-align:center; padding:1.2mm 2mm; background:#8C5266; color:#FFFFFF; font-family:var(--font-mono); font-size:8.5pt; font-weight:700; border-radius:1mm;">−</span>
+        <span style="display:inline-block; min-width:8mm; text-align:center; padding:1.2mm 2mm; background:#D5DADE; color:#1E2428; font-family:var(--font-mono); font-size:8.5pt; font-weight:700; border:1px solid #8A949C; border-radius:1mm;">1</span>
+        <span style="display:inline-block; min-width:8mm; text-align:center; padding:1.2mm 2mm; background:#D5DADE; color:#1E2428; font-family:var(--font-mono); font-size:8.5pt; font-weight:700; border:1px solid #8A949C; border-radius:1mm;">0</span>
+        <span style="display:inline-block; min-width:8mm; text-align:center; padding:1.2mm 2mm; background:#4A5359; color:#FFFFFF; font-family:var(--font-mono); font-size:8.5pt; font-weight:700; border-radius:1mm;">)</span>
+        <span style="display:inline-block; min-width:12mm; text-align:center; padding:1.2mm 2.2mm; background:#3A6B8C; color:#FFFFFF; font-family:var(--font-mono); font-size:8.2pt; font-weight:700; border-radius:1mm;">ENTER</span>
+      </div>
+      <p style="margin:0; font-size:9.5pt;">
+        3) اكتب البرنامج الذي يسمح بحساب ما يلي: <span class="math-inline">$E = \dfrac{2\pi - \sqrt{3}}{10^{-2}}$</span>
+      </p>
+    </div>
+
+    <!-- ② أسترجع الأرقام العشرية -->
+    <div style="margin-bottom:3.5mm;">
+      <div style="display:flex; align-items:center; gap:2mm; margin-bottom:1.5mm;">
+        <span style="display:inline-flex; align-items:center; justify-content:center; width:5.2mm; height:5.2mm; border:1.5px solid #B83F66; color:#B83F66; border-radius:50%; font-weight:800; font-size:9pt;">2</span>
+        <span style="color:#B83F66; font-weight:800; font-size:10.8pt;">أسترجع الأرقام العشرية</span>
+      </div>
+
+      <div style="display:grid; grid-template-columns:1.35fr 0.65fr; gap:4mm; align-items:start;">
+        <div style="font-size:9.4pt; line-height:1.55;">
+          <p style="margin:0 0 1.2mm;">1) أظهر العدد <span class="math-inline">$\dfrac{11}{13}$</span>. لتكن <span class="math-inline">$a$</span> القيمة الظاهرة.</p>
+          <p style="margin:0 0 1.2mm;">2) ماذا يمثّل <span class="math-inline">$a$</span> بالنسبة إلى العدد <span class="math-inline">$\dfrac{11}{13}$</span> ؟</p>
+          <p style="margin:0 0 1.2mm;">3) أجر الحساب المشار إليه في هذا الجدول لاسترجاع الأرقام العشرية المخزونة:</p>
+          <table style="width:100%; border-collapse:collapse; direction:ltr; font-family:var(--font-mono); font-size:8.6pt; text-align:center; margin:1.2mm 0; background:#FFFFFF;">
+            <tr>
+              <td style="border:1px solid #6E7E8A; padding:1mm 1.5mm;">ANS</td>
+              <td style="border:1px solid #6E7E8A; padding:1mm 1.5mm;">×</td>
+              <td style="border:1px solid #6E7E8A; padding:1mm 1.5mm;">10</td>
+              <td style="border:1px solid #6E7E8A; padding:1mm 1.5mm;">-</td>
+              <td style="border:1px solid #6E7E8A; padding:1mm 1.5mm;">8</td>
+              <td style="border:1px solid #6E7E8A; padding:1mm 1.5mm;">ENTER</td>
+            </tr>
+          </table>
+          <p style="margin:0 0 1.2mm;">- هل الرقم ما قبل الأخير وارد في كتابة <span class="math-inline">$a$</span> ؟ لماذا ؟</p>
+          <!-- ملاحظة: الكتاب الأصلي يقفز من السؤال 3 إلى 5 مباشرة -->
+          <p style="margin:0 0 1.2mm;">5) أجر الحساب الآتي:</p>
+          <table style="width:100%; border-collapse:collapse; direction:ltr; font-family:var(--font-mono); font-size:8.6pt; text-align:center; margin:1.2mm 0; background:#FFFFFF;">
+            <tr>
+              <td style="border:1px solid #6E7E8A; padding:1mm 1.5mm;">ANS</td>
+              <td style="border:1px solid #6E7E8A; padding:1mm 1.5mm;">×</td>
+              <td style="border:1px solid #6E7E8A; padding:1mm 1.5mm;">10</td>
+              <td style="border:1px solid #6E7E8A; padding:1mm 1.5mm;">-</td>
+              <td style="border:1px solid #6E7E8A; padding:1mm 1.5mm;">4</td>
+              <td style="border:1px solid #6E7E8A; padding:1mm 1.5mm;">ENTER</td>
+            </tr>
+          </table>
+          <p style="margin:0 0 1.2mm;">- ما هو الرقم العشري المسترجع ؟</p>
+          <p style="margin:0;">6) واصل الإجراء حتى إظهار كل الأرقام المخزنة. ما هو عددها ؟</p>
+        </div>
+
+        <!-- شاشة الحاسبة -->
+        <div style="direction:ltr; unicode-bidi:isolate; border:1.2px solid #2B3438; background:#EEF4EE; font-family:var(--font-mono); font-size:8.2pt; line-height:1.45; padding:2.5mm 2.8mm; color:#1B241C; white-space:pre;">11/13
+      .8461538462
+Rep*10-8
+      .4615384615
+Rep*10-4
+      .6153846154</div>
+      </div>
+    </div>
+
+    <!-- ③ أعرف حدود الحاسبة -->
+    <div>
+      <div style="display:flex; align-items:center; gap:2mm; margin-bottom:1.5mm;">
+        <span style="display:inline-flex; align-items:center; justify-content:center; width:5.2mm; height:5.2mm; border:1.5px solid #B83F66; color:#B83F66; border-radius:50%; font-weight:800; font-size:9pt;">3</span>
+        <span style="color:#B83F66; font-weight:800; font-size:10.8pt;">أعرف حدود الحاسبة</span>
+      </div>
+      <div style="font-size:9.3pt; line-height:1.55;">
+        <p style="margin:0 0 1mm;">1) نريد حساب <span class="math-inline">$10157^2$</span>. العدد <span class="math-inline">$10157$</span> محصور بين <span class="math-inline">$10\,000$</span> و <span class="math-inline">$20\,000$</span> .</p>
+        <p style="margin:0 0 1mm;">- ما هو عدد أرقام العدد <span class="math-inline">$10157^2$</span> ؟ ما هو رقم آحاد العدد <span class="math-inline">$10157^2$</span> ؟</p>
+        <p style="margin:0 0 1mm;">احسب، باستعمال الحاسبة العدد <span class="math-inline">$10157^2$</span>. تحقق من انسجام النتيجة الظاهرة مع إجابتك.</p>
+        <p style="margin:0 0 1mm;">احسب، باستعمال الحاسبة العدد <span class="math-inline">$101578^2$</span> (لاحظ أن الآلة تعطي النتيجة على الشكل العلمي).</p>
+        <p style="margin:0 0 1.8mm;">تحقق، باتباع نفس الخطوات كما في السؤال 1)، إن كانت النتيجة الظاهرة صحيحة.</p>
+
+        <p style="margin:0 0 1mm;">2) احسب، باستعمال الحاسبة، العدد <span class="math-inline">$(1 + 10^{-20})^2 - 1$</span></p>
+        <p style="margin:0 0 1.8mm;">هل النتيجة الظاهرة معقولة ؟ اشرح لماذا ؟</p>
+
+        <p style="margin:0 0 1mm;">3) احسب باستعمال الحاسبة قيمة <span class="math-inline">$\sqrt{2}$</span> . نسمي <span class="math-inline">$x$</span> القيمة الظاهرة .</p>
+        <p style="margin:0 0 1mm;">احسب <span class="math-inline">$\sqrt{2} - x$</span></p>
+        <p style="margin:0;">هل القيمة المقربة للعدد <span class="math-inline">$\sqrt{2}$</span> الظاهرة هي نفس القيمة التي تستعملها الحاسبة في الحساب؟</p>
+      </div>
+    </div>
+
+    <div class="page-num-tab pos-left">15</div>
+  </section>
+  <aside class="pdf-scan-panel">
+    <span class="pdf-scan-badge">PDF p. 19 · Book p. 15</span>
+    <img src="assets/scans/p015.jpg" alt="الصفحة 15 الأصلية">
+  </aside>
+</div>
+
+<!-- ==================== ص 16 — حساب القاسم المشترك الأكبر (ICT) ==================== -->
+<div class="page-spread" id="page-p016" data-page-label="ص 16 — حساب القاسم المشترك الأكبر بمجدول وحاسبة بيانية">
+  <section class="textbook-page" aria-label="الصفحة 16">
+    <div style="color:#2B7A8C; font-weight:800; font-size:10.8pt; margin-bottom:1mm;">
+      • حساب القاسم المشترك الأكبر لعددين طبيعيين <span class="math-inline">$a$</span> و <span class="math-inline">$b$</span> (<span class="math-inline">$a &gt; b$</span>)
+    </div>
+    <p style="margin:0 0 2mm; font-size:9.5pt;">
+      يمكن إنجاز المثال الآتي بمجدول أو حاسبة بيانية ( <span dir="ltr">TI-83</span> أو <span dir="ltr">casio</span> ).
+    </p>
+    <p style="margin:0 0 3mm; font-size:9.6pt;">
+      <strong>مثال:</strong> لنحسب <span class="math-inline">$\mathrm{PGCD}(3\,206, 847)$</span>
+    </p>
+
+    <!-- باستعمال مجدول -->
+    <div style="display:grid; grid-template-columns:1.05fr 0.95fr; gap:3.5mm; align-items:start; margin-bottom:3mm;">
+      <div style="font-size:9.3pt; line-height:1.55;">
+        <div style="color:#2B7A8C; font-weight:800; margin-bottom:1.2mm;">• باستعمال مجدول</div>
+        <div style="background:#F2E3D5; border:1px solid #C9AD94; padding:2.5mm 3mm;">
+          <p style="margin:0 0 1.2mm;">
+            1) حضّر ورقة الحساب المقابلة.<br>
+            لحساب الفرق <span class="math-inline">$3206 - 847$</span>، نحجز في الخلية <span class="math-inline">$D3$</span> الدستور: <span class="math-inline" dir="ltr">$=B3-C3$</span>
+          </p>
+          <p style="margin:0;">
+            2) أحجز في الخلية <span class="math-inline">$B4$</span> الدستور: <span class="math-inline" dir="ltr">$=MAX(C3; D3)$</span><br>
+            أحجز في الخلية <span class="math-inline">$C4$</span> الدستور: <span class="math-inline" dir="ltr">$=MIN(C3; D3)$</span><br>
+            أحجز في الخلية <span class="math-inline">$D4$</span> الدستور: <span class="math-inline" dir="ltr">$=B4-C4$</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- ورقة حساب مجدول -->
+      <table class="sheet-grid" style="direction:ltr; font-size:8.1pt; margin-top:4mm;">
+        <thead>
+          <tr>
+            <th style="width:7mm;"></th>
+            <th>A</th>
+            <th>B</th>
+            <th>C</th>
+            <th>D</th>
+            <th>E</th>
+            <th>F</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th>1</th>
+            <td colspan="6" dir="rtl" style="font-weight:800; background:#EBF3F7; text-align:center;">
+              حساب القاسم المشترك الأكبر لعددين طبيعيين <span class="math-inline">$a$</span> و <span class="math-inline">$b$</span> (<span class="math-inline">$a &gt; b$</span>)
+            </td>
+          </tr>
+          <tr>
+            <th>2</th>
+            <td></td>
+            <td>a</td>
+            <td>b</td>
+            <td dir="rtl">الفرق</td>
+            <td></td>
+            <td></td>
+          </tr>
+          <tr>
+            <th>3</th>
+            <td>1</td>
+            <td>3206</td>
+            <td>847</td>
+            <td>2359</td>
+            <td></td>
+            <td></td>
+          </tr>
+          <tr>
+            <th>4</th>
+            <td>2</td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+          </tr>
+          <tr>
+            <th>5</th>
+            <td>3</td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div style="background:#F2E3D5; border:1px solid #C9AD94; padding:2.2mm 3.5mm; font-size:9.3pt; line-height:1.55; margin-bottom:4mm;">
+      <p style="margin:0 0 1mm;">
+        3) حدّد مجموعة الخلايا <span class="math-inline" dir="ltr">$B4:D4$</span> (من <span class="math-inline">$B4$</span> إلى <span class="math-inline">$D4$</span>) ثمّ أنقلها بواسطة الزالق نحو الأسفل إلى أن تتحصل على فرق معدوم في إحدى خلايا العمود <span class="math-inline">$D$</span> .
+      </p>
+      <p style="margin:0;">
+        4) تحقّق من أنّ الفرق الأخير غير المعدوم هو القاسم المشترك الأكبر للعددين المفروضين.
+      </p>
+    </div>
+
+    <!-- باستعمال الحاسبة البيانية (TI-83 Plus) -->
+    <div style="color:#2B7A8C; font-weight:800; font-size:9.8pt; margin-bottom:2mm;">
+      • باستعمال الحاسبة البيانية (<span dir="ltr">TI-83 Plus</span>).
+    </div>
+
+    <div style="display:grid; grid-template-columns:1.15fr 0.85fr; gap:4mm; align-items:start;">
+      <div style="background:#F5E8DE; border:1px solid #CCAFA0; padding:3mm 3.5mm; font-size:9.3pt; line-height:1.7;">
+        <p style="margin:0 0 2mm;">
+          1. نختار البرنامج <span class="calc-key">MATH</span>
+        </p>
+        <p style="margin:0 0 2mm;">
+          2. بواسطة اللمسة <span class="calc-key">▶</span> نختار <span class="calc-key">NUM</span><br>
+          ثمّ بواسطة <span class="calc-key">▼</span> نختار الوظيفة <span class="calc-key">gcd(</span><br>
+          أو بالنقر على اللمسة <span class="math-inline">$9$</span> مباشرة.
+        </p>
+        <p style="margin:0 0 2mm;">
+          3. نصادق (نؤكد الاختيار) بواسطة اللمسة <span class="calc-key">ENTER</span><br>
+          ونحجز العددين <span class="math-inline">$3206$</span> و <span class="math-inline">$847$</span>.
+        </p>
+        <p style="margin:0;">
+          4. نصادق (نطلب النتيجة) فنتحصل على القاسم المشترك الأكبر للعددين المحجوزين.
+        </p>
+      </div>
+
+      <!-- شاشات TI-83 Plus -->
+      <div style="display:flex; flex-direction:column; gap:2.2mm; direction:ltr; unicode-bidi:isolate; font-family:var(--font-mono); font-size:8pt; line-height:1.3;">
+        <div style="border:1.2px solid #2B3438; background:#EEF4EE; padding:1.8mm 2.2mm; color:#1B241C;">
+          <div><span style="background:#1B241C; color:#EEF4EE; padding:0 0.8mm;">MATH</span> NUM CPX PRB</div>
+          <div><span style="background:#1B241C; color:#EEF4EE; padding:0 0.8mm;">1:</span>►Frac</div>
+          <div>2:►Dec</div>
+        </div>
+
+        <div style="border:1.2px solid #2B3438; background:#EEF4EE; padding:1.8mm 2.2mm; color:#1B241C;">
+          <div>MATH <span style="background:#1B241C; color:#EEF4EE; padding:0 0.8mm;">NUM</span> CPX PRB</div>
+          <div>3↑iPart(</div>
+          <div>4:fPart(</div>
+          <div>5:int(</div>
+          <div>6:min(</div>
+          <div>7:max(</div>
+          <div>8:lcm(</div>
+          <div><span style="background:#1B241C; color:#EEF4EE; padding:0 0.8mm;">9:</span>gcd(</div>
+        </div>
+
+        <div style="border:1.2px solid #2B3438; background:#EEF4EE; padding:1.8mm 2.2mm; color:#1B241C;">
+          <div>gcd(█</div>
+        </div>
+
+        <div style="border:1.2px solid #2B3438; background:#EEF4EE; padding:1.8mm 2.2mm; color:#1B241C;">
+          <div>gcd(3206,847)</div>
+        </div>
+
+        <div style="border:1.2px solid #2B3438; background:#EEF4EE; padding:1.8mm 2.2mm; color:#1B241C;">
+          <div>gcd(3206,847)</div>
+          <div style="text-align:right;">7</div>
+          <div>█</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-num-tab pos-left">16</div>
+  </section>
+  <aside class="pdf-scan-panel">
+    <span class="pdf-scan-badge">PDF p. 20 · Book p. 16</span>
+    <img src="assets/scans/p016.jpg" alt="الصفحة 16 الأصلية">
+  </aside>
+</div>
+
+<!-- ==================== ص 17 — حلّ مسألة إدماجية (العدد الذهبي) ==================== -->
+<div class="page-spread" id="page-p017" data-page-label="ص 17 — حلّ مسألة إدماجية: العدد الذهبي">
+  <section class="textbook-page" aria-label="الصفحة 17">
+    <div style="text-align:center; background:#D7ECEC; color:#1E2A30; font-size:15pt; font-weight:900; padding:2.2mm 4mm; border-bottom:2px solid #7FA8AA; margin-bottom:2.5mm;">
+      حلّ مسألة إدماجية
+    </div>
+
+    <div style="font-size:9.3pt; font-weight:700; margin-bottom:2mm;">
+      الهدف: استعمال الأعداد في ميدان الهندسة
+    </div>
+
+    <!-- نص المسألة + الشكل 1 -->
+    <div style="display:grid; grid-template-columns:1.18fr 0.82fr; gap:3.5mm; align-items:start; margin-bottom:3mm;">
+      <div style="font-size:9.4pt; line-height:1.58;">
+        <p style="margin:0 0 1.2mm;">
+          1) على المستقيم المدرّج، نريد إنشاء العدد الحقيقي <span class="math-inline">$\phi = \dfrac{1 + \sqrt{5}}{2}$</span>، المسمّى العدد الذهبي<sup>1</sup>.
+        </p>
+        <p style="margin:0 0 1mm;">
+          لذلك، نعتبر الشكل المقابل حيث <span class="math-inline">$(OA)$</span> مستقيم مزوّد بالمعلم <span class="math-inline">$(O, A)$</span> و <span class="math-inline">$OABC$</span> مربع و <span class="math-inline">$I$</span> منتصف <span class="math-inline">$[OA]$</span>.
+        </p>
+        <p style="margin:0 0 0.8mm;">أ) أعد رسم الشكل ثمّ علّم على المستقيم <span class="math-inline">$(OA)$</span> النقطة <span class="math-inline">$M$</span> التي فاصلتها <span class="math-inline">$\phi$</span>.</p>
+        <p style="margin:0 0 0.8mm;">ب) بيّن أن فاصلة النقطة <span class="math-inline">$N$</span>، نظيرة <span class="math-inline">$M$</span> بالنسبة إلى <span class="math-inline">$I$</span>، هي <span class="math-inline">$1 - \phi$</span>.</p>
+        <p style="margin:0 0 1.5mm;">ج) احسب <span class="math-inline">$MN$</span> .</p>
+        <p style="margin:0 0 0.8mm;">2) برهن أنّ <span class="math-inline">$\phi$</span> يحقق الخواص:</p>
+        <p style="margin:0; display:flex; justify-content:space-between; padding-left:2mm;">
+          <span>أ) <span class="math-inline">$\phi^2 = \phi + 1$</span></span>
+          <span>ب) <span class="math-inline">$\phi = 1 + \dfrac{1}{\phi}$</span></span>
+          <span>ج) <span class="math-inline">$\phi^3 = 2\phi + 1$</span></span>
+        </p>
+      </div>
+
+      <!-- الشكل 1: المربع OABC والمستقيم (OA) -->
+      <div style="text-align:center;">
+        <svg viewBox="0 0 210 120" width="100%" style="max-width:68mm; height:auto; display:block; margin:0 auto;" aria-label="المربع OABC على المستقيم المدرج">
+          <!-- المستقيم (OA) -->
+          <line x1="8" y1="92" x2="202" y2="92" stroke="#1E2A30" stroke-width="1.2"/>
+          <!-- المربع OABC -->
+          <rect x="65" y="22" width="70" height="70" fill="none" stroke="#1E2A30" stroke-width="1.2"/>
+          <!-- علامتا التساوي على [OI] و [IA] -->
+          <line x1="81" y1="88" x2="81" y2="96" stroke="#1E2A30" stroke-width="1"/>
+          <line x1="84" y1="88" x2="84" y2="96" stroke="#1E2A30" stroke-width="1"/>
+          <line x1="116" y1="88" x2="116" y2="96" stroke="#1E2A30" stroke-width="1"/>
+          <line x1="119" y1="88" x2="119" y2="96" stroke="#1E2A30" stroke-width="1"/>
+          <!-- علامة المنتصف I -->
+          <line x1="100" y1="89" x2="100" y2="95" stroke="#1E2A30" stroke-width="1.2"/>
+          <!-- التسميات -->
+          <text x="61" y="16" font-family="serif" font-style="italic" font-size="11" fill="#1E2A30">C</text>
+          <text x="137" y="16" font-family="serif" font-style="italic" font-size="11" fill="#1E2A30">B</text>
+          <text x="60" y="108" font-family="serif" font-style="italic" font-size="11" fill="#1E2A30">O</text>
+          <text x="97" y="108" font-family="serif" font-style="italic" font-size="11" fill="#1E2A30">I</text>
+          <text x="132" y="108" font-family="serif" font-style="italic" font-size="11" fill="#1E2A30">A</text>
+        </svg>
+      </div>
+    </div>
+
+    <!-- الحلّ -->
+    <div style="color:#5B7A3B; font-weight:800; font-size:11pt; margin-bottom:1.5mm;">حلّ</div>
+
+    <div style="display:grid; grid-template-columns:1.18fr 0.82fr; gap:3.5mm; align-items:start; margin-bottom:2mm;">
+      <div style="font-size:9.3pt; line-height:1.58;">
+        <p style="margin:0 0 1.2mm;">
+          1) أ) يمكن وضع العدد الذهبي على الشكل <span class="math-inline">$\phi = \dfrac{1}{2} + \dfrac{\sqrt{5}}{2}$</span> .
+        </p>
+        <p style="margin:0 0 1.2mm;">
+          في المثلث القائم <span class="math-inline">$IAB$</span> في <span class="math-inline">$A$</span> وبتطبيق نظرية فيثاغورس، نجد: <span class="math-inline">$IB^2 = IA^2 + AB^2$</span> مع <span class="math-inline">$AB = 1$</span> و <span class="math-inline">$IA = \dfrac{1}{2}$</span> منه: <span class="math-inline">$IB = \dfrac{\sqrt{5}}{2}$</span>
+        </p>
+      </div>
+
+      <!-- الشكل 2: إنشاء النقطتين M و N بنصف دائرة مركزها I -->
+      <div style="text-align:center;">
+        <svg viewBox="0 0 210 120" width="100%" style="max-width:68mm; height:auto; display:block; margin:0 auto;" aria-label="إنشاء العدد الذهبي M و N">
+          <!-- المستقيم (OA) -->
+          <line x1="6" y1="96" x2="204" y2="96" stroke="#1E2A30" stroke-width="1.2"/>
+          <!-- المربع OABC -->
+          <rect x="70" y="26" width="70" height="70" fill="none" stroke="#1E2A30" stroke-width="1.2"/>
+          <!-- نصف الدائرة مركزها I(105, 96) ونصف قطرها sqrt(35^2+70^2) = 78.26 -->
+          <path d="M 26.74 96 A 78.26 78.26 0 0 1 183.26 96" fill="none" stroke="#1E2A30" stroke-width="1"/>
+          <!-- نصفي القطرين المتقطعين IB و IC -->
+          <line x1="105" y1="96" x2="70" y2="26" stroke="#1E2A30" stroke-width="0.9" stroke-dasharray="3,2"/>
+          <line x1="105" y1="96" x2="140" y2="26" stroke="#1E2A30" stroke-width="0.9" stroke-dasharray="3,2"/>
+          <!-- علامتا التساوي -->
+          <line x1="86" y1="92" x2="86" y2="100" stroke="#1E2A30" stroke-width="0.9"/>
+          <line x1="89" y1="92" x2="89" y2="100" stroke="#1E2A30" stroke-width="0.9"/>
+          <line x1="121" y1="92" x2="121" y2="100" stroke="#1E2A30" stroke-width="0.9"/>
+          <line x1="124" y1="92" x2="124" y2="100" stroke="#1E2A30" stroke-width="0.9"/>
+          <!-- التسميات -->
+          <text x="66" y="20" font-family="serif" font-style="italic" font-size="10.5" fill="#1E2A30">C</text>
+          <text x="142" y="20" font-family="serif" font-style="italic" font-size="10.5" fill="#1E2A30">B</text>
+          <text x="20" y="111" font-family="serif" font-style="italic" font-size="10.5" fill="#1E2A30">N</text>
+          <text x="64" y="111" font-family="serif" font-style="italic" font-size="10.5" fill="#1E2A30">O</text>
+          <text x="102" y="111" font-family="serif" font-style="italic" font-size="10.5" fill="#1E2A30">I</text>
+          <text x="137" y="111" font-family="serif" font-style="italic" font-size="10.5" fill="#1E2A30">A</text>
+          <text x="180" y="111" font-family="serif" font-style="italic" font-size="10.5" fill="#1E2A30">M</text>
+        </svg>
+      </div>
+    </div>
+
+    <div style="font-size:9.3pt; line-height:1.65;">
+      <p style="margin:0 0 1.2mm;">
+        الدائرة التي مركزها <span class="math-inline">$I$</span> ونصف قطرها <span class="math-inline">$\dfrac{\sqrt{5}}{2}$</span> تقطع المستقيم <span class="math-inline">$(OA)$</span> في نقطتين <span class="math-inline">$M$</span> و <span class="math-inline">$N$</span> .
+      </p>
+      <p style="margin:0 0 1.2mm;">
+        نستنتج فاصلة <span class="math-inline">$M$</span>: <span class="math-inline">$\dfrac{1}{2} + \dfrac{\sqrt{5}}{2} = \phi$</span>
+      </p>
+      <p style="margin:0 0 1.2mm;">
+        ب) النقطتان <span class="math-inline">$M$</span> و <span class="math-inline">$N$</span> متناظرتان بالنسبة إلى <span class="math-inline">$I$</span> : <span class="math-inline">$x_M + x_N = 2x_I$</span> مع <span class="math-inline">$x_M = \phi$</span> و <span class="math-inline">$x_I = \dfrac{1}{2}$</span> .<br>
+        منه فاصلة النقطة <span class="math-inline">$N$</span> : <span class="math-inline">$x_N = 1 - \phi$</span> .
+      </p>
+      <p style="margin:0 0 1.5mm;">
+        ج) <span class="math-inline">$MN = 2 \times \dfrac{\sqrt{5}}{2} = \sqrt{5}$</span> .
+      </p>
+
+      <div style="margin:1.5mm 0; direction:ltr; unicode-bidi:isolate; text-align:left;">
+        <span dir="rtl" style="font-weight:700;">2) أ)</span>
+        <span class="math-inline">$\phi^2 = \left(\dfrac{1 + \sqrt{5}}{2}\right)^2 = \dfrac{1 + 2\sqrt{5} + 5}{4} = \dfrac{6 + 2\sqrt{5}}{4} = \dfrac{3 + \sqrt{5}}{2} = \dfrac{2 + 1 + \sqrt{5}}{2} = 1 + \dfrac{1 + \sqrt{5}}{2} = 1 + \phi$</span>
+      </div>
+      <div style="margin:1.5mm 0;">
+        ب) من <span class="math-inline">$\phi^2 = \phi + 1$</span> نستنتج <span class="math-inline">$\phi = \dfrac{\phi + 1}{\phi} = 1 + \dfrac{1}{\phi}$</span>
+      </div>
+      <div style="margin:1.5mm 0;">
+        ج) <span class="math-inline">$\phi^3 = \phi^2 \times \phi = (\phi + 1) \times \phi = \phi^2 + \phi = \phi + 1 + \phi = 2\phi + 1$</span>
+      </div>
+    </div>
+
+    <div style="margin-top:3.5mm; padding-top:2mm; border-top:1px solid #8DA0A8; font-size:8.6pt; line-height:1.55; color:#2C353A;">
+      العدد الذهبي هو الحلّ الموجب للمعادلة <span class="math-inline">$x^2 - x - 1 = 0$</span> أي <span class="math-inline">$\phi = \dfrac{1 + \sqrt{5}}{2}$</span> (<span class="math-inline">$\phi \approx 1,618$</span>) ويُعيّن بالحرف <span class="math-inline">$\phi$</span> تخليدا للفنان الإغريقي فيدياس <span dir="ltr">Phidias</span>. يتجلى العدد الذهبي في كثير من الأعمال الرياضية والفنية (هرم خوفو، مدرج أثينا، أعمال إقليدس وفيبوناتشي، ...) وقد ورد في المبرهنة رقم 11 من المقالة الثانية من كتاب إقليدس "الأصول".
+    </div>
+
+    <div class="page-num-tab pos-left">17</div>
+  </section>
+  <aside class="pdf-scan-panel">
+    <span class="pdf-scan-badge">PDF p. 21 · Book p. 17</span>
+    <img src="assets/scans/p017.jpg" alt="الصفحة 17 الأصلية">
+  </aside>
+</div>
+
+<!-- ==================== ص 18 — تمارين ومسائل (1 إلى 14) ==================== -->
+<div class="page-spread" id="page-p018" data-page-label="ص 18 — تمارين ومسائل (1–14)">
+  <section class="textbook-page" aria-label="الصفحة 18">
+    <div style="text-align:center; background:#D7ECEC; color:#1E2A30; font-size:15pt; font-weight:900; padding:2.2mm 4mm; border-bottom:2px solid #7FA8AA; margin-bottom:2.8mm;">
+      تمارين ومسائل
+    </div>
+
+    <div class="ex-two-col">
+      <!-- العمود الأيمن: تمارين 1 إلى 7 -->
+      <div class="ex-col divider-left">
+        <div style="color:#2B7A8C; font-weight:800; font-size:11pt; border-bottom:1.5px solid #2B7A8C; padding-bottom:0.8mm; margin-bottom:1mm;">
+          أصحيح أم خاطئ ؟
+        </div>
+        <p style="margin:0 0 1.5mm; font-size:9pt;">ضع العلامة × في الخانة (أو الخانات) المناسبة.</p>
+
+        <div class="ex-item" style="border-bottom:1px solid #E2E8EC;">
+          <strong style="color:#2B7A8C;">1.</strong> <span class="math-inline">$\dfrac{1}{7}$</span> ينتمي إلى:
+          <div style="display:flex; justify-content:space-around; margin-top:1.5mm; direction:ltr; font-size:9.2pt;">
+            <span>☐ <span class="math-inline">$\mathbb{N}$</span></span>
+            <span>☐ <span class="math-inline">$\mathbb{Z}$</span></span>
+            <span>☐ <span class="math-inline">$\mathbb{D}$</span></span>
+            <span>☐ <span class="math-inline">$\mathbb{Q}$</span></span>
+            <span>☐ <span class="math-inline">$\mathbb{R}$</span></span>
+          </div>
+        </div>
+
+        <div class="ex-item" style="border-bottom:1px solid #E2E8EC;">
+          <strong style="color:#2B7A8C;">2.</strong> من بين الأعداد التالية، العدد الطبيعي هو:
+          <div style="display:flex; justify-content:space-around; align-items:center; margin-top:1.8mm; direction:ltr; font-size:9pt;">
+            <span>☐ <span class="math-inline">$\dfrac{(\sqrt{2})^4}{4}$</span></span>
+            <span>☐ <span class="math-inline">$\dfrac{\sqrt{52}}{\sqrt{13}}$</span></span>
+            <span>☐ <span class="math-inline">$(1 + \sqrt{2})^2 - 3$</span></span>
+          </div>
+        </div>
+
+        <div class="ex-item" style="border-bottom:1px solid #E2E8EC;">
+          <strong style="color:#2B7A8C;">3.</strong> من بين الأعداد الناطقة التالية، العدد غير العشري هو:
+          <div style="display:flex; justify-content:space-around; align-items:center; margin-top:1.8mm; direction:ltr; font-size:9pt;">
+            <span>☐ <span class="math-inline">$6 \times 10^{-4}$</span></span>
+            <span>☐ <span class="math-inline">$\sqrt{0,81}$</span></span>
+            <span>☐ <span class="math-inline">$\dfrac{1}{3 \times 10^2}$</span></span>
+          </div>
+        </div>
+
+        <div class="ex-item" style="border-bottom:1px solid #E2E8EC;">
+          <strong style="color:#2B7A8C;">4.</strong> من بين الأعداد التالية، العدد الأولي هو:
+          <div style="display:flex; justify-content:space-around; margin-top:1.5mm; direction:ltr; font-size:9.2pt;">
+            <span>☐ <span class="math-inline">$183$</span></span>
+            <span>☐ <span class="math-inline">$121$</span></span>
+            <span>☐ <span class="math-inline">$259$</span></span>
+          </div>
+        </div>
+
+        <div class="ex-item" style="border-bottom:1px solid #E2E8EC;">
+          <strong style="color:#2B7A8C;">5.</strong> التحليل المناسب للعدد <span class="math-inline">$6270$</span> هو:
+          <div style="display:flex; flex-direction:column; gap:0.8mm; margin-top:1.2mm; padding-left:4mm; direction:ltr; font-size:9pt;">
+            <span>☐ <span class="math-inline">$2 \times 5 \times 11 \times 57$</span></span>
+            <span>☐ <span class="math-inline">$2^2 \times 5 \times 313$</span></span>
+            <span>☐ <span class="math-inline">$2 \times 3 \times 5 \times 11 \times 19$</span></span>
+            <span>☐ <span class="math-inline">$2 \times 3 \times 5 \times 209$</span></span>
+          </div>
+        </div>
+
+        <div class="ex-item">
+          <strong style="color:#2B7A8C;">6.</strong> العدد <span class="math-inline">$1^3 + 2^3 + 3^3 + 4^3 + 5^3$</span> يساوي:
+          <div style="display:flex; justify-content:space-around; margin-top:1.5mm; direction:ltr; font-size:8.8pt;">
+            <span>☐ <span class="math-inline">$15^3$</span></span>
+            <span>☐ <span class="math-inline">$225$</span></span>
+            <span>☐ <span class="math-inline">$(1 + 2 + 3 + 4 + 5)^3$</span></span>
+          </div>
+        </div>
+
+        <div style="color:#2B7A8C; font-weight:800; font-size:10.5pt; border-bottom:1.5px solid #2B7A8C; padding-bottom:0.8mm; margin:2.5mm 0 1mm;">
+          تمثيل أعداد على المستقيم المدرج
+        </div>
+
+        <div class="ex-item">
+          <strong style="color:#2B7A8C;">7.</strong> اعد رسم المستقيم (الوحدة <span class="math-inline">$1\text{cm}$</span>) ثمّ ضع كلا من الأعداد الحقيقية التالية في الخانة المناسبة:
+          <div style="text-align:center; margin:1.8mm 0;">
+            <span class="math-inline">$-1$</span> ؛ <span class="math-inline">$1$</span> ؛ <span class="math-inline">$\dfrac{3}{2}$</span> ؛ <span class="math-inline">$\pi$</span> ؛ <span class="math-inline">$-\sqrt{5}$</span>
+          </div>
+          <!-- SVG مستقيم مدرج تمرين 7 -->
+          <svg viewBox="0 0 240 62" width="100%" style="height:auto; display:block; margin-top:1mm;" aria-label="مستقيم مدرج للتمرين 7">
+            <line x1="8" y1="22" x2="232" y2="22" stroke="#1E2A30" stroke-width="1.2"/>
+            <!-- تدرجات الوحدات من -2 إلى 4 (الوحدة 32، الصفر عند 84) -->
+            <line x1="20" y1="19" x2="20" y2="25" stroke="#1E2A30" stroke-width="1"/>
+            <line x1="52" y1="19" x2="52" y2="25" stroke="#1E2A30" stroke-width="1"/>
+            <line x1="84" y1="18" x2="84" y2="26" stroke="#1E2A30" stroke-width="1.2"/>
+            <line x1="116" y1="18" x2="116" y2="26" stroke="#1E2A30" stroke-width="1.2"/>
+            <line x1="148" y1="19" x2="148" y2="25" stroke="#1E2A30" stroke-width="1"/>
+            <line x1="180" y1="19" x2="180" y2="25" stroke="#1E2A30" stroke-width="1"/>
+            <line x1="212" y1="19" x2="212" y2="25" stroke="#1E2A30" stroke-width="1"/>
+            <text x="81" y="13" font-size="9" font-family="serif" fill="#1E2A30">0</text>
+            <text x="113" y="13" font-size="9" font-family="serif" fill="#1E2A30">1</text>
+            <!-- 5 أسهم وخانات فارغة: -√5, -1, 1, 3/2, π -->
+            <!-- -√5 ≈ -2.24 => 84 - 71.7 = 12.3 -->
+            <line x1="12.5" y1="36" x2="12.5" y2="24" stroke="#1E2A30" stroke-width="0.9"/>
+            <polygon points="12.5,22 10.5,26 14.5,26" fill="#1E2A30"/>
+            <rect x="4" y="38" width="17" height="17" fill="#FFFFFF" stroke="#1E2A30" stroke-width="0.9"/>
+            <!-- -1 => 52 -->
+            <line x1="52" y1="36" x2="52" y2="24" stroke="#1E2A30" stroke-width="0.9"/>
+            <polygon points="52,22 50,26 54,26" fill="#1E2A30"/>
+            <rect x="43.5" y="38" width="17" height="17" fill="#FFFFFF" stroke="#1E2A30" stroke-width="0.9"/>
+            <!-- 1 => 116 -->
+            <line x1="116" y1="36" x2="116" y2="24" stroke="#1E2A30" stroke-width="0.9"/>
+            <polygon points="116,22 114,26 118,26" fill="#1E2A30"/>
+            <rect x="107.5" y="38" width="17" height="17" fill="#FFFFFF" stroke="#1E2A30" stroke-width="0.9"/>
+            <!-- 3/2 => 132 -->
+            <line x1="132" y1="36" x2="132" y2="24" stroke="#1E2A30" stroke-width="0.9"/>
+            <polygon points="132,22 130,26 134,26" fill="#1E2A30"/>
+            <rect x="125" y="38" width="17" height="17" fill="#FFFFFF" stroke="#1E2A30" stroke-width="0.9"/>
+            <!-- π ≈ 3.14 => 184.5 -->
+            <line x1="184.5" y1="36" x2="184.5" y2="24" stroke="#1E2A30" stroke-width="0.9"/>
+            <polygon points="184.5,22 182.5,26 186.5,26" fill="#1E2A30"/>
+            <rect x="176" y="38" width="17" height="17" fill="#FFFFFF" stroke="#1E2A30" stroke-width="0.9"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- العمود الأيسر: تمارين 8 إلى 14 -->
+      <div class="ex-col">
+        <div class="ex-item" style="border-bottom:1px solid #E2E8EC;">
+          <strong style="color:#2B7A8C;">8.</strong> أوجد الأعداد المعينة بالحروف <span class="math-inline">$x$</span> و <span class="math-inline">$y$</span> و <span class="math-inline">$z$</span> على المستقيم العددي:
+          <!-- SVG مستقيم مدرج تمرين 8 (5,1 إلى 5,4 بتدريجات 0,01) -->
+          <svg viewBox="0 0 246 44" width="100%" style="height:auto; display:block; margin-top:2mm;" aria-label="مستقيم مدرج للتمرين 8">
+            <line x1="6" y1="18" x2="240" y2="18" stroke="#1E2A30" stroke-width="1.2"/>
+            <!-- كل 0,01 = 6 وحدات؛ 5,1 عند x=30، 5,2 عند x=90، 5,3 عند x=150، 5,4 عند x=210 -->
+            <!-- قبل 5,1 -->
+            <line x1="12" y1="15" x2="12" y2="21" stroke="#1E2A30" stroke-width="0.8"/>
+            <line x1="18" y1="15" x2="18" y2="21" stroke="#1E2A30" stroke-width="0.8"/>
+            <line x1="24" y1="15" x2="24" y2="21" stroke="#1E2A30" stroke-width="0.8"/>
+            <!-- 5,1 -->
+            <line x1="30" y1="12" x2="30" y2="24" stroke="#1E2A30" stroke-width="1.3"/>
+            <text x="23" y="36" font-size="8.5" font-family="serif" fill="#1E2A30">5,1</text>
+            <!-- 5,11 إلى 5,19 -->
+            <line x1="36" y1="15" x2="36" y2="21" stroke="#1E2A30" stroke-width="0.8"/>
+            <line x1="42" y1="15" x2="42" y2="21" stroke="#1E2A30" stroke-width="0.8"/>
+            <line x1="48" y1="15" x2="48" y2="21" stroke="#1E2A30" stroke-width="0.8"/>
+            <line x1="54" y1="15" x2="54" y2="21" stroke="#1E2A30" stroke-width="0.8"/>
+            <line x1="60" y1="13.5" x2="60" y2="22.5" stroke="#1E2A30" stroke-width="1"/>
+            <line x1="66" y1="15" x2="66" y2="21" stroke="#1E2A30" stroke-width="0.8"/>
+            <text x="63" y="30" font-size="9" font-family="serif" font-style="italic" fill="#1E2A30">x</text>
+            <line x1="72" y1="15" x2="72" y2="21" stroke="#1E2A30" stroke-width="0.8"/>
+            <line x1="78" y1="15" x2="78" y2="21" stroke="#1E2A30" stroke-width="0.8"/>
+            <line x1="84" y1="15" x2="84" y2="21" stroke="#1E2A30" stroke-width="0.8"/>
+            <!-- 5,2 -->
+            <line x1="90" y1="12" x2="90" y2="24" stroke="#1E2A30" stroke-width="1.3"/>
+            <text x="83" y="36" font-size="8.5" font-family="serif" fill="#1E2A30">5,2</text>
+            <!-- 5,21 إلى 5,29 -->
+            <line x1="96" y1="15" x2="96" y2="21" stroke="#1E2A30" stroke-width="0.8"/>
+            <line x1="102" y1="15" x2="102" y2="21" stroke="#1E2A30" stroke-width="0.8"/>
+            <line x1="108" y1="15" x2="108" y2="21" stroke="#1E2A30" stroke-width="0.8"/>
+            <line x1="114" y1="15" x2="114" y2="21" stroke="#1E2A30" stroke-width="0.8"/>
+            <line x1="120" y1="13.5" x2="120" y2="22.5" stroke="#1E2A30" stroke-width="1"/>
+            <line x1="126" y1="15" x2="126" y2="21" stroke="#1E2A30" stroke-width="0.8"/>
+            <text x="123" y="30" font-size="9" font-family="serif" font-style="italic" fill="#1E2A30">y</text>
+            <line x1="132" y1="15" x2="132" y2="21" stroke="#1E2A30" stroke-width="0.8"/>
+            <line x1="138" y1="15" x2="138" y2="21" stroke="#1E2A30" stroke-width="0.8"/>
+            <line x1="144" y1="15" x2="144" y2="21" stroke="#1E2A30" stroke-width="0.8"/>
+            <!-- 5,3 -->
+            <line x1="150" y1="12" x2="150" y2="24" stroke="#1E2A30" stroke-width="1.3"/>
+            <text x="143" y="36" font-size="8.5" font-family="serif" fill="#1E2A30">5,3</text>
+            <!-- 5,31 إلى 5,39 -->
+            <line x1="156" y1="15" x2="156" y2="21" stroke="#1E2A30" stroke-width="0.8"/>
+            <line x1="162" y1="15" x2="162" y2="21" stroke="#1E2A30" stroke-width="0.8"/>
+            <line x1="168" y1="15" x2="168" y2="21" stroke="#1E2A30" stroke-width="0.8"/>
+            <line x1="174" y1="15" x2="174" y2="21" stroke="#1E2A30" stroke-width="0.8"/>
+            <line x1="180" y1="13.5" x2="180" y2="22.5" stroke="#1E2A30" stroke-width="1"/>
+            <line x1="186" y1="15" x2="186" y2="21" stroke="#1E2A30" stroke-width="0.8"/>
+            <text x="183" y="30" font-size="9" font-family="serif" font-style="italic" fill="#1E2A30">z</text>
+            <line x1="192" y1="15" x2="192" y2="21" stroke="#1E2A30" stroke-width="0.8"/>
+            <line x1="198" y1="15" x2="198" y2="21" stroke="#1E2A30" stroke-width="0.8"/>
+            <line x1="204" y1="15" x2="204" y2="21" stroke="#1E2A30" stroke-width="0.8"/>
+            <!-- 5,4 -->
+            <line x1="210" y1="12" x2="210" y2="24" stroke="#1E2A30" stroke-width="1.3"/>
+            <text x="203" y="36" font-size="8.5" font-family="serif" fill="#1E2A30">5,4</text>
+            <!-- بعد 5,4 -->
+            <line x1="216" y1="15" x2="216" y2="21" stroke="#1E2A30" stroke-width="0.8"/>
+            <line x1="222" y1="15" x2="222" y2="21" stroke="#1E2A30" stroke-width="0.8"/>
+            <line x1="228" y1="15" x2="228" y2="21" stroke="#1E2A30" stroke-width="0.8"/>
+          </svg>
+        </div>
+
+        <div class="ex-item" style="border-bottom:1px solid #E2E8EC;">
+          <strong style="color:#2B7A8C;">9.</strong> علّم على مستقيم مزوّد بمعلم <span class="math-inline">$(O, I)$</span> (الوحدة <span class="math-inline">$1\text{cm}$</span>) النقاط الممثلة للأعداد الحقيقية التالية:
+          <div style="text-align:center; margin-top:1.5mm;">
+            <span class="math-inline">$-\pi$</span> ؛ <span class="math-inline">$-\dfrac{3}{2}$</span> ؛ <span class="math-inline">$\sqrt{5}$</span> ؛ <span class="math-inline">$\dfrac{\pi}{2}$</span> ؛ <span class="math-inline">$2\pi$</span> .
+          </div>
+        </div>
+
+        <div class="ex-item">
+          <strong style="color:#2B7A8C;">10.</strong> علّم على مستقيم مزوّد بمعلم <span class="math-inline">$(O, I)$</span> (الوحدة <span class="math-inline">$3\text{cm}$</span>) النقاط الممثلة للأعداد الحقيقية التالية:
+          <div style="text-align:center; margin-top:1.5mm;">
+            <span class="math-inline">$-2$</span> ؛ <span class="math-inline">$2,5$</span> ؛ <span class="math-inline">$\dfrac{8}{3}$</span> ؛ <span class="math-inline">$-\dfrac{\pi}{3}$</span> ؛ <span class="math-inline">$\dfrac{3\pi}{2}$</span> .
+          </div>
+        </div>
+
+        <div style="color:#2B7A8C; font-weight:800; font-size:10.5pt; border-bottom:1.5px solid #2B7A8C; padding-bottom:0.8mm; margin:2mm 0 1mm;">
+          مجموعات الأعداد
+        </div>
+
+        <div class="ex-item" style="border-bottom:1px solid #E2E8EC;">
+          <strong style="color:#2B7A8C;">11.</strong> أكمل بأحد الرمزين <span class="math-inline">$\in$</span> أو <span class="math-inline">$\notin$</span> :
+          <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:1.5mm; text-align:center; margin-top:1.5mm; direction:ltr;">
+            <span class="math-inline">$10 \dots \mathbb{N}$</span>
+            <span class="math-inline">$3,5 \dots \mathbb{Z}$</span>
+            <span class="math-inline">$\dfrac{1}{3} \dots \mathbb{D}$</span>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.5mm; text-align:center; margin-top:1.8mm; direction:ltr;">
+            <span class="math-inline">$\dfrac{\sqrt{2}}{3} \dots \mathbb{Q}$</span>
+            <span class="math-inline">$\dfrac{2\pi}{3} \dots \mathbb{R}$</span>
+          </div>
+        </div>
+
+        <div class="ex-item" style="border-bottom:1px solid #E2E8EC;">
+          <strong style="color:#2B7A8C;">12.</strong> عيّن المجموعة (أو المجموعات) التي ينتمي إليها كلّ من الأعداد التالية:
+          <div style="margin-top:1.5mm;">
+            <div style="margin-bottom:1.2mm;">
+              (1) <span class="math-inline">$-3$</span> ؛ <span class="math-inline">$125$</span> ؛ <span class="math-inline">$2\sqrt{3}$</span> ؛ <span class="math-inline">$\dfrac{1}{\sqrt{2}}$</span>
+            </div>
+            <div>
+              (2) <span class="math-inline">$-\dfrac{7}{3}$</span> ؛ <span class="math-inline">$\pi$</span> ؛ <span class="math-inline">$0$</span> ؛ <span class="math-inline">$2,75$</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="ex-item" style="border-bottom:1px solid #E2E8EC;">
+          <strong style="color:#2B7A8C;">13.</strong> بيّن طبيعة كلّ من الأعداد:
+          <div style="text-align:center; margin-top:1.5mm;">
+            <span class="math-inline">$A = \dfrac{-\sqrt{144}}{3}$</span> ؛ <span class="math-inline">$B = \dfrac{\pi}{3,14}$</span> ؛ <span class="math-inline">$C = \sqrt{2} - \dfrac{1}{\sqrt{2} - 1}$</span>
+          </div>
+        </div>
+
+        <div class="ex-item">
+          <strong style="color:#2B7A8C;">14.</strong> لتكن <span class="math-inline">$I$</span> مجموعة الأعداد الحقيقية <span class="math-inline">$x$</span> حيث <span class="math-inline">$-4 \le x \le 3$</span> .
+          <div style="margin-top:1mm; line-height:1.55;">
+            <div>1) ما هو عدد عناصر <span class="math-inline">$\mathbb{N}$</span> التي تشملها <span class="math-inline">$I$</span> ؟</div>
+            <div>2) ما هو عدد عناصر <span class="math-inline">$\mathbb{Z}$</span> التي تشملها <span class="math-inline">$I$</span> ؟</div>
+            <div>3) ما هو عدد عناصر <span class="math-inline">$\mathbb{Q}$</span> التي تشملها <span class="math-inline">$I$</span> ؟</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-num-tab pos-left">18</div>
+  </section>
+  <aside class="pdf-scan-panel">
+    <span class="pdf-scan-badge">PDF p. 22 · Book p. 18</span>
+    <img src="assets/scans/p018.jpg" alt="الصفحة 18 الأصلية">
+  </aside>
+</div>
+
+
+<!-- =========================================================================
+     الباب 1: الأعداد والحساب — الصفحات 19 إلى 23 (+ ص 25 تقديم الباب 2 من p24.png)
+     ========================================================================= -->
+
+<!-- ==================== ص 19 — تمارين (15–27) ==================== -->
+<div class="page-spread" id="page-p019" data-page-label="ص 19 — تمارين (15–27)">
+  <section class="textbook-page" aria-label="الصفحة 19">
+    <div class="ex-two-col" style="margin-top: 2mm;">
+      <!-- العمود الأيمن: التمارين 15 إلى 20 -->
+      <div class="ex-col divider-left">
+        <div class="ex-item">
+          <span class="ex-num">15</span>
+          انقل الجدول التالي واكمل بوضع علامة <span class="math-inline">$\times$</span> عندما يكون العدد عنصرا من المجموعة كما في السطر الأول.
+          <table class="act-table" style="width:100%; border-collapse:collapse; margin-top:2mm; text-align:center; font-size:9pt;">
+            <thead>
+              <tr>
+                <th style="border:1px solid #4E788A; padding:1.2mm 1.5mm; background:#DCE8EC; width:28%;"></th>
+                <th style="border:1px solid #4E788A; padding:1.2mm 1.5mm; background:#DCE8EC;"><span class="math-inline">$\mathbb{R}$</span></th>
+                <th style="border:1px solid #4E788A; padding:1.2mm 1.5mm; background:#DCE8EC;"><span class="math-inline">$\mathbb{Q}$</span></th>
+                <th style="border:1px solid #4E788A; padding:1.2mm 1.5mm; background:#DCE8EC;"><span class="math-inline">$\mathbb{D}$</span></th>
+                <th style="border:1px solid #4E788A; padding:1.2mm 1.5mm; background:#DCE8EC;"><span class="math-inline">$\mathbb{Z}$</span></th>
+                <th style="border:1px solid #4E788A; padding:1.2mm 1.5mm; background:#DCE8EC;"><span class="math-inline">$\mathbb{N}$</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="border:1px solid #4E788A; padding:1.4mm;"><span class="math-inline">$58$</span></td>
+                <td style="border:1px solid #4E788A; padding:1.4mm;"><span class="math-inline">$\times$</span></td>
+                <td style="border:1px solid #4E788A; padding:1.4mm;"><span class="math-inline">$\times$</span></td>
+                <td style="border:1px solid #4E788A; padding:1.4mm;"><span class="math-inline">$\times$</span></td>
+                <td style="border:1px solid #4E788A; padding:1.4mm;"><span class="math-inline">$\times$</span></td>
+                <td style="border:1px solid #4E788A; padding:1.4mm;"><span class="math-inline">$\times$</span></td>
+              </tr>
+              <tr>
+                <td style="border:1px solid #4E788A; padding:1.4mm;"><span class="math-inline">$\dfrac{3}{2}$</span></td>
+                <td style="border:1px solid #4E788A;"></td>
+                <td style="border:1px solid #4E788A;"></td>
+                <td style="border:1px solid #4E788A;"></td>
+                <td style="border:1px solid #4E788A;"></td>
+                <td style="border:1px solid #4E788A;"></td>
+              </tr>
+              <tr>
+                <td style="border:1px solid #4E788A; padding:1.4mm;"><span class="math-inline">$-\dfrac{15}{3}$</span></td>
+                <td style="border:1px solid #4E788A;"></td>
+                <td style="border:1px solid #4E788A;"></td>
+                <td style="border:1px solid #4E788A;"></td>
+                <td style="border:1px solid #4E788A;"></td>
+                <td style="border:1px solid #4E788A;"></td>
+              </tr>
+              <tr>
+                <td style="border:1px solid #4E788A; padding:1.4mm;"><span class="math-inline">$1{,}5 \times 10^3$</span></td>
+                <td style="border:1px solid #4E788A;"></td>
+                <td style="border:1px solid #4E788A;"></td>
+                <td style="border:1px solid #4E788A;"></td>
+                <td style="border:1px solid #4E788A;"></td>
+                <td style="border:1px solid #4E788A;"></td>
+              </tr>
+              <tr>
+                <td style="border:1px solid #4E788A; padding:1.4mm;"><span class="math-inline">$2\pi$</span></td>
+                <td style="border:1px solid #4E788A;"></td>
+                <td style="border:1px solid #4E788A;"></td>
+                <td style="border:1px solid #4E788A;"></td>
+                <td style="border:1px solid #4E788A;"></td>
+                <td style="border:1px solid #4E788A;"></td>
+              </tr>
+              <tr>
+                <td style="border:1px solid #4E788A; padding:1.4mm;"><span class="math-inline">$\dfrac{1}{100}$</span></td>
+                <td style="border:1px solid #4E788A;"></td>
+                <td style="border:1px solid #4E788A;"></td>
+                <td style="border:1px solid #4E788A;"></td>
+                <td style="border:1px solid #4E788A;"></td>
+                <td style="border:1px solid #4E788A;"></td>
+              </tr>
+              <tr>
+                <td style="border:1px solid #4E788A; padding:1.4mm;"><span class="math-inline">$\sqrt{64}$</span></td>
+                <td style="border:1px solid #4E788A;"></td>
+                <td style="border:1px solid #4E788A;"></td>
+                <td style="border:1px solid #4E788A;"></td>
+                <td style="border:1px solid #4E788A;"></td>
+                <td style="border:1px solid #4E788A;"></td>
+              </tr>
+              <tr>
+                <td style="border:1px solid #4E788A; padding:1.4mm;"><span class="math-inline">$(0{,}5)^2$</span></td>
+                <td style="border:1px solid #4E788A;"></td>
+                <td style="border:1px solid #4E788A;"></td>
+                <td style="border:1px solid #4E788A;"></td>
+                <td style="border:1px solid #4E788A;"></td>
+                <td style="border:1px solid #4E788A;"></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="ex-item striped">
+          <span class="ex-num">16</span>
+          تُعطى الأعداد :
+          <div style="text-align:center; margin:1.2mm 0; line-height:2.1;">
+            <span class="math-inline">$3{,}503$</span> ؛ <span class="math-inline">$10^{-3}$</span> ؛ <span class="math-inline">$-10^3$</span> ؛ <span class="math-inline">$3587$</span> ؛ <span class="math-inline">$4 \times 10^{-2}$</span> ؛ <span class="math-inline">$\pi$</span> ؛<br>
+            <span class="math-inline">$-\dfrac{3}{100}$</span> ؛ <span class="math-inline">$-\dfrac{22}{7}$</span> ؛ <span class="math-inline">$3{,}14$</span> ؛ <span class="math-inline">$\sqrt{2}$</span> ؛ <span class="math-inline">$\sqrt{0{,}25}$</span> ؛ <span class="math-inline">$\dfrac{1}{3}$</span> ؛<br>
+            <span class="math-inline">$-\dfrac{21}{6}$</span> ؛ <span class="math-inline">$\dfrac{2}{\pi}$</span> ؛ <span class="math-inline">$\sqrt{\pi}$</span> ؛ <span class="math-inline">$\sqrt{16}$</span> ؛ <span class="math-inline">$0$</span>.
+          </div>
+          <p style="margin:0.6mm 0;"><span class="sub-q-label">1)</span> ما هي الأعداد العشرية ؟</p>
+          <p style="margin:0.6mm 0;"><span class="sub-q-label">2)</span> ما هي الأعداد الناطقة غير العشرية ؟</p>
+          <p style="margin:0.6mm 0;"><span class="sub-q-label">3)</span> ما هي الأعداد غير الناطقة ؟</p>
+        </div>
+
+        <div class="ex-item">
+          <span class="ex-num">17</span>
+          بيّن أن الأعداد التالية ناطقة:
+          <div style="text-align:center; margin:1.2mm 0;">
+            <span class="math-inline">$2{,}5$</span> ؛ <span class="math-inline">$-0{,}47$</span> ؛ <span class="math-inline">$120$</span> ؛ <span class="math-inline">$\dfrac{0{,}125}{62{,}5}$</span> ؛ <span class="math-inline">$\dfrac{5}{40 \times 10^{-2}}$</span>
+          </div>
+        </div>
+
+        <div class="ex-item striped">
+          <span class="ex-num">18</span>
+          اكتب الأعداد التالية على الشكل العشري.
+          <div style="text-align:center; margin:1.2mm 0; line-height:1.9;">
+            <span class="math-inline">$25\,000 \times 10^{-4}$</span> ؛ <span class="math-inline">$52 \times 10^{-3}$</span> ؛ <span class="math-inline">$3 \times 10^{-2}$</span><br>
+            <span class="math-inline">$12 \times 10^6$</span> ؛ <span class="math-inline">$6{,}125 \times 10^{-3}$</span> ؛ <span class="math-inline">$62{,}39 \times 10^4$</span> ؛
+          </div>
+        </div>
+
+        <div class="ex-item">
+          <span class="ex-num">19</span>
+          اكتب كلا من العددين الناطقين التاليين على شكل كسر:
+          <div style="text-align:center; margin:1.2mm 0;">
+            <span class="math-inline">$A = 0{,}\underline{027}027\ldots$</span> &nbsp;&nbsp; <span class="math-inline">$B = 34{,}1\underline{456}\,456\ldots$</span>
+          </div>
+        </div>
+
+        <div class="ex-item striped">
+          <span class="ex-num">20</span>
+          عيّن من بين الأعداد الناطقة التالية الأعداد العشرية.
+          <div style="text-align:center; margin:1.4mm 0;">
+            <span class="math-inline">$\dfrac{3}{2}$</span> ؛ <span class="math-inline">$-\dfrac{13}{12}$</span> ؛ <span class="math-inline">$\dfrac{15}{4}$</span> ؛ <span class="math-inline">$\dfrac{71}{25}$</span> ؛ <span class="math-inline">$-\dfrac{32}{105}$</span> ؛ <span class="math-inline">$\dfrac{33}{375}$</span> ؛ <span class="math-inline">$\dfrac{1}{2000}$</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- العمود الأيسر: التمارين 21 إلى 27 -->
+      <div class="ex-col">
+        <div class="ex-item">
+          <span class="ex-num">21</span>
+          باستعمال الحاسبة ودون لمسة الفاصلة احسب:
+          <div style="text-align:center; margin:1mm 0;">
+            <span class="math-inline">$0{,}000\,38 \times 32{,}956\,2$</span>
+          </div>
+        </div>
+
+        <div class="ex-item striped">
+          <span class="ex-num">22</span>
+          دون استعمال الحاسبة، أوجد الكتابات التي تعيّن نفس العدد:
+          <div style="text-align:center; margin:1.2mm 0;">
+            <span class="math-inline">$\dfrac{1}{100}$</span> ؛ <span class="math-inline">$10^{-2}$</span> ؛ <span class="math-inline">$\left(\dfrac{1}{10}\right)^2$</span> ؛ <span class="math-inline">$100$</span> ؛ <span class="math-inline">$(2 \times 50)^{-2}$</span>
+          </div>
+        </div>
+
+        <div class="ex-item">
+          <span class="ex-num">23</span>
+          اختزل إلى أقصى حد الأعداد التالية ثمّ عيّن أصغر مجموعة ينتمي إليها كلّ منها:
+          <div style="text-align:center; margin:1.4mm 0; line-height:2.2;">
+            <span class="math-inline">$\dfrac{0{,}21}{1{,}05}$</span> ؛ <span class="math-inline">$\dfrac{7\pi + 14}{3\pi + 6}$</span> ؛ <span class="math-inline">$\dfrac{16}{6} - \dfrac{11}{3}$</span> ؛ <span class="math-inline">$-\dfrac{6\pi}{3}$</span> ؛<br>
+            <span class="math-inline">$\dfrac{2}{\sqrt{2} + 1} - 2\sqrt{2}$</span>
+          </div>
+        </div>
+
+        <div class="ex-item striped">
+          <span class="ex-num">24</span>
+          عيّن، بالاستعانة بحاسبة، الكتابة العشرية لكلّ من الأعداد التالية:
+          <div style="text-align:center; margin:1.4mm 0; line-height:2.2;">
+            <span class="math-inline">$A = \dfrac{589 - 32}{633 + 917}$</span> ؛ &nbsp; <span class="math-inline">$B = \dfrac{7}{2 \times 3 \times 4}$</span> ؛<br>
+            <span class="math-inline">$C = \sqrt{56{,}25 + 7{,}75} - 8$</span>
+          </div>
+          <p style="margin:0.6mm 0;">– اكتب برنامج كل حساب.</p>
+        </div>
+
+        <div class="ex-item">
+          <span class="ex-num">25</span>
+          اكتب برنامج الحساب الموافق لكلّ حساب:
+          <div style="text-align:center; margin:1.4mm 0; line-height:2.2;">
+            <span class="math-inline">$3a + \dfrac{1}{a} + 2$</span> ؛ <span class="math-inline">$\dfrac{3a + 1}{a + 2}$</span> ؛ <span class="math-inline">$\dfrac{3(a + 1)}{a} + 2$</span> ؛<br>
+            <span class="math-inline">$3a + \dfrac{1}{a + 2}$</span> ؛ <span class="math-inline">$\dfrac{3(a + 1)}{a + 2}$</span>
+          </div>
+        </div>
+
+        <div class="ex-subhead" style="background:transparent; color:#2E7D6F; border-bottom:1.5px solid #2E7D6F; padding:1mm 0; margin:2mm 0 1mm;">قوى عدد حقيقي</div>
+
+        <div class="ex-item">
+          <span class="ex-num">26</span>
+          عيّن إشارة كل من الأعداد التالية:
+          <div style="text-align:center; margin:1.2mm 0;">
+            <span class="math-inline">$(-3)^5$</span> ؛ <span class="math-inline">$(-5)^8$</span> ؛ <span class="math-inline">$-3^5$</span> ؛ <span class="math-inline">$10^{-3}$</span> ؛ <span class="math-inline">$(-3^3)^2$</span>
+          </div>
+        </div>
+
+        <div class="ex-item striped">
+          <span class="ex-num">27</span>
+          احسب
+          <p style="margin:1mm 0;"><span class="sub-q-label">(1</span> <span class="math-inline">$2^2 \times 3^3$</span> ؛ <span class="math-inline">$2^2 \times 3^3 \times 5$</span> ؛ <span class="math-inline">$2^3 \times 3^3$</span> ؛ <span class="math-inline">$2^3 + 3^2$</span></p>
+          <p style="margin:1.2mm 0;"><span class="sub-q-label">(2</span> <span class="math-inline">$\left(\dfrac{1}{2}\right)^2 \times 3^2$</span> ؛ <span class="math-inline">$\left(\dfrac{1}{3}\right)^2 \times \left(\dfrac{3}{2}\right)^3$</span> ؛ <span class="math-inline">$2 \times \left(\dfrac{1}{2}\right) \times \left(\dfrac{4}{5}\right)^2$</span></p>
+          <p style="margin:1.2mm 0;"><span class="sub-q-label">(3</span> <span class="math-inline">$\left(-\dfrac{1}{2}\right)^2 \times \left(-\dfrac{1}{3}\right)^3$</span> ؛ <span class="math-inline">$\left(-\dfrac{5}{4}\right) \times \left(\dfrac{4}{5}\right)^2 \times \left(-\dfrac{2}{5}\right)$</span></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-num-tab pos-left">19</div>
+  </section>
+  <aside class="pdf-scan-panel">
+    <span class="pdf-scan-badge">PDF p. 23 · Book p. 19</span>
+    <img src="assets/scans/p019.jpg" alt="الصفحة 19 الأصلية">
+  </aside>
+</div>
+
+<!-- ==================== ص 20 — تمارين (28–43) ==================== -->
+<div class="page-spread" id="page-p020" data-page-label="ص 20 — تمارين (28–43)">
+  <section class="textbook-page" aria-label="الصفحة 20">
+    <div class="ex-two-col" style="margin-top: 2mm;">
+      <!-- العمود الأيمن: التمارين 28 إلى 33 -->
+      <div class="ex-col divider-left">
+        <div class="ex-item">
+          <span class="ex-num">28</span>
+          احسب
+          <div style="text-align:center; margin:1.2mm 0;">
+            <span class="math-inline">$A = \dfrac{(-2)^5 \times (-6)^3 \times (-3)^8}{(15)^2 \times (-12)^3}$</span>
+          </div>
+        </div>
+
+        <div class="ex-item striped">
+          <span class="ex-num">29</span>
+          اختصر العبارات التالية
+          <div style="text-align:center; margin:1.2mm 0; line-height:2.2;">
+            <span class="math-inline">$A = (2^3 \times 2^{-4})^2 \times (3^3)^2 \times 3^{-5}$</span> ؛ <span class="math-inline">$B = 2^3 \times 2^4 \times 2^{-5}$</span><br>
+            <span class="math-inline">$C = \left(\dfrac{2}{3}\right)^2 \times 3^3$</span> ؛ <span class="math-inline">$D = (2^3 \times 3^2)^2$</span><br>
+            <span class="math-inline">$E = \left(-\dfrac{1}{3}\right)^2 \times 5^{-2} \times \left(\dfrac{3}{5}\right)^3$</span><br>
+            <span class="math-inline">$F = \left(\dfrac{2}{7}\right)^4 \times \left(\dfrac{7}{4}\right)^2 \times \left(\dfrac{-49}{2}\right)^3$</span><br>
+            <span class="math-inline">$G = \left(\dfrac{2}{3}\right)^{-2} \times \left(\dfrac{3}{4}\right)^4 \times \left(\dfrac{27}{4}\right)^{-1}$</span>
+          </div>
+        </div>
+
+        <div class="ex-item">
+          <span class="ex-num">30</span>
+          اكتب الأعداد التالية على الشكل <span class="math-inline">$2^n \times 5^m$</span> حيث <span class="math-inline">$n$</span> و <span class="math-inline">$m$</span> عددان صحيحان نسبيان.
+          <div style="text-align:center; margin:1.4mm 0; line-height:2.1;">
+            <span class="math-inline">$a = \dfrac{2^4}{10^5}$</span> ؛ &nbsp; <span class="math-inline">$b = \dfrac{25^3}{5^{-5}}$</span> ؛ &nbsp; <span class="math-inline">$c = \dfrac{(10^2)^3}{2^6 \times 5^6}$</span>
+          </div>
+        </div>
+
+        <div class="ex-item striped">
+          <span class="ex-num">31</span>
+          اختزل وأعط النتيجة على شكل كسر غير قابل للاختزال.
+          <div style="text-align:center; margin:1.4mm 0;">
+            <span class="math-inline">$A = \dfrac{12^5 \times 35^{-2}}{49^{-3} \times 21^4}$</span> ؛ <span class="math-inline">$B = \dfrac{(-5)^3 \times (-8)^3 \times (-9)^2}{(15)^2 \times (12)^2}$</span>
+          </div>
+        </div>
+
+        <div class="ex-item">
+          <span class="ex-num">32</span>
+          نعتبر العدد:
+          <div style="text-align:center; margin:1mm 0;">
+            <span class="math-inline">$A = 987891236^2 - 987891235^2$</span>
+          </div>
+          <p style="margin:0.6mm 0;"><span class="sub-q-label">1)</span> احسب بالاستعانة بالحاسبة العدد <span class="math-inline">$A$</span>.</p>
+          <p style="margin:0.6mm 0;"><span class="sub-q-label">2)</span> برّر، بالتمعن في رقم الآحاد، أنّ هذه النتيجة خاطئة.</p>
+          <p style="margin:0.6mm 0;"><span class="sub-q-label">3)</span> ضع <span class="math-inline">$a = 987891236$</span>. عبّر عن <span class="math-inline">$A$</span> بدلالة <span class="math-inline">$a$</span> ثمّ استنتج القيمة المضبوطة للعدد <span class="math-inline">$A$</span>.</p>
+        </div>
+
+        <div class="ex-subhead" style="background:transparent; color:#2E7D6F; border-bottom:1.5px solid #2E7D6F; padding:1mm 0; margin:2mm 0 1mm;">الجذور التربيعية</div>
+
+        <div class="ex-item">
+          <span class="ex-num">33</span>
+          عيّن من بين الكتابات التالية الأعداد الحقيقية
+          <div style="text-align:center; margin:1.2mm 0;">
+            <span class="math-inline">$\sqrt{\pi}$</span> ؛ <span class="math-inline">$\sqrt{(-3)^2}$</span> ؛ <span class="math-inline">$\sqrt{(-25)}$</span> ؛ <span class="math-inline">$\sqrt{13 - \sqrt{136}}$</span> ؛ <span class="math-inline">$\sqrt{\dfrac{5}{9}}$</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- العمود الأيسر: التمارين 34 إلى 43 (الجزء 1) -->
+      <div class="ex-col">
+        <div class="ex-item">
+          <span class="ex-num">34</span>
+          اكتب على الشكل <span class="math-inline">$a\sqrt{b}$</span> حيث <span class="math-inline">$b$</span> أصغر ما يمكن:
+          <div style="text-align:center; margin:1.2mm 0;">
+            <span class="math-inline">$\sqrt{200}$</span> ؛ <span class="math-inline">$\sqrt{6} \times \sqrt{48}$</span> ؛ <span class="math-inline">$\sqrt{\dfrac{75}{27}}$</span> ؛ <span class="math-inline">$\sqrt{3^2 + 4^2}$</span>
+          </div>
+        </div>
+
+        <div class="ex-item striped">
+          <span class="ex-num">35</span>
+          اكتب على الشكل <span class="math-inline">$a\sqrt{b}$</span> حيث <span class="math-inline">$a \in \mathbb{Z}$</span> و <span class="math-inline">$b \in \mathbb{N}$</span>
+          <div style="text-align:center; margin:1.2mm 0; line-height:1.9;">
+            <span class="math-inline">$A = 2\sqrt{3} + 5\sqrt{12} - \sqrt{75}$</span><br>
+            <span class="math-inline">$B = 3\sqrt{80} - \sqrt{180} - \sqrt{90}$</span>
+          </div>
+        </div>
+
+        <div class="ex-item">
+          <span class="ex-num">36</span>
+          عين الأعداد المتساوية
+          <div style="text-align:center; margin:1.2mm 0;">
+            <span class="math-inline">$\sqrt{2}$</span> ؛ <span class="math-inline">$\dfrac{1}{\sqrt{2}}$</span> ؛ <span class="math-inline">$\dfrac{2}{\sqrt{2}}$</span> ؛ <span class="math-inline">$\dfrac{\sqrt{2}}{2}$</span> ؛ <span class="math-inline">$\sqrt{8} - \sqrt{2}$</span>
+          </div>
+        </div>
+
+        <div class="ex-item striped">
+          <span class="ex-num">37</span>
+          احسب
+          <div style="text-align:center; margin:1.2mm 0;">
+            <span class="math-inline">$E = \left(\dfrac{12 + 25\sqrt{6}}{6}\right) \div \left(1 + \dfrac{\sqrt{6}}{4} - \dfrac{1}{\sqrt{6}} + \sqrt{24}\right)$</span>
+          </div>
+        </div>
+
+        <div class="ex-item">
+          <span class="ex-num">38</span>
+          احسب مقلوب <span class="math-inline">$\dfrac{1 + \sqrt{5}}{2}$</span>.
+        </div>
+
+        <div class="ex-item striped">
+          <span class="ex-num">39</span>
+          اختصر كتابة كل من الأعداد التالية
+          <div style="text-align:center; margin:1.2mm 0; line-height:2.1;">
+            <span class="math-inline">$\sqrt{81}$</span> ؛ <span class="math-inline">$\sqrt{175}$</span> ؛ <span class="math-inline">$\sqrt{1080}$</span> ؛ <span class="math-inline">$\sqrt{27} + \sqrt{48}$</span> ؛<br>
+            <span class="math-inline">$\sqrt{0{,}45}$</span> ؛ <span class="math-inline">$\sqrt{27} + 2\sqrt{75} - \sqrt{108}$</span> ؛<br>
+            <span class="math-inline">$\sqrt{36} - 3\sqrt{6} + 5\sqrt{144}$</span> ؛<br>
+            <span class="math-inline">$\sqrt{\dfrac{8}{9}} \times \sqrt{\dfrac{12}{25}} \times \sqrt{\dfrac{225}{24}}$</span>.
+          </div>
+        </div>
+
+        <div class="ex-item">
+          <span class="ex-num">40</span>
+          انشر ثم اختزل
+          <div style="text-align:center; margin:1.2mm 0; line-height:2;">
+            <span class="math-inline">$(1 + \sqrt{2})^2$</span> ؛ <span class="math-inline">$(2\sqrt{5} + 3)^2$</span> ؛ <span class="math-inline">$(1 - 5\sqrt{2})^2$</span><br>
+            <span class="math-inline">$(7 - \sqrt{3})(7 + \sqrt{3})$</span> ؛ <span class="math-inline">$(1 - \sqrt{2})(1 + \sqrt{3}) \times 2\sqrt{2}$</span>
+          </div>
+        </div>
+
+        <div class="ex-item striped">
+          <span class="ex-num">41</span>
+          اكتب الأعداد التالية بمقامات ناطقة
+          <div style="text-align:center; margin:1.2mm 0;">
+            <span class="math-inline">$\dfrac{5}{2\sqrt{10}}$</span> ؛ <span class="math-inline">$\dfrac{\sqrt{7}}{3\sqrt{5}}$</span> ؛ <span class="math-inline">$\dfrac{\sqrt{2} + 1}{\sqrt{2} + 2}$</span> ؛ <span class="math-inline">$\dfrac{2 - \sqrt{3}}{2 + \sqrt{3}}$</span>
+          </div>
+        </div>
+
+        <div class="ex-item">
+          <span class="ex-num">42</span>
+          اختزل الأعداد التالية ( تعطى النتائج بمقامات ناطقة)
+          <div style="text-align:center; margin:1.2mm 0;">
+            <span class="math-inline">$A = \dfrac{2}{\sqrt{33}}\left(\dfrac{\sqrt{363}}{\sqrt{2} - 1}\right)$</span> ؛ <span class="math-inline">$B = \dfrac{3\sqrt{360} - 2\sqrt{180}}{\sqrt{10} - \sqrt{2}}$</span>
+          </div>
+        </div>
+
+        <div class="ex-item striped">
+          <span class="ex-num">43</span>
+          <span class="math-inline">$a$</span> و <span class="math-inline">$b$</span> عددان حقيقيان يحققان:
+          <div style="text-align:center; margin:1mm 0;">
+            <span class="math-inline">$a + b = 1$</span> و <span class="math-inline">$a^2 + b^2 = 2 \quad \ldots (1)$</span>
+          </div>
+          <p style="margin:0.6mm 0;"><span class="sub-q-label">1)</span> احسب <span class="math-inline">$ab$</span>.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-num-tab pos-left">20</div>
+  </section>
+  <aside class="pdf-scan-panel">
+    <span class="pdf-scan-badge">PDF p. 24 · Book p. 20</span>
+    <img src="assets/scans/p020.jpg" alt="الصفحة 20 الأصلية">
+  </aside>
+</div>
+
+<!-- ==================== ص 21 — تمارين (43–59) ==================== -->
+<div class="page-spread" id="page-p021" data-page-label="ص 21 — تمارين (43–59)">
+  <section class="textbook-page" aria-label="الصفحة 21">
+    <div class="ex-two-col" style="margin-top: 2mm;">
+      <!-- العمود الأيمن: تابع 43 إلى 50 -->
+      <div class="ex-col divider-left">
+        <div class="ex-item">
+          <p style="margin:0.6mm 0;"><span class="sub-q-label">2)</span> برهن أنّ <span class="math-inline">$a^4 + b^4$</span> عدد عشري.</p>
+          <p style="margin:0.8mm 0;"><span class="sub-q-label">3)</span> برهن بالحساب أنّ <span class="math-inline">$a = \dfrac{1 - \sqrt{3}}{2}$</span> و <span class="math-inline">$b = \dfrac{1 + \sqrt{3}}{2}$</span> يحققان الشرطين <span class="math-inline">$(1)$</span>.</p>
+        </div>
+
+        <div class="ex-item striped">
+          <span class="ex-num">44</span>
+          برهن صحة المساواة
+          <div style="text-align:center; margin:1.2mm 0; line-height:2.2;">
+            <span class="math-inline">$1 + \sqrt{3} = \sqrt{4 + 2\sqrt{3}} = \sqrt{2} \times \sqrt{2 + \sqrt{3}}$</span><br>
+            <span class="math-inline">$\dfrac{1}{\sqrt{2} + 1} + \dfrac{1}{\sqrt{3} + \sqrt{2}} + \dfrac{1}{\sqrt{4} + \sqrt{3}} = 1$</span>
+          </div>
+        </div>
+
+        <div class="ex-item">
+          <span class="ex-num">45</span>
+          نعتبر العبارة <span class="math-inline">$E = x^2 - 3x + 4$</span>
+          <p style="margin:0.6mm 0;">باستعمال حاسبة، احسب قيمة <span class="math-inline">$E$</span> من أجل <span class="math-inline">$x = 1 + \sqrt{3}$</span>.</p>
+        </div>
+
+        <div class="ex-subhead" style="background:transparent; color:#2E7D6F; border-bottom:1.5px solid #2E7D6F; padding:1mm 0; margin:2mm 0 1mm;">القيم المقربة</div>
+
+        <div class="ex-item">
+          <span class="ex-num">46</span>
+          احسب، بالاستعانة بالحاسبة، المدور إلى <span class="math-inline">$10^{-3}$</span> لكلّ من الأعداد التالية:
+          <div style="text-align:center; margin:1.4mm 0;">
+            <span class="math-inline">$\dfrac{2000}{7}$</span> ؛ <span class="math-inline">$\dfrac{\pi}{60}$</span> ؛ <span class="math-inline">$\cos(80^\circ)$</span> ؛ <span class="math-inline">$\dfrac{3\sqrt{7} - 9}{2}$</span>
+          </div>
+        </div>
+
+        <div class="ex-item striped">
+          <span class="ex-num">47</span>
+          بالاستعانة بالحاسبة، أكمل الجدول التالي:
+          <table class="act-table" style="width:100%; border-collapse:collapse; margin-top:2mm; text-align:center; font-size:9pt;">
+            <tbody>
+              <tr>
+                <td style="border:1px solid #4E788A; padding:1.5mm; background:#DCE8EC; width:30%;">العدد</td>
+                <td style="border:1px solid #4E788A; padding:1.5mm; width:28%;"><span class="math-inline">$\dfrac{3\pi}{2}$</span></td>
+                <td style="border:1px solid #4E788A; padding:1.5mm;"><span class="math-inline">$1205\sqrt{3} \times 4.10^{-4}$</span></td>
+              </tr>
+              <tr>
+                <td style="border:1px solid #4E788A; padding:2.5mm 1.5mm; background:#DCE8EC;">المدور إلى <span class="math-inline">$10^{-3}$</span></td>
+                <td style="border:1px solid #4E788A;"></td>
+                <td style="border:1px solid #4E788A;"></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="ex-item">
+          <span class="ex-num">48</span>
+          من بين الأعداد التالية، عيّن الأعداد المكتوبة على الشكل العلمي ثم اكتب الأعداد الأخرى على هذا الشكل:
+          <div style="text-align:center; margin:1.2mm 0; line-height:1.9;">
+            <span class="math-inline">$12 \times 10^{-3}$</span> ؛ <span class="math-inline">$6{,}5 \times 10^5$</span> ؛ <span class="math-inline">$5{,}03 \times 10^{-4}$</span> ؛<br>
+            <span class="math-inline">$-34{,}56 \times 10^{-2}$</span>
+          </div>
+        </div>
+
+        <div class="ex-item striped">
+          <span class="ex-num">49</span>
+          أكتب الأعداد التالية على الشكل العلمي ثمّ أعط رتبة مقدار هذه الأعداد.
+          <div style="text-align:center; margin:1.2mm 0;">
+            <span class="math-inline">$251{,}3$</span> ؛ <span class="math-inline">$0{,}095$</span> ؛ <span class="math-inline">$27{,}31 \times 10^3$</span> ؛ <span class="math-inline">$150 \times 10^{-3}$</span>
+          </div>
+        </div>
+
+        <div class="ex-item">
+          <span class="ex-num">50</span>
+          اكتب على الشكل العلمي العدد :
+          <div style="text-align:center; margin:1mm 0;">
+            <span class="math-inline">$A = 9 \times 10^{-3} + 0{,}4 \times 10^{-2} - 9 \times 10^{-4}$</span>
+          </div>
+          <p style="margin:0.4mm 0;">( دون الحاسبة)</p>
+        </div>
+      </div>
+
+      <!-- العمود الأيسر: التمارين 51 إلى 59 -->
+      <div class="ex-col">
+        <div class="ex-item">
+          <span class="ex-num">51</span>
+          تقدر سرعة الضوء بـ <span class="math-inline">$3 \times 10^8\,\text{m.s}^{-1}$</span> والمسافة المتوسطة بين الأرض والشمس بـ <span class="math-inline">$149 \times 10^6\,\text{km}$</span>.
+          <p style="margin:0.6mm 0;">احسب الزمن اللازم لإشارة ضوئية معطاة من الأرض للوصول إلى الشمس.</p>
+        </div>
+
+        <div class="ex-item striped">
+          <span class="ex-num">52</span>
+          أعط رتبة مقدار نتيجة كل حساب مما يلي:
+          <p style="margin:0.8mm 0;"><span class="sub-q-label">(1</span> <span class="math-inline">$851{,}7 \times 0{,}0018 \times 0{,}073$</span></p>
+          <p style="margin:0.8mm 0;"><span class="sub-q-label">(2</span> <span class="math-inline">$0{,}05 \times 1200 \times 10^{-3}$</span></p>
+          <p style="margin:0.8mm 0;"><span class="sub-q-label">(3</span> <span class="math-inline">$\dfrac{181{,}47}{78{,}956}$</span></p>
+        </div>
+
+        <div class="ex-item">
+          <span class="ex-num">53</span>
+          ردا على سؤال يتعلق بإيجاد عدد ذرات النحاس الموجودة في <span class="math-inline">$1\,\text{mm}^3$</span> من النحاس، كانت الإجابة هي العدد <span class="math-inline">$8{,}5 \times 10^{19}$</span>
+          <p style="margin:0.6mm 0;">ما هو رأيك في هذه الإجابة ؟ إذا علمت أنّ كتلة ذرة النحاس هي <span class="math-inline">$1{,}05 \times 10^{-25}\,\text{kg}$</span> وكتلة <span class="math-inline">$1\,\text{mm}^3$</span> من هذا المعدن هي <span class="math-inline">$8{,}96 \times 10^{-6}\,\text{kg}$</span>.</p>
+        </div>
+
+        <div class="ex-item striped">
+          <span class="ex-num">54</span>
+          <span class="math-inline">$a$</span> و <span class="math-inline">$b$</span> عددان لهما على الترتيب كرتبة مقدار <span class="math-inline">$7 \times 10^8$</span> و <span class="math-inline">$6 \times 10^{-15}$</span>.
+          <p style="margin:0.6mm 0;"><span class="sub-q-label">1)</span> عيّن رتبة مقدار <span class="math-inline">$a^2$</span>، <span class="math-inline">$b^2$</span> ثم <span class="math-inline">$a^2 b^2$</span>.</p>
+          <p style="margin:0.6mm 0;"><span class="sub-q-label">2)</span> عيّن رتبة مقدار <span class="math-inline">$ab$</span> و <span class="math-inline">$(ab)^2$</span>. ماذا تستنتج ؟</p>
+        </div>
+
+        <div class="ex-item">
+          <span class="ex-num">55</span>
+          نصف قطر الكرة الأرضية <span class="math-inline">$6371\,\text{km}$</span> والكتلة الحجمية لها <span class="math-inline">$5{,}5\,\text{g.cm}^{-3}$</span>.
+          <p style="margin:0.6mm 0;">أعط تقديرا بالأطنان لكتلتها.</p>
+        </div>
+
+        <div class="ex-subhead" style="background:transparent; color:#2E7D6F; border-bottom:1.5px solid #2E7D6F; padding:1mm 0; margin:2mm 0 1mm;">الأعداد الأولية</div>
+
+        <div class="ex-item">
+          <span class="ex-num">56</span>
+          اجب بصحيح أو خاطئ:
+          <p style="margin:0.6mm 0;">– كلّ الأعداد الفردية أولية.</p>
+          <p style="margin:0.6mm 0;">– لا يوجد عدد زوجي أولي.</p>
+          <p style="margin:0.6mm 0;">– يوجد عدد غير منته من الأعداد الأولية.</p>
+        </div>
+
+        <div class="ex-item striped">
+          <span class="ex-num">57</span>
+          عيّن الأعداد الأولية من بين الأعداد التالية:
+          <div style="text-align:center; margin:1.2mm 0;">
+            <span class="math-inline">$197$</span> ؛ <span class="math-inline">$101$</span> ؛ <span class="math-inline">$89$</span> ؛ <span class="math-inline">$43$</span> ؛ <span class="math-inline">$27$</span> ؛ <span class="math-inline">$23$</span> ؛ <span class="math-inline">$18$</span> ؛ <span class="math-inline">$405$</span> ؛ <span class="math-inline">$319$</span>.
+          </div>
+        </div>
+
+        <div class="ex-item">
+          <span class="ex-num">58</span>
+          هل العدد <span class="math-inline">$259$</span> أولي ؟
+        </div>
+
+        <div class="ex-item striped">
+          <span class="ex-num">59</span>
+          حلل إلى جداء عوامل أولية.
+          <div style="text-align:center; margin:1.2mm 0;">
+            <span class="math-inline">$2520$</span> &nbsp;&nbsp; ؛ &nbsp;&nbsp; <span class="math-inline">$7951$</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-num-tab pos-left">21</div>
+  </section>
+  <aside class="pdf-scan-panel">
+    <span class="pdf-scan-badge">PDF p. 25 · Book p. 21</span>
+    <img src="assets/scans/p021.jpg" alt="الصفحة 21 الأصلية">
+  </aside>
+</div>
+
+<!-- ==================== ص 22 — تمارين (60–73) ==================== -->
+<div class="page-spread" id="page-p022" data-page-label="ص 22 — تمارين (60–73)">
+  <section class="textbook-page" aria-label="الصفحة 22">
+    <div class="ex-two-col" style="margin-top: 2mm;">
+      <!-- العمود الأيمن: التمارين 60 إلى 66 -->
+      <div class="ex-col divider-left">
+        <div class="ex-item">
+          <span class="ex-num">60</span>
+          أكتب كلا من الأعداد الزوجية التالية على شكل مجموع عددين أوليين (يمكن أن يكونا متساويين):
+          <div style="text-align:center; margin:1.2mm 0;">
+            <span class="math-inline">$4$</span> ؛ <span class="math-inline">$6$</span> ؛ <span class="math-inline">$8$</span> ؛ <span class="math-inline">$10$</span> ؛ <span class="math-inline">$12$</span> ؛ <span class="math-inline">$14$</span> ؛ <span class="math-inline">$16$</span> ؛ <span class="math-inline">$18$</span> ؛ <span class="math-inline">$20$</span>
+          </div>
+          <p style="margin:0.4mm 0;">ما هو التخمين الذي تضعه ؟</p>
+        </div>
+
+        <div class="ex-item striped">
+          <span class="ex-num">61</span>
+          نعتبر العبارة: <span class="math-inline">$P(n) = n^2 + n + 41$</span> حيث <span class="math-inline">$n$</span> عدد طبيعي.
+          <p style="margin:0.6mm 0;"><span class="sub-q-label">1)</span> احسب <span class="math-inline">$P(0)$</span> ؛ <span class="math-inline">$P(1)$</span> ؛ <span class="math-inline">$P(2)$</span> ؛ <span class="math-inline">$P(3)$</span> ؛ <span class="math-inline">$P(4)$</span></p>
+          <p style="margin:0.6mm 0;"><span class="sub-q-label">2)</span> بيّن أنّ الأعداد الناتجة أولية.</p>
+          <p style="margin:0.6mm 0;"><span class="sub-q-label">3)</span> هل العبارة تعطي دائما أعدادا أولية ؟</p>
+        </div>
+
+        <div class="ex-item">
+          <span class="ex-num">62</span>
+          نسمي عددا تاما العدد الطبيعي الذي يساوي مجموع قواسمه، باستثناء العدد نفسه.
+          <p style="margin:0.6mm 0;">مثال: العدد <span class="math-inline">$6$</span> كامل، لأنّ <span class="math-inline">$6 = 1 + 2 + 3$</span>.</p>
+          <p style="margin:0.6mm 0;">عيّن العدد الكامل الوحيد المحصور بين <span class="math-inline">$25$</span> و <span class="math-inline">$30$</span>.</p>
+        </div>
+
+        <div class="ex-item striped">
+          <span class="ex-num">63</span>
+          <span class="sub-q-label">1)</span> أنشر ثم بسط العبارة <span class="math-inline">$(n + 1)^2 - n^2$</span>.
+          <p style="margin:0.6mm 0;">استنتج أنّ كلّ عدد فردي يمكن كتابته كفرق مربعين.</p>
+          <p style="margin:0.6mm 0;"><span class="sub-q-label">2)</span> تحقق من ذلك بواسطة العددين <span class="math-inline">$13$</span> و <span class="math-inline">$45$</span>.</p>
+        </div>
+
+        <div class="ex-item">
+          <span class="ex-num">64</span>
+          ليكن <span class="math-inline">$S = \dfrac{1}{2} + \dfrac{1}{6} + \dfrac{1}{12} + \dfrac{1}{20} + \dfrac{1}{30}$</span>
+          <p style="margin:0.6mm 0;"><span class="sub-q-label">1)</span> احسب <span class="math-inline">$S$</span>.</p>
+          <p style="margin:0.6mm 0;"><span class="sub-q-label">2)</span> باعتبار <span class="math-inline">$n$</span> عدد طبيعي غير معدوم، اختزل العبارة <span class="math-inline">$A = \dfrac{1}{n} - \dfrac{1}{n + 1}$</span>.</p>
+          <p style="margin:0.6mm 0;"><span class="sub-q-label">3)</span> احسب <span class="math-inline">$A$</span> من أجل قيم <span class="math-inline">$n$</span> التالية: <span class="math-inline">$1$</span> ، <span class="math-inline">$2$</span> ، <span class="math-inline">$3$</span> ، <span class="math-inline">$4$</span> ، <span class="math-inline">$5$</span></p>
+          <p style="margin:0.6mm 0;">استنتج طريقة أبسط لحساب <span class="math-inline">$S$</span> ثم أوجد هكذا قيمتها المعينة في السؤال 1).</p>
+        </div>
+
+        <div class="ex-item striped">
+          <span class="ex-num">65</span>
+          اختزل باستعمال التحليل إلى جداء عوامل أولية.
+          <div style="text-align:center; margin:1.2mm 0;">
+            <span class="math-inline">$A = \dfrac{(-4)^2(-25)^3}{36 \times 10^2}$</span> ؛ &nbsp; <span class="math-inline">$B = \dfrac{6\sqrt{288} \times \sqrt{75}}{\sqrt{90} \times \sqrt{20}}$</span>
+          </div>
+        </div>
+
+        <div class="ex-item">
+          <span class="ex-num">66</span>
+          اختزل الكسور التالية:
+          <div style="text-align:center; margin:1.2mm 0;">
+            <span class="math-inline">$\dfrac{48}{75}$</span> ؛ <span class="math-inline">$\dfrac{180}{126}$</span> ؛ <span class="math-inline">$\dfrac{585}{1275}$</span> ؛ <span class="math-inline">$\dfrac{17303}{792}$</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- العمود الأيسر: التمارين 67 إلى 73 -->
+      <div class="ex-col">
+        <div class="ex-item">
+          <span class="ex-num">67</span>
+          اكتب على الشكل <span class="math-inline">$a\sqrt{b}$</span> كلا من الأعداد التالية:
+          <div style="text-align:center; margin:1.2mm 0;">
+            <span class="math-inline">$\sqrt{54}$</span> ؛ <span class="math-inline">$\sqrt{74}$</span> ؛ <span class="math-inline">$\sqrt{845}$</span> ؛ <span class="math-inline">$\sqrt{1000}$</span> ؛ <span class="math-inline">$\sqrt{20825}$</span>
+          </div>
+        </div>
+
+        <div class="ex-item striped">
+          <span class="ex-num">68</span>
+          <span class="sub-q-label">1)</span> حلل <span class="math-inline">$330$</span> و <span class="math-inline">$252$</span> إلى جداء عوامل أولية.
+          <p style="margin:0.8mm 0;"><span class="sub-q-label">2)</span> عيّن الشكل غير القابل للاختزال للعدد <span class="math-inline">$\dfrac{315}{252}$</span> والكتابة المختصرة للعدد <span class="math-inline">$\sqrt{252}$</span>.</p>
+        </div>
+
+        <div class="ex-item">
+          <span class="ex-num">69</span>
+          نعتبر العدد <span class="math-inline">$A = 2^3 \times 5^2 \times 7$</span>
+          <p style="margin:0.6mm 0;"><span class="sub-q-label">1)</span> تحقق من أنّ <span class="math-inline">$A$</span> يقبل <span class="math-inline">$24$</span> قاسما.</p>
+          <p style="margin:0.6mm 0;"><span class="sub-q-label">2)</span> أوجد أصغر عدد طبيعي <span class="math-inline">$k$</span> حيث يكون <span class="math-inline">$kA$</span> مربعا لعدد طبيعي.</p>
+          <p style="margin:0.6mm 0;"><span class="sub-q-label">3)</span> أوجد أصغر عدد طبيعي <span class="math-inline">$m$</span> حيث يكون <span class="math-inline">$mA$</span> مكعبا لعدد طبيعي.</p>
+        </div>
+
+        <div class="ex-item striped">
+          <span class="ex-num">70</span>
+          نعتبر الأعداد من الشكل <span class="math-inline">$f_n = 2^{2^n} + 1$</span>.
+          <p style="margin:0.6mm 0;"><span class="sub-q-label">1)</span> احسب الأعداد <span class="math-inline">$f_0$</span> ، <span class="math-inline">$f_1$</span> ، <span class="math-inline">$f_2$</span> ، <span class="math-inline">$f_3$</span> ثمّ تحقق أنها أولية.</p>
+          <p style="margin:0.6mm 0;"><span class="sub-q-label">2)</span> بين أن <span class="math-inline">$f_5$</span> عدد يقبل القسمة على <span class="math-inline">$641$</span>.</p>
+        </div>
+
+        <div class="ex-item">
+          <span class="ex-num">71</span>
+          نعتبر الأعداد من الشكل <span class="math-inline">$2^n - 1$</span> حيث <span class="math-inline">$n$</span> عدد أولي.
+          <p style="margin:0.6mm 0;"><span class="sub-q-label">1)</span> تحقق من أنّ هذا الشكل يعطي أعدادا أولية من أجل قيم <span class="math-inline">$n$</span> المتمثلة في الأعداد الأولية الأولى.</p>
+          <p style="margin:0.6mm 0;"><span class="sub-q-label">2)</span> أوجد القيمة الأولى للعدد <span class="math-inline">$n$</span> التي من أجلها لا يعطي الشكل السابق عددا أوليا.</p>
+        </div>
+
+        <div class="ex-item striped">
+          <span class="ex-num">72</span>
+          <span class="sub-q-label">1)</span> احسب القاسم المشترك الأكبر للعددين <span class="math-inline">$45$</span> و <span class="math-inline">$105$</span>.
+          <p style="margin:0.8mm 0;"><span class="sub-q-label">2)</span> اختزل <span class="math-inline">$\dfrac{45}{105}$</span> و <span class="math-inline">$\sqrt{45}$</span>.</p>
+          <p style="margin:0.8mm 0;"><span class="sub-q-label">3)</span> استنتج التحليل إلى عوامل أولية لكلّ من <span class="math-inline">$45 \times 105$</span> و <span class="math-inline">$45^4$</span> و <span class="math-inline">$105^3$</span></p>
+        </div>
+
+        <div class="ex-item">
+          <span class="ex-num">73</span>
+          عدد صفحات كتابين هو <span class="math-inline">$378$</span> و <span class="math-inline">$420$</span> صفحة على الترتيب.
+          <p style="margin:0.6mm 0;">يتكوّن كلّ كتاب من عدد معيّن من الكراريس ذات نفس عدد الصفحات.</p>
+          <p style="margin:0.6mm 0;"><span class="sub-q-label">1)</span> ما هو أكبر عدد الصفحات التي يمكن أن يتضمنها كراس ؟</p>
+          <p style="margin:0.6mm 0;"><span class="sub-q-label">2)</span> ما هو في هذه الحالة عدد الكراريس التي يتشكل منها كلّ كتاب ؟</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-num-tab pos-left">22</div>
+  </section>
+  <aside class="pdf-scan-panel">
+    <span class="pdf-scan-badge">PDF p. 26 · Book p. 22</span>
+    <img src="assets/scans/p022.jpg" alt="الصفحة 22 الأصلية">
+  </aside>
+</div>
+
+<!-- ==================== ص 23 — تمارين (74–75) ومسائل (76–81) ==================== -->
+<div class="page-spread" id="page-p023" data-page-label="ص 23 — مسائل (74–81)">
+  <section class="textbook-page" aria-label="الصفحة 23">
+    <div class="ex-two-col" style="margin-top: 2mm;">
+      <!-- العمود الأيمن: 74–79 (مقدمة) -->
+      <div class="ex-col divider-left">
+        <div class="ex-item">
+          <span class="ex-num">74</span>
+          ليكن <span class="math-inline">$A^2 = 4^3 \times 15^4 \times 11^2$</span>.
+          <p style="margin:0.6mm 0;">عيّن التحليل إلى عوامل أولية لكلّ من <span class="math-inline">$A$</span> و <span class="math-inline">$A^2$</span>.</p>
+        </div>
+
+        <div class="ex-item striped">
+          <span class="ex-num">75</span>
+          أوجد أصغر عدد طبيعي <span class="math-inline">$n$</span> حيث يكون <span class="math-inline">$240 \times n$</span> مربعا تاما.
+        </div>
+
+        <div class="ex-subhead" style="background:transparent; color:#2E7D6F; border-bottom:1.5px solid #2E7D6F; padding:1mm 0; margin:2mm 0 1mm;">مسائل</div>
+
+        <div class="ex-item">
+          <span class="ex-num">76</span>
+          في عام <span class="math-inline">$1998$</span>، اكتشف فريق من باحثين أمريكيين كلاركسون–وولتمان–كيروفسكي <span class="math-inline">$p = 2^{3\,021\,377} - 1$</span> أكبر عدد أولي عرف آنذاك:
+          <p style="margin:0.6mm 0;">أعط تقديرا لعدد أرقام <span class="math-inline">$p$</span>.</p>
+        </div>
+
+        <div class="ex-item striped">
+          <span class="ex-num">77</span>
+          <span class="sub-q-label">1)</span> <span class="math-inline">$ABC$</span> مثلث متقايس الأضلاع، ضلعه <span class="math-inline">$2$</span>.
+          <p style="margin:0.5mm 0;">أ) عيّن ارتفاع هذا المثلث.</p>
+          <p style="margin:0.5mm 0;">ب) أنشئ، على مستقيم مدرج (الوحدة <span class="math-inline">$5\,\text{cm}$</span>)، النقطة ذات الفاصلة <span class="math-inline">$\sqrt{3}$</span>.</p>
+          <p style="margin:0.7mm 0;"><span class="sub-q-label">2)</span> أ) بملاحظة أنّ <span class="math-inline">$39 = 3 \times 13$</span>، أوجد عددين طبيعيين <span class="math-inline">$a$</span> و <span class="math-inline">$b$</span> بحيث <span class="math-inline">$39 = (a + b)(a - b)$</span>.</p>
+          <p style="margin:0.5mm 0;">ب) استنتج طريقة لإنشاء العدد <span class="math-inline">$\sqrt{39}$</span>.</p>
+        </div>
+
+        <div class="ex-item">
+          <span class="ex-num">78</span>
+          تسمح المزولة (جهاز تيودوليت) بقياس زوايا واقعة في المستوي الشاقولي انطلاقا من المستوي الأفقي.
+          <div style="text-align:center; margin:2mm 0;">
+            <!-- شكل 78: قياس ارتفاع عمارة بجهاز تيودوليت -->
+            <svg viewBox="0 0 260 132" width="225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="جهاز تيودوليت يقيس ارتفاع عمارة">
+              <!-- الأرض -->
+              <line x1="8" y1="114" x2="252" y2="114" stroke="#3A3A3A" stroke-width="1.2"/>
+              <!-- العمارة -->
+              <rect x="28" y="16" width="28" height="98" fill="#DCDCDC" stroke="#222" stroke-width="1.2"/>
+              <!-- خط البعد الأفقي أسفل الرسم -->
+              <line x1="56" y1="126" x2="196" y2="126" stroke="#444" stroke-width="0.9" stroke-dasharray="3,2"/>
+              <line x1="56" y1="114" x2="56" y2="129" stroke="#444" stroke-width="0.8"/>
+              <line x1="196" y1="114" x2="196" y2="129" stroke="#444" stroke-width="0.8"/>
+              <!-- سهم ارتفاع العمارة -->
+              <line x1="20" y1="16" x2="20" y2="114" stroke="#222" stroke-width="0.9"/>
+              <polygon points="20,16 17,22 23,22" fill="#222"/>
+              <polygon points="20,114 17,108 23,108" fill="#222"/>
+              <!-- الجهاز (تيودوليت) والحامل -->
+              <line x1="196" y1="98" x2="180" y2="114" stroke="#222" stroke-width="1.3"/>
+              <line x1="196" y1="98" x2="212" y2="114" stroke="#222" stroke-width="1.3"/>
+              <line x1="196" y1="98" x2="196" y2="114" stroke="#222" stroke-width="1.1"/>
+              <rect x="190" y="90" width="12" height="8" fill="#E8E8E8" stroke="#222" stroke-width="1.1"/>
+              <line x1="184" y1="94" x2="208" y2="94" stroke="#222" stroke-width="1.2"/>
+              <!-- خطوط التسديد والأفقي -->
+              <line x1="56" y1="94" x2="190" y2="94" stroke="#222" stroke-width="1" stroke-dasharray="4,2"/>
+              <line x1="196" y1="94" x2="56" y2="16" stroke="#222" stroke-width="1"/>
+              <line x1="196" y1="94" x2="56" y2="114" stroke="#222" stroke-width="1"/>
+              <!-- أقواس الزاويتين α و β -->
+              <path d="M 164 94 A 32 32 0 0 1 168 78.5" fill="none" stroke="#222" stroke-width="0.9"/>
+              <path d="M 156 94 A 40 40 0 0 0 156.5 99.6" fill="none" stroke="#222" stroke-width="0.9"/>
+              <!-- تسميات -->
+              <text x="155" y="83" font-family="serif" font-style="italic" font-size="11" fill="#111">α</text>
+              <text x="144" y="106" font-family="serif" font-style="italic" font-size="11" fill="#111">β</text>
+            </svg>
+          </div>
+          <p style="margin:0.6mm 0;">وضع الجهاز على بعد <span class="math-inline">$64{,}3\,\text{m}$</span> من عمارة.</p>
+          <p style="margin:0.6mm 0;">عند التسديد نحو القمة، نقيس الزاوية <span class="math-inline">$\alpha$</span> ونجد <span class="math-inline">$30^\circ$</span>، عند التسديد نحو القاعدة، نقيس الزاوية <span class="math-inline">$\beta$</span> نجد <span class="math-inline">$2{,}45^\circ$</span>.</p>
+          <p style="margin:0.8mm 0;">ما هو ارتفاع العمارة ؟</p>
+        </div>
+
+        <div class="ex-item striped">
+          <span class="ex-num">79</span>
+          لتمييز شكل مستطيل نستعمل النسبة بين طوله وعرضه.
+          <p style="margin:0.6mm 0;">نسمي مستطيلا ذهبيا، كل مستطيل بعاده <span class="math-inline">$L$</span> و <span class="math-inline">$l$</span></p>
+        </div>
+      </div>
+
+      <!-- العمود الأيسر: تابع 79، 80، 81 -->
+      <div class="ex-col">
+        <div class="ex-item striped">
+          حيث، عند نزع مربع طول ضلعه <span class="math-inline">$l$</span> منه يبقى مستطيل له نفس شكل المستطيل الأول.
+          <div style="display:flex; align-items:center; gap:3mm; margin:1.6mm 0;">
+            <div style="flex:1;">
+              <p style="margin:0.6mm 0;"><span class="sub-q-label">1)</span> بين أنّ ذلك يترجم بالتناسب</p>
+              <div style="text-align:center; margin:1mm 0;"><span class="math-inline">$\dfrac{L}{l} = \dfrac{l}{L - l}$</span>.</div>
+            </div>
+            <!-- شكل 79: المستطيل الذهبي -->
+            <svg viewBox="0 0 120 74" width="110" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="المستطيل الذهبي">
+              <rect x="4" y="4" width="112" height="66" fill="none" stroke="#222" stroke-width="1.2"/>
+              <line x1="70" y1="4" x2="70" y2="70" stroke="#222" stroke-width="1.2"/>
+              <line x1="70" y1="41" x2="116" y2="41" stroke="#222" stroke-width="1.1"/>
+            </svg>
+          </div>
+          <p style="margin:0.6mm 0;"><span class="sub-q-label">2)</span> بوضع <span class="math-inline">$c = \dfrac{L}{l}$</span>، بيّن أنّ <span class="math-inline">$c^2 - c - 1 = 0$</span></p>
+          <p style="margin:0.6mm 0;">وتحقق أنّ هذا يعني <span class="math-inline">$(c - 0{,}5)^2 = \dfrac{5}{4}$</span> وأنّ الحلّ الموجب الوحيد هو <span class="math-inline">$c = \dfrac{1 + \sqrt{5}}{2}$</span>.</p>
+        </div>
+
+        <div class="ex-item">
+          <span class="ex-num">80</span>
+          <span class="math-inline">$ABCD$</span> شبه منحرف قائم، حيث:
+          <p style="margin:0.4mm 0;"><span class="math-inline">$C\widehat{D}A = 60^\circ$</span> و <span class="math-inline">$CD = 4\,\text{cm}$</span></p>
+          <div style="display:flex; align-items:center; gap:3mm; margin:1.2mm 0;">
+            <p style="margin:0; flex:1;"><span class="math-inline">$E$</span> نقطة من القطعة <span class="math-inline">$[AD]$</span> حيث المثلث <span class="math-inline">$CDE$</span> متقايس الأضلاع.</p>
+            <!-- شكل 80: شبه المنحرف ABCD -->
+            <svg viewBox="0 0 185 130" width="165" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="شبه منحرف قائم ABCD مع المثلث المتقايس الأضلاع CDE">
+              <!-- شبه المنحرف -->
+              <polygon points="24,108 24,26 102,26 154,108" fill="none" stroke="#222" stroke-width="1.3"/>
+              <!-- زاويتان قائمتان عند A و B -->
+              <polyline points="24,100 32,100 32,108" fill="none" stroke="#222" stroke-width="1"/>
+              <polyline points="24,34 32,34 32,26" fill="none" stroke="#222" stroke-width="1"/>
+              <!-- القطعة CE بالأحمر -->
+              <line x1="102" y1="26" x2="50" y2="108" stroke="#C0392B" stroke-width="1.4"/>
+              <!-- علامات التقايس على أضلاع CDE -->
+              <line x1="72" y1="65" x2="80" y2="69" stroke="#222" stroke-width="1"/>
+              <line x1="124" y1="65" x2="132" y2="61" stroke="#222" stroke-width="1"/>
+              <line x1="102" y1="104" x2="102" y2="112" stroke="#222" stroke-width="1"/>
+              <!-- قوس زاوية 60° عند D -->
+              <path d="M 140 108 A 14 14 0 0 1 146 96" fill="none" stroke="#222" stroke-width="1"/>
+              <text x="118" y="96" font-family="serif" font-size="11" fill="#111">60°</text>
+              <!-- الرؤوس -->
+              <text x="11" y="114" font-family="serif" font-style="italic" font-size="12" fill="#111">A</text>
+              <text x="11" y="24" font-family="serif" font-style="italic" font-size="12" fill="#111">B</text>
+              <text x="102" y="19" font-family="serif" font-style="italic" font-size="12" fill="#111">C</text>
+              <text x="158" y="114" font-family="serif" font-style="italic" font-size="12" fill="#111">D</text>
+              <text x="46" y="122" font-family="serif" font-style="italic" font-size="12" fill="#111">E</text>
+            </svg>
+          </div>
+          <p style="margin:0.6mm 0;">عيّن القيمة المضبوطة للطول <span class="math-inline">$AE$</span> التي من أجلها يكون محيط شبه المنحرف <span class="math-inline">$ABCE$</span> مساويا محيط المثلث <span class="math-inline">$CDE$</span>.</p>
+        </div>
+
+        <div class="ex-item striped">
+          <span class="ex-num">81</span>
+          <!-- ملاحظة: النص الأصلي المطبوع يُغفل الحرف A بعد كلمة «في» -->
+          <span class="math-inline">$ABC$</span> مثلث قائم في. نضع <span class="math-inline">$BC = a$</span> و <span class="math-inline">$AC = b$</span> و <span class="math-inline">$AB = c$</span>. نرسم نصف الدائرة التي قطرها <span class="math-inline">$[BC]$</span> والذي يشمل <span class="math-inline">$A$</span>، ثمّ نرسم نصفي الدائرتين اللتين قطراهما <span class="math-inline">$[AB]$</span> و <span class="math-inline">$[AC]$</span> خارج المثلث <span class="math-inline">$ABC$</span>.
+          <div style="text-align:center; margin:2mm 0;">
+            <!-- شكل 81: هلالية هيبوقراط -->
+            <svg viewBox="0 0 210 112" width="188" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="هلالية هيبوقراط على المثلث القائم ABC">
+              <!-- نصف الدائرة الكبرى على BC: مركز (105,94) ونصف قطر 72 -->
+              <!-- A على الدائرة: زاوية من المركز => (127, 25.5) -->
+              <!-- الهلالية اليسرى على AB: مسار نصف دائرة خارجية من B إلى A ثم نصف دائرة داخلية من A إلى B -->
+              <path d="M 33 94 A 58.6 58.6 0 0 1 127 25.5 A 72 72 0 0 0 33 94 Z" fill="#C9CCD1" stroke="#222" stroke-width="1.1"/>
+              <!-- الهلالية اليمنى على AC: نصف دائرة خارجية من A إلى C ثم داخلية من C إلى A -->
+              <path d="M 127 25.5 A 42 42 0 0 1 177 94 A 72 72 0 0 0 127 25.5 Z" fill="#C9CCD1" stroke="#222" stroke-width="1.1"/>
+              <!-- نصف الدائرة الكبرى (محيط) -->
+              <path d="M 33 94 A 72 72 0 0 1 177 94" fill="none" stroke="#222" stroke-width="1.1"/>
+              <!-- المثلث ABC -->
+              <polygon points="33,94 127,25.5 177,94" fill="#FFFFFF" stroke="#222" stroke-width="1.3"/>
+              <!-- رمز الزاوية القائمة عند A -->
+              <polyline points="121,30 125.5,36 132,31.5" fill="none" stroke="#222" stroke-width="1"/>
+              <!-- تسميات -->
+              <text x="20" y="98" font-family="serif" font-style="italic" font-size="12" fill="#111">B</text>
+              <text x="124" y="18" font-family="serif" font-style="italic" font-size="12" fill="#111">A</text>
+              <text x="181" y="98" font-family="serif" font-style="italic" font-size="12" fill="#111">C</text>
+              <text x="72" y="59" font-family="serif" font-style="italic" font-size="11" fill="#111">c</text>
+              <text x="155" y="58" font-family="serif" font-style="italic" font-size="11" fill="#111">b</text>
+              <text x="102" y="106" font-family="serif" font-style="italic" font-size="11" fill="#111">a</text>
+            </svg>
+          </div>
+          <p style="margin:0.5mm 0;">الجزء المظلل يمثل ما يسمى هلالية هيبوقراط</p>
+          <p style="margin:0.5mm 0;"><span class="sub-q-label">1)</span> ما هي مساحة المثلث <span class="math-inline">$ABC$</span> بدلالة <span class="math-inline">$a$</span> و <span class="math-inline">$b$</span> و <span class="math-inline">$c$</span> ؟</p>
+          <p style="margin:0.5mm 0;"><span class="sub-q-label">2)</span> عبّر بدلالة <span class="math-inline">$a$</span> و <span class="math-inline">$b$</span> و <span class="math-inline">$c$</span> عن مساحة كلّ من أنصاف الدوائر التي أقطارها <span class="math-inline">$[AB]$</span> و <span class="math-inline">$[AC]$</span> و <span class="math-inline">$[BC]$</span>.</p>
+          <p style="margin:0.5mm 0;"><span class="sub-q-label">3)</span> استنتج مساحة الجزء المظلل بدلالة <span class="math-inline">$a$</span> و <span class="math-inline">$b$</span> و <span class="math-inline">$c$</span></p>
+          <p style="margin:0.5mm 0;"><span class="sub-q-label">4)</span> استخلص.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-num-tab pos-left">23</div>
+  </section>
+  <aside class="pdf-scan-panel">
+    <span class="pdf-scan-badge">PDF p. 27 · Book p. 23</span>
+    <img src="assets/scans/p023.jpg" alt="الصفحة 23 الأصلية">
+  </aside>
+</div>
+
+<!-- ==================== ص 25 (ملف p24.png / PDF p. 28) — تقديم الباب 2: الترتيب - المجالات - القيمة المطلقة ==================== -->
+<div class="page-spread" id="page-p024" data-page-label="ص 25 — تقديم الباب 2: الترتيب - المجالات - القيمة المطلقة">
+  <section class="textbook-page opener-page" aria-label="الصفحة 25 — تقديم الباب الثاني">
+    <header class="opener-header">
+      <div class="opener-num-box" style="background:#8E2B4F;">2</div>
+      <h2 class="opener-title-bar" style="color:#1E1E1E;">الترتيب - المجالات - القيمة المطلقة</h2>
+    </header>
+
+    <div class="objectives-box" style="background:transparent; border:none; border-bottom:1.5px solid #B06480; padding-bottom:2.5mm; margin-bottom:3.5mm;">
+      <div style="font-weight:800; color:#8E2B4F; font-size:10.5pt; margin-bottom:1mm;">الكفاءات المستهدفة</div>
+      <ul class="objectives-list" style="margin:0; padding-right:4mm; font-size:9.3pt; line-height:1.55;">
+        <li>إختيار معيار لمقارنة عددين.</li>
+        <li>إيجاد حصر لعدد حقيقي.</li>
+        <li>حصر عبارة جبرية.</li>
+        <li>حصر عبارة تتضمن مقلوبا.</li>
+        <li>حصر مجموع وجداء عددين حقيقيين.</li>
+        <li>كتابة عبارة تشتمل رمز القيمة المطلقة على شكل عبارة مكافئة لها بدون رمز القيمة المطلقة.</li>
+        <li>التعبير عن جزء متصل من <span class="math-inline">$\mathbb{R}$</span> بإحدى الصيغ الأربع: بمجال أو بحصر أو بمسافة أو باستعمال القيمة المطلقة.</li>
+      </ul>
+    </div>
+
+    <div style="display:grid; grid-template-columns:1fr 56mm; gap:5mm; align-items:start;">
+      <!-- النص التاريخي: العدد العجيب π -->
+      <article style="font-size:9.4pt; line-height:1.62; text-align:justify;">
+        <h3 style="margin:0 0 2mm; text-align:center; color:#8E2B4F; font-size:12pt;">العدد العجيب <span class="math-inline">$\pi$</span></h3>
+        <p style="margin:0 0 1.8mm;">
+          يعتبر العدد <span class="math-inline">$\pi$</span> عددا عجيبا لما أثاره من تساؤلات وفضول لدى الكثير من العلماء والباحثين عبر العصور، ولقد ارتبط تاريخ هذا العدد بالمشكل المشهور والمعروف بإحاطة الدائرة، والذي آل إلى محاولة "إنشاء مربع مساحته تساوي مساحة قرص نصف قطره <span class="math-inline">$r$</span> باستعمال المسطرة والمدور" الأمر الذي آل بدوره إلى إنشاء قطعة مستقيم طولها <span class="math-inline">$c$</span> حيث <span class="math-inline">$c^2 = \pi r^2$</span>.
+        </p>
+        <p style="margin:0 0 1.8mm;">
+          تم البرهان على استحالة هذا الإنشاء في القرن التاسع عشر وسمحت مختلف المحاولات بإعطاء قيم مقربة لهذا العدد.
+        </p>
+        <p style="margin:0 0 1.8mm;">
+          والجدير بالذكر أن فكرة العدد <span class="math-inline">$\pi$</span> كانت معروفة عند القدامى على أنها نسبة طول محيط الدائرة إلى قطرها ولم تكن قد نضجت كما هو حالها الآن سواء من حيث القيم المقربة لها أو من حيث الرمز المعطى لها.
+        </p>
+        <p style="margin:0 0 1.8mm;">
+          ونجد عند البابليين قاعدة تعطي العدد <span class="math-inline">$3 + \dfrac{1}{8}$</span> كقيمة مقربة للعدد <span class="math-inline">$\pi$</span> ويستبدله البعض بالعدد <span class="math-inline">$3$</span>. كما نجد في مخطوط بردية ريند التي عُثر عليها في مصر عام <span class="math-inline">$1855$</span>م، العدد <span class="math-inline">$\left(\dfrac{16}{9}\right)^2$</span> قيمة مقربة للعدد <span class="math-inline">$\pi$</span>، ثمّ الحصول عليها باستعمال قاعدة تدعى قاعدة "التخفيض بالتسع" التي تسمح بحساب المساحة <span class="math-inline">$S$</span> لقرص بمعرفة طول قطره <span class="math-inline">$D$</span> وهي : <span class="math-inline">$S = \left(D - \dfrac{D}{9}\right)^2$</span>. ويبدو أنّ أصل هذه القاعدة يعود إلى تقريب مساحة قرص قطره <span class="math-inline">$D$</span> إلى مساحة ثماني أضلاع ينجز انطلاقا من مربع طول ضلعه <span class="math-inline">$D$</span> وهذا من أجل <span class="math-inline">$D = 9$</span> ومنه تمّ الحصول على التقريب <span class="math-inline">$\left(\dfrac{16}{9}\right)^2$</span> للعدد <span class="math-inline">$\pi$</span>. وقام أرخميدس (<span class="math-inline">$212\text{-}287$</span> ق.م) بإحاطة دائرة نصف قطرها <span class="math-inline">$1$</span> بين مضلعين منتظمين لهما <span class="math-inline">$3 \times 2^n$</span> ضلعا، فاستطاع أن يتحصل في حالة مضلعين لهما <span class="math-inline">$96$</span> ضلعا على الحصر التالي:
+        </p>
+        <div style="text-align:center; margin:1.6mm 0;">
+          <span class="math-inline">$3 + \dfrac{10}{17} &lt; \dfrac{\text{المحيط}}{\text{القطر}} &lt; 3 + \dfrac{1}{7}$</span>
+          &nbsp; وهو بالترميز الحديث: &nbsp;
+          <span class="math-inline">$3 + \dfrac{10}{17} &lt; \pi &lt; 3 + \dfrac{1}{7}$</span>
+        </div>
+        <p style="margin:0 0 1.8mm;">
+          وباستعمال نفس الإجراء، تمكن الرياضي غياث الدين جمشيد بن محمود الكاشي حوالي <span class="math-inline">$1429$</span>م من الحصول على الأرقام العشرية الأربعة عشرة الأولى للعدد <span class="math-inline">$\pi$</span> حيث ذكر ذلك في كتابه الرسالة المحيطية.
+        </p>
+        <p style="margin:0;">
+          وباستعمال الوسائل الحديثة والقوية للحساب، تمكن الباحثون من اكتشاف أكثر من <span class="math-inline">$1\,241\,100\,000\,000$</span> رقما عشريا للعدد <span class="math-inline">$\pi$</span> عام <span class="math-inline">$2002$</span>، ولازالت البحوث في هذا المجال مستمرة.
+        </p>
+      </article>
+
+      <!-- العمود الجانبي الأيسر: إنشاء أرخميدس + بردية ريند -->
+      <aside style="display:flex; flex-direction:column; gap:3.5mm;">
+        <div style="border:1px solid #8E2B4F; background:#F5E8EC; padding:2mm; text-align:center; font-size:8.6pt; font-weight:700;">
+          إنشاء أرخميدس المحقق في حالة مضلعين لكل منهما <span class="math-inline">$3 \times 2^1$</span> ضلعا
+        </div>
+
+        <div style="text-align:center;">
+          <!-- شكل أرخميدس: دائرة نصف قطرها 1 بين سداسيين منتظمين -->
+          <svg viewBox="0 0 150 132" width="142" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="إنشاء أرخميدس: دائرة نصف قطرها 1 بين مضلعين سداسيين منتظمين">
+            <!-- السداسي الخارجي (نصف قطر الرؤوس = 54) -->
+            <polygon points="129,66 102,19.2 48,19.2 21,66 48,112.8 102,112.8" fill="none" stroke="#2D7D5E" stroke-width="1.2"/>
+            <!-- الدائرة (نصف قطر = 46.8) -->
+            <circle cx="75" cy="66" r="46.8" fill="none" stroke="#3B5B8C" stroke-width="1.3"/>
+            <!-- السداسي الداخلي (نصف قطر الرؤوس = 46.8) -->
+            <polygon points="121.8,66 98.4,25.5 51.6,25.5 28.2,66 51.6,106.5 98.4,106.5" fill="none" stroke="#8E2B4F" stroke-width="1.2"/>
+            <!-- نصف القطر -->
+            <line x1="75" y1="66" x2="121.8" y2="66" stroke="#222" stroke-width="1.1"/>
+            <text x="97" y="61" font-family="serif" font-size="10" fill="#111">1</text>
+          </svg>
+          <div style="font-size:8.4pt; line-height:1.7; text-align:right; margin-top:1mm; display:flex; justify-content:space-between; padding:0 2mm;">
+            <span>طول المضلع الداخلي</span><span class="math-inline">$6$</span>
+          </div>
+          <div style="font-size:8.4pt; line-height:1.7; text-align:right; display:flex; justify-content:space-between; padding:0 2mm;">
+            <span>طول المضلع الخارجي</span><span class="math-inline">$6{,}928$</span>
+          </div>
+        </div>
+
+        <figure style="margin:0; text-align:center;">
+          <!-- رسم مبسط يمثل مخطوط المسألة 48 من بردية ريند -->
+          <svg viewBox="0 0 130 96" width="124" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="تمثيل المسألة رقم 48 من مخطوط بردية ريند">
+            <rect x="4" y="4" width="122" height="88" fill="#EFEAE0" stroke="#7A7265" stroke-width="1"/>
+            <!-- مربع وثماني أضلاع تقريبي في المنتصف كما في بردية ريند -->
+            <rect x="42" y="14" width="46" height="44" fill="none" stroke="#222" stroke-width="1.3"/>
+            <polygon points="55,14 75,14 88,27 88,45 75,58 55,58 42,45 42,27" fill="none" stroke="#222" stroke-width="1.1"/>
+            <line x1="20" y1="68" x2="110" y2="68" stroke="#4A443B" stroke-width="0.9" stroke-dasharray="3,2"/>
+            <text x="65" y="82" text-anchor="middle" font-family="serif" font-size="8" fill="#333">بردية ريند — مسألة 48</text>
+          </svg>
+          <figcaption style="font-size:8.3pt; font-weight:700; margin-top:1.2mm; line-height:1.4;">
+            المسألة رقم 48 من مخطوط<br>بردية ريند
+          </figcaption>
+        </figure>
+      </aside>
+    </div>
+
+    <div class="page-num-tab pos-left">25</div>
+  </section>
+  <aside class="pdf-scan-panel">
+    <span class="pdf-scan-badge">PDF p. 28 · Printed p. 25 (file p24)</span>
+    <img src="assets/scans/p024.jpg" alt="الصفحة 25 الأصلية (p24)">
+  </aside>
+</div>

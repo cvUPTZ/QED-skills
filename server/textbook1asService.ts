@@ -25,63 +25,63 @@ export const SERVER_TEXTBOOK_1AS_MANIFEST: ServerTextbookChapterMeta[] = [
     title: 'الباب 1: الأعداد والحساب',
     startPage: 1,
     endPage: 24,
-    files: ['chapters/chapter-01.html'],
+    files: ['chapters/chapter-01-a.html', 'chapters/chapter-01-b.html'],
   },
   {
     num: 2,
     title: 'الباب 2: الترتيب - المجالات - القيمة المطلقة',
     startPage: 25,
     endPage: 48,
-    files: ['chapters/chapter-02.html'],
+    files: ['chapters/chapter-02-a.html', 'chapters/chapter-02-b.html'],
   },
   {
     num: 3,
     title: 'الباب 3: عموميات على الدوال',
     startPage: 49,
     endPage: 82,
-    files: ['chapters/chapter-03.html'],
+    files: ['chapters/chapter-03-a.html', 'chapters/chapter-03-b.html'],
   },
   {
     num: 4,
     title: 'الباب 4: الدّوال المرجعية',
     startPage: 83,
     endPage: 112,
-    files: ['chapters/chapter-04.html'],
+    files: ['chapters/chapter-04-a.html', 'chapters/chapter-04-b.html'],
   },
   {
     num: 5,
     title: 'الباب 5: المعادلات والمتراجحات',
     startPage: 113,
     endPage: 140,
-    files: ['chapters/chapter-05.html'],
+    files: ['chapters/chapter-05-a.html', 'chapters/chapter-05-b.html'],
   },
   {
     num: 6,
     title: 'الباب 6: الإحصاء',
     startPage: 141,
     endPage: 184,
-    files: ['chapters/chapter-06.html'],
+    files: ['chapters/chapter-06-a.html', 'chapters/chapter-06-b.html'],
   },
   {
     num: 7,
     title: 'الباب 7: الهندسة الفضائية',
     startPage: 185,
     endPage: 212,
-    files: ['chapters/chapter-07.html'],
+    files: ['chapters/chapter-07-a.html', 'chapters/chapter-07-b.html'],
   },
   {
     num: 8,
     title: 'الباب 8: الهندسة المستوية',
     startPage: 213,
     endPage: 250,
-    files: ['chapters/chapter-08.html'],
+    files: ['chapters/chapter-08-a.html', 'chapters/chapter-08-b.html'],
   },
   {
     num: 9,
     title: 'الباب 9: الحساب الشعاعي والهندسة التحليلية',
     startPage: 251,
     endPage: 279,
-    files: ['chapters/chapter-09.html'],
+    files: ['chapters/chapter-09-a.html', 'chapters/chapter-09-b.html'],
   },
 ];
 
@@ -99,7 +99,10 @@ function resolveTextbook1asBaseDir(): string {
     path.resolve(process.cwd(), 'dist/1as-st'),
   ];
   for (const dir of candidates) {
-    if (fs.existsSync(path.join(dir, 'chapters/chapter-01.html'))) {
+    if (
+      fs.existsSync(path.join(dir, 'chapters/chapter-01-a.html')) ||
+      fs.existsSync(path.join(dir, 'chapters/chapter-01.html'))
+    ) {
       resolvedBaseDir = dir;
       return dir;
     }

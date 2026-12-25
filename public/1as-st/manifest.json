@@ -1,6 +1,6 @@
 {
   "grade": "1AS-ST",
-  "title": "كتاب مدرسي الرياضيات · السنة الأولى ثانوي (جذع مشترك علوم وتكنولوجيا)",
+  "title": "كتاب مدرسي الرياضيات · السنة الأولى ثانوي (ج.م.ع.ت) — كامل الكتاب مطابق 1:1 للأصل (الأبواب 1–9)",
   "cycle": "secondary",
   "source_pdf": "source.pdf",
   "pdf_pages": 282,
@@ -11,14 +11,23 @@
   "pdf_page_offset": 4,
   "chapter_files": [
     "chapters/front-matter.html",
-    "chapters/chapter-01.html",
-    "chapters/chapter-02.html",
-    "chapters/chapter-03.html",
-    "chapters/chapter-04.html",
-    "chapters/chapter-05.html",
-    "chapters/chapter-06.html",
-    "chapters/chapter-07.html",
-    "chapters/chapter-08.html",
-    "chapters/chapter-09.html"
+    "chapters/chapter-01-a.html",
+    "chapters/chapter-01-b.html",
+    "chapters/chapter-02-a.html",
+    "chapters/chapter-02-b.html",
+    "chapters/chapter-03-a.html",
+    "chapters/chapter-03-b.html",
+    "chapters/chapter-04-a.html",
+    "chapters/chapter-04-b.html",
+    "chapters/chapter-05-a.html",
+    "chapters/chapter-05-b.html",
+    "chapters/chapter-06-a.html",
+    "chapters/chapter-06-b.html",
+    "chapters/chapter-07-a.html",
+    "chapters/chapter-07-b.html",
+    "chapters/chapter-08-a.html",
+    "chapters/chapter-08-b.html",
+    "chapters/chapter-09-a.html",
+    "chapters/chapter-09-b.html"
   ]
 }
