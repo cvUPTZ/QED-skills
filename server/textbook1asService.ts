@@ -231,9 +231,69 @@ function getTextbook1asCssBundle(): { shadowCss: string; fontCss: string } {
     return cached1asCssBundle;
   }
 
-  // Layer 1AS-specific CSS on top of KaTeX + base Shadow DOM styles
+  // Extract ONLY KaTeX CSS from base4am (before 4AM's tokens.css) so ZERO 4AM colors bleed into 1AS-ST
+  const katexEndIdx = base4am.shadowCss.indexOf('/* ==========================================================================\n   QED 4AM');
+  const katexOnlyCss = katexEndIdx > 0 ? base4am.shadowCss.slice(0, katexEndIdx) : '';
+
+  const hostBase = `
+    :host {
+      display: block;
+      width: 100%;
+      min-height: 100%;
+      direction: rtl;
+      font-family: var(--font-ar, 'IBM Plex Sans Arabic', 'Tahoma', sans-serif);
+    }
+    .tb-root {
+      min-height: 100%;
+      background: var(--desk-bg, #E5E3DC);
+      color: var(--ink, #1B1B1A);
+    }
+    .book-stage {
+      width: 100%;
+      box-sizing: border-box;
+    }
+    .page-spread {
+      content-visibility: auto;
+      contain-intrinsic-size: 210mm 297mm;
+      zoom: var(--tb-zoom, 1);
+      margin-inline: auto;
+    }
+    .textbook-page {
+      width: 210mm;
+      min-height: 297mm;
+      box-sizing: border-box;
+      overflow-x: hidden;
+    }
+    .textbook-page table {
+      max-width: 100%;
+    }
+    .textbook-page svg,
+    .textbook-page img {
+      max-width: 100%;
+      height: auto;
+    }
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 0;
+      }
+      .tb-root {
+        background: #FFFFFF !important;
+      }
+      .page-spread {
+        content-visibility: visible !important;
+        zoom: 1 !important;
+        break-after: page;
+        page-break-after: always;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  `;
+
   cached1asCssBundle = {
-    shadowCss: `${base4am.shadowCss}\n/* === 1AS-ST Dedicated Stylesheet === */\n${ownParts.join('\n')}`,
+    shadowCss: `${katexOnlyCss}\n/* === 1AS-ST Dedicated Stylesheet === */\n${ownParts.join('\n')}\n${hostBase}`,
     fontCss: base4am.fontCss,
   };
   return cached1asCssBundle;

@@ -1,6 +1,6 @@
 /* ==========================================================================
-   QED 4AM Official Textbook — Visual & Structural Design Tokens
-   Source: كتاب الرياضيات للسنة الرابعة متوسط — منشورات الشهاب (2019)
+   QED 1AS-ST Official Textbook — Visual & Structural Design Tokens
+   Source: كتاب الرياضيات للسنة الأولى ثانوي (جذع مشترك علوم وتكنولوجيا) — ONPS
    Exact A4 Print Geometry: 210mm x 297mm
    ========================================================================== */
 
@@ -8,10 +8,10 @@
   /* Page Geometry */
   --page-w: 210mm;
   --page-h: 297mm;
-  --page-pad-top: 16mm;
-  --page-pad-bottom: 14mm;
+  --page-pad-top: 14mm;
+  --page-pad-bottom: 13mm;
   --page-pad-inner: 13mm;
-  --page-pad-outer: 15mm;
+  --page-pad-outer: 14mm;
 
   /* Base Paper & Ink */
   --desk-bg: #E5E3DC;
@@ -20,42 +20,42 @@
   --ink-muted: #4C4B47;
   --rule-hairline: #D4D1C7;
 
-  /* Section 1: تقديم الباب (Chapter Opener — Chapter 1 Sky/Slate & Brick) */
-  --opener-bg: #D4E6EB;
-  --opener-red: #C83E2B;
-  --opener-peach-head: #DFA67C;
-  --opener-peach-bg: #F6DFC9;
-  --opener-challenge-bg: #BDD3DC;
-  --opener-ready-bg: #C1D7DF;
-  --opener-ready-rule: #79B7C5;
+  /* Section 1: افتتاحية الباب (1AS-ST Sky-Slate & Magenta Accent) */
+  --opener-bg: #D8E8EE;
+  --opener-red: #B83B78;
+  --opener-peach-head: #6CA6B8;
+  --opener-peach-bg: #EEF5F8;
+  --opener-challenge-bg: #CBE0E8;
+  --opener-ready-bg: #D0E3EB;
+  --opener-ready-rule: #6CA6B8;
 
-  /* Section 2: أنشطة (Activities — Terracotta) */
-  --act-accent: #C5523D;
-  --act-tab-bg: #EBD3C6;
-  --act-table-head: #E8B8A2;
-  --act-table-border: #C5523D;
+  /* Section 2: أنشطة (1AS-ST Sky-Teal) */
+  --act-accent: #2C6E7F;
+  --act-tab-bg: #CFEAF2;
+  --act-table-head: #D8EEF4;
+  --act-table-border: #6CA6B8;
 
-  /* Section 3: معارف (Knowledge — Periwinkle / Lavender) */
-  --know-accent: #475285;
-  --know-tab-bg: #D5D8EB;
-  --know-box-bg: #DCD9EA;
-  --know-box-alt: #CDD6E8;
-  --know-label: #C5523D;
-  --know-dot: #8D8AA6;
+  /* Section 3: معارف / الدرس (1AS-ST Academic Navy) */
+  --know-accent: #1B3B6F;
+  --know-tab-bg: #DCE6F2;
+  --know-box-bg: #EDF2F8;
+  --know-box-alt: #E2EAF4;
+  --know-label: #B83B78;
+  --know-dot: #4F6F99;
 
-  /* Section 4: طرائق (Methods — Olive Green) */
-  --meth-accent: #3C6E3B;
-  --meth-tab-bg: #D7E5D1;
-  --meth-rule-bg: #88AE89;
-  --meth-rule-dark: #5D825E;
-  --meth-label: #C5523D;
+  /* Section 4: طرائق (1AS-ST Forest Green) */
+  --meth-accent: #2D6A4F;
+  --meth-tab-bg: #D7EED8;
+  --meth-rule-bg: #6CA889;
+  --meth-rule-dark: #2D6A4F;
+  --meth-label: #B83B78;
 
-  /* Section 5: أوظّف تعلّماتي (Exercises — Teal) */
+  /* Section 5: تمارين ومسائل (1AS-ST Archival Teal) */
   --ex-accent: #25788C;
   --ex-tab-bg: #D2E6EC;
-  --ex-head-bg: #4A8FA1;
-  --ex-stripe: #D6EDF0;
-  --ex-num-bg: #2C869B;
+  --ex-head-bg: #3D869A;
+  --ex-stripe: #E5F3F6;
+  --ex-num-bg: #25788C;
 
   /* Section 6: أؤكّد تعلّماتي & أدمج تعلّماتي (Assessment & Integration) */
   --assess-tab-bg: #7F827B;

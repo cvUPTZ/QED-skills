@@ -437,28 +437,27 @@ export const Textbook1ASViewer: React.FC<Textbook1ASViewerProps> = ({
         renderedChapterRef.current = chapter.num;
         setLoading(false);
 
+        // Accurate scroll-position page label tracker (immune to CSS zoom distortion)
         observerRef.current?.disconnect();
         const scroller = scrollContainerRef.current;
-        if (scroller && typeof IntersectionObserver !== 'undefined') {
-          const spreads = stage.querySelectorAll('.page-spread');
-          observerRef.current = new IntersectionObserver(
-            (entries) => {
-              let best: IntersectionObserverEntry | null = null;
-              for (const entry of entries) {
-                if (
-                  entry.isIntersecting &&
-                  (!best || entry.intersectionRatio > best.intersectionRatio)
-                ) {
-                  best = entry;
-                }
+        if (scroller) {
+          const spreads = Array.from(stage.querySelectorAll('.page-spread')) as HTMLElement[];
+          const updateCurrentLabel = () => {
+            if (spreads.length === 0) return;
+            const scrollerTop = scroller.getBoundingClientRect().top;
+            let activeEl = spreads[0];
+            for (const sp of spreads) {
+              const r = sp.getBoundingClientRect();
+              if (r.top <= scrollerTop + 140) {
+                activeEl = sp;
+              } else {
+                break;
               }
-              if (best?.target?.id) {
-                setCurrentPageLabel(best.target.getAttribute('data-page-label') || chapter.title);
-              }
-            },
-            { root: scroller, threshold: [0.25, 0.55] }
-          );
-          spreads.forEach((sp) => observerRef.current?.observe(sp));
+            }
+            setCurrentPageLabel(activeEl.getAttribute('data-page-label') || chapter.title);
+          };
+          updateCurrentLabel();
+          scroller.onscroll = updateCurrentLabel;
         }
 
         requestAnimationFrame(() => {
