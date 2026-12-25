@@ -44,7 +44,7 @@ function parsePortalFromHash(hasEducatorSession: boolean): {
     const pageRaw = routePart.split('/')[1]?.trim();
     return {
       mode: 'textbook-1as',
-      textbookPageId: pageRaw ? normalizeTextbook1ASPageId(pageRaw) : 'page-p001',
+      textbookPageId: pageRaw ? normalizeTextbook1ASPageId(pageRaw) : 'page-cover',
     };
   }
   if (lower === 'studio' && hasEducatorSession) {
@@ -159,7 +159,7 @@ export default function App() {
     setTextbookReturnPortal(fromPortal);
     setPortalMode('textbook-1as');
     const targetHash =
-      normalized && normalized !== 'page-p1'
+      normalized && normalized !== 'page-cover'
         ? `#textbook-1as/${encodeURIComponent(normalized)}`
         : '#textbook-1as';
     if (window.location.hash !== targetHash) {

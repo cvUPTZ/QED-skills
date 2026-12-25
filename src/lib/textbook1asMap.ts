@@ -118,10 +118,19 @@ export const TEXTBOOK_1AS_CHAPTERS: Textbook1ASChapter[] = [
 ];
 
 export function normalizeTextbook1ASPageId(raw?: string | null): string {
-  if (!raw) return 'page-p001';
+  if (!raw) return 'page-cover';
   const clean = raw.trim().replace(/^#/, '');
-  if (!clean) return 'page-p001';
-  if (clean === 'page-cover' || clean === 'page-toc') return clean;
+  if (!clean) return 'page-cover';
+  if (
+    clean === 'page-cover' ||
+    clean === 'page-preface-1' ||
+    clean === 'page-preface-2' ||
+    clean === 'page-preface-3' ||
+    clean === 'page-sommaire' ||
+    clean === 'page-toc'
+  ) {
+    return clean;
+  }
   const m = clean.match(/^page-p0*(\d+)$/i);
   if (m) return `page-p${String(Number(m[1])).padStart(3, '0')}`;
   const numOnly = clean.match(/^p?0*(\d+)$/i);
@@ -131,7 +140,16 @@ export function normalizeTextbook1ASPageId(raw?: string | null): string {
 
 export function resolve1ASChapterNumForPage(pageId?: string | null): number {
   const norm = normalizeTextbook1ASPageId(pageId);
-  if (norm === 'page-cover' || norm === 'page-toc') return 0;
+  if (
+    norm === 'page-cover' ||
+    norm === 'page-preface-1' ||
+    norm === 'page-preface-2' ||
+    norm === 'page-preface-3' ||
+    norm === 'page-sommaire' ||
+    norm === 'page-toc'
+  ) {
+    return 0;
+  }
   const m = norm.match(/^page-p0*(\d+)$/i);
   if (!m) return 1;
   const p = Number(m[1]);

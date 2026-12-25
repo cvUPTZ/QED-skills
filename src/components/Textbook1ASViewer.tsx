@@ -892,7 +892,8 @@ export const Textbook1ASViewer: React.FC<Textbook1ASViewerProps> = ({
                               : 'border-transparent font-medium text-[#3A3833] hover:bg-[#F1EEE6] dark:text-[#B4B2AA] dark:hover:bg-[#171B24]'
                           }`}
                         >
-                          <span>الغلاف والفهرس</span>
+                          <span>الغلاف والتقديم والفهرس</span>
+                          <span className="font-mono text-[11px] tabular-nums text-[#8A877E]">1–4</span>
                         </button>
                       </li>
                     </ul>
