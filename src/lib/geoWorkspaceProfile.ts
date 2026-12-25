@@ -144,12 +144,13 @@ export function analyzeQuestionWorkspace(params: {
     );
   const isFunctionStudy =
     (detection?.functions.length ?? 0) > 0 ||
-    /منحن|مقارب|مماس|تغيرات|شفعية|تقاطع مع محور|بيانياً|التمثيل البياني|f\(x\)|g\(x\)/.test(
+    /منحن|مقارب|تغيرات|شفعية|تقاطع مع محور|بيانياً|التمثيل البياني|f\(x\)|g\(x\)/.test(
       statementAr
-    );
+    ) ||
+    (/مماس/.test(statementAr) && !/دائرة|للدائرة/.test(statementAr));
   const isCoordinatePlane =
     (detection?.points2D.length ?? 0) >= 2 ||
-    /معلم\s+متعامد|معلم\s*\(|إحداثي|شعاع|أشعة|مركبتي|انسحاب.*معلم/.test(statementAr);
+    /معلم\s+متعامد|معلم\s*\(|إحداثي|مركبتي|انسحاب.*معلم|(?:شعاع|أشعة).*معلم/.test(statementAr);
   const isNumberLine =
     (detection?.points1D.length ?? 0) >= 2 ||
     /مستقيم\s+مدر|الشريط العددي|فاصلة|فواصل|حصر|مجال|متراجحة|الأعداد النسبية/.test(statementAr);

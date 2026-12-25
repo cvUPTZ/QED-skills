@@ -780,23 +780,32 @@ function buildCompareOrOrder(text: string): SelectOrderConfig | null {
     }
   }
 
+  const wantsJustification =
+    /مع\s+التعليل|علّل|علل|برّر|برر|مع\s+التبرير|باتجاه\s+تغير|باستعمال\s+اتجاه/.test(text);
   const wantsCompare =
     /ضع\s+(?:الرمز|الإشارة|العلامة)|قارن\s+بين|أكمل\s+بالرمز|اختر\s+الرمز/.test(text) &&
+    !wantsJustification &&
     !/احسب|أنجز|برهن|جدول/.test(text);
   if (wantsCompare) {
     const isMembership = /∈|∉|ينتمي/.test(text);
     const isParallel = /∥|⊥|متوازي|متعامد/.test(text);
     const choices = isMembership ? ['∈', '∉'] : isParallel ? ['∥', '⊥'] : ['<', '=', '>'];
-    // Try extracting a pair of numbers or expressions
-    const pairMatch = text.match(/([−+-]?\d+(?:[.,]\d+)?(?:\/\d+)?)\s*(?:و|،|؛|\.\.\.)\s*([−+-]?\d+(?:[.,]\d+)?(?:\/\d+)?)/);
-    const pairs = pairMatch
-      ? [{ id: 'p0', left: pairMatch[1], right: pairMatch[2] }]
-      : [{ id: 'p0', left: 'الطرف الأول', right: 'الطرف الثاني' }];
+    // Extract one or more complete pairs (supporting parentheses, powers, and decimal-comma fractions like 1/3,2)
+    const operandPat = '(?:\\([^()]+\\)[²³]?|[−+-]?\\d+(?:[.,]\\d+)?(?:\\/\\d+(?:[.,]\\d+)?)?[²³]?)';
+    const pairRe = new RegExp(
+      `(?<![\\d.,/])(${operandPat})(?![\\d.,/])\\s*(?:و\\s+|؛\\s*|\\.\\.\\.\\s*)(?<![\\d.,/])(${operandPat})(?![\\d.,/])`,
+      'g'
+    );
+    const pairs: Array<{ id: string; left: string; right: string }> = [];
+    let pm: RegExpExecArray | null;
+    while ((pm = pairRe.exec(text)) !== null) {
+      pairs.push({ id: `p${pairs.length}`, left: pm[1].trim(), right: pm[2].trim() });
+    }
     return {
       mode: 'compare',
       titleAr: 'اختر الرمز المناسب للمقارنة',
       choices,
-      pairs,
+      pairs: pairs.length > 0 ? pairs : [{ id: 'p0', left: 'الطرف الأول', right: 'الطرف الثاني' }],
     };
   }
 

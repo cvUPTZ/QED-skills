@@ -666,8 +666,12 @@ function extractGeometryMeta(statementAr: string, full: string): {
     return { schematic: 'parallelogram', dimensions: dimList.slice(0, 4), meta };
   }
 
-  // H. Right Triangle (مثلث قائم / فيثاغورس / sin / cos / tan)
-  if (/مثلث(?:اً|ا)?\s+قائم(?:اً|ا)?|قائم(?:اً|ا)?\s+في|فيثاغورس|sin\(|cos\(|tan\(/.test(statementAr)) {
+  // H. Right Triangle (مثلث قائم / فيثاغورس — or sin/cos/tan ONLY inside geometric triangle context, never unit-circle/real-number trig)
+  const hasExplicitRightTri = /مثلث(?:اً|ا)?\s+قائم(?:اً|ا)?|قائم(?:اً|ا)?\s+في|فيثاغورس/.test(statementAr);
+  const hasTrigFn = /sin\(|cos\(|tan\(/.test(statementAr);
+  const isUnitCircleOrRealTrig = /المجال\s*\[|عدداً?\s+حقيقياً?|الدائرة\s+المثلثية|π\/|راديان|cos\(x\)|sin\(x\)|tan\(x\)/.test(statementAr);
+  const hasTriangleContext = /مثلث|الوتر|الضلع|زاوية\s+حادة|\b[A-Z]{3}\b/.test(statementAr);
+  if (hasExplicitRightTri || (hasTrigFn && hasTriangleContext && !isUnitCircleOrRealTrig)) {
     const triM = /\b([A-Z]{3})\b(?=\s+(?:مثلث|قائم(?:اً|ا)?|حيث|فيه))|(?:مثلث(?:اً|ا)?|المثلث)\s+([A-Z]{3})\b/.exec(statementAr);
     const letters = (triM?.[1] || triM?.[2] || 'ABC').split('');
     const rAtM = /قائم(?:اً|ا)?\s+في\s+([A-Z])/.exec(statementAr);
