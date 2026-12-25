@@ -1,0 +1,3017 @@
+<!-- ========================================================================
+     QED 2AS Digital Textbook — المحور 8: الزوايا الموجّهة (الصفحات 223 إلى 229)
+     Source: كتاب الرياضيات للسنة الثانية ثانوي (علوم تجريبية · رياضيات · تقني رياضي) — ONPS
+     ملاحظة: الصور المصدرية p223..p229 تقابل في الطبعة المطبوعة الصفحات 229 إلى 235.
+     ======================================================================== -->
+<style>
+  .ch08-2as {
+    background: linear-gradient(180deg, #E2E5E7 0%, #ECEEEF 100%);
+    padding: 0 11mm 11mm !important;
+    color: #1B1B1A;
+    font-size: 9.2pt;
+    line-height: 1.5;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .ch08-2as .onps-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    position: relative;
+    margin: 0 -11mm 3.5mm;
+  }
+  .ch08-2as .onps-banner {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 52mm;
+    padding: 1.8mm 18mm;
+    border-bottom-left-radius: 9mm;
+    border-bottom-right-radius: 9mm;
+    font-family: var(--font-display, "IBM Plex Sans Arabic", "Amiri", sans-serif);
+    font-size: 15.5pt;
+    font-weight: 800;
+    box-shadow: 0 1.5px 3px rgba(0, 0, 0, 0.14);
+  }
+  .ch08-2as .onps-chap-badge {
+    position: absolute;
+    top: 2mm;
+    width: 8.8mm;
+    height: 8.8mm;
+    border-radius: 50%;
+    background: #8FAEC4;
+    color: #1B1B1A;
+    font-size: 11pt;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1.5px solid #6D5D8A;
+  }
+  .ch08-2as .onps-chap-badge.pos-left { left: 5mm; }
+  .ch08-2as .onps-chap-badge.pos-right { right: 5mm; }
+
+  .ch08-2as .ex-two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4.2mm;
+    align-items: start;
+  }
+  .ch08-2as .ex-col {
+    display: flex;
+    flex-direction: column;
+    gap: 1.15mm;
+  }
+  .ch08-2as .ex-col.divider-left {
+    border-left: 1px solid #8FA8B5;
+    padding-left: 3.5mm;
+  }
+  .ch08-2as .ex-item {
+    padding: 0.7mm 1.2mm;
+    font-size: 9pt;
+    line-height: 1.46;
+  }
+  .ch08-2as .ex-item p {
+    margin: 0.45mm 0 0;
+  }
+  .ch08-2as .ex-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 5.6mm;
+    height: 4.6mm;
+    padding: 0 1.2mm;
+    background: #A9CF46;
+    color: #1B1B1A;
+    font-weight: 800;
+    font-size: 8.6pt;
+    margin-left: 1.4mm;
+    vertical-align: baseline;
+    font-variant-numeric: tabular-nums;
+  }
+  .ch08-2as .ex-topic-title {
+    color: #6E9E56;
+    font-family: var(--font-display, "IBM Plex Sans Arabic", "Amiri", sans-serif);
+    font-size: 11pt;
+    font-weight: 800;
+    text-align: center;
+    margin: 1.6mm 0 0.8mm;
+  }
+  .ch08-2as .ex-note {
+    font-weight: 700;
+    color: #1B1B1A;
+    margin: 0.8mm 0 0.4mm;
+    padding: 0.4mm 1.2mm;
+  }
+  .ch08-2as .sub-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1mm 3mm;
+    margin-top: 0.8mm;
+    align-items: center;
+  }
+  .ch08-2as .sub-row-flex {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.2mm 4mm;
+    align-items: center;
+    margin-top: 0.6mm;
+  }
+  .ch08-2as .math-display {
+    direction: ltr;
+    unicode-bidi: isolate;
+    display: block;
+    text-align: center;
+    margin: 0.8mm 0;
+  }
+  .ch08-2as .fig-wrap {
+    margin: 1.2mm auto;
+    text-align: center;
+  }
+  .ch08-2as .fig-wrap svg {
+    max-width: 100%;
+    height: auto;
+    display: inline-block;
+  }
+  .ch08-2as .page-footer {
+    text-align: center;
+    font-size: 10pt;
+    font-weight: 800;
+    color: #1B1B1A;
+    margin-top: 2mm;
+  }
+  .ch08-2as .page-num {
+    display: inline-block;
+    padding: 0.3mm 2.5mm;
+  }
+</style>
+
+<!-- ==================== ص 223 (ص 229 مطبوع) — تمارين ==================== -->
+<div class="page-spread" id="page-p223" data-page-label="ص 223 — الزوايا الموجّهة">
+  <section class="textbook-page ch08-2as" aria-label="الصفحة 223">
+    <div>
+      <header class="onps-header">
+        <div class="onps-banner" style="background:#C97834;color:#fff;">تمارين</div>
+        <span class="onps-chap-badge pos-left">8</span>
+      </header>
+
+      <div class="ex-two-col">
+        <!-- العمود الأيمن -->
+        <div class="ex-col divider-left">
+          <div class="ex-item" style="padding-top:0;">
+            <span class="ex-num">29</span>
+            <span class="math-inline" dir="ltr">$ABCD$</span> شبه منحرف قائم حيث <span class="math-inline" dir="ltr">$DC = AD$</span> و <span class="math-inline" dir="ltr">$AC = AB$</span>
+            <div class="fig-wrap">
+              <svg viewBox="0 0 180 120" width="145" height="96" aria-label="شبه منحرف قائم ABCD">
+                <!-- أضلاع شبه المنحرف -->
+                <polygon points="35,20 105,20 145,100 35,100" fill="none" stroke="#2D5A9E" stroke-width="1.4"/>
+                <!-- القطر AC -->
+                <line x1="35" y1="100" x2="105" y2="20" stroke="#2D5A9E" stroke-width="1.2"/>
+                <!-- علامة الزاوية القائمة عند D وعند A -->
+                <polyline points="35,30 45,30 45,20" fill="none" stroke="#8C2D2D" stroke-width="1"/>
+                <polyline points="35,90 45,90 45,100" fill="none" stroke="#8C2D2D" stroke-width="1"/>
+                <!-- تشفير تساوي الأضلاع AD و DC (شرطة واحدة) -->
+                <line x1="31" y1="60" x2="39" y2="60" stroke="#1E1E1E" stroke-width="1.1"/>
+                <line x1="70" y1="16" x2="70" y2="24" stroke="#1E1E1E" stroke-width="1.1"/>
+                <!-- تشفير تساوي AC و AB (شرطتان) -->
+                <line x1="67" y1="57" x2="72" y2="62" stroke="#1E1E1E" stroke-width="1.1"/>
+                <line x1="70" y1="54" x2="75" y2="59" stroke="#1E1E1E" stroke-width="1.1"/>
+                <line x1="88" y1="96" x2="88" y2="104" stroke="#1E1E1E" stroke-width="1.1"/>
+                <line x1="92" y1="96" x2="92" y2="104" stroke="#1E1E1E" stroke-width="1.1"/>
+                <!-- تسميات الرؤوس -->
+                <text x="22" y="22" font-size="11" font-weight="700" fill="#8C5A2B">D</text>
+                <text x="108" y="19" font-size="11" font-weight="700" fill="#8C5A2B">C</text>
+                <text x="22" y="106" font-size="11" font-weight="700" fill="#8C5A2B">A</text>
+                <text x="150" y="106" font-size="11" font-weight="700" fill="#8C5A2B">B</text>
+              </svg>
+            </div>
+            <p>عين القيس الرئيسي للزوايا الموجهة التالية</p>
+            <div class="sub-grid-2">
+              <div>1) <span class="math-inline" dir="ltr">$(\overrightarrow{BC}, \overrightarrow{BA})$</span></div>
+              <div>2) <span class="math-inline" dir="ltr">$(\overrightarrow{AD}, \overrightarrow{AC})$</span></div>
+              <div>3) <span class="math-inline" dir="ltr">$(\overrightarrow{DC}, \overrightarrow{BA})$</span></div>
+              <div>4) <span class="math-inline" dir="ltr">$(\overrightarrow{BA}, \overrightarrow{AD})$</span></div>
+            </div>
+          </div>
+
+          <div class="ex-item">
+            <span class="ex-num">30</span>
+            علما أن قيس الزاوية الموجهة <span class="math-inline" dir="ltr">$(\vec{u}, \vec{v})$</span> هو <span class="math-inline" dir="ltr">$\dfrac{\pi}{2}$</span> عين قيس الزوايا الموجهة التالية:
+            <div class="sub-row-flex">
+              <span>1) <span class="math-inline" dir="ltr">$(\vec{u}, -\vec{v})$</span></span>
+              <span>2) <span class="math-inline" dir="ltr">$(2\vec{u}, \vec{v})$</span></span>
+              <span>3) <span class="math-inline" dir="ltr">$(\vec{u}, -3\vec{v})$</span></span>
+              <span>4) <span class="math-inline" dir="ltr">$(-\vec{u}, -\vec{v})$</span></span>
+              <span>5) <span class="math-inline" dir="ltr">$(\vec{v}, -\vec{u})$</span></span>
+            </div>
+          </div>
+
+          <div class="ex-item">
+            <span class="ex-num">31</span>
+            علما أن الزاوية الموجهة <span class="math-inline" dir="ltr">$(\vec{u}, \vec{v})$</span> هو <span class="math-inline" dir="ltr">$-\dfrac{\pi}{3}$</span> عين قيس الزوايا الموجهة التالية:
+            <div class="sub-row-flex">
+              <span>1) <span class="math-inline" dir="ltr">$(\vec{v}, \vec{u})$</span></span>
+              <span>2) <span class="math-inline" dir="ltr">$(5\vec{u}, 3\vec{v})$</span></span>
+              <span>3) <span class="math-inline" dir="ltr">$(2\vec{v}, -\vec{u})$</span></span>
+              <span>3) <span class="math-inline" dir="ltr">$(2\vec{v}, -\vec{u})$</span></span>
+              <span>4) <span class="math-inline" dir="ltr">$(-6\vec{u}, 4\vec{v})$</span></span>
+            </div>
+          </div>
+
+          <div class="ex-note">
+            بالنسبة للتمارين من 32 إلى 35 عين قيمة <span class="math-inline" dir="ltr">$\cos x$</span> ، <span class="math-inline" dir="ltr">$\sin x$</span> و <span class="math-inline" dir="ltr">$\tan x$</span>
+          </div>
+
+          <div class="ex-item">
+            <div class="sub-grid-2">
+              <div><span class="ex-num">32</span> 1) <span class="math-inline" dir="ltr">$x = \dfrac{\pi}{6}$</span></div>
+              <div>2) <span class="math-inline" dir="ltr">$x = -\dfrac{5\pi}{6}$</span></div>
+              <div>3) <span class="math-inline" dir="ltr">$x = \dfrac{17\pi}{6}$</span></div>
+              <div>4) <span class="math-inline" dir="ltr">$x = \dfrac{433\pi}{6}$</span></div>
+            </div>
+          </div>
+
+          <div class="ex-item">
+            <div class="sub-grid-2">
+              <div><span class="ex-num">33</span> 1) <span class="math-inline" dir="ltr">$x = \dfrac{\pi}{3}$</span></div>
+              <div>2) <span class="math-inline" dir="ltr">$x = \dfrac{2\pi}{3}$</span></div>
+              <div>3) <span class="math-inline" dir="ltr">$x = -\dfrac{5\pi}{3}$</span></div>
+              <div>4) <span class="math-inline" dir="ltr">$x = \dfrac{29\pi}{6}$</span></div>
+            </div>
+          </div>
+
+          <div class="ex-item">
+            <div class="sub-grid-2">
+              <div><span class="ex-num">34</span> 1) <span class="math-inline" dir="ltr">$x = \dfrac{\pi}{4}$</span></div>
+              <div>2) <span class="math-inline" dir="ltr">$x = \dfrac{5\pi}{4}$</span></div>
+              <div>3) <span class="math-inline" dir="ltr">$x = -\dfrac{17\pi}{4}$</span></div>
+              <div>4) <span class="math-inline" dir="ltr">$x = \dfrac{55\pi}{4}$</span></div>
+            </div>
+          </div>
+
+          <div class="ex-item">
+            <div class="sub-grid-2">
+              <div><span class="ex-num">35</span> 1) <span class="math-inline" dir="ltr">$x = \dfrac{\pi}{2}$</span></div>
+              <div>2) <span class="math-inline" dir="ltr">$x = \dfrac{3\pi}{2}$</span></div>
+              <div>3) <span class="math-inline" dir="ltr">$x = \dfrac{148\pi}{4}$</span></div>
+              <div>4) <span class="math-inline" dir="ltr">$x = -\dfrac{945\pi}{2}$</span></div>
+            </div>
+          </div>
+
+          <div class="ex-note" style="margin-bottom:0;">
+            بالنسبة للتمارين من 36 إلى 41 بسط العبارة <span class="math-inline" dir="ltr">$A$</span>
+          </div>
+        </div>
+
+        <!-- العمود الأيسر -->
+        <div class="ex-col">
+          <div class="ex-item" style="padding-top:0;">
+            <span class="ex-num">36</span>
+            <span class="math-inline" dir="ltr">$A = \sin x + \cos(\pi - x) + \cos(\pi + x)$</span>
+          </div>
+
+          <div class="ex-item">
+            <span class="ex-num">37</span>
+            <span class="math-inline" dir="ltr">$A = \sin x + \sin(\pi - x) + \sin\left(\dfrac{\pi}{2} - x\right) - \cos x$</span>
+          </div>
+
+          <div class="ex-item">
+            <span class="ex-num">38</span>
+            <span class="math-inline" dir="ltr">$A = \sin\left(\dfrac{3\pi}{2} - x\right) + \sin(x + 5\pi) + \cos\left(\dfrac{\pi}{2} - x\right)$</span>
+          </div>
+
+          <div class="ex-item">
+            <span class="ex-num">39</span>
+            <span class="math-inline" dir="ltr">$A = \cos(\pi - x) - \cos x + \sin(\pi + x) + \cos\left(\dfrac{\pi}{2} - x\right)$</span>
+          </div>
+
+          <div class="ex-item">
+            <span class="ex-num">40</span>
+            <span class="math-inline" dir="ltr">$A = \sin(\pi + x) + \cos\left(\dfrac{\pi}{2} + x\right) + \cos(\pi - x) + \sin\left(x + \dfrac{\pi}{2}\right)$</span>
+          </div>
+
+          <div class="ex-item">
+            <span class="ex-num">41</span>
+            <span class="math-inline" dir="ltr">$A = \tan(\pi + x) + \tan\left(2x - \dfrac{\pi}{2}\right) + \operatorname{cotan}(2x)$</span>
+          </div>
+
+          <div class="ex-item">
+            <span class="ex-num">42</span>
+            عبر بدلالة <span class="math-inline" dir="ltr">$\cos x$</span> و <span class="math-inline" dir="ltr">$\sin x$</span> عن ما يلي:
+            <div class="sub-grid-2">
+              <div>1) <span class="math-inline" dir="ltr">$\sin\left(x - \dfrac{\pi}{4}\right)$</span></div>
+              <div>2) <span class="math-inline" dir="ltr">$\sqrt{2}\cos\left(x + \dfrac{\pi}{4}\right)$</span></div>
+              <div>3) <span class="math-inline" dir="ltr">$\cos\left(x + \dfrac{\pi}{6}\right)$</span></div>
+              <div>4) <span class="math-inline" dir="ltr">$\sin\left(x - \dfrac{\pi}{6}\right)$</span></div>
+            </div>
+          </div>
+
+          <div class="ex-item">
+            <span class="ex-num">43</span>
+            1) تحقق من أن: <span class="math-inline" dir="ltr">$\dfrac{5\pi}{12} = \dfrac{\pi}{4} + \dfrac{\pi}{6}$</span>
+            <p>2) احسب <span class="math-inline" dir="ltr">$\cos\dfrac{5\pi}{12}$</span> و <span class="math-inline" dir="ltr">$\sin\dfrac{5\pi}{12}$</span></p>
+            <p>3) احسب <span class="math-inline" dir="ltr">$\cos\dfrac{7\pi}{12}$</span> و <span class="math-inline" dir="ltr">$\sin\dfrac{7\pi}{12}$</span></p>
+          </div>
+
+          <div class="ex-item">
+            <span class="ex-num">44</span>
+            1) تحقق من أن: <span class="math-inline" dir="ltr">$\dfrac{11\pi}{12} = \dfrac{\pi}{4} + \dfrac{2\pi}{3}$</span>
+            <p>2) احسب <span class="math-inline" dir="ltr">$\cos\dfrac{11\pi}{12}$</span> و <span class="math-inline" dir="ltr">$\sin\dfrac{11\pi}{12}$</span></p>
+          </div>
+
+          <div class="ex-item">
+            <span class="ex-num">45</span>
+            1) تحقق من أن <span class="math-inline" dir="ltr">$\dfrac{7\pi}{24} = \dfrac{\pi}{2} - \dfrac{5\pi}{24}$</span>
+            <p>2) تحقق من أن <span class="math-inline" dir="ltr">$\dfrac{\pi}{24} = \dfrac{\pi}{2} - \dfrac{11\pi}{24}$</span></p>
+            <p>3) أثبت أن:</p>
+            <div class="math-display" dir="ltr">$$16 \times \sin\frac{\pi}{24} \times \sin\frac{5\pi}{24} \times \sin\frac{7\pi}{24} \times \sin\frac{11\pi}{24} = 1$$</div>
+          </div>
+
+          <div class="ex-note">
+            بالنسبة للتمارين من 46 إلى 50 أثبت أنه من أجل كل عدد حقيقي <span class="math-inline" dir="ltr">$x$</span> يكون:
+          </div>
+
+          <div class="ex-item">
+            <span class="ex-num">46</span>
+            <div class="math-display" dir="ltr">$$\sin\left(\frac{5\pi}{2} + x\right) - 2\cos\left(\frac{21\pi}{2} - x\right) - 3\sin(x - 3\pi) + \sin\left(\frac{3\pi}{2} + x\right) = \sin x$$</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="page-footer"><span class="page-num">223</span></footer>
+  </section>
+</div>
+
+<!-- ==================== ص 224 (ص 230 مطبوع) — تمارين ==================== -->
+<div class="page-spread" id="page-p224" data-page-label="ص 224 — الزوايا الموجّهة">
+  <section class="textbook-page ch08-2as" aria-label="الصفحة 224">
+    <div>
+      <header class="onps-header">
+        <div class="onps-banner" style="background:#C97834;color:#fff;">تمارين</div>
+        <span class="onps-chap-badge pos-right">8</span>
+      </header>
+
+      <div class="ex-two-col">
+        <!-- العمود الأيمن -->
+        <div class="ex-col divider-left">
+          <div class="ex-item" style="padding-top:0;">
+            <span class="ex-num">47</span>
+            <div class="math-display" dir="ltr">$$\sin(x + 7\pi) - 2\sin\left(x - \frac{\pi}{2}\right) = 2\sin\left(\frac{13\pi}{2} - x\right) - \cos\left(x + \frac{7\pi}{2}\right)$$</div>
+          </div>
+
+          <div class="ex-item">
+            <span class="ex-num">48</span>
+            <span class="math-inline" dir="ltr">$\cos x + \cos\left(x + \dfrac{2\pi}{3}\right) + \cos\left(x + \dfrac{4\pi}{3}\right) = 0$</span>
+          </div>
+
+          <div class="ex-item">
+            <span class="ex-num">49</span>
+            <span class="math-inline" dir="ltr">$\sin x + \sin\left(x + \dfrac{2\pi}{3}\right) + \cos\left(x + \dfrac{4\pi}{3}\right) = 0$</span>
+          </div>
+
+          <div class="ex-item">
+            <span class="ex-num">50</span>
+            <span class="math-inline" dir="ltr">$x$</span> يختلف عن <span class="math-inline" dir="ltr">$k\dfrac{\pi}{2}$</span> ، <span class="math-inline" dir="ltr">$(k \in \mathbb{Z})$</span>
+            <div class="math-display" dir="ltr">$$\frac{\sin 3x}{\sin x} - \frac{\cos 3x}{\cos x} = 2$$</div>
+          </div>
+
+          <div class="ex-item">
+            <span class="ex-num">51</span>
+            1) عين على الدائرة المثلثية النقطة <span class="math-inline" dir="ltr">$M$</span> حيث
+            <div class="math-display" dir="ltr">$$\cos x = \frac{3}{5} \quad \text{و} \quad x \in \left[-\frac{\pi}{2} ; 0\right]$$</div>
+            <p>2) احسب <span class="math-inline" dir="ltr">$\sin x$</span> ، <span class="math-inline" dir="ltr">$\sin\left(\dfrac{\pi}{2} - x\right)$</span> ، <span class="math-inline" dir="ltr">$\cos\left(\dfrac{\pi}{2} - x\right)$</span> ، <span class="math-inline" dir="ltr">$\cos(\pi - x)$</span> ، <span class="math-inline" dir="ltr">$\sin(\pi - x)$</span></p>
+            <p>3) احسب <span class="math-inline" dir="ltr">$\tan x$</span> ، <span class="math-inline" dir="ltr">$\tan\left(\dfrac{\pi}{2} - x\right)$</span> ، <span class="math-inline" dir="ltr">$\tan(\pi - x)$</span></p>
+          </div>
+
+          <div class="ex-item">
+            <span class="ex-num">52</span>
+            علما أن <span class="math-inline" dir="ltr">$\sin x = \dfrac{2}{3}$</span> و <span class="math-inline" dir="ltr">$x \in \left[\dfrac{\pi}{2} ; \pi\right[$</span>
+            <p>احسب <span class="math-inline" dir="ltr">$\cos x$</span> ، <span class="math-inline" dir="ltr">$\cos(\pi - x)$</span> ، <span class="math-inline" dir="ltr">$\cos\left(\dfrac{\pi}{2} - x\right)$</span> ، <span class="math-inline" dir="ltr">$\sin\left(\dfrac{\pi}{2} + x\right)$</span> ، <span class="math-inline" dir="ltr">$\sin(17\pi + x)$</span> .</p>
+          </div>
+
+          <div class="ex-item">
+            <span class="ex-num">53</span>
+            علما أن <span class="math-inline" dir="ltr">$\tan x = \dfrac{\sqrt{5}}{2}$</span> و <span class="math-inline" dir="ltr">$x \in \left[\pi ; \dfrac{3\pi}{2}\right[$</span>
+            <p>1) احسب <span class="math-inline" dir="ltr">$\cos x$</span> و <span class="math-inline" dir="ltr">$\sin x$</span></p>
+            <p>2) احسب <span class="math-inline" dir="ltr">$\cos(\pi - x)$</span> ، <span class="math-inline" dir="ltr">$\cos(\pi + x)$</span> ، <span class="math-inline" dir="ltr">$\sin(\pi - x)$</span> ، <span class="math-inline" dir="ltr">$\sin(\pi + x)$</span> ، <span class="math-inline" dir="ltr">$\tan(\pi - x)$</span> ، <span class="math-inline" dir="ltr">$\tan(\pi + x)$</span></p>
+          </div>
+
+          <div class="ex-item">
+            <span class="ex-num">54</span>
+            <span class="math-inline" dir="ltr">$(C)$</span> دائرة مثلثية
+            <div class="fig-wrap">
+              <svg viewBox="0 0 150 135" width="132" height="118" aria-label="الدائرة المثلثية في التمرين 54">
+                <rect x="2" y="2" width="146" height="131" fill="#D8DC8C" stroke="#5E7052" stroke-width="1"/>
+                <!-- شبكة خفيفة -->
+                <g stroke="#AEB674" stroke-width="0.55">
+                  <line x1="15" y1="2" x2="15" y2="133"/><line x1="27.5" y1="2" x2="27.5" y2="133"/>
+                  <line x1="40" y1="2" x2="40" y2="133"/><line x1="52.5" y1="2" x2="52.5" y2="133"/>
+                  <line x1="65" y1="2" x2="65" y2="133"/><line x1="77.5" y1="2" x2="77.5" y2="133"/>
+                  <line x1="90" y1="2" x2="90" y2="133"/><line x1="102.5" y1="2" x2="102.5" y2="133"/>
+                  <line x1="115" y1="2" x2="115" y2="133"/><line x1="127.5" y1="2" x2="127.5" y2="133"/>
+                  <line x1="140" y1="2" x2="140" y2="133"/>
+                  <line x1="2" y1="15" x2="148" y2="15"/><line x1="2" y1="27.5" x2="148" y2="27.5"/>
+                  <line x1="2" y1="40" x2="148" y2="40"/><line x1="2" y1="52.5" x2="148" y2="52.5"/>
+                  <line x1="2" y1="65" x2="148" y2="65"/><line x1="2" y1="77.5" x2="148" y2="77.5"/>
+                  <line x1="2" y1="90" x2="148" y2="90"/><line x1="2" y1="102.5" x2="148" y2="102.5"/>
+                  <line x1="2" y1="115" x2="148" y2="115"/><line x1="2" y1="127.5" x2="148" y2="127.5"/>
+                </g>
+                <!-- المحاور -->
+                <line x1="6" y1="65" x2="144" y2="65" stroke="#8C5A2B" stroke-width="1"/>
+                <line x1="77.5" y1="130" x2="77.5" y2="6" stroke="#8C5A2B" stroke-width="1"/>
+                <!-- الدائرة المثلثية نصف قطر 50 -->
+                <circle cx="77.5" cy="65" r="50" fill="none" stroke="#2E9D44" stroke-width="1.4"/>
+                <!-- المستقيم العمودي عند x = 1/2 (77.5 + 25 = 102.5) -->
+                <line x1="102.5" y1="15" x2="102.5" y2="115" stroke="#2D5A9E" stroke-width="1" stroke-dasharray="3,3"/>
+                <!-- M و N عند x = 1/2، y = ±sqrt(3)/2 -> ±43.3 -->
+                <circle cx="102.5" cy="21.7" r="2.5" fill="#2D5A9E"/>
+                <circle cx="102.5" cy="108.3" r="2.5" fill="#2D5A9E"/>
+                <text x="106" y="20" font-size="9.5" font-weight="700" fill="#2D5A9E">M</text>
+                <text x="106" y="116" font-size="9.5" font-weight="700" fill="#2D5A9E">N</text>
+                <text x="69" y="75" font-size="9" fill="#1E1E1E">0</text>
+                <text x="139" y="73" font-size="8.5" font-style="italic" fill="#8C5A2B">x</text>
+                <text x="69" y="13" font-size="8.5" font-style="italic" fill="#8C5A2B">y</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- العمود الأيسر -->
+        <div class="ex-col">
+          <div class="ex-item" style="padding-top:0;">
+            <p>1) ما هي قيم الأعداد الحقيقية <span class="math-inline" dir="ltr">$x$</span> المرفقة للنقطة <span class="math-inline" dir="ltr">$M$</span> ؟ ثم النقطة <span class="math-inline" dir="ltr">$N$</span> ؟</p>
+            <p>2) استنتج كل الأعداد الحقيقية <span class="math-inline" dir="ltr">$x$</span> بحيث</p>
+          </div>
+
+          <div class="ex-item">
+            <span class="ex-num">55</span>
+            <span class="math-inline" dir="ltr">$(C)$</span> دائرة مثلثية مرفقة بالمعلم المتعامد و المتجانس <span class="math-inline" dir="ltr">$(O ; \overrightarrow{OA}, \overrightarrow{OB})$</span>
+            <div class="fig-wrap">
+              <svg viewBox="0 0 170 155" width="150" height="136" aria-label="الدائرة المثلثية في التمرين 55">
+                <rect x="2" y="2" width="166" height="151" fill="#F0E2E0" stroke="#7D8C78" stroke-width="1"/>
+                <!-- شبكة -->
+                <g stroke="#B2BEB4" stroke-width="0.55">
+                  <line x1="20" y1="2" x2="20" y2="153"/><line x1="36" y1="2" x2="36" y2="153"/>
+                  <line x1="52" y1="2" x2="52" y2="153"/><line x1="68" y1="2" x2="68" y2="153"/>
+                  <line x1="84" y1="2" x2="84" y2="153"/><line x1="100" y1="2" x2="100" y2="153"/>
+                  <line x1="116" y1="2" x2="116" y2="153"/><line x1="132" y1="2" x2="132" y2="153"/>
+                  <line x1="148" y1="2" x2="148" y2="153"/>
+                  <line x1="2" y1="14" x2="168" y2="14"/><line x1="2" y1="30" x2="168" y2="30"/>
+                  <line x1="2" y1="46" x2="168" y2="46"/><line x1="2" y1="62" x2="168" y2="62"/>
+                  <line x1="2" y1="78" x2="168" y2="78"/><line x1="2" y1="94" x2="168" y2="94"/>
+                  <line x1="2" y1="110" x2="168" y2="110"/><line x1="2" y1="126" x2="168" y2="126"/>
+                  <line x1="2" y1="142" x2="168" y2="142"/>
+                </g>
+                <!-- المحاور -->
+                <line x1="8" y1="78" x2="162" y2="78" stroke="#8C5A2B" stroke-width="1"/>
+                <line x1="84" y1="149" x2="84" y2="6" stroke="#8C5A2B" stroke-width="1"/>
+                <!-- الدائرة المثلثية نصف قطر 48 (3 مربعات) -->
+                <circle cx="84" cy="78" r="48" fill="none" stroke="#B83B3B" stroke-width="1.35"/>
+                <!-- A و B -->
+                <circle cx="132" cy="78" r="2.4" fill="#2D5A9E"/>
+                <circle cx="84" cy="30" r="2.4" fill="#2D5A9E"/>
+                <!-- M عند pi/6 (cos=0.866 -> 84+41.6=125.6, sin=0.5 -> 78-24=54) و N عند 5pi/6 (84-41.6=42.4, 54) -->
+                <circle cx="125.6" cy="54" r="2.4" fill="#2D5A9E"/>
+                <circle cx="42.4" cy="54" r="2.4" fill="#2D5A9E"/>
+                <!-- تسميات -->
+                <text x="135" y="75" font-size="9.5" font-weight="700" fill="#1E1E1E">A</text>
+                <text x="89" y="27" font-size="9.5" font-weight="700" fill="#1E1E1E">B</text>
+                <text x="130" y="51" font-size="9.5" font-weight="700" fill="#1E1E1E">M</text>
+                <text x="46" y="52" font-size="9.5" font-weight="700" fill="#1E1E1E">N</text>
+                <text x="76" y="88" font-size="8.5" fill="#1E1E1E">0</text>
+                <text x="125" y="88" font-size="8.5" fill="#1E1E1E">1</text>
+                <text x="27" y="88" font-size="8.5" fill="#1E1E1E">-1</text>
+                <text x="75" y="29" font-size="8.5" fill="#1E1E1E">1</text>
+                <text x="72" y="136" font-size="8.5" fill="#1E1E1E">-1</text>
+              </svg>
+            </div>
+            <p>1) عين كل الأعداد الحقيقية <span class="math-inline" dir="ltr">$x$</span> المرفقة للنقطة <span class="math-inline" dir="ltr">$M$</span> .</p>
+            <p>2) عين كل الأعداد الحقيقية <span class="math-inline" dir="ltr">$x$</span> المرفقة للنقطة <span class="math-inline" dir="ltr">$N$</span> .</p>
+            <p>3) استنتج كل قيم <span class="math-inline" dir="ltr">$x$</span> حيث <span class="math-inline" dir="ltr">$\sin x = \dfrac{1}{2}$</span></p>
+          </div>
+
+          <div class="ex-item">
+            <span class="ex-num">56</span>
+            باستعمال الدائرة المثلثية <span class="math-inline" dir="ltr">$(C)$</span> أوجد الأعداد الحقيقية <span class="math-inline" dir="ltr">$x$</span> من المجال <span class="math-inline" dir="ltr">$[0 ; 2\pi]$</span> التي تحقق:
+            <div class="sub-grid-2">
+              <div>1) <span class="math-inline" dir="ltr">$\cos x = \dfrac{\sqrt{3}}{2}$</span></div>
+              <div>2) <span class="math-inline" dir="ltr">$\cos x = -\dfrac{\sqrt{2}}{2}$</span></div>
+              <div>3) <span class="math-inline" dir="ltr">$\sin x = \dfrac{\sqrt{2}}{2}$</span></div>
+              <div>4) <span class="math-inline" dir="ltr">$\sin x = -1$</span></div>
+            </div>
+          </div>
+
+          <div class="ex-item">
+            <span class="ex-num">57</span>
+            باستعمال الدائرة المثلثية <span class="math-inline" dir="ltr">$(C)$</span> أوجد الأعداد الحقيقية <span class="math-inline" dir="ltr">$x$</span> من المجال <span class="math-inline" dir="ltr">$[-\pi ; \pi]$</span> التي تحقق:
+            <div class="sub-grid-2">
+              <div>1) <span class="math-inline" dir="ltr">$\cos x = \dfrac{1}{2}$</span></div>
+              <div>2) <span class="math-inline" dir="ltr">$\cos x = -\dfrac{\sqrt{3}}{2}$</span></div>
+              <div>3) <span class="math-inline" dir="ltr">$\sin x = -\dfrac{1}{2}$</span></div>
+              <div>4) <span class="math-inline" dir="ltr">$\sin x = -\dfrac{\sqrt{2}}{2}$</span></div>
+            </div>
+          </div>
+
+          <div class="ex-note">
+            بالنسبة للتمارين من 58 إلى 60 ، أوجد بواسطة الحاسبة قيمة مقربة إلى <span class="math-inline" dir="ltr">$10^{-2}$</span> للعدد <span class="math-inline" dir="ltr">$x$</span> في المجال <span class="math-inline" dir="ltr">$I$</span>
+          </div>
+
+          <div class="ex-item">
+            <div style="text-align:center;"><span class="ex-num">58</span> <span class="math-inline" dir="ltr">$I = [0 ; \pi]$</span></div>
+            <div class="sub-grid-2">
+              <div>1) <span class="math-inline" dir="ltr">$\cos x = 0{,}7$</span></div>
+              <div>2) <span class="math-inline" dir="ltr">$\cos x = -0{,}3$</span></div>
+            </div>
+          </div>
+
+          <div class="ex-item">
+            <div style="text-align:center;"><span class="ex-num">59</span> <span class="math-inline" dir="ltr">$I = \left[-\dfrac{\pi}{2} ; \dfrac{\pi}{2}\right]$</span></div>
+            <div class="sub-grid-2">
+              <div>1) <span class="math-inline" dir="ltr">$\sin x = 0{,}6$</span></div>
+              <div>2) <span class="math-inline" dir="ltr">$\sin x = -0{,}4$</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="page-footer"><span class="page-num">224</span></footer>
+  </section>
+</div>
+
+<!-- ==================== ص 225 (ص 231 مطبوع) — تمارين ==================== -->
+<div class="page-spread" id="page-p225" data-page-label="ص 225 — الزوايا الموجّهة">
+  <section class="textbook-page ch08-2as" aria-label="الصفحة 225">
+    <div>
+      <header class="onps-header">
+        <div class="onps-banner" style="background:#C97834;color:#fff;">تمارين</div>
+        <span class="onps-chap-badge pos-left">8</span>
+      </header>
+
+      <div class="ex-two-col">
+        <!-- العمود الأيمن -->
+        <div class="ex-col divider-left">
+          <div class="ex-item" style="padding-top:0;">
+            <div style="text-align:center;"><span class="ex-num">60</span> <span class="math-inline" dir="ltr">$I = [-\pi ; \pi]$</span></div>
+            <div class="sub-grid-2">
+              <div>1) <span class="math-inline" dir="ltr">$\cos x = \dfrac{43}{45}$</span></div>
+              <div>2) <span class="math-inline" dir="ltr">$\sin x = -\dfrac{27}{29}$</span></div>
+            </div>
+          </div>
+
+          <div class="ex-item">
+            <span class="ex-num">61</span>
+            حل في المجال <span class="math-inline" dir="ltr">$[0 ; 2\pi[$</span> المعادلة:
+            <div class="math-display" dir="ltr">$$2\cos^2 x = \sin x$$</div>
+          </div>
+
+          <div class="ex-item">
+            <span class="ex-num">62</span>
+            حل في المجال <span class="math-inline" dir="ltr">$]-\pi ; \pi]$</span> المعادلة:
+            <div class="math-display" dir="ltr">$$\cos 2x + 2\sin x \cos x = 0$$</div>
+          </div>
+
+          <div class="ex-item">
+            <span class="ex-num">63</span>
+            حل في المجال <span class="math-inline" dir="ltr">$]0 ; \pi]$</span> المعادلة:
+            <div class="math-display" dir="ltr">$$\cos 7x = \cos^2 x - \sin^2 x$$</div>
+          </div>
+
+          <h3 class="ex-topic-title">الإحداثيات القطبية</h3>
+
+          <div class="ex-item">
+            <span class="ex-num">64</span>
+            عين في المستوي المنسوب إلى المعلم <span class="math-inline" dir="ltr">$(O ; \vec{i}, \vec{j})$</span> النقط التالية المعرفة بإحداثياتها القطبية:
+            <div class="sub-row-flex">
+              <span>1) <span class="math-inline" dir="ltr">$A(1 ; 0)$</span></span>
+              <span>2) <span class="math-inline" dir="ltr">$B\left(1 ; \dfrac{\pi}{2}\right)$</span></span>
+              <span>3) <span class="math-inline" dir="ltr">$C(1 ; \pi)$</span></span>
+              <span>4) <span class="math-inline" dir="ltr">$D\left(1 ; \dfrac{3\pi}{2}\right)$</span></span>
+              <span>5) <span class="math-inline" dir="ltr">$E\left(2 ; \dfrac{3\pi}{4}\right)$</span></span>
+              <span>6) <span class="math-inline" dir="ltr">$F\left(3 ; -\dfrac{5\pi}{6}\right)$</span></span>
+            </div>
+          </div>
+
+          <div class="ex-item">
+            <span class="ex-num">65</span>
+            عين في المستوي المنسوب إلى المعلم <span class="math-inline" dir="ltr">$(O ; \vec{i}, \vec{j})$</span> النقط التالية المعرفة بإحداثياتها القطبية:
+            <div class="sub-grid-2">
+              <div>1) <span class="math-inline" dir="ltr">$A\left(1 ; \dfrac{\pi}{6}\right)$</span></div>
+              <div>2) <span class="math-inline" dir="ltr">$B\left(2 ; \dfrac{\pi}{2}\right)$</span></div>
+              <div>3) <span class="math-inline" dir="ltr">$C\left(3 ; \dfrac{\pi}{6}\right)$</span></div>
+              <div>4) <span class="math-inline" dir="ltr">$D\left(4 ; \dfrac{\pi}{6}\right)$</span></div>
+            </div>
+            <p>2) أثبت أن النقط <span class="math-inline" dir="ltr">$A$</span> ، <span class="math-inline" dir="ltr">$B$</span> ، <span class="math-inline" dir="ltr">$C$</span> و <span class="math-inline" dir="ltr">$D$</span> على استقامة واحدة مع المبدأ <span class="math-inline" dir="ltr">$O$</span> .</p>
+          </div>
+
+          <div class="ex-item">
+            <span class="ex-num">66</span>
+            عين الإحداثيات القطبية <span class="math-inline" dir="ltr">$(r, \theta)$</span> مع <span class="math-inline" dir="ltr">$\theta \in [0 ; 2\pi[$</span> للنقط التالية
+            <div class="fig-wrap">
+              <svg viewBox="0 0 185 170" width="160" height="147" aria-label="معلم قطبي لتعيين إحداثيات النقط A و B و C و D">
+                <rect x="2" y="2" width="181" height="166" fill="#D5DCE0" stroke="#788A94" stroke-width="1"/>
+                <!-- الدوائر المتحدة المركز: r = 16, 32, 48, 64 -->
+                <g fill="none" stroke="#6E7B82" stroke-width="0.7">
+                  <circle cx="92" cy="85" r="16"/>
+                  <circle cx="92" cy="85" r="32"/>
+                  <circle cx="92" cy="85" r="48"/>
+                  <circle cx="92" cy="85" r="64"/>
+                </g>
+                <!-- أنصاف مستقيمات قطبية بزاوية 30 و 45 و 60 -->
+                <g stroke="#7F8C93" stroke-width="0.55">
+                  <line x1="22" y1="85" x2="162" y2="85"/>
+                  <line x1="92" y1="15" x2="92" y2="155"/>
+                  <line x1="36.6" y1="53" x2="147.4" y2="117"/>
+                  <line x1="36.6" y1="117" x2="147.4" y2="53"/>
+                  <line x1="46.7" y1="39.7" x2="137.3" y2="130.3"/>
+                  <line x1="46.7" y1="130.3" x2="137.3" y2="39.7"/>
+                  <line x1="60" y1="29.6" x2="124" y2="140.4"/>
+                  <line x1="60" y1="140.4" x2="124" y2="29.6"/>
+                </g>
+                <!-- المحاور -->
+                <line x1="12" y1="85" x2="174" y2="85" stroke="#2D353A" stroke-width="0.95"/>
+                <line x1="92" y1="158" x2="92" y2="12" stroke="#2D353A" stroke-width="0.95"/>
+                <!-- النقط -->
+                <!-- A: r=2 (32), theta=60deg -->
+                <circle cx="108" cy="57.3" r="2.3" fill="#B83B3B"/>
+                <!-- B: r=3 (48), theta=45deg -->
+                <circle cx="125.9" cy="51.1" r="2.3" fill="#B83B3B"/>
+                <!-- C: r=4 (64), theta=150deg -->
+                <circle cx="36.6" cy="53" r="2.3" fill="#B83B3B"/>
+                <!-- D': r=2 (32), theta=-45deg -->
+                <circle cx="114.6" cy="107.6" r="2.3" fill="#B83B3B"/>
+                <!-- D: r=4 (64), theta=-60deg -->
+                <circle cx="124" cy="140.4" r="2.3" fill="#B83B3B"/>
+                <!-- B': r=4 (64), theta=-120deg -->
+                <circle cx="60" cy="140.4" r="2.3" fill="#B83B3B"/>
+                <text x="111" y="55" font-size="8.5" font-weight="700" fill="#B83B3B">A</text>
+                <text x="129" y="48" font-size="8.5" font-weight="700" fill="#B83B3B">B</text>
+                <text x="27" y="51" font-size="8.5" font-weight="700" fill="#2D5A9E">C</text>
+                <text x="118" y="115" font-size="8.5" font-weight="700" fill="#B83B3B">D'</text>
+                <text x="128" y="144" font-size="8.5" font-weight="700" fill="#2D353A">D</text>
+                <text x="50" y="144" font-size="8.5" font-weight="700" fill="#2D353A">B'</text>
+                <text x="85" y="94" font-size="7.5" fill="#1E1E1E">O</text>
+                <text x="106" y="94" font-size="7.5" fill="#1E1E1E">1</text>
+                <text x="85" y="72" font-size="7.5" fill="#1E1E1E">1</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- العمود الأيسر -->
+        <div class="ex-col">
+          <div class="ex-item" style="padding-top:0;">
+            <span class="ex-num">67</span>
+            <span class="math-inline" dir="ltr">$M$</span> و <span class="math-inline" dir="ltr">$N$</span> نقطتان معرفتان كما يلي:
+            <div class="math-display" dir="ltr">$$\overrightarrow{OM} = \frac{1}{2}\vec{i} - \frac{\sqrt{3}}{2}\vec{j} \quad \text{و} \quad \overrightarrow{ON} = 2\vec{i} + 2\vec{j}$$</div>
+            <p>1) احسب الأطوال <span class="math-inline" dir="ltr">$OM$</span> و <span class="math-inline" dir="ltr">$ON$</span></p>
+            <p>2) أوجد القيس الرئيسي للزاويتين الموجهة <span class="math-inline" dir="ltr">$(\vec{i} ; \overrightarrow{OM})$</span> و <span class="math-inline" dir="ltr">$(\vec{i} ; \overrightarrow{ON})$</span> .</p>
+            <p>3) استنتج القيس الرئيسي للزاويتين الموجهتين <span class="math-inline" dir="ltr">$(\vec{j} ; \overrightarrow{OM})$</span> و <span class="math-inline" dir="ltr">$(\vec{j} ; \overrightarrow{ON})$</span> .</p>
+            <p>4) عين الإحداثيات القطبية للنقطتين <span class="math-inline" dir="ltr">$M$</span> و <span class="math-inline" dir="ltr">$N$</span> .</p>
+          </div>
+
+          <div class="ex-item">
+            <span class="ex-num">68</span>
+            احسب الإحداثيات القطبية للنقط التالية المعرفة بإحداثياتها الديكارتية:
+            <div class="sub-grid-2">
+              <div>1) <span class="math-inline" dir="ltr">$A(-1 ; 1)$</span></div>
+              <div>2) <span class="math-inline" dir="ltr">$B(0 ; -3)$</span></div>
+              <div>3) <span class="math-inline" dir="ltr">$C\left(\dfrac{1}{2} ; -\dfrac{\sqrt{3}}{2}\right)$</span></div>
+              <div>4) <span class="math-inline" dir="ltr">$D(3\sqrt{2} ; 3\sqrt{2})$</span></div>
+              <div>5) <span class="math-inline" dir="ltr">$E\left(-\dfrac{3}{2} ; -\dfrac{3\sqrt{3}}{2}\right)$</span></div>
+              <div>6) <span class="math-inline" dir="ltr">$E(-1 ; \sqrt{3})$</span></div>
+            </div>
+          </div>
+
+          <div class="ex-item">
+            <span class="ex-num">69</span>
+            احسب الإحداثيات الديكارتية للنقط التالية المعرفة بإحداثياتها القطبية:
+            <div class="sub-grid-2">
+              <div>1) <span class="math-inline" dir="ltr">$A(1 ; 0)$</span></div>
+              <div>2) <span class="math-inline" dir="ltr">$B\left(2 ; \dfrac{\pi}{2}\right)$</span></div>
+              <div>3) <span class="math-inline" dir="ltr">$C\left(3 ; \dfrac{\pi}{6}\right)$</span></div>
+              <div>4) <span class="math-inline" dir="ltr">$D\left(5 ; -\dfrac{3\pi}{4}\right)$</span></div>
+              <div>5) <span class="math-inline" dir="ltr">$E\left(2\sqrt{2} ; \dfrac{5\pi}{4}\right)$</span></div>
+              <div>6) <span class="math-inline" dir="ltr">$E\left(4 ; -\dfrac{7\pi}{6}\right)$</span></div>
+              <div>7) <span class="math-inline" dir="ltr">$G\left(\dfrac{7}{4} ; 345\pi\right)$</span></div>
+              <div>8) <span class="math-inline" dir="ltr">$H\left(\dfrac{1}{4} ; 20\pi\right)$</span></div>
+            </div>
+          </div>
+
+          <div class="ex-item">
+            <span class="ex-num">70</span>
+            <span class="math-inline" dir="ltr">$(O ; \vec{i}, \vec{j})$</span> معلم متعامد و متجانس مباشر .
+            <p>لتكن النقطتان <span class="math-inline" dir="ltr">$A$</span> و <span class="math-inline" dir="ltr">$B$</span> المعرفتان بإحداثيتيهما القطبيتين</p>
+            <div class="math-display" dir="ltr">$$A\left(2 ; \frac{\pi}{3}\right) \quad \text{و} \quad B\left(2 ; \frac{5\pi}{6}\right)$$</div>
+            <p><span class="math-inline" dir="ltr">$C$</span> هي النقطة المعرفة بالعلاقة: <span class="math-inline" dir="ltr">$\overrightarrow{OC} = \overrightarrow{OA} + \overrightarrow{OB}$</span></p>
+            <p>احسب الإحداثيات القطبية للنقطة <span class="math-inline" dir="ltr">$C$</span> .</p>
+          </div>
+
+          <div class="ex-item">
+            <span class="ex-num">71</span>
+            1) علما أن <span class="math-inline" dir="ltr">$\cos\dfrac{\pi}{6} = \dfrac{\sqrt{3}}{2}$</span> احسب <span class="math-inline" dir="ltr">$\cos^2\dfrac{\pi}{12}$</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="page-footer"><span class="page-num">225</span></footer>
+  </section>
+</div>
+
+<!-- ==================== ص 226 (ص 232 مطبوع) — تمارين ==================== -->
+<div class="page-spread" id="page-p226" data-page-label="ص 226 — الزوايا الموجّهة">
+  <section class="textbook-page ch08-2as" aria-label="الصفحة 226">
+    <div>
+      <header class="onps-header">
+        <div class="onps-banner" style="background:#C97834;color:#fff;">تمارين</div>
+        <span class="onps-chap-badge pos-right">8</span>
+      </header>
+
+      <div class="ex-two-col">
+        <!-- العمود الأيمن -->
+        <div class="ex-col divider-left">
+          <div class="ex-item" style="padding-top:0;">
+            <p>2) استنتج قيمة <span class="math-inline" dir="ltr">$\cos\dfrac{\pi}{12}$</span> و <span class="math-inline" dir="ltr">$\sin\dfrac{\pi}{12}$</span></p>
+          </div>
+
+          <div class="ex-item">
+            <span class="ex-num">72</span>
+            1) علما أن <span class="math-inline" dir="ltr">$\cos\dfrac{\pi}{4} = \dfrac{\sqrt{2}}{2}$</span> احسب <span class="math-inline" dir="ltr">$\cos^2\dfrac{\pi}{8}$</span>
+            <p>2) استنتج قيمة <span class="math-inline" dir="ltr">$\cos\dfrac{\pi}{8}$</span> و <span class="math-inline" dir="ltr">$\sin\dfrac{\pi}{8}$</span></p>
+          </div>
+
+          <div class="ex-item">
+            <span class="ex-num">73</span>
+            1) احسب قيمة المجموع <span class="math-inline" dir="ltr">$S_1$</span> حيث
+            <div class="math-display" dir="ltr">$$S_1 = \cos^2\frac{\pi}{8} + \cos^2\frac{3\pi}{8} + \cos^2\frac{5\pi}{8} + \cos^2\frac{7\pi}{8}$$</div>
+            <p>2) احسب قيمة المجموع <span class="math-inline" dir="ltr">$S_2$</span> حيث</p>
+            <div class="math-display" dir="ltr">$$S_2 = \sin^2\frac{\pi}{8} + \sin^2\frac{3\pi}{8} + \sin^2\frac{5\pi}{8} + \sin^2\frac{7\pi}{8}$$</div>
+          </div>
+
+          <div class="ex-item">
+            <span class="ex-num">74</span>
+            <span class="math-inline" dir="ltr">$x$</span> عدد حقيقي من المجال <span class="math-inline" dir="ltr">$\left]0 ; \dfrac{\pi}{2}\right[$</span> حيث
+            <div class="math-display" dir="ltr">$$\cos x = \frac{\sqrt{6} + \sqrt{2}}{4}$$</div>
+            <p>1) احسب <span class="math-inline" dir="ltr">$\cos 2x$</span> .</p>
+            <p>2) استنتج قيمة <span class="math-inline" dir="ltr">$x$</span> .</p>
+          </div>
+
+          <div class="ex-item">
+            <span class="ex-num">75</span>
+            <span class="math-inline" dir="ltr">$x$</span> عدد حقيقي من المجال <span class="math-inline" dir="ltr">$\left]0 ; \dfrac{\pi}{2}\right[$</span> حيث
+            <div class="math-display" dir="ltr">$$\sin x = \frac{\sqrt{5} - 1}{4}$$</div>
+            <p>1) احسب قيمة <span class="math-inline" dir="ltr">$\cos 2x$</span> و <span class="math-inline" dir="ltr">$\sin 2x$</span></p>
+            <p>2) تحقق من أن <span class="math-inline" dir="ltr">$\cos 4x = \sin x$</span></p>
+            <p>3) استنتج قيمة <span class="math-inline" dir="ltr">$x$</span> .</p>
+          </div>
+
+          <div class="ex-item">
+            <span class="ex-num">76</span>
+            عبر بدلالة <span class="math-inline" dir="ltr">$\sin x$</span> و <span class="math-inline" dir="ltr">$\cos x$</span> عن العبارات التالية:
+            <p>1) <span class="math-inline" dir="ltr">$A = \cos^4 x + \sin^2 x + 2\cos^2 x \sin^2 x$</span></p>
+            <p>2) <span class="math-inline" dir="ltr">$B = \cos^6 x + \sin^6 x + 3\cos^2 x \sin^2 x$</span></p>
+            <p>3) <span class="math-inline" dir="ltr">$C = \cos^3 x + \cos^2 x \sin x + \cos x \sin^2 x + \sin^3 x$</span></p>
+          </div>
+
+          <div class="ex-item">
+            <span class="ex-num">77</span>
+            حل في <span class="math-inline" dir="ltr">$\mathbb{R}$</span> المعادلات التالية :
+            <p>1) <span class="math-inline" dir="ltr">$\cos\left(2x - \dfrac{\pi}{3}\right) = \dfrac{1}{2}$</span></p>
+            <p>2) <span class="math-inline" dir="ltr">$\sin\left(2x + \dfrac{\pi}{4}\right) = -\dfrac{\sqrt{3}}{2}$</span></p>
+            <p>3) <span class="math-inline" dir="ltr">$\cos x + \sin x = 0$</span></p>
+            <p>4) <span class="math-inline" dir="ltr">$\cos 3x = \cos x$</span></p>
+            <p>5) <span class="math-inline" dir="ltr">$\cos 2x = \sin x$</span></p>
+          </div>
+        </div>
+
+        <!-- العمود الأيسر -->
+        <div class="ex-col">
+          <div class="ex-item" style="padding-top:0;">
+            <p>6) <span class="math-inline" dir="ltr">$\sin 2x = \cos\left(x + \dfrac{\pi}{6}\right)$</span></p>
+          </div>
+
+          <div class="ex-item">
+            <span class="ex-num">78</span>
+            حل في المجال <span class="math-inline" dir="ltr">$I$</span> المعادلات التالية :
+            <p>1) <span class="math-inline" dir="ltr">$\sin^2 x - \sin x - 6 = 0$</span> و <span class="math-inline" dir="ltr">$I = \mathbb{R}$</span> .</p>
+            <p>2) <span class="math-inline" dir="ltr">$2\cos^2 x - 3\cos x - 2 = 0$</span> و <span class="math-inline" dir="ltr">$I = [0 , 2\pi[$</span> .</p>
+            <p>3) <span class="math-inline" dir="ltr">$4\cos^2 x + 2(1 - \sqrt{3})\cos x - \sqrt{3} = 0$</span> و <span class="math-inline" dir="ltr">$I = ]-\pi ; \pi]$</span> .</p>
+          </div>
+
+          <div class="ex-item">
+            <span class="ex-num">79</span>
+            <span class="math-inline" dir="ltr">$x$</span> عدد حقيقي ، نعتبر الدالة <span class="math-inline" dir="ltr">$f$</span> حيث :
+            <div class="math-display" dir="ltr">$$f(x) = \cos x + \cos\left(x + \frac{2\pi}{3}\right) + \cos\left(x + \frac{4\pi}{3}\right)$$</div>
+            <p>1) أثبت أنه من أجل كل عدد حقيقي <span class="math-inline" dir="ltr">$x$</span> يكون : <span class="math-inline" dir="ltr">$f(x) = 0$</span> .</p>
+            <p>2) عين الدالة المشتقة <span class="math-inline" dir="ltr">$f'$</span> .</p>
+            <p>3) استنتج أنه من أجل كل عدد حقيقي <span class="math-inline" dir="ltr">$x$</span> يكون :</p>
+            <div class="math-display" dir="ltr">$$\sin x + \sin\left(x + \frac{2\pi}{3}\right) + \sin\left(x + \frac{4\pi}{3}\right) = 0$$</div>
+          </div>
+
+          <div class="ex-item">
+            <span class="ex-num">80</span>
+            <span class="math-inline" dir="ltr">$(O ; \vec{i} ; \vec{j})$</span> معلم للمستوي متعامد ومتجانس ومباشر .
+            <p>ليكن <span class="math-inline" dir="ltr">$R$</span> الدوران الذي مركزه <span class="math-inline" dir="ltr">$O$</span> وزاويته <span class="math-inline" dir="ltr">$\dfrac{2\pi}{3}$</span> .</p>
+            <p>لتكن النقطة <span class="math-inline" dir="ltr">$A$</span> ذات الإحداثيتين القطبيتين <span class="math-inline" dir="ltr">$(1 ; \alpha)$</span></p>
+            <p><span class="math-inline" dir="ltr">$B$</span> صورة <span class="math-inline" dir="ltr">$A$</span> بواسطة الدوران <span class="math-inline" dir="ltr">$R$</span> ، و <span class="math-inline" dir="ltr">$C$</span> صورة <span class="math-inline" dir="ltr">$B$</span> بواسطة الدوران <span class="math-inline" dir="ltr">$R$</span> .</p>
+            <p>الهدف من التمرين هو البرهان أن <span class="math-inline" dir="ltr">$\overrightarrow{OA} + \overrightarrow{OB} + \overrightarrow{OC} = \vec{0}$</span> والاستنتاج أن :</p>
+            <div class="math-display" dir="ltr">$$\cos\alpha + \cos\left(\alpha + \frac{2\pi}{3}\right) + \cos\left(\alpha + \frac{4\pi}{3}\right) = 0$$</div>
+            <div class="math-display" dir="ltr">$$\text{و} \quad \sin\alpha + \sin\left(\alpha + \frac{2\pi}{3}\right) + \sin\left(\alpha + \frac{4\pi}{3}\right) = 0$$</div>
+            <p>1) أرسم شكلا .</p>
+            <p>2) ما هي صورة <span class="math-inline" dir="ltr">$C$</span> بواسطة الدوران <span class="math-inline" dir="ltr">$R$</span> .</p>
+            <p>3) برهن أن المثلث <span class="math-inline" dir="ltr">$ABC$</span> متقايس الأضلاع .</p>
+            <p>4) أثبت أن النقطة <span class="math-inline" dir="ltr">$O$</span> هي مركز ثقل المثلث <span class="math-inline" dir="ltr">$ABC$</span> .</p>
+            <p>5) ماذا تستنتج ؟</p>
+          </div>
+
+          <div class="ex-item">
+            <span class="ex-num">81</span>
+            لتكن العبارة <span class="math-inline" dir="ltr">$E(x)$</span> حيث :
+            <div class="math-display" dir="ltr">$$E(x) = \cos^2 x - \cos^4 x$$</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="page-footer"><span class="page-num">226</span></footer>
+  </section>
+</div>
+
+<!-- ==================== ص 227 (ص 233 مطبوع) — تمارين ==================== -->
+<div class="page-spread" id="page-p227" data-page-label="ص 227 — الزوايا الموجّهة">
+  <section class="textbook-page ch08-2as" aria-label="الصفحة 227">
+    <div>
+      <header class="onps-header">
+        <div class="onps-banner" style="background:#C97834;color:#fff;">تمارين</div>
+        <span class="onps-chap-badge pos-left">8</span>
+      </header>
+
+      <div class="ex-two-col">
+        <!-- العمود الأيمن -->
+        <div class="ex-col divider-left">
+          <div class="ex-item" style="padding-top:0;">
+            <p>1) حلل العبارة <span class="math-inline" dir="ltr">$E(x)$</span> إلى جداء .</p>
+            <p>2) حل في <span class="math-inline" dir="ltr">$\mathbb{R}$</span> المعادلة <span class="math-inline" dir="ltr">$E(x) = 0$</span> .</p>
+            <p>3) لتكن الدالة <span class="math-inline" dir="ltr">$f$</span> المعرفة بالعبارة</p>
+            <div class="math-display" dir="ltr">$$f(x) = \frac{\sin^2 x - \sin^4 x}{\cos^2 x - \cos^4 x} :$$</div>
+            <p>• عين مجموعة تعريف الدالة <span class="math-inline" dir="ltr">$f$</span> .</p>
+            <p>• بسط عبارة <span class="math-inline" dir="ltr">$f(x)$</span> .</p>
+          </div>
+
+          <div class="ex-item">
+            <span class="ex-num">82</span>
+            1) علما أنه من أجل كل عدد حقيقي <span class="math-inline" dir="ltr">$x$</span> يكون :
+            <p><span class="math-inline" dir="ltr">$3x = x + 2x$</span> . عبر عن <span class="math-inline" dir="ltr">$\cos 3x$</span> بدلالة <span class="math-inline" dir="ltr">$\cos x$</span> ثم <span class="math-inline" dir="ltr">$\sin 3x$</span> بدلالة <span class="math-inline" dir="ltr">$\sin x$</span> . بسط العبارتين التاليتين :</p>
+            <div class="math-display" dir="ltr">$$A = \frac{\sin 3x}{\sin x} + \frac{\cos 3x}{\cos x} \quad \text{؛} \quad B = \frac{\sin 3x}{\sin x} - \frac{\cos 3x}{\cos x}$$</div>
+            <p>(بعد تعيين مجموعة التعريف).</p>
+          </div>
+
+          <div class="ex-item">
+            <span class="ex-num">83</span>
+            حلل إلى جداء عوامل العبارات التالية :
+            <p>1) <span class="math-inline" dir="ltr">$A(x) = 1 + \cos 2x + \cos x$</span> .</p>
+            <p>2) <span class="math-inline" dir="ltr">$B(x) = 1 - \cos 2x + \sin x$</span> .</p>
+            <p>3) <span class="math-inline" dir="ltr">$C(x) = 1 + \cos x + \cos\dfrac{x}{2}$</span> .</p>
+            <p>4) <span class="math-inline" dir="ltr">$B(x) = 1 - \cos x + \sin\dfrac{x}{2}$</span> .</p>
+          </div>
+
+          <div class="ex-item">
+            <span class="ex-num">84</span>
+            أثبت أنه من أجل كل عدد حقيقي <span class="math-inline" dir="ltr">$x$</span> يكون :
+            <p>1) <span class="math-inline" dir="ltr">$\cos x + \sin x = \sqrt{2}\cos\left(x - \dfrac{\pi}{2}\right)$</span> .</p>
+            <p>2) <span class="math-inline" dir="ltr">$\cos x - \sin x = \sqrt{2}\cos\left(x + \dfrac{\pi}{2}\right)$</span> .</p>
+          </div>
+
+          <div class="ex-item">
+            <span class="ex-num">85</span>
+            برهن ما يلي :
+            <div class="math-display" dir="ltr">$$\frac{\cos\frac{\pi}{8} + \sin\frac{\pi}{8}}{\cos\frac{\pi}{8} - \sin\frac{\pi}{8}} = 1 + \sqrt{2}$$</div>
+          </div>
+
+          <div class="ex-item">
+            <span class="ex-num">86</span>
+            1) برهن أنه من أجل كل عدد <span class="math-inline" dir="ltr">$x$</span> يكون :
+            <div class="math-display" dir="ltr">$$\cos^4 x = \frac{1}{8}(\cos 4x + 4\cos 2x + 3)$$</div>
+            <div class="math-display" dir="ltr">$$\sin^4 x = \frac{1}{8}(\cos 4x - 4\cos 2x + 3)$$</div>
+            <p>2) أحسب ما يلي :</p>
+            <div class="math-display" dir="ltr">$$\cos^4\frac{\pi}{8} + \cos^4\frac{3\pi}{8} + \cos^4\frac{5\pi}{8} + \cos^4\frac{7\pi}{8}$$</div>
+          </div>
+        </div>
+
+        <!-- العمود الأيسر -->
+        <div class="ex-col">
+          <div class="ex-item" style="padding-top:0;">
+            <span class="ex-num">87</span>
+            بملاحظة أن : <span class="math-inline" dir="ltr">$\dfrac{\pi}{6} = 2\dfrac{\pi}{12}$</span> ، أحسب العددين التاليين : <span class="math-inline" dir="ltr">$\cos\dfrac{\pi}{12}$</span> و <span class="math-inline" dir="ltr">$\sin\dfrac{\pi}{12}$</span>
+          </div>
+
+          <div class="ex-item">
+            <span class="ex-num">88</span>
+            <span class="math-inline" dir="ltr">$(O ; \vec{i} ; \vec{j})$</span> معلم للمستوي متعامد ومتجانس ومباشر
+            <p><span class="math-inline" dir="ltr">$A$</span> النقطة ذات الإحداثيتين القطبيتين <span class="math-inline" dir="ltr">$\left(2 ; \dfrac{\pi}{3}\right)$</span> .</p>
+            <p><span class="math-inline" dir="ltr">$OABC$</span> مربع حيث <span class="math-inline" dir="ltr">$(\overrightarrow{OA}, \overrightarrow{OC}) = -\dfrac{\pi}{2}$</span> .</p>
+            <div class="fig-wrap">
+              <svg viewBox="0 0 175 140" width="148" height="118" aria-label="المربع OABC في المعلم المتعامد والمتجانس">
+                <rect x="2" y="2" width="171" height="136" fill="#DCE1DF" stroke="#889894" stroke-width="1"/>
+                <!-- شبكة -->
+                <g stroke="#BFC7C4" stroke-width="0.55">
+                  <line x1="20" y1="2" x2="20" y2="138"/><line x1="42" y1="2" x2="42" y2="138"/>
+                  <line x1="64" y1="2" x2="64" y2="138"/><line x1="86" y1="2" x2="86" y2="138"/>
+                  <line x1="108" y1="2" x2="108" y2="138"/><line x1="130" y1="2" x2="130" y2="138"/>
+                  <line x1="152" y1="2" x2="152" y2="138"/>
+                  <line x1="2" y1="14" x2="173" y2="14"/><line x1="2" y1="36" x2="173" y2="36"/>
+                  <line x1="2" y1="58" x2="173" y2="58"/><line x1="2" y1="80" x2="173" y2="80"/>
+                  <line x1="2" y1="102" x2="173" y2="102"/><line x1="2" y1="124" x2="173" y2="124"/>
+                </g>
+                <!-- المحاور: O=(42, 80)، وحدة = 22 -->
+                <line x1="8" y1="80" x2="167" y2="80" stroke="#4C5250" stroke-width="0.9"/>
+                <line x1="42" y1="134" x2="42" y2="8" stroke="#4C5250" stroke-width="0.9"/>
+                <!-- المربع OABC: A=(42+22, 80-38.1)=(64, 41.9), C=(42+38.1, 80+22)=(80.1, 102), B=(102.1, 63.9) -->
+                <polygon points="42,80 64,41.9 102.1,63.9 80.1,102" fill="none" stroke="#B83B3B" stroke-width="1.35"/>
+                <!-- شعاعا الوحدة i و j -->
+                <line x1="42" y1="80" x2="64" y2="80" stroke="#8C2D2D" stroke-width="1.4"/>
+                <line x1="42" y1="80" x2="42" y2="58" stroke="#8C2D2D" stroke-width="1.4"/>
+                <text x="51" y="91" font-size="8.5" font-style="italic" fill="#1E1E1E">i</text>
+                <text x="33" y="70" font-size="8.5" font-style="italic" fill="#1E1E1E">j</text>
+                <text x="64" y="90" font-size="8" fill="#1E1E1E">1</text>
+                <text x="33" y="59" font-size="8" fill="#1E1E1E">1</text>
+                <text x="32" y="88" font-size="8.5" fill="#1E1E1E">O</text>
+                <text x="62" y="36" font-size="9" font-weight="700" fill="#B83B3B">A</text>
+                <text x="106" y="65" font-size="9" font-weight="700" fill="#B83B3B">B</text>
+                <text x="79" y="114" font-size="9" font-weight="700" fill="#B83B3B">C</text>
+                <text x="163" y="88" font-size="8" font-style="italic" fill="#4C5250">x</text>
+                <text x="35" y="14" font-size="8" font-style="italic" fill="#4C5250">y</text>
+              </svg>
+            </div>
+            <p>الهدف من التمرين حساب <span class="math-inline" dir="ltr">$\cos\dfrac{\pi}{12}$</span> ، <span class="math-inline" dir="ltr">$\sin\dfrac{\pi}{12}$</span> .</p>
+            <p>1) باستعمال العلاقة : <span class="math-inline" dir="ltr">$(\vec{i}, \overrightarrow{OC}) = (\vec{i}, \overrightarrow{OA}) + (\overrightarrow{OA}, \overrightarrow{OC})$</span> ، أحسب قيسا للزاوية الموجهة <span class="math-inline" dir="ltr">$(\vec{i}, \overrightarrow{OC})$</span> .</p>
+            <p>2) أحسب الإحداثيتين القطبيتين ثم الإحداثيتين الديكارتيتين للنقطة <span class="math-inline" dir="ltr">$C$</span> .</p>
+            <p>3) أحسب الإحداثيتين الديكارتيتين للنقطة <span class="math-inline" dir="ltr">$A$</span> .</p>
+            <p>4) باستعمال العلاقة <span class="math-inline" dir="ltr">$\overrightarrow{OB} = \overrightarrow{OA} + \overrightarrow{OC}$</span> . استنتج <span class="math-inline" dir="ltr">$x_B$</span> و <span class="math-inline" dir="ltr">$y_B$</span> الإحداثيتين الديكارتيتين للنقطة <span class="math-inline" dir="ltr">$B$</span> .</p>
+            <p>5) أحسب <span class="math-inline" dir="ltr">$OB$</span> وقيس الزاوية الموجهة <span class="math-inline" dir="ltr">$(\vec{i}, \overrightarrow{OB})$</span> استنتج الإحداثيتين القطبيتين للنقطة <span class="math-inline" dir="ltr">$B$</span> .</p>
+            <p>6) استنتج القيمتين <span class="math-inline" dir="ltr">$\cos\dfrac{\pi}{12}$</span> ، <span class="math-inline" dir="ltr">$\sin\dfrac{\pi}{12}$</span> .</p>
+          </div>
+
+          <div class="ex-item">
+            <span class="ex-num">89</span>
+            حل في المجال <span class="math-inline" dir="ltr">$I$</span> المعادلات والمتراجحات التالية ومثل صور الحلول على الدائرة المثلثية .
+            <p>1) <span class="math-inline" dir="ltr">$I = [0 ; 2\pi[$</span> ،</p>
+            <div class="sub-grid-2">
+              <div><span class="math-inline" dir="ltr">$2\sqrt{3}\sin x - 3 = 0$</span></div>
+              <div><span class="math-inline" dir="ltr">$2\sqrt{3}\sin x - 3 < 0$</span> .</div>
+            </div>
+            <p>2) <span class="math-inline" dir="ltr">$I = \left[\dfrac{\pi}{2} ; \dfrac{3\pi}{2}\right]$</span> ،</p>
+            <div class="sub-grid-2">
+              <div><span class="math-inline" dir="ltr">$\sqrt{2}\cos x - 1 = 0$</span></div>
+              <div><span class="math-inline" dir="ltr">$\sqrt{2}\cos x - 1 > 0$</span> .</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="page-footer"><span class="page-num">227</span></footer>
+  </section>
+</div>
+
+<!-- ==================== ص 228 (ص 234 مطبوع) — تمارين ==================== -->
+<div class="page-spread" id="page-p228" data-page-label="ص 228 — الزوايا الموجّهة">
+  <section class="textbook-page ch08-2as" aria-label="الصفحة 228">
+    <div>
+      <header class="onps-header">
+        <div class="onps-banner" style="background:#C97834;color:#fff;">تمارين</div>
+        <span class="onps-chap-badge pos-right">8</span>
+      </header>
+
+      <div class="ex-two-col">
+        <!-- العمود الأيمن -->
+        <div class="ex-col divider-left">
+          <div class="ex-item" style="padding-top:0;">
+            <p>3) <span class="math-inline" dir="ltr">$I = [-\pi ; \pi]$</span> ،</p>
+            <div class="sub-grid-2">
+              <div><span class="math-inline" dir="ltr">$2\sin x + \sqrt{2} = 0$</span></div>
+              <div><span class="math-inline" dir="ltr">$2\sin x + \sqrt{2} \le 0$</span> .</div>
+            </div>
+            <p>4) <span class="math-inline" dir="ltr">$I = \left]-\dfrac{\pi}{2} ; \dfrac{\pi}{2}\right[$</span> ،</p>
+            <div class="sub-grid-2">
+              <div><span class="math-inline" dir="ltr">$\operatorname{tg} x - 1 = 0$</span></div>
+              <div><span class="math-inline" dir="ltr">$\operatorname{tg} x - 1 > 0$</span></div>
+            </div>
+            <p>5) <span class="math-inline" dir="ltr">$I = [-\pi ; \pi]$</span></p>
+            <div class="math-display" dir="ltr">$$1 - \sqrt{2}\cos\left(x - \frac{\pi}{3}\right) = 0$$</div>
+            <div class="math-display" dir="ltr">$$1 - \sqrt{2}\cos\left(x - \frac{\pi}{3}\right) \le 0$$</div>
+            <p>6) <span class="math-inline" dir="ltr">$I = [0 ; \pi]$</span></p>
+            <div class="math-display" dir="ltr">$$\sin\left(2x - \frac{\pi}{4}\right) = \frac{1}{2} \quad \text{،} \quad \sin\left(2x - \frac{\pi}{4}\right) < \frac{1}{2}$$</div>
+            <p>7) <span class="math-inline" dir="ltr">$I = [0 ; \pi]$</span></p>
+            <div class="math-display" dir="ltr">$$\cos\left(2x - \frac{\pi}{5}\right) = -\frac{1}{2} \quad \text{،} \quad \cos\left(2x - \frac{\pi}{5}\right) \ge -\frac{1}{2}$$</div>
+          </div>
+
+          <div class="ex-item">
+            <span class="ex-num">90</span>
+            <span class="math-inline" dir="ltr">$f$</span> الدالة المعرفة على المجال <span class="math-inline" dir="ltr">$[-\pi ; \pi]$</span> حيث :
+            <div class="math-display" dir="ltr">$$f(x) = \sin x$$</div>
+            <p>1) مثل بيانيا الدالة <span class="math-inline" dir="ltr">$f$</span> .</p>
+            <p>2) أرسم المستقيم <span class="math-inline" dir="ltr">$(\Delta)$</span> الذي معادلته <span class="math-inline" dir="ltr">$y = -\dfrac{1}{2}$</span> .</p>
+            <p>عين فاصلتي <span class="math-inline" dir="ltr">$A$</span> و <span class="math-inline" dir="ltr">$B$</span> نقطتي تقاطع <span class="math-inline" dir="ltr">$(\Delta)$</span> و <span class="math-inline" dir="ltr">$(C_f)$</span> منحني الدالة <span class="math-inline" dir="ltr">$f$</span> .</p>
+            <p>3) أرسم المستقيم <span class="math-inline" dir="ltr">$(\Delta')$</span> الذي معادلته <span class="math-inline" dir="ltr">$y = \dfrac{\sqrt{2}}{2}$</span> .</p>
+            <p>عين فاصلتي <span class="math-inline" dir="ltr">$C$</span> و <span class="math-inline" dir="ltr">$D$</span> نقطتي تقاطع <span class="math-inline" dir="ltr">$(\Delta')$</span> و <span class="math-inline" dir="ltr">$(C_f)$</span> .</p>
+            <p>4) استنتج في <span class="math-inline" dir="ltr">$[-\pi ; \pi]$</span> حلول المتراجحة</p>
+            <div class="math-display" dir="ltr">$$-\frac{1}{2} \le \sin x \le \frac{\sqrt{2}}{2}$$</div>
+          </div>
+
+          <div class="ex-item">
+            <span class="ex-num">91</span>
+            <span class="math-inline" dir="ltr">$f$</span> الدالة المعرفة على المجال <span class="math-inline" dir="ltr">$[0 ; 2\pi]$</span> حيث :
+            <div class="math-display" dir="ltr">$$f(x) = \cos x$$</div>
+            <p>1) أرسم <span class="math-inline" dir="ltr">$(C_f)$</span> منحني الدالة <span class="math-inline" dir="ltr">$f$</span> .</p>
+            <p>2) <span class="math-inline" dir="ltr">$(D)$</span> المستقيم ذو المعادلة <span class="math-inline" dir="ltr">$y = -\dfrac{\sqrt{3}}{2}$</span> ،</p>
+          </div>
+        </div>
+
+        <!-- العمود الأيسر -->
+        <div class="ex-col">
+          <div class="ex-item" style="padding-top:0;">
+            <p><span class="math-inline" dir="ltr">$(\Delta)$</span> المستقيم ذو المعادلة <span class="math-inline" dir="ltr">$y = \dfrac{\sqrt{3}}{2}$</span> . عين فواصل نقط تقاطع <span class="math-inline" dir="ltr">$(C_f)$</span> مع كل من <span class="math-inline" dir="ltr">$(D)$</span> و <span class="math-inline" dir="ltr">$(\Delta)$</span> .</p>
+            <p>3) بين أن مجموعة حلول المتراجحة : <span class="math-inline" dir="ltr">$\cos^2 x \ge \dfrac{3}{4}$</span> هي إتحاد ثلاث مجالات يطلب تعيينها .</p>
+          </div>
+
+          <div class="ex-item">
+            <span class="ex-num">92</span>
+            نعتبر المعادلة <span class="math-inline" dir="ltr">$\sin 3x = -\sin 2x \qquad (1)$</span>
+            <p>1) حل في <span class="math-inline" dir="ltr">$\mathbb{R}$</span> ثم في المجال <span class="math-inline" dir="ltr">$]-\pi , \pi]$</span> المعادلة <span class="math-inline" dir="ltr">$(1)$</span> و مثل صور الحلول على الدائرة المثلثية.</p>
+            <p>2) - أثبت أنه من أجل كل عدد حقيقي <span class="math-inline" dir="ltr">$x$</span> يكون:</p>
+            <div class="math-display" dir="ltr">$$\sin 3x = \sin x(4\cos^2 x - 1)$$</div>
+            <p>- استنتج أن حلول المعادلة <span class="math-inline" dir="ltr">$(1)$</span> هي أيضا حلول المعادلة.</p>
+            <p>- من بين الحلول المعادلة<span class="math-inline" dir="ltr">$(1)$</span> عين الحول التي هي أيضا حلول المعادلة <span class="math-inline" dir="ltr">$4\cos^2 x + 2\cos - 1 = 0$</span> .</p>
+            <p>3) نضع <span class="math-inline" dir="ltr">$X = \cos x$</span></p>
+            <p>حل في <span class="math-inline" dir="ltr">$\mathbb{R}$</span> المعادلة <span class="math-inline" dir="ltr">$4X^2 + 2X - 1 = 0$</span></p>
+            <p>استنتج قيمة العددين <span class="math-inline" dir="ltr">$\cos\dfrac{2\pi}{5}$</span> و <span class="math-inline" dir="ltr">$\cos\dfrac{4\pi}{5}$</span> .</p>
+          </div>
+
+          <div class="ex-item">
+            <span class="ex-num">93</span>
+            1) باستعمال الأقواس المرفقة برهن أن :
+            <div class="math-display" dir="ltr">$$\sin\frac{\pi}{8} - \sin\frac{3\pi}{8} + \sin\frac{5\pi}{8} - \sin\frac{7\pi}{8} = 0$$</div>
+            <div class="math-display" dir="ltr">$$\sin^2\frac{\pi}{8} - \sin^2\frac{3\pi}{8} + \sin^2\frac{5\pi}{8} - \sin^2\frac{7\pi}{8} = 2$$</div>
+            <div class="math-display" dir="ltr">$$\sin^4\frac{\pi}{8} - \sin^4\frac{3\pi}{8} + \sin^4\frac{5\pi}{8} - \sin^4\frac{7\pi}{8} = \frac{3}{2}$$</div>
+            <p>2) تحقق أنه من أجل كل عدد حقيقي <span class="math-inline" dir="ltr">$x$</span></p>
+            <div class="math-display" dir="ltr">$$4\sin^3 x = 3\sin x - \sin 3x$$</div>
+            <p>- استنتج قيمة المجموع <span class="math-inline" dir="ltr">$S$</span> حيث</p>
+            <div class="math-display" dir="ltr">$$S = \sin^3\frac{\pi}{8} - \sin^3\frac{3\pi}{8} + \sin^3\frac{5\pi}{8} - \sin^3\frac{7\pi}{8}$$</div>
+          </div>
+
+          <div class="ex-item">
+            <span class="ex-num">94</span>
+            <span class="math-inline" dir="ltr">$(O ; \vec{i}, \vec{j})$</span> معلم متعامد و متجانس و مباشر.
+            <p><span class="math-inline" dir="ltr">$A$</span> نقطة إحداثياتها القطبية <span class="math-inline" dir="ltr">$(2 ; 0)$</span> و <span class="math-inline" dir="ltr">$B$</span> صورة <span class="math-inline" dir="ltr">$A$</span> بواسطة الدوران <span class="math-inline" dir="ltr">$R$</span> الذي مركزه <span class="math-inline" dir="ltr">$O$</span> و زاويته <span class="math-inline" dir="ltr">$\dfrac{3\pi}{4}$</span> .</p>
+            <p><span class="math-inline" dir="ltr">$I$</span> منتصف القطعة المستقيمة <span class="math-inline" dir="ltr">$[AB]$</span> .</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="page-footer"><span class="page-num">228</span></footer>
+  </section>
+</div>
+
+<!-- ==================== ص 229 (ص 235 مطبوع) — تمارين ==================== -->
+<div class="page-spread" id="page-p229" data-page-label="ص 229 — الزوايا الموجّهة">
+  <section class="textbook-page ch08-2as" aria-label="الصفحة 229">
+    <div>
+      <header class="onps-header">
+        <div class="onps-banner" style="background:#C97834;color:#fff;">تمارين</div>
+        <span class="onps-chap-badge pos-left">8</span>
+      </header>
+
+      <div class="ex-two-col">
+        <!-- العمود الأيمن -->
+        <div class="ex-col divider-left">
+          <div class="ex-item" style="padding-top:0;">
+            <p>1) عين الإحداثيات الديكارتية للنقط <span class="math-inline" dir="ltr">$A$</span> ، <span class="math-inline" dir="ltr">$B$</span> و <span class="math-inline" dir="ltr">$I$</span> .</p>
+            <p>2) ما هي طبيعة المثلث <span class="math-inline" dir="ltr">$OAB$</span> . استنتج قيسا للزاوية الموجهة <span class="math-inline" dir="ltr">$(\vec{i}, \overrightarrow{OI})$</span> .</p>
+            <p>3) عين الإحداثيات القطبية للنقطة <span class="math-inline" dir="ltr">$I$</span> .</p>
+            <p>4) استنتج قيمة العددين <span class="math-inline" dir="ltr">$\cos\dfrac{3\pi}{8}$</span> و <span class="math-inline" dir="ltr">$\sin\dfrac{3\pi}{8}$</span> .</p>
+          </div>
+
+          <div class="ex-item">
+            <span class="ex-num">95</span>
+            <span class="math-inline" dir="ltr">$(O ; \overrightarrow{OA}, \overrightarrow{OB})$</span> معلم متعامد و متجانس و مباشر.
+            <p><span class="math-inline" dir="ltr">$M$</span> نقطة من الدائرة المثلثية <span class="math-inline" dir="ltr">$(C)$</span> حيث <span class="math-inline" dir="ltr">$(\overrightarrow{OA}, \overrightarrow{OM}) = \alpha$</span> و <span class="math-inline" dir="ltr">$0 < \alpha < \dfrac{\pi}{2}$</span></p>
+            <p><span class="math-inline" dir="ltr">$P$</span> نقطة تقاطع المستقيم <span class="math-inline" dir="ltr">$(OM)$</span> و المماس للدائرة في <span class="math-inline" dir="ltr">$A$</span> .</p>
+            <div class="fig-wrap">
+              <svg viewBox="0 0 175 155" width="155" height="137" aria-label="ربع الدائرة المثلثية والمثلثان OAM و OAP">
+                <rect x="2" y="2" width="171" height="151" fill="#ECEEEF" stroke="#6E9E56" stroke-width="1"/>
+                <!-- المربع [0,1]x[0,1]: O=(25,132), A=(130,132), B=(25,27) -->
+                <rect x="25" y="27" width="105" height="105" fill="none" stroke="#8C999E" stroke-width="0.9"/>
+                <!-- ربع الدائرة المثلثية (r=105): من B(25,27) إلى A(130,132) -->
+                <path d="M 25 27 A 105 105 0 0 1 130 132" fill="none" stroke="#7A868B" stroke-width="1.2"/>
+                <!-- M عند alpha ≈ 33 deg: x = 25 + 105*0.8387 = 113.1, y = 132 - 105*0.5446 = 74.8 -->
+                <!-- P على المماس x=130: y = 132 - 105*tan(33) = 132 - 68.2 = 63.8 -->
+                <!-- تظليل المثلث OAM باللون الأصفر -->
+                <polygon points="25,132 130,132 113.1,74.8" fill="#E3DE35" fill-opacity="0.88" stroke="#5A5848" stroke-width="0.9"/>
+                <!-- القطعة MA والمستقيم OP و AP -->
+                <line x1="25" y1="132" x2="130" y2="63.8" stroke="#2D353A" stroke-width="1.15"/>
+                <line x1="130" y1="132" x2="130" y2="63.8" stroke="#2D353A" stroke-width="1.15"/>
+                <!-- قوس الزاوية alpha -->
+                <path d="M 45 132 A 20 20 0 0 0 41.8 121.1" fill="none" stroke="#B83B3B" stroke-width="1"/>
+                <!-- نقاط وتسميات -->
+                <circle cx="113.1" cy="74.8" r="2.2" fill="#B83B3B"/>
+                <circle cx="130" cy="63.8" r="2.2" fill="#B83B3B"/>
+                <text x="15" y="142" font-size="9.5" font-weight="700" fill="#B83B3B">O</text>
+                <text x="134" y="141" font-size="9.5" font-weight="700" fill="#B83B3B">A</text>
+                <text x="15" y="27" font-size="9.5" font-weight="700" fill="#B83B3B">B</text>
+                <text x="103" y="72" font-size="9.5" font-weight="700" fill="#B83B3B">M</text>
+                <text x="134" y="62" font-size="9.5" font-weight="700" fill="#B83B3B">P</text>
+                <text x="88" y="42" font-size="9" font-weight="700" fill="#4C5250">(C)</text>
+              </svg>
+            </div>
+            <p>1) احسب مساحة المثلث <span class="math-inline" dir="ltr">$OAM$</span> .</p>
+            <p>2) احسب مساحة الجزء الدائري <span class="math-inline" dir="ltr">$\widehat{OAM}$</span> .</p>
+            <p>3) احسب مساحة المثلث <span class="math-inline" dir="ltr">$OAP$</span> .</p>
+            <p>4) استنتج أن: <span class="math-inline" dir="ltr">$\sin\alpha < \alpha < \tan\alpha$</span> .</p>
+          </div>
+
+          <div class="ex-item">
+            <span class="ex-num">96</span>
+            <span class="math-inline" dir="ltr">$(C)$</span> دائرة مثلثية منسوبة إلى معلم للمستوي متعامد ومتجانس و <span class="math-inline" dir="ltr">$(O ; \vec{i} ; \vec{j})$</span> . نضع <span class="math-inline" dir="ltr">$\overrightarrow{OA} = \vec{i}$</span>
+            <p><span class="math-inline" dir="ltr">$ABCDE$</span> خماسي منتظم .</p>
+            <div class="fig-wrap">
+              <svg viewBox="0 0 175 130" width="150" height="111" aria-label="الخماسي المنتظم ABCDE المرسوم في الدائرة المثلثية">
+                <rect x="2" y="2" width="171" height="126" fill="#DCE4EC" stroke="#6D5D8A" stroke-width="1"/>
+                <!-- الدائرة المثلثية: المركز (88, 65)، نصف القطر 44 -->
+                <circle cx="88" cy="65" r="44" fill="none" stroke="#2D5A9E" stroke-width="1.2"/>
+                <!-- رؤوس الخماسي المنتظم: A(0°)=132,65; B(72°)=101.6,23.2; C(144°)=52.4,39.1; D(216°)=52.4,90.9; E(288°)=101.6,106.8 -->
+                <polygon points="132,65 101.6,23.2 52.4,39.1 52.4,90.9 101.6,106.8" fill="none" stroke="#6D5D8A" stroke-width="1.15" stroke-dasharray="3,2"/>
+                <!-- المركز O -->
+                <circle cx="88" cy="65" r="1.8" fill="#8C2D2D"/>
+                <text x="76" y="69" font-size="9" font-weight="700" fill="#8C2D2D">O</text>
+                <!-- تسميات الرؤوس -->
+                <text x="136" y="69" font-size="9.5" font-weight="700" fill="#8C2D2D">A</text>
+                <text x="99" y="18" font-size="9.5" font-weight="700" fill="#8C2D2D">B</text>
+                <text x="41" y="40" font-size="9.5" font-weight="700" fill="#8C2D2D">C</text>
+                <text x="41" y="96" font-size="9.5" font-weight="700" fill="#8C2D2D">D</text>
+                <text x="99" y="119" font-size="9.5" font-weight="700" fill="#8C2D2D">E</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- العمود الأيسر -->
+        <div class="ex-col">
+          <div class="ex-item" style="padding-top:0;">
+            <p>1) عين القيس الرئيسي للزوايا الموجهة التالية</p>
+            <div class="math-display" dir="ltr">$$(\overrightarrow{OA}, \overrightarrow{OB}) \quad \text{،} \quad (\overrightarrow{OA}, \overrightarrow{OC}) \quad \text{،} \quad (\overrightarrow{OA}, \overrightarrow{OD}) \quad \text{،} \quad (\overrightarrow{OA}, \overrightarrow{OE}) \quad .$$</div>
+            <p>2) بين أن النقط <span class="math-inline" dir="ltr">$M$</span> من <span class="math-inline" dir="ltr">$(C)$</span> التي تحقق:</p>
+            <p><span class="math-inline" dir="ltr">$5(\overrightarrow{OA}, \overrightarrow{OM}) = k . 2\pi$</span> ، <span class="math-inline" dir="ltr">$(k \in \mathbb{Z})$</span> هي رؤوس الخماسي <span class="math-inline" dir="ltr">$ABCDE$</span> .</p>
+            <p>3) برهن أن المستقيم <span class="math-inline" dir="ltr">$(OA)$</span> محور تناظر الخماسي <span class="math-inline" dir="ltr">$ABCDE$</span> و أن مركز المسافات المتساوية للنقط <span class="math-inline" dir="ltr">$A$</span> ، <span class="math-inline" dir="ltr">$B$</span> ، <span class="math-inline" dir="ltr">$C$</span> ، <span class="math-inline" dir="ltr">$D$</span> و <span class="math-inline" dir="ltr">$E$</span> موجود على <span class="math-inline" dir="ltr">$(OA)$</span>.</p>
+            <p>4) أثبت أن المستقيم <span class="math-inline" dir="ltr">$(OB)$</span> هو أيضا محور تناظر الخماسي <span class="math-inline" dir="ltr">$ABCDE$</span> .</p>
+            <p>- ما هو موقع مركز ثقل الخماسي <span class="math-inline" dir="ltr">$ABCDE$</span> ؟</p>
+            <p>5) استنتج مما سبق أن:</p>
+            <div class="math-display" dir="ltr">$$1 + 2\cos\left(\frac{2\pi}{5}\right) + 2\cos\left(\frac{4\pi}{5}\right) = 0$$</div>
+            <p>6) حل في <span class="math-inline" dir="ltr">$\mathbb{R}$</span> المعادلة: <span class="math-inline" dir="ltr">$4X^2 + 2X - 1 = 0$</span></p>
+            <p>• تحقق من أن <span class="math-inline" dir="ltr">$\cos\left(\dfrac{2\pi}{5}\right)$</span> هو حل لهذه المعادلة.</p>
+            <p>• استنتج قيمة العدد <span class="math-inline" dir="ltr">$\cos\left(\dfrac{2\pi}{5}\right)$</span> .</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="page-footer"><span class="page-num">229</span></footer>
+  </section>
+</div>
+
+
+<!-- ========================================================================
+     QED 2AS Digital Textbook — الصفحات 230 إلى 236 (ص 237 إلى 243 مطبوع)
+     Source: كتاب الرياضيات للسنة الثانية ثانوي (علوم تجريبية · رياضيات · تقني رياضي) — ONPS
+     المحور 9: المقاطع المستوية — الأشعة في الفضاء (الصفحات المصدرية p230..p236)
+     ======================================================================== -->
+<style>
+  .ch09-p230 {
+    background: linear-gradient(180deg, #E2E5E7 0%, #ECEEEF 100%);
+    padding: 0 12mm 12mm !important;
+    color: #1B1B1A;
+    font-size: 9.5pt;
+    line-height: 1.56;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .ch09-p230.opener-page {
+    background: linear-gradient(180deg, #B5D2DB 0%, #C6DCE3 42%, #D4E4E8 100%);
+    padding: 7mm 12mm 12mm !important;
+  }
+  .ch09-p230 .onps-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    position: relative;
+    margin: 0 -12mm 3.5mm;
+  }
+  .ch09-p230 .onps-banner {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 52mm;
+    padding: 1.8mm 18mm;
+    border-bottom-left-radius: 9mm;
+    border-bottom-right-radius: 9mm;
+    font-family: var(--font-display, "Amiri", "IBM Plex Sans Arabic", serif);
+    font-size: 16pt;
+    font-weight: 800;
+    box-shadow: 0 1.5px 3px rgba(0, 0, 0, 0.14);
+  }
+  .ch09-p230 .onps-chap-badge {
+    position: absolute;
+    top: 2mm;
+    width: 9mm;
+    height: 9mm;
+    border-radius: 50%;
+    background: #8FAEC4;
+    color: #1B1B1A;
+    font-size: 11.5pt;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1.5px solid #6D5D8A;
+  }
+  .ch09-p230 .onps-chap-badge.pos-left { left: 5mm; }
+  .ch09-p230 .onps-chap-badge.pos-right { right: 5mm; }
+
+  .ch09-p230 .activity-tag {
+    display: inline-block;
+    background: #D9DFC2;
+    border: 1.2px solid #5B634E;
+    border-radius: 2.5mm;
+    padding: 0.7mm 5mm;
+    font-family: var(--font-display, "Amiri", serif);
+    font-size: 12pt;
+    font-weight: 800;
+    color: #1B1B1A;
+    margin: 1.2mm 0 2mm;
+  }
+  .ch09-p230 .rule-banner-box {
+    background: #CDD9DE;
+    border: 1.2px solid #6A7D85;
+    border-radius: 4mm;
+    padding: 1.8mm 4.5mm;
+    margin: 1.5mm auto 2.8mm;
+    text-align: center;
+    font-weight: 600;
+  }
+  .ch09-p230 .lesson-main-title {
+    display: flex;
+    align-items: center;
+    gap: 2mm;
+    font-family: var(--font-display, "Amiri", serif);
+    font-size: 14.5pt;
+    font-weight: 800;
+    color: #4E3B78;
+    border-bottom: 1.5px solid #6D5D8A;
+    display: inline-flex;
+    padding-bottom: 0.4mm;
+    margin: 0.5mm 0 2.2mm;
+  }
+  .ch09-p230 .lesson-subhead {
+    font-family: var(--font-display, "Amiri", serif);
+    font-size: 11.5pt;
+    font-weight: 800;
+    color: #1B1B1A;
+    margin: 2mm 0 1.4mm;
+    border-bottom: 1.2px solid #234E68;
+    display: inline-block;
+    padding-bottom: 0.3mm;
+  }
+  .ch09-p230 .theorem-box {
+    background: #C7D7DC;
+    border: 1.2px solid #5F7A82;
+    border-radius: 4mm;
+    padding: 2.2mm 4.5mm;
+    margin: 1.6mm 0 2.5mm;
+  }
+  .ch09-p230 .solved-tag {
+    display: inline-block;
+    background: #D9DF9E;
+    border: 1.2px solid #565B3A;
+    padding: 0.7mm 4.8mm;
+    font-family: var(--font-display, "Amiri", serif);
+    font-size: 11.4pt;
+    font-weight: 800;
+    color: #1B1B1A;
+    margin-bottom: 1.6mm;
+  }
+  .ch09-p230 .problem-box {
+    background: #DCDFA6;
+    border: 1.2px solid #565B3A;
+    padding: 2.2mm 3.8mm;
+    margin-bottom: 2mm;
+  }
+  .ch09-p230 .lbl-sol {
+    color: #9E3C2D;
+    font-weight: 800;
+    border-bottom: 1.3px solid #9E3C2D;
+    display: inline-block;
+    margin-left: 1.5mm;
+  }
+  .ch09-p230 .lbl-app {
+    color: #9E3C2D;
+    font-weight: 800;
+    text-decoration: underline;
+    margin-left: 1.5mm;
+  }
+  .ch09-p230 .split-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 4mm;
+    justify-content: space-between;
+  }
+  .ch09-p230 .split-text {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .ch09-p230 .split-fig {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .ch09-p230 .fig-frame {
+    border: 1.3px solid #2D383A;
+    background: #D8DFE2;
+    padding: 1.2mm;
+  }
+  .ch09-p230 .examples-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3mm;
+    margin-top: 2mm;
+  }
+  .ch09-p230 .examples-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 5mm;
+    margin-top: 2mm;
+  }
+  .ch09-p230 .ex-fig-caption {
+    text-align: center;
+    font-size: 8.8pt;
+    font-weight: 700;
+    margin-top: 1.5mm;
+    line-height: 1.42;
+  }
+  .ch09-p230 .math-display {
+    direction: ltr;
+    unicode-bidi: isolate;
+    display: block;
+    text-align: center;
+    margin: 1.1mm 0;
+  }
+  .ch09-p230 p {
+    margin: 0.8mm 0;
+  }
+  .ch09-p230 .page-footer {
+    text-align: center;
+    font-size: 10pt;
+    font-weight: 800;
+    color: #1B1B1A;
+    margin-top: 2mm;
+  }
+  .ch09-p230 .page-num {
+    display: inline-block;
+    padding: 0.4mm 2.5mm;
+  }
+</style>
+
+<!-- ==================== ص 230 (ص 237 مطبوع) — افتتاحية الباب 9 ==================== -->
+<div class="page-spread" id="page-p230" data-page-label="ص 230 — الزوايا الموجّهة">
+  <section class="textbook-page ch09-p230 opener-page" aria-label="الصفحة 230">
+    <div>
+      <!-- ترويسة افتتاحية الباب 9 -->
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:6mm;margin-bottom:4mm;">
+        <div style="flex:1;text-align:center;">
+          <h1 style="margin:0;font-family:var(--font-display, 'Amiri', serif);font-size:24pt;font-weight:800;color:#2C3B34;line-height:1.35;text-shadow:1px 2px 0 rgba(255,255,255,0.45);">
+            المقاطع المستوية<br/>الأشعة في الفضاء
+          </h1>
+        </div>
+        <!-- شعار رقم الباب 9 -->
+        <div style="width:44mm;flex-shrink:0;">
+          <svg viewBox="0 0 180 120" width="100%" height="auto" aria-label="شعار الباب التاسع">
+            <g stroke="#B87066" stroke-width="0.9" fill="none" opacity="0.85">
+              <path d="M 90,8 Q 90,60 172,60"/>
+              <path d="M 90,18 Q 98,60 158,60"/>
+              <path d="M 90,28 Q 106,60 144,60"/>
+              <path d="M 90,38 Q 114,60 130,60"/>
+              <path d="M 90,8 Q 90,60 8,60"/>
+              <path d="M 90,18 Q 82,60 22,60"/>
+              <path d="M 90,28 Q 74,60 36,60"/>
+              <path d="M 90,38 Q 66,60 50,60"/>
+              <path d="M 90,112 Q 90,60 172,60"/>
+              <path d="M 90,102 Q 98,60 158,60"/>
+              <path d="M 90,92 Q 106,60 144,60"/>
+              <path d="M 90,82 Q 114,60 130,60"/>
+              <path d="M 90,112 Q 90,60 8,60"/>
+              <path d="M 90,102 Q 82,60 22,60"/>
+              <path d="M 90,92 Q 74,60 36,60"/>
+              <path d="M 90,82 Q 66,60 50,60"/>
+            </g>
+            <polygon points="90,22 128,60 90,98 52,60" fill="#B9D0DA" stroke="#5A768C" stroke-width="1.4" opacity="0.82"/>
+            <text x="90" y="66" text-anchor="middle" font-size="18" font-weight="800" fill="#2A4254">9</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- الكفاءات المستهدفة + شكل المقطع المستوي للمكعب -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:5mm;align-items:start;margin-bottom:5mm;">
+        <!-- العمود الأيمن: الكفاءات المستهدفة -->
+        <div>
+          <h2 style="margin:0 0 2.5mm;font-family:var(--font-display, 'Amiri', serif);font-size:15.5pt;font-weight:800;color:#274463;text-align:center;">
+            الكفاءات المستهدفة
+          </h2>
+          <div style="background:rgba(255,255,255,0.22);border:1.2px solid #5D7B85;border-radius:8mm;padding:4mm 4.5mm;">
+            <ul style="list-style:none;margin:0;padding:0;font-size:10pt;line-height:1.85;">
+              <li style="display:flex;align-items:flex-start;gap:2.5mm;margin-bottom:2mm;">
+                <span style="color:#C26B54;font-size:9.5pt;">◄</span>
+                <span>إنشاء مقطع مكعب و رباعي وجوه بمستو .</span>
+              </li>
+              <li style="display:flex;align-items:flex-start;gap:2.5mm;margin-bottom:2mm;">
+                <span style="color:#C26B54;font-size:9.5pt;">◄</span>
+                <span>ممارسة الحساب الشعاعي في الفضاء .</span>
+              </li>
+              <li style="display:flex;align-items:flex-start;gap:2.5mm;margin-bottom:2mm;">
+                <span style="color:#C26B54;font-size:9.5pt;">◄</span>
+                <span>استعمال الأشعة لإثبات توازي شعاعين و استقامية ثلاث نقط.</span>
+              </li>
+              <li style="display:flex;align-items:flex-start;gap:2.5mm;">
+                <span style="color:#C26B54;font-size:9.5pt;">◄</span>
+                <span>البرهان على أن أشعة من نفس المستوي</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- العمود الأيسر: مكعب ومقطعه المثلثي EBG -->
+        <div class="fig-frame" style="background:#D9DFE2;padding:2mm;">
+          <svg viewBox="0 0 240 235" width="100%" height="auto" aria-label="مقطع المكعب بالمستوي EBG">
+            <!-- خطوط التهشير الأفقية داخل المثلث EBG -->
+            <defs>
+              <pattern id="hatchEBG" width="10" height="7" patternUnits="userSpaceOnUse">
+                <line x1="0" y1="3.5" x2="10" y2="3.5" stroke="#6E92B8" stroke-width="1.2"/>
+              </pattern>
+            </defs>
+            <!-- المثلث المقطوع EBG -->
+            <polygon points="18,60 155,212 222,38" fill="url(#hatchEBG)" stroke="#55779E" stroke-width="1.4"/>
+            <!-- أحرف المكعب الخلفية المتقطعة -->
+            <line x1="75" y1="18" x2="75" y2="154" stroke="#B67B62" stroke-width="1.1" stroke-dasharray="4,3"/>
+            <line x1="75" y1="154" x2="18" y2="196" stroke="#B67B62" stroke-width="1.1" stroke-dasharray="4,3"/>
+            <line x1="75" y1="154" x2="222" y2="174" stroke="#B67B62" stroke-width="1.1" stroke-dasharray="4,3"/>
+            <!-- أحرف المكعب الظاهرة -->
+            <polygon points="18,60 155,80 155,212 18,196" fill="none" stroke="#B67B62" stroke-width="1.2"/>
+            <polyline points="18,60 75,18 222,38 155,80" fill="none" stroke="#B67B62" stroke-width="1.2"/>
+            <polyline points="222,38 222,174 155,212" fill="none" stroke="#B67B62" stroke-width="1.2"/>
+            <!-- التسميات -->
+            <text x="10" y="60" font-size="10" font-weight="700" fill="#1B1B1A">E</text>
+            <text x="72" y="13" font-size="10" font-weight="700" fill="#1B1B1A">H</text>
+            <text x="225" y="41" font-size="10" font-weight="700" fill="#1B1B1A">G</text>
+            <text x="150" y="92" font-size="10" font-weight="700" fill="#1B1B1A">F</text>
+            <text x="64" y="160" font-size="10" font-weight="700" fill="#1B1B1A">D</text>
+            <text x="225" y="177" font-size="10" font-weight="700" fill="#1B1B1A">C</text>
+            <text x="152" y="226" font-size="10" font-weight="700" fill="#1B1B1A">B</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- نبذة تاريخية عن منلاوس الإسكندري -->
+      <div style="background:#C2CFCA;border:1.4px solid #6B7B77;border-radius:12mm;padding:5mm 6.5mm;box-shadow:0 2px 6px rgba(0,0,0,0.08);">
+        <p style="margin:0 0 2mm;font-size:9.8pt;line-height:1.7;">
+          درس الرياضياتي الإغريقي "منلاوس " بجامعة الإسكندرية و أصبح عضوا فيها قبل أن يصبح عالم فلك بروما.
+        </p>
+        <div style="display:grid;grid-template-columns:1fr 44mm;gap:5mm;align-items:start;">
+          <div style="font-size:9.7pt;line-height:1.72;text-align:justify;">
+            <p style="margin:0 0 1.8mm;">
+              لم تصلنا كتبه الستة حول الأوتار في دائرة و لم يبقى من مؤلفاته إلا كتابه : " Sphaerica " المكون من ثلاثة أجزاء و يرجع الفضل في ذلك إلى علماء العرب و المسلمين.
+            </p>
+            <p style="margin:0 0 1.8mm;">
+              في الجزء الأول يعمم نتائج إقليدس حول المثلثات إلى المثلثات الكروية ( sphérique ) بينما خصص الجزء الثاني إلى علم الفلك و عالج في الجزء الثالث حساب المثلثات الكروية.
+            </p>
+            <p style="margin:0 0 2mm;">
+              يشتهر بمبرهنته " مبرهنة Ménélaüs "
+            </p>
+            <div class="math-display" dir="ltr" style="font-size:10.5pt;">
+              $$\frac{\sin P\hat{O}B}{\sin P\hat{O}C} \times \frac{\sin Q\hat{O}C}{\sin Q\hat{O}A} \times \frac{\sin R\hat{O}A}{\sin R\hat{O}B} = 1$$
+            </div>
+          </div>
+
+          <div style="text-align:center;">
+            <div style="border:1.3px solid #2D383A;background:#A5B1AE;padding:1mm;margin-bottom:1.5mm;">
+              <svg viewBox="0 0 120 135" width="100%" height="auto" aria-label="تمثال منلاوس الإسكندري">
+                <rect x="0" y="0" width="120" height="135" fill="#7D8684"/>
+                <!-- قاعدة التمثال -->
+                <path d="M 28,135 L 36,104 L 84,104 L 92,135 Z" fill="#B5B1A8" stroke="#4D4A45" stroke-width="1"/>
+                <!-- الرأس واللحية الكلاسيكية -->
+                <ellipse cx="60" cy="60" rx="22" ry="28" fill="#D2CEC4" stroke="#5A564E" stroke-width="1"/>
+                <path d="M 38,56 Q 36,30 60,26 Q 84,30 82,56 Q 76,40 60,40 Q 44,40 38,56 Z" fill="#B9B5AC"/>
+                <path d="M 42,68 Q 44,98 60,104 Q 76,98 78,68 Q 68,78 60,78 Q 52,78 42,68 Z" fill="#BFBBB2"/>
+                <circle cx="52" cy="57" r="2.2" fill="#5A564E"/>
+                <circle cx="68" cy="57" r="2.2" fill="#5A564E"/>
+                <path d="M 60,55 L 58,68 L 62,69" fill="none" stroke="#5A564E" stroke-width="1.2"/>
+              </svg>
+            </div>
+            <div style="font-size:8.6pt;font-weight:800;color:#9E3C2D;line-height:1.35;" dir="ltr">
+              MENELAUS d'Alexandrie<br/>grec, vers 100
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="page-footer"><span class="page-num">230</span></footer>
+  </section>
+</div>
+
+<!-- ==================== ص 231 (ص 238 مطبوع) — أنشطة ==================== -->
+<div class="page-spread" id="page-p231" data-page-label="ص 231 — الزوايا الموجّهة">
+  <section class="textbook-page ch09-p230" aria-label="الصفحة 231">
+    <div>
+      <header class="onps-header">
+        <div class="onps-banner" style="background:#4E8B2C;color:#fff;">أنشطة</div>
+        <span class="onps-chap-badge pos-right">9</span>
+      </header>
+
+      <!-- نشاط أول -->
+      <div style="margin-bottom:4mm;">
+        <div class="activity-tag">نشاط أول</div>
+        <div class="rule-banner-box">
+          يقطع مستو
+          <span class="math-inline" dir="ltr">$(P)$</span>
+          مستويين متوازيين
+          <span class="math-inline" dir="ltr">$(P_1)$</span>
+          و
+          <span class="math-inline" dir="ltr">$(P_2)$</span>
+          وفق مستقيمين متوازيين
+          <span class="math-inline" dir="ltr">$(\Delta_1)$</span>
+          و
+          <span class="math-inline" dir="ltr">$(\Delta_2)$</span>
+          .
+        </div>
+
+        <div class="split-row">
+          <div class="split-text">
+            <p>
+              نعتبر مكعبا
+              <span class="math-inline" dir="ltr">$ABCDEFGH$</span>
+              و لتكن النقطتان
+              <span class="math-inline" dir="ltr">$I$</span>
+              و
+              <span class="math-inline" dir="ltr">$L$</span>
+              حيث
+              <span class="math-inline" dir="ltr">$I$</span>
+              منتصف القطعة
+              <span class="math-inline" dir="ltr">$[AB]$</span>
+              و
+              <span class="math-inline" dir="ltr">$L$</span>
+              نقطة من
+              <span class="math-inline" dir="ltr">$[GH]$</span>
+              تحقّق:
+            </p>
+            <div class="math-display" dir="ltr">$$GL = \frac{1}{4}GH$$</div>
+            <p>
+              من الواضح أن النقط
+              <span class="math-inline" dir="ltr">$E$</span>
+              ،
+              <span class="math-inline" dir="ltr">$I$</span>
+              و
+              <span class="math-inline" dir="ltr">$L$</span>
+              ليست على استقامة واحدة فهي تحدد إذن مستويا نرمز إليه بـ
+              <span class="math-inline" dir="ltr">$(EIL)$</span>
+              .
+            </p>
+            <div style="padding-right:3mm;margin-top:1.5mm;">
+              <p>
+                1. أنشئ القطعة المستقيمة
+                <span class="math-inline" dir="ltr">$[KL]$</span>
+                تقاطع المستوي
+                <span class="math-inline" dir="ltr">$(EIL)$</span>
+                مع الوجه
+                <span class="math-inline" dir="ltr">$DCGH$</span>
+                .
+              </p>
+              <p>
+                2. أنشئ تقاطع المستوي
+                <span class="math-inline" dir="ltr">$(EIL)$</span>
+                مع الوجه
+                <span class="math-inline" dir="ltr">$ABCD$</span>
+                .
+              </p>
+              <p>
+                3. استنتج تقاطع المستوي
+                <span class="math-inline" dir="ltr">$(EIL)$</span>
+                مع الوجه
+                <span class="math-inline" dir="ltr">$BCGF$</span>
+                .
+              </p>
+              <p>
+                4. عين تقاطع المستوي
+                <span class="math-inline" dir="ltr">$(EIL)$</span>
+                مع المكعب
+                <span class="math-inline" dir="ltr">$ABCDEFGH$</span>
+                .
+              </p>
+            </div>
+          </div>
+
+          <div class="split-fig">
+            <div class="fig-frame" style="background:#D9DFBC;">
+              <svg viewBox="0 0 215 215" width="56mm" height="auto" aria-label="المكعب ABCDEFGH في النشاط الأول">
+                <!-- الوجه الأمامي ABCD: A أسفل يسار، B أسفل يمين، C أعلى يمين، D أعلى يسار -->
+                <!-- الوجه الخلفي EFGH: E أسفل يسار، F أسفل يمين، G أعلى يمين، H أعلى يسار -->
+                <!-- أحرف متقطعة خلفية من E -->
+                <line x1="65" y1="150" x2="22" y2="188" stroke="#5A7299" stroke-width="1.2" stroke-dasharray="4,3"/>
+                <line x1="65" y1="150" x2="186" y2="150" stroke="#5A7299" stroke-width="1.2" stroke-dasharray="4,3"/>
+                <line x1="65" y1="150" x2="65" y2="28" stroke="#5A7299" stroke-width="1.2" stroke-dasharray="4,3"/>
+                <!-- الوجه الأمامي والوجوه الظاهرة -->
+                <rect x="22" y="66" width="121" height="122" fill="none" stroke="#5A7299" stroke-width="1.3"/>
+                <polyline points="22,66 65,28 186,28 143,66" fill="none" stroke="#5A7299" stroke-width="1.3"/>
+                <polyline points="186,28 186,150 143,188" fill="none" stroke="#5A7299" stroke-width="1.3"/>
+                <!-- النقطة I منتصف [AB] -->
+                <line x1="82.5" y1="184" x2="82.5" y2="192" stroke="#C85348" stroke-width="1.3"/>
+                <!-- النقطة L على [GH] بحيث GL = 1/4 GH -->
+                <line x1="156" y1="24" x2="156" y2="32" stroke="#C85348" stroke-width="1.3"/>
+                <!-- القطعتان الحمراوان المتقطعتان EI و EL -->
+                <line x1="65" y1="150" x2="82.5" y2="188" stroke="#C85348" stroke-width="1.2" stroke-dasharray="4,3"/>
+                <line x1="65" y1="150" x2="156" y2="28" stroke="#C85348" stroke-width="1.2" stroke-dasharray="4,3"/>
+                <!-- تسميات النقط -->
+                <text x="14" y="198" font-size="10" font-weight="700" fill="#1B1B1A">A</text>
+                <text x="142" y="199" font-size="10" font-weight="700" fill="#1B1B1A">B</text>
+                <text x="147" y="71" font-size="10" font-weight="700" fill="#1B1B1A">C</text>
+                <text x="10" y="68" font-size="10" font-weight="700" fill="#1B1B1A">D</text>
+                <text x="53" y="153" font-size="10" font-weight="700" fill="#1B1B1A">E</text>
+                <text x="190" y="156" font-size="10" font-weight="700" fill="#1B1B1A">F</text>
+                <text x="188" y="29" font-size="10" font-weight="700" fill="#1B1B1A">G</text>
+                <text x="58" y="22" font-size="10" font-weight="700" fill="#1B1B1A">H</text>
+                <text x="80" y="202" font-size="10" font-weight="700" fill="#C85348">I</text>
+                <text x="153" y="20" font-size="10" font-weight="700" fill="#C85348">L</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- نشاط ثان -->
+      <div>
+        <div class="activity-tag">نشاط ثان</div>
+        <div class="rule-banner-box">
+          إذا كان مستقيم موازيا لمستويين متقاطعين
+          <span class="math-inline" dir="ltr">$(P_1)$</span>
+          و
+          <span class="math-inline" dir="ltr">$(P_2)$</span>
+          ، يكون موازيا للمستقيم
+          <span class="math-inline" dir="ltr">$(\Delta)$</span>
+          تقاطع
+          <span class="math-inline" dir="ltr">$(P_1)$</span>
+          و
+          <span class="math-inline" dir="ltr">$(P_2)$</span>
+          .
+        </div>
+
+        <div class="split-row">
+          <div class="split-text">
+            <p>
+              نعتبر رباعي وجوه
+              <span class="math-inline" dir="ltr">$ABCD$</span>
+              و لتكن النقطتان
+              <span class="math-inline" dir="ltr">$I$</span>
+              و
+              <span class="math-inline" dir="ltr">$E$</span>
+              حيث
+              <span class="math-inline" dir="ltr">$I$</span>
+              منتصف القطعة
+              <span class="math-inline" dir="ltr">$[AB]$</span>
+              و
+              <span class="math-inline" dir="ltr">$E$</span>
+              نظيرة
+              <span class="math-inline" dir="ltr">$B$</span>
+              بالنسبة إلى
+              <span class="math-inline" dir="ltr">$D$</span>
+              .
+            </p>
+            <p>
+              نعتبر المستوي
+              <span class="math-inline" dir="ltr">$(P)$</span>
+              الذي يشمل المستقيم
+              <span class="math-inline" dir="ltr">$(IE)$</span>
+              و الموازي للمستقيم
+              <span class="math-inline" dir="ltr">$(CD)$</span>
+            </p>
+            <div style="padding-right:3mm;margin-top:1.5mm;">
+              <p>
+                1. عين تقاطع المستوي
+                <span class="math-inline" dir="ltr">$(P)$</span>
+                مع المستوي
+                <span class="math-inline" dir="ltr">$(ABD)$</span>
+                .
+              </p>
+              <p>
+                2. بين أن تقاطع المستويين
+                <span class="math-inline" dir="ltr">$(P)$</span>
+                و
+                <span class="math-inline" dir="ltr">$(BCD)$</span>
+                هو المستقيم
+                <span class="math-inline" dir="ltr">$(\Delta)$</span>
+                الذي يشمل النقطة
+                <span class="math-inline" dir="ltr">$E$</span>
+                و يوازي المستقيم
+                <span class="math-inline" dir="ltr">$(CD)$</span>
+                . أنشئ المستقيم
+                <span class="math-inline" dir="ltr">$(\Delta)$</span>
+                .
+              </p>
+              <p>
+                3. أنشئ المستقيم
+                <span class="math-inline" dir="ltr">$(\Delta')$</span>
+                تقاطع المستويين
+                <span class="math-inline" dir="ltr">$(P)$</span>
+                و
+                <span class="math-inline" dir="ltr">$(ABC)$</span>
+                .
+              </p>
+              <p>
+                4. أنشئ تقاطع المستوي
+                <span class="math-inline" dir="ltr">$(P)$</span>
+                مع رباعي الوجوه
+                <span class="math-inline" dir="ltr">$ABCD$</span>
+                .
+              </p>
+            </div>
+          </div>
+
+          <div class="split-fig">
+            <div class="fig-frame" style="background:#CFD9DF;">
+              <svg viewBox="0 0 215 160" width="56mm" height="auto" aria-label="رباعي الوجوه ABCD والنقطة E في النشاط الثاني">
+                <!-- A=(95,18), B=(18,108), C=(105,140), D=(110,108), E=(202,108) -->
+                <polygon points="95,18 18,108 105,140" fill="#B2C5D8" fill-opacity="0.55" stroke="#4D6888" stroke-width="1.3"/>
+                <polygon points="95,18 105,140 110,108" fill="#8FAAC6" fill-opacity="0.55" stroke="#4D6888" stroke-width="1.3"/>
+                <!-- BD متقطع و DE متصل -->
+                <line x1="18" y1="108" x2="110" y2="108" stroke="#4D6888" stroke-width="1.2" stroke-dasharray="4,3"/>
+                <line x1="110" y1="108" x2="202" y2="108" stroke="#4D6888" stroke-width="1.2"/>
+                <!-- علامات التقايس على BD و DE -->
+                <line x1="62" y1="104" x2="66" y2="112" stroke="#1B1B1A" stroke-width="1.1"/>
+                <line x1="154" y1="104" x2="158" y2="112" stroke="#1B1B1A" stroke-width="1.1"/>
+                <!-- منتصف AB النقطة I -->
+                <line x1="53" y1="60" x2="60" y2="66" stroke="#1B1B1A" stroke-width="1.2"/>
+                <!-- تسميات -->
+                <text x="93" y="13" font-size="10" font-weight="700" fill="#1B1B1A">A</text>
+                <text x="8" y="111" font-size="10" font-weight="700" fill="#1B1B1A">B</text>
+                <text x="103" y="153" font-size="10" font-weight="700" fill="#1B1B1A">C</text>
+                <text x="113" y="119" font-size="10" font-weight="700" fill="#1B1B1A">D</text>
+                <text x="198" y="121" font-size="10" font-weight="700" fill="#1B1B1A">E</text>
+                <text x="45" y="61" font-size="10" font-weight="700" fill="#1B1B1A">I</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="page-footer"><span class="page-num">231</span></footer>
+  </section>
+</div>
+
+<!-- ==================== ص 232 (ص 239 مطبوع) — أنشطة ==================== -->
+<div class="page-spread" id="page-p232" data-page-label="ص 232 — الزوايا الموجّهة">
+  <section class="textbook-page ch09-p230" aria-label="الصفحة 232">
+    <div>
+      <header class="onps-header">
+        <div class="onps-banner" style="background:#4E8B2C;color:#fff;">أنشطة</div>
+        <span class="onps-chap-badge pos-left">9</span>
+      </header>
+
+      <!-- نشاط ثالث -->
+      <div style="margin-bottom:3.5mm;">
+        <div class="activity-tag">نشاط ثالث</div>
+        <div class="rule-banner-box">
+          نقبل أنه يمكن تمديد قواعد الحساب على الأشعة في المستوي إلى الفضاء.
+        </div>
+
+        <p>
+          <span class="math-inline" dir="ltr">$ABCD$</span>
+          رباعي وجوه. نعتبر النقط
+          <span class="math-inline" dir="ltr">$E$</span>
+          ،
+          <span class="math-inline" dir="ltr">$F$</span>
+          و
+          <span class="math-inline" dir="ltr">$G$</span>
+          حيث
+          <span class="math-inline" dir="ltr">$E$</span>
+          منتصف القطعة
+          <span class="math-inline" dir="ltr">$[CD]$</span>
+          ،
+          <span class="math-inline" dir="ltr">$G$</span>
+          مركز ثقل المثلث
+          <span class="math-inline" dir="ltr">$CDA$</span>
+          و
+          <span class="math-inline" dir="ltr">$F$</span>
+          تحقّق العلاقة:
+          <span class="math-inline" dir="ltr">$\overrightarrow{FA} = 2\overrightarrow{BF}$</span>
+          .
+        </p>
+
+        <div style="padding-right:4mm;margin-top:1mm;">
+          <p>1. أنجز رسما مناسبا.</p>
+          <p>
+            2. عبر عن الشعاع
+            <span class="math-inline" dir="ltr">$\overrightarrow{FA}$</span>
+            بدلالة الشعاع
+            <span class="math-inline" dir="ltr">$\overrightarrow{BA}$</span>
+            و عن الشعاع
+            <span class="math-inline" dir="ltr">$\overrightarrow{AG}$</span>
+            بدلالة الشعاع
+            <span class="math-inline" dir="ltr">$\overrightarrow{AE}$</span>
+            .
+          </p>
+          <p>
+            3. بإستعمال العلاقة
+            <span class="math-inline" dir="ltr">$\overrightarrow{FG} = \overrightarrow{FA} + \overrightarrow{AG}$</span>
+            بين أنه يوجد عدد حقيقي
+            <span class="math-inline" dir="ltr">$x$</span>
+            يطلب تعيينه يحقّق العلاقة:
+            <span class="math-inline" dir="ltr">$\overrightarrow{BE} = x\,\overrightarrow{FG}$</span>
+            .
+          </p>
+          <p>
+            4. ماذا يمكن أن نقول عن المستقيمين
+            <span class="math-inline" dir="ltr">$(BE)$</span>
+            و
+            <span class="math-inline" dir="ltr">$(FG)$</span>
+            ؟
+          </p>
+        </div>
+      </div>
+
+      <!-- نشاط رابع -->
+      <div style="margin-bottom:3.5mm;">
+        <div class="activity-tag">نشاط رابع</div>
+        <div class="split-row">
+          <div class="split-text">
+            <p>
+              <span class="math-inline" dir="ltr">$ABCDEFGH$</span>
+              مكعب.
+              <span class="math-inline" dir="ltr">$I$</span>
+              نقطة من الوجه
+              <span class="math-inline" dir="ltr">$ABFE$</span>
+              ،
+              <span class="math-inline" dir="ltr">$J$</span>
+              نقطة من الحرف
+              <span class="math-inline" dir="ltr">$[BF]$</span>
+              و
+              <span class="math-inline" dir="ltr">$K$</span>
+              نقطة من الوجه
+              <span class="math-inline" dir="ltr">$EFGH$</span>
+              .
+            </p>
+            <div style="padding-right:3mm;margin-top:1mm;">
+              <p>
+                1. أنشئ تقاطع المستوي
+                <span class="math-inline" dir="ltr">$(IJK)$</span>
+                مع مختلف أوجه المكعب.
+              </p>
+              <p>
+                2. نفرض أن
+                <span class="math-inline" dir="ltr">$\overrightarrow{FJ} = \dfrac{2}{7}\overrightarrow{FB}$</span>
+                و لتكن النقطة
+                <span class="math-inline" dir="ltr">$L$</span>
+                منتصف القطعة
+                <span class="math-inline" dir="ltr">$[BC]$</span>
+                .
+              </p>
+            </div>
+            <p style="margin-top:1.5mm;">
+              عبر عن الشعاع
+              <span class="math-inline" dir="ltr">$\overrightarrow{LJ}$</span>
+              بدلالة الشعاعين
+              <span class="math-inline" dir="ltr">$\overrightarrow{AE}$</span>
+              و
+              <span class="math-inline" dir="ltr">$\overrightarrow{EH}$</span>
+              .
+            </p>
+          </div>
+
+          <div class="split-fig">
+            <div class="fig-frame" style="background:#D9DFBC;">
+              <svg viewBox="0 0 215 190" width="54mm" height="auto" aria-label="المكعب ABCDEFGH في النشاط الرابع">
+                <!-- الوجه الأمامي ABFE: A أسفل يسار، B أسفل يمين، F أعلى يمين، E أعلى يسار -->
+                <!-- الوجه الخلفي DCGH: D أسفل يسار، C أسفل يمين، G أعلى يمين، H أعلى يسار -->
+                <line x1="60" y1="142" x2="22" y2="174" stroke="#B67B62" stroke-width="1.2"/>
+                <line x1="60" y1="142" x2="188" y2="142" stroke="#B67B62" stroke-width="1.2"/>
+                <line x1="60" y1="142" x2="60" y2="24" stroke="#B67B62" stroke-width="1.2"/>
+                <!-- الوجه الأمامي وباقي الأحرف -->
+                <rect x="22" y="56" width="128" height="118" fill="none" stroke="#5A7299" stroke-width="1.3"/>
+                <polyline points="22,56 60,24 188,24 150,56" fill="none" stroke="#5A7299" stroke-width="1.3"/>
+                <polyline points="188,24 188,142 150,174" fill="none" stroke="#5A7299" stroke-width="1.3"/>
+                <!-- النقطة I في الوجه ABFE -->
+                <g stroke="#C85348" stroke-width="1.3">
+                  <line x1="104" y1="126" x2="110" y2="132"/>
+                  <line x1="110" y1="126" x2="104" y2="132"/>
+                </g>
+                <!-- النقطة J على الحرف [BF] -->
+                <g stroke="#C85348" stroke-width="1.3">
+                  <line x1="147" y1="92" x2="153" y2="98"/>
+                  <line x1="153" y1="92" x2="147" y2="98"/>
+                </g>
+                <!-- النقطة K في الوجه EFGH -->
+                <g stroke="#C85348" stroke-width="1.3">
+                  <line x1="138" y1="36" x2="144" y2="42"/>
+                  <line x1="144" y1="36" x2="138" y2="42"/>
+                </g>
+                <!-- تسميات النقط -->
+                <text x="12" y="182" font-size="10" font-weight="700" fill="#1B1B1A">A</text>
+                <text x="148" y="187" font-size="10" font-weight="700" fill="#1B1B1A">B</text>
+                <text x="191" y="145" font-size="10" font-weight="700" fill="#1B1B1A">C</text>
+                <text x="64" y="152" font-size="10" font-weight="700" fill="#1B1B1A">D</text>
+                <text x="11" y="60" font-size="10" font-weight="700" fill="#1B1B1A">E</text>
+                <text x="154" y="63" font-size="10" font-weight="700" fill="#1B1B1A">F</text>
+                <text x="191" y="26" font-size="10" font-weight="700" fill="#1B1B1A">G</text>
+                <text x="53" y="19" font-size="10" font-weight="700" fill="#1B1B1A">H</text>
+                <text x="102" y="122" font-size="10" font-weight="700" fill="#C85348">I</text>
+                <text x="156" y="99" font-size="10" font-weight="700" fill="#C85348">J</text>
+                <text x="129" y="39" font-size="10" font-weight="700" fill="#C85348">K</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- نشاط خامس -->
+      <div>
+        <div class="activity-tag">نشاط خامس</div>
+        <div class="rule-banner-box">
+          نسمي مركز ثقل رباعي وجوه
+          <span class="math-inline" dir="ltr">$ABCD$</span>
+          النقطة الوحيدة
+          <span class="math-inline" dir="ltr">$G$</span>
+          التي تحقّق:
+          <span class="math-inline" dir="ltr">$\overrightarrow{GA} + \overrightarrow{GB} + \overrightarrow{GC} + \overrightarrow{GD} = \overrightarrow{0}$</span>
+          .
+        </div>
+
+        <p>
+          ليكن
+          <span class="math-inline" dir="ltr">$ABCD$</span>
+          و
+          <span class="math-inline" dir="ltr">$IJKL$</span>
+          رباعيا وجوه حيث
+          <span class="math-inline" dir="ltr">$G$</span>
+          مركز ثقل
+          <span class="math-inline" dir="ltr">$ABCD$</span>
+          و
+          <span class="math-inline" dir="ltr">$G'$</span>
+          مركز ثقل
+          <span class="math-inline" dir="ltr">$IJKL$</span>
+          .
+        </p>
+
+        <div style="padding-right:4mm;">
+          <p>
+            1. بين باستعمال علاقة شال أن:
+            <span class="math-inline" dir="ltr">$\overrightarrow{AI} + \overrightarrow{BJ} + \overrightarrow{CK} + \overrightarrow{DL} = 4\overrightarrow{GG'}$</span>
+            .
+          </p>
+          <p>
+            2. استنتج أنه يكون للرباعيين
+            <span class="math-inline" dir="ltr">$ABCD$</span>
+            و
+            <span class="math-inline" dir="ltr">$IJKL$</span>
+            نفس مركز الثقل إذا و فقط إذا كان:
+          </p>
+          <div class="math-display" dir="ltr">$$\overrightarrow{AI} + \overrightarrow{BJ} + \overrightarrow{CK} + \overrightarrow{DL} = \overrightarrow{0}$$</div>
+        </div>
+
+        <p style="margin-top:1.5mm;">
+          <span class="lbl-app">تطبيق:</span>
+          بين أن مراكز ثقل أوجه رباعي وجوه
+          <span class="math-inline" dir="ltr">$ABCD$</span>
+          هي رؤوس لرباعي وجوه مركز ثقله هو نفس مركز ثقل الرباعي
+          <span class="math-inline" dir="ltr">$ABCD$</span>
+          .
+        </p>
+      </div>
+    </div>
+
+    <footer class="page-footer"><span class="page-num">232</span></footer>
+  </section>
+</div>
+
+<!-- ==================== ص 233 (ص 240 مطبوع) — الدرس ==================== -->
+<div class="page-spread" id="page-p233" data-page-label="ص 233 — الزوايا الموجّهة">
+  <section class="textbook-page ch09-p230" aria-label="الصفحة 233">
+    <div>
+      <header class="onps-header">
+        <div class="onps-banner" style="background:#6D5D8A;color:#fff;">الدرس</div>
+        <span class="onps-chap-badge pos-right">9</span>
+      </header>
+
+      <h2 class="lesson-main-title">
+        <span style="color:#9E3C2D;">✦</span>
+        <span>إنشاء مقطع مكعب بمستو</span>
+      </h2>
+
+      <!-- 1. تمهيد -->
+      <div class="split-row" style="margin-bottom:3mm;">
+        <div class="split-text">
+          <h3 class="lesson-subhead">1. تمهيد</h3>
+          <p>
+            نعتبر المكعب
+            <span class="math-inline" dir="ltr">$ABCDEFGH$</span>
+            و لتكن النقط
+            <span class="math-inline" dir="ltr">$I$</span>
+            ،
+            <span class="math-inline" dir="ltr">$J$</span>
+            و
+            <span class="math-inline" dir="ltr">$K$</span>
+            منتصفات الأحرف
+            <span class="math-inline" dir="ltr">$[AD]$</span>
+            ،
+            <span class="math-inline" dir="ltr">$[CD]$</span>
+            و
+            <span class="math-inline" dir="ltr">$[DH]$</span>
+            على الترتيب.
+          </p>
+          <p>
+            من الواضح جدا أن المستوي
+            <span class="math-inline" dir="ltr">$(IJK)$</span>
+            يقطع المكعب
+            <span class="math-inline" dir="ltr">$ABCDEFGH$</span>
+            وفق المثلث
+            <span class="math-inline" dir="ltr">$IJK$</span>
+            .
+          </p>
+          <p>
+            نقول أن مقطع المكعب
+            <span class="math-inline" dir="ltr">$ABCDEFGH$</span>
+            بالمستوي
+            <span class="math-inline" dir="ltr">$(IJK)$</span>
+            هو المثلث
+            <span class="math-inline" dir="ltr">$IJK$</span>
+            .
+          </p>
+          <p>
+            نلاحظ أيضا أن المثلث
+            <span class="math-inline" dir="ltr">$IJK$</span>
+            متقايس الأضلاع لأن:
+          </p>
+          <p style="padding-right:2mm;">
+            <span class="math-inline" dir="ltr">$IJ = JK = KI = \dfrac{1}{2}AH$</span>
+            حيث
+            <span class="math-inline" dir="ltr">$AH$</span>
+            قطر لأحد الأوجه.
+          </p>
+        </div>
+
+        <div class="split-fig">
+          <div class="fig-frame">
+            <svg viewBox="0 0 215 190" width="58mm" height="auto" aria-label="مقطع المكعب ABCDEFGH بالمستوي IJK">
+              <!-- الوجه الأمامي ABCD: A أعلى يسار، B أسفل يسار، C أسفل يمين، D أعلى يمين -->
+              <!-- الوجه الخلفي EFGH: E أعلى يسار، F أسفل يسار، G أسفل يمين، H أعلى يمين -->
+              <line x1="65" y1="145" x2="25" y2="174" stroke="#5A7299" stroke-width="1.1" stroke-dasharray="4,3"/>
+              <line x1="65" y1="145" x2="188" y2="145" stroke="#5A7299" stroke-width="1.1" stroke-dasharray="4,3"/>
+              <line x1="65" y1="145" x2="65" y2="26" stroke="#5A7299" stroke-width="1.1" stroke-dasharray="4,3"/>
+              <rect x="25" y="55" width="123" height="119" fill="none" stroke="#5A7299" stroke-width="1.3"/>
+              <polyline points="25,55 65,26 188,26 148,55" fill="none" stroke="#5A7299" stroke-width="1.3"/>
+              <polyline points="188,26 188,145 148,174" fill="none" stroke="#5A7299" stroke-width="1.3"/>
+              <!-- المثلث الأصفر IJK: I=(86.5,55)، J=(148,114.5)، K=(168,40.5) -->
+              <polygon points="86.5,55 148,114.5 168,40.5" fill="#E3C12D" fill-opacity="0.88" stroke="#C86335" stroke-width="1.3"/>
+              <line x1="86.5" y1="55" x2="168" y2="40.5" stroke="#C86335" stroke-width="1.2" stroke-dasharray="3,2"/>
+              <!-- التسميات -->
+              <text x="14" y="59" font-size="10" font-weight="700" fill="#1B1B1A">A</text>
+              <text x="14" y="180" font-size="10" font-weight="700" fill="#1B1B1A">B</text>
+              <text x="148" y="186" font-size="10" font-weight="700" fill="#1B1B1A">C</text>
+              <text x="142" y="67" font-size="10" font-weight="700" fill="#1B1B1A">D</text>
+              <text x="54" y="22" font-size="10" font-weight="700" fill="#1B1B1A">E</text>
+              <text x="52" y="148" font-size="10" font-weight="700" fill="#1B1B1A">F</text>
+              <text x="192" y="149" font-size="10" font-weight="700" fill="#1B1B1A">G</text>
+              <text x="191" y="28" font-size="10" font-weight="700" fill="#1B1B1A">H</text>
+              <text x="83" y="49" font-size="10" font-weight="700" fill="#C85348">I</text>
+              <text x="137" y="121" font-size="10" font-weight="700" fill="#C85348">J</text>
+              <text x="169" y="52" font-size="10" font-weight="700" fill="#C85348">K</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. المقاطع المستوية لمكعب -->
+      <div>
+        <h3 class="lesson-subhead">2. المقاطع المستوية لمكعب</h3>
+        <div class="theorem-box">
+          <p style="font-weight:700;">
+            مقطع مكعب بمستو
+            <span class="math-inline" dir="ltr">$(P)$</span>
+            هو:
+          </p>
+          <ul style="margin:1mm 0;padding-right:5mm;list-style-type:disc;">
+            <li>
+              مربع إذا كان المستوي
+              <span class="math-inline" dir="ltr">$(P)$</span>
+              موازيا لأحد أوجه المكعب.
+            </li>
+            <li>
+              قطعة مستقيمة أو مستطيل إذا كان المستوي
+              <span class="math-inline" dir="ltr">$(P)$</span>
+              موازيا لأحد أحرف المكعب.
+            </li>
+            <li>
+              نقطة، مثلث، متوازي أضلاع، شبه منحرف، خماسي أو سداسي في الحالات الأخرى.
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 3. أمثلة -->
+      <div style="margin-top:2.5mm;">
+        <h3 class="lesson-subhead">3. أمثلة</h3>
+        <div class="examples-grid-3">
+          <!-- مثال 1 (يمين): المربع IJKL -->
+          <div>
+            <div class="fig-frame">
+              <svg viewBox="0 0 185 165" width="100%" height="auto" aria-label="مقطع المكعب مربع IJKL">
+                <line x1="56" y1="126" x2="22" y2="152" stroke="#5A7299" stroke-width="1" stroke-dasharray="3,2.5"/>
+                <line x1="56" y1="126" x2="162" y2="126" stroke="#5A7299" stroke-width="1" stroke-dasharray="3,2.5"/>
+                <line x1="56" y1="126" x2="56" y2="20" stroke="#5A7299" stroke-width="1" stroke-dasharray="3,2.5"/>
+                <rect x="22" y="46" width="106" height="106" fill="none" stroke="#5A7299" stroke-width="1.2"/>
+                <polyline points="22,46 56,20 162,20 128,46" fill="none" stroke="#5A7299" stroke-width="1.2"/>
+                <polyline points="162,20 162,126 128,152" fill="none" stroke="#5A7299" stroke-width="1.2"/>
+                <!-- المربع IJKL: I=(75,46), J=(75,152), K=(109,126), L=(109,20) -->
+                <polygon points="75,46 75,152 109,126 109,20" fill="#E39D65" fill-opacity="0.18" stroke="#D98744" stroke-width="1.2"/>
+                <line x1="75" y1="152" x2="109" y2="126" stroke="#D98744" stroke-width="1.1" stroke-dasharray="3,2"/>
+                <line x1="109" y1="126" x2="109" y2="20" stroke="#D98744" stroke-width="1.1" stroke-dasharray="3,2"/>
+                <text x="12" y="49" font-size="9" font-weight="700" fill="#1B1B1A">A</text>
+                <text x="12" y="156" font-size="9" font-weight="700" fill="#1B1B1A">B</text>
+                <text x="127" y="161" font-size="9" font-weight="700" fill="#1B1B1A">C</text>
+                <text x="131" y="50" font-size="9" font-weight="700" fill="#1B1B1A">D</text>
+                <text x="48" y="17" font-size="9" font-weight="700" fill="#1B1B1A">E</text>
+                <text x="46" y="131" font-size="9" font-weight="700" fill="#1B1B1A">F</text>
+                <text x="165" y="130" font-size="9" font-weight="700" fill="#1B1B1A">G</text>
+                <text x="164" y="21" font-size="9" font-weight="700" fill="#1B1B1A">H</text>
+                <text x="73" y="42" font-size="9" font-weight="700" fill="#D98744">I</text>
+                <text x="72" y="161" font-size="9" font-weight="700" fill="#D98744">J</text>
+                <text x="108" y="122" font-size="9" font-weight="700" fill="#D98744">K</text>
+                <text x="106" y="15" font-size="9" font-weight="700" fill="#D98744">L</text>
+              </svg>
+            </div>
+            <p class="ex-fig-caption">
+              المستوي <span class="math-inline" dir="ltr">$(LIJ)$</span> يوازي الوجه <span class="math-inline" dir="ltr">$ABFE$</span><br/>
+              مقطع المكعب هو المربع <span class="math-inline" dir="ltr">$IJKL$</span>
+            </p>
+          </div>
+
+          <!-- مثال 2 (وسط): المستطيل IJKL -->
+          <div>
+            <div class="fig-frame">
+              <svg viewBox="0 0 185 165" width="100%" height="auto" aria-label="مقطع المكعب مستطيل IJKL">
+                <line x1="56" y1="126" x2="22" y2="152" stroke="#5A7299" stroke-width="1" stroke-dasharray="3,2.5"/>
+                <line x1="56" y1="126" x2="162" y2="126" stroke="#5A7299" stroke-width="1" stroke-dasharray="3,2.5"/>
+                <line x1="56" y1="126" x2="56" y2="20" stroke="#5A7299" stroke-width="1" stroke-dasharray="3,2.5"/>
+                <rect x="22" y="46" width="106" height="106" fill="none" stroke="#5A7299" stroke-width="1.2"/>
+                <polyline points="22,46 56,20 162,20 128,46" fill="none" stroke="#5A7299" stroke-width="1.2"/>
+                <polyline points="162,20 162,126 128,152" fill="none" stroke="#5A7299" stroke-width="1.2"/>
+                <!-- المستطيل IJKL: I على [EF]، J على [HG]، K على [CG]، L على [BF] -->
+                <polygon points="56,105 162,105 138,144 32,144" fill="#E39D65" fill-opacity="0.18" stroke="#D98744" stroke-width="1.1"/>
+                <line x1="56" y1="105" x2="162" y2="105" stroke="#D98744" stroke-width="1.1" stroke-dasharray="3,2"/>
+                <line x1="56" y1="105" x2="32" y2="144" stroke="#D98744" stroke-width="1.1" stroke-dasharray="3,2"/>
+                <line x1="32" y1="144" x2="138" y2="144" stroke="#D98744" stroke-width="1.1" stroke-dasharray="3,2"/>
+                <text x="12" y="49" font-size="9" font-weight="700" fill="#1B1B1A">A</text>
+                <text x="12" y="156" font-size="9" font-weight="700" fill="#1B1B1A">B</text>
+                <text x="127" y="161" font-size="9" font-weight="700" fill="#1B1B1A">C</text>
+                <text x="131" y="50" font-size="9" font-weight="700" fill="#1B1B1A">D</text>
+                <text x="48" y="17" font-size="9" font-weight="700" fill="#1B1B1A">E</text>
+                <text x="46" y="131" font-size="9" font-weight="700" fill="#1B1B1A">F</text>
+                <text x="165" y="130" font-size="9" font-weight="700" fill="#1B1B1A">G</text>
+                <text x="164" y="21" font-size="9" font-weight="700" fill="#1B1B1A">H</text>
+                <text x="47" y="106" font-size="9" font-weight="700" fill="#D98744">I</text>
+                <text x="150" y="106" font-size="9" font-weight="700" fill="#D98744">J</text>
+                <text x="142" y="150" font-size="9" font-weight="700" fill="#D98744">K</text>
+                <text x="27" y="143" font-size="9" font-weight="700" fill="#D98744">L</text>
+              </svg>
+            </div>
+            <p class="ex-fig-caption">
+              المستوي <span class="math-inline" dir="ltr">$(IJK)$</span> يوازي الحرف <span class="math-inline" dir="ltr">$[BC]$</span><br/>
+              مقطع المكعب هو المستطيل <span class="math-inline" dir="ltr">$IJKL$</span>
+            </p>
+          </div>
+
+          <!-- مثال 3 (يسار): الخماسي IJKLM -->
+          <div>
+            <div class="fig-frame">
+              <svg viewBox="0 0 185 165" width="100%" height="auto" aria-label="مقطع المكعب خماسي IJKLM">
+                <line x1="56" y1="126" x2="22" y2="152" stroke="#5A7299" stroke-width="1" stroke-dasharray="3,2.5"/>
+                <line x1="56" y1="126" x2="162" y2="126" stroke="#5A7299" stroke-width="1" stroke-dasharray="3,2.5"/>
+                <line x1="56" y1="126" x2="56" y2="20" stroke="#5A7299" stroke-width="1" stroke-dasharray="3,2.5"/>
+                <rect x="22" y="46" width="106" height="106" fill="none" stroke="#5A7299" stroke-width="1.2"/>
+                <polyline points="22,46 56,20 162,20 128,46" fill="none" stroke="#5A7299" stroke-width="1.2"/>
+                <polyline points="162,20 162,126 128,152" fill="none" stroke="#5A7299" stroke-width="1.2"/>
+                <!-- الخماسي IJKLM: I=(140,20) على [EH], J=(32,38) على [AE], K=(102,152) على [BC], L=(146,138) على [CG], M=(162,62) على [HG] -->
+                <polygon points="140,20 32,38 32,66 102,152 146,138 162,62" fill="none" stroke="none"/>
+                <polygon points="140,20 32,56 102,152 146,138 162,62" fill="#E39D65" fill-opacity="0.18" stroke="#D98744" stroke-width="1.2"/>
+                <line x1="146" y1="138" x2="162" y2="62" stroke="#D98744" stroke-width="1.1" stroke-dasharray="3,2"/>
+                <text x="12" y="49" font-size="9" font-weight="700" fill="#1B1B1A">A</text>
+                <text x="12" y="156" font-size="9" font-weight="700" fill="#1B1B1A">B</text>
+                <text x="127" y="161" font-size="9" font-weight="700" fill="#1B1B1A">C</text>
+                <text x="131" y="50" font-size="9" font-weight="700" fill="#1B1B1A">D</text>
+                <text x="48" y="17" font-size="9" font-weight="700" fill="#1B1B1A">E</text>
+                <text x="46" y="131" font-size="9" font-weight="700" fill="#1B1B1A">F</text>
+                <text x="165" y="130" font-size="9" font-weight="700" fill="#1B1B1A">G</text>
+                <text x="164" y="21" font-size="9" font-weight="700" fill="#1B1B1A">H</text>
+                <text x="137" y="15" font-size="9" font-weight="700" fill="#D98744">I</text>
+                <text x="27" y="68" font-size="9" font-weight="700" fill="#D98744">J</text>
+                <text x="98" y="162" font-size="9" font-weight="700" fill="#D98744">K</text>
+                <text x="148" y="148" font-size="9" font-weight="700" fill="#D98744">L</text>
+                <text x="166" y="66" font-size="9" font-weight="700" fill="#D98744">M</text>
+              </svg>
+            </div>
+            <p class="ex-fig-caption">
+              مقطع المكعب بالمستوي <span class="math-inline" dir="ltr">$(IJK)$</span><br/>
+              هو الخماسي <span class="math-inline" dir="ltr">$IJKLM$</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="page-footer"><span class="page-num">233</span></footer>
+  </section>
+</div>
+
+<!-- ==================== ص 234 (ص 241 مطبوع) — طرائق ==================== -->
+<div class="page-spread" id="page-p234" data-page-label="ص 234 — الزوايا الموجّهة">
+  <section class="textbook-page ch09-p230" aria-label="الصفحة 234">
+    <div>
+      <header class="onps-header">
+        <div class="onps-banner" style="background:#2D6F9E;color:#fff;">طرائق</div>
+        <span class="onps-chap-badge pos-left">9</span>
+      </header>
+
+      <!-- تمرين محلول 1 -->
+      <div style="margin-bottom:3.5mm;">
+        <div class="split-row" style="align-items:flex-end;margin-bottom:2mm;">
+          <div class="split-text">
+            <span class="solved-tag">تمرين محلول 1</span>
+            <div class="problem-box" style="margin-bottom:0;">
+              <p>
+                <span class="math-inline" dir="ltr">$ABCDEFGH$</span>
+                مكعب.
+                <span class="math-inline" dir="ltr">$I$</span>
+                ،
+                <span class="math-inline" dir="ltr">$J$</span>
+                و
+                <span class="math-inline" dir="ltr">$K$</span>
+                ثلاث نقط تنتمي على الترتيب إلى الأحرف
+                <span class="math-inline" dir="ltr">$[AB]$</span>
+                ،
+                <span class="math-inline" dir="ltr">$[EF]$</span>
+                و
+                <span class="math-inline" dir="ltr">$[FG]$</span>
+                .
+              </p>
+              <p style="padding-right:3mm;">
+                1. عين تقاطع المستوي
+                <span class="math-inline" dir="ltr">$(IJK)$</span>
+                مع الأوجه
+                <span class="math-inline" dir="ltr">$(ABFE)$</span>
+                ،
+                <span class="math-inline" dir="ltr">$(EFGH)$</span>
+                و
+                <span class="math-inline" dir="ltr">$(ABCD)$</span>
+                .
+              </p>
+              <p style="padding-right:3mm;">
+                2. أنشئ مقطع المكعب
+                <span class="math-inline" dir="ltr">$ABCDEFGH$</span>
+                بالمستوي
+                <span class="math-inline" dir="ltr">$(IJK)$</span>
+                .
+              </p>
+            </div>
+          </div>
+
+          <div class="split-fig">
+            <div class="fig-frame">
+              <svg viewBox="0 0 135 120" width="34mm" height="auto" aria-label="معطيات التمرين المحلول 1">
+                <line x1="40" y1="90" x2="14" y2="108" stroke="#5A7299" stroke-width="1" stroke-dasharray="3,2"/>
+                <line x1="40" y1="90" x2="118" y2="90" stroke="#5A7299" stroke-width="1" stroke-dasharray="3,2"/>
+                <line x1="40" y1="90" x2="40" y2="16" stroke="#5A7299" stroke-width="1" stroke-dasharray="3,2"/>
+                <rect x="14" y="34" width="78" height="74" fill="none" stroke="#5A7299" stroke-width="1.1"/>
+                <polyline points="14,34 40,16 118,16 92,34" fill="none" stroke="#5A7299" stroke-width="1.1"/>
+                <polyline points="118,16 118,90 92,108" fill="none" stroke="#5A7299" stroke-width="1.1"/>
+                <circle cx="52" cy="108" r="1.7" fill="#C86335"/>
+                <circle cx="48" cy="34" r="1.7" fill="#C86335"/>
+                <circle cx="105" cy="25" r="1.7" fill="#C86335"/>
+                <text x="6" y="112" font-size="8" font-weight="700">A</text>
+                <text x="92" y="116" font-size="8" font-weight="700">B</text>
+                <text x="120" y="94" font-size="8" font-weight="700">C</text>
+                <text x="41" y="98" font-size="8" font-weight="700">D</text>
+                <text x="6" y="36" font-size="8" font-weight="700">E</text>
+                <text x="93" y="42" font-size="8" font-weight="700">F</text>
+                <text x="120" y="18" font-size="8" font-weight="700">G</text>
+                <text x="35" y="13" font-size="8" font-weight="700">H</text>
+                <text x="50" y="117" font-size="8" font-weight="700" fill="#C86335">I</text>
+                <text x="45" y="30" font-size="8" font-weight="700" fill="#C86335">J</text>
+                <text x="102" y="21" font-size="8" font-weight="700" fill="#C86335">K</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="split-row">
+          <div class="split-text">
+            <p><span class="lbl-sol">حل:</span></p>
+            <p>
+              1. تنتمي
+              <span class="math-inline" dir="ltr">$I$</span>
+              و
+              <span class="math-inline" dir="ltr">$J$</span>
+              إلى المستوي
+              <span class="math-inline" dir="ltr">$(IJK)$</span>
+              و إلى الوجه
+              <span class="math-inline" dir="ltr">$(ABFE)$</span>
+              .
+            </p>
+            <p>
+              و منه المستوي
+              <span class="math-inline" dir="ltr">$(IJK)$</span>
+              يقطع الوجه
+              <span class="math-inline" dir="ltr">$(ABFE)$</span>
+              وفق القطعة
+              <span class="math-inline" dir="ltr">$[IJ]$</span>
+              .
+            </p>
+            <p>
+              كذلك المستوي
+              <span class="math-inline" dir="ltr">$(IJK)$</span>
+              يقطع الوجه
+              <span class="math-inline" dir="ltr">$(EFGH)$</span>
+              وفق القطعة
+              <span class="math-inline" dir="ltr">$[JK]$</span>
+              .
+            </p>
+            <p>
+              المستوي
+              <span class="math-inline" dir="ltr">$(IJK)$</span>
+              يقطع المستويين المتوازيين
+              <span class="math-inline" dir="ltr">$(EFGH)$</span>
+              و
+              <span class="math-inline" dir="ltr">$(ABCD)$</span>
+              وفق مستقيمين متوازيين. المستقيم الذي يمر من
+              <span class="math-inline" dir="ltr">$I$</span>
+              و الموازي للمستقيم
+              <span class="math-inline" dir="ltr">$(JK)$</span>
+              يقطع
+              <span class="math-inline" dir="ltr">$(BC)$</span>
+              في النقطة
+              <span class="math-inline" dir="ltr">$L$</span>
+              . إذن
+              <span class="math-inline" dir="ltr">$(IJK)$</span>
+              يقطع
+              <span class="math-inline" dir="ltr">$(ABCD)$</span>
+              وفق
+              <span class="math-inline" dir="ltr">$[IL]$</span>
+              .
+            </p>
+            <p>
+              2. المستوي
+              <span class="math-inline" dir="ltr">$(IJK)$</span>
+              يقطع الوجه
+              <span class="math-inline" dir="ltr">$(BCGF)$</span>
+              وفق القطعة
+              <span class="math-inline" dir="ltr">$[KL]$</span>
+              .
+            </p>
+            <p>
+              مقطع المكعب
+              <span class="math-inline" dir="ltr">$ABCDEFGH$</span>
+              بالمستوي
+              <span class="math-inline" dir="ltr">$(IJK)$</span>
+              هو الرباعي
+              <span class="math-inline" dir="ltr">$IJKL$</span>
+            </p>
+          </div>
+
+          <div class="split-fig">
+            <div class="fig-frame">
+              <svg viewBox="0 0 190 175" width="50mm" height="auto" aria-label="إنشاء مقطع المكعب IJKL في التمرين المحلول 1">
+                <line x1="58" y1="128" x2="22" y2="155" stroke="#5A7299" stroke-width="1.1" stroke-dasharray="3,2.5"/>
+                <line x1="58" y1="128" x2="165" y2="128" stroke="#5A7299" stroke-width="1.1" stroke-dasharray="3,2.5"/>
+                <line x1="58" y1="128" x2="58" y2="20" stroke="#5A7299" stroke-width="1.1" stroke-dasharray="3,2.5"/>
+                <rect x="22" y="48" width="107" height="107" fill="none" stroke="#5A7299" stroke-width="1.2"/>
+                <polyline points="22,48 58,20 165,20 129,48" fill="none" stroke="#5A7299" stroke-width="1.2"/>
+                <polyline points="165,20 165,128 129,155" fill="none" stroke="#5A7299" stroke-width="1.2"/>
+                <!-- الرباعي IJKL: I=(68,155)، J=(68,48)، K=(146,35)، L=(148,141) -->
+                <polygon points="68,155 68,48 146,35 148,141" fill="#E39D65" fill-opacity="0.2" stroke="#D98744" stroke-width="1.3"/>
+                <line x1="68" y1="155" x2="148" y2="141" stroke="#D98744" stroke-width="1.2" stroke-dasharray="3,2"/>
+                <text x="12" y="159" font-size="9.5" font-weight="700">A</text>
+                <text x="128" y="165" font-size="9.5" font-weight="700">B</text>
+                <text x="168" y="131" font-size="9.5" font-weight="700">C</text>
+                <text x="58" y="140" font-size="9.5" font-weight="700">D</text>
+                <text x="11" y="51" font-size="9.5" font-weight="700">E</text>
+                <text x="131" y="56" font-size="9.5" font-weight="700">F</text>
+                <text x="166" y="21" font-size="9.5" font-weight="700">G</text>
+                <text x="51" y="15" font-size="9.5" font-weight="700">H</text>
+                <text x="66" y="167" font-size="9.5" font-weight="700" fill="#D98744">I</text>
+                <text x="66" y="42" font-size="9.5" font-weight="700" fill="#D98744">J</text>
+                <text x="142" y="29" font-size="9.5" font-weight="700" fill="#D98744">K</text>
+                <text x="151" y="151" font-size="9.5" font-weight="700" fill="#D98744">L</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- تمرين محلول 2 -->
+      <div>
+        <span class="solved-tag">تمرين محلول 2</span>
+        <div class="problem-box">
+          <p>
+            <span class="math-inline" dir="ltr">$ABCDEFGH$</span>
+            مكعب.
+            <span class="math-inline" dir="ltr">$I$</span>
+            نقطة من الحرف
+            <span class="math-inline" dir="ltr">$[AB]$</span>
+            حيث
+            <span class="math-inline" dir="ltr">$AI = \dfrac{1}{3}AB$</span>
+          </p>
+          <p style="text-align:center;">
+            أنشئ مقطع المكعب
+            <span class="math-inline" dir="ltr">$ABCDEFGH$</span>
+            بالمستوي
+            <span class="math-inline" dir="ltr">$(ICH)$</span>
+            .
+          </p>
+        </div>
+
+        <div class="split-row">
+          <div class="split-text">
+            <p><span class="lbl-sol">حل:</span></p>
+            <p>
+              بما أن المستويين
+              <span class="math-inline" dir="ltr">$(ABFE)$</span>
+              و
+              <span class="math-inline" dir="ltr">$(DCGH)$</span>
+              متوازيان فإن المستوي
+              <span class="math-inline" dir="ltr">$(ICH)$</span>
+              يقطع الوجهين
+              <span class="math-inline" dir="ltr">$ABFE$</span>
+              و
+              <span class="math-inline" dir="ltr">$DCGH$</span>
+              وفق مستقيمين متوازيين.
+            </p>
+            <p>
+              ننشئ النقطة
+              <span class="math-inline" dir="ltr">$J$</span>
+              من القطعة
+              <span class="math-inline" dir="ltr">$[AE]$</span>
+              حيث
+              <span class="math-inline" dir="ltr">$(IJ) // (CH)$</span>
+              .
+            </p>
+            <p>
+              لدينا
+              <span class="math-inline" dir="ltr">$AJ = \dfrac{1}{3}AE$</span>
+            </p>
+            <p>
+              المستقيمان
+              <span class="math-inline" dir="ltr">$(IC)$</span>
+              و
+              <span class="math-inline" dir="ltr">$(AD)$</span>
+              يتقاطعان في نقطة
+              <span class="math-inline" dir="ltr">$K$</span>
+              .
+            </p>
+            <p>
+              المستقيمان
+              <span class="math-inline" dir="ltr">$(HJ)$</span>
+              و
+              <span class="math-inline" dir="ltr">$(AD)$</span>
+              يتقاطعان كذلك في النقطة
+              <span class="math-inline" dir="ltr">$K$</span>
+              .
+            </p>
+            <p>
+              و منه المستوي
+              <span class="math-inline" dir="ltr">$(ICH)$</span>
+              يقطع الوجه
+              <span class="math-inline" dir="ltr">$ADHE$</span>
+              وفق القطعة
+              <span class="math-inline" dir="ltr">$[HJ]$</span>
+              .
+            </p>
+            <p>
+              إذن مقطع المكعب
+              <span class="math-inline" dir="ltr">$ABCDEFGH$</span>
+              بالمستوي
+              <span class="math-inline" dir="ltr">$(ICH)$</span>
+              هو شبه المنحرف المتساوي الساقين و الذي قاعدتاه
+              <span class="math-inline" dir="ltr">$(CH)$</span>
+              و
+              <span class="math-inline" dir="ltr">$(IJ)$</span>
+              .
+            </p>
+          </div>
+
+          <div class="split-fig">
+            <div class="fig-frame">
+              <svg viewBox="0 0 195 170" width="52mm" height="auto" aria-label="إنشاء مقطع المكعب شبه المنحرف IJHC">
+                <!-- المكعب: A=(44,142), B=(136,142), F=(136,48), E=(44,48), D=(76,118), C=(168,118), G=(168,24), H=(76,24) -->
+                <line x1="76" y1="118" x2="44" y2="142" stroke="#5A7299" stroke-width="1" stroke-dasharray="3,2.5"/>
+                <line x1="76" y1="118" x2="168" y2="118" stroke="#5A7299" stroke-width="1" stroke-dasharray="3,2.5"/>
+                <line x1="76" y1="118" x2="76" y2="24" stroke="#5A7299" stroke-width="1" stroke-dasharray="3,2.5"/>
+                <rect x="44" y="48" width="92" height="94" fill="none" stroke="#5A7299" stroke-width="1.2"/>
+                <polyline points="44,48 76,24 168,24 136,48" fill="none" stroke="#5A7299" stroke-width="1.2"/>
+                <polyline points="168,24 168,118 136,142" fill="none" stroke="#5A7299" stroke-width="1.2"/>
+                <!-- امتداد (DA) و (CI) و (HJ) نحو K -->
+                <!-- K=(14,164.5) -->
+                <line x1="44" y1="142" x2="14" y2="164.5" stroke="#5A7299" stroke-width="1.1"/>
+                <line x1="168" y1="118" x2="14" y2="164.5" stroke="#D98744" stroke-width="1.1"/>
+                <line x1="76" y1="24" x2="14" y2="164.5" stroke="#D98744" stroke-width="1.1"/>
+                <!-- شبه المنحرف IJHC: I=(74.6,142), J=(44,111), H=(76,24), C=(168,118) -->
+                <polygon points="74.6,142 44,111 76,24 168,118" fill="#E39D65" fill-opacity="0.18" stroke="#D98744" stroke-width="1.2"/>
+                <line x1="76" y1="24" x2="168" y2="118" stroke="#D98744" stroke-width="1.2" stroke-dasharray="3,2"/>
+                <line x1="44" y1="111" x2="76" y2="24" stroke="#D98744" stroke-width="1.2" stroke-dasharray="3,2"/>
+                <text x="45" y="139" font-size="9" font-weight="700">A</text>
+                <text x="137" y="150" font-size="9" font-weight="700">B</text>
+                <text x="171" y="122" font-size="9" font-weight="700">C</text>
+                <text x="79" y="116" font-size="9" font-weight="700">D</text>
+                <text x="34" y="51" font-size="9" font-weight="700">E</text>
+                <text x="139" y="53" font-size="9" font-weight="700">F</text>
+                <text x="171" y="25" font-size="9" font-weight="700">G</text>
+                <text x="72" y="19" font-size="9" font-weight="700">H</text>
+                <text x="73" y="153" font-size="9" font-weight="700" fill="#D98744">I</text>
+                <text x="33" y="113" font-size="9" font-weight="700" fill="#D98744">J</text>
+                <text x="16" y="160" font-size="9" font-weight="700" fill="#1B1B1A">K</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="page-footer"><span class="page-num">234</span></footer>
+  </section>
+</div>
+
+<!-- ==================== ص 235 (ص 242 مطبوع) — الدرس ==================== -->
+<div class="page-spread" id="page-p235" data-page-label="ص 235 — الزوايا الموجّهة">
+  <section class="textbook-page ch09-p230" aria-label="الصفحة 235">
+    <div>
+      <header class="onps-header">
+        <div class="onps-banner" style="background:#6D5D8A;color:#fff;">الدرس</div>
+        <span class="onps-chap-badge pos-right">9</span>
+      </header>
+
+      <h2 class="lesson-main-title">
+        <span style="color:#9E3C2D;">✦</span>
+        <span>إنشاء مقطع رباعي وجوه بمستو</span>
+      </h2>
+
+      <!-- 1. تمهيد -->
+      <div class="split-row" style="margin-bottom:3mm;">
+        <div class="split-text">
+          <h3 class="lesson-subhead">1. تمهيد</h3>
+          <p>
+            نعتبر رباعي الوجوه
+            <span class="math-inline" dir="ltr">$ABCD$</span>
+            و لتكن النقط
+            <span class="math-inline" dir="ltr">$I$</span>
+            ،
+            <span class="math-inline" dir="ltr">$J$</span>
+            و
+            <span class="math-inline" dir="ltr">$K$</span>
+            حيث
+            <span class="math-inline" dir="ltr">$I \in [AB]$</span>
+            ،
+            <span class="math-inline" dir="ltr">$J \in [AC]$</span>
+            و
+            <span class="math-inline" dir="ltr">$K \in [AD]$</span>
+            .
+          </p>
+          <p>
+            من الواضح جدا أن المستوي
+            <span class="math-inline" dir="ltr">$(IJK)$</span>
+            يقطع رباعي الوجوه
+            <span class="math-inline" dir="ltr">$ABCD$</span>
+            وفق المثلث
+            <span class="math-inline" dir="ltr">$IJK$</span>
+            .
+          </p>
+          <p>
+            نقول أن مقطع رباعي الوجوه
+            <span class="math-inline" dir="ltr">$ABCD$</span>
+            بالمستوي
+            <span class="math-inline" dir="ltr">$(IJK)$</span>
+            هو المثلث
+            <span class="math-inline" dir="ltr">$IJK$</span>
+            .
+          </p>
+        </div>
+
+        <div class="split-fig">
+          <div class="fig-frame">
+            <svg viewBox="0 0 210 190" width="58mm" height="auto" aria-label="مقطع رباعي الوجوه بالمثلث IJK">
+              <!-- A=(105,18), B=(25,146), C=(125,172), D=(178,125) -->
+              <line x1="25" y1="146" x2="178" y2="125" stroke="#5A7299" stroke-width="1.2" stroke-dasharray="4,3"/>
+              <polygon points="105,18 25,146 125,172" fill="none" stroke="#5A7299" stroke-width="1.3"/>
+              <polyline points="105,18 178,125 125,172" fill="none" stroke="#5A7299" stroke-width="1.3"/>
+              <!-- I على [AB], J على [AC], K على [AD] -->
+              <!-- I=(65,82), J=(115,95), K=(142,72) -->
+              <polygon points="65,82 115,95 142,72" fill="#E39D65" fill-opacity="0.2" stroke="#D98744" stroke-width="1.3"/>
+              <line x1="65" y1="82" x2="142" y2="72" stroke="#D98744" stroke-width="1.2" stroke-dasharray="3,2"/>
+              <text x="103" y="13" font-size="10" font-weight="700">A</text>
+              <text x="14" y="149" font-size="10" font-weight="700">B</text>
+              <text x="123" y="185" font-size="10" font-weight="700">C</text>
+              <text x="182" y="128" font-size="10" font-weight="700">D</text>
+              <text x="53" y="81" font-size="10" font-weight="700" fill="#D98744">I</text>
+              <text x="107" y="109" font-size="10" font-weight="700" fill="#D98744">J</text>
+              <text x="146" y="70" font-size="10" font-weight="700" fill="#D98744">K</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. المقاطع المستوية لرباعي وجوه -->
+      <div>
+        <h3 class="lesson-subhead">2. المقاطع المستوية لرباعي وجوه</h3>
+        <div class="theorem-box">
+          <p style="font-weight:700;">
+            مقطع رباعي وجوه بمستو
+            <span class="math-inline" dir="ltr">$(P)$</span>
+            هو:
+          </p>
+          <ul style="margin:1mm 0;padding-right:5mm;list-style-type:disc;">
+            <li>
+              نقطة أو مثلث إذا كان المستوي
+              <span class="math-inline" dir="ltr">$(P)$</span>
+              موازيا لأحد أوجه رباعي الوجوه.
+            </li>
+            <li>
+              نقطة، قطعة مستقيمة، مثلث أو رباعي في الحالات الأخرى.
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 3. أمثلة -->
+      <div style="margin-top:2.5mm;">
+        <h3 class="lesson-subhead">3. أمثلة</h3>
+        <div class="examples-grid-2">
+          <!-- مثال 1 (يمين): المثلث IJL -->
+          <div>
+            <div class="fig-frame">
+              <svg viewBox="0 0 215 185" width="100%" height="auto" aria-label="مقطع رباعي الوجوه المثلث IJL">
+                <line x1="30" y1="142" x2="178" y2="120" stroke="#5A7299" stroke-width="1.2" stroke-dasharray="4,3"/>
+                <polygon points="104,18 30,142 126,168" fill="none" stroke="#5A7299" stroke-width="1.3"/>
+                <polyline points="104,18 178,120 126,168" fill="none" stroke="#5A7299" stroke-width="1.3"/>
+                <!-- IJL موازٍ للوجه BCD: I=(67,80), J=(115,93), L=(141,69) -->
+                <polygon points="67,80 115,93 141,69" fill="#E39D65" fill-opacity="0.2" stroke="#D98744" stroke-width="1.3"/>
+                <line x1="67" y1="80" x2="141" y2="69" stroke="#D98744" stroke-width="1.2" stroke-dasharray="3,2"/>
+                <text x="102" y="13" font-size="10" font-weight="700">A</text>
+                <text x="18" y="146" font-size="10" font-weight="700">B</text>
+                <text x="124" y="180" font-size="10" font-weight="700">C</text>
+                <text x="182" y="124" font-size="10" font-weight="700">D</text>
+                <text x="55" y="79" font-size="10" font-weight="700" fill="#D98744">I</text>
+                <text x="115" y="106" font-size="10" font-weight="700" fill="#D98744">J</text>
+                <text x="145" y="67" font-size="10" font-weight="700" fill="#D98744">L</text>
+              </svg>
+            </div>
+            <p class="ex-fig-caption">
+              المستوي <span class="math-inline" dir="ltr">$(LIJ)$</span> يوازي الوجه <span class="math-inline" dir="ltr">$BCD$</span><br/>
+              مقطع رباعي الوجوه هو المثلث <span class="math-inline" dir="ltr">$IJL$</span>
+            </p>
+          </div>
+
+          <!-- مثال 2 (يسار): الرباعي IJKL -->
+          <div>
+            <div class="fig-frame">
+              <svg viewBox="0 0 215 185" width="100%" height="auto" aria-label="مقطع رباعي الوجوه الرباعي IJKL">
+                <line x1="30" y1="142" x2="178" y2="120" stroke="#5A7299" stroke-width="1.2" stroke-dasharray="4,3"/>
+                <polygon points="104,18 30,142 126,168" fill="none" stroke="#5A7299" stroke-width="1.3"/>
+                <polyline points="104,18 178,120 126,168" fill="none" stroke="#5A7299" stroke-width="1.3"/>
+                <!-- الرباعي IJKL: I=(62,88) على [AB], J=(115,93) على [AC], K=(152,144) على [CD], L=(82,134) على [BD] -->
+                <polygon points="62,88 115,93 152,144 82,134" fill="#E39D65" fill-opacity="0.2" stroke="#D98744" stroke-width="1.2"/>
+                <line x1="152" y1="144" x2="82" y2="134" stroke="#D98744" stroke-width="1.2" stroke-dasharray="3,2"/>
+                <line x1="82" y1="134" x2="62" y2="88" stroke="#D98744" stroke-width="1.2" stroke-dasharray="3,2"/>
+                <text x="102" y="13" font-size="10" font-weight="700">A</text>
+                <text x="18" y="146" font-size="10" font-weight="700">B</text>
+                <text x="124" y="180" font-size="10" font-weight="700">C</text>
+                <text x="182" y="124" font-size="10" font-weight="700">D</text>
+                <text x="50" y="88" font-size="10" font-weight="700" fill="#D98744">I</text>
+                <text x="119" y="89" font-size="10" font-weight="700" fill="#D98744">J</text>
+                <text x="157" y="152" font-size="10" font-weight="700" fill="#D98744">K</text>
+                <text x="72" y="132" font-size="10" font-weight="700" fill="#D98744">L</text>
+              </svg>
+            </div>
+            <p class="ex-fig-caption">
+              المستوي <span class="math-inline" dir="ltr">$(IJK)$</span> يقطع رباعي الوجوه<br/>
+              وفق الرباعي <span class="math-inline" dir="ltr">$IJKL$</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="page-footer"><span class="page-num">235</span></footer>
+  </section>
+</div>
+
+<!-- ==================== ص 236 (ص 243 مطبوع) — طرائق ==================== -->
+<div class="page-spread" id="page-p236" data-page-label="ص 236 — الزوايا الموجّهة">
+  <section class="textbook-page ch09-p230" aria-label="الصفحة 236">
+    <div>
+      <header class="onps-header">
+        <div class="onps-banner" style="background:#2D6F9E;color:#fff;">طرائق</div>
+        <span class="onps-chap-badge pos-left">9</span>
+      </header>
+
+      <!-- تمرين محلول 1 -->
+      <div style="margin-bottom:3mm;">
+        <div class="split-row" style="align-items:flex-end;margin-bottom:1.8mm;">
+          <div class="split-text">
+            <span class="solved-tag">تمرين محلول 1</span>
+            <div class="problem-box" style="margin-bottom:0;">
+              <p>
+                <span class="math-inline" dir="ltr">$ABCD$</span>
+                رباعي وجوه .
+                <span class="math-inline" dir="ltr">$J$</span>
+                نقطة من الحرف
+                <span class="math-inline" dir="ltr">$[AC]$</span>
+              </p>
+              <p>
+                أنشئ مقطع رباعي الوجوه
+                <span class="math-inline" dir="ltr">$ABCD$</span>
+                بالمستوي
+                <span class="math-inline" dir="ltr">$(P)$</span>
+                الذي يمر من النقطة
+                <span class="math-inline" dir="ltr">$J$</span>
+                و الموازي للمستقيمين
+                <span class="math-inline" dir="ltr">$(AB)$</span>
+                و
+                <span class="math-inline" dir="ltr">$(CD)$</span>
+                محددا طبيعته.
+              </p>
+            </div>
+          </div>
+
+          <div class="split-fig">
+            <div class="fig-frame">
+              <svg viewBox="0 0 135 110" width="34mm" height="auto" aria-label="معطيات التمرين المحلول 1">
+                <line x1="20" y1="86" x2="114" y2="72" stroke="#5A7299" stroke-width="1" stroke-dasharray="3,2"/>
+                <polygon points="66,14 20,86 80,100" fill="none" stroke="#5A7299" stroke-width="1.1"/>
+                <polyline points="66,14 114,72 80,100" fill="none" stroke="#5A7299" stroke-width="1.1"/>
+                <circle cx="72" cy="52" r="2" fill="#C86335"/>
+                <text x="64" y="11" font-size="8" font-weight="700">A</text>
+                <text x="11" y="89" font-size="8" font-weight="700">B</text>
+                <text x="79" y="108" font-size="8" font-weight="700">C</text>
+                <text x="117" y="75" font-size="8" font-weight="700">D</text>
+                <text x="76" y="51" font-size="8" font-weight="700" fill="#C86335">J</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="split-row">
+          <div class="split-text">
+            <p><span class="lbl-sol">حل:</span></p>
+            <p>
+              بما أن المستويين
+              <span class="math-inline" dir="ltr">$(P)$</span>
+              و
+              <span class="math-inline" dir="ltr">$(ABC)$</span>
+              يوازيان المستقيم
+              <span class="math-inline" dir="ltr">$(AB)$</span>
+              فإنهما يتقاطعان وفق مستقيم
+              <span class="math-inline" dir="ltr">$(JK)$</span>
+              يوازي المستقيم
+              <span class="math-inline" dir="ltr">$(AB)$</span>
+              .
+            </p>
+            <p>
+              نرسم المستقيم
+              <span class="math-inline" dir="ltr">$(JK)$</span>
+              الموازي للمستقيم
+              <span class="math-inline" dir="ltr">$(AB)$</span>
+              مع
+              <span class="math-inline" dir="ltr">$K \in [BC]$</span>
+            </p>
+            <p>
+              بإتباع نفس المنهجية نرسم المستقيم
+              <span class="math-inline" dir="ltr">$(IJ)$</span>
+              الموازي لـ
+              <span class="math-inline" dir="ltr">$(CD)$</span>
+              حيث
+              <span class="math-inline" dir="ltr">$I$</span>
+              نقطة من
+              <span class="math-inline" dir="ltr">$[AD]$</span>
+              . مقطع رباعي الوجوه
+              <span class="math-inline" dir="ltr">$ABCD$</span>
+              بالمستوي
+              <span class="math-inline" dir="ltr">$(P)$</span>
+              هو إذن الرباعي
+              <span class="math-inline" dir="ltr">$IJKL$</span>
+              .
+            </p>
+            <p>
+              بما أن
+              <span class="math-inline" dir="ltr">$(IL)$</span>
+              يوازي
+              <span class="math-inline" dir="ltr">$(AB)$</span>
+              و
+              <span class="math-inline" dir="ltr">$(KL)$</span>
+              يوازي
+              <span class="math-inline" dir="ltr">$(CD)$</span>
+              فإن المقطع
+              <span class="math-inline" dir="ltr">$IJKL$</span>
+              متوازي أضلاع.
+            </p>
+          </div>
+
+          <div class="split-fig">
+            <div class="fig-frame">
+              <svg viewBox="0 0 190 165" width="50mm" height="auto" aria-label="إنشاء متوازي الأضلاع IJKL في التمرين المحلول 1">
+                <!-- A=(95,16), B=(20,126), C=(105,152), D=(172,108) -->
+                <line x1="20" y1="126" x2="172" y2="108" stroke="#5A7299" stroke-width="1.1" stroke-dasharray="3,2.5"/>
+                <polygon points="95,16 20,126 105,152" fill="none" stroke="#5A7299" stroke-width="1.2"/>
+                <polyline points="95,16 172,108 105,152" fill="none" stroke="#5A7299" stroke-width="1.2"/>
+                <!-- J على [AC]: t=0.42 -> (99.2,73.1), K على [BC] بموازاة AB: (55.7,136.9), I على [AD] بموازاة CD: (127.3,54.6), L على [BD]: (83.8,118.4) -->
+                <polygon points="127.3,54.6 99.2,73.1 55.7,136.9 83.8,118.4" fill="#E39D65" fill-opacity="0.2" stroke="#D98744" stroke-width="1.3"/>
+                <line x1="55.7" y1="136.9" x2="83.8" y2="118.4" stroke="#D98744" stroke-width="1.2" stroke-dasharray="3,2"/>
+                <line x1="83.8" y1="118.4" x2="127.3" y2="54.6" stroke="#D98744" stroke-width="1.2" stroke-dasharray="3,2"/>
+                <text x="93" y="12" font-size="9" font-weight="700">A</text>
+                <text x="10" y="129" font-size="9" font-weight="700">B</text>
+                <text x="103" y="162" font-size="9" font-weight="700">C</text>
+                <text x="175" y="111" font-size="9" font-weight="700">D</text>
+                <text x="131" y="53" font-size="9" font-weight="700" fill="#D98744">I</text>
+                <text x="90" y="72" font-size="9" font-weight="700" fill="#D98744">J</text>
+                <text x="48" y="147" font-size="9" font-weight="700" fill="#D98744">K</text>
+                <text x="86" y="127" font-size="9" font-weight="700" fill="#D98744">L</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- تمرين محلول 2 -->
+      <div>
+        <span class="solved-tag">تمرين محلول 2</span>
+        <div class="problem-box">
+          <p>
+            <span class="math-inline" dir="ltr">$ABCD$</span>
+            رباعي وجوه.
+            <span class="math-inline" dir="ltr">$I$</span>
+            ،
+            <span class="math-inline" dir="ltr">$J$</span>
+            و
+            <span class="math-inline" dir="ltr">$K$</span>
+            ثلاث نقط تنتمي على الترتيب إلى الأحرف
+            <span class="math-inline" dir="ltr">$[BC]$</span>
+            ،
+            <span class="math-inline" dir="ltr">$[AC]$</span>
+            و
+            <span class="math-inline" dir="ltr">$[AD]$</span>
+            . المستقيمان
+            <span class="math-inline" dir="ltr">$(JK)$</span>
+            و
+            <span class="math-inline" dir="ltr">$(CD)$</span>
+            غير متوازيين.
+          </p>
+          <p style="padding-right:3mm;">
+            1. عين تقاطع المستوي
+            <span class="math-inline" dir="ltr">$(IJK)$</span>
+            مع الوجهين
+            <span class="math-inline" dir="ltr">$ABC$</span>
+            و
+            <span class="math-inline" dir="ltr">$ACD$</span>
+            .
+          </p>
+          <p style="padding-right:3mm;">
+            2. بين أن المستقيمين
+            <span class="math-inline" dir="ltr">$(JK)$</span>
+            و
+            <span class="math-inline" dir="ltr">$(CD)$</span>
+            يتقاطعان في نقطة
+            <span class="math-inline" dir="ltr">$M$</span>
+            و حيث أن المستقيم
+            <span class="math-inline" dir="ltr">$(IM)$</span>
+            محتوى في المستويين
+            <span class="math-inline" dir="ltr">$(IJK)$</span>
+            و
+            <span class="math-inline" dir="ltr">$(BCD)$</span>
+            . أنشئ مقطع رباعي الوجوه
+            <span class="math-inline" dir="ltr">$ABCD$</span>
+            بالمستوي
+            <span class="math-inline" dir="ltr">$(IJK)$</span>
+            .
+          </p>
+        </div>
+
+        <div class="split-row">
+          <div class="split-text">
+            <p><span class="lbl-sol">حل:</span></p>
+            <p>
+              1. المستوي
+              <span class="math-inline" dir="ltr">$(IJK)$</span>
+              يقطع الوجه
+              <span class="math-inline" dir="ltr">$ABC$</span>
+              وفق القطعة
+              <span class="math-inline" dir="ltr">$[IJ]$</span>
+              و الوجه
+              <span class="math-inline" dir="ltr">$ACD$</span>
+              وفق القطعة
+              <span class="math-inline" dir="ltr">$[JK]$</span>
+              .
+            </p>
+            <p>
+              2. المستقيمان
+              <span class="math-inline" dir="ltr">$(JK)$</span>
+              و
+              <span class="math-inline" dir="ltr">$(CD)$</span>
+              ينتميان إلى المستوي
+              <span class="math-inline" dir="ltr">$ACD$</span>
+              و بما أنهما غير متوازيين فهما متقاطعان في نقطة
+              <span class="math-inline" dir="ltr">$M$</span>
+              . النقطة
+              <span class="math-inline" dir="ltr">$I$</span>
+              تنتمي إلى المستويين
+              <span class="math-inline" dir="ltr">$(IJK)$</span>
+              و
+              <span class="math-inline" dir="ltr">$(BCD)$</span>
+              . كذلك النقطة
+              <span class="math-inline" dir="ltr">$M$</span>
+              تنتمي إلى المستويين
+              <span class="math-inline" dir="ltr">$(IJK)$</span>
+              و
+              <span class="math-inline" dir="ltr">$(BCD)$</span>
+              لأنها تنتمي إلى المستقيمين
+              <span class="math-inline" dir="ltr">$(JK)$</span>
+              و
+              <span class="math-inline" dir="ltr">$(CD)$</span>
+              . و منه المستقيم
+              <span class="math-inline" dir="ltr">$(IM)$</span>
+              محتوى في المستويين
+              <span class="math-inline" dir="ltr">$(IJK)$</span>
+              و
+              <span class="math-inline" dir="ltr">$(BCD)$</span>
+              .
+            </p>
+            <p>
+              3. يتقاطع المستقيمان
+              <span class="math-inline" dir="ltr">$(IM)$</span>
+              و
+              <span class="math-inline" dir="ltr">$(BD)$</span>
+              في نقطة
+              <span class="math-inline" dir="ltr">$L$</span>
+              . مقطع رباعي الوجوه
+              <span class="math-inline" dir="ltr">$ABCD$</span>
+              هو إذن الرباعي
+              <span class="math-inline" dir="ltr">$IJKL$</span>
+              .
+            </p>
+          </div>
+
+          <div class="split-fig">
+            <div class="fig-frame">
+              <svg viewBox="0 0 215 160" width="54mm" height="auto" aria-label="إنشاء مقطع رباعي الوجوه IJKL عبر نقطة التقاطع M">
+                <!-- A=(72,18), B=(18,118), C=(102,146), D=(142,114) -->
+                <line x1="18" y1="118" x2="142" y2="114" stroke="#5A7299" stroke-width="1.1" stroke-dasharray="3,2.5"/>
+                <polygon points="72,18 18,118 102,146" fill="none" stroke="#5A7299" stroke-width="1.2"/>
+                <polyline points="72,18 142,114 102,146" fill="none" stroke="#5A7299" stroke-width="1.2"/>
+                <!-- J على [AC] -> (83,64), K على [AD] -> (112,72) -->
+                <!-- تقاطع (JK) و (CD): M=(197,94.7) تقريبا -> مضبوط: على (CD) الممتد: C=(102,146) إلى D=(142,114) اتجاه (40,-32) -->
+                <!-- t=2 -> (182,82). على (JK): J=(83,60), K=(116,67.3) -> عند x=182: y=60 + (7.3/33)*99 = 81.9 -->
+                <line x1="142" y1="114" x2="195" y2="71.6" stroke="#5A7299" stroke-width="1.1"/>
+                <line x1="83" y1="60" x2="195" y2="84.8" stroke="#D98744" stroke-width="1.1"/>
+                <!-- I على [BC] -> (60,132)؛ المستقيم (IM) يقطع [BD] عند L: (60,132)->(182,82) مع (18,118)->(142,114) -->
+                <!-- تقاطع (IM) و (BD) عند L=(101.6,115.3) -->
+                <line x1="60" y1="132" x2="194" y2="77.1" stroke="#D98744" stroke-width="1.1" stroke-dasharray="3,2"/>
+                <!-- الرباعي IJKL -->
+                <polygon points="60,132 83,60 116,67.3 101.6,115.3" fill="#E39D65" fill-opacity="0.2" stroke="#D98744" stroke-width="1.3"/>
+                <line x1="60" y1="132" x2="101.6" y2="115.3" stroke="#D98744" stroke-width="1.2" stroke-dasharray="3,2"/>
+                <line x1="101.6" y1="115.3" x2="116" y2="67.3" stroke="#D98744" stroke-width="1.2" stroke-dasharray="3,2"/>
+                <circle cx="182" cy="82" r="2" fill="#D98744"/>
+                <text x="69" y="13" font-size="9" font-weight="700">A</text>
+                <text x="8" y="121" font-size="9" font-weight="700">B</text>
+                <text x="100" y="156" font-size="9" font-weight="700">C</text>
+                <text x="145" y="123" font-size="9" font-weight="700">D</text>
+                <text x="53" y="143" font-size="9" font-weight="700" fill="#D98744">I</text>
+                <text x="72" y="61" font-size="9" font-weight="700" fill="#D98744">J</text>
+                <text x="118" y="64" font-size="9" font-weight="700" fill="#D98744">K</text>
+                <text x="101" y="126" font-size="9" font-weight="700" fill="#D98744">L</text>
+                <text x="184" y="75" font-size="9" font-weight="700" fill="#1B1B1A">M</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="page-footer"><span class="page-num">236</span></footer>
+  </section>
+</div>

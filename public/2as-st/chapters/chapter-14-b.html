@@ -1,0 +1,965 @@
+<!-- ========================================================================
+     QED 2AS Digital Textbook — الصفحات 381 إلى 387 (ص 391-396 مطبوع — المحور 14: الاحتمالات)
+     Source: كتاب الرياضيات للسنة الثانية ثانوي (علوم تجريبية · رياضيات · تقني رياضي) — ONPS
+     ملاحظة: الصور المصدرية p381..p386 تقابل في الطبعة المطبوعة الصفحات 391 إلى 396،
+             والصفحة p387 صفحة ختامية خالية من التمارين.
+     ======================================================================== -->
+<style>
+  .ch14-p381 {
+    background: linear-gradient(180deg, #DDE6ED 0%, #E7EEF2 100%);
+    padding: 0 10mm 8mm !important;
+    color: #1B1B1A;
+    font-size: 8.65pt;
+    line-height: 1.42;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .ch14-p381 .onps-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    position: relative;
+    margin: 0 -10mm 2mm;
+  }
+  .ch14-p381 .onps-banner {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 50mm;
+    padding: 1.4mm 18mm;
+    border-bottom-left-radius: 9mm;
+    border-bottom-right-radius: 9mm;
+    font-family: var(--font-display, "Amiri", serif);
+    font-size: 15.5pt;
+    font-weight: 800;
+    box-shadow: 0 1.5px 3px rgba(0, 0, 0, 0.14);
+  }
+  .ch14-p381 .onps-chap-badge {
+    position: absolute;
+    top: 2mm;
+    width: 8.8mm;
+    height: 8.8mm;
+    border-radius: 50%;
+    background: #B998AD;
+    color: #1B1B1A;
+    font-size: 11pt;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1.5px solid #6D5466;
+  }
+  .ch14-p381 .onps-chap-badge.pos-left { left: 5mm; }
+  .ch14-p381 .onps-chap-badge.pos-right { right: 5mm; }
+
+  .ch14-p381 .two-col-ex {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    align-items: stretch;
+  }
+  .ch14-p381 .col-right {
+    padding-left: 3.5mm;
+    border-left: 1.1px solid #3C4A52;
+  }
+  .ch14-p381 .col-left {
+    padding-right: 3.5mm;
+  }
+  .ch14-p381 .ex-item {
+    margin-bottom: 1.7mm;
+  }
+  .ch14-p381 .ex-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 5.5mm;
+    padding: 0 1.3mm;
+    height: 4.5mm;
+    background: #D9DF8C;
+    border: 1px solid #8E9546;
+    border-radius: 0.7mm;
+    font-weight: 800;
+    font-size: 8.3pt;
+    color: #1B1B1A;
+    margin-left: 1.4mm;
+    vertical-align: baseline;
+  }
+  .ch14-p381 .masaail-badge {
+    display: inline-block;
+    background: #8CC49E;
+    border: 1px solid #4E7A5D;
+    padding: 0.35mm 4.5mm;
+    font-family: var(--font-display, "Amiri", serif);
+    font-size: 10.5pt;
+    font-weight: 800;
+    color: #B44B27;
+    margin: 1.2mm 0;
+  }
+  .ch14-p381 .data-table {
+    border-collapse: collapse;
+    font-size: 8.1pt;
+    background: #EBF1F4;
+    margin: 1.3mm auto;
+  }
+  .ch14-p381 .data-table th,
+  .ch14-p381 .data-table td {
+    border: 1px solid #4C5B63;
+    padding: 0.65mm 1.8mm;
+    text-align: center;
+    vertical-align: middle;
+  }
+  .ch14-p381 .data-table th,
+  .ch14-p381 .data-table .row-hdr {
+    background: #C4C9B8;
+    font-weight: 700;
+  }
+  .ch14-p381 .data-table .hdr-blue {
+    background: #9CC5CF;
+    font-weight: 700;
+  }
+  .ch14-p381 .data-table .hdr-olive {
+    background: #C5CA8E;
+    font-weight: 700;
+  }
+  .ch14-p381 .bullet-list {
+    list-style: none;
+    padding: 0;
+    margin: 0.6mm 0;
+  }
+  .ch14-p381 .bullet-list li {
+    position: relative;
+    padding-right: 4.2mm;
+    margin-bottom: 0.45mm;
+  }
+  .ch14-p381 .bullet-list li::before {
+    content: "•";
+    position: absolute;
+    right: 0.6mm;
+    top: 0;
+    font-weight: 800;
+  }
+  .ch14-p381 .split-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 2.5mm;
+    justify-content: space-between;
+  }
+  .ch14-p381 .lbl-red {
+    color: #B44B27;
+    font-weight: 800;
+  }
+  .ch14-p381 .math-inline {
+    direction: ltr;
+    unicode-bidi: isolate;
+    display: inline-block;
+  }
+  .ch14-p381 .math-display {
+    direction: ltr;
+    unicode-bidi: isolate;
+    display: block;
+    text-align: center;
+    margin: 0.6mm 0;
+  }
+  .ch14-p381 p {
+    margin: 0.35mm 0;
+    line-height: 1.4;
+  }
+  .ch14-p381 .page-footer {
+    text-align: center;
+    font-size: 10pt;
+    font-weight: 800;
+    color: #1B1B1A;
+    margin-top: 1.2mm;
+  }
+  .ch14-p381 .closing-box {
+    margin: 28mm auto 0;
+    max-width: 130mm;
+    background: #EBF1F4;
+    border: 1.5px solid #6D5466;
+    border-radius: 5mm;
+    padding: 8mm 10mm;
+    text-align: center;
+  }
+</style>
+
+<!-- ==================== ص 381 (ص 391 مطبوع) — تمارين ==================== -->
+<div class="page-spread" id="page-p381" data-page-label="ص 381 — الاحتمالات">
+  <section class="textbook-page ch14-p381" aria-label="الصفحة 381">
+    <div>
+      <header class="onps-header">
+        <span class="onps-chap-badge pos-right">14</span>
+        <div class="onps-banner" style="background:#C97834;color:#fff;">تمارين</div>
+      </header>
+
+      <div class="two-col-ex">
+        <!-- العمود الأيمن -->
+        <div class="col-right">
+          <div class="ex-item">
+            <p><span class="ex-num">23</span> أعد نفس التمرين السابق و لكن لا نعيد القريصة الأولى قبل السحب الثاني.</p>
+          </div>
+
+          <div class="ex-item">
+            <p><span class="ex-num">24</span> يحتوي صندوق على <span class="math-inline" dir="ltr">$7$</span> كرات منها ثلاث كرات سوداء مرقمة <span class="math-inline" dir="ltr">$1$</span> ، <span class="math-inline" dir="ltr">$2$</span> ، <span class="math-inline" dir="ltr">$3$</span> و أربع كرات حمراء مرقمة <span class="math-inline" dir="ltr">$1$</span> ، <span class="math-inline" dir="ltr">$2$</span> ، <span class="math-inline" dir="ltr">$3$</span> ، <span class="math-inline" dir="ltr">$4$</span>.</p>
+            <p>نسحب عشوائيا كرة من الصندوق</p>
+            <p>1) احسب احتمال الحوادث التالية:</p>
+            <p style="padding-right:3mm;"><span class="math-inline" dir="ltr">$A$</span> : "الكرة المسحوبة سوداء"</p>
+            <p style="padding-right:3mm;"><span class="math-inline" dir="ltr">$B$</span> : " الكرة المسحوبة حمراء"</p>
+            <p style="padding-right:3mm;"><span class="math-inline" dir="ltr">$C$</span> : " الكرة المسحوبة تحمل رقما فرديا"</p>
+            <p>2) احسب احتمال الحوادث التالية:</p>
+            <p style="text-align:center;"><span class="math-inline" dir="ltr">$A \cap B$</span> ، <span class="math-inline" dir="ltr">$A \cap C$</span> ، <span class="math-inline" dir="ltr">$B \cap C$</span> ، <span class="math-inline" dir="ltr">$A \cup B$</span> ، <span class="math-inline" dir="ltr">$A \cup C$</span> ، <span class="math-inline" dir="ltr">$B \cup C$</span> .</p>
+          </div>
+
+          <div class="ex-item">
+            <p><span class="ex-num">25</span> <span class="math-inline" dir="ltr">$A$</span> و <span class="math-inline" dir="ltr">$B$</span> حادثتان حيث <span class="math-inline" dir="ltr">$p(\overline{A}) = 0,44$</span> ، <span class="math-inline" dir="ltr">$p(\overline{B}) = 0,63$</span> و <span class="math-inline" dir="ltr">$p(\overline{A \cup B}) = 0,52$</span> . احسب <span class="math-inline" dir="ltr">$P(A \cap B)$</span></p>
+          </div>
+
+          <div class="ex-item">
+            <p><span class="ex-num">26</span> نفرض أنه في ولادة هناك نفس الحظوظ حتى تكون بنت أو ولد .</p>
+            <p>1) باعتبار الترتيب في الولادات عين كل الإمكانيات لعائلة بثلاثة أطفال.</p>
+            <p>2) احسب احتمال أن تكون عائلة بثلاث أطفال تتضمن بنتين.</p>
+          </div>
+
+          <div class="ex-item">
+            <p><span class="ex-num">27</span> يحتوي كيس على <span class="math-inline" dir="ltr">$4$</span> كرات مرقمة <span class="math-inline" dir="ltr">$1$</span> ، <span class="math-inline" dir="ltr">$2$</span> ، <span class="math-inline" dir="ltr">$5$</span> ، <span class="math-inline" dir="ltr">$7$</span></p>
+            <p>نسحب كرتين من الكيس على التوالي بحيث نعيد الكرة الأولى إلى الكيس قبل السحب الموالي. نضع <span class="math-inline" dir="ltr">$X$</span> رقم الكرة الأولى و <span class="math-inline" dir="ltr">$Y$</span> رقم الكرة الثانية</p>
+            <p>1) أعط قائمة الإمكانيات <span class="math-inline" dir="ltr">$16$</span> لهذه التجربة.</p>
+            <p>2) احسب احتمال الأحداث التالية:</p>
+            <p style="text-align:center;"><span class="math-inline" dir="ltr">$A$</span> : "<span class="math-inline" dir="ltr">$X = 5$</span>"</p>
+            <p style="text-align:center;"><span class="math-inline" dir="ltr">$B$</span> : "<span class="math-inline" dir="ltr">$X + 3Y \le 3$</span>"</p>
+            <p style="text-align:center;"><span class="math-inline" dir="ltr">$C$</span> : "<span class="math-inline" dir="ltr">$X = 2Y$</span>"</p>
+            <p style="text-align:center;"><span class="math-inline" dir="ltr">$D$</span> : "<span class="math-inline" dir="ltr">$X + Y$</span> عدد فردي "</p>
+          </div>
+
+          <div class="ex-item">
+            <p><span class="ex-num">28</span> الجدول التالي يمثل توزيع عمال حسب وسيلة تنقلهم إلى عملهم و حسب مكان إقامتهم</p>
+            <table class="data-table" style="width:94%;">
+              <tr>
+                <th></th>
+                <th class="hdr-olive">حافلة</th>
+                <th class="hdr-olive">سيارة</th>
+                <th class="hdr-olive">مشيا على الأقدام</th>
+              </tr>
+              <tr>
+                <th class="hdr-olive">المدينة</th>
+                <td><span class="math-inline" dir="ltr">$23$</span></td>
+                <td><span class="math-inline" dir="ltr">$34$</span></td>
+                <td><span class="math-inline" dir="ltr">$20$</span></td>
+              </tr>
+              <tr>
+                <th class="hdr-olive">القرية</th>
+                <td><span class="math-inline" dir="ltr">$56$</span></td>
+                <td><span class="math-inline" dir="ltr">$18$</span></td>
+                <td><span class="math-inline" dir="ltr">$5$</span></td>
+              </tr>
+            </table>
+            <p>نختار عامل من هذه المؤسسة . ما هو احتمال أن يكون:</p>
+            <p>1) يسكن في المدينة و يلتحق بمكان عمله ماشياً على الأقدام؟</p>
+          </div>
+        </div>
+
+        <!-- العمود الأيسر -->
+        <div class="col-left">
+          <div class="ex-item">
+            <p>2) يسكن في القرية ؟</p>
+            <p>3) يذهب بالسيارة ؟</p>
+            <p>4) نختار عاملاً يسكن في المدينة. ما هو احتمال أن يلتحق ماشيا على الأقدام؟</p>
+          </div>
+
+          <div class="ex-item">
+            <p><span class="ex-num">29</span> في قسم به <span class="math-inline" dir="ltr">$45$</span> تلميذاً يوجد <span class="math-inline" dir="ltr">$14$</span> تلميذاً في نادي الموسيقى و <span class="math-inline" dir="ltr">$10$</span> تلاميذ في نادي الرسم و <span class="math-inline" dir="ltr">$5$</span> تلاميذ في كلا الناديين. نختار عشوائياً تلميذاً من هذا القسم . احسب احتمال أن يكون هذا التلميذ :</p>
+            <p>1) من نادي الموسيقى ؟</p>
+            <p>2) من الناديين؟</p>
+            <p>3) نختار تلميذاً من نادي الرسم. ما هو احتمال أن يكون من نادي الموسيقى؟</p>
+          </div>
+
+          <div class="ex-item">
+            <p><span class="ex-num">30</span> نرمي قطعة نقدية مزيفة مرة واحدة. نسمي <span class="math-inline" dir="ltr">$P$</span> الحادث الحصول على ظهر " و <span class="math-inline" dir="ltr">$F$</span> الحادث " الحصول على وجه".</p>
+            <p>1) علما أن احتمال الحصول على ظهر هو</p>
+            <p style="text-align:center;"><span class="math-inline" dir="ltr">$p(P) = \dfrac{1}{3}$</span> ، احسب <span class="math-inline" dir="ltr">$p(F)$</span> .</p>
+            <p>2) نرمي هذه القطعة ثلاث مرات</p>
+            <p style="padding-right:3mm;">أ) ضع مخططاً توضح فيه جميع الحالات الممكنة لهذه التجربة.</p>
+            <p style="padding-right:3mm;">ب) ما هو احتمال :- الحصول على " وجه" ؟</p>
+            <p style="padding-right:16mm;">- الحصول على "مرتين وجه " ؟</p>
+          </div>
+
+          <div class="ex-item">
+            <p><span class="ex-num">31</span> ينقسم دم الإنسان إلى أربع فصيلات <span class="math-inline" dir="ltr">$A$</span> ، <span class="math-inline" dir="ltr">$B$</span> ، <span class="math-inline" dir="ltr">$O$</span> ، <span class="math-inline" dir="ltr">$AB$</span> و إلى نوعين <span class="math-inline" dir="ltr">$Rh^+$</span> و <span class="math-inline" dir="ltr">$Rh^-$</span> .</p>
+            <p>في مجتمع <span class="math-inline" dir="ltr">$P$</span> فصيلات الدم موزعة كالآتي: <span class="math-inline" dir="ltr">$A : 20\%$</span> ، <span class="math-inline" dir="ltr">$B : 25\%$</span> ، <span class="math-inline" dir="ltr">$O : 45\%$</span> ، <span class="math-inline" dir="ltr">$AB : 10\%$</span></p>
+            <p>و توزيع <span class="math-inline" dir="ltr">$\text{Rhésus}$</span> يكون كالآتي:</p>
+            <table class="data-table" style="width:94%;">
+              <tr>
+                <th class="hdr-blue"></th>
+                <th class="hdr-blue"><span class="math-inline" dir="ltr">$A$</span></th>
+                <th class="hdr-blue"><span class="math-inline" dir="ltr">$B$</span></th>
+                <th class="hdr-blue"><span class="math-inline" dir="ltr">$O$</span></th>
+                <th class="hdr-blue"><span class="math-inline" dir="ltr">$AB$</span></th>
+              </tr>
+              <tr>
+                <th class="hdr-blue"><span class="math-inline" dir="ltr">$Rh^+$</span></th>
+                <td><span class="math-inline" dir="ltr">$80\%$</span></td>
+                <td><span class="math-inline" dir="ltr">$85\%$</span></td>
+                <td><span class="math-inline" dir="ltr">$83\%$</span></td>
+                <td><span class="math-inline" dir="ltr">$90\%$</span></td>
+              </tr>
+              <tr>
+                <th class="hdr-blue"><span class="math-inline" dir="ltr">$Rh^-$</span></th>
+                <td><span class="math-inline" dir="ltr">$20\%$</span></td>
+                <td><span class="math-inline" dir="ltr">$15\%$</span></td>
+                <td><span class="math-inline" dir="ltr">$17\%$</span></td>
+                <td><span class="math-inline" dir="ltr">$10\%$</span></td>
+              </tr>
+            </table>
+            <p>نختار عشوائيا شخصا من <span class="math-inline" dir="ltr">$P$</span></p>
+            <p>احسب الاحتمال حتى يكون</p>
+            <p>1) من فصيلة <span class="math-inline" dir="ltr">$O^+$</span> .</p>
+            <p>2) من فصيلة <span class="math-inline" dir="ltr">$B$</span> .</p>
+            <p>3) من <span class="math-inline" dir="ltr">$Rh^-$</span> . 4) من <span class="math-inline" dir="ltr">$Rh^+$</span> و <span class="math-inline" dir="ltr">$O$</span> .</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="page-footer"><span class="page-num">381</span></footer>
+  </section>
+</div>
+
+<!-- ==================== ص 382 (ص 392 مطبوع) — تمارين ==================== -->
+<div class="page-spread" id="page-p382" data-page-label="ص 382 — الاحتمالات">
+  <section class="textbook-page ch14-p381" aria-label="الصفحة 382">
+    <div>
+      <header class="onps-header">
+        <span class="onps-chap-badge pos-left">14</span>
+        <div class="onps-banner" style="background:#C97834;color:#fff;">تمارين</div>
+      </header>
+
+      <div class="two-col-ex">
+        <!-- العمود الأيمن -->
+        <div class="col-right">
+          <div class="ex-item">
+            <p><span class="ex-num">32</span> في حقيبة السفر لأحمد يوجد سروالان واحد أبيض و الآخر أسود ، معطفان واحد أبيض و الآخر أسود و ثلاثة أقمصة ، اثنان بيضاوان والآخر أسود. أخذ أحمد بطريقة عشوائية سروالاً و معطفاً و قميصاً.</p>
+            <p>1) بواسطة شجرة عين كل الإمكانيات التي تسمح لأحمد بارتداء سروال و معطف و قميص.</p>
+            <p>2) لتكن <span class="math-inline" dir="ltr">$A$</span> الحادثة: " لباس أحمد أسود"</p>
+            <p style="padding-right:4mm;">- بين أن <span class="math-inline" dir="ltr">$P(A) = \dfrac{1}{12}$</span></p>
+            <p>3) احسب احتمال أن يكون أحمد مرتديا سروالا و معطفا من لونين مختلفين.</p>
+            <p>4) احسب احتمال ألا يكون أحمد مرتديا قميصا أسودا و لا معطفا أبيضا.</p>
+          </div>
+
+          <div class="ex-item">
+            <p><span class="ex-num">33</span> في شركة تأمين عقود المسجلين موزعة كالآتي:</p>
+            <p><span class="math-inline" dir="ltr">$72\%$</span> مسجلين على الأقل في تأمين السيارات</p>
+            <p><span class="math-inline" dir="ltr">$54\%$</span> مسجلين على الأقل في تأمين السكن</p>
+            <p><span class="math-inline" dir="ltr">$30\%$</span> مسجلين على الأقل في التأمين على الحياة.</p>
+            <p><span class="math-inline" dir="ltr">$7\%$</span> مسجلين في التأمينات الثلاث.</p>
+            <p><span class="math-inline" dir="ltr">$25\%$</span> مسجلين تأمين السكن و السيارات فقط.</p>
+            <p><span class="math-inline" dir="ltr">$31\%$</span> مسجلين تأمين السيارات فقط .</p>
+            <p><span class="math-inline" dir="ltr">$14\%$</span> مسجلين تأمين السكن فقط.</p>
+            <p>1) مثل هذه الوضعية بمخطط.</p>
+            <p>2) ترسل الشركة مراسلة عن طريق البريد لأحد زبائنها مختار عشوائيا، نضع:</p>
+            <p><span class="math-inline" dir="ltr">$A$</span> " المؤمن مسجل في تأمين السيارات "</p>
+            <p><span class="math-inline" dir="ltr">$H$</span> " المؤمن مسجل في تأمين السكن "</p>
+            <p><span class="math-inline" dir="ltr">$V$</span> " المؤمن مسجل في التأمين على الحياة "</p>
+            <p>أ- احسب احتمال الأحداث التالية:</p>
+            <div class="math-display" dir="ltr">$$A \cap V \cap H \quad \text{،} \quad A \cup H \quad \text{،} \quad A \cup H \quad \text{،} \quad A \cap V$$</div>
+            <div class="math-display" dir="ltr">$$\overline{A \cup V} \quad \text{،} \quad \overline{A \cup H}$$</div>
+            <p>2) عبر بدلالة <span class="math-inline" dir="ltr">$A$</span> ، <span class="math-inline" dir="ltr">$H$</span> و <span class="math-inline" dir="ltr">$V$</span> على الأحداث التالية:</p>
+            <p><span class="math-inline" dir="ltr">$E$</span> " المؤمن مسجل في التأمين عن السيارات و السكن و غير مسجل في التأمين عن الحياة ".</p>
+            <p><span class="math-inline" dir="ltr">$F$</span> " المؤمن مسجل فقط في التأمين عن السيارات ".</p>
+            <p><span class="math-inline" dir="ltr">$G$</span> " المؤمن مسجل في التأمين عن السيارات و السكن فقط ".</p>
+          </div>
+
+          <div class="ex-item">
+            <p><span class="ex-num">34</span> في ثانوية يبلغ تعداد تلاميذها <span class="math-inline" dir="ltr">$720$</span> ، يوجد <span class="math-inline" dir="ltr">$230$</span> تلميذاً ذكرا منهم <span class="math-inline" dir="ltr">$49$</span> راشداً ، و <span class="math-inline" dir="ltr">$51$</span> تلميذة قاصرا. نختار تلميذاً بطريقة عشوائية. احسب احتمال أن يكون هذا التلميذ:</p>
+          </div>
+        </div>
+
+        <!-- العمود الأيسر -->
+        <div class="col-left">
+          <div class="ex-item">
+            <p>1) بنتاً 2) تلميذاً قاصراً. 3) بنتا أو ولدا راشدا.</p>
+          </div>
+
+          <div class="ex-item">
+            <p><span class="ex-num">35</span> علبة تتضمن <span class="math-inline" dir="ltr">$50$</span> حبة حلوى و هي إما مربعة الشكل أو دائرية الشكل و إما بالشكولاطة أو المربى.</p>
+            <p><span class="math-inline" dir="ltr">$30\%$</span> بالشكولاطة و من بينها <span class="math-inline" dir="ltr">$10$</span> مربعة الشكل و <span class="math-inline" dir="ltr">$60\%$</span> من كل الحلوى هي دائرية الشكل.</p>
+            <p>1) أملئ الجدول التالي:</p>
+            <table class="data-table" style="width:94%;">
+              <tr>
+                <th></th>
+                <th>دائرية الشكل</th>
+                <th>مربعة الشكل</th>
+                <th>المجموع</th>
+              </tr>
+              <tr>
+                <th>بالشكولاطة</th>
+                <td></td>
+                <td></td>
+                <td></td>
+              </tr>
+              <tr>
+                <th>بالمربى</th>
+                <td></td>
+                <td></td>
+                <td></td>
+              </tr>
+              <tr>
+                <th>المجموع</th>
+                <td></td>
+                <td></td>
+                <td></td>
+              </tr>
+            </table>
+            <p>2) يختار طفل عشوائياً حبة حلوى من العلبة. احسب احتمال الأحداث التالية:</p>
+            <p><span class="math-inline" dir="ltr">$A$</span> " يختار حبة حلوى مربعة الشكل "</p>
+            <p><span class="math-inline" dir="ltr">$B$</span> " يختار حبة حلوى بالمربى "</p>
+            <p><span class="math-inline" dir="ltr">$C$</span> " يختار حبة حلوى مربعة الشكل و بالمربى "</p>
+            <p><span class="math-inline" dir="ltr">$D$</span> " يختار حبة حلوى مربعة الشكل أو بالمربى "</p>
+            <p>3) اختار الطفل حبة حلوى مربعة الشكل .</p>
+            <p>احسب احتمال أن تكون بالشكولاطة.</p>
+          </div>
+
+          <div class="ex-item">
+            <p><span class="ex-num">36</span> نضع في كيس الحروف <span class="math-inline" dir="ltr">$A$</span> ، <span class="math-inline" dir="ltr">$M$</span> ، <span class="math-inline" dir="ltr">$H$</span> ، <span class="math-inline" dir="ltr">$T$</span>. نسحب الحروف الأربعة على التوالي و نضعها في الجدول التالي</p>
+            <table class="data-table" style="width:94%;">
+              <tr>
+                <td>الحرف 4</td>
+                <td>الحرف 3</td>
+                <td>الحرف 2</td>
+                <td>الحرف 1</td>
+              </tr>
+              <tr>
+                <td style="height:4.5mm;"></td>
+                <td></td>
+                <td></td>
+                <td></td>
+              </tr>
+            </table>
+            <p>احسب احتمال الحصول على الكلمة " <span class="math-inline" dir="ltr">$\text{MATH}$</span> ".</p>
+          </div>
+
+          <div class="ex-item">
+            <div class="split-row" style="align-items:flex-start;">
+              <div style="flex:1;">
+                <p><span class="ex-num">37</span> تسير نملة من نقطة <span class="math-inline" dir="ltr">$A$</span> إلى النقطة <span class="math-inline" dir="ltr">$B$</span> في كل مرحلة تتحرك بمربع على اليمين أو بمربع نحو الأعلى (مثال الإمكانية يمين ، أعلى ، يمين ، أعلى ، يمين ، يمين) نمثلها بـ <span class="math-inline" dir="ltr">$(\vec{i}, \vec{j}, \vec{i}, \vec{j}, \vec{i}, \vec{i})$</span> .</p>
+              </div>
+              <div style="flex-shrink:0;">
+                <svg viewBox="0 0 135 100" width="112" height="83" aria-label="معلم متعامد يبين النقاط A و C و B">
+                  <!-- Axes -->
+                  <line x1="22" y1="82" x2="128" y2="82" stroke="#1B1B1A" stroke-width="1.2"/>
+                  <polygon points="128,82 122,79 122,85" fill="#1B1B1A"/>
+                  <line x1="22" y1="82" x2="22" y2="8" stroke="#1B1B1A" stroke-width="1.2"/>
+                  <polygon points="22,8 19,14 25,14" fill="#1B1B1A"/>
+                  <!-- Unit arrows i and j in red -->
+                  <line x1="22" y1="82" x2="44" y2="82" stroke="#C0392B" stroke-width="1.8"/>
+                  <polygon points="44,82 39,79.5 39,84.5" fill="#C0392B"/>
+                  <line x1="22" y1="82" x2="22" y2="60" stroke="#C0392B" stroke-width="1.8"/>
+                  <polygon points="22,60 19.5,65 24.5,65" fill="#C0392B"/>
+                  <!-- Ticks x: 1, 2, 3, 4 -->
+                  <line x1="44" y1="79" x2="44" y2="85" stroke="#1B1B1A" stroke-width="1"/>
+                  <line x1="66" y1="79" x2="66" y2="85" stroke="#1B1B1A" stroke-width="1"/>
+                  <line x1="88" y1="79" x2="88" y2="85" stroke="#1B1B1A" stroke-width="1"/>
+                  <line x1="110" y1="79" x2="110" y2="85" stroke="#1B1B1A" stroke-width="1"/>
+                  <!-- Ticks y: 1, 2, 3 -->
+                  <line x1="19" y1="60" x2="25" y2="60" stroke="#1B1B1A" stroke-width="1"/>
+                  <line x1="19" y1="38" x2="25" y2="38" stroke="#1B1B1A" stroke-width="1"/>
+                  <line x1="19" y1="16" x2="25" y2="16" stroke="#1B1B1A" stroke-width="1"/>
+                  <!-- Cross at C(2,2) -->
+                  <path d="M 63,35 L 69,41 M 69,35 L 63,41" stroke="#C0392B" stroke-width="1.2"/>
+                  <!-- Cross at B(4,2) -->
+                  <path d="M 107,35 L 113,41 M 113,35 L 107,41" stroke="#2D6F9E" stroke-width="1.2"/>
+                  <!-- Labels -->
+                  <text x="14" y="88" font-size="9" font-weight="700" fill="#1B1B1A">A</text>
+                  <text x="24" y="92" font-size="8" fill="#1B1B1A">O</text>
+                  <text x="44" y="93" font-size="8" text-anchor="middle" fill="#1B1B1A">1</text>
+                  <text x="33" y="93" font-size="8" font-style="italic" text-anchor="middle" fill="#1B1B1A">i</text>
+                  <text x="13" y="63" font-size="8" fill="#1B1B1A">1</text>
+                  <text x="12" y="73" font-size="8" font-style="italic" fill="#1B1B1A">j</text>
+                  <text x="55" y="42" font-size="10" font-weight="800" fill="#1B1B1A">C</text>
+                  <text x="99" y="42" font-size="10" font-weight="800" fill="#1B1B1A">B</text>
+                  <text x="126" y="92" font-size="9" font-style="italic" fill="#1B1B1A">x</text>
+                  <text x="14" y="16" font-size="9" font-style="italic" fill="#1B1B1A">y</text>
+                </svg>
+              </div>
+            </div>
+            <p>1) بواسطة مخطط عين كل الإمكانيات للوصول إلى <span class="math-inline" dir="ltr">$B$</span> . ما هو عدد كل الإمكانيات ؟</p>
+            <p>2) احسب الاحتمال حتى تمر النملة بالنقطة <span class="math-inline" dir="ltr">$C$</span> .</p>
+          </div>
+
+          <div class="ex-item">
+            <p><span class="ex-num">38</span> في جيب سليمة <span class="math-inline" dir="ltr">$27\text{DA}$</span>، ثلاث قطع ذات <span class="math-inline" dir="ltr">$1\text{DA}$</span>، قطعتين ذات <span class="math-inline" dir="ltr">$5\text{DA}$</span> ، قطعتين ذات <span class="math-inline" dir="ltr">$2\text{DA}$</span> و قطعة واحدة ذات <span class="math-inline" dir="ltr">$10\text{DA}$</span>.</p>
+            <p>تأخذ سليمة من جيبها عشوائياً قطعتين.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="page-footer"><span class="page-num">382</span></footer>
+  </section>
+</div>
+
+<!-- ==================== ص 383 (ص 393 مطبوع) — تمارين ==================== -->
+<div class="page-spread" id="page-p383" data-page-label="ص 383 — الاحتمالات">
+  <section class="textbook-page ch14-p381" aria-label="الصفحة 383">
+    <div>
+      <header class="onps-header">
+        <span class="onps-chap-badge pos-right">14</span>
+        <div class="onps-banner" style="background:#C97834;color:#fff;">تمارين</div>
+      </header>
+
+      <div class="two-col-ex">
+        <!-- العمود الأيمن -->
+        <div class="col-right">
+          <div class="ex-item">
+            <p>1) بواسطة جدول عين كل الحالات الممكنة.</p>
+            <p>2) احسب الاحتمال حتى تأخذ :</p>
+            <ul class="bullet-list" style="margin-right:4mm;">
+              <li>على الأقل <span class="math-inline" dir="ltr">$10\text{DA}$</span>.</li>
+              <li>على الأقل <span class="math-inline" dir="ltr">$5\text{DA}$</span></li>
+            </ul>
+          </div>
+
+          <div class="ex-item">
+            <p><span class="ex-num">39</span> سؤالان مطروحان في استفتاء على الناخب أن يختار الجواب "نعم" أو "لا" لكلا السؤالين. نتائج الاستفتاء موزعة كالآتي:</p>
+            <p><span class="math-inline" dir="ltr">$65\%$</span> أجابوا "نعم" عن السؤال الأول.</p>
+            <p><span class="math-inline" dir="ltr">$51\%$</span> أجابوا "نعم" عن السؤال الثاني.</p>
+            <p><span class="math-inline" dir="ltr">$46\%$</span> أجابوا "نعم" عن السؤالين الأول و الثاني.</p>
+            <p>نختار عشوائياً ناخباً. احسب احتمال أن يكون هذا الناخب أجاب بـ "لا" عن كلا السؤالين.</p>
+          </div>
+
+          <div class="ex-item">
+            <p><span class="ex-num">40</span> مؤسسة تضم <span class="math-inline" dir="ltr">$600$</span> عاملاً. نميز بين الأشخاص الذين يضعون نظارات "<span class="math-inline" dir="ltr">$L$</span>" و الأشخاص الذين يضعون ربطة عنق "<span class="math-inline" dir="ltr">$C$</span>".</p>
+            <p><span class="math-inline" dir="ltr">$150$</span> شخصاً لا يضعون نظارة و لا ربطة عنق.</p>
+            <p>نختار عشوائياً شخصاً من المؤسسة.</p>
+            <p>1) احسب احتمال الحادثة "<span class="math-inline" dir="ltr">$L \cup C$</span>" .</p>
+            <p>2) علماً أن <span class="math-inline" dir="ltr">$P(L) = 0,5$</span> و <span class="math-inline" dir="ltr">$P(C) = 0,4$</span> ، احسب احتمال أن نختار شخصاً يضع نظارة و ربطة عنق.</p>
+          </div>
+
+          <div class="ex-item">
+            <p><span class="ex-num">41</span> يحتوي كيس على <span class="math-inline" dir="ltr">$50$</span> كرة مرقمة من <span class="math-inline" dir="ltr">$1$</span> إلى <span class="math-inline" dir="ltr">$50$</span> . نختار عشوائياً كرة من الكيس. لتكن الأحداث:</p>
+            <p><span class="math-inline" dir="ltr">$A$</span> :" رقم الكرة المسحوبة أصغر أو يساوي <span class="math-inline" dir="ltr">$30$</span> "</p>
+            <p><span class="math-inline" dir="ltr">$B$</span> :" رقم الكرة المسحوبة أكبر أو يساوي <span class="math-inline" dir="ltr">$n$</span> " ( <span class="math-inline" dir="ltr">$n$</span> عدد طبيعي من المجال <span class="math-inline" dir="ltr">$[1; 30]$</span> )</p>
+            <p>1) احسب <span class="math-inline" dir="ltr">$P(A \cup B)$</span> . ما ذا يمكن أن تقول عن الحادثة <span class="math-inline" dir="ltr">$A \cup B$</span> ؟</p>
+            <p>2) علماً أن <span class="math-inline" dir="ltr">$P(A \cap B) = 0,15$</span> ، استنتج قيمة العدد الطبيعي <span class="math-inline" dir="ltr">$n$</span></p>
+          </div>
+
+          <div class="ex-item">
+            <p><span class="ex-num">42</span> <span class="math-inline" dir="ltr">$X$</span> متغير عشوائي قانون احتماله موزع كالآتي:</p>
+            <table class="data-table" style="width:96%;">
+              <tr>
+                <th class="hdr-olive"><span class="math-inline" dir="ltr">$X$</span></th>
+                <td><span class="math-inline" dir="ltr">$-5$</span></td>
+                <td><span class="math-inline" dir="ltr">$-2$</span></td>
+                <td><span class="math-inline" dir="ltr">$3$</span></td>
+                <td><span class="math-inline" dir="ltr">$4$</span></td>
+                <td><span class="math-inline" dir="ltr">$7$</span></td>
+              </tr>
+              <tr>
+                <th class="hdr-olive"><span class="math-inline" dir="ltr">$P(X = x)$</span></th>
+                <td><span class="math-inline" dir="ltr">$0,2$</span></td>
+                <td><span class="math-inline" dir="ltr">$0,35$</span></td>
+                <td><span class="math-inline" dir="ltr">$0,1$</span></td>
+                <td><span class="math-inline" dir="ltr">$0,15$</span></td>
+                <td><span class="math-inline" dir="ltr">$0,2$</span></td>
+              </tr>
+            </table>
+            <p>1) احسب الأمل الرياضياتي لـ <span class="math-inline" dir="ltr">$X$</span> .</p>
+            <p>2) عين تباين <span class="math-inline" dir="ltr">$X$</span> .</p>
+          </div>
+
+          <div class="ex-item">
+            <p><span class="ex-num">43</span> <span class="math-inline" dir="ltr">$X$</span> متغير عشوائي قانون احتماله موزع كالآتي:</p>
+          </div>
+        </div>
+
+        <!-- العمود الأيسر -->
+        <div class="col-left">
+          <div class="ex-item">
+            <table class="data-table" style="width:98%;">
+              <tr>
+                <th class="hdr-blue"><span class="math-inline" dir="ltr">$X$</span></th>
+                <td><span class="math-inline" dir="ltr">$-1$</span></td>
+                <td><span class="math-inline" dir="ltr">$0$</span></td>
+                <td><span class="math-inline" dir="ltr">$1$</span></td>
+                <td><span class="math-inline" dir="ltr">$2$</span></td>
+                <td><span class="math-inline" dir="ltr">$3$</span></td>
+                <td><span class="math-inline" dir="ltr">$4$</span></td>
+              </tr>
+              <tr>
+                <th class="hdr-blue"><span class="math-inline" dir="ltr">$P(X = x)$</span></th>
+                <td><span class="math-inline" dir="ltr">$\dfrac{1}{8}$</span></td>
+                <td><span class="math-inline" dir="ltr">$\dfrac{1}{6}$</span></td>
+                <td><span class="math-inline" dir="ltr">$\dfrac{1}{10}$</span></td>
+                <td><span class="math-inline" dir="ltr">$\alpha$</span></td>
+                <td><span class="math-inline" dir="ltr">$\alpha$</span></td>
+                <td><span class="math-inline" dir="ltr">$\dfrac{1}{3}$</span></td>
+              </tr>
+            </table>
+            <p>1) عين قيمة العدد <span class="math-inline" dir="ltr">$\alpha$</span> .</p>
+            <p>2) احسب <span class="math-inline" dir="ltr">$E(X)$</span> الأمل الرياضياتي لـ <span class="math-inline" dir="ltr">$X$</span> .</p>
+            <p>3) احسب <span class="math-inline" dir="ltr">$V(X)$</span> انحراف لـ <span class="math-inline" dir="ltr">$X$</span> و <span class="math-inline" dir="ltr">$\sigma(X)$</span> تباين <span class="math-inline" dir="ltr">$X$</span> .</p>
+          </div>
+
+          <div class="ex-item">
+            <p><span class="ex-num">44</span> ليكن <span class="math-inline" dir="ltr">$X$</span> متغير عشوائي يأخذ القيم</p>
+            <p style="text-align:center;"><span class="math-inline" dir="ltr">$-8$</span> ، <span class="math-inline" dir="ltr">$3$</span> ، <span class="math-inline" dir="ltr">$4$</span> ، <span class="math-inline" dir="ltr">$7$</span> و <span class="math-inline" dir="ltr">$9$</span></p>
+            <p>نضع : <span class="math-inline" dir="ltr">$u_1 = P(X = -8)$</span> ، <span class="math-inline" dir="ltr">$u_2 = P(X = 3)$</span> ، <span class="math-inline" dir="ltr">$u_3 = P(X = 4)$</span> ، <span class="math-inline" dir="ltr">$u_4 = P(X = 7)$</span> و <span class="math-inline" dir="ltr">$u_5 = P(X = 9)$</span></p>
+            <p>1) علماً أن <span class="math-inline" dir="ltr">$u_1$</span> ، <span class="math-inline" dir="ltr">$u_2$</span> ، <span class="math-inline" dir="ltr">$u_3$</span> ، <span class="math-inline" dir="ltr">$u_4$</span> و <span class="math-inline" dir="ltr">$u_5$</span> هي حدود متتابعة من متتالية هندسية أساسها <span class="math-inline" dir="ltr">$\dfrac{1}{2}$</span> ، عين قانون احتمال <span class="math-inline" dir="ltr">$X$</span> .</p>
+            <p>2) احسب الأمل الرياضياتي للمتغير <span class="math-inline" dir="ltr">$X$</span> .</p>
+            <p>3) عين تباين المتغير <span class="math-inline" dir="ltr">$X$</span> .</p>
+          </div>
+
+          <div class="ex-item">
+            <p><span class="ex-num">45</span> صندوق يحتوي على كرة حمراء، كرتين بيضاوين و ثلاث كرات سوداء. نسحب عشوائياً كرتين على التوالي. ليكن <span class="math-inline" dir="ltr">$X$</span> المتغير العشوائي الذي يرفق بكل سحب عدد الكرات البيضاء المسحوبة.</p>
+            <p>1) عين قانون احتمال المتغير <span class="math-inline" dir="ltr">$X$</span> .</p>
+            <p>2) احسب الأمل الرياضياتي للمتغير <span class="math-inline" dir="ltr">$X$</span> .</p>
+            <p>3) احسب تباين المتغير <span class="math-inline" dir="ltr">$X$</span> .</p>
+          </div>
+
+          <div class="ex-item">
+            <p><span class="ex-num">46</span> يحتوي كيس على <span class="math-inline" dir="ltr">$4$</span> قريصات مرقمة من <span class="math-inline" dir="ltr">$2$</span> ، <span class="math-inline" dir="ltr">$3$</span> ، <span class="math-inline" dir="ltr">$6$</span> و <span class="math-inline" dir="ltr">$9$</span> . نسحب عشوائيا قريصة ثم نعيدها إلى الكيس ثم نسحب قريصة أخرى ليكن <span class="math-inline" dir="ltr">$X$</span> المتغير العشوائي الذي يرفق بكل سحب جداء الرقمين المسحوبين .</p>
+            <p>1) املأ الجدول التالي:</p>
+            <table class="data-table" style="width:86%;">
+              <tr>
+                <th class="hdr-blue">القريصة الأولى<br/>القريصة الثانية</th>
+                <th class="hdr-olive"><span class="math-inline" dir="ltr">$2$</span></th>
+                <th class="hdr-olive"><span class="math-inline" dir="ltr">$3$</span></th>
+                <th class="hdr-olive"><span class="math-inline" dir="ltr">$6$</span></th>
+                <th class="hdr-olive"><span class="math-inline" dir="ltr">$9$</span></th>
+              </tr>
+              <tr>
+                <th class="hdr-olive"><span class="math-inline" dir="ltr">$2$</span></th>
+                <td></td><td></td><td></td><td></td>
+              </tr>
+              <tr>
+                <th class="hdr-olive"><span class="math-inline" dir="ltr">$3$</span></th>
+                <td></td><td></td><td></td><td></td>
+              </tr>
+              <tr>
+                <th class="hdr-olive"><span class="math-inline" dir="ltr">$6$</span></th>
+                <td></td><td></td><td></td><td></td>
+              </tr>
+              <tr>
+                <th class="hdr-olive"><span class="math-inline" dir="ltr">$9$</span></th>
+                <td></td><td></td><td></td><td></td>
+              </tr>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="page-footer"><span class="page-num">383</span></footer>
+  </section>
+</div>
+
+<!-- ==================== ص 384 (ص 394 مطبوع) — تمارين ومسائل ==================== -->
+<div class="page-spread" id="page-p384" data-page-label="ص 384 — الاحتمالات">
+  <section class="textbook-page ch14-p381" aria-label="الصفحة 384">
+    <div>
+      <header class="onps-header">
+        <span class="onps-chap-badge pos-left">14</span>
+        <div class="onps-banner" style="background:#C97834;color:#fff;">تمارين</div>
+      </header>
+
+      <div class="two-col-ex">
+        <!-- العمود الأيمن -->
+        <div class="col-right">
+          <div class="ex-item">
+            <p>1) احسب الاحتمالات التالية:</p>
+            <div class="math-display" dir="ltr">$$P(X = 12) \;\text{،}\; P(X = 36) \;\text{،}\; P(X &lt; 9) \;\text{،}\; P(X \ge 27)$$</div>
+            <p>2) عين قانون احتمال المتغير <span class="math-inline" dir="ltr">$X$</span> .</p>
+            <p>3) احسب تباين <span class="math-inline" dir="ltr">$X$</span></p>
+          </div>
+
+          <div class="ex-item">
+            <p><span class="ex-num">47</span> يحتوي كيس على <span class="math-inline" dir="ltr">$3$</span> كرات بيضاء ، كرتين صفراوين و كرتين حمراوين. نسحب كرتين على التوالي (بدون إرجاع).</p>
+            <p><span class="math-inline" dir="ltr">$X$</span> المتغير العشوائي الذي يرفق بكل سحب عدد الكرات البيضاء المسحوبة و <span class="math-inline" dir="ltr">$Y$</span> المتغير العشوائي الذي يرفق بكل سحب عدد الكرات الصفراء المسحوبة.</p>
+            <p>1) عين القيم الممكنة لـ <span class="math-inline" dir="ltr">$X$</span> .</p>
+            <p>2) عين قانون احتمال المتغير <span class="math-inline" dir="ltr">$X$</span> .</p>
+            <p>3) احسب الأمل الرياضياتي و التباين للمتغير <span class="math-inline" dir="ltr">$X$</span> .</p>
+            <p>4) أجب عن نفس الأسئلة السابقة بالنسبة للمتغير <span class="math-inline" dir="ltr">$Y$</span> .</p>
+            <p>5) نعتبر المتغير العشوائي <span class="math-inline" dir="ltr">$Z$</span> حيث <span class="math-inline" dir="ltr">$Z = X + Y$</span> ، وليكن <span class="math-inline" dir="ltr">$N$</span> المتغير العشوائي الذي يرفق بكل سحب عدد الكرات الحمراء المسحوبة.</p>
+            <ul class="bullet-list" style="margin-right:4mm;">
+              <li>عبر عن <span class="math-inline" dir="ltr">$Z$</span> بدلالة <span class="math-inline" dir="ltr">$N$</span> .</li>
+              <li>استنتج قانون احتمال <span class="math-inline" dir="ltr">$Z$</span> .</li>
+              <li>احسب <span class="math-inline" dir="ltr">$E(Z)$</span> الأمل الرياضياتي لـ <span class="math-inline" dir="ltr">$Z$</span> و <span class="math-inline" dir="ltr">$\sigma(Z)$</span> تباين <span class="math-inline" dir="ltr">$Z$</span> .</li>
+            </ul>
+          </div>
+
+          <div style="text-align:center;margin:1.5mm 0;">
+            <span class="masaail-badge">مسائل</span>
+          </div>
+
+          <div class="ex-item">
+            <p><span class="ex-num">48</span> نضع في كيس ثلاث قريصات تحمل الرقم <span class="math-inline" dir="ltr">$1$</span>، قريصتين تحملان الرقمين <span class="math-inline" dir="ltr">$2$</span> و قريصة واحدة تحمل الرقم <span class="math-inline" dir="ltr">$3$</span> .</p>
+            <p class="lbl-red" style="text-decoration:underline;">الجزء 1 :</p>
+            <p>نسحب عشوائياً قريصتين على التوالي (بدون إرجاع)، نضع <span class="math-inline" dir="ltr">$\Omega$</span> مجموعة الإمكانيات، <span class="math-inline" dir="ltr">$X$</span> المتغير العشوائي الذي يرفق بكل سحب مجموع رقمي القريصتين المسحوبتين.</p>
+            <p>1) عين بواسطة مخطط عدد عناصر المجموعة <span class="math-inline" dir="ltr">$\Omega$</span> .</p>
+            <p>2) ما هي القيم الممكنة لـ <span class="math-inline" dir="ltr">$X$</span> ؟</p>
+            <p>3) عين قانون احتمال <span class="math-inline" dir="ltr">$X$</span> .</p>
+            <p>4) احسب الأمل الرياضياتي و التباين للمتغير <span class="math-inline" dir="ltr">$X$</span> .</p>
+            <p class="lbl-red" style="text-decoration:underline;">الجزء 2:</p>
+            <p>نسحب عشوائياً قريصتين على التوالي حيث نعيد القريصة المسحوبة إلى الكيس قبل السحب الموالي. لتكن <span class="math-inline" dir="ltr">$\Omega'$</span> مجموعة كل الإمكانيات و <span class="math-inline" dir="ltr">$Y$</span> المتغير العشوائي الذي يرفق بكل سحب</p>
+          </div>
+        </div>
+
+        <!-- العمود الأيسر -->
+        <div class="col-left">
+          <div class="ex-item">
+            <p>مجموع رقمي القريصتين المسحوبتين.</p>
+            <p>1) عين بواسطة مخطط عناصر <span class="math-inline" dir="ltr">$\Omega'$</span> .</p>
+            <p>2) ما هي القيم الممكنة لـ <span class="math-inline" dir="ltr">$Y$</span> ؟</p>
+            <p>3) عين قانون احتمال <span class="math-inline" dir="ltr">$Y$</span> .</p>
+            <p>4) احسب الأمل الرياضياتي و التباين للمتغير <span class="math-inline" dir="ltr">$Y$</span> .</p>
+            <p>5) عين <span class="math-inline" dir="ltr">$P(Y \le 1)$</span> .</p>
+            <p class="lbl-red" style="text-decoration:underline;">الجزء 3:</p>
+            <p>نسحب قريصتين في آن واحد ، "<span class="math-inline" dir="ltr">$\Omega''$</span> مجموعة كل الإمكانيات. <span class="math-inline" dir="ltr">$Z$</span> المتغير العشوائي الذي يرفق بكل سحب مجموع رقمي القريصتين المسحوبتين.</p>
+            <p>1) عين بواسطة مخطط عناصر <span class="math-inline" dir="ltr">$\Omega''$</span> .</p>
+            <p>2) ما هي القيم الممكنة لـ <span class="math-inline" dir="ltr">$Z$</span> ؟</p>
+            <p>3) عين قانون احتمال <span class="math-inline" dir="ltr">$Z$</span> .</p>
+            <p>4) احسب الأمل الرياضياتي و التباين للمتغير <span class="math-inline" dir="ltr">$Z$</span> .</p>
+            <p>5) عين <span class="math-inline" dir="ltr">$P\left(Z \ge \dfrac{7}{2}\right)$</span> .</p>
+          </div>
+
+          <div class="ex-item">
+            <p><span class="ex-num">49</span> نختار عشوائيا عددا محصورا بين <span class="math-inline" dir="ltr">$1$</span> و <span class="math-inline" dir="ltr">$99$</span>، <span class="math-inline" dir="ltr">$X$</span> المتغير العشوائي الذي يرفق بكل اختيار مجموع رقمي العدد</p>
+            <p>1) أملأ الجدول التالي:</p>
+            <table class="data-table" style="width:98%;font-size:7.6pt;">
+              <tr>
+                <th class="hdr-olive" style="padding:0.4mm 1mm;">الآحاد \ العشرات</th>
+                <th class="hdr-olive">0</th><th class="hdr-olive">1</th><th class="hdr-olive">2</th><th class="hdr-olive">3</th><th class="hdr-olive">4</th>
+                <th class="hdr-olive">5</th><th class="hdr-olive">6</th><th class="hdr-olive">7</th><th class="hdr-olive">8</th><th class="hdr-olive">9</th>
+              </tr>
+              <tr><th class="hdr-olive">0</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><th class="hdr-olive">1</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><th class="hdr-olive">2</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><th class="hdr-olive">3</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><th class="hdr-olive">4</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><th class="hdr-olive">5</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><th class="hdr-olive">6</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><th class="hdr-olive">7</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><th class="hdr-olive">8</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><th class="hdr-olive">9</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            </table>
+            <p>2) عين قانون احتمال <span class="math-inline" dir="ltr">$X$</span> .</p>
+            <p>3) استنتج <span class="math-inline" dir="ltr">$P(X \ge 5)$</span> .</p>
+            <p>4) يلعب عمر اللعبة التالية: إذا كان <span class="math-inline" dir="ltr">$X \ge 5$</span> يربح نقطة و إذا كان <span class="math-inline" dir="ltr">$X &lt; 5$</span> يخسر <span class="math-inline" dir="ltr">$4$</span> نقط.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="page-footer"><span class="page-num">384</span></footer>
+  </section>
+</div>
+
+<!-- ==================== ص 385 (ص 395 مطبوع) — تمارين ==================== -->
+<div class="page-spread" id="page-p385" data-page-label="ص 385 — الاحتمالات">
+  <section class="textbook-page ch14-p381" aria-label="الصفحة 385">
+    <div>
+      <header class="onps-header">
+        <span class="onps-chap-badge pos-right">14</span>
+        <div class="onps-banner" style="background:#C97834;color:#fff;">تمارين</div>
+      </header>
+
+      <div class="two-col-ex">
+        <!-- العمود الأيمن -->
+        <div class="col-right">
+          <div class="ex-item">
+            <p><span class="math-inline" dir="ltr">$Y$</span> المتغير العشوائي المناسب لربح عمر .</p>
+            <p>عين قانون احتمال المتغير العشوائي <span class="math-inline" dir="ltr">$Y$</span> .</p>
+            <p>5) احسب <span class="math-inline" dir="ltr">$E(Y)$</span> و <span class="math-inline" dir="ltr">$\sigma(Y)$</span> . هل اللعبة عادلة؟</p>
+          </div>
+
+          <div class="ex-item">
+            <p><span class="ex-num">50</span> نختار عشوائيا عددا محصورا بين <span class="math-inline" dir="ltr">$0$</span> و <span class="math-inline" dir="ltr">$60$</span>. ليكن <span class="math-inline" dir="ltr">$X$</span> المتغير العشوائي المناسب لرقم الآحاد و <span class="math-inline" dir="ltr">$Y$</span> المتغير العشوائي المناسب لرقم العشرات.</p>
+            <p>1) عين قانون احتمال <span class="math-inline" dir="ltr">$X$</span> و <span class="math-inline" dir="ltr">$Y$</span>.</p>
+            <p>2) احسب <span class="math-inline" dir="ltr">$P(X = Y)$</span> .</p>
+            <p>3) احسب <span class="math-inline" dir="ltr">$P(XY &gt; 17)$</span> .</p>
+            <p>4) احسب <span class="math-inline" dir="ltr">$P(2X + Y = 13)$</span> .</p>
+          </div>
+
+          <div class="ex-item">
+            <p><span class="ex-num">51</span> صندوق يحتوي على <span class="math-inline" dir="ltr">$8$</span> كريات : خمس كريات زرقاء مرقمة <span class="math-inline" dir="ltr">$1$</span> ، <span class="math-inline" dir="ltr">$2$</span> ، <span class="math-inline" dir="ltr">$3$</span> ، <span class="math-inline" dir="ltr">$4$</span> ، <span class="math-inline" dir="ltr">$5$</span> و ثلاث كريات حمراء مرقمة <span class="math-inline" dir="ltr">$1$</span> ، <span class="math-inline" dir="ltr">$2$</span> ، <span class="math-inline" dir="ltr">$3$</span> . نسحب على التوالي كرتين بدون إرجاع حيث لا نرجع الكرية الأولى إلى الصندوق. ليكن <span class="math-inline" dir="ltr">$S$</span> المتغير العشوائي الذي يرفق بكل سحب أكبر الأرقام المسجلة عند السحب.</p>
+            <p>1) عين قانون احتمال المتغير العشوائي <span class="math-inline" dir="ltr">$S$</span> .</p>
+            <p>2) احسب الأمل الرياضياتي و الانحراف المعياري للمتغير العشوائي <span class="math-inline" dir="ltr">$S$</span> .</p>
+          </div>
+
+          <div class="ex-item">
+            <p><span class="ex-num">52</span> المستوي منسوب إلى معلم متعامد و متجانس <span class="math-inline" dir="ltr">$(O; \vec{i}, \vec{j})$</span>.</p>
+            <p>نعتبر النقط <span class="math-inline" dir="ltr">$A(0; 1)$</span> ، <span class="math-inline" dir="ltr">$B(1; 0)$</span> ، <span class="math-inline" dir="ltr">$C(-1; 0)$</span>.</p>
+            <p>نرفق النقط <span class="math-inline" dir="ltr">$A$</span> ، <span class="math-inline" dir="ltr">$B$</span> و <span class="math-inline" dir="ltr">$C$</span> بالمعاملات <span class="math-inline" dir="ltr">$1$</span> ، <span class="math-inline" dir="ltr">$\beta$</span> و <span class="math-inline" dir="ltr">$\delta$</span> على الترتيب (<span class="math-inline" dir="ltr">$\beta$</span> و <span class="math-inline" dir="ltr">$\delta$</span> عددان حقيقيان). <span class="math-inline" dir="ltr">$G$</span> مرجح الجملة المثقلة <span class="math-inline" dir="ltr">$\{(A, 1); (B, \beta); (C, \delta)\} \dots\dots (1)$</span></p>
+            <p>1) ناقش حسب قيم <span class="math-inline" dir="ltr">$\beta$</span> و <span class="math-inline" dir="ltr">$\delta$</span> وجود النقطة <span class="math-inline" dir="ltr">$G$</span> .</p>
+            <p style="padding-right:4mm;">- عين إحداثيتي <span class="math-inline" dir="ltr">$G$</span> .</p>
+            <p>2) نرمي زهرة نرد مرتين وجوهها مرقمة كما يلي:</p>
+            <p style="text-align:center;"><span class="math-inline" dir="ltr">$-3$</span> ، <span class="math-inline" dir="ltr">$-2$</span> ، <span class="math-inline" dir="ltr">$-1$</span> ، <span class="math-inline" dir="ltr">$1$</span> ، <span class="math-inline" dir="ltr">$2$</span> ، <span class="math-inline" dir="ltr">$3$</span> و نسمي <span class="math-inline" dir="ltr">$\beta$</span> العدد المحصل عليه في الرمية الأولى ، <span class="math-inline" dir="ltr">$\delta$</span> العدد المحصل عليه في الرمية الثانية.</p>
+            <ul class="bullet-list" style="margin-right:4mm;">
+              <li>احسب الاحتمال حتى يكون مرجح الجملة (1) نقطة ترتيبها <span class="math-inline" dir="ltr">$1$</span> .</li>
+              <li>احسب الاحتمال حتى يكون مرجح الجملة (1) نقطة فاصلتها <span class="math-inline" dir="ltr">$0$</span> .</li>
+              <li>احسب الاحتمال حتى يكون مرجح الجملة (1) ينتمي إلى المنصف الأول.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- العمود الأيسر -->
+        <div class="col-left">
+          <div class="ex-item">
+            <p><span class="ex-num">53</span> ليكن مكعب طول حرفه <span class="math-inline" dir="ltr">$3\text{cm}$</span> ملون بالأزرق . نقسمه موازيا للوحدة إلى <span class="math-inline" dir="ltr">$27$</span> مكعبا طول حرفه <span class="math-inline" dir="ltr">$1\text{cm}$</span></p>
+            <div style="text-align:center;margin:1.8mm 0;">
+              <svg viewBox="0 0 130 120" width="108" height="100" aria-label="مكعب طول حرفه 3 سم مقسم إلى 27 مكعبا صغيرا">
+                <!-- Front face: (15,32) to (87,104), size 72 (24 per unit) -->
+                <rect x="15" y="32" width="72" height="72" fill="#77ABB7" stroke="#1B1B1A" stroke-width="1.2"/>
+                <!-- Top face: shift (+27, -20) -->
+                <polygon points="15,32 42,12 114,12 87,32" fill="#89BDC9" stroke="#1B1B1A" stroke-width="1.2"/>
+                <!-- Right face -->
+                <polygon points="87,32 114,12 114,84 87,104" fill="#6397A3" stroke="#1B1B1A" stroke-width="1.2"/>
+                <!-- Front face grid lines -->
+                <line x1="39" y1="32" x2="39" y2="104" stroke="#1B1B1A" stroke-width="1"/>
+                <line x1="63" y1="32" x2="63" y2="104" stroke="#1B1B1A" stroke-width="1"/>
+                <line x1="15" y1="56" x2="87" y2="56" stroke="#1B1B1A" stroke-width="1"/>
+                <line x1="15" y1="80" x2="87" y2="80" stroke="#1B1B1A" stroke-width="1"/>
+                <!-- Top face grid lines -->
+                <line x1="39" y1="32" x2="66" y2="12" stroke="#1B1B1A" stroke-width="1"/>
+                <line x1="63" y1="32" x2="90" y2="12" stroke="#1B1B1A" stroke-width="1"/>
+                <line x1="24" y1="25.3" x2="96" y2="25.3" stroke="#1B1B1A" stroke-width="1"/>
+                <line x1="33" y1="18.7" x2="105" y2="18.7" stroke="#1B1B1A" stroke-width="1"/>
+                <!-- Right face grid lines -->
+                <line x1="96" y1="25.3" x2="96" y2="97.3" stroke="#1B1B1A" stroke-width="1"/>
+                <line x1="105" y1="18.7" x2="105" y2="90.7" stroke="#1B1B1A" stroke-width="1"/>
+                <line x1="87" y1="56" x2="114" y2="36" stroke="#1B1B1A" stroke-width="1"/>
+                <line x1="87" y1="80" x2="114" y2="60" stroke="#1B1B1A" stroke-width="1"/>
+              </svg>
+            </div>
+            <p>نضع المكعبات الـ <span class="math-inline" dir="ltr">$27$</span> في كيس و نسحب عشوائيا مكعبا.</p>
+            <p>نعتبر المتغير العشوائي الذي يرفق بكل سحب عدد الوجوه الملونة.</p>
+            <p>1) عين قانون احتمال المتغير <span class="math-inline" dir="ltr">$X$</span> .</p>
+            <p>2) احسب الأمل الرياضياتي للمتغير <span class="math-inline" dir="ltr">$X$</span> .</p>
+          </div>
+
+          <div class="ex-item">
+            <p><span class="ex-num">54</span> في امتحان يجيب تلميذ على أسئلة متعددة الاختيارات يشمل ثلاثة أسئلة و لكل سؤال توجد ثلاثة أجوبة مقترحة من بينها يوجد جواب واحد صحيح فقط.</p>
+            <p>لكل جواب صحيح يحصل التلميذ على <span class="math-inline" dir="ltr">$+1$</span> و لكل جواب خاطئ يحصل على <span class="math-inline" dir="ltr">$-\dfrac{1}{2}$</span> و في حالة عدم الإجابة يحصل على <span class="math-inline" dir="ltr">$0$</span> . التلميذ يجيب عشوائيا على الأسئلة الثلاثة.</p>
+            <p>1) مثل كل المخارج الممكنة بواسطة مخطط.</p>
+            <p>ليكن <span class="math-inline" dir="ltr">$X$</span> مجموع النقط المحصل عليها. إذا كان <span class="math-inline" dir="ltr">$X$</span> سالباً يحصل التلميذ على <span class="math-inline" dir="ltr">$0$</span>.</p>
+            <p>2) عين القيم الممكنة لـ <span class="math-inline" dir="ltr">$X$</span></p>
+            <p>3) احسب الأمل الرياضياتي للمتغير <span class="math-inline" dir="ltr">$X$</span> .</p>
+            <p>4) أعطي الموضوع لـ <span class="math-inline" dir="ltr">$650$</span> تلميذ يجهلونه و أجابوا كلهم عشوائياً.</p>
+            <p style="padding-right:3mm;">- ما هو المعدل المنتظر ؟</p>
+          </div>
+
+          <div class="ex-item">
+            <p><span class="ex-num">55</span> يحتوي كيس على ثلاث كرات مرقمة <span class="math-inline" dir="ltr">$0$</span> ، <span class="math-inline" dir="ltr">$1$</span> ، <span class="math-inline" dir="ltr">$2$</span></p>
+            <p>نسحب عشوائيا كرة من الكيس، نسجل <span class="math-inline" dir="ltr">$x$</span> رقم الكرة المسحوبة و نعيدها إلى الكيس ، ثم نسحب كرة ثانية و نسجل رقمها <span class="math-inline" dir="ltr">$y$</span> . لكل سحب لكرتين نرفق النقطة <span class="math-inline" dir="ltr">$M(x; y)$</span> من المستوي المنسوب إلى معلم متعامد و متجانس <span class="math-inline" dir="ltr">$(O; \vec{i}, \vec{j})$</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="page-footer"><span class="page-num">385</span></footer>
+  </section>
+</div>
+
+<!-- ==================== ص 386 (ص 396 مطبوع) — تمارين ==================== -->
+<div class="page-spread" id="page-p386" data-page-label="ص 386 — الاحتمالات">
+  <section class="textbook-page ch14-p381" aria-label="الصفحة 386">
+    <div>
+      <header class="onps-header">
+        <span class="onps-chap-badge pos-left">14</span>
+        <div class="onps-banner" style="background:#C97834;color:#fff;">تمارين</div>
+      </header>
+
+      <div class="two-col-ex">
+        <!-- العمود الأيمن -->
+        <div class="col-right">
+          <div class="ex-item">
+            <p>نسمي <span class="math-inline" dir="ltr">$(D)$</span> القرص الذي مركزه <span class="math-inline" dir="ltr">$O$</span> و نصف قطره <span class="math-inline" dir="ltr">$1,7$</span> .</p>
+            <p>1) عين النقطة المناسبة لمختلف السحبات.</p>
+            <p>2) احسب احتمال الحوادث التالية:</p>
+            <p><span class="math-inline" dir="ltr">$A$</span> :" <span class="math-inline" dir="ltr">$M$</span> تنتمي إلى محور الفواصل "</p>
+            <p><span class="math-inline" dir="ltr">$B$</span> :" <span class="math-inline" dir="ltr">$M$</span> تنتمي إلى الدائرة التي مركزها <span class="math-inline" dir="ltr">$O$</span> و نصف قطرها <span class="math-inline" dir="ltr">$1$</span> ".</p>
+            <p>3) <span class="math-inline" dir="ltr">$X$</span> المتغير العشوائي الذي يرفق بكل سحب العدد <span class="math-inline" dir="ltr">$x^2 + y^2$</span> .</p>
+            <ul class="bullet-list" style="margin-right:4mm;">
+              <li>عين قانون احتمال <span class="math-inline" dir="ltr">$X$</span> .</li>
+              <li>احسب الأمل الرياضياتي للمتغير <span class="math-inline" dir="ltr">$X$</span> .</li>
+              <li>أثبت أن احتمال أن تنتمي النقطة <span class="math-inline" dir="ltr">$M$</span> إلى <span class="math-inline" dir="ltr">$(D)$</span> هو <span class="math-inline" dir="ltr">$\dfrac{4}{9}$</span> .</li>
+            </ul>
+          </div>
+
+          <div class="ex-item">
+            <p><span class="ex-num">56</span> يحتوي كيس على <span class="math-inline" dir="ltr">$n$</span> قريصة ( <span class="math-inline" dir="ltr">$n$</span> عدد طبيعي أكبر من أو يساوي <span class="math-inline" dir="ltr">$7$</span> ) ، منها <span class="math-inline" dir="ltr">$7$</span> قريصات بيضاء و الباقي حمراء .</p>
+            <p>نسحب قريصتين على التوالي (بدون إرجاع).</p>
+            <p>1) نفرض في هذا السؤال أن: <span class="math-inline" dir="ltr">$n = 10$</span> .</p>
+            <p>احسب احتمال الحوادث التالية:</p>
+            <p><span class="math-inline" dir="ltr">$A$</span> :" القريصة الأولى بيضاء و الثانية حمراء ".</p>
+            <p><span class="math-inline" dir="ltr">$B$</span> :" قريصة بيضاء و قريصة حمراء ".</p>
+            <p><span class="math-inline" dir="ltr">$C$</span> :" القريصتان بيضاوان ".</p>
+            <p><span class="math-inline" dir="ltr">$D$</span> :" القريصتان من نفس اللون ".</p>
+            <p>2) في هذا السؤال <span class="math-inline" dir="ltr">$n$</span> عدد طبيعي كيفي أكبر من أو يساوي <span class="math-inline" dir="ltr">$8$</span>.</p>
+            <p><span class="math-inline" dir="ltr">$P_n$</span> احتمال أن تكون القريصتان المسحوبتان من لونين مختلفين.</p>
+            <p style="padding-right:3mm;">- أثبت أن <span class="math-inline" dir="ltr">$P_n = \dfrac{14(n - 7)}{n^2 - n}$</span></p>
+            <p style="padding-right:3mm;">- عين العدد الطبيعي <span class="math-inline" dir="ltr">$n$</span> الذي يكون من أجله لـ <span class="math-inline" dir="ltr">$P_n$</span> قيمة حدية عظمى ؟ عين قيمة <span class="math-inline" dir="ltr">$P_n$</span> المناسبة.</p>
+          </div>
+
+          <div class="ex-item">
+            <p><span class="ex-num">57</span> زهرة نرد مزيفة وجوهها مرقمة من <span class="math-inline" dir="ltr">$1$</span> إلى <span class="math-inline" dir="ltr">$6$</span> . نسمي <span class="math-inline" dir="ltr">$p_i$</span> احتمال الحصول على الوجه الذي يحمل الرقم <span class="math-inline" dir="ltr">$i$</span> .</p>
+            <p>يعطى: <span class="math-inline" dir="ltr">$p_1 = p_5$</span> ، <span class="math-inline" dir="ltr">$p_3 = 2p_1$</span> ، <span class="math-inline" dir="ltr">$p_5 = 2p_6$</span> ، <span class="math-inline" dir="ltr">$p_2 = 0,15$</span> ، <span class="math-inline" dir="ltr">$p_4 = 2p_3$</span> .</p>
+          </div>
+        </div>
+
+        <!-- العمود الأيسر -->
+        <div class="col-left">
+          <div class="ex-item">
+            <p>نرمي الزهرة مرة واحدة و نهتم بالرقم الذي يظهر على الوجه العلوي.</p>
+            <p>1) بين أن <span class="math-inline" dir="ltr">$p_1 = 0,1$</span> .</p>
+            <p style="padding-right:3mm;">- استنتج <span class="math-inline" dir="ltr">$p_3$</span> ، <span class="math-inline" dir="ltr">$p_4$</span> ، <span class="math-inline" dir="ltr">$p_5$</span> ، <span class="math-inline" dir="ltr">$p_6$</span> .</p>
+            <p>2) عين احتمال الحوادث التالية:</p>
+            <p><span class="math-inline" dir="ltr">$A$</span> : " النتيجة تظهر رقم فردي".</p>
+            <p><span class="math-inline" dir="ltr">$B$</span> : " النتيجة تظهر رقماً أصغر أو يساوي <span class="math-inline" dir="ltr">$3$</span> ".</p>
+            <p><span class="math-inline" dir="ltr">$C$</span> : " النتيجة تظهر الرقم <span class="math-inline" dir="ltr">$2$</span> أو <span class="math-inline" dir="ltr">$5$</span> ".</p>
+            <p><span class="math-inline" dir="ltr">$D$</span> : " <span class="math-inline" dir="ltr">$A \cap C$</span> ".</p>
+            <p><span class="math-inline" dir="ltr">$E$</span> : " <span class="math-inline" dir="ltr">$A \cup C$</span> ".</p>
+            <p><span class="math-inline" dir="ltr">$F$</span> : " <span class="math-inline" dir="ltr">$\overline{A}$</span> ".</p>
+            <p>3) نعرف لعبة كما يلي: اللاعب الذي يرمي النرد يربح <span class="math-inline" dir="ltr">$40\text{DA}$</span> إذا ظهر الرقم <span class="math-inline" dir="ltr">$4$</span> ، يخسر <span class="math-inline" dir="ltr">$10\text{DA}$</span> إذا ظهر رقم فردي و يخسر <span class="math-inline" dir="ltr">$100\text{DA}$</span> إذا ظهر الرقم <span class="math-inline" dir="ltr">$2$</span> أو الرقم <span class="math-inline" dir="ltr">$6$</span> .</p>
+            <p><span class="math-inline" dir="ltr">$X$</span> هو المتغير العشوائي الذي يعطي الربح أو الخسارة.</p>
+            <p>أ- عين القيم التي يأخذها المتغير <span class="math-inline" dir="ltr">$X$</span> .</p>
+            <p>ب- عين قانون احتمال المتغير <span class="math-inline" dir="ltr">$X$</span> .</p>
+            <p>جـ- احسب الأمل الرياضياتي للمتغير <span class="math-inline" dir="ltr">$X$</span> .</p>
+            <p>د- ما هي قيمة الربح المناسبة للعبة عادلة ؟ (أمل رياضياتي معدوم)</p>
+          </div>
+
+          <div class="ex-item">
+            <p><span class="ex-num">58</span> نعتبر الجملة <span class="math-inline" dir="ltr">$(S)$</span> للمعادلتين الخطيتين ذات المجهولين <span class="math-inline" dir="ltr">$x$</span> و <span class="math-inline" dir="ltr">$y$</span> :</p>
+            <div class="math-display" dir="ltr">$$\begin{cases} x - y = 3 \\ ax - by = c \end{cases}$$</div>
+            <p>لتعيين <span class="math-inline" dir="ltr">$a$</span> ، <span class="math-inline" dir="ltr">$b$</span> و <span class="math-inline" dir="ltr">$c$</span> ، نرمي ثلاث مرات زهرة نرد وجوهها مرقمة من <span class="math-inline" dir="ltr">$1$</span> إلى <span class="math-inline" dir="ltr">$6$</span>. الرقم الظاهر الأول يعطي <span class="math-inline" dir="ltr">$a$</span> ، الثاني يعطي <span class="math-inline" dir="ltr">$b$</span> و الثالث يعطي <span class="math-inline" dir="ltr">$c$</span>.</p>
+            <p>في كل حالة ، احسب احتمال الحادثة و أعط النتيجة على كل كسر غير قابل للاختزال.</p>
+            <p>أ) <span class="math-inline" dir="ltr">$A$</span> : " الجملة <span class="math-inline" dir="ltr">$(S)$</span> تقبل مجموعة غير منتهية من الحلول ".</p>
+            <p>ب) <span class="math-inline" dir="ltr">$B$</span> : " الجملة <span class="math-inline" dir="ltr">$(S)$</span> لا تقبل حلولاً ".</p>
+            <p>جـ) <span class="math-inline" dir="ltr">$C$</span> : " الجملة <span class="math-inline" dir="ltr">$(S)$</span> تقبل حلاً واحداً ".</p>
+            <p>د) <span class="math-inline" dir="ltr">$D$</span> : " الجملة <span class="math-inline" dir="ltr">$(S)$</span> تقبل الثنائية <span class="math-inline" dir="ltr">$(3; 0)$</span> حلاً لها ".</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="page-footer"><span class="page-num">386</span></footer>
+  </section>
+</div>
+
+<!-- ==================== ص 387 — نهاية المحور الرابع عشر ==================== -->
+<div class="page-spread" id="page-p387" data-page-label="ص 387 — الاحتمالات">
+  <section class="textbook-page ch14-p381" aria-label="الصفحة 387">
+    <div>
+      <header class="onps-header">
+        <span class="onps-chap-badge pos-right">14</span>
+        <div class="onps-banner" style="background:#C97834;color:#fff;">الاحتمالات</div>
+      </header>
+
+      <div class="closing-box">
+        <p style="font-size:13pt;font-weight:800;color:#6D5466;margin-bottom:3mm;">نهاية المحور الرابع عشر — الاحتمالات</p>
+        <p style="font-size:10pt;color:#3C4A52;">تمت تمارين ومسائل المحور الرابع عشر عند الصفحة المطبوعة <span class="math-inline" dir="ltr">$396$</span> (ص <span class="math-inline" dir="ltr">$386$</span> في النسخة الرقمية).</p>
+      </div>
+    </div>
+
+    <footer class="page-footer"><span class="page-num">387</span></footer>
+  </section>
+</div>

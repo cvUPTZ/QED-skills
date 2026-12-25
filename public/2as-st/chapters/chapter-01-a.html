@@ -1,0 +1,1901 @@
+<!-- ========================================================================
+     QED 2AS Digital Textbook — الباب الأول: الدوال العددية (الصفحات 7 إلى 13)
+     Source: كتاب الرياضيات للسنة الثانية ثانوي (علوم تجريبية · رياضيات · تقني رياضي) — ONPS
+     ======================================================================== -->
+<style>
+  .ch01-onps-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: -14mm -14mm 5mm;
+    padding: 2.5mm 12mm;
+    background: linear-gradient(180deg, #E4ECE9 0%, #D3E1DC 100%);
+    border-bottom: 1.5px solid #9CB6AE;
+  }
+  .ch01-onps-banner {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 56mm;
+    padding: 1.6mm 8mm;
+    border-radius: 999px;
+    font-family: var(--font-display, 'IBM Plex Sans Arabic', 'Amiri', sans-serif);
+    font-size: 14.5pt;
+    font-weight: 800;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14);
+  }
+  .ch01-num-pill {
+    width: 11mm;
+    height: 11mm;
+    border-radius: 50%;
+    background: #87B99D;
+    color: #142B22;
+    font-weight: 900;
+    font-size: 12pt;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1.5px solid #598E71;
+  }
+  .ch01-act-tag {
+    display: inline-block;
+    background: #E2D5A5;
+    color: #1B1B1A;
+    border: 1px solid #B5A160;
+    padding: 0.8mm 4.5mm;
+    font-weight: 800;
+    font-size: 10.8pt;
+    margin-bottom: 2mm;
+    box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.08);
+  }
+  .ch01-meth-tag {
+    display: inline-block;
+    background: #D9CC98;
+    color: #1B1B1A;
+    border: 1px solid #A89450;
+    padding: 0.8mm 4.5mm;
+    font-weight: 800;
+    font-size: 10.8pt;
+    margin-bottom: 2mm;
+    box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.08);
+  }
+  .ch01-problem-box {
+    background: #E7F0D3;
+    border: 1px solid #96B369;
+    padding: 2.5mm 4mm;
+    margin-bottom: 2.5mm;
+  }
+  .ch01-method-box {
+    background: #9DBB86;
+    border: 1px solid #6E8F56;
+    color: #111F0C;
+    padding: 2.2mm 4mm;
+    margin-bottom: 2.5mm;
+  }
+  .ch01-def-box {
+    background: #DCEEE6;
+    border: 1px solid #6DA38E;
+    border-radius: 4mm;
+    padding: 2.8mm 4.5mm;
+    margin-bottom: 3mm;
+  }
+  .ch01-result-box {
+    background: #B9D1B1;
+    border: 1px solid #75986B;
+    padding: 2mm 4mm;
+    margin-top: 2mm;
+  }
+  .math-display {
+    direction: ltr;
+    unicode-bidi: isolate;
+    display: block;
+    text-align: center;
+    margin: 1.8mm 0;
+  }
+  .page-footer {
+    position: absolute;
+    bottom: 4.5mm;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 10pt;
+    font-weight: 800;
+    color: #1B1B1A;
+  }
+  .page-num {
+    display: inline-block;
+    min-width: 7mm;
+    font-variant-numeric: tabular-nums;
+  }
+</style>
+
+<!-- ==================== ص 7 — افتتاحية المحور: الدوال العددية ==================== -->
+<div class="page-spread" id="page-p007" data-page-label="ص 7 — الدوال العددية">
+  <section class="textbook-page opener-page" aria-label="الصفحة 7" style="background:linear-gradient(180deg,#DFEBE7 0%,#EAF3F0 45%,#D6E6E1 100%) !important;padding:12mm 14mm 14mm !important;">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8mm;margin-bottom:4mm;">
+      <h1 style="font-family:var(--font-display);font-size:32pt;font-weight:900;color:#2E346E;margin:0 auto;text-shadow:1px 2px 0 rgba(0,0,0,0.12);">الدوال العددية</h1>
+      <svg viewBox="0 0 120 96" width="110" height="88" aria-label="شعار المحور 1">
+        <g stroke="#B84B6E" stroke-width="0.9" fill="none" opacity="0.85">
+          <polygon points="60,4 114,48 60,92 6,48"/>
+          <path d="M 60 4 Q 60 48 114 48"/>
+          <path d="M 60 4 Q 60 48 6 48"/>
+          <path d="M 60 92 Q 60 48 114 48"/>
+          <path d="M 60 92 Q 60 48 6 48"/>
+          <path d="M 28 28 Q 60 48 92 28"/>
+          <path d="M 28 68 Q 60 48 92 68"/>
+          <path d="M 38 18 Q 60 48 82 78"/>
+          <path d="M 82 18 Q 60 48 38 78"/>
+        </g>
+        <text x="60" y="54" text-anchor="middle" font-size="16" font-weight="800" fill="#2E346E">1</text>
+      </svg>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1.1fr 0.9fr;gap:6mm;align-items:center;margin-bottom:6mm;">
+      <div>
+        <h2 style="text-align:center;color:#2E346E;font-size:15pt;font-weight:800;margin:0 0 3mm;">الكفاءات المستهدفة</h2>
+        <div style="border:1.2px solid #7E8F8A;border-radius:6mm;background:rgba(255,255,255,0.42);padding:4.5mm 5.5mm;">
+          <ul style="list-style:none;margin:0;padding:0;font-size:10.5pt;line-height:1.85;">
+            <li style="margin-bottom:2mm;"><span style="color:#C74B37;font-size:9pt;margin-left:2mm;">◀</span>تفكيك دالة باستعمال الدوال المرجعية</li>
+            <li style="margin-bottom:2mm;"><span style="color:#C74B37;font-size:9pt;margin-left:2mm;">◀</span>دراسة اتجاه تغير دالة باستعمال الدوال المرجعية</li>
+            <li><span style="color:#C74B37;font-size:9pt;margin-left:2mm;">◀</span>تمثيل بعض الدوال بيانيا باستعمال الدوال المرجعية</li>
+          </ul>
+        </div>
+      </div>
+
+      <div style="border:1.2px solid #222;background:#DFCD7A;padding:1mm;">
+        <svg viewBox="0 0 240 240" width="100%" height="205" aria-label="تمثيل بياني لدوال مرجعية">
+          <rect x="0" y="0" width="240" height="240" fill="#DFCD7A"/>
+          <g stroke="#8E8762" stroke-width="0.6">
+            <line x1="20" y1="0" x2="20" y2="240"/><line x1="50" y1="0" x2="50" y2="240"/>
+            <line x1="80" y1="0" x2="80" y2="240"/><line x1="110" y1="0" x2="110" y2="240"/>
+            <line x1="140" y1="0" x2="140" y2="240"/><line x1="170" y1="0" x2="170" y2="240"/>
+            <line x1="200" y1="0" x2="200" y2="240"/><line x1="230" y1="0" x2="230" y2="240"/>
+            <line x1="0" y1="20" x2="240" y2="20"/><line x1="0" y1="50" x2="240" y2="50"/>
+            <line x1="0" y1="80" x2="240" y2="80"/><line x1="0" y1="110" x2="240" y2="110"/>
+            <line x1="0" y1="140" x2="240" y2="140"/><line x1="0" y1="170" x2="240" y2="170"/>
+            <line x1="0" y1="200" x2="240" y2="200"/><line x1="0" y1="230" x2="240" y2="230"/>
+          </g>
+          <!-- المحوران (الأصل عند 110, 140، الوحدة = 30) -->
+          <line x1="4" y1="140" x2="234" y2="140" stroke="#1B1B1A" stroke-width="1.3"/>
+          <polygon points="234,137 240,140 234,143" fill="#1B1B1A"/>
+          <line x1="110" y1="236" x2="110" y2="6" stroke="#1B1B1A" stroke-width="1.3"/>
+          <polygon points="107,8 110,2 113,8" fill="#1B1B1A"/>
+          <g font-size="10" fill="#1B1B1A" font-family="serif">
+            <text x="20" y="151" text-anchor="middle">-3</text>
+            <text x="50" y="151" text-anchor="middle">-2</text>
+            <text x="80" y="151" text-anchor="middle">-1</text>
+            <text x="104" y="151" text-anchor="end">0</text>
+            <text x="140" y="151" text-anchor="middle">1</text>
+            <text x="170" y="151" text-anchor="middle">2</text>
+            <text x="200" y="151" text-anchor="middle">3</text>
+            <text x="228" y="151" font-style="italic">x</text>
+            <text x="104" y="114" text-anchor="end">1</text>
+            <text x="104" y="84" text-anchor="end">2</text>
+            <text x="104" y="54" text-anchor="end">3</text>
+            <text x="104" y="174" text-anchor="end">-1</text>
+            <text x="104" y="204" text-anchor="end">-2</text>
+            <text x="104" y="234" text-anchor="end">-3</text>
+            <text x="104" y="18" text-anchor="end" font-style="italic">y</text>
+          </g>
+          <!-- y = x^2 (أزرق) -->
+          <path d="M 48 12 Q 110 268 172 12" fill="none" stroke="#2D4A9E" stroke-width="2"/>
+          <!-- y = x (أخضر) -->
+          <line x1="20" y1="230" x2="215" y2="35" stroke="#2B7A3E" stroke-width="2"/>
+          <!-- y = 1/x (أحمر) -->
+          <path d="M 119 10 C 122 65, 136 108, 170 125 T 236 134" fill="none" stroke="#B83B3B" stroke-width="2"/>
+          <path d="M 4 146 C 45 148, 86 155, 96 190 T 101 238" fill="none" stroke="#B83B3B" stroke-width="2"/>
+        </svg>
+      </div>
+    </div>
+
+    <article style="background:#D9CDB0;border:1px solid #968766;padding:4mm 5mm;font-size:9.8pt;line-height:1.58;">
+      <p>
+        هو أبو الريحان محمد بن أحمد البيروني، ولد في خوارزم عام <span class="math-inline" dir="ltr">$973$</span> م و توفي سنة <span class="math-inline" dir="ltr">$1050$</span> م. لا يؤرخ مؤرخ لأبي الريحان إلا ويقر له بالعظمة في العلم، بل ويصل بعض مؤرخي العلوم من الغربيين إلى أنه من أعظم العلماء في كل العصور والأزمان. قد عاصر البيروني العديد من ملوك وسلاطين الهند وخوارزم من أمثال أبو العباس المأمون وقد كان للبيروني علاقات بمختلف علماء عصره، من أمثال ابن سينا والفلكي أبي سهل عيسى النصراني. لقد أتقن البيروني العديد من اللغات إلى جانب الخوارزمية – لغة بلده – والعربية، فقد أتقن الفارسية و السريانية و اليونانية مما ساعده على الاطلاع على أصول العلوم في لغاتها الأصلية.
+      </p>
+      <div style="display:grid;grid-template-columns:1fr 38mm;gap:4mm;align-items:start;margin-top:2mm;">
+        <p style="margin:0;">
+          وقد كتب أبو الريحان عدداً كبيراً من المؤلفات في مختلف العلوم، ونقل في كتبه آراء علماء الشرق والغرب القدماء، وناقشها وأضاف إليها، فوضع المؤلفات في مناقشة المسائل العلمية المختلفة، مثل وصفه لصورة واضحة في تثليث الزوايا في حساب المثلثات والدائرة، وبحث بحثاً مستفيضاً في خطوط الطول والعرض، ودوران الأرض حول محورها، كما بحث في الفرق بين سرعة الضوء وسرعة الصوت، وأوضح الفرق الكبير بين سرعتيهما بالإضافة إلى ما كتبه في تاريخ الهند.
+        </p>
+        <div style="text-align:center;">
+          <svg viewBox="0 0 110 124" width="110" height="124" aria-label="رسم تخطيطي لأبي الريحان البيروني" style="border:1.2px solid #7C6E52;background:#5E513F;">
+            <rect x="0" y="0" width="110" height="124" fill="#5D4F3E"/>
+            <ellipse cx="55" cy="40" rx="22" ry="16" fill="#E8DCC2"/>
+            <path d="M 33 42 C 33 68, 77 68, 77 42 Z" fill="#D5BA96"/>
+            <path d="M 39 58 Q 55 82 71 58 L 68 74 Q 55 86 42 74 Z" fill="#D8D2C5"/>
+            <path d="M 18 124 C 22 86, 88 86, 92 124 Z" fill="#9A4535"/>
+            <circle cx="48" cy="47" r="2" fill="#3B2E22"/>
+            <circle cx="62" cy="47" r="2" fill="#3B2E22"/>
+            <path d="M 48 56 Q 55 60 62 56" fill="none" stroke="#6E4E37" stroke-width="1.4"/>
+          </svg>
+          <div style="font-size:8.8pt;font-weight:800;color:#8D3E2D;margin-top:1.5mm;">البيروني 973 م – 1050 م</div>
+        </div>
+      </div>
+    </article>
+
+    <footer class="page-footer"><span class="page-num">7</span></footer>
+  </section>
+</div>
+
+<!-- ==================== ص 8 — أنشطة (نشاط أول، ثان، ثالث) ==================== -->
+<div class="page-spread" id="page-p008" data-page-label="ص 8 — الدوال العددية">
+  <section class="textbook-page" aria-label="الصفحة 8">
+    <div class="ch01-onps-header">
+      <span class="ch01-num-pill">1</span>
+      <span class="ch01-onps-banner" style="background:#4E8B2C;color:#fff;">أنشطة</span>
+      <span style="width:11mm;"></span>
+    </div>
+
+    <!-- نشاط أول -->
+    <div class="activity-block">
+      <div class="ch01-act-tag">نشاط أول</div>
+      <div style="display:grid;grid-template-columns:1.05fr 0.95fr;gap:4mm;align-items:start;">
+        <div>
+          <p>
+            المنحنى <span class="math-inline" dir="ltr">$(C_f)$</span> المرسوم في الشكل المقابل هو التمثيل البياني لدالة <span class="math-inline" dir="ltr">$f$</span> معرفة على <span class="math-inline" dir="ltr">$[-4 ; 3]$</span> .
+          </p>
+          <ol style="padding-right:5mm;margin:0;">
+            <li>بقراءة بيانية عين صور كل من <span class="math-inline" dir="ltr">$-2$</span> ، <span class="math-inline" dir="ltr">$0$</span> و <span class="math-inline" dir="ltr">$3$</span> .</li>
+            <li>حل بيانيا المعادلات التالية:
+              <div style="margin-top:0.5mm;">
+                أ) <span class="math-inline" dir="ltr">$f(x) = -1$</span> ، ب) <span class="math-inline" dir="ltr">$f(x) = 0$</span> ، جـ) <span class="math-inline" dir="ltr">$f(x) = 3$</span> .
+              </div>
+            </li>
+            <li>حل بيانيا المعادلتين التاليتين:
+              <div style="margin-top:0.5mm;">
+                أ) <span class="math-inline" dir="ltr">$f(x) = -x + 1$</span> ، ب) <span class="math-inline" dir="ltr">$f(x) = -x$</span> .
+              </div>
+            </li>
+            <li>حل بيانيا المتراجحتين التاليتين:
+              <div style="margin-top:0.5mm;">
+                أ) <span class="math-inline" dir="ltr">$f(x) &lt; 0$</span> ، ب) <span class="math-inline" dir="ltr">$f(x) \ge -x + 1$</span> .
+              </div>
+            </li>
+            <li>شكل جدول تغيرات الدالة <span class="math-inline" dir="ltr">$f$</span> .</li>
+          </ol>
+        </div>
+
+        <div style="border:1.2px solid #222;background:#EDE9DD;padding:1mm;">
+          <svg viewBox="0 0 260 185" width="100%" height="175" aria-label="التمثيل البياني للدالة f على [-4 ; 3]">
+            <rect x="0" y="0" width="260" height="185" fill="#EDE9DD"/>
+            <g stroke="#9D998F" stroke-width="0.6">
+              <line x1="25" y1="5" x2="25" y2="175"/><line x1="55" y1="5" x2="55" y2="175"/>
+              <line x1="85" y1="5" x2="85" y2="175"/><line x1="115" y1="5" x2="115" y2="175"/>
+              <line x1="145" y1="5" x2="145" y2="175"/><line x1="175" y1="5" x2="175" y2="175"/>
+              <line x1="205" y1="5" x2="205" y2="175"/><line x1="235" y1="5" x2="235" y2="175"/>
+              <line x1="10" y1="25" x2="250" y2="25"/><line x1="10" y1="55" x2="250" y2="55"/>
+              <line x1="10" y1="85" x2="250" y2="85"/><line x1="10" y1="115" x2="250" y2="115"/>
+              <line x1="10" y1="145" x2="250" y2="145"/><line x1="10" y1="175" x2="250" y2="175"/>
+            </g>
+            <!-- المحوران: O=(145, 115)، الوحدة=30 -->
+            <line x1="10" y1="115" x2="250" y2="115" stroke="#1B1B1A" stroke-width="1.2"/>
+            <polygon points="248,112 254,115 248,118" fill="#1B1B1A"/>
+            <line x1="145" y1="178" x2="145" y2="8" stroke="#1B1B1A" stroke-width="1.2"/>
+            <polygon points="142,10 145,4 148,10" fill="#1B1B1A"/>
+            <g font-size="10" fill="#1B1B1A">
+              <text x="25" y="128" text-anchor="middle">-4</text>
+              <text x="55" y="128" text-anchor="middle">-3</text>
+              <text x="85" y="128" text-anchor="middle">-2</text>
+              <text x="115" y="128" text-anchor="middle">-1</text>
+              <text x="140" y="128" text-anchor="end">0</text>
+              <text x="175" y="128" text-anchor="middle">1</text>
+              <text x="205" y="128" text-anchor="middle">2</text>
+              <text x="235" y="128" text-anchor="middle">3</text>
+              <text x="249" y="128" font-style="italic">x</text>
+              <text x="140" y="88" text-anchor="end">1</text>
+              <text x="140" y="58" text-anchor="end">2</text>
+              <text x="140" y="28" text-anchor="end">3</text>
+              <text x="140" y="148" text-anchor="end">-1</text>
+              <text x="140" y="17" text-anchor="end" font-style="italic">y</text>
+            </g>
+            <!-- المنحنى: (-4,-1)->(25,145), (-2,0)->(85,115), (-1,1)->(115,85), (0,3)->(145,25), (1,0)->(175,115), (2,-1)->(205,145), (3,0)->(235,115) -->
+            <path d="M 25 145 C 50 140, 70 130, 85 115 C 102 98, 110 92, 115 85 C 128 60, 136 25, 145 25 C 154 25, 162 72, 175 115 C 185 140, 195 145, 205 145 C 218 145, 228 130, 235 115" fill="none" stroke="#B83B3B" stroke-width="2"/>
+            <circle cx="25" cy="145" r="2.8" fill="#B83B3B"/>
+            <circle cx="235" cy="115" r="2.8" fill="#B83B3B"/>
+          </svg>
+        </div>
+      </div>
+      <p style="margin-top:1.5mm;">
+        6. عين القيمتين الحديتين الصغرى والعظمى للدالة <span class="math-inline" dir="ltr">$f$</span> على <span class="math-inline" dir="ltr">$[-4 ; 3]$</span> محددا قيم المتغير <span class="math-inline" dir="ltr">$x$</span> التي من أجلها تبلغ الدالة <span class="math-inline" dir="ltr">$f$</span> هاتين القيمتين.
+      </p>
+    </div>
+
+    <!-- نشاط ثان -->
+    <div class="activity-block" style="margin-top:4mm;">
+      <div class="ch01-act-tag">نشاط ثان</div>
+      <p>
+        <span class="math-inline" dir="ltr">$(C)$</span> نصف دائرة قطرها <span class="math-inline" dir="ltr">$[AB]$</span> حيث: <span class="math-inline" dir="ltr">$AB = 1$</span> . نرفق بكل نقطة <span class="math-inline" dir="ltr">$M$</span> من <span class="math-inline" dir="ltr">$(C)$</span>، مختلفة عن <span class="math-inline" dir="ltr">$A$</span>، النقطة <span class="math-inline" dir="ltr">$H$</span> مسقطها العمودي على <span class="math-inline" dir="ltr">$(AB)$</span> . (أنظر الشكل)
+      </p>
+      <div style="display:grid;grid-template-columns:1.1fr 0.9fr;gap:4mm;align-items:start;">
+        <div>
+          <p>
+            نضع: <span class="math-inline" dir="ltr">$\alpha = \widehat{BAM}$</span> و <span class="math-inline" dir="ltr">$x = AH$</span> و <span class="math-inline" dir="ltr">$f(x) = AM$</span> .
+          </p>
+          <ol style="padding-right:5mm;margin:0;">
+            <li>عبر عن <span class="math-inline" dir="ltr">$\cos \alpha$</span> بطريقتين مختلفتين.</li>
+            <li>استنتج عبارة <span class="math-inline" dir="ltr">$f(x)$</span> بدلالة <span class="math-inline" dir="ltr">$x$</span> .</li>
+            <li>حدد مجموعة تعريف الدالة <span class="math-inline" dir="ltr">$f$</span> .</li>
+            <li>حدد اتجاه تغير الدالة <span class="math-inline" dir="ltr">$f$</span> ثم شكل جدول تغيراتها.</li>
+            <li>ارسم التمثيل البياني للدالة <span class="math-inline" dir="ltr">$f$</span> في معلم متعامد <span class="math-inline" dir="ltr">$(O ; \vec{i}, \vec{j})$</span> .</li>
+          </ol>
+        </div>
+
+        <div style="border:1px solid #3C5D8C;background:#DCE4F0;padding:2mm;text-align:center;">
+          <svg viewBox="0 0 220 120" width="100%" height="112" aria-label="نصف دائرة قطرها AB والنقطة M ومسقطها H">
+            <line x1="25" y1="95" x2="195" y2="95" stroke="#2D4A9E" stroke-width="1.5"/>
+            <path d="M 25 95 A 85 85 0 0 1 195 95" fill="none" stroke="#2D4A9E" stroke-width="1.6"/>
+            <!-- M عند زاوية بحيث H قريب من A -->
+            <line x1="25" y1="95" x2="72" y2="23" stroke="#2D4A9E" stroke-width="1.3"/>
+            <line x1="72" y1="23" x2="195" y2="95" stroke="#2D4A9E" stroke-width="1.2"/>
+            <line x1="72" y1="23" x2="72" y2="95" stroke="#2D4A9E" stroke-width="1.3"/>
+            <!-- زاوية قائمة عند H -->
+            <polyline points="72,87 80,87 80,95" fill="none" stroke="#1B1B1A" stroke-width="1"/>
+            <!-- قوس الزاوية alpha -->
+            <path d="M 43 95 A 18 18 0 0 0 35 80" fill="none" stroke="#B83B3B" stroke-width="1.2"/>
+            <text x="48" y="84" font-size="11" font-style="italic" fill="#1B1B1A">α</text>
+            <text x="20" y="108" font-size="11" font-weight="700" fill="#1B1B1A">A</text>
+            <text x="68" y="108" font-size="11" font-weight="700" fill="#1B1B1A">H</text>
+            <text x="193" y="108" font-size="11" font-weight="700" fill="#1B1B1A">B</text>
+            <text x="67" y="16" font-size="11" font-weight="700" fill="#B83B3B">M</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- نشاط ثالث -->
+    <div class="activity-block" style="margin-top:4mm;">
+      <div class="ch01-act-tag">نشاط ثالث</div>
+      <p>
+        لتكن <span class="math-inline" dir="ltr">$h$</span> الدالة المعرفة على <span class="math-inline" dir="ltr">$\mathbb{R}$</span> بـ: <span class="math-inline" dir="ltr">$h(x) = x^2 + 3x - 4$</span> .
+      </p>
+      <ol style="padding-right:5mm;margin:0;">
+        <li>باستعمال ورق ميليمتري أرسم في معلم <span class="math-inline" dir="ltr">$(O ; \vec{i}, \vec{j})$</span> المنحنيين الممثلين للدالتين <span class="math-inline" dir="ltr">$f$</span> و <span class="math-inline" dir="ltr">$g$</span> المعرفتين على <span class="math-inline" dir="ltr">$\mathbb{R}$</span> كما يلي:
+          <div style="margin-top:0.5mm;">
+            <span class="math-inline" dir="ltr">$f(x) = x^2$</span> و <span class="math-inline" dir="ltr">$g(x) = -3x + 4$</span> .
+          </div>
+        </li>
+        <li>استنتج في <span class="math-inline" dir="ltr">$\mathbb{R}$</span> حلول المعادلة ذات المجهول <span class="math-inline" dir="ltr">$x$</span> التالية: <span class="math-inline" dir="ltr">$h(x) = 0$</span> .</li>
+        <li>تحقق من النتائج بالحساب.</li>
+      </ol>
+    </div>
+
+    <footer class="page-footer"><span class="page-num">8</span></footer>
+  </section>
+</div>
+
+<!-- ==================== ص 9 — أنشطة (نشاط رابع، خامس، نتيجة) ==================== -->
+<div class="page-spread" id="page-p009" data-page-label="ص 9 — الدوال العددية">
+  <section class="textbook-page" aria-label="الصفحة 9">
+    <div class="ch01-onps-header">
+      <span style="width:11mm;"></span>
+      <span class="ch01-onps-banner" style="background:#4E8B2C;color:#fff;">أنشطة</span>
+      <span class="ch01-num-pill">1</span>
+    </div>
+
+    <!-- نشاط رابع -->
+    <div class="activity-block">
+      <div class="ch01-act-tag">نشاط رابع</div>
+      <p>نعتبر الدالتين التآلفيتين <span class="math-inline" dir="ltr">$f$</span> و <span class="math-inline" dir="ltr">$g$</span> المعرفتين على المجال <span class="math-inline" dir="ltr">$[-2 ; 3]$</span> كالآتي:</p>
+      <div class="math-display" dir="ltr">$$f(x) = \frac{1}{2}x + 1 \quad \text{و} \quad g(x) = -x + 2$$</div>
+      <p>ليكن <span class="math-inline" dir="ltr">$(D)$</span> و <span class="math-inline" dir="ltr">$(D')$</span> تمثيلاهما البيانيين في معلم متعامد ومتجانس <span class="math-inline" dir="ltr">$(O ; I, J)$</span> .</p>
+      <ol style="padding-right:5mm;margin:0;">
+        <li>ما هو اتجاه تغير كل من الدالتين <span class="math-inline" dir="ltr">$f$</span> و <span class="math-inline" dir="ltr">$g$</span> ؟ أرسم كلا من <span class="math-inline" dir="ltr">$(D)$</span> و <span class="math-inline" dir="ltr">$(D')$</span> .</li>
+        <li>بقراءة بيانية عين فاصلة وترتيب نقطة تقاطع المنحنيين <span class="math-inline" dir="ltr">$(D)$</span> و <span class="math-inline" dir="ltr">$(D')$</span> . تحقق من النتيجتين بالحساب.</li>
+        <li>نعتبر الدوال <span class="math-inline" dir="ltr">$f_1$</span> ، <span class="math-inline" dir="ltr">$f_2$</span> ، <span class="math-inline" dir="ltr">$f_3$</span> و <span class="math-inline" dir="ltr">$f_4$</span> المعرفة على المجال <span class="math-inline" dir="ltr">$[-2 ; 3]$</span> كما يلي:
+          <div class="math-display" dir="ltr">$$f_1(x) = f(x) + g(x) \quad \text{،} \quad f_2(x) = f(x) \times g(x) \quad \text{،} \quad f_3(x) = -2f(x) \quad \text{و} \quad f_4(x) = g(x) + 1$$</div>
+          <ul style="padding-right:5mm;margin:1mm 0;">
+            <li>عين بدلالة <span class="math-inline" dir="ltr">$x$</span> عبارة كل من <span class="math-inline" dir="ltr">$f_1(x)$</span> ، <span class="math-inline" dir="ltr">$f_2(x)$</span> ، <span class="math-inline" dir="ltr">$f_3(x)$</span> و <span class="math-inline" dir="ltr">$f_4(x)$</span> .</li>
+            <li>أرسم كلا من <span class="math-inline" dir="ltr">$(D_3)$</span> و <span class="math-inline" dir="ltr">$(D_4)$</span> التمثيلين البيانيين للدالتين <span class="math-inline" dir="ltr">$f_3$</span> و <span class="math-inline" dir="ltr">$f_4$</span> في المعلم <span class="math-inline" dir="ltr">$(O ; I, J)$</span> .</li>
+          </ul>
+        </li>
+        <li>نعتبر الدالة <span class="math-inline" dir="ltr">$h$</span> المعرفة كما يلي:
+          <span class="math-inline" dir="ltr">$h(x) = \frac{f(x)}{g(x)}$</span>
+          <div style="margin-top:1mm;">
+            عين <span class="math-inline" dir="ltr">$D_h$</span> مجموعة تعريف الدالة <span class="math-inline" dir="ltr">$h$</span> . تحقق أنه من أجل كل عدد حقيقي <span class="math-inline" dir="ltr">$x$</span> من <span class="math-inline" dir="ltr">$D_h$</span> لدينا: <span class="math-inline" dir="ltr">$h(x) = -\frac{1}{2} - \frac{2}{x-2}$</span> .
+          </div>
+        </li>
+      </ol>
+    </div>
+
+    <!-- نشاط خامس -->
+    <div class="activity-block" style="margin-top:4mm;">
+      <div class="ch01-act-tag">نشاط خامس</div>
+      <div style="display:grid;grid-template-columns:1.25fr 0.75fr;gap:4mm;align-items:start;">
+        <div>
+          <p>في الشكل المقابل، المعلم <span class="math-inline" dir="ltr">$(O ; I, J)$</span> متعامد ومتجانس ( وحدة الطول هي: <span class="math-inline" dir="ltr">$1\,\text{km}$</span> ).</p>
+          <p>النقطة <span class="math-inline" dir="ltr">$K\left(0, \frac{1}{2}\right)$</span> تمثل صومعة تبعد عن النقطة <span class="math-inline" dir="ltr">$O$</span> بنصف كيلومتر.</p>
+          <p>تتحرك عربة <span class="math-inline" dir="ltr">$L$</span> على سكة حديدية ممثلة بمحور الفواصل.</p>
+          <p>لتكن <span class="math-inline" dir="ltr">$f$</span> الدالة التي ترفق بالزمن <span class="math-inline" dir="ltr">$t$</span> العدد <span class="math-inline" dir="ltr">$x$</span> فاصلة النقطة <span class="math-inline" dir="ltr">$L$</span> حيث: <span class="math-inline" dir="ltr">$x = f(t) = 25t$</span> ( في اللحظة <span class="math-inline" dir="ltr">$t = 0$</span> تكون <span class="math-inline" dir="ltr">$L$</span> في <span class="math-inline" dir="ltr">$O$</span> ).</p>
+          <ol style="padding-right:5mm;margin:0;">
+            <li>أحسب بدلالة <span class="math-inline" dir="ltr">$x$</span> المسافة <span class="math-inline" dir="ltr">$KL$</span> .</li>
+            <li>نضع: <span class="math-inline" dir="ltr">$y = KL = g(x)$</span> . تحقق أن: <span class="math-inline" dir="ltr">$y = \sqrt{0.25 + x^2}$</span> .</li>
+            <li>بما أن لدينا <span class="math-inline" dir="ltr">$x$</span> بدلالة <span class="math-inline" dir="ltr">$t$</span> و <span class="math-inline" dir="ltr">$y$</span> بدلالة <span class="math-inline" dir="ltr">$x$</span>، يكون المرور من <span class="math-inline" dir="ltr">$t$</span> إلى <span class="math-inline" dir="ltr">$y$</span> بواسطة الدالة <span class="math-inline" dir="ltr">$h$</span> المحصل عليها بإتباع المخطط التالي:</li>
+          </ol>
+          <div style="text-align:center;margin:2mm 0;">
+            <svg viewBox="0 0 210 56" width="195" height="52" aria-label="مخطط تركيب دالتين">
+              <text x="18" y="20" font-size="13" font-style="italic" fill="#1B1B1A">t</text>
+              <line x1="30" y1="16" x2="88" y2="16" stroke="#1B1B1A" stroke-width="1.2"/>
+              <polygon points="86,13 92,16 86,19" fill="#1B1B1A"/>
+              <text x="60" y="12" font-size="11" font-style="italic" text-anchor="middle" fill="#1B1B1A">f</text>
+              <text x="98" y="20" font-size="13" font-style="italic" fill="#1B1B1A">x</text>
+              <line x1="112" y1="16" x2="170" y2="16" stroke="#1B1B1A" stroke-width="1.2"/>
+              <polygon points="168,13 174,16 168,19" fill="#1B1B1A"/>
+              <text x="142" y="12" font-size="11" font-style="italic" text-anchor="middle" fill="#1B1B1A">g</text>
+              <text x="182" y="20" font-size="13" font-style="italic" fill="#1B1B1A">y</text>
+              <polyline points="21,26 21,42 184,42 184,28" fill="none" stroke="#1B1B1A" stroke-width="1.1"/>
+              <polygon points="181,30 184,24 187,30" fill="#1B1B1A"/>
+              <text x="103" y="39" font-size="11" font-style="italic" text-anchor="middle" fill="#1B1B1A">h</text>
+            </svg>
+          </div>
+          <div style="text-align:center;">
+            بين أن: <span class="math-inline" dir="ltr">$h(t) = \frac{1}{2}\sqrt{1 + 2500t^2}$</span>
+          </div>
+        </div>
+
+        <div style="border:1.2px solid #222;background:#ECE7DF;padding:1mm;">
+          <svg viewBox="0 0 210 185" width="100%" height="170" aria-label="الصومعة K والعربة L في المعلم (O,I,J)">
+            <rect x="0" y="0" width="210" height="185" fill="#ECE7DF"/>
+            <!-- محور التراتيب والفاصل -->
+            <line x1="40" y1="175" x2="40" y2="12" stroke="#1B1B1A" stroke-width="1.3"/>
+            <polygon points="37,14 40,8 43,14" fill="#1B1B1A"/>
+            <line x1="15" y1="150" x2="198" y2="150" stroke="#1B1B1A" stroke-width="1.3"/>
+            <polygon points="196,147 202,150 196,153" fill="#1B1B1A"/>
+            <!-- علامات O, I, J, K, L -->
+            <rect x="18" y="150" width="22" height="22" fill="none" stroke="#1B1B1A" stroke-width="1"/>
+            <text x="29" y="166" text-anchor="middle" font-size="13" font-weight="700" fill="#1B1B1A">O</text>
+            <line x1="36" y1="35" x2="44" y2="35" stroke="#1B1B1A" stroke-width="1.2"/>
+            <text x="26" y="40" font-size="13" font-weight="700" fill="#1B1B1A">J</text>
+            <circle cx="40" cy="92" r="4.5" fill="none" stroke="#1B1B1A" stroke-width="1.2"/>
+            <text x="48" y="92" font-size="13" font-weight="700" fill="#1B1B1A">K</text>
+            <line x1="150" y1="146" x2="150" y2="154" stroke="#1B1B1A" stroke-width="1.2"/>
+            <text x="150" y="170" text-anchor="middle" font-size="13" font-weight="700" fill="#1B1B1A">I</text>
+            <circle cx="176" cy="150" r="3" fill="#1B1B1A"/>
+            <text x="176" y="170" text-anchor="middle" font-size="13" font-weight="700" fill="#1B1B1A">L</text>
+            <!-- القطعة KL -->
+            <line x1="40" y1="92" x2="176" y2="150" stroke="#2D4A9E" stroke-width="1.4"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="ch01-result-box">
+        <strong style="color:#B83B3B;">نتيجة:</strong>
+        نقول أن <span class="math-inline" dir="ltr">$h$</span> هي مركب الدالة <span class="math-inline" dir="ltr">$f$</span> متبوعة بالدالة <span class="math-inline" dir="ltr">$g$</span> ونرمز إليها بالرمز <span class="math-inline" dir="ltr">$g \circ f$</span> ونكتب <span class="math-inline" dir="ltr">$h = g \circ f$</span> حيث: <span class="math-inline" dir="ltr">$h(t) = g(f(t))$</span>
+      </div>
+    </div>
+
+    <footer class="page-footer"><span class="page-num">9</span></footer>
+  </section>
+</div>
+
+<!-- ==================== ص 10 — الدرس: تذكير حول الدوال ==================== -->
+<div class="page-spread" id="page-p010" data-page-label="ص 10 — الدوال العددية">
+  <section class="textbook-page" aria-label="الصفحة 10">
+    <div class="ch01-onps-header">
+      <span class="ch01-num-pill">1</span>
+      <span class="ch01-onps-banner" style="background:#6D5D8A;color:#fff;">الدرس</span>
+      <span style="width:11mm;"></span>
+    </div>
+
+    <h2 style="color:#2D4A8A;font-size:16pt;font-weight:900;margin:0 0 2.5mm;display:flex;align-items:center;gap:2mm;">
+      <span style="color:#6D5D8A;">❖</span> تذكير حول الدوال
+    </h2>
+
+    <!-- 1. الدالة ومجموعة التعريف -->
+    <h3 style="color:#1B1B1A;font-size:12pt;font-weight:800;margin:2mm 0 2mm;">1. الدالة و مجموعة التعريف</h3>
+    <div class="ch01-def-box">
+      <p><strong style="color:#C74B37;">تعريف:</strong> <span class="math-inline" dir="ltr">$D$</span> جزء من مجموعة الأعداد الحقيقية <span class="math-inline" dir="ltr">$\mathbb{R}$</span> .</p>
+      <p>إذا كانت <span class="math-inline" dir="ltr">$D$</span> هي مجموعة تعريف الدالة <span class="math-inline" dir="ltr">$f$</span> فإن <span class="math-inline" dir="ltr">$f$</span> ترفق بكل عدد حقيقي <span class="math-inline" dir="ltr">$x$</span> من <span class="math-inline" dir="ltr">$D$</span>، عددا حقيقيا وحيدا نرمز له بالرمز <span class="math-inline" dir="ltr">$f(x)$</span> . نقول أن <span class="math-inline" dir="ltr">$f(x)$</span> هي صورة <span class="math-inline" dir="ltr">$x$</span> بالدالة <span class="math-inline" dir="ltr">$f$</span> .</p>
+      <p style="margin-bottom:0 !important;">مجموعة تعريف دالة <span class="math-inline" dir="ltr">$f$</span> هي مجموعة الأعداد الحقيقية <span class="math-inline" dir="ltr">$x$</span> التي يكون من أجلها حساب <span class="math-inline" dir="ltr">$f(x)$</span> ممكنا.</p>
+    </div>
+
+    <!-- 2. التمثيل البياني لدالة -->
+    <h3 style="color:#1B1B1A;font-size:12pt;font-weight:800;margin:3mm 0 2mm;">2. التمثيل البياني لدالة</h3>
+    <div class="ch01-def-box">
+      <p><strong style="color:#C74B37;">تعريف:</strong> <span class="math-inline" dir="ltr">$f$</span> دالة و <span class="math-inline" dir="ltr">$D$</span> مجموعة تعريفها.</p>
+      <p>التمثيل البياني ( أو المنحنى الممثل ) للدالة <span class="math-inline" dir="ltr">$f$</span> في معلم <span class="math-inline" dir="ltr">$(O, I, J)$</span> للمستوي، هو مجموعة النقط <span class="math-inline" dir="ltr">$M(x, y)$</span> حيث: <span class="math-inline" dir="ltr">$x \in D$</span> و <span class="math-inline" dir="ltr">$y = f(x)$</span> .</p>
+      <p style="margin-bottom:0 !important;">إذا رمزنا إلى منحنى الدالة <span class="math-inline" dir="ltr">$f$</span> بالرمز <span class="math-inline" dir="ltr">$(C)$</span> فإن <span class="math-inline" dir="ltr">$y = f(x)$</span> هي معادلة <span class="math-inline" dir="ltr">$(C)$</span> في المعلم <span class="math-inline" dir="ltr">$(O, I, J)$</span> .</p>
+    </div>
+
+    <!-- 3. اتجاه تغير دالة على مجال -->
+    <h3 style="color:#1B1B1A;font-size:12pt;font-weight:800;margin:3mm 0 1mm;">3. اتجاه تغير دالة على مجال</h3>
+    <p><span class="math-inline" dir="ltr">$f$</span> دالة معرفة على مجال <span class="math-inline" dir="ltr">$I$</span> من <span class="math-inline" dir="ltr">$\mathbb{R}$</span> .</p>
+
+    <div style="text-align:center;margin:1.5mm 0 0;">
+      <span style="display:inline-block;background:#ECE7D8;border:1px solid #9D947E;color:#C74B37;font-weight:800;padding:0.6mm 5mm;font-size:10.5pt;">تعاريف</span>
+    </div>
+
+    <table style="width:100%;border-collapse:collapse;background:#CBE3DC;border:1px solid #5D8B7E;margin-bottom:3mm;">
+      <tr>
+        <td style="width:33.3%;border:1px solid #5D8B7E;padding:2.5mm 3mm;vertical-align:top;">
+          <span class="math-inline" dir="ltr">$f$</span> متزايدة تماما على <span class="math-inline" dir="ltr">$I$</span> يعني أنه من أجل كل عددين حقيقيين <span class="math-inline" dir="ltr">$x_1$</span> و <span class="math-inline" dir="ltr">$x_2$</span> من <span class="math-inline" dir="ltr">$I$</span>، إذا كان <span class="math-inline" dir="ltr">$x_1 &lt; x_2$</span> فإن:
+          <div class="math-display" dir="ltr">$$f(x_1) &lt; f(x_2)$$</div>
+        </td>
+        <td style="width:33.3%;border:1px solid #5D8B7E;padding:2.5mm 3mm;vertical-align:top;">
+          <span class="math-inline" dir="ltr">$f$</span> متناقصة تماما على <span class="math-inline" dir="ltr">$I$</span> يعني أنه من أجل كل عددين حقيقيين <span class="math-inline" dir="ltr">$x_1$</span> و <span class="math-inline" dir="ltr">$x_2$</span> من <span class="math-inline" dir="ltr">$I$</span>، إذا كان <span class="math-inline" dir="ltr">$x_1 &lt; x_2$</span> فإن:
+          <div class="math-display" dir="ltr">$$f(x_1) &gt; f(x_2)$$</div>
+        </td>
+        <td style="width:33.3%;border:1px solid #5D8B7E;padding:2.5mm 3mm;vertical-align:top;">
+          <span class="math-inline" dir="ltr">$f$</span> ثابتة على <span class="math-inline" dir="ltr">$I$</span> يعني أنه من أجل كل عددين حقيقيين <span class="math-inline" dir="ltr">$x_1$</span> و <span class="math-inline" dir="ltr">$x_2$</span> من <span class="math-inline" dir="ltr">$I$</span>،
+          <div class="math-display" dir="ltr">$$f(x_1) = f(x_2)$$</div>
+        </td>
+      </tr>
+    </table>
+
+    <!-- الرسوم البيانية الثلاثة -->
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:4mm;text-align:center;margin-bottom:2.5mm;">
+      <div>
+        <div style="border:1.2px solid #222;background:#DFCD4E;padding:1mm;">
+          <svg viewBox="0 0 150 135" width="100%" height="125" aria-label="دالة متزايدة تماما">
+            <rect x="0" y="0" width="150" height="135" fill="#DFCD4E"/>
+            <g stroke="#9D923A" stroke-width="0.6">
+              <line x1="25" y1="0" x2="25" y2="135"/><line x1="60" y1="0" x2="60" y2="135"/>
+              <line x1="95" y1="0" x2="95" y2="135"/><line x1="130" y1="0" x2="130" y2="135"/>
+              <line x1="0" y1="25" x2="150" y2="25"/><line x1="0" y1="60" x2="150" y2="60"/>
+              <line x1="0" y1="95" x2="150" y2="95"/><line x1="0" y1="130" x2="150" y2="130"/>
+            </g>
+            <line x1="5" y1="95" x2="144" y2="95" stroke="#1B1B1A" stroke-width="1"/>
+            <polygon points="143,92 148,95 143,98" fill="#1B1B1A"/>
+            <line x1="60" y1="130" x2="60" y2="7" stroke="#1B1B1A" stroke-width="1"/>
+            <polygon points="57,9 60,4 63,9" fill="#1B1B1A"/>
+            <g font-size="9" fill="#1B1B1A">
+              <text x="25" y="106" text-anchor="middle">-1</text>
+              <text x="55" y="106" text-anchor="end">0</text>
+              <text x="95" y="106" text-anchor="middle">1</text>
+              <text x="130" y="106" text-anchor="middle">2</text>
+              <text x="142" y="106" font-style="italic">x</text>
+              <text x="55" y="63" text-anchor="end">1</text>
+              <text x="55" y="28" text-anchor="end">2</text>
+              <text x="55" y="16" text-anchor="end" font-style="italic">y</text>
+            </g>
+            <path d="M 25 112 Q 60 100 112 10" fill="none" stroke="#C74B37" stroke-width="2"/>
+          </svg>
+        </div>
+        <div style="margin-top:1.5mm;font-size:9.5pt;"><span class="math-inline" dir="ltr">$f$</span> متزايدة تماما على <span class="math-inline" dir="ltr">$[-1 ; 1.5]$</span></div>
+      </div>
+
+      <div>
+        <div style="border:1.2px solid #222;background:#DFCD4E;padding:1mm;">
+          <svg viewBox="0 0 150 135" width="100%" height="125" aria-label="دالة متناقصة تماما">
+            <rect x="0" y="0" width="150" height="135" fill="#DFCD4E"/>
+            <g stroke="#9D923A" stroke-width="0.6">
+              <line x1="25" y1="0" x2="25" y2="135"/><line x1="60" y1="0" x2="60" y2="135"/>
+              <line x1="95" y1="0" x2="95" y2="135"/><line x1="130" y1="0" x2="130" y2="135"/>
+              <line x1="0" y1="25" x2="150" y2="25"/><line x1="0" y1="60" x2="150" y2="60"/>
+              <line x1="0" y1="95" x2="150" y2="95"/><line x1="0" y1="130" x2="150" y2="130"/>
+            </g>
+            <line x1="5" y1="25" x2="144" y2="25" stroke="#1B1B1A" stroke-width="1"/>
+            <polygon points="143,22 148,25 143,28" fill="#1B1B1A"/>
+            <line x1="60" y1="130" x2="60" y2="7" stroke="#1B1B1A" stroke-width="1"/>
+            <polygon points="57,9 60,4 63,9" fill="#1B1B1A"/>
+            <g font-size="9" fill="#1B1B1A">
+              <text x="25" y="36" text-anchor="middle">-1</text>
+              <text x="55" y="36" text-anchor="end">0</text>
+              <text x="95" y="36" text-anchor="middle">1</text>
+              <text x="130" y="36" text-anchor="middle">2</text>
+              <text x="142" y="36" font-style="italic">x</text>
+              <text x="55" y="63" text-anchor="end">-1</text>
+              <text x="55" y="98" text-anchor="end">-2</text>
+              <text x="55" y="16" text-anchor="end" font-style="italic">y</text>
+            </g>
+            <path d="M 25 10 Q 80 35 112 122" fill="none" stroke="#C74B37" stroke-width="2"/>
+          </svg>
+        </div>
+        <div style="margin-top:1.5mm;font-size:9.5pt;"><span class="math-inline" dir="ltr">$f$</span> متناقصة تماما على <span class="math-inline" dir="ltr">$[-1 ; 1.5]$</span></div>
+      </div>
+
+      <div>
+        <div style="border:1.2px solid #222;background:#DFCD4E;padding:1mm;">
+          <svg viewBox="0 0 150 135" width="100%" height="125" aria-label="دالة ثابتة">
+            <rect x="0" y="0" width="150" height="135" fill="#DFCD4E"/>
+            <g stroke="#9D923A" stroke-width="0.6">
+              <line x1="25" y1="0" x2="25" y2="135"/><line x1="60" y1="0" x2="60" y2="135"/>
+              <line x1="95" y1="0" x2="95" y2="135"/><line x1="130" y1="0" x2="130" y2="135"/>
+              <line x1="0" y1="25" x2="150" y2="25"/><line x1="0" y1="60" x2="150" y2="60"/>
+              <line x1="0" y1="95" x2="150" y2="95"/><line x1="0" y1="130" x2="150" y2="130"/>
+            </g>
+            <line x1="5" y1="25" x2="144" y2="25" stroke="#1B1B1A" stroke-width="1"/>
+            <polygon points="143,22 148,25 143,28" fill="#1B1B1A"/>
+            <line x1="60" y1="130" x2="60" y2="7" stroke="#1B1B1A" stroke-width="1"/>
+            <polygon points="57,9 60,4 63,9" fill="#1B1B1A"/>
+            <g font-size="9" fill="#1B1B1A">
+              <text x="25" y="36" text-anchor="middle">-1</text>
+              <text x="55" y="36" text-anchor="end">0</text>
+              <text x="95" y="36" text-anchor="middle">1</text>
+              <text x="130" y="36" text-anchor="middle">2</text>
+              <text x="142" y="36" font-style="italic">x</text>
+              <text x="55" y="63" text-anchor="end">-1</text>
+              <text x="55" y="98" text-anchor="end">-2</text>
+              <text x="55" y="16" text-anchor="end" font-style="italic">y</text>
+            </g>
+            <line x1="25" y1="78" x2="112" y2="78" stroke="#C74B37" stroke-width="2"/>
+          </svg>
+        </div>
+        <div style="margin-top:1.5mm;font-size:9.5pt;"><span class="math-inline" dir="ltr">$f$</span> ثابتة على <span class="math-inline" dir="ltr">$[-1 ; 1.5]$</span></div>
+      </div>
+    </div>
+
+    <p style="margin-top:2mm;">
+      <strong style="color:#C74B37;">ملاحظة:</strong> إذا كانت الدالة <span class="math-inline" dir="ltr">$f$</span> إما متزايدة وإما متناقصة على مجال <span class="math-inline" dir="ltr">$I$</span> نقول أنها رتيبة على هذا المجال.
+    </p>
+
+    <footer class="page-footer"><span class="page-num">10</span></footer>
+  </section>
+</div>
+
+<!-- ==================== ص 11 — طرائق (تمرين محلول 1 و 2) ==================== -->
+<div class="page-spread" id="page-p011" data-page-label="ص 11 — الدوال العددية">
+  <section class="textbook-page" aria-label="الصفحة 11">
+    <div class="ch01-onps-header">
+      <span style="width:11mm;"></span>
+      <span class="ch01-onps-banner" style="background:#2D6F9E;color:#fff;">طرائق</span>
+      <span class="ch01-num-pill">1</span>
+    </div>
+
+    <!-- تمرين محلول 1 -->
+    <div>
+      <div class="ch01-meth-tag">تمرين محلول 1</div>
+      <div class="ch01-problem-box">
+        <p>نعتبر الدالة <span class="math-inline" dir="ltr">$f$</span> المعرفة على <span class="math-inline" dir="ltr">$\mathbb{R}$</span> بـ: <span class="math-inline" dir="ltr">$f(x) = x^2 + 6x + 2$</span> .</p>
+        <ol style="padding-right:5mm;margin:0;">
+          <li>أوجد صور الأعداد <span class="math-inline" dir="ltr">$1$</span>، <span class="math-inline" dir="ltr">$-2$</span> و <span class="math-inline" dir="ltr">$\sqrt{3}$</span> بالدالة <span class="math-inline" dir="ltr">$f$</span> .</li>
+          <li>أحسب سوابق العددين <span class="math-inline" dir="ltr">$2$</span> و <span class="math-inline" dir="ltr">$-7$</span> بالدالة <span class="math-inline" dir="ltr">$f$</span> .</li>
+          <li>بين أنه من أجل كل عدد حقيقي <span class="math-inline" dir="ltr">$x$</span>: <span class="math-inline" dir="ltr">$f(x) = (x+a)^2 - 7$</span> حيث <span class="math-inline" dir="ltr">$a$</span> عدد حقيقي يطلب تعيينه. هل يقبل العدد <span class="math-inline" dir="ltr">$(-8)$</span> سوابق بالدالة <span class="math-inline" dir="ltr">$f$</span> ؟</li>
+        </ol>
+      </div>
+
+      <div class="ch01-method-box">
+        <strong style="color:#C74B37;">طريقة:</strong> لتعيين صورة عدد حقيقي <span class="math-inline" dir="ltr">$\alpha$</span> بدالة <span class="math-inline" dir="ltr">$f$</span> معرفة بدستور نقوم بحساب <span class="math-inline" dir="ltr">$f(\alpha)$</span> أما لتعيين السوابق الممكنة لعدد حقيقي <span class="math-inline" dir="ltr">$\beta$</span> نقوم بحل المعادلة ذات المجهول <span class="math-inline" dir="ltr">$x$</span>: <span class="math-inline" dir="ltr">$f(x) = \beta$</span> .
+      </div>
+
+      <div style="margin-bottom:3.5mm;">
+        <div style="color:#C74B37;font-weight:800;margin-bottom:1mm;">حـــل:</div>
+        <ol style="padding-right:5mm;margin:0;">
+          <li><span class="math-inline" dir="ltr">$f(1) = 9$</span> ، <span class="math-inline" dir="ltr">$f(-2) = -6$</span> و <span class="math-inline" dir="ltr">$f(\sqrt{3}) = 5 + 6\sqrt{3}$</span> .</li>
+          <li>
+            <span class="math-inline" dir="ltr">$f(x) = 2$</span> يعني <span class="math-inline" dir="ltr">$x^2 + 6x = 0$</span> أي <span class="math-inline" dir="ltr">$x(x+6) = 0$</span> أي <span class="math-inline" dir="ltr">$x = 0$</span> أو <span class="math-inline" dir="ltr">$x = -6$</span> إذن للعدد <span class="math-inline" dir="ltr">$2$</span> سابقتان هما <span class="math-inline" dir="ltr">$0$</span> و <span class="math-inline" dir="ltr">$-6$</span> .
+            <div style="margin-top:1mm;">
+              <span class="math-inline" dir="ltr">$f(x) = -7$</span> يعني <span class="math-inline" dir="ltr">$x^2 + 6x + 9 = 0$</span> أي <span class="math-inline" dir="ltr">$(x+3)^2 = 0$</span> أي <span class="math-inline" dir="ltr">$x = -3$</span> إذن للعدد <span class="math-inline" dir="ltr">$-7$</span> سابقة وحيدة هي <span class="math-inline" dir="ltr">$-3$</span> .
+            </div>
+          </li>
+          <li>
+            لدينا: <span class="math-inline" dir="ltr">$f(x) = (x^2 + 6x) + 2$</span> ومنه <span class="math-inline" dir="ltr">$f(x) = (x+3)^2 - 9 + 2$</span> إذن <span class="math-inline" dir="ltr">$f(x) = (x+3)^2 - 7$</span> . إذن <span class="math-inline" dir="ltr">$a = 3$</span> .
+            <div style="margin-top:1mm;">
+              <span class="math-inline" dir="ltr">$f(x) = -8$</span> يعني <span class="math-inline" dir="ltr">$(x+3)^2 - 7 = -8$</span> أي <span class="math-inline" dir="ltr">$(x+3)^2 = -1$</span> . المعادلة لا تقبل حلولا ومنه ليس للعدد <span class="math-inline" dir="ltr">$-8$</span> سوابق.
+            </div>
+          </li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- تمرين محلول 2 -->
+    <div>
+      <div class="ch01-meth-tag">تمرين محلول 2</div>
+      <div class="ch01-problem-box">
+        <ol style="padding-right:5mm;margin:0;">
+          <li>استعمل آلة حاسبة بيانية لتمثيل الدالة " مكعب " <span class="math-inline" dir="ltr">$f$</span> المعرفة على <span class="math-inline" dir="ltr">$\mathbb{R}$</span> بـ: <span class="math-inline" dir="ltr">$f(x) = x^3$</span> .</li>
+          <li>ما هو التخمين الذي يمكن الإدلاء به فيما يخص اتجاه تغير الدالة <span class="math-inline" dir="ltr">$f$</span> ؟</li>
+          <li>تحقق أنه من أجل كل عددين حقيقيين <span class="math-inline" dir="ltr">$x_1$</span> و <span class="math-inline" dir="ltr">$x_2$</span> لدينا: <span class="math-inline" dir="ltr">$f(x_1) - f(x_2) = (x_1 - x_2)\left[\left(x_1 + \frac{x_2}{2}\right)^2 + \frac{3x_2^2}{4}\right]$</span> . استنتج اتجاه تغير الدالة <span class="math-inline" dir="ltr">$f$</span> .</li>
+        </ol>
+      </div>
+
+      <div style="color:#C74B37;font-weight:800;margin-bottom:1.5mm;">حـــل:</div>
+      <div style="display:grid;grid-template-columns:1.28fr 0.72fr;gap:4mm;align-items:start;">
+        <div>
+          <ol style="padding-right:5mm;margin:0;">
+            <li>بعد حجز عبارة <span class="math-inline" dir="ltr">$f(x)$</span> تظهر شاشة الآلة الحاسبة الرسم البياني للدالة <span class="math-inline" dir="ltr">$f$</span> :</li>
+            <li>الدالة <span class="math-inline" dir="ltr">$f$</span> متزايدة تماما على <span class="math-inline" dir="ltr">$\mathbb{R}$</span> .</li>
+            <li>لدينا:
+              <div class="math-display" dir="ltr">$$\begin{aligned} (x_1 - x_2)\left[\left(x_1 + \frac{x_2}{2}\right)^2 + \frac{3x_2^2}{4}\right] &= (x_1 - x_2)(x_1^2 + x_1 x_2 + x_2^2) \\ &= x_1^3 - x_2^3 \end{aligned}$$</div>
+            </li>
+          </ol>
+          <p style="margin-top:1.5mm;">
+            إذا كان <span class="math-inline" dir="ltr">$x_1 &lt; x_2$</span> فإن <span class="math-inline" dir="ltr">$f(x_1) &lt; f(x_2)$</span> لأن <span class="math-inline" dir="ltr">$\left(x_1 + \frac{x_2}{2}\right)^2 + \frac{3x_2^2}{4} &gt; 0$</span> ومنه <span class="math-inline" dir="ltr">$f$</span> متزايدة تماما على <span class="math-inline" dir="ltr">$\mathbb{R}$</span> .
+          </p>
+        </div>
+
+        <div style="border:2px solid #4A4D45;background:#595C53;padding:2mm 2.5mm;border-radius:1.5mm;">
+          <div style="display:flex;justify-content:space-between;font-size:6.5pt;color:#D6D8CE;font-family:var(--font-mono);margin-bottom:1.5mm;" dir="ltr">
+            <span>TEXAS INSTRUMENTS</span>
+            <span>TI-83 Plus</span>
+          </div>
+          <svg viewBox="0 0 150 100" width="100%" height="95" aria-label="شاشة الآلة الحاسبة للتمثيل البياني للدالة مكعب">
+            <rect x="0" y="0" width="150" height="100" fill="#B5BDA8" stroke="#333" stroke-width="1"/>
+            <line x1="8" y1="50" x2="142" y2="50" stroke="#353830" stroke-width="1.2"/>
+            <line x1="75" y1="5" x2="75" y2="95" stroke="#353830" stroke-width="1.2"/>
+            <!-- تدرجات على المحورين -->
+            <g stroke="#353830" stroke-width="0.9">
+              <line x1="25" y1="48" x2="25" y2="52"/><line x1="42" y1="48" x2="42" y2="52"/>
+              <line x1="58" y1="48" x2="58" y2="52"/><line x1="92" y1="48" x2="92" y2="52"/>
+              <line x1="108" y1="48" x2="108" y2="52"/><line x1="125" y1="48" x2="125" y2="52"/>
+              <line x1="73" y1="15" x2="77" y2="15"/><line x1="73" y1="27" x2="77" y2="27"/>
+              <line x1="73" y1="38" x2="77" y2="38"/><line x1="73" y1="62" x2="77" y2="62"/>
+              <line x1="73" y1="73" x2="77" y2="73"/><line x1="73" y1="85" x2="77" y2="85"/>
+            </g>
+            <!-- منحنى x^3 -->
+            <path d="M 55 95 C 58 65, 65 50, 75 50 C 85 50, 92 35, 95 5" fill="none" stroke="#1E201B" stroke-width="1.8"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="ch01-result-box">
+        <strong style="color:#C74B37;">نتيجة:</strong>
+        الدالة " مكعب " <span class="math-inline" dir="ltr">$x \mapsto x^3$</span> متزايدة تماما على <span class="math-inline" dir="ltr">$\mathbb{R}$</span> .
+      </div>
+    </div>
+
+    <footer class="page-footer"><span class="page-num">11</span></footer>
+  </section>
+</div>
+
+<!-- ==================== ص 12 — الدرس: الدوال المرجعية ==================== -->
+<div class="page-spread" id="page-p012" data-page-label="ص 12 — الدوال العددية">
+  <section class="textbook-page" aria-label="الصفحة 12">
+    <div class="ch01-onps-header">
+      <span class="ch01-num-pill">1</span>
+      <span class="ch01-onps-banner" style="background:#6D5D8A;color:#fff;">الدرس</span>
+      <span style="width:11mm;"></span>
+    </div>
+
+    <h2 style="color:#2D4A8A;font-size:16pt;font-weight:900;margin:0 0 1.5mm;display:flex;align-items:center;gap:2mm;">
+      <span style="color:#6D5D8A;">❖</span> الدوال المرجعية
+    </h2>
+    <p style="font-weight:700;margin-bottom:2mm !important;">نلخص في الجدول الموالي تذكيرا ببعض الدوال المرجعية التي درست في السنة الأولى ثانوي</p>
+
+    <table style="width:100%;border-collapse:collapse;background:#CBE3DC;border:1px solid #4A7A6B;font-size:9.3pt;">
+      <thead>
+        <tr style="background:#C1D599;color:#1B1B1A;font-weight:800;text-align:center;">
+          <th style="border:1px solid #4A7A6B;padding:1.5mm;width:16%;">الدالة</th>
+          <th style="border:1px solid #4A7A6B;padding:1.5mm;width:41%;">اتجاه التغير</th>
+          <th style="border:1px solid #4A7A6B;padding:1.5mm;width:43%;">التمثيل البياني</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- x^2 -->
+        <tr>
+          <td style="border:1px solid #4A7A6B;text-align:center;vertical-align:middle;font-weight:700;">
+            <span class="math-inline" dir="ltr">$f : x \mapsto x^2$</span>
+          </td>
+          <td style="border:1px solid #4A7A6B;padding:2mm 3mm;vertical-align:middle;">
+            <div>• <span class="math-inline" dir="ltr">$f$</span> متناقصة تماما على <span class="math-inline" dir="ltr">$]-\infty, 0]$</span></div>
+            <div style="margin:0.8mm 0 2mm;">إذا كان <span class="math-inline" dir="ltr">$a &lt; b \le 0$</span> فإن <span class="math-inline" dir="ltr">$a^2 &gt; b^2$</span></div>
+            <div>• <span class="math-inline" dir="ltr">$f$</span> متزايدة تماما على <span class="math-inline" dir="ltr">$[0, +\infty[$</span></div>
+            <div style="margin-top:0.8mm;">إذا كان <span class="math-inline" dir="ltr">$0 \le a &lt; b$</span> فإن <span class="math-inline" dir="ltr">$a^2 &lt; b^2$</span></div>
+          </td>
+          <td style="border:1px solid #4A7A6B;padding:1.5mm;text-align:center;">
+            <svg viewBox="0 0 210 112" width="195" height="104" style="border:1px solid #666;background:#E8E3DC;" aria-label="التمثيل البياني للدالة مربع">
+              <g stroke="#B8B3AC" stroke-width="0.6">
+                <line x1="25" y1="0" x2="25" y2="112"/><line x1="50" y1="0" x2="50" y2="112"/>
+                <line x1="75" y1="0" x2="75" y2="112"/><line x1="105" y1="0" x2="105" y2="112"/>
+                <line x1="135" y1="0" x2="135" y2="112"/><line x1="160" y1="0" x2="160" y2="112"/>
+                <line x1="185" y1="0" x2="185" y2="112"/>
+                <line x1="0" y1="16" x2="210" y2="16"/><line x1="0" y1="36" x2="210" y2="36"/>
+                <line x1="0" y1="56" x2="210" y2="56"/><line x1="0" y1="76" x2="210" y2="76"/>
+                <line x1="0" y1="96" x2="210" y2="96"/>
+              </g>
+              <line x1="8" y1="96" x2="202" y2="96" stroke="#1B1B1A" stroke-width="1"/>
+              <polygon points="200,93 206,96 200,99" fill="#1B1B1A"/>
+              <line x1="105" y1="108" x2="105" y2="6" stroke="#1B1B1A" stroke-width="1"/>
+              <polygon points="102,8 105,2 108,8" fill="#1B1B1A"/>
+              <g font-size="8" fill="#1B1B1A">
+                <text x="30" y="106" text-anchor="middle">-3</text>
+                <text x="55" y="106" text-anchor="middle">-2</text>
+                <text x="80" y="106" text-anchor="middle">-1</text>
+                <text x="100" y="106" text-anchor="end">0</text>
+                <text x="130" y="106" text-anchor="middle">1</text>
+                <text x="155" y="106" text-anchor="middle">2</text>
+                <text x="180" y="106" text-anchor="middle">3</text>
+                <text x="197" y="106" font-style="italic">x</text>
+                <text x="100" y="79" text-anchor="end">1</text>
+                <text x="100" y="59" text-anchor="end">2</text>
+                <text x="100" y="39" text-anchor="end">3</text>
+                <text x="100" y="19" text-anchor="end">4</text>
+                <text x="100" y="11" text-anchor="end" font-style="italic">y</text>
+              </g>
+              <g stroke="#2D4A9E" stroke-width="0.7" stroke-dasharray="2.5 2">
+                <line x1="80" y1="96" x2="80" y2="76"/><line x1="80" y1="76" x2="130" y2="76"/>
+                <line x1="130" y1="96" x2="130" y2="76"/>
+                <line x1="55" y1="96" x2="55" y2="16"/><line x1="55" y1="16" x2="155" y2="16"/>
+                <line x1="155" y1="96" x2="155" y2="16"/>
+              </g>
+              <path d="M 50 4 Q 105 188 160 4" fill="none" stroke="#B83B3B" stroke-width="1.8"/>
+            </svg>
+          </td>
+        </tr>
+
+        <!-- 1/x -->
+        <tr>
+          <td style="border:1px solid #4A7A6B;text-align:center;vertical-align:middle;font-weight:700;">
+            <span class="math-inline" dir="ltr">$f : x \mapsto \dfrac{1}{x}$</span>
+          </td>
+          <td style="border:1px solid #4A7A6B;padding:2mm 3mm;vertical-align:middle;">
+            <div>• <span class="math-inline" dir="ltr">$f$</span> متناقصة تماما على <span class="math-inline" dir="ltr">$]-\infty, 0[$</span></div>
+            <div style="margin:0.8mm 0 2mm;">إذا كان <span class="math-inline" dir="ltr">$a &lt; b &lt; 0$</span> فإن <span class="math-inline" dir="ltr">$\dfrac{1}{a} &gt; \dfrac{1}{b}$</span></div>
+            <div>• <span class="math-inline" dir="ltr">$f$</span> متناقصة تماما على <span class="math-inline" dir="ltr">$]0, +\infty[$</span></div>
+            <div style="margin-top:0.8mm;">إذا كان <span class="math-inline" dir="ltr">$0 &lt; a &lt; b$</span> فإن <span class="math-inline" dir="ltr">$\dfrac{1}{a} &gt; \dfrac{1}{b}$</span></div>
+          </td>
+          <td style="border:1px solid #4A7A6B;padding:1.5mm;text-align:center;">
+            <svg viewBox="0 0 210 104" width="195" height="96" style="border:1px solid #666;background:#E8E3DC;" aria-label="التمثيل البياني للدالة مقلوب">
+              <g stroke="#B8B3AC" stroke-width="0.6">
+                <line x1="35" y1="0" x2="35" y2="104"/><line x1="70" y1="0" x2="70" y2="104"/>
+                <line x1="105" y1="0" x2="105" y2="104"/><line x1="140" y1="0" x2="140" y2="104"/>
+                <line x1="175" y1="0" x2="175" y2="104"/>
+                <line x1="0" y1="22" x2="210" y2="22"/><line x1="0" y1="52" x2="210" y2="52"/>
+                <line x1="0" y1="82" x2="210" y2="82"/>
+              </g>
+              <line x1="8" y1="52" x2="202" y2="52" stroke="#1B1B1A" stroke-width="1"/>
+              <polygon points="200,49 206,52 200,55" fill="#1B1B1A"/>
+              <line x1="105" y1="100" x2="105" y2="6" stroke="#1B1B1A" stroke-width="1"/>
+              <polygon points="102,8 105,2 108,8" fill="#1B1B1A"/>
+              <g font-size="8" fill="#1B1B1A">
+                <text x="100" y="62" text-anchor="end">0</text>
+                <text x="140" y="62" text-anchor="middle">1</text>
+                <text x="198" y="62" font-style="italic">x</text>
+                <text x="100" y="25" text-anchor="end">1</text>
+                <text x="100" y="11" text-anchor="end" font-style="italic">y</text>
+              </g>
+              <g stroke="#2D4A9E" stroke-width="0.7" stroke-dasharray="2.5 2">
+                <line x1="140" y1="52" x2="140" y2="22"/>
+                <line x1="105" y1="22" x2="140" y2="22"/>
+              </g>
+              <path d="M 114 4 C 117 16, 126 22, 140 22 C 156 22, 178 36, 204 45" fill="none" stroke="#B83B3B" stroke-width="1.8"/>
+              <path d="M 6 59 C 34 62, 56 76, 70 82 C 84 88, 93 93, 96 101" fill="none" stroke="#B83B3B" stroke-width="1.8"/>
+            </svg>
+          </td>
+        </tr>
+
+        <!-- sqrt(x) -->
+        <tr>
+          <td style="border:1px solid #4A7A6B;text-align:center;vertical-align:middle;font-weight:700;">
+            <span class="math-inline" dir="ltr">$f : x \mapsto \sqrt{x}$</span>
+          </td>
+          <td style="border:1px solid #4A7A6B;padding:2mm 3mm;vertical-align:middle;">
+            <div>• <span class="math-inline" dir="ltr">$f$</span> متزايدة تماما على <span class="math-inline" dir="ltr">$[0, +\infty[$</span></div>
+            <div style="margin-top:0.8mm;">إذا كان <span class="math-inline" dir="ltr">$0 \le a &lt; b$</span> فإن <span class="math-inline" dir="ltr">$\sqrt{a} &lt; \sqrt{b}$</span></div>
+          </td>
+          <td style="border:1px solid #4A7A6B;padding:1.5mm;text-align:center;">
+            <svg viewBox="0 0 210 100" width="195" height="92" style="border:1px solid #666;background:#E8E3DC;" aria-label="التمثيل البياني للدالة جذر تربيعي">
+              <g stroke="#B8B3AC" stroke-width="0.6">
+                <line x1="25" y1="0" x2="25" y2="100"/><line x1="58" y1="0" x2="58" y2="100"/>
+                <line x1="91" y1="0" x2="91" y2="100"/><line x1="124" y1="0" x2="124" y2="100"/>
+                <line x1="157" y1="0" x2="157" y2="100"/><line x1="190" y1="0" x2="190" y2="100"/>
+                <line x1="0" y1="22" x2="210" y2="22"/><line x1="0" y1="42" x2="210" y2="42"/>
+                <line x1="0" y1="62" x2="210" y2="62"/><line x1="0" y1="82" x2="210" y2="82"/>
+              </g>
+              <line x1="8" y1="82" x2="202" y2="82" stroke="#1B1B1A" stroke-width="1"/>
+              <polygon points="200,79 206,82 200,85" fill="#1B1B1A"/>
+              <line x1="25" y1="96" x2="25" y2="6" stroke="#1B1B1A" stroke-width="1"/>
+              <polygon points="22,8 25,2 28,8" fill="#1B1B1A"/>
+              <g font-size="8" fill="#1B1B1A">
+                <text x="21" y="92" text-anchor="end">0</text>
+                <text x="58" y="92" text-anchor="middle">1</text>
+                <text x="91" y="92" text-anchor="middle">2</text>
+                <text x="124" y="92" text-anchor="middle">3</text>
+                <text x="157" y="92" text-anchor="middle">4</text>
+                <text x="190" y="92" text-anchor="middle">5</text>
+                <text x="200" y="92" font-style="italic">x</text>
+                <text x="20" y="65" text-anchor="end">1</text>
+                <text x="20" y="45" text-anchor="end">2</text>
+                <text x="20" y="25" text-anchor="end">3</text>
+                <text x="20" y="97" text-anchor="end">-1</text>
+                <text x="20" y="11" text-anchor="end" font-style="italic">y</text>
+              </g>
+              <g stroke="#2D4A9E" stroke-width="0.7" stroke-dasharray="2.5 2">
+                <line x1="58" y1="82" x2="58" y2="62"/><line x1="25" y1="62" x2="58" y2="62"/>
+                <line x1="157" y1="82" x2="157" y2="42"/><line x1="25" y1="42" x2="157" y2="42"/>
+              </g>
+              <path d="M 25 82 Q 35 66 58 62 T 157 42 T 204 37" fill="none" stroke="#B83B3B" stroke-width="1.8"/>
+            </svg>
+          </td>
+        </tr>
+
+        <!-- |x| -->
+        <tr>
+          <td style="border:1px solid #4A7A6B;text-align:center;vertical-align:middle;font-weight:700;">
+            <span class="math-inline" dir="ltr">$f : x \mapsto |x|$</span>
+          </td>
+          <td style="border:1px solid #4A7A6B;padding:2mm 3mm;vertical-align:middle;">
+            <div>• <span class="math-inline" dir="ltr">$f$</span> متناقصة تماما على <span class="math-inline" dir="ltr">$]-\infty, 0]$</span></div>
+            <div style="margin:0.8mm 0 2mm;">إذا كان <span class="math-inline" dir="ltr">$a &lt; b \le 0$</span> فإن <span class="math-inline" dir="ltr">$|a| &gt; |b|$</span></div>
+            <div>• <span class="math-inline" dir="ltr">$f$</span> متزايدة تماما على <span class="math-inline" dir="ltr">$[0, +\infty[$</span></div>
+            <div style="margin-top:0.8mm;">إذا كان <span class="math-inline" dir="ltr">$0 \le a &lt; b$</span> فإن <span class="math-inline" dir="ltr">$|a| &lt; |b|$</span></div>
+          </td>
+          <td style="border:1px solid #4A7A6B;padding:1.5mm;text-align:center;">
+            <svg viewBox="0 0 210 100" width="195" height="92" style="border:1px solid #666;background:#E8E3DC;" aria-label="التمثيل البياني لدالة القيمة المطلقة">
+              <g stroke="#B8B3AC" stroke-width="0.6">
+                <line x1="30" y1="0" x2="30" y2="100"/><line x1="55" y1="0" x2="55" y2="100"/>
+                <line x1="80" y1="0" x2="80" y2="100"/><line x1="105" y1="0" x2="105" y2="100"/>
+                <line x1="130" y1="0" x2="130" y2="100"/><line x1="155" y1="0" x2="155" y2="100"/>
+                <line x1="180" y1="0" x2="180" y2="100"/>
+                <line x1="0" y1="18" x2="210" y2="18"/><line x1="0" y1="38" x2="210" y2="38"/>
+                <line x1="0" y1="58" x2="210" y2="58"/><line x1="0" y1="78" x2="210" y2="78"/>
+              </g>
+              <line x1="8" y1="78" x2="202" y2="78" stroke="#1B1B1A" stroke-width="1"/>
+              <polygon points="200,75 206,78 200,81" fill="#1B1B1A"/>
+              <line x1="105" y1="96" x2="105" y2="6" stroke="#1B1B1A" stroke-width="1"/>
+              <polygon points="102,8 105,2 108,8" fill="#1B1B1A"/>
+              <g font-size="8" fill="#1B1B1A">
+                <text x="30" y="88" text-anchor="middle">-3</text>
+                <text x="55" y="88" text-anchor="middle">-2</text>
+                <text x="80" y="88" text-anchor="middle">-1</text>
+                <text x="100" y="88" text-anchor="end">0</text>
+                <text x="130" y="88" text-anchor="middle">1</text>
+                <text x="155" y="88" text-anchor="middle">2</text>
+                <text x="180" y="88" text-anchor="middle">3</text>
+                <text x="198" y="88" font-style="italic">x</text>
+                <text x="100" y="61" text-anchor="end">1</text>
+                <text x="100" y="41" text-anchor="end">2</text>
+                <text x="100" y="21" text-anchor="end">3</text>
+                <text x="100" y="96" text-anchor="end">-1</text>
+                <text x="100" y="11" text-anchor="end" font-style="italic">y</text>
+              </g>
+              <polyline points="20,10 105,78 190,10" fill="none" stroke="#B83B3B" stroke-width="1.8"/>
+            </svg>
+          </td>
+        </tr>
+
+        <!-- sin x & cos x -->
+        <tr>
+          <td style="border:1px solid #4A7A6B;text-align:center;vertical-align:middle;font-weight:700;">
+            <div><span class="math-inline" dir="ltr">$f : x \mapsto \sin x$</span></div>
+            <div style="margin-top:1mm;"><span class="math-inline" dir="ltr">$g : x \mapsto \cos x$</span></div>
+          </td>
+          <td style="border:1px solid #4A7A6B;padding:2mm 3mm;text-align:center;vertical-align:middle;">
+            <div>الدالتان</div>
+            <div><span class="math-inline" dir="ltr">$f : x \mapsto \sin x$</span> و <span class="math-inline" dir="ltr">$g : x \mapsto \cos x$</span></div>
+            <div>دوريتان دورهما <span class="math-inline" dir="ltr">$2\pi$</span></div>
+          </td>
+          <td style="border:1px solid #4A7A6B;padding:1.5mm;text-align:center;">
+            <svg viewBox="0 0 210 62" width="195" height="58" style="border:1px solid #666;background:#E8E3DC;" aria-label="التمثيل البياني لدالتي الجيب وجيب التمام">
+              <g stroke="#B8B3AC" stroke-width="0.5">
+                <line x1="35" y1="0" x2="35" y2="62"/><line x1="70" y1="0" x2="70" y2="62"/>
+                <line x1="105" y1="0" x2="105" y2="62"/><line x1="140" y1="0" x2="140" y2="62"/>
+                <line x1="175" y1="0" x2="175" y2="62"/>
+                <line x1="0" y1="15" x2="210" y2="15"/><line x1="0" y1="32" x2="210" y2="32"/>
+                <line x1="0" y1="49" x2="210" y2="49"/>
+              </g>
+              <line x1="6" y1="32" x2="202" y2="32" stroke="#1B1B1A" stroke-width="0.9"/>
+              <polygon points="200,30 205,32 200,34" fill="#1B1B1A"/>
+              <line x1="105" y1="59" x2="105" y2="4" stroke="#1B1B1A" stroke-width="0.9"/>
+              <polygon points="103,6 105,2 107,6" fill="#1B1B1A"/>
+              <g font-size="7.5" fill="#1B1B1A">
+                <text x="101" y="40" text-anchor="end">0</text>
+                <text x="139" y="40" text-anchor="middle">3</text>
+                <text x="101" y="18" text-anchor="end">1</text>
+                <text x="200" y="40" font-style="italic">x</text>
+                <text x="101" y="9" text-anchor="end" font-style="italic">y</text>
+              </g>
+              <!-- sin x (أزرق) -->
+              <path d="M 10 30 C 20 48, 30 48, 42 32 C 54 16, 64 16, 76 32 C 88 48, 95 45, 105 32 C 115 19, 122 16, 134 32 C 146 48, 156 48, 168 32 C 180 16, 190 16, 200 32" fill="none" stroke="#2D4A9E" stroke-width="1.3"/>
+              <!-- cos x (أحمر) -->
+              <path d="M 10 16 C 22 16, 30 32, 42 46 C 54 46, 62 32, 74 17 C 86 17, 95 16, 105 16 C 115 16, 124 32, 136 47 C 148 47, 156 32, 168 17 C 180 17, 190 32, 200 46" fill="none" stroke="#B83B3B" stroke-width="1.3"/>
+            </svg>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <footer class="page-footer"><span class="page-num">12</span></footer>
+  </section>
+</div>
+
+<!-- ==================== ص 13 — طرائق (تمرين محلول 3 و 4) ==================== -->
+<div class="page-spread" id="page-p013" data-page-label="ص 13 — الدوال العددية">
+  <section class="textbook-page" aria-label="الصفحة 13">
+    <div class="ch01-onps-header">
+      <span style="width:11mm;"></span>
+      <span class="ch01-onps-banner" style="background:#2D6F9E;color:#fff;">طرائق</span>
+      <span class="ch01-num-pill">1</span>
+    </div>
+
+    <!-- تمرين محلول 3 -->
+    <div style="margin-bottom:4mm;">
+      <div class="ch01-meth-tag">تمرين محلول 3</div>
+      <div class="ch01-problem-box">
+        <p>لتكن <span class="math-inline" dir="ltr">$f$</span> الدالة المعرفة على <span class="math-inline" dir="ltr">$\mathbb{R}$</span> بـ: <span class="math-inline" dir="ltr">$f(x) = -x^2 - 4x + 1$</span></p>
+        <ol style="padding-right:5mm;margin:0;">
+          <li>تحقق أنه من أجل كل عدد حقيقي <span class="math-inline" dir="ltr">$x$</span> لدينا: <span class="math-inline" dir="ltr">$f(x) = -(x+2)^2 + 5$</span></li>
+          <li>أدرس اتجاه تغير الدالة <span class="math-inline" dir="ltr">$f$</span> على كل من المجالين <span class="math-inline" dir="ltr">$]-2 ; +\infty[$</span> و <span class="math-inline" dir="ltr">$]-\infty ; -2]$</span> .</li>
+        </ol>
+      </div>
+
+      <div style="line-height:1.68;">
+        <p>
+          <strong style="color:#C74B37;">حـــل:</strong>
+          <span class="math-inline" dir="ltr">$1.$</span> ننطلق من الشكل المعطى ثم نقوم بالنشر: من أجل كل عدد حقيقي <span class="math-inline" dir="ltr">$x$</span> لدينا:
+        </p>
+        <div class="math-display" dir="ltr">$$-(x+2)^2 + 5 = -(x^2 + 4x + 4) + 5 = -x^2 - 4x - 4 + 5 = -x^2 - 4x + 1 = f(x)$$</div>
+
+        <p style="margin-top:2mm;"><span class="math-inline" dir="ltr">$2.$</span> لنعين اتجاه تغير الدالة <span class="math-inline" dir="ltr">$f$</span> على المجال <span class="math-inline" dir="ltr">$[-2 ; +\infty[$</span></p>
+        <p>ليكن <span class="math-inline" dir="ltr">$a$</span> و <span class="math-inline" dir="ltr">$b$</span> عددين حقيقيين حيث: <span class="math-inline" dir="ltr">$-2 \le a &lt; b$</span> ومنه <span class="math-inline" dir="ltr">$0 \le a + 2 &lt; b + 2$</span> ( بإضافة العدد <span class="math-inline" dir="ltr">$2$</span> )</p>
+        <p>و بما أن الدالة " مربع " متزايدة تماما على <span class="math-inline" dir="ltr">$[0 ; +\infty[$</span> فإن <span class="math-inline" dir="ltr">$(a+2)^2 &lt; (b+2)^2$</span> ومنه <span class="math-inline" dir="ltr">$-(a+2)^2 &gt; -(b+2)^2$</span></p>
+        <p>إذن <span class="math-inline" dir="ltr">$-(a+2)^2 + 5 &gt; -(b+2)^2 + 5$</span> . نجد هكذا إذن <span class="math-inline" dir="ltr">$f(a) &gt; f(b)$</span> .</p>
+        <p style="text-align:center;">نستنتج أن الدالة <span class="math-inline" dir="ltr">$f$</span> متناقصة تماما على المجال <span class="math-inline" dir="ltr">$[-2 ; +\infty[$</span> .</p>
+        <p>بنفس الكيفية نثبت أن الدالة <span class="math-inline" dir="ltr">$f$</span> متزايدة تماما على المجال <span class="math-inline" dir="ltr">$]-\infty ; -2]$</span> .</p>
+      </div>
+    </div>
+
+    <!-- تمرين محلول 4 -->
+    <div>
+      <div class="ch01-meth-tag">تمرين محلول 4</div>
+      <div class="ch01-problem-box">
+        <p>نعتبر الدالة <span class="math-inline" dir="ltr">$f$</span> المعرفة على <span class="math-inline" dir="ltr">$]-\infty ; 2[ \cup ]2 ; +\infty[$</span> بـ: <span class="math-inline" dir="ltr">$f(x) = \dfrac{3x - 5}{x - 2}$</span></p>
+        <ol style="padding-right:5mm;margin:0;">
+          <li>تحقّق أنه من أجل كل <span class="math-inline" dir="ltr">$x$</span> من <span class="math-inline" dir="ltr">$]-\infty ; 2[ \cup ]2 ; +\infty[$</span> لدينا: <span class="math-inline" dir="ltr">$f(x) = \dfrac{1}{x - 2} + 3$</span></li>
+          <li>أدرس اتجاه تغير الدالة <span class="math-inline" dir="ltr">$f$</span> على كل من المجالين <span class="math-inline" dir="ltr">$]2 ; +\infty[$</span> و <span class="math-inline" dir="ltr">$]-\infty ; 2[$</span> .</li>
+        </ol>
+      </div>
+
+      <div style="line-height:1.68;">
+        <p>
+          <strong style="color:#C74B37;">حـــل:</strong>
+          <span class="math-inline" dir="ltr">$1.$</span> ننطلق من الشكل المعطى ثم نقوم بتوحيد المقامات: من أجل كل <span class="math-inline" dir="ltr">$x$</span> من <span class="math-inline" dir="ltr">$]-\infty ; 2[ \cup ]2 ; +\infty[$</span> لدينا:
+        </p>
+        <div class="math-display" dir="ltr">$$\frac{1}{x - 2} + 3 = \frac{1 + 3(x - 2)}{x - 2} = \frac{1 + 3x - 6}{x - 2} = \frac{3x - 5}{x - 2} = f(x)$$</div>
+
+        <p style="margin-top:2mm;"><span class="math-inline" dir="ltr">$2.$</span> لنعين اتجاه تغير الدالة <span class="math-inline" dir="ltr">$f$</span> على المجال <span class="math-inline" dir="ltr">$]2 ; +\infty[$</span></p>
+        <p>ليكن <span class="math-inline" dir="ltr">$a$</span> و <span class="math-inline" dir="ltr">$b$</span> عددين من المجال <span class="math-inline" dir="ltr">$]2 ; +\infty[$</span> حيث: <span class="math-inline" dir="ltr">$2 &lt; a &lt; b$</span> ومنه <span class="math-inline" dir="ltr">$0 &lt; a - 2 &lt; b - 2$</span> ( بطرح العدد <span class="math-inline" dir="ltr">$2$</span> )</p>
+        <p>و بما أن الدالة " مقلوب " متناقصة تماما على <span class="math-inline" dir="ltr">$]0 ; +\infty[$</span> فإن <span class="math-inline" dir="ltr">$\dfrac{1}{a - 2} &gt; \dfrac{1}{b - 2}$</span> ومنه <span class="math-inline" dir="ltr">$\dfrac{1}{a - 2} + 3 &gt; \dfrac{1}{b - 2} + 3$</span> .</p>
+        <p style="text-align:center;">نجد إذن <span class="math-inline" dir="ltr">$f(a) &gt; f(b)$</span></p>
+        <p style="text-align:center;">نستنتج أن الدالة <span class="math-inline" dir="ltr">$f$</span> متناقصة تماما على المجال <span class="math-inline" dir="ltr">$]2 ; +\infty[$</span> .</p>
+        <p>بنفس الكيفية نثبت أن الدالة <span class="math-inline" dir="ltr">$f$</span> متناقصة تماما على المجال <span class="math-inline" dir="ltr">$]-\infty ; 2[$</span> .</p>
+      </div>
+    </div>
+
+    <footer class="page-footer"><span class="page-num">13</span></footer>
+  </section>
+</div>
+
+
+<!-- ========================================================================
+     QED 2AS Digital Textbook — الباب 1: الدوال العددية (الصفحات 14 إلى 20)
+     المستوى: السنة الثانية ثانوي (علوم تجريبية · رياضيات · تقني رياضي) — ONPS
+     ======================================================================== -->
+
+<!-- ==================== ص 14 — الدرس: عمليات على الدوال ==================== -->
+<div class="page-spread" id="page-p014" data-page-label="ص 14 — الدوال العددية">
+  <section class="textbook-page" aria-label="الصفحة 14">
+    <div style="display:flex;align-items:center;justify-content:space-between;background:#D9E2EC;border-bottom:2px solid #6D5D8A;margin:-14mm -13mm 4mm -14mm;padding:2.5mm 14mm;">
+      <div style="width:8mm;"></div>
+      <div style="background:#6D5D8A;color:#fff;padding:1.2mm 10mm;border-radius:0 0 8mm 8mm;font-size:14pt;font-weight:800;">الدرس</div>
+      <div style="background:#3B6E8C;color:#fff;width:8mm;height:8mm;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:11pt;">1</div>
+    </div>
+
+    <h2 style="color:#1E4E79;font-size:14.5pt;font-weight:800;margin:0 0 3mm;border-bottom:1.5px solid #9CB8CE;padding-bottom:1mm;">✦ عمليات على الدوال</h2>
+
+    <h3 style="color:#1E4E79;font-size:11.5pt;font-weight:800;margin:0 0 2mm;">1. تساوي دالتين</h3>
+
+    <div style="border:1.2px solid #4A6A7A;border-radius:4mm;background:#E8F0F4;padding:3mm 4.5mm;margin-bottom:3.5mm;">
+      <p style="margin:0 0 1.5mm;">
+        <strong style="color:#B45A1C;">تعريف:</strong>
+        القول عن دالتين <span class="math-inline" dir="ltr">$f$</span> و <span class="math-inline" dir="ltr">$g$</span> أنهما متساويتان يعني أن لهما نفس مجموعة التعريف <span class="math-inline" dir="ltr">$D$</span> و أن من أجل كل عدد حقيقي <span class="math-inline" dir="ltr">$x$</span> من <span class="math-inline" dir="ltr">$D$</span> لدينا:
+        <span class="math-inline" dir="ltr">$f(x) = g(x)$</span> و نكتب:
+        <span style="background:#D9E85D;padding:0.4mm 3mm;border-radius:1mm;display:inline-block;"><span class="math-inline" dir="ltr">$f = g$</span></span>
+      </p>
+    </div>
+
+    <h3 style="color:#1E4E79;font-size:11.5pt;font-weight:800;margin:0 0 2mm;">2. العمليات الجبرية</h3>
+    <p style="margin:0 0 2.5mm;">
+      <span class="math-inline" dir="ltr">$f$</span> و <span class="math-inline" dir="ltr">$g$</span> دالتان معرفتان على <span class="math-inline" dir="ltr">$D_f$</span> و <span class="math-inline" dir="ltr">$D_g$</span> على الترتيب. <span class="math-inline" dir="ltr">$\lambda$</span> و <span class="math-inline" dir="ltr">$k$</span> عددان حقيقيان.
+    </p>
+
+    <table style="width:100%;border-collapse:collapse;text-align:center;margin-bottom:3.5mm;font-size:9.5pt;">
+      <thead>
+        <tr style="background:#C9D44A;color:#1B1B1A;">
+          <th style="border:1px solid #5B7042;padding:1.8mm 2mm;font-weight:800;">العملية</th>
+          <th style="border:1px solid #5B7042;padding:1.8mm 2mm;font-weight:800;">الرمز</th>
+          <th style="border:1px solid #5B7042;padding:1.8mm 2mm;font-weight:800;">التعريف</th>
+          <th style="border:1px solid #5B7042;padding:1.8mm 2mm;font-weight:800;">مجموعة التعريف</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="background:#E6F0F5;">
+          <td style="border:1px solid #5B7042;padding:1.8mm 2mm;background:#D6E25A;font-weight:700;">مجموع <span class="math-inline" dir="ltr">$f$</span> و <span class="math-inline" dir="ltr">$k$</span></td>
+          <td style="border:1px solid #5B7042;padding:1.8mm 2mm;"><span class="math-inline" dir="ltr">$f + k$</span></td>
+          <td style="border:1px solid #5B7042;padding:1.8mm 2mm;"><span class="math-inline" dir="ltr">$(f + k)(x) = f(x) + k$</span></td>
+          <td style="border:1px solid #5B7042;padding:1.8mm 2mm;"><span class="math-inline" dir="ltr">$D_f$</span></td>
+        </tr>
+        <tr style="background:#DCEAF2;">
+          <td style="border:1px solid #5B7042;padding:1.8mm 2mm;background:#D6E25A;font-weight:700;">مجموع <span class="math-inline" dir="ltr">$f$</span> و <span class="math-inline" dir="ltr">$g$</span></td>
+          <td style="border:1px solid #5B7042;padding:1.8mm 2mm;"><span class="math-inline" dir="ltr">$f + g$</span></td>
+          <td style="border:1px solid #5B7042;padding:1.8mm 2mm;"><span class="math-inline" dir="ltr">$(f + g)(x) = f(x) + g(x)$</span></td>
+          <td style="border:1px solid #5B7042;padding:1.8mm 2mm;"><span class="math-inline" dir="ltr">$D_f \cap D_g$</span></td>
+        </tr>
+        <tr style="background:#E6F0F5;">
+          <td style="border:1px solid #5B7042;padding:1.8mm 2mm;background:#D6E25A;font-weight:700;">جداء <span class="math-inline" dir="ltr">$f$</span> بالعدد <span class="math-inline" dir="ltr">$\lambda$</span></td>
+          <td style="border:1px solid #5B7042;padding:1.8mm 2mm;"><span class="math-inline" dir="ltr">$\lambda f$</span></td>
+          <td style="border:1px solid #5B7042;padding:1.8mm 2mm;"><span class="math-inline" dir="ltr">$(\lambda f)(x) = \lambda f(x)$</span></td>
+          <td style="border:1px solid #5B7042;padding:1.8mm 2mm;"><span class="math-inline" dir="ltr">$D_f$</span></td>
+        </tr>
+        <tr style="background:#DCEAF2;">
+          <td style="border:1px solid #5B7042;padding:1.8mm 2mm;background:#D6E25A;font-weight:700;">جداء <span class="math-inline" dir="ltr">$f$</span> و <span class="math-inline" dir="ltr">$g$</span></td>
+          <td style="border:1px solid #5B7042;padding:1.8mm 2mm;"><span class="math-inline" dir="ltr">$f \times g$</span></td>
+          <td style="border:1px solid #5B7042;padding:1.8mm 2mm;"><span class="math-inline" dir="ltr">$(f \times g)(x) = f(x) \times g(x)$</span></td>
+          <td style="border:1px solid #5B7042;padding:1.8mm 2mm;"><span class="math-inline" dir="ltr">$D_f \cap D_g$</span></td>
+        </tr>
+        <tr style="background:#E6F0F5;">
+          <td style="border:1px solid #5B7042;padding:1.8mm 2mm;background:#D6E25A;font-weight:700;">حاصل قسمة <span class="math-inline" dir="ltr">$f$</span> على <span class="math-inline" dir="ltr">$g$</span></td>
+          <td style="border:1px solid #5B7042;padding:1.8mm 2mm;"><span class="math-inline" dir="ltr">$\dfrac{f}{g}$</span></td>
+          <td style="border:1px solid #5B7042;padding:1.8mm 2mm;"><span class="math-inline" dir="ltr">$\left(\dfrac{f}{g}\right)(x) = \dfrac{f(x)}{g(x)}$</span></td>
+          <td style="border:1px solid #5B7042;padding:1.8mm 2mm;"><span class="math-inline" dir="ltr">$\{x \in D_f \cap D_g : g(x) \neq 0\}$</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p style="margin:0 0 2mm;">
+      <strong style="color:#B45A1C;">مثال:</strong>
+      <span class="math-inline" dir="ltr">$f$</span> و <span class="math-inline" dir="ltr">$g$</span> دالتان معرفتان على <span class="math-inline" dir="ltr">$\mathbb{R}$</span> كما يلي:
+      <span class="math-inline" dir="ltr">$f(x) = x^2$</span> و <span class="math-inline" dir="ltr">$g(x) = x + 2$</span>
+    </p>
+    <ul style="list-style:none;padding-right:3mm;margin:0 0 3.5mm;">
+      <li style="margin-bottom:1.5mm;">
+        <span style="color:#1E4E79;font-weight:700;">∞</span>
+        الدوال <span class="math-inline" dir="ltr">$f + 3$</span> ، <span class="math-inline" dir="ltr">$f + g$</span> ، <span class="math-inline" dir="ltr">$-2f$</span> ، <span class="math-inline" dir="ltr">$f \times g$</span> هي الدوال المعرفة على <span class="math-inline" dir="ltr">$\mathbb{R}$</span> كما يلي:
+        <div class="math-display" dir="ltr">$$(f+3)(x) = x^2 + 3 \quad \text{،} \quad (f+g)(x) = x^2 + x + 2 \quad \text{،} \quad (-2f)(x) = -2x^2 \quad \text{،} \quad (f \times g)(x) = x^2(x+2)$$</div>
+      </li>
+      <li>
+        <span style="color:#1E4E79;font-weight:700;">∞</span>
+        الدالة <span class="math-inline" dir="ltr">$\dfrac{f}{g}$</span> هي الدالة المعرفة على
+        <span class="math-inline" dir="ltr">$]-\infty ; -2[ \cup ]-2 ; +\infty[$</span> بـ:
+        <span class="math-inline" dir="ltr">$\left(\dfrac{f}{g}\right)(x) = \dfrac{x^2}{x+2}$</span>.
+      </li>
+    </ul>
+
+    <h3 style="color:#1E4E79;font-size:11.5pt;font-weight:800;margin:0 0 2mm;">3. تركيب الدوال</h3>
+
+    <div style="border:1.2px solid #4A6A7A;border-radius:4mm;background:#E8F0F4;padding:3mm 4.5mm;margin-bottom:3mm;">
+      <p style="margin:0 0 1.2mm;">
+        <strong style="color:#B45A1C;">تعريف:</strong>
+        <span class="math-inline" dir="ltr">$f$</span> و <span class="math-inline" dir="ltr">$g$</span> دالتان معرفتان على <span class="math-inline" dir="ltr">$D_f$</span> و <span class="math-inline" dir="ltr">$D_g$</span> على الترتيب.
+      </p>
+      <p style="margin:0 0 1.2mm;">
+        مركب الدالة <span class="math-inline" dir="ltr">$f$</span> متبوعة بالدالة <span class="math-inline" dir="ltr">$g$</span> هي الدالة التي نرمز إليها بالرمز <span class="math-inline" dir="ltr">$g \circ f$</span> و المعرفة على:
+        <span class="math-inline" dir="ltr">$D_{g \circ f} = \{x \;/\; f(x) \in D_g \;\text{و}\; x \in D_f\}$</span>
+        بـ:
+        <span style="background:#D9E85D;padding:0.4mm 2.5mm;border-radius:1mm;display:inline-block;"><span class="math-inline" dir="ltr">$(g \circ f)(x) = g[f(x)]$</span></span>
+      </p>
+    </div>
+
+    <p style="margin:0 0 1.5mm;">
+      <strong style="color:#B45A1C;">مثال:</strong>
+      لتكن <span class="math-inline" dir="ltr">$f$</span> الدالة المعرفة على <span class="math-inline" dir="ltr">$\mathbb{R}$</span> بـ: <span class="math-inline" dir="ltr">$f(x) = -x + 3$</span> و لتكن <span class="math-inline" dir="ltr">$g$</span> الدالة الجذر التربيعي <span class="math-inline" dir="ltr">$(x \mapsto \sqrt{x})$</span>
+    </p>
+    <p style="margin:0 0 1.5mm;">
+      يكون <span class="math-inline" dir="ltr">$-x + 3 \ge 0$</span> من أجل <span class="math-inline" dir="ltr">$x \le 3$</span> ومنه مجموعة تعريف الدالة <span class="math-inline" dir="ltr">$g \circ f$</span> هي: <span class="math-inline" dir="ltr">$D = ]-\infty ; 3]$</span> و لدينا:
+    </p>
+    <div class="math-display" dir="ltr">$$(g \circ f)(x) = \sqrt{-x + 3}$$</div>
+
+    <footer class="page-footer" style="margin-top:4mm;text-align:center;font-weight:700;font-size:10pt;"><span class="page-num">14</span></footer>
+  </section>
+</div>
+
+<!-- ==================== ص 15 — طرائق: تمرين محلول 5 و 6 ==================== -->
+<div class="page-spread" id="page-p015" data-page-label="ص 15 — الدوال العددية">
+  <section class="textbook-page" aria-label="الصفحة 15">
+    <div style="display:flex;align-items:center;justify-content:space-between;background:#D9E2EC;border-bottom:2px solid #2D6F9E;margin:-14mm -14mm 4mm -13mm;padding:2.5mm 14mm;">
+      <div style="background:#3B6E8C;color:#fff;width:8mm;height:8mm;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:11pt;">1</div>
+      <div style="background:#2D6F9E;color:#fff;padding:1.2mm 10mm;border-radius:0 0 8mm 8mm;font-size:14pt;font-weight:800;">طرائق</div>
+      <div style="width:8mm;"></div>
+    </div>
+
+    <div style="margin-bottom:2mm;">
+      <span style="display:inline-block;background:#C9D44A;color:#1B1B1A;font-weight:800;font-size:11pt;padding:0.8mm 4mm;border:1px solid #6B7B32;">تمرين محلول 5</span>
+    </div>
+    <div style="border:1.2px solid #6B7B32;background:#F5F7DC;padding:2.5mm 4mm;margin-bottom:2.5mm;">
+      <p style="margin:0 0 1.5mm;">
+        <span class="math-inline" dir="ltr">$f$</span> و <span class="math-inline" dir="ltr">$g$</span> دالتان معرفتان على <span class="math-inline" dir="ltr">$\mathbb{R}$</span> بـ:
+        <span class="math-inline" dir="ltr">$f(x) = x + 2$</span> و <span class="math-inline" dir="ltr">$g(x) = x^2 + 2x$</span>
+      </p>
+      <p style="margin:0 0 1.5mm;">
+        1. عرّف الدوال <span class="math-inline" dir="ltr">$f + g$</span> ، <span class="math-inline" dir="ltr">$-f + 2g$</span> ، <span class="math-inline" dir="ltr">$f \times g$</span> و <span class="math-inline" dir="ltr">$\dfrac{f}{g}$</span>
+      </p>
+      <p style="margin:0;">
+        2. نعتبر الدالة <span class="math-inline" dir="ltr">$h$</span> المعرفة على <span class="math-inline" dir="ltr">$]2 ; +\infty[$</span> بـ: <span class="math-inline" dir="ltr">$h(x) = \dfrac{x^2 - 4}{x - 2}$</span>. هل الدالتان <span class="math-inline" dir="ltr">$f$</span> و <span class="math-inline" dir="ltr">$h$</span> متساويتان ؟
+      </p>
+    </div>
+
+    <div style="color:#B45A1C;font-weight:800;font-size:10.5pt;border-bottom:1px solid #C9A96E;padding-bottom:0.6mm;margin-bottom:2mm;">حــــل:</div>
+    <div style="margin-bottom:3.5mm;">
+      <p style="margin:0 0 1.5mm;">
+        1. من أجل كل عدد حقيقي <span class="math-inline" dir="ltr">$x$</span>:
+        <span class="math-inline" dir="ltr">$(f + g)(x) = x^2 + 3x + 2$</span> ، <span class="math-inline" dir="ltr">$(-f + 2g)(x) = 2x^2 + 3x - 2$</span>
+      </p>
+      <p style="margin:0 0 1.5mm;padding-right:5mm;">
+        و <span class="math-inline" dir="ltr">$(f \times g)(x) = x^3 + 4x^2 + 4x$</span>
+      </p>
+      <p style="margin:0 0 1.5mm;padding-right:5mm;">
+        من أجل <span class="math-inline" dir="ltr">$x \neq 0$</span> و <span class="math-inline" dir="ltr">$x \neq -2$</span>:
+        <span class="math-inline" dir="ltr">$\left(\dfrac{f}{g}\right)(x) = \dfrac{x + 2}{x^2 + 2x} = \dfrac{1}{x}$</span>
+        ( <span class="math-inline" dir="ltr">$x^2 + 2x = 0$</span> من أجل <span class="math-inline" dir="ltr">$x = 0$</span> أو <span class="math-inline" dir="ltr">$x = -2$</span> )
+      </p>
+      <p style="margin:0;">
+        2. الدالتان <span class="math-inline" dir="ltr">$f$</span> و <span class="math-inline" dir="ltr">$h$</span> متمايزتان لأن ليس لهما نفس مجموعة التعريف.
+      </p>
+    </div>
+
+    <div style="margin-bottom:2mm;">
+      <span style="display:inline-block;background:#C9D44A;color:#1B1B1A;font-weight:800;font-size:11pt;padding:0.8mm 4mm;border:1px solid #6B7B32;">تمرين محلول 6</span>
+    </div>
+    <div style="border:1.2px solid #6B7B32;background:#F5F7DC;padding:2.5mm 4mm;margin-bottom:2.5mm;">
+      <p style="margin:0 0 1.5mm;">
+        نعتبر الدالتين <span class="math-inline" dir="ltr">$f$</span> و <span class="math-inline" dir="ltr">$g$</span> المعرفتين على <span class="math-inline" dir="ltr">$[0 ; +\infty[$</span> و <span class="math-inline" dir="ltr">$[1 ; +\infty[$</span> على الترتيب بـ:
+        <span class="math-inline" dir="ltr">$f(x) = 2x^2 + 1$</span> و <span class="math-inline" dir="ltr">$g(x) = \sqrt{x - 1}$</span>
+      </p>
+      <p style="margin:0 0 1.2mm;">1. أكتب كلا من <span class="math-inline" dir="ltr">$f$</span> و <span class="math-inline" dir="ltr">$g$</span> على شكل مركب دالتين مرجعيتين يطلب تحديدهما.</p>
+      <p style="margin:0;">2. عرّف الدالتين <span class="math-inline" dir="ltr">$g \circ f$</span> و <span class="math-inline" dir="ltr">$f \circ g$</span></p>
+    </div>
+
+    <div style="color:#B45A1C;font-weight:800;font-size:10.5pt;border-bottom:1px solid #C9A96E;padding-bottom:0.6mm;margin-bottom:2mm;">حــــل:</div>
+    <p style="margin:0 0 1.5mm;">1. لدينا:</p>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:4mm;align-items:center;margin-bottom:2mm;" dir="ltr">
+      <svg viewBox="0 0 240 62" width="100%" style="max-width:240px;margin:0 auto;" aria-label="تركيب الدالة f">
+        <defs><marker id="arr15a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1B1B1A"/></marker></defs>
+        <text x="18" y="22" font-family="serif" font-size="14" font-style="italic" text-anchor="middle">x</text>
+        <line x1="30" y1="18" x2="86" y2="18" stroke="#1B1B1A" stroke-width="1.2" marker-end="url(#arr15a)"/>
+        <text x="58" y="13" font-family="serif" font-size="11" font-style="italic" text-anchor="middle">u₁</text>
+        <text x="106" y="22" font-family="serif" font-size="14" font-style="italic" text-anchor="middle">x²</text>
+        <line x1="122" y1="18" x2="178" y2="18" stroke="#1B1B1A" stroke-width="1.2" marker-end="url(#arr15a)"/>
+        <text x="150" y="13" font-family="serif" font-size="11" font-style="italic" text-anchor="middle">v₁</text>
+        <text x="208" y="22" font-family="serif" font-size="14" font-style="italic" text-anchor="middle">2x² + 1</text>
+        <path d="M 18 30 L 18 46 L 208 46 L 208 30" fill="none" stroke="#4C4B47" stroke-width="1.1"/>
+        <text x="113" y="59" font-family="serif" font-size="13" font-style="italic" text-anchor="middle">f</text>
+      </svg>
+      <svg viewBox="0 0 240 62" width="100%" style="max-width:240px;margin:0 auto;" aria-label="تركيب الدالة g">
+        <defs><marker id="arr15b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1B1B1A"/></marker></defs>
+        <text x="18" y="22" font-family="serif" font-size="14" font-style="italic" text-anchor="middle">x</text>
+        <line x1="30" y1="18" x2="82" y2="18" stroke="#1B1B1A" stroke-width="1.2" marker-end="url(#arr15b)"/>
+        <text x="56" y="13" font-family="serif" font-size="11" font-style="italic" text-anchor="middle">u₂</text>
+        <text x="106" y="22" font-family="serif" font-size="14" font-style="italic" text-anchor="middle">x − 1</text>
+        <line x1="130" y1="18" x2="180" y2="18" stroke="#1B1B1A" stroke-width="1.2" marker-end="url(#arr15b)"/>
+        <text x="155" y="13" font-family="serif" font-size="11" font-style="italic" text-anchor="middle">v₂</text>
+        <text x="208" y="22" font-family="serif" font-size="14" font-style="italic" text-anchor="middle">√(x − 1)</text>
+        <path d="M 18 30 L 18 46 L 208 46 L 208 30" fill="none" stroke="#4C4B47" stroke-width="1.1"/>
+        <text x="113" y="59" font-family="serif" font-size="13" font-style="italic" text-anchor="middle">g</text>
+      </svg>
+    </div>
+
+    <p style="margin:0 0 1mm;text-align:center;">
+      ومنه <span class="math-inline" dir="ltr">$f = v_1 \circ u_1$</span> حيث: <span class="math-inline" dir="ltr">$u_1 : x \mapsto x^2$</span> و <span class="math-inline" dir="ltr">$v_1 : x \mapsto 2x + 1$</span>
+    </p>
+    <p style="margin:0 0 1.5mm;text-align:center;">
+      و <span class="math-inline" dir="ltr">$g = v_2 \circ u_2$</span> حيث: <span class="math-inline" dir="ltr">$u_2 : x \mapsto x - 1$</span> و <span class="math-inline" dir="ltr">$v_2 : x \mapsto \sqrt{x}$</span>
+    </p>
+    <p style="margin:0 0 2mm;">
+      نلاحظ فعلا أن الدوال <span class="math-inline" dir="ltr">$u_1$</span>، <span class="math-inline" dir="ltr">$v_1$</span>، <span class="math-inline" dir="ltr">$u_2$</span> و <span class="math-inline" dir="ltr">$v_2$</span> دوال مرجعية.
+    </p>
+
+    <p style="margin:0 0 1.5mm;">2. تعريف الدالتين <span class="math-inline" dir="ltr">$g \circ f$</span> و <span class="math-inline" dir="ltr">$f \circ g$</span></p>
+    <p style="margin:0 0 1mm;">
+      لدينا من أجل كل <span class="math-inline" dir="ltr">$x$</span> من <span class="math-inline" dir="ltr">$[1 ; +\infty[$</span>: <span class="math-inline" dir="ltr">$g(x) \ge 0$</span> أي <span class="math-inline" dir="ltr">$g(x) \in [0 ; +\infty[$</span> ومنه الدالة <span class="math-inline" dir="ltr">$f \circ g$</span> معرفة على <span class="math-inline" dir="ltr">$[1 ; +\infty[$</span>
+    </p>
+    <p style="margin:0 0 2.5mm;">
+      و لدينا من أجل كل <span class="math-inline" dir="ltr">$x$</span> من <span class="math-inline" dir="ltr">$[0 ; +\infty[$</span>: <span class="math-inline" dir="ltr">$f(x) \ge 1$</span> أي <span class="math-inline" dir="ltr">$f(x) \in [1 ; +\infty[$</span> ومنه الدالة <span class="math-inline" dir="ltr">$g \circ f$</span> معرفة على <span class="math-inline" dir="ltr">$[0 ; +\infty[$</span>
+    </p>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:4mm;">
+      <div style="border-left:1px solid #8899A6;padding-left:3mm;">
+        <p style="margin:0 0 1.5mm;">من أجل كل <span class="math-inline" dir="ltr">$x$</span> من <span class="math-inline" dir="ltr">$[1 ; +\infty[$</span> لدينا:</p>
+        <div class="math-display" dir="ltr">$$\begin{aligned}
+f \circ g(x) &= f[(g(x))] \\
+&= f(\sqrt{x - 1}) \\
+&= 2(\sqrt{x - 1})^2 + 1 \\
+&= 2(x - 1) + 1 \\
+&= 2x - 1
+\end{aligned}$$</div>
+      </div>
+      <div>
+        <p style="margin:0 0 1.5mm;">من أجل كل <span class="math-inline" dir="ltr">$x$</span> من <span class="math-inline" dir="ltr">$[0 ; +\infty[$</span> لدينا:</p>
+        <div class="math-display" dir="ltr">$$\begin{aligned}
+g \circ f(x) &= g[f(x)] \\
+&= g(2x^2 + 1) \\
+&= \sqrt{(2x^2 + 1) - 1} \\
+&= \sqrt{2x^2} \\
+&= \sqrt{2}\,x
+\end{aligned}$$</div>
+      </div>
+    </div>
+
+    <footer class="page-footer" style="margin-top:3mm;text-align:center;font-weight:700;font-size:10pt;"><span class="page-num">15</span></footer>
+  </section>
+</div>
+
+<!-- ==================== ص 16 — الدرس: اتجاه التغير ==================== -->
+<div class="page-spread" id="page-p016" data-page-label="ص 16 — الدوال العددية">
+  <section class="textbook-page" aria-label="الصفحة 16">
+    <div style="display:flex;align-items:center;justify-content:space-between;background:#D9E2EC;border-bottom:2px solid #6D5D8A;margin:-14mm -13mm 4mm -14mm;padding:2.5mm 14mm;">
+      <div style="width:8mm;"></div>
+      <div style="background:#6D5D8A;color:#fff;padding:1.2mm 10mm;border-radius:0 0 8mm 8mm;font-size:14pt;font-weight:800;">الدرس</div>
+      <div style="background:#3B6E8C;color:#fff;width:8mm;height:8mm;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:11pt;">1</div>
+    </div>
+
+    <h2 style="color:#1E4E79;font-size:14.5pt;font-weight:800;margin:0 0 3mm;border-bottom:1.5px solid #9CB8CE;padding-bottom:1mm;">✦ اتجاه التغير</h2>
+
+    <h3 style="color:#1E4E79;font-size:11.5pt;font-weight:800;margin:0 0 2mm;">1. اتجاه تغير الدالة: <span class="math-inline" dir="ltr">$f + k$</span></h3>
+    <div style="border:1.2px solid #4A6A7A;border-radius:4mm;background:#E8F0F4;padding:3mm 4.5mm;margin-bottom:2.5mm;">
+      <p style="margin:0 0 1.2mm;">
+        <strong style="color:#B45A1C;">مبرهنة:</strong>
+        <span class="math-inline" dir="ltr">$f$</span> دالة رتيبة تماما على مجال <span class="math-inline" dir="ltr">$I$</span> و <span class="math-inline" dir="ltr">$k$</span> عدد حقيقي.
+      </p>
+      <p style="margin:0;">للدالتين <span class="math-inline" dir="ltr">$f$</span> و <span class="math-inline" dir="ltr">$f + k$</span> نفس اتجاه التغير على المجال <span class="math-inline" dir="ltr">$I$</span>.</p>
+    </div>
+
+    <p style="margin:0 0 1mm;">
+      <strong style="color:#B45A1C;">برهان:</strong>
+      ليكن <span class="math-inline" dir="ltr">$a$</span> و <span class="math-inline" dir="ltr">$b$</span> عددين من المجال <span class="math-inline" dir="ltr">$I$</span> حيث: <span class="math-inline" dir="ltr">$a < b$</span>.
+    </p>
+    <p style="margin:0 0 1mm;">
+      إذا كانت <span class="math-inline" dir="ltr">$f$</span> متزايدة تماما على المجال <span class="math-inline" dir="ltr">$I$</span> فإن <span class="math-inline" dir="ltr">$f(a) < f(b)$</span>. بإضافة <span class="math-inline" dir="ltr">$k$</span> إلى طرفي المتباينة نحصل على:
+    </p>
+    <p style="margin:0 0 1.5mm;">
+      <span class="math-inline" dir="ltr">$f(a) + k < f(b) + k$</span> أي: <span class="math-inline" dir="ltr">$(f + k)(a) < (f + k)(b)$</span>. إذن الدالة <span class="math-inline" dir="ltr">$f + k$</span> متزايدة تماما على المجال <span class="math-inline" dir="ltr">$I$</span>.
+    </p>
+    <p style="margin:0 0 3.5mm;">
+      <strong style="color:#B45A1C;">ملاحظة:</strong>
+      نتبع برهانا مماثلا إذا كانت <span class="math-inline" dir="ltr">$f$</span> متناقصة تماما على المجال <span class="math-inline" dir="ltr">$I$</span>.
+    </p>
+
+    <h3 style="color:#1E4E79;font-size:11.5pt;font-weight:800;margin:0 0 2mm;">2. اتجاه تغير الدالة: <span class="math-inline" dir="ltr">$\lambda f$</span></h3>
+    <div style="border:1.2px solid #4A6A7A;border-radius:4mm;background:#E8F0F4;padding:3mm 4.5mm;margin-bottom:2.5mm;">
+      <p style="margin:0 0 1.2mm;">
+        <strong style="color:#B45A1C;">مبرهنة:</strong>
+        <span class="math-inline" dir="ltr">$f$</span> دالة رتيبة تماما على مجال <span class="math-inline" dir="ltr">$I$</span> و <span class="math-inline" dir="ltr">$\lambda$</span> عدد حقيقي غير معدوم.
+      </p>
+      <ul style="margin:0;padding-right:5mm;">
+        <li style="margin-bottom:1mm;">إذا كان <span class="math-inline" dir="ltr">$\lambda > 0$</span> يكون للدالتين <span class="math-inline" dir="ltr">$f$</span> و <span class="math-inline" dir="ltr">$\lambda f$</span> نفس اتجاه التغير على المجال <span class="math-inline" dir="ltr">$I$</span>.</li>
+        <li>إذا كان <span class="math-inline" dir="ltr">$\lambda < 0$</span> يكون اتجاها تغير الدالتين <span class="math-inline" dir="ltr">$f$</span> و <span class="math-inline" dir="ltr">$\lambda f$</span> متعاكسين على المجال <span class="math-inline" dir="ltr">$I$</span>.</li>
+      </ul>
+    </div>
+
+    <p style="margin:0 0 1mm;">
+      <strong style="color:#B45A1C;">برهان:</strong>
+      ليكن <span class="math-inline" dir="ltr">$a$</span> و <span class="math-inline" dir="ltr">$b$</span> عددين من المجال <span class="math-inline" dir="ltr">$I$</span> حيث: <span class="math-inline" dir="ltr">$a < b$</span>.
+    </p>
+    <p style="margin:0 0 1mm;">
+      إذا كانت <span class="math-inline" dir="ltr">$f$</span> متزايدة تماما على المجال <span class="math-inline" dir="ltr">$I$</span> و كان <span class="math-inline" dir="ltr">$\lambda > 0$</span> فإن: <span class="math-inline" dir="ltr">$f(a) < f(b)$</span> و <span class="math-inline" dir="ltr">$\lambda f(a) < \lambda f(b)$</span> أي أن:
+    </p>
+    <p style="margin:0 0 1.5mm;">
+      <span class="math-inline" dir="ltr">$(\lambda f)(a) < (\lambda f)(b)$</span> إذن الدالة <span class="math-inline" dir="ltr">$\lambda f$</span> متزايدة تماما على المجال <span class="math-inline" dir="ltr">$I$</span>.
+    </p>
+    <p style="margin:0 0 3.5mm;">
+      <strong style="color:#B45A1C;">ملاحظة:</strong>
+      نتبع برهانا مماثلا في الحالات الثلاثة الأخرى.
+    </p>
+
+    <h3 style="color:#1E4E79;font-size:11.5pt;font-weight:800;margin:0 0 2mm;">3. اتجاه تغير الدالة: <span class="math-inline" dir="ltr">$g \circ f$</span></h3>
+    <div style="border:1.2px solid #4A6A7A;border-radius:4mm;background:#E8F0F4;padding:3mm 4.5mm;margin-bottom:2.5mm;">
+      <p style="margin:0 0 1.2mm;">
+        <strong style="color:#B45A1C;">مبرهنة:</strong>
+        <span class="math-inline" dir="ltr">$f$</span> دالة رتيبة تماما على مجال <span class="math-inline" dir="ltr">$I$</span> و <span class="math-inline" dir="ltr">$g$</span> دالة رتيبة تماما على مجال <span class="math-inline" dir="ltr">$J$</span> حيث: <span class="math-inline" dir="ltr">$f(I) \subset J$</span>
+      </p>
+      <ul style="margin:0;padding-right:5mm;">
+        <li style="margin-bottom:1mm;">إذا كان للدالتين <span class="math-inline" dir="ltr">$f$</span> و <span class="math-inline" dir="ltr">$g$</span> نفس اتجاه التغير تكون الدالة <span class="math-inline" dir="ltr">$g \circ f$</span> متزايدة تماما على <span class="math-inline" dir="ltr">$I$</span>.</li>
+        <li>إذا كان اتجاها تغير الدالتين <span class="math-inline" dir="ltr">$f$</span> و <span class="math-inline" dir="ltr">$g$</span> متعاكسين تكون الدالة <span class="math-inline" dir="ltr">$g \circ f$</span> متناقصة تماما على <span class="math-inline" dir="ltr">$I$</span>.</li>
+      </ul>
+    </div>
+
+    <p style="margin:0 0 1mm;">
+      <strong style="color:#B45A1C;">برهان:</strong>
+      ليكن <span class="math-inline" dir="ltr">$a$</span> و <span class="math-inline" dir="ltr">$b$</span> عددين من المجال <span class="math-inline" dir="ltr">$I$</span> حيث: <span class="math-inline" dir="ltr">$a < b$</span>.
+    </p>
+    <p style="margin:0 0 1.5mm;">
+      إذا كانت <span class="math-inline" dir="ltr">$f$</span> متزايدة تماما على <span class="math-inline" dir="ltr">$I$</span> و كانت <span class="math-inline" dir="ltr">$g$</span> متزايدة تماما على <span class="math-inline" dir="ltr">$J$</span> فإن: <span class="math-inline" dir="ltr">$f(a) < f(b)$</span> و <span class="math-inline" dir="ltr">$g[f(a)] < g[f(b)]$</span>
+      (<span class="math-inline" dir="ltr">$f(a)$</span> و <span class="math-inline" dir="ltr">$f(b)$</span> عنصران من <span class="math-inline" dir="ltr">$J$</span>) ومنه <span class="math-inline" dir="ltr">$(g \circ f)(a) < (g \circ f)(b)$</span>. إذن الدالة <span class="math-inline" dir="ltr">$g \circ f$</span> متزايدة تماما على المجال <span class="math-inline" dir="ltr">$I$</span>.
+    </p>
+    <p style="margin:0;">
+      <strong style="color:#B45A1C;">ملاحظة:</strong>
+      نتبع برهانا مماثلا في الحالات الثلاثة الأخرى.
+    </p>
+
+    <footer class="page-footer" style="margin-top:4mm;text-align:center;font-weight:700;font-size:10pt;"><span class="page-num">16</span></footer>
+  </section>
+</div>
+
+<!-- ==================== ص 17 — طرائق: تمرين محلول 7 و 8 ==================== -->
+<div class="page-spread" id="page-p017" data-page-label="ص 17 — الدوال العددية">
+  <section class="textbook-page" aria-label="الصفحة 17">
+    <div style="display:flex;align-items:center;justify-content:space-between;background:#D9E2EC;border-bottom:2px solid #2D6F9E;margin:-14mm -14mm 4mm -13mm;padding:2.5mm 14mm;">
+      <div style="background:#3B6E8C;color:#fff;width:8mm;height:8mm;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:11pt;">1</div>
+      <div style="background:#2D6F9E;color:#fff;padding:1.2mm 10mm;border-radius:0 0 8mm 8mm;font-size:14pt;font-weight:800;">طرائق</div>
+      <div style="width:8mm;"></div>
+    </div>
+
+    <div style="margin-bottom:2mm;">
+      <span style="display:inline-block;background:#C9D44A;color:#1B1B1A;font-weight:800;font-size:11pt;padding:0.8mm 4mm;border:1px solid #6B7B32;">تمرين محلول 7</span>
+    </div>
+    <div style="border:1.2px solid #6B7B32;background:#F5F7DC;padding:2.5mm 4mm;margin-bottom:3mm;">
+      <p style="margin:0 0 1.5mm;">أدرس اتجاه تغير كل من الدالتين الآتيتين:</p>
+      <p style="margin:0 0 1.5mm;">
+        1) <span class="math-inline" dir="ltr">$f$</span> هي الدالة المعرفة على <span class="math-inline" dir="ltr">$]-\infty ; 0[$</span> بـ:
+        <span class="math-inline" dir="ltr">$f(x) = -\dfrac{3}{x} + 2$</span>
+      </p>
+      <p style="margin:0;">
+        2) <span class="math-inline" dir="ltr">$g$</span> هي الدالة المعرفة على <span class="math-inline" dir="ltr">$[1,5 ; +\infty[$</span> بـ:
+        <span class="math-inline" dir="ltr">$g(x) = (-2x + 3)^2$</span>
+      </p>
+    </div>
+
+    <div style="border:1.2px solid #4A8C72;border-radius:3mm;background:#CDE8DC;padding:2.5mm 4mm;margin-bottom:2.5mm;">
+      <p style="margin:0;">
+        <strong style="color:#B45A1C;">طريقة:</strong>
+        عند دراسة اتجاه تغير دالة <span class="math-inline" dir="ltr">$f$</span> يمكن أن نحاول كتابة <span class="math-inline" dir="ltr">$f$</span> على الشكل <span class="math-inline" dir="ltr">$u + k$</span> ، <span class="math-inline" dir="ltr">$\lambda u$</span> أو <span class="math-inline" dir="ltr">$v \circ u$</span> حيث: <span class="math-inline" dir="ltr">$u$</span> و <span class="math-inline" dir="ltr">$v$</span> دالتان مرجعيتان.
+      </p>
+    </div>
+
+    <div style="color:#B45A1C;font-weight:800;font-size:10.5pt;border-bottom:1px solid #C9A96E;padding-bottom:0.6mm;margin-bottom:2mm;">حــــل:</div>
+    <div style="margin-bottom:4mm;">
+      <p style="margin:0 0 1.2mm;">
+        1. إذا اعتبرنا الدالة <span class="math-inline" dir="ltr">$h$</span> المعرفة على <span class="math-inline" dir="ltr">$]-\infty ; 0[$</span> بـ: <span class="math-inline" dir="ltr">$h(x) = \dfrac{1}{x}$</span> يكون لدينا: <span class="math-inline" dir="ltr">$f = -3h + 2$</span>.
+      </p>
+      <p style="margin:0 0 1.2mm;">
+        للدالتين <span class="math-inline" dir="ltr">$f$</span> و <span class="math-inline" dir="ltr">$-3h$</span> نفس اتجاه التغير ومنه فاتجاها تغير الدالتين <span class="math-inline" dir="ltr">$f$</span> و <span class="math-inline" dir="ltr">$h$</span> متعاكسين.
+      </p>
+      <p style="margin:0 0 2mm;">
+        بما أن <span class="math-inline" dir="ltr">$h$</span> متناقصة تماما على <span class="math-inline" dir="ltr">$]-\infty ; 0[$</span> فإن <span class="math-inline" dir="ltr">$f$</span> متزايدة تماما على <span class="math-inline" dir="ltr">$]-\infty ; 0[$</span>.
+      </p>
+
+      <p style="margin:0 0 1.2mm;">
+        2. إذا اعتبرنا الدالتين <span class="math-inline" dir="ltr">$u$</span> و <span class="math-inline" dir="ltr">$v$</span> المعرفتين على <span class="math-inline" dir="ltr">$[1,5 ; +\infty[$</span> و <span class="math-inline" dir="ltr">$]-\infty ; 0]$</span> على الترتيب بـ:
+      </p>
+      <p style="margin:0 0 1.2mm;">
+        <span class="math-inline" dir="ltr">$u(x) = -2x + 3$</span> و <span class="math-inline" dir="ltr">$v(x) = x^2$</span> و علما أنه من أجل كل <span class="math-inline" dir="ltr">$x$</span> من <span class="math-inline" dir="ltr">$[1,5 ; +\infty[$</span>، <span class="math-inline" dir="ltr">$u(x) \le 0$</span> يكون لدينا: <span class="math-inline" dir="ltr">$g = v \circ u$</span>.
+      </p>
+      <p style="margin:0;">
+        بما أن الدالة <span class="math-inline" dir="ltr">$u$</span> متناقصة تماما على <span class="math-inline" dir="ltr">$[1,5 ; +\infty[$</span> و الدالة <span class="math-inline" dir="ltr">$v$</span> متناقصة تماما على <span class="math-inline" dir="ltr">$]-\infty ; 0]$</span> فإن الدالة <span class="math-inline" dir="ltr">$g$</span> متزايدة تماما على المجال <span class="math-inline" dir="ltr">$[1,5 ; +\infty[$</span>.
+      </p>
+    </div>
+
+    <div style="margin-bottom:2mm;">
+      <span style="display:inline-block;background:#C9D44A;color:#1B1B1A;font-weight:800;font-size:11pt;padding:0.8mm 4mm;border:1px solid #6B7B32;">تمرين محلول 8</span>
+    </div>
+    <div style="border:1.2px solid #6B7B32;background:#F5F7DC;padding:2.5mm 4mm;margin-bottom:2.5mm;">
+      <p style="margin:0 0 1.5mm;"><span class="math-inline" dir="ltr">$f$</span> و <span class="math-inline" dir="ltr">$g$</span> دالتان معرفتان على <span class="math-inline" dir="ltr">$\mathbb{R}$</span>.</p>
+      <p style="margin:0 0 1.2mm;">1) أدرس اتجاه تغير الدالة <span class="math-inline" dir="ltr">$(f + g)$</span> في الحالتين التاليتين:</p>
+      <p style="margin:0 0 1.2mm;padding-right:5mm;">
+        أ) <span class="math-inline" dir="ltr">$f(x) = 3x + 1$</span> و <span class="math-inline" dir="ltr">$g(x) = -2x + 3$</span>
+        &nbsp;&nbsp;&nbsp;&nbsp;
+        ب) <span class="math-inline" dir="ltr">$f(x) = 2x + 1$</span> و <span class="math-inline" dir="ltr">$g(x) = -3x + 5$</span>
+      </p>
+      <p style="margin:0;">
+        2) أدرس اتجاه تغير الدالة <span class="math-inline" dir="ltr">$(f \times g)$</span> علما أن:
+        <span class="math-inline" dir="ltr">$f(x) = x - \sqrt{2}$</span> و <span class="math-inline" dir="ltr">$g(x) = x + \sqrt{2}$</span>
+      </p>
+    </div>
+
+    <div style="color:#B45A1C;font-weight:800;font-size:10.5pt;border-bottom:1px solid #C9A96E;padding-bottom:0.6mm;margin-bottom:2mm;">حــــل:</div>
+    <div style="margin-bottom:3mm;">
+      <p style="margin:0 0 1.2mm;">
+        1. أ) لدينا: <span class="math-inline" dir="ltr">$(f + g)(x) = -2x + 3 + 3x + 1 = x + 4$</span> ومنه الدالة <span class="math-inline" dir="ltr">$(f + g)$</span> متزايدة تماما على <span class="math-inline" dir="ltr">$\mathbb{R}$</span>.
+      </p>
+      <p style="margin:0 0 1.2mm;">
+        ب) لدينا: <span class="math-inline" dir="ltr">$(f + g)(x) = 2x + 1 - 3x + 5 = -x + 6$</span> ومنه الدالة <span class="math-inline" dir="ltr">$(f + g)$</span> متناقصة تماما على <span class="math-inline" dir="ltr">$\mathbb{R}$</span>.
+      </p>
+      <p style="margin:0;">
+        2. لدينا: <span class="math-inline" dir="ltr">$(f \times g)(x) = (x - \sqrt{2})(x + \sqrt{2}) = x^2 - 2$</span>. للدالتين <span class="math-inline" dir="ltr">$(f \times g)$</span> و الدالة " مربع " نفس اتجاه التغير و منه فالدالة <span class="math-inline" dir="ltr">$(f \times g)$</span> متناقصة تماما على <span class="math-inline" dir="ltr">$]-\infty ; 0]$</span> و متزايدة تماما على <span class="math-inline" dir="ltr">$[0 ; +\infty[$</span>
+      </p>
+    </div>
+
+    <div style="border:1.2px solid #4A8C72;border-radius:2.5mm;background:#CDE8DC;padding:2.5mm 4mm;">
+      <p style="margin:0;">
+        <strong style="color:#B45A1C;">تعليق:</strong>
+        لا يمكن إعطاء قواعد عامة تمكن من استنتاج اتجاه تغير الدالتين <span class="math-inline" dir="ltr">$(f + g)$</span> و <span class="math-inline" dir="ltr">$(f \times g)$</span> في كل الحالات إلا أن ذلك يكون ممكنا إذا أضيفت شروط على الدالتين <span class="math-inline" dir="ltr">$f$</span> و <span class="math-inline" dir="ltr">$g$</span>.
+      </p>
+    </div>
+
+    <footer class="page-footer" style="margin-top:4mm;text-align:center;font-weight:700;font-size:10pt;"><span class="page-num">17</span></footer>
+  </section>
+</div>
+
+<!-- ==================== ص 18 — الدرس: التمثيل البياني ==================== -->
+<div class="page-spread" id="page-p018" data-page-label="ص 18 — الدوال العددية">
+  <section class="textbook-page" aria-label="الصفحة 18">
+    <div style="display:flex;align-items:center;justify-content:space-between;background:#D9E2EC;border-bottom:2px solid #6D5D8A;margin:-14mm -13mm 4mm -14mm;padding:2.5mm 14mm;">
+      <div style="width:8mm;"></div>
+      <div style="background:#6D5D8A;color:#fff;padding:1.2mm 10mm;border-radius:0 0 8mm 8mm;font-size:14pt;font-weight:800;">الدرس</div>
+      <div style="background:#3B6E8C;color:#fff;width:8mm;height:8mm;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:11pt;">1</div>
+    </div>
+
+    <h2 style="color:#1E4E79;font-size:14.5pt;font-weight:800;margin:0 0 2.5mm;border-bottom:1.5px solid #9CB8CE;padding-bottom:1mm;">✦ التمثيل البياني</h2>
+
+    <h3 style="color:#1E4E79;font-size:11.5pt;font-weight:800;margin:0 0 2mm;">1. التمثيل البياني للدالة: <span class="math-inline" dir="ltr">$f + k$</span></h3>
+    <div style="border:1.2px solid #4A6A7A;border-radius:4mm;background:#E8F0F4;padding:2.5mm 4mm;margin-bottom:2.5mm;">
+      <p style="margin:0;">
+        <strong style="color:#B45A1C;">مبرهنة:</strong>
+        إذا كان <span class="math-inline" dir="ltr">$(C_f)$</span> و <span class="math-inline" dir="ltr">$(C_{f+k})$</span> التمثيلين البيانيين في معلم <span class="math-inline" dir="ltr">$(O ; \vec{i}, \vec{j})$</span> للدالتين <span class="math-inline" dir="ltr">$f$</span> و <span class="math-inline" dir="ltr">$(f + k)$</span> على الترتيب حيث <span class="math-inline" dir="ltr">$k$</span> عدد حقيقي فإن <span class="math-inline" dir="ltr">$(C_{f+k})$</span> هو صورة <span class="math-inline" dir="ltr">$(C_f)$</span> بالانسحاب الذي شعاعه <span class="math-inline" dir="ltr">$k\vec{j}$</span>.
+      </p>
+    </div>
+
+    <p style="margin:0 0 2.5mm;">
+      <strong style="color:#B45A1C;">برهان:</strong>
+      نعتبر النقطتين <span class="math-inline" dir="ltr">$M(x, f(x))$</span> من <span class="math-inline" dir="ltr">$(C_f)$</span> و <span class="math-inline" dir="ltr">$M'(x, (f+k)(x))$</span> من <span class="math-inline" dir="ltr">$(C_{f+k})$</span>. بما أن: <span class="math-inline" dir="ltr">$(f+k)(x) = f(x) + k$</span> فإن الشعاع <span class="math-inline" dir="ltr">$\overrightarrow{MM'}$</span> مركبتاه <span class="math-inline" dir="ltr">$(0, k)$</span> و <span class="math-inline" dir="ltr">$\overrightarrow{MM'} = k\vec{j}$</span>. إذن <span class="math-inline" dir="ltr">$M'$</span> هي صورة <span class="math-inline" dir="ltr">$M$</span> بالانسحاب الذي شعاعه <span class="math-inline" dir="ltr">$k\vec{j}$</span> و منه المنحني <span class="math-inline" dir="ltr">$(C_{f+k})$</span> هو صورة المنحني <span class="math-inline" dir="ltr">$(C_f)$</span> بالانسحاب الذي شعاعه <span class="math-inline" dir="ltr">$k\vec{j}$</span>.
+    </p>
+
+    <div style="display:grid;grid-template-columns:1.1fr 0.9fr;gap:4mm;align-items:center;margin-bottom:3mm;">
+      <div>
+        <p style="margin:0 0 1.5mm;">
+          <strong style="color:#B45A1C;">مثال:</strong>
+          نعتبر الدوال <span class="math-inline" dir="ltr">$f$</span>، <span class="math-inline" dir="ltr">$g$</span> و <span class="math-inline" dir="ltr">$h$</span> المعرفة على <span class="math-inline" dir="ltr">$\mathbb{R}$</span> كالآتي:
+        </p>
+        <div class="math-display" dir="ltr">$$f(x) = x^2 \quad \text{،} \quad g(x) = x^2 - 1 \quad \text{و} \quad h(x) = x^2 + 2$$</div>
+        <p style="margin:0 0 1.2mm;">
+          لدينا <span class="math-inline" dir="ltr">$g = f - 1$</span> ومنه <span class="math-inline" dir="ltr" style="color:#D9534F;">$(C_g)$</span> هو صورة <span class="math-inline" dir="ltr">$(C_f)$</span> بالانسحاب الذي شعاعه <span class="math-inline" dir="ltr">$-\vec{j}$</span>.
+        </p>
+        <p style="margin:0;">
+          لدينا <span class="math-inline" dir="ltr">$h = f + 2$</span> ومنه <span class="math-inline" dir="ltr" style="color:#3B5998;">$(C_h)$</span> هو صورة <span class="math-inline" dir="ltr">$(C_f)$</span> بالانسحاب الذي شعاعه <span class="math-inline" dir="ltr">$2\vec{j}$</span>.
+        </p>
+      </div>
+      <div style="border:1px solid #333;background:#E9ECF2;padding:1.5mm;">
+        <svg viewBox="0 0 240 190" width="100%" dir="ltr" aria-label="التمثيل البياني للدوال x^2 و x^2+2 و x^2-1">
+          <defs>
+            <clipPath id="clip18a"><rect x="10" y="8" width="220" height="174"/></clipPath>
+          </defs>
+          <g stroke="#B8C4D4" stroke-width="0.6" clip-path="url(#clip18a)">
+            <line x1="24" y1="8" x2="24" y2="182"/><line x1="56" y1="8" x2="56" y2="182"/>
+            <line x1="88" y1="8" x2="88" y2="182"/><line x1="152" y1="8" x2="152" y2="182"/>
+            <line x1="184" y1="8" x2="184" y2="182"/><line x1="216" y1="8" x2="216" y2="182"/>
+            <line x1="10" y1="22" x2="230" y2="22"/><line x1="10" y1="48" x2="230" y2="48"/>
+            <line x1="10" y1="74" x2="230" y2="74"/><line x1="10" y1="100" x2="230" y2="100"/>
+            <line x1="10" y1="152" x2="230" y2="152"/><line x1="10" y1="178" x2="230" y2="178"/>
+          </g>
+          <!-- Axes: origin (120, 126), sx=32, sy=26 -->
+          <line x1="10" y1="126" x2="230" y2="126" stroke="#1B1B1A" stroke-width="1.2"/>
+          <line x1="120" y1="8" x2="120" y2="182" stroke="#1B1B1A" stroke-width="1.2"/>
+          <text x="112" y="138" font-size="10" fill="#1B1B1A">0</text>
+          <text x="150" y="138" font-size="10" fill="#1B1B1A">1</text>
+          <text x="111" y="103" font-size="10" fill="#1B1B1A">1</text>
+          <text x="222" y="137" font-size="10" font-style="italic">x</text>
+          <text x="125" y="18" font-size="10" font-style="italic">y</text>
+          <g clip-path="url(#clip18a)" fill="none" stroke-width="1.7">
+            <!-- Cf: y = x^2 -->
+            <path d="M 52.8 11.34 Q 120 240.66 187.2 11.34" stroke="#2B5B84"/>
+            <!-- Ch: y = x^2 + 2 -->
+            <path d="M 68.8 7.44 Q 120 140.56 171.2 7.44" stroke="#4B3B8C"/>
+            <!-- Cg: y = x^2 - 1 -->
+            <path d="M 49.6 26.16 Q 120 277.84 190.4 26.16" stroke="#D9534F"/>
+          </g>
+          <text x="134" y="96" font-size="11" font-style="italic" fill="#2B5B84">C<tspan dy="3" font-size="8">f</tspan></text>
+          <text x="80" y="34" font-size="11" font-style="italic" fill="#4B3B8C">C<tspan dy="3" font-size="8">h</tspan></text>
+          <text x="128" y="160" font-size="11" font-style="italic" fill="#D9534F">C<tspan dy="3" font-size="8">g</tspan></text>
+        </svg>
+      </div>
+    </div>
+
+    <h3 style="color:#1E4E79;font-size:11.5pt;font-weight:800;margin:0 0 2mm;">2. التمثيل البياني للدالة: <span class="math-inline" dir="ltr">$\lambda f$</span></h3>
+    <div style="border:1.2px solid #4A6A7A;border-radius:4mm;background:#E8F0F4;padding:2.5mm 4mm;margin-bottom:2.5mm;">
+      <p style="margin:0 0 1mm;">
+        <strong style="color:#B45A1C;">مبرهنة:</strong>
+        ليكن <span class="math-inline" dir="ltr">$(C_f)$</span> و <span class="math-inline" dir="ltr">$(C_{\lambda f})$</span> التمثيلين البيانيين في معلم <span class="math-inline" dir="ltr">$(O ; \vec{i}, \vec{j})$</span> للدالتين <span class="math-inline" dir="ltr">$f$</span> و <span class="math-inline" dir="ltr">$(\lambda f)$</span> على الترتيب حيث <span class="math-inline" dir="ltr">$\lambda$</span> عدد حقيقي غير معدوم. و لتكن <span class="math-inline" dir="ltr">$M$</span> نقطة من <span class="math-inline" dir="ltr">$(C_f)$</span> فاصلتها <span class="math-inline" dir="ltr">$x$</span>.
+      </p>
+      <p style="margin:0;">
+        نحصل على نقطة من <span class="math-inline" dir="ltr">$(C_{\lambda f})$</span> ذات الفاصلة <span class="math-inline" dir="ltr">$x$</span> بضرب ترتيب النقطة <span class="math-inline" dir="ltr">$M$</span> في العدد <span class="math-inline" dir="ltr">$\lambda$</span>.
+      </p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1.05fr 0.95fr;gap:4mm;align-items:center;">
+      <div>
+        <p style="margin:0 0 1.5mm;">
+          <strong style="color:#B45A1C;">برهان:</strong>
+          إذا كانت <span class="math-inline" dir="ltr">$M(x, f(x))$</span> نقطة من <span class="math-inline" dir="ltr">$(C_f)$</span> فإن <span class="math-inline" dir="ltr">$M'(x, \lambda f(x))$</span> نقطة من <span class="math-inline" dir="ltr">$(C_{\lambda f})$</span> لأن <span class="math-inline" dir="ltr">$(\lambda f)(x) = \lambda \cdot f(x)$</span>.
+        </p>
+        <p style="margin:0 0 1mm;">
+          <strong style="color:#B45A1C;">مثال:</strong>
+          نعتبر الدوال <span class="math-inline" dir="ltr">$f$</span>، <span class="math-inline" dir="ltr">$g$</span> و <span class="math-inline" dir="ltr">$h$</span> المعرفة على <span class="math-inline" dir="ltr">$\mathbb{R}$</span> كالآتي:
+        </p>
+        <div class="math-display" dir="ltr">$$f(x) = x^2 \quad \text{،} \quad g(x) = -x^2 \quad \text{و} \quad h(x) = 2x^2$$</div>
+        <p style="margin:0 0 1.5mm;">
+          و لتكن <span class="math-inline" dir="ltr">$(C_f)$</span>، <span class="math-inline" dir="ltr" style="color:#D9534F;">$(C_g)$</span> و <span class="math-inline" dir="ltr" style="color:#3B5998;">$(C_h)$</span> تمثيلاتها البيانية في معلم <span class="math-inline" dir="ltr">$(O ; \vec{i}, \vec{j})$</span>.
+          لدينا <span class="math-inline" dir="ltr">$g = -f$</span> و <span class="math-inline" dir="ltr">$h = 2f$</span>
+        </p>
+        <p style="margin:0;">
+          <strong style="color:#B45A1C;">ملاحظة:</strong>
+          إذا كان <span class="math-inline" dir="ltr">$\lambda = -1$</span> يكون المنحنيان <span class="math-inline" dir="ltr">$(C_f)$</span> و <span class="math-inline" dir="ltr">$(C_{-f})$</span>، المرسومان في معلم متعامد، متناظرين بالنسبة لمحور الفواصل.
+        </p>
+      </div>
+      <div style="border:1px solid #333;background:#E9ECF2;padding:1.5mm;">
+        <svg viewBox="0 0 240 205" width="100%" dir="ltr" aria-label="التمثيل البياني للدوال x^2 و 2x^2 و -x^2">
+          <defs>
+            <clipPath id="clip18b"><rect x="10" y="8" width="220" height="190"/></clipPath>
+          </defs>
+          <g stroke="#B8C4D4" stroke-width="0.6" clip-path="url(#clip18b)">
+            <line x1="18" y1="8" x2="18" y2="198"/><line x1="52" y1="8" x2="52" y2="198"/>
+            <line x1="86" y1="8" x2="86" y2="198"/><line x1="154" y1="8" x2="154" y2="198"/>
+            <line x1="188" y1="8" x2="188" y2="198"/><line x1="222" y1="8" x2="222" y2="198"/>
+            <line x1="10" y1="20" x2="230" y2="20"/><line x1="10" y1="44" x2="230" y2="44"/>
+            <line x1="10" y1="68" x2="230" y2="68"/><line x1="10" y1="92" x2="230" y2="92"/>
+            <line x1="10" y1="140" x2="230" y2="140"/><line x1="10" y1="164" x2="230" y2="164"/>
+            <line x1="10" y1="188" x2="230" y2="188"/>
+          </g>
+          <!-- Axes: origin (120, 116), sx=34, sy=24 -->
+          <line x1="10" y1="116" x2="230" y2="116" stroke="#1B1B1A" stroke-width="1.2"/>
+          <line x1="120" y1="8" x2="120" y2="198" stroke="#1B1B1A" stroke-width="1.2"/>
+          <text x="112" y="128" font-size="10" fill="#1B1B1A">0</text>
+          <text x="152" y="128" font-size="10" fill="#1B1B1A">1</text>
+          <text x="111" y="95" font-size="10" fill="#1B1B1A">1</text>
+          <text x="222" y="127" font-size="10" font-style="italic">x</text>
+          <text x="125" y="18" font-size="10" font-style="italic">y</text>
+          <g clip-path="url(#clip18b)" fill="none" stroke-width="1.7">
+            <!-- Cf: y = x^2 -->
+            <path d="M 48.6 10.16 Q 120 221.84 191.4 10.16" stroke="#2B5B84"/>
+            <!-- Ch: y = 2x^2 -->
+            <path d="M 69 8 Q 120 224 171 8" stroke="#4B3B8C"/>
+            <!-- Cg: y = -x^2 -->
+            <path d="M 52 212 Q 120 20 188 212" stroke="#D9534F"/>
+          </g>
+          <text x="154" y="84" font-size="11" font-style="italic" fill="#2B5B84">C<tspan dy="3" font-size="8">f</tspan></text>
+          <text x="132" y="28" font-size="11" font-style="italic" fill="#4B3B8C">C<tspan dy="3" font-size="8">h</tspan></text>
+          <text x="148" y="168" font-size="11" font-style="italic" fill="#D9534F">C<tspan dy="3" font-size="8">g</tspan></text>
+        </svg>
+      </div>
+    </div>
+
+    <footer class="page-footer" style="margin-top:3mm;text-align:center;font-weight:700;font-size:10pt;"><span class="page-num">18</span></footer>
+  </section>
+</div>
+
+<!-- ==================== ص 19 — طرائق: تمرين محلول 9 و 10 ==================== -->
+<div class="page-spread" id="page-p019" data-page-label="ص 19 — الدوال العددية">
+  <section class="textbook-page" aria-label="الصفحة 19">
+    <div style="display:flex;align-items:center;justify-content:space-between;background:#D9E2EC;border-bottom:2px solid #2D6F9E;margin:-14mm -14mm 4mm -13mm;padding:2.5mm 14mm;">
+      <div style="background:#3B6E8C;color:#fff;width:8mm;height:8mm;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:11pt;">1</div>
+      <div style="background:#2D6F9E;color:#fff;padding:1.2mm 10mm;border-radius:0 0 8mm 8mm;font-size:14pt;font-weight:800;">طرائق</div>
+      <div style="width:8mm;"></div>
+    </div>
+
+    <div style="margin-bottom:2mm;">
+      <span style="display:inline-block;background:#C9D44A;color:#1B1B1A;font-weight:800;font-size:11pt;padding:0.8mm 4mm;border:1px solid #6B7B32;">تمرين محلول 9</span>
+    </div>
+    <div style="border:1.2px solid #6B7B32;background:#F5F7DC;padding:2.5mm 4mm;margin-bottom:2.5mm;">
+      <p style="margin:0 0 1.2mm;">
+        لتكن <span class="math-inline" dir="ltr">$f$</span> الدالة المعرفة على <span class="math-inline" dir="ltr">$]-\infty ; 0[ \cup ]0 ; +\infty[$</span> بـ:
+        <span class="math-inline" dir="ltr">$f(x) = \dfrac{x + 1}{x}$</span>
+      </p>
+      <p style="margin:0 0 1.2mm;">
+        1. تحقق أنه من أجل كل عدد حقيقي غير معدوم <span class="math-inline" dir="ltr">$x$</span> لدينا:
+        <span class="math-inline" dir="ltr">$f(x) = \dfrac{1}{x} + 1$</span>
+      </p>
+      <p style="margin:0;">
+        2. أرسم في معلم ، التمثيل البياني للدالة <span class="math-inline" dir="ltr">$f$</span> انطلاقا من التمثيل البياني للدالة " مقلوب ".
+      </p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1.1fr 0.9fr;gap:4mm;align-items:start;margin-bottom:3.5mm;">
+      <div>
+        <div style="color:#B45A1C;font-weight:800;font-size:10.5pt;border-bottom:1px solid #C9A96E;padding-bottom:0.6mm;margin-bottom:2mm;">حــــل:</div>
+        <p style="margin:0 0 1.5mm;">
+          1. من أجل <span class="math-inline" dir="ltr">$x \neq 0$</span> لدينا:
+          <span class="math-inline" dir="ltr">$f(x) = \dfrac{x}{x} + \dfrac{1}{x} = 1 + \dfrac{1}{x}$</span>
+        </p>
+        <p style="margin:0 0 1.5mm;">
+          2. إذا اعتبرنا الدالة <span class="math-inline" dir="ltr">$h$</span> المعرفة على <span class="math-inline" dir="ltr">$]-\infty ; 0[ \cup ]0 ; +\infty[$</span> بـ:
+          <span class="math-inline" dir="ltr">$h(x) = \dfrac{1}{x}$</span> يكون لدينا: <span class="math-inline" dir="ltr">$f = h + 1$</span>
+        </p>
+        <p style="margin:0;">
+          إذن، في معلم <span class="math-inline" dir="ltr">$(O ; \vec{i}, \vec{j})$</span>، المنحني الممثل للدالة <span class="math-inline" dir="ltr">$f$</span> هو صورة القطع الزائد الممثل للدالة <span class="math-inline" dir="ltr">$h$</span> بالانسحاب الذي شعاعه <span class="math-inline" dir="ltr">$\vec{j}$</span>
+        </p>
+      </div>
+      <div style="border:1px solid #333;background:#E9ECF2;padding:1.5mm;">
+        <svg viewBox="0 0 240 185" width="100%" dir="ltr" aria-label="التمثيل البياني للدالة 1/x و 1/x + 1">
+          <defs>
+            <clipPath id="clip19a"><rect x="10" y="8" width="220" height="169"/></clipPath>
+          </defs>
+          <g stroke="#B8C4D4" stroke-width="0.6" clip-path="url(#clip19a)">
+            <line x1="11" y1="8" x2="11" y2="177"/><line x1="37" y1="8" x2="37" y2="177"/>
+            <line x1="63" y1="8" x2="63" y2="177"/><line x1="89" y1="8" x2="89" y2="177"/>
+            <line x1="141" y1="8" x2="141" y2="177"/><line x1="167" y1="8" x2="167" y2="177"/>
+            <line x1="193" y1="8" x2="193" y2="177"/><line x1="219" y1="8" x2="219" y2="177"/>
+            <line x1="10" y1="26" x2="230" y2="26"/><line x1="10" y1="52" x2="230" y2="52"/>
+            <line x1="10" y1="78" x2="230" y2="78"/><line x1="10" y1="130" x2="230" y2="130"/>
+            <line x1="10" y1="156" x2="230" y2="156"/>
+          </g>
+          <!-- Origin (115, 104), sx=26, sy=26 -->
+          <line x1="10" y1="104" x2="230" y2="104" stroke="#1B1B1A" stroke-width="1.2"/>
+          <line x1="115" y1="8" x2="115" y2="177" stroke="#1B1B1A" stroke-width="1.2"/>
+          <!-- Asymptote y = 1 -->
+          <line x1="10" y1="78" x2="230" y2="78" stroke="#D9534F" stroke-width="0.9" stroke-dasharray="4 3"/>
+          <text x="107" y="116" font-size="10">0</text>
+          <text x="139" y="116" font-size="10">1</text>
+          <text x="107" y="81" font-size="10">1</text>
+          <text x="222" y="115" font-size="10" font-style="italic">x</text>
+          <text x="119" y="18" font-size="10" font-style="italic">y</text>
+          <g clip-path="url(#clip19a)" fill="none" stroke-width="1.6">
+            <!-- Ch: y = 1/x -->
+            <polyline points="122.8,8 125.4,39 128,52 133.2,67.6 141,78 154,86.7 167,91 193,95.3 219,97.5" stroke="#2B5B84"/>
+            <polyline points="11,110.5 37,112.7 63,117 89,122.2 102,130 107.2,140.4 109.8,156 111.5,177" stroke="#2B5B84"/>
+            <!-- Cf: y = 1/x + 1 -->
+            <polyline points="123.7,8 128,26 133.2,41.6 141,52 154,60.7 167,65 193,69.3 219,71.5" stroke="#D9534F"/>
+            <polyline points="11,84.5 37,86.7 63,91 89,96.2 102,104 107.2,114.4 109.8,130 111.5,177" stroke="#D9534F"/>
+          </g>
+          <text x="58" y="135" font-size="11" font-style="italic" fill="#2B5B84">C<tspan dy="3" font-size="8">h</tspan></text>
+          <text x="180" y="54" font-size="11" font-style="italic" fill="#D9534F">C<tspan dy="3" font-size="8">f</tspan></text>
+        </svg>
+      </div>
+    </div>
+
+    <div style="margin-bottom:2mm;">
+      <span style="display:inline-block;background:#C9D44A;color:#1B1B1A;font-weight:800;font-size:11pt;padding:0.8mm 4mm;border:1px solid #6B7B32;">تمرين محلول 10</span>
+    </div>
+    <div style="border:1.2px solid #6B7B32;background:#F5F7DC;padding:2.5mm 4mm;margin-bottom:2.5mm;">
+      <p style="margin:0 0 1.2mm;">
+        نعتبر الدالتين <span class="math-inline" dir="ltr">$f$</span> و <span class="math-inline" dir="ltr">$g$</span> المعرفتين على <span class="math-inline" dir="ltr">$\mathbb{R}$</span> بـ:
+        <span class="math-inline" dir="ltr">$f(x) = x^2 - 4$</span> و <span class="math-inline" dir="ltr">$g(x) = |f(x)|$</span>.
+        نسمي <span class="math-inline" dir="ltr">$(C_f)$</span> و <span class="math-inline" dir="ltr">$(C_g)$</span> تمثيلاهما البيانيين في معلم <span class="math-inline" dir="ltr">$(O ; \vec{i}, \vec{j})$</span>.
+      </p>
+      <p style="margin:0 0 1.2mm;">
+        1. ارسم المنحني <span class="math-inline" dir="ltr">$(C_f)$</span> انطلاقا من <span class="math-inline" dir="ltr">$(C_h)$</span> التمثيل البياني للدالة (<span class="math-inline" dir="ltr">$h : x \mapsto x^2$</span> هي الدالة " مربع ")
+      </p>
+      <p style="margin:0;">
+        2. بين كيف يمكن استنتاج <span class="math-inline" dir="ltr">$(C_g)$</span> انطلاقا من <span class="math-inline" dir="ltr">$(C_f)$</span> ثم ارسمه.
+      </p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1.1fr 0.9fr;gap:4mm;align-items:start;margin-bottom:3mm;">
+      <div>
+        <div style="color:#B45A1C;font-weight:800;font-size:10.5pt;border-bottom:1px solid #C9A96E;padding-bottom:0.6mm;margin-bottom:2mm;">حــــل:</div>
+        <p style="margin:0 0 1.5mm;">
+          1. <span class="math-inline" dir="ltr">$(C_f)$</span> هو صورة <span class="math-inline" dir="ltr">$(C_h)$</span> بالانسحاب الذي شعاعه <span class="math-inline" dir="ltr">$-4\vec{j}$</span> (التمرين 1)
+        </p>
+        <p style="margin:0 0 1mm;">
+          2. إذا كان <span class="math-inline" dir="ltr">$f(x) \ge 0$</span> فإن <span class="math-inline" dir="ltr">$g(x) = f(x)$</span>
+        </p>
+        <p style="margin:0 0 1.5mm;padding-right:4mm;">
+          و إذا كان <span class="math-inline" dir="ltr">$f(x) \le 0$</span> فإن <span class="math-inline" dir="ltr">$g(x) = -f(x)$</span>
+        </p>
+        <p style="margin:0 0 1.2mm;">
+          إذن بالنسبة للأعداد <span class="math-inline" dir="ltr">$x$</span> التي تحقق <span class="math-inline" dir="ltr">$f(x) \ge 0$</span> يكون <span class="math-inline" dir="ltr">$(C_g)$</span> منطبقا على <span class="math-inline" dir="ltr">$(C_f)$</span>
+        </p>
+        <p style="margin:0 0 1.2mm;">
+          و بالنسبة للأعداد <span class="math-inline" dir="ltr">$x$</span> التي تحقق <span class="math-inline" dir="ltr">$f(x) \le 0$</span> يكون <span class="math-inline" dir="ltr">$(C_g)$</span> منطبقا على <span class="math-inline" dir="ltr">$(C_{-f})$</span>
+        </p>
+        <p style="margin:0;">
+          و نعلم أن <span class="math-inline" dir="ltr">$(C_{-f})$</span> هي نظيرة <span class="math-inline" dir="ltr">$(C_f)$</span> بالنسبة لمحور الفواصل.
+        </p>
+      </div>
+      <div style="border:1px solid #333;background:#E9ECF2;padding:1.5mm;">
+        <svg viewBox="0 0 240 195" width="100%" dir="ltr" aria-label="التمثيل البياني للدوال x^2 و x^2-4 و |x^2-4|">
+          <defs>
+            <clipPath id="clip19b"><rect x="10" y="8" width="220" height="179"/></clipPath>
+          </defs>
+          <g stroke="#B8C4D4" stroke-width="0.6" clip-path="url(#clip19b)">
+            <line x1="30" y1="8" x2="30" y2="187"/><line x1="60" y1="8" x2="60" y2="187"/>
+            <line x1="90" y1="8" x2="90" y2="187"/><line x1="150" y1="8" x2="150" y2="187"/>
+            <line x1="180" y1="8" x2="180" y2="187"/><line x1="210" y1="8" x2="210" y2="187"/>
+            <line x1="10" y1="22" x2="230" y2="22"/><line x1="10" y1="42" x2="230" y2="42"/>
+            <line x1="10" y1="62" x2="230" y2="62"/><line x1="10" y1="82" x2="230" y2="82"/>
+            <line x1="10" y1="122" x2="230" y2="122"/><line x1="10" y1="142" x2="230" y2="142"/>
+            <line x1="10" y1="162" x2="230" y2="162"/><line x1="10" y1="182" x2="230" y2="182"/>
+          </g>
+          <!-- Origin (120, 102), sx=30, sy=20 -->
+          <line x1="10" y1="102" x2="230" y2="102" stroke="#1B1B1A" stroke-width="1.2"/>
+          <line x1="120" y1="8" x2="120" y2="187" stroke="#1B1B1A" stroke-width="1.2"/>
+          <text x="112" y="114" font-size="10">0</text>
+          <text x="148" y="114" font-size="10">1</text>
+          <text x="111" y="86" font-size="10">1</text>
+          <text x="222" y="113" font-size="10" font-style="italic">x</text>
+          <text x="125" y="18" font-size="10" font-style="italic">y</text>
+          <g clip-path="url(#clip19b)" fill="none">
+            <!-- Ch: y = x^2 -->
+            <path d="M 51 0 Q 120 204 189 0" stroke="#4C566A" stroke-width="1.3"/>
+            <!-- Cf: y = x^2 - 4 -->
+            <path d="M 30 2 Q 120 362 210 2" stroke="#2B5B84" stroke-width="1.6"/>
+            <!-- Cg: y = |x^2 - 4| -->
+            <path d="M 30 2 Q 45 62 60 102 Q 120 -58 180 102 Q 195 62 210 2" stroke="#D9534F" stroke-width="1.9"/>
+          </g>
+          <text x="58" y="40" font-size="11" font-style="italic" fill="#4C566A">C<tspan dy="3" font-size="8">h</tspan></text>
+          <text x="158" y="64" font-size="11" font-style="italic" fill="#D9534F">C<tspan dy="3" font-size="8">g</tspan></text>
+          <text x="148" y="160" font-size="11" font-style="italic" fill="#2B5B84">C<tspan dy="3" font-size="8">f</tspan></text>
+        </svg>
+      </div>
+    </div>
+
+    <div style="border:1.2px solid #4A8C72;border-radius:2.5mm;background:#CDE8DC;padding:2.5mm 4mm;">
+      <p style="margin:0;">
+        <strong style="color:#B45A1C;">طريقة:</strong>
+        لرسم التمثيل البياني للدالة <span class="math-inline" dir="ltr">$|f|$</span> نحتفظ بجزء <span class="math-inline" dir="ltr">$(C_f)$</span> الواقع فوق محور الفواصل، و نرسم النظير بالنسبة إلى محور الفواصل لجزء <span class="math-inline" dir="ltr">$(C_f)$</span> الواقع تحت محور الفواصل .
+      </p>
+    </div>
+
+    <footer class="page-footer" style="margin-top:3mm;text-align:center;font-weight:700;font-size:10pt;"><span class="page-num">19</span></footer>
+  </section>
+</div>
+
+<!-- ==================== ص 20 — أعمال موجهة: التمثيل البياني للدالة x -> f(x+b)+k ==================== -->
+<div class="page-spread" id="page-p020" data-page-label="ص 20 — الدوال العددية">
+  <section class="textbook-page" aria-label="الصفحة 20">
+    <div style="display:flex;align-items:center;justify-content:space-between;background:#F6E9C9;border-bottom:2px solid #D4A037;margin:-14mm -13mm 4mm -14mm;padding:2.5mm 14mm;">
+      <div style="width:8mm;"></div>
+      <div style="background:#D4A037;color:#1B1B1A;padding:1.2mm 10mm;border-radius:0 0 8mm 8mm;font-size:14pt;font-weight:800;">أعمال موجهة</div>
+      <div style="background:#3B6E8C;color:#fff;width:8mm;height:8mm;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:11pt;">1</div>
+    </div>
+
+    <h2 style="color:#1E4E79;font-size:14pt;font-weight:800;margin:0 0 3mm;border-bottom:1.5px solid #9CB8CE;padding-bottom:1mm;">
+      ◐ التمثيل البياني للدالة: <span class="math-inline" dir="ltr">$x \mapsto f(x + b) + k$</span>
+    </h2>
+
+    <div style="display:grid;grid-template-columns:0.95fr 1.05fr;gap:4mm;align-items:start;margin-bottom:3.5mm;">
+      <div>
+        <h3 style="color:#1E4E79;font-size:11.2pt;font-weight:800;margin:0 0 2mm;">1. مثال باستعمال راسم منحنيات</h3>
+        <p style="margin:0 0 1.5mm;">
+          باستعمال راسم منحنيات تحصلنا في الشكل المقابل على <span class="math-inline" dir="ltr">$(C_f)$</span> و <span class="math-inline" dir="ltr" style="color:#D9534F;">$(C_g)$</span> التمثيلين البيانيين للدالتين <span class="math-inline" dir="ltr">$f$</span> و <span class="math-inline" dir="ltr">$g$</span> المعرفتين على <span class="math-inline" dir="ltr">$\mathbb{R}$</span> كما يلي:
+        </p>
+        <div class="math-display" dir="ltr">$$f(x) = x^2 \quad \text{و} \quad g(x) = (x - 1)^2 + 1$$</div>
+        <p style="margin:0 0 1.2mm;">لتكن <span class="math-inline" dir="ltr">$M$</span> نقطة من <span class="math-inline" dir="ltr">$(C_f)$</span> فاصلتها <span class="math-inline" dir="ltr">$x$</span></p>
+        <p style="margin:0 0 1.2mm;">لتكن <span class="math-inline" dir="ltr">$M'$</span> نقطة من <span class="math-inline" dir="ltr">$(C_g)$</span> فاصلتها <span class="math-inline" dir="ltr">$x + 1$</span>.</p>
+        <p style="margin:0;">أثبت أن <span class="math-inline" dir="ltr">$\overrightarrow{MM'}$</span> شعاع ثابت</p>
+      </div>
+      <div style="border:1px solid #333;background:#E9ECF2;padding:1.5mm;">
+        <svg viewBox="0 0 250 215" width="100%" dir="ltr" aria-label="التمثيل البياني للدالتين f(x)=x^2 و g(x)=(x-1)^2+1">
+          <defs>
+            <clipPath id="clip20"><rect x="12" y="10" width="226" height="190"/></clipPath>
+          </defs>
+          <!-- Origin (95, 192), sx=40, sy=28: x in [-2,3], y in [0,6] -->
+          <g stroke="#B8C4D4" stroke-width="0.6" clip-path="url(#clip20)">
+            <line x1="15" y1="10" x2="15" y2="200"/><line x1="55" y1="10" x2="55" y2="200"/>
+            <line x1="135" y1="10" x2="135" y2="200"/><line x1="175" y1="10" x2="175" y2="200"/>
+            <line x1="215" y1="10" x2="215" y2="200"/>
+            <line x1="12" y1="24" x2="238" y2="24"/><line x1="12" y1="52" x2="238" y2="52"/>
+            <line x1="12" y1="80" x2="238" y2="80"/><line x1="12" y1="108" x2="238" y2="108"/>
+            <line x1="12" y1="136" x2="238" y2="136"/><line x1="12" y1="164" x2="238" y2="164"/>
+          </g>
+          <line x1="12" y1="192" x2="238" y2="192" stroke="#1B1B1A" stroke-width="1.2"/>
+          <line x1="95" y1="10" x2="95" y2="200" stroke="#1B1B1A" stroke-width="1.2"/>
+          <text x="10" y="205" font-size="9.5">-2</text>
+          <text x="50" y="205" font-size="9.5">-1</text>
+          <text x="92" y="205" font-size="9.5">0</text>
+          <text x="132" y="205" font-size="9.5">1</text>
+          <text x="172" y="205" font-size="9.5">2</text>
+          <text x="212" y="205" font-size="9.5">3</text>
+          <text x="230" y="204" font-size="9.5" font-style="italic">x</text>
+          <text x="86" y="167" font-size="9.5">1</text>
+          <text x="86" y="139" font-size="9.5">2</text>
+          <text x="86" y="111" font-size="9.5">3</text>
+          <text x="86" y="83" font-size="9.5">4</text>
+          <text x="86" y="55" font-size="9.5">5</text>
+          <text x="86" y="27" font-size="9.5">6</text>
+          <text x="99" y="20" font-size="9.5" font-style="italic">y</text>
+          <g clip-path="url(#clip20)" fill="none" stroke-width="1.7">
+            <!-- Cf: y = x^2 -->
+            <path d="M -5 -88 Q 95 472 195 -88" stroke="#2B5B84"/>
+            <!-- Cg: y = (x-1)^2 + 1 -->
+            <path d="M 35 -116 Q 135 444 235 -116" stroke="#D9534F"/>
+          </g>
+          <text x="160" y="64" font-size="11" font-style="italic" fill="#2B5B84">C<tspan dy="3" font-size="8">f</tspan></text>
+          <text x="206" y="86" font-size="11" font-style="italic" fill="#D9534F">C<tspan dy="3" font-size="8">g</tspan></text>
+        </svg>
+      </div>
+    </div>
+
+    <h3 style="color:#1E4E79;font-size:11.2pt;font-weight:800;margin:0 0 1.5mm;">2. الحالة العامة</h3>
+    <p style="margin:0 0 1.2mm;">
+      لتكن <span class="math-inline" dir="ltr">$f$</span> و <span class="math-inline" dir="ltr">$g$</span> دالتين معرفتين على <span class="math-inline" dir="ltr">$D$</span> حيث: من أجل كل <span class="math-inline" dir="ltr">$x$</span> من <span class="math-inline" dir="ltr">$D$</span> لدينا:
+      <span class="math-inline" dir="ltr">$g(x) = f(x + b) + k$</span> حيث <span class="math-inline" dir="ltr">$b$</span> و <span class="math-inline" dir="ltr">$k$</span> عددان حقيقيان معلومان.
+      نرمز بـ: <span class="math-inline" dir="ltr">$(C_f)$</span> و <span class="math-inline" dir="ltr">$(C_g)$</span> إلى تمثيليهما البيانيين على الترتيب في معلم <span class="math-inline" dir="ltr">$(O ; \vec{i}, \vec{j})$</span>.
+      نعتبر النقطتين <span class="math-inline" dir="ltr">$M(x, f(x))$</span> من <span class="math-inline" dir="ltr">$(C_f)$</span> و <span class="math-inline" dir="ltr">$M'(x - b, g(x - b))$</span> من <span class="math-inline" dir="ltr">$(C_g)$</span>
+    </p>
+    <p style="margin:0 0 1.2mm;padding-right:3mm;">
+      أ) بين أن: <span class="math-inline" dir="ltr">$\overrightarrow{MM'} = -b\vec{i} + k\vec{j}$</span> ثم استنتج التحويل النقطي الذي يحول النقطة <span class="math-inline" dir="ltr">$M$</span> إلى النقطة <span class="math-inline" dir="ltr">$M'$</span>.
+    </p>
+    <p style="margin:0 0 3.5mm;padding-right:3mm;">
+      ب) حدد طريقة لرسم المنحني <span class="math-inline" dir="ltr">$(C_g)$</span> انطلاقا من المنحني <span class="math-inline" dir="ltr">$(C_f)$</span>.
+    </p>
+
+    <h3 style="color:#1E4E79;font-size:11.2pt;font-weight:800;margin:0 0 1.5mm;">3. حالة خاصة ( <span class="math-inline" dir="ltr">$k = 0$</span> )</h3>
+    <p style="margin:0 0 3.5mm;">
+      إذا كانت <span class="math-inline" dir="ltr">$f$</span> و <span class="math-inline" dir="ltr">$g$</span> دالتين معرفتين على <span class="math-inline" dir="ltr">$D$</span> حيث: من أجل كل <span class="math-inline" dir="ltr">$x$</span> من <span class="math-inline" dir="ltr">$D$</span> لدينا: <span class="math-inline" dir="ltr">$g(x) = f(x + b)$</span> حيث <span class="math-inline" dir="ltr">$b$</span> عدد حقيقي معلوم و إذا كان <span class="math-inline" dir="ltr">$(C_f)$</span> و <span class="math-inline" dir="ltr">$(C_g)$</span> تمثيليهما البيانيين على الترتيب في معلم للمستوي، بين كيف يتم استنتاج المنحني <span class="math-inline" dir="ltr">$(C_g)$</span> انطلاقا من المنحني <span class="math-inline" dir="ltr">$(C_f)$</span>.
+    </p>
+
+    <h3 style="color:#1E4E79;font-size:11.2pt;font-weight:800;margin:0 0 1.5mm;">4. تطبيق</h3>
+    <p style="margin:0 0 1.2mm;">
+      نعتبر الدالتين <span class="math-inline" dir="ltr">$g$</span> و <span class="math-inline" dir="ltr">$h$</span> المعرفتين على المجال <span class="math-inline" dir="ltr">$[-1 ; +\infty[$</span> بـ:
+    </p>
+    <div class="math-display" dir="ltr">$$g(x) = \sqrt{x + 1} \quad \text{و} \quad h(x) = \sqrt{x + 1} + 2$$</div>
+    <p style="margin:0 0 1.2mm;">
+      و ليكن <span class="math-inline" dir="ltr">$(C_g)$</span> و <span class="math-inline" dir="ltr">$(C_h)$</span> تمثيليهما البيانيين على الترتيب في معلم للمستوي.
+    </p>
+    <p style="margin:0 0 1.2mm;padding-right:3mm;">
+      أ) انطلاقا من التمثيل البياني <span class="math-inline" dir="ltr">$(C_f)$</span> للدالة " الجذر التربيعي " <span class="math-inline" dir="ltr">$f : x \mapsto \sqrt{x}$</span> ارسم المنحني <span class="math-inline" dir="ltr">$(C_g)$</span>.
+    </p>
+    <p style="margin:0;padding-right:3mm;">
+      ب) حدد طريقتين لرسم المنحني <span class="math-inline" dir="ltr">$(C_h)$</span> ثم ارسمه.
+    </p>
+
+    <footer class="page-footer" style="margin-top:4mm;text-align:center;font-weight:700;font-size:10pt;"><span class="page-num">20</span></footer>
+  </section>
+</div>

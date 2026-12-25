@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-export type TeacherAccessScope = 'textbook_4am' | 'textbook_1as' | 'diagnostic';
+export type TeacherAccessScope = 'textbook_4am' | 'textbook_1as' | 'textbook_2as' | 'diagnostic';
 
 export interface TextbookAccessGrant {
   id: string;
@@ -33,7 +33,7 @@ export function normalizeGrantScopes(raw?: unknown): TeacherAccessScope[] {
   if (!Array.isArray(raw)) return ['textbook_4am'];
   const set = new Set<TeacherAccessScope>();
   for (const v of raw) {
-    if (v === 'textbook_4am' || v === 'textbook_1as' || v === 'diagnostic') set.add(v);
+    if (v === 'textbook_4am' || v === 'textbook_1as' || v === 'textbook_2as' || v === 'diagnostic') set.add(v);
   }
   if (set.size === 0) set.add('textbook_4am');
   return Array.from(set);
@@ -170,7 +170,10 @@ function generateAccessCode(scopes?: TeacherAccessScope[]): string {
   }
   const has4am = !scopes || scopes.includes('textbook_4am');
   const has1as = Boolean(scopes?.includes('textbook_1as'));
-  const prefix = has1as && !has4am ? 'QED-1AS' : has1as && has4am ? 'QED-TCH' : 'QED-4AM';
+  const has2as = Boolean(scopes?.includes('textbook_2as'));
+  const count = (has4am ? 1 : 0) + (has1as ? 1 : 0) + (has2as ? 1 : 0);
+  const prefix =
+    count > 1 ? 'QED-TCH' : has2as ? 'QED-2AS' : has1as ? 'QED-1AS' : 'QED-4AM';
   return `${prefix}-${suffix}`;
 }
 

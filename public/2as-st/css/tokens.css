@@ -1,0 +1,103 @@
+/* ==========================================================================
+   QED 2AS Official Textbook — Visual & Structural Design Tokens
+   Source: كتاب الرياضيات للسنة الثانية ثانوي (علوم تجريبية · رياضيات · تقني رياضي) — ONPS
+   Exact A4 Print Geometry: 210mm x 297mm
+   ========================================================================== */
+
+:root {
+  /* Page Geometry */
+  --page-w: 210mm;
+  --page-h: 297mm;
+  --page-pad-top: 14mm;
+  --page-pad-bottom: 13mm;
+  --page-pad-inner: 13mm;
+  --page-pad-outer: 14mm;
+
+  /* Base Paper & Ink */
+  --desk-bg: #E5E3DC;
+  --paper: #FFFFFF;
+  --ink: #1B1B1A;
+  --ink-muted: #4C4B47;
+  --rule-hairline: #D4D1C7;
+
+  /* Section 1: افتتاحية المحور (2AS ONPS Emerald-Teal & Navy Heading) */
+  --opener-bg: #DCECE8;
+  --opener-red: #1E7A4C;
+  --opener-peach-head: #2C5E8A;
+  --opener-peach-bg: #EEF6F4;
+  --opener-challenge-bg: #D0E5DF;
+  --opener-ready-bg: #D5E8E3;
+  --opener-ready-rule: #4A9A78;
+
+  /* Section 2: أنشطة (2AS ONPS Green Pill) */
+  --act-accent: #4E8B2C;
+  --act-tab-bg: #D9EED0;
+  --act-table-head: #E3F3DC;
+  --act-table-border: #6BA349;
+
+  /* Section 3: الدرس (2AS ONPS Lavender / Purple-Grey Pill) */
+  --know-accent: #6D5D8A;
+  --know-tab-bg: #E6E0F0;
+  --know-box-bg: #F2EFF7;
+  --know-box-alt: #E9E4F2;
+  --know-label: #2C5E8A;
+  --know-dot: #6D5D8A;
+
+  /* Section 4: طرائق (2AS ONPS Blue Pill) */
+  --meth-accent: #2D6F9E;
+  --meth-tab-bg: #D6E9F5;
+  --meth-rule-bg: #5B97C0;
+  --meth-rule-dark: #2D6F9E;
+  --meth-label: #1E7A4C;
+
+  /* Section 5: أعمال موجهة (2AS ONPS Amber-Gold Pill) */
+  --guided-accent: #B88625;
+  --guided-tab-bg: #F6E9C9;
+
+  /* Section 6: مسائل محلولة (2AS ONPS Teal Pill) */
+  --solved-accent: #3F8B85;
+  --solved-tab-bg: #D4ECE9;
+
+  /* Section 7: أعمال تطبيقية (2AS ONPS Olive-Brown Pill) */
+  --ict-accent: #7A6E47;
+  --ict-tab-bg: #EAE4D2;
+  --ict-head-bg: #D8CEB2;
+  --ict-border: #8E8056;
+
+  /* Section 8: تمارين (2AS ONPS Terracotta-Orange Pill) */
+  --ex-accent: #C06E2B;
+  --ex-tab-bg: #F6E2CE;
+  --ex-head-bg: #D48543;
+  --ex-stripe: #FAF0E6;
+  --ex-num-bg: #C06E2B;
+
+  /* Assessment & Deepening fallbacks */
+  --assess-tab-bg: #7F827B;
+  --assess-col1: #62C3D8;
+  --assess-col2: #F0D9C0;
+  --assess-col3: #B9B8D8;
+  --assess-ref: #B9C0DA;
+  --integ-bg: #DFD8C8;
+  --integ-box: #F7F2D9;
+  --deep-accent: #2E7D54;
+  --deep-tab-bg: #D7EED8;
+  --deep-stripe: #DDF0DF;
+  --deep-num-bg: #2E7D54;
+
+  /* Page Number Tab & Vertical Chapter Sidebar */
+  --pagenum-bg: #6BB38E;
+  --sidebar-bg: #2E7D54;
+  --sidebar-text: #FFFFFF;
+
+  /* QED Studio Chrome */
+  --qed-bar-bg: #141413;
+  --qed-bar-ink: #F8F7F4;
+  --qed-accent: #1E7A4C;
+  --qed-gap: #B5453A;
+  --qed-mastery: #2D6A4F;
+
+  /* Typography */
+  --font-ar: 'Amiri', 'Cairo', 'IBM Plex Sans Arabic', 'Tahoma', serif;
+  --font-display: 'Amiri', 'Cairo', serif;
+  --font-mono: 'IBM Plex Mono', 'Consolas', monospace;
+}

@@ -4,8 +4,10 @@ import { LandingPortalView } from './components/LandingPortalView';
 import { StudentDiagnosticPortal } from './components/StudentDiagnosticPortal';
 import { Textbook4AMActionPayload, Textbook4AMViewer } from './components/Textbook4AMViewer';
 import { Textbook1ASViewer } from './components/Textbook1ASViewer';
+import { Textbook2ASViewer } from './components/Textbook2ASViewer';
 import { normalizeTextbookPageId } from './lib/textbook4amMap';
 import { normalizeTextbook1ASPageId } from './lib/textbook1asMap';
+import { normalizeTextbook2ASPageId } from './lib/textbook2asMap';
 
 // Educator Studio (including curriculum graph, skill universe, décortiqueur, exam generator, QA)
 // is strictly code-split and ONLY downloaded after server-verified educator sign-in.
@@ -13,7 +15,7 @@ const EducatorStudioShell = lazy(() => import('./components/EducatorStudioShell'
 
 const THEME_STORAGE_KEY = 'qed_studio_theme_v1';
 
-type PortalMode = 'landing' | 'student' | 'studio' | 'textbook-4am' | 'textbook-1as';
+type PortalMode = 'landing' | 'student' | 'studio' | 'textbook-4am' | 'textbook-1as' | 'textbook-2as';
 
 function parsePortalFromHash(hasEducatorSession: boolean): {
   mode: PortalMode;
@@ -45,6 +47,13 @@ function parsePortalFromHash(hasEducatorSession: boolean): {
     return {
       mode: 'textbook-1as',
       textbookPageId: pageRaw ? normalizeTextbook1ASPageId(pageRaw) : 'page-cover',
+    };
+  }
+  if (lower === 'textbook-2as' || lower.startsWith('textbook-2as/')) {
+    const pageRaw = routePart.split('/')[1]?.trim();
+    return {
+      mode: 'textbook-2as',
+      textbookPageId: pageRaw ? normalizeTextbook2ASPageId(pageRaw) : 'page-cover',
     };
   }
   if (lower === 'studio' && hasEducatorSession) {
@@ -168,6 +177,21 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const navigateToTextbook2AS = (pageId?: string, fromPortal: 'landing' | 'student' = 'landing') => {
+    const normalized = normalizeTextbook2ASPageId(pageId);
+    setTextbookPageId(normalized);
+    setTextbookReturnPortal(fromPortal);
+    setPortalMode('textbook-2as');
+    const targetHash =
+      normalized && normalized !== 'page-cover'
+        ? `#textbook-2as/${encodeURIComponent(normalized)}`
+        : '#textbook-2as';
+    if (window.location.hash !== targetHash) {
+      window.history.pushState(null, '', targetHash);
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const navigateToStudio = (token: string) => {
     setEducatorToken(token);
     setPortalMode('studio');
@@ -208,6 +232,7 @@ export default function App() {
         onEnterStudio={navigateToStudio}
         onOpenTextbook4AM={(pageId) => navigateToTextbook4AM(pageId, 'landing')}
         onOpenTextbook1AS={(pageId) => navigateToTextbook1AS(pageId, 'landing')}
+        onOpenTextbook2AS={(pageId) => navigateToTextbook2AS(pageId, 'landing')}
         darkMode={darkMode}
         onToggleDark={() => setDarkMode((d) => !d)}
       />
@@ -217,6 +242,25 @@ export default function App() {
   // ============================================================================
   // PORTAL MODE 2B: EMBEDDED 1AS-ST DIGITAL TEXTBOOK READER (9 CHAPTERS · 279 PAGES)
   // ============================================================================
+  if (portalMode === 'textbook-2as') {
+    return (
+      <Textbook2ASViewer
+        initialPageId={textbookPageId}
+        darkMode={darkMode}
+        onToggleDark={() => setDarkMode((d) => !d)}
+        onBack={() => {
+          if (textbookReturnPortal === 'student') {
+            navigateToStudentDiagnostic('2AS-SE');
+          } else {
+            navigateToLanding();
+          }
+        }}
+        backLabel={textbookReturnPortal === 'student' ? 'العودة إلى التشخيص' : 'الصفحة الرئيسية'}
+        onStartDiagnostic={(trackId) => navigateToStudentDiagnostic(trackId || '2AS-SE')}
+      />
+    );
+  }
+
   if (portalMode === 'textbook-1as') {
     return (
       <Textbook1ASViewer
@@ -282,6 +326,7 @@ export default function App() {
         onEnterStudio={navigateToStudio}
         onOpenTextbook4AM={(pageId) => navigateToTextbook4AM(pageId, 'landing')}
         onOpenTextbook1AS={(pageId) => navigateToTextbook1AS(pageId, 'landing')}
+        onOpenTextbook2AS={(pageId) => navigateToTextbook2AS(pageId, 'landing')}
         darkMode={darkMode}
         onToggleDark={() => setDarkMode((d) => !d)}
       />

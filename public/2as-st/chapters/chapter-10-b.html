@@ -1,0 +1,1000 @@
+<!-- ========================================================================
+     QED 2AS Digital Textbook — التعليم في الفضاء / الجداء السلمي (الصفحات 273 إلى 278)
+     Source: كتاب الرياضيات للسنة الثانية ثانوي (علوم تجريبية · رياضيات · تقني رياضي) — ONPS
+     ملاحظة: الصور المصدرية p273..p278 تقابل في الطبعة المطبوعة الصفحات 280 إلى 285.
+     ======================================================================== -->
+<style>
+  .ch10-p273 {
+    background: linear-gradient(180deg, #E2E5E7 0%, #ECEEEF 100%);
+    padding: 0 11mm 12mm !important;
+    color: #1B1B1A;
+    font-size: 9.3pt;
+    line-height: 1.52;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .ch10-p273 .onps-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    position: relative;
+    margin: 0 -11mm 3mm;
+  }
+  .ch10-p273 .onps-banner {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 52mm;
+    padding: 1.8mm 18mm;
+    border-bottom-left-radius: 9mm;
+    border-bottom-right-radius: 9mm;
+    font-family: var(--font-display, "Amiri", serif);
+    font-size: 15.5pt;
+    font-weight: 800;
+    box-shadow: 0 1.5px 3px rgba(0, 0, 0, 0.14);
+  }
+  .ch10-p273 .onps-chap-badge {
+    position: absolute;
+    top: 2mm;
+    width: 8.8mm;
+    height: 8.8mm;
+    border-radius: 50%;
+    background: #8FAEC4;
+    color: #1B1B1A;
+    font-size: 11pt;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1.5px solid #6D5D8A;
+  }
+  .ch10-p273 .onps-chap-badge.pos-left { left: 5mm; }
+  .ch10-p273 .onps-chap-badge.pos-right { right: 5mm; }
+
+  .ch10-p273 .activity-tag {
+    display: inline-block;
+    background: #D5C5BD;
+    border: 1.2px solid #5C554E;
+    padding: 0.5mm 5mm;
+    font-family: var(--font-display, "Amiri", serif);
+    font-size: 11.2pt;
+    font-weight: 800;
+    color: #1B1B1A;
+    margin-bottom: 1.5mm;
+  }
+  .ch10-p273 .solved-tag {
+    display: inline-block;
+    background: #D9E2B6;
+    border: 1.2px solid #4C4B47;
+    padding: 0.5mm 4.8mm;
+    font-family: var(--font-display, "Amiri", serif);
+    font-size: 11pt;
+    font-weight: 800;
+    color: #1B1B1A;
+    margin-bottom: 1.4mm;
+  }
+  .ch10-p273 .lesson-main-title {
+    display: flex;
+    align-items: center;
+    gap: 2.2mm;
+    font-family: var(--font-display, "Amiri", serif);
+    font-size: 14.5pt;
+    font-weight: 800;
+    color: #2E5E7A;
+    margin: 0.4mm 0 1.8mm;
+    border-bottom: 1.2px solid #2E5E7A;
+    padding-bottom: 0.4mm;
+  }
+  .ch10-p273 .lesson-subhead {
+    font-family: var(--font-display, "Amiri", serif);
+    font-size: 11.2pt;
+    font-weight: 800;
+    color: #1B1B1A;
+    margin: 1.8mm 0 1mm;
+    border-bottom: 1.2px solid #234E68;
+    display: inline-block;
+    padding-bottom: 0.3mm;
+  }
+  .ch10-p273 .def-box {
+    background: #DCE2C8;
+    border: 1.2px solid #7E8864;
+    border-radius: 3.5mm;
+    padding: 1.8mm 3.8mm;
+    margin: 1.4mm 0;
+  }
+  .ch10-p273 .theorem-box {
+    background: #BCCDD1;
+    border: 1.2px solid #5F7A82;
+    border-radius: 3.5mm;
+    padding: 1.8mm 3.8mm;
+    margin: 1.4mm 0;
+  }
+  .ch10-p273 .problem-box {
+    background: #DCE2CD;
+    border: 1.2px solid #4C4B47;
+    padding: 2mm 3.8mm;
+    margin-bottom: 2mm;
+  }
+  .ch10-p273 .method-box {
+    background: #CBD6C9;
+    border: 1.2px solid #6F8272;
+    border-radius: 4mm;
+    padding: 1.8mm 3.8mm;
+    margin: 1.4mm 0;
+  }
+  .ch10-p273 .summary-pill-box {
+    background: #CED6C4;
+    border: 1.2px solid #6C785E;
+    border-radius: 2mm;
+    padding: 1.4mm 5mm;
+    margin: 2mm auto 0;
+    display: table;
+    font-weight: 700;
+    text-align: center;
+  }
+  .ch10-p273 .lbl-red {
+    color: #B44B27;
+    font-weight: 800;
+  }
+  .ch10-p273 .lbl-sol {
+    color: #B44B27;
+    font-weight: 800;
+    border-bottom: 1.3px solid #B44B27;
+    display: inline-block;
+    margin-left: 1.5mm;
+  }
+  .ch10-p273 .lbl-blue {
+    color: #245B7A;
+    font-weight: 800;
+  }
+  .ch10-p273 .split-fig-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 3.5mm;
+    justify-content: space-between;
+  }
+  .ch10-p273 .split-fig-text {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .ch10-p273 .split-fig-svg {
+    flex: 0 0 auto;
+  }
+  .ch10-p273 .fig-frame {
+    background: #DCE4EA;
+    border: 1.2px solid #222;
+    display: block;
+  }
+  .ch10-p273 .three-fig-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.5mm;
+    margin: 2mm 0;
+    text-align: center;
+  }
+  .ch10-p273 .fig-caption {
+    font-weight: 700;
+    font-size: 9pt;
+    margin-top: 1mm;
+    text-decoration: underline;
+  }
+  .ch10-p273 .math-display {
+    direction: ltr;
+    unicode-bidi: isolate;
+    display: block;
+    text-align: center;
+    margin: 0.9mm 0;
+  }
+  .ch10-p273 p {
+    margin: 0.65mm 0;
+    line-height: 1.52;
+  }
+  .ch10-p273 .page-footer {
+    text-align: center;
+    font-size: 10pt;
+    font-weight: 800;
+    color: #1B1B1A;
+    margin-top: 2mm;
+  }
+  .ch10-p273 .page-num {
+    display: inline-block;
+    padding: 0.3mm 2.5mm;
+  }
+</style>
+
+<!-- ==================== ص 273 (ص 280 مطبوع) — أنشطة ==================== -->
+<div class="page-spread" id="page-p273" data-page-label="ص 273 — التعليم في الفضاء">
+  <section class="textbook-page ch10-p273" aria-label="الصفحة 273">
+    <div>
+      <header class="onps-header">
+        <div class="onps-banner" style="background:#4E8B2C;color:#fff;">أنشطة</div>
+        <span class="onps-chap-badge pos-right">11</span>
+      </header>
+
+      <div style="text-align:right;margin-bottom:1.5mm;">
+        <span class="activity-tag">نشاط أول</span>
+      </div>
+
+      <div class="split-fig-row" style="align-items:center;">
+        <div class="split-fig-text">
+          <p style="text-align:center;">من مميزات المثلثات القائمة " مبرهنة فيثاغورس الشهيرة "</p>
+          <div style="margin:2mm auto;display:table;background:#CED7DC;border:1.2px solid #5F7A82;border-radius:3mm;padding:1.2mm 4mm;">
+            <span class="math-inline" dir="ltr">$ABC$</span> مثلث قائم في النقطة <span class="math-inline" dir="ltr">$A$</span> يعني <span class="math-inline" dir="ltr">$AB^2 + AC^2 = BC^2$</span>
+          </div>
+          <p>
+            لدينا <span class="math-inline" dir="ltr">$AB^2 + AC^2 = BC^2$</span> يعني <span class="math-inline" dir="ltr">$AB^2 + AC^2 - BC^2 = 0$</span>
+          </p>
+          <p>
+            سوف نهتمّ بصفة خاصة بالعدد <span class="math-inline" dir="ltr">$w$</span> المعرف بـ:
+            <span class="math-inline" dir="ltr">$w = \dfrac{1}{2}\left(AB^2 + AC^2 - BC^2\right)$</span>
+          </p>
+        </div>
+        <div class="split-fig-svg">
+          <svg class="fig-frame" width="142" height="96" viewBox="0 0 142 96" aria-label="مثلث قائم في A">
+            <polygon points="18,16 18,78 122,78" fill="#89C4E1" stroke="#1E4B6E" stroke-width="1.5"/>
+            <polyline points="18,68 28,68 28,78" fill="none" stroke="#1B1B1A" stroke-width="1.1"/>
+            <text x="14" y="13" font-size="10" font-weight="700" fill="#8B2D24">C</text>
+            <text x="10" y="88" font-size="10" font-weight="700" fill="#8B2D24">A</text>
+            <text x="124" y="86" font-size="10" font-weight="700" fill="#8B2D24">B</text>
+          </svg>
+        </div>
+      </div>
+
+      <p style="margin-top:1.5mm;">
+        من الواضح أنه إذا كان <span class="math-inline" dir="ltr">$ABC$</span> مثلثا قائما يكون <span class="math-inline" dir="ltr">$w = 0$</span>. نتساءل إذن عن قيمة العدد <span class="math-inline" dir="ltr">$w$</span> إذا لم يكن المثلث <span class="math-inline" dir="ltr">$ABC$</span> قائما.
+      </p>
+      <p>
+        من أجل ذلك نعتبر مثلثا كيفيا <span class="math-inline" dir="ltr">$ABC$</span> و لتكن النقطة <span class="math-inline" dir="ltr">$H$</span> المسقط العمودي للنقطة <span class="math-inline" dir="ltr">$C$</span> على المستقيم <span class="math-inline" dir="ltr">$(AB)$</span>.
+      </p>
+      <p>
+        نميز ثلاث حالات حسب وضعية النقط <span class="math-inline" dir="ltr">$A$</span> ، <span class="math-inline" dir="ltr">$B$</span> و <span class="math-inline" dir="ltr">$H$</span>.
+      </p>
+
+      <div class="three-fig-grid">
+        <div>
+          <svg class="fig-frame" style="width:100%;height:auto;" viewBox="0 0 155 102" aria-label="الوضعية 1">
+            <polygon points="18,82 142,82 56,22" fill="#89C4E1" stroke="#1E4B6E" stroke-width="1.5"/>
+            <line x1="56" y1="22" x2="56" y2="82" stroke="#8B2D24" stroke-width="1.2" stroke-dasharray="3,2"/>
+            <polyline points="56,73 65,73 65,82" fill="none" stroke="#1B1B1A" stroke-width="1"/>
+            <text x="53" y="16" font-size="10" font-weight="700" fill="#8B2D24">C</text>
+            <text x="14" y="94" font-size="10" font-weight="700" fill="#8B2D24">A</text>
+            <text x="53" y="94" font-size="10" font-weight="700" fill="#8B2D24">H</text>
+            <text x="139" y="94" font-size="10" font-weight="700" fill="#8B2D24">B</text>
+          </svg>
+          <div class="fig-caption">الوضعية 1</div>
+        </div>
+        <div>
+          <svg class="fig-frame" style="width:100%;height:auto;" viewBox="0 0 155 102" aria-label="الوضعية 2">
+            <polygon points="16,82 96,82 132,18" fill="#89C4E1" stroke="#1E4B6E" stroke-width="1.5"/>
+            <line x1="96" y1="82" x2="132" y2="82" stroke="#1E4B6E" stroke-width="1.2" stroke-dasharray="3,2"/>
+            <line x1="132" y1="18" x2="132" y2="82" stroke="#8B2D24" stroke-width="1.2" stroke-dasharray="3,2"/>
+            <polyline points="123,82 123,73 132,73" fill="none" stroke="#1B1B1A" stroke-width="1"/>
+            <text x="129" y="13" font-size="10" font-weight="700" fill="#8B2D24">C</text>
+            <text x="12" y="94" font-size="10" font-weight="700" fill="#8B2D24">A</text>
+            <text x="93" y="94" font-size="10" font-weight="700" fill="#8B2D24">B</text>
+            <text x="131" y="94" font-size="10" font-weight="700" fill="#8B2D24">H</text>
+          </svg>
+          <div class="fig-caption">الوضعية 2</div>
+        </div>
+        <div>
+          <svg class="fig-frame" style="width:100%;height:auto;" viewBox="0 0 155 102" aria-label="الوضعية 3">
+            <polygon points="44,82 140,82 18,18" fill="#89C4E1" stroke="#1E4B6E" stroke-width="1.5"/>
+            <line x1="18" y1="82" x2="44" y2="82" stroke="#1E4B6E" stroke-width="1.2" stroke-dasharray="3,2"/>
+            <line x1="18" y1="18" x2="18" y2="82" stroke="#8B2D24" stroke-width="1.2" stroke-dasharray="3,2"/>
+            <polyline points="18,73 27,73 27,82" fill="none" stroke="#1B1B1A" stroke-width="1"/>
+            <text x="14" y="13" font-size="10" font-weight="700" fill="#8B2D24">C</text>
+            <text x="14" y="94" font-size="10" font-weight="700" fill="#8B2D24">H</text>
+            <text x="41" y="94" font-size="10" font-weight="700" fill="#8B2D24">A</text>
+            <text x="137" y="94" font-size="10" font-weight="700" fill="#8B2D24">B</text>
+          </svg>
+          <div class="fig-caption">الوضعية 3</div>
+        </div>
+      </div>
+
+      <p style="padding-right:3mm;">
+        1. بين أن: <span class="math-inline" dir="ltr">$BC^2 = HB^2 + HC^2$</span> و أن: <span class="math-inline" dir="ltr">$AC^2 = HA^2 + HC^2$</span> ثم استنتج أن:
+      </p>
+      <div class="math-display" dir="ltr">$$w = \frac{1}{2}\left(AB^2 + HA^2 - HB^2\right)$$</div>
+
+      <p style="padding-right:3mm;">
+        2. • <span style="text-decoration:underline;">الوضعية 1:</span> بكتابة <span class="math-inline" dir="ltr">$HB = AB - HA$</span> بين أن:
+        <span class="math-inline" dir="ltr">$w = AB \times AH = AB \times AC \cos\widehat{BAC}$</span>
+      </p>
+      <p style="padding-right:7.5mm;">
+        • <span style="text-decoration:underline;">الوضعية 2:</span> بين أن:
+        <span class="math-inline" dir="ltr">$w = AB \times AH = AB \times AC \cos\widehat{BAC}$</span>
+      </p>
+      <p style="padding-right:7.5mm;">
+        • <span style="text-decoration:underline;">الوضعية 3:</span> بين أن:
+        <span class="math-inline" dir="ltr">$w = -AB \times AH = AB \times AC \cos\widehat{BAC}$</span>
+      </p>
+
+      <p style="padding-right:3mm;">
+        3. بفرض <span class="math-inline" dir="ltr">$\overrightarrow{AB} = \vec{u}$</span> و <span class="math-inline" dir="ltr">$\overrightarrow{AC} = \vec{v}$</span> بين أن:
+        <span class="math-inline" dir="ltr">$w = \dfrac{1}{2}\left(\|\vec{u}\|^2 + \|\vec{v}\|^2 - \|\vec{u}-\vec{v}\|^2\right)$</span>
+      </p>
+
+      <p style="padding-right:3mm;">
+        4. تذكر أنه إذا كان <span class="math-inline" dir="ltr">$(O; I, J)$</span> معلما متعامدا و متجانسا للمستوي و كان <span class="math-inline" dir="ltr">$\vec{u}(x, y)$</span> شعاعا من المستوي فإن:
+      </p>
+      <div class="math-display" dir="ltr">$$\|\vec{u}\| = \sqrt{x^2 + y^2}$$</div>
+      <p style="padding-right:6mm;">
+        بفرض <span class="math-inline" dir="ltr">$\vec{u}(x, y)$</span> و <span class="math-inline" dir="ltr">$\vec{v}(x', y')$</span> بين أن:
+        <span class="math-inline" dir="ltr">$w = xx' + yy'$</span>
+      </p>
+
+      <div class="summary-pill-box">
+        يسمى العدد <span class="math-inline" dir="ltr">$w$</span> الجداء السلمي للشعاعين <span class="math-inline" dir="ltr">$\overrightarrow{AB}$</span> و <span class="math-inline" dir="ltr">$\overrightarrow{AC}$</span>
+      </div>
+    </div>
+
+    <footer class="page-footer"><span class="page-num">273</span></footer>
+  </section>
+</div>
+
+<!-- ==================== ص 274 (ص 281 مطبوع) — أنشطة ==================== -->
+<div class="page-spread" id="page-p274" data-page-label="ص 274 — التعليم في الفضاء">
+  <section class="textbook-page ch10-p273" aria-label="الصفحة 274">
+    <div>
+      <header class="onps-header">
+        <div class="onps-banner" style="background:#4E8B2C;color:#fff;">أنشطة</div>
+        <span class="onps-chap-badge pos-left">11</span>
+      </header>
+
+      <!-- نشاط ثان -->
+      <div style="margin-bottom:4mm;">
+        <div style="text-align:right;margin-bottom:1.5mm;">
+          <span class="activity-tag">نشاط ثان</span>
+        </div>
+        <div class="split-fig-row" style="align-items:center;">
+          <div class="split-fig-text">
+            <p>
+              <span class="math-inline" dir="ltr">$ABC$</span> مثلث حيث:
+              <span class="math-inline" dir="ltr">$AB = 4\,\text{cm}$</span> ،
+              <span class="math-inline" dir="ltr">$AC = 5\,\text{cm}$</span> و
+              <span class="math-inline" dir="ltr">$\widehat{CAB} = 60^\circ$</span>
+            </p>
+            <p style="padding-right:3mm;">
+              1. تحقّق أن <span class="math-inline" dir="ltr">$BC^2 = \left(\overrightarrow{AC} - \overrightarrow{AB}\right)^2$</span> ثم أحسب المسافة <span class="math-inline" dir="ltr">$BC$</span>.
+            </p>
+            <p style="padding-right:3mm;">
+              2. أحسب القيمة المضبوطة للعدد <span class="math-inline" dir="ltr">$\cos\widehat{ABC}$</span> ثم عين قيمة مقربة إلى <span class="math-inline" dir="ltr">$0.01$</span> للزاوية <span class="math-inline" dir="ltr">$\widehat{ABC}$</span>.
+            </p>
+            <p style="padding-right:3mm;">
+              3. عين قيمة مقربة إلى <span class="math-inline" dir="ltr">$0.01$</span> للزاوية <span class="math-inline" dir="ltr">$\widehat{BCA}$</span>.
+            </p>
+          </div>
+          <div class="split-fig-svg">
+            <svg class="fig-frame" width="160" height="145" viewBox="0 0 160 145" aria-label="المثلث ABC">
+              <polygon points="24,126 138,126 92,20" fill="#89C4E1" stroke="#1E4B6E" stroke-width="1.5"/>
+              <path d="M 38,126 A 14,14 0 0 0 32,114" fill="none" stroke="#1B1B1A" stroke-width="1"/>
+              <path d="M 41,126 A 17,17 0 0 0 34,111" fill="none" stroke="#1B1B1A" stroke-width="1"/>
+              <path d="M 124,126 A 14,14 0 0 1 132,113" fill="none" stroke="#1B1B1A" stroke-width="1"/>
+              <path d="M 121,126 A 17,17 0 0 1 131,110" fill="none" stroke="#1B1B1A" stroke-width="1"/>
+              <path d="M 86,33 A 14,14 0 0 0 98,33" fill="none" stroke="#1B1B1A" stroke-width="1"/>
+              <text x="89" y="14" font-size="10" font-weight="700" fill="#8B2D24">C</text>
+              <text x="14" y="135" font-size="10" font-weight="700" fill="#8B2D24">A</text>
+              <text x="140" y="135" font-size="10" font-weight="700" fill="#8B2D24">B</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- نشاط ثالث -->
+      <div style="margin-bottom:4mm;">
+        <div style="text-align:right;margin-bottom:1.5mm;">
+          <span class="activity-tag">نشاط ثالث</span>
+        </div>
+        <div class="split-fig-row" style="align-items:center;">
+          <div class="split-fig-text">
+            <p>
+              <span class="math-inline" dir="ltr">$(O; I, J)$</span> معلم متعامد و متجانس للمستوي. نعتبر النقطتين <span class="math-inline" dir="ltr">$A$</span> و <span class="math-inline" dir="ltr">$B$</span> الصورتين على الترتيب للعددين <span class="math-inline" dir="ltr">$\dfrac{\pi}{4}$</span> و <span class="math-inline" dir="ltr">$\dfrac{\pi}{6}$</span> على الدائرة المثلثية التي مركزها النقطة <span class="math-inline" dir="ltr">$O$</span>.
+            </p>
+            <p style="padding-right:3mm;">
+              1. عين قيسا بالراديان للزاوية <span class="math-inline" dir="ltr">$\left(\overrightarrow{OB}, \overrightarrow{OA}\right)$</span> ثم بين أن:
+            </p>
+            <div class="math-display" dir="ltr">$$\overrightarrow{OA}\cdot\overrightarrow{OB} = \cos\frac{\pi}{12}$$</div>
+            <p style="padding-right:3mm;">
+              2. أحسب، بعد تعيين إحداثيات كل من <span class="math-inline" dir="ltr">$\overrightarrow{OA}$</span> و <span class="math-inline" dir="ltr">$\overrightarrow{OB}$</span> ، <span class="math-inline" dir="ltr">$\overrightarrow{OA}\cdot\overrightarrow{OB}$</span>.
+            </p>
+            <p style="padding-right:3mm;">
+              3. استنتج مما سبق القيمة المضبوطة للعدد <span class="math-inline" dir="ltr">$\cos\dfrac{\pi}{12}$</span>.
+            </p>
+          </div>
+          <div class="split-fig-svg">
+            <svg class="fig-frame" width="165" height="165" viewBox="0 0 165 165" aria-label="الدائرة المثلثية">
+              <defs>
+                <marker id="arr-purple-274" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+                  <path d="M0,1 L5,3 L0,5 Z" fill="#8D3B72"/>
+                </marker>
+              </defs>
+              <circle cx="82" cy="82" r="56" fill="#DCE4EA" stroke="#2B4B6B" stroke-width="1.3"/>
+              <!-- Sector OBA between pi/6 and pi/4 -->
+              <path d="M 82,82 L 130.5,54 A 56,56 0 0 0 121.6,42.4 Z" fill="#DDD29B" stroke="none"/>
+              <!-- Axes -->
+              <line x1="14" y1="82" x2="152" y2="82" stroke="#555" stroke-width="0.9"/>
+              <line x1="82" y1="150" x2="82" y2="12" stroke="#555" stroke-width="0.9"/>
+              <!-- Vectors OI, OJ, OA, OB -->
+              <line x1="82" y1="82" x2="137" y2="82" stroke="#8D3B72" stroke-width="1.6" marker-end="url(#arr-purple-274)"/>
+              <line x1="82" y1="82" x2="82" y2="27" stroke="#8D3B72" stroke-width="1.6" marker-end="url(#arr-purple-274)"/>
+              <line x1="82" y1="82" x2="121.6" y2="42.4" stroke="#8D3B72" stroke-width="1.5" marker-end="url(#arr-purple-274)"/>
+              <line x1="82" y1="82" x2="130.5" y2="54" stroke="#8D3B72" stroke-width="1.5" marker-end="url(#arr-purple-274)"/>
+              <text x="73" y="94" font-size="10" font-weight="700" fill="#8B2D24">O</text>
+              <text x="140" y="93" font-size="10" font-weight="700" fill="#8B2D24">I</text>
+              <text x="73" y="24" font-size="10" font-weight="700" fill="#8B2D24">J</text>
+              <text x="123" y="39" font-size="10" font-weight="700" fill="#8B2D24">A</text>
+              <text x="134" y="54" font-size="10" font-weight="700" fill="#8B2D24">B</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- نشاط رابع -->
+      <div>
+        <div style="text-align:right;margin-bottom:1.5mm;">
+          <span class="activity-tag">نشاط رابع</span>
+        </div>
+        <div class="split-fig-row" style="align-items:center;">
+          <div class="split-fig-text">
+            <p><span class="math-inline" dir="ltr">$ABC$</span> مثلث متساوي الساقين حيث:</p>
+            <div class="math-display" dir="ltr">$$AB = AC = \alpha \quad \text{و} \quad \widehat{A} = 2a\,\text{rad}$$</div>
+            <p>
+              نسمي <span class="math-inline" dir="ltr">$S$</span> مساحة المثلث <span class="math-inline" dir="ltr">$ABC$</span> ، <span class="math-inline" dir="ltr">$H$</span> المسقط العمودي للنقطة <span class="math-inline" dir="ltr">$A$</span> على <span class="math-inline" dir="ltr">$(BC)$</span> و <span class="math-inline" dir="ltr">$K$</span> المسقط العمودي للنقطة <span class="math-inline" dir="ltr">$C$</span> على <span class="math-inline" dir="ltr">$(AB)$</span>.
+            </p>
+            <p style="padding-right:3mm;">
+              1. تحقق أن: <span class="math-inline" dir="ltr">$S = AH \times BH$</span> ثم استنتج أن:
+            </p>
+            <div class="math-display" dir="ltr">$$S = \alpha^2 \sin a \cos a$$</div>
+            <p style="padding-right:3mm;">
+              2. أحسب <span class="math-inline" dir="ltr">$S$</span> بدلالة <span class="math-inline" dir="ltr">$\sin 2a$</span> و <span class="math-inline" dir="ltr">$\alpha$</span>.
+            </p>
+            <p style="padding-right:3mm;">
+              3. استنتج مما سبق عبارة <span class="math-inline" dir="ltr">$\sin 2a$</span> بدلالة <span class="math-inline" dir="ltr">$\sin a$</span> و <span class="math-inline" dir="ltr">$\cos a$</span>.
+            </p>
+          </div>
+          <div class="split-fig-svg">
+            <svg class="fig-frame" width="165" height="158" viewBox="0 0 165 158" aria-label="مثلث متساوي الساقين ABC">
+              <polygon points="82,18 22,138 142,138" fill="#89C4E1" stroke="#1E4B6E" stroke-width="1.5"/>
+              <line x1="82" y1="18" x2="82" y2="138" stroke="#8B2D24" stroke-width="1.1" stroke-dasharray="3,2"/>
+              <line x1="142" y1="138" x2="46" y2="90" stroke="#8B2D24" stroke-width="1.1" stroke-dasharray="3,2"/>
+              <!-- Right angle at H -->
+              <polyline points="82,128 92,128 92,138" fill="none" stroke="#1B1B1A" stroke-width="1"/>
+              <!-- Right angle at K -->
+              <polyline points="50,82 58,86 54,94" fill="none" stroke="#1B1B1A" stroke-width="1"/>
+              <!-- Equal side ticks on AB and AC -->
+              <line x1="48" y1="74" x2="56" y2="78" stroke="#1B1B1A" stroke-width="1.1"/>
+              <line x1="108" y1="78" x2="116" y2="74" stroke="#1B1B1A" stroke-width="1.1"/>
+              <!-- Angle 2a at A -->
+              <path d="M 75,32 A 16,16 0 0 0 89,32" fill="none" stroke="#1B1B1A" stroke-width="1"/>
+              <text x="79" y="13" font-size="10" font-weight="700" fill="#8B2D24">A</text>
+              <text x="76" y="46" font-size="9.5" font-weight="700" fill="#1B1B1A">2a</text>
+              <text x="34" y="88" font-size="10" font-weight="700" fill="#8B2D24">K</text>
+              <text x="12" y="148" font-size="10" font-weight="700" fill="#8B2D24">B</text>
+              <text x="79" y="150" font-size="10" font-weight="700" fill="#8B2D24">H</text>
+              <text x="144" y="148" font-size="10" font-weight="700" fill="#8B2D24">C</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="page-footer"><span class="page-num">274</span></footer>
+  </section>
+</div>
+
+<!-- ==================== ص 275 (ص 282 مطبوع) — الدرس ==================== -->
+<div class="page-spread" id="page-p275" data-page-label="ص 275 — التعليم في الفضاء">
+  <section class="textbook-page ch10-p273" aria-label="الصفحة 275">
+    <div>
+      <header class="onps-header">
+        <div class="onps-banner" style="background:#6D5D8A;color:#fff;">الدرس</div>
+        <span class="onps-chap-badge pos-right">11</span>
+      </header>
+
+      <h1 class="lesson-main-title">الجداء السلمي</h1>
+
+      <h2 class="lesson-subhead">1. الجداء السلمي لشعاعين</h2>
+
+      <div class="def-box">
+        <p>
+          <span class="lbl-red">تعريف:</span>
+          الجداء السلمي لشعاعين <span class="math-inline" dir="ltr">$\vec{u}$</span> و <span class="math-inline" dir="ltr">$\vec{v}$</span> هو العدد الحقيقي الذي نرمز إليه بالرمز <span class="math-inline" dir="ltr">$\vec{u}\cdot\vec{v}$</span> و المعرف بـ:
+        </p>
+        <p style="padding-right:10mm;">
+          • <span class="math-inline" dir="ltr">$\vec{u}\cdot\vec{v} = 0$</span> إذا كان <span class="math-inline" dir="ltr">$\vec{u} = \vec{0}$</span> أو <span class="math-inline" dir="ltr">$\vec{v} = \vec{0}$</span>
+        </p>
+        <p style="padding-right:10mm;">
+          • <span class="math-inline" dir="ltr">$\vec{u}\cdot\vec{v} = \|\vec{u}\|\|\vec{v}\|\cos(\vec{u}, \vec{v})$</span> إذا كان <span class="math-inline" dir="ltr">$\vec{u} \neq \vec{0}$</span> و <span class="math-inline" dir="ltr">$\vec{v} \neq \vec{0}$</span>
+        </p>
+      </div>
+
+      <p>
+        <span class="lbl-red">حالات خاصة:</span>
+        • إذا كان <span class="math-inline" dir="ltr">$\vec{u}$</span> و <span class="math-inline" dir="ltr">$\vec{v}$</span> مرتبطين خطيا و كان لهما نفس الاتجاه فإن <span class="math-inline" dir="ltr">$\vec{u}\cdot\vec{v} = \|\vec{u}\|\|\vec{v}\|$</span> لأن <span class="math-inline" dir="ltr">$\cos(\vec{u}, \vec{v}) = 1$</span>
+      </p>
+      <p style="padding-right:4mm;">
+        • إذا كان <span class="math-inline" dir="ltr">$\vec{u}$</span> و <span class="math-inline" dir="ltr">$\vec{v}$</span> مرتبطين خطيا و كانا اتجاهاهما متعاكسين فإن <span class="math-inline" dir="ltr">$\vec{u}\cdot\vec{v} = -\|\vec{u}\|\|\vec{v}\|$</span> لأن <span class="math-inline" dir="ltr">$\cos(\vec{u}, \vec{v}) = -1$</span>
+      </p>
+      <p style="padding-right:4mm;">
+        • نرمز إلى الجداء السلمي <span class="math-inline" dir="ltr">$\vec{u}\cdot\vec{u}$</span> بـ <span class="math-inline" dir="ltr">$\vec{u}^2$</span> و نسميه المربع السلمي للشعاع <span class="math-inline" dir="ltr">$\vec{u}$</span> و هكذا <span class="math-inline" dir="ltr">$\vec{u}^2 = \|\vec{u}\|^2$</span> و بصفة خاصة إذا كانت <span class="math-inline" dir="ltr">$A$</span> و <span class="math-inline" dir="ltr">$B$</span> نقطتين فإن
+        <span class="math-inline" dir="ltr">$\overrightarrow{AB}^2 = \|\overrightarrow{AB}\|^2 = AB^2$</span>
+      </p>
+
+      <div style="display:flex;align-items:center;gap:3mm;margin:1.8mm 0;">
+        <div class="theorem-box" style="flex:1 1 auto;margin:0;">
+          <p>
+            <span class="lbl-red">مبرهنة:</span>
+            إذا كان <span class="math-inline" dir="ltr">$\vec{u}$</span> و <span class="math-inline" dir="ltr">$\vec{v}$</span> شعاعين فإن:
+            <span class="math-inline" dir="ltr">$\vec{u}\cdot\vec{v} = \dfrac{1}{2}\left(\|\vec{u}\|^2 + \|\vec{v}\|^2 - \|\vec{u}-\vec{v}\|^2\right)$</span>
+          </p>
+        </div>
+        <div style="flex:0 0 auto;font-size:9pt;font-weight:700;">أنظر البرهان في التمرين رقم 48</div>
+      </div>
+
+      <h2 class="lesson-subhead">2. العبارة التحليلية للجداء السلمي</h2>
+
+      <div class="theorem-box">
+        <p>
+          <span class="lbl-red">مبرهنة:</span>
+          إذا كانت، في معلم متعامد و متجانس، إحداثيات <span class="math-inline" dir="ltr">$\vec{u}$</span> هي <span class="math-inline" dir="ltr">$(x, y)$</span> و كانت إحداثيات <span class="math-inline" dir="ltr">$\vec{v}$</span> هي <span class="math-inline" dir="ltr">$(x', y')$</span> فإن:
+        </p>
+        <div class="math-display" dir="ltr">$$\vec{u}\cdot\vec{v} = xx' + yy'$$</div>
+      </div>
+
+      <p>
+        <span class="lbl-red">البرهان:</span>
+        إذا كان <span class="math-inline" dir="ltr">$(O; \vec{i}, \vec{j})$</span> معلما متعامدا و متجانسا و كان <span class="math-inline" dir="ltr">$\vec{u}(x, y)$</span> و <span class="math-inline" dir="ltr">$\vec{v}(x', y')$</span> شعاعين فإن:
+      </p>
+      <p style="padding-right:3mm;">
+        <span class="math-inline" dir="ltr">$\|\vec{u}\|^2 = x^2 + y^2$</span> ،
+        <span class="math-inline" dir="ltr">$\|\vec{v}\|^2 = x'^2 + y'^2$</span> و
+        <span class="math-inline" dir="ltr">$\|\vec{u}-\vec{v}\|^2 = (x-x')^2 + (y-y')^2$</span>
+        <span class="math-inline" dir="ltr">$\left[\vec{u}-\vec{v}(x-x', y-y')\right]$</span>
+      </p>
+      <p style="padding-right:3mm;">
+        بعد التعويض في <span class="math-inline" dir="ltr">$\vec{u}\cdot\vec{v} = \dfrac{1}{2}\left(\|\vec{u}\|^2 + \|\vec{v}\|^2 - \|\vec{u}-\vec{v}\|^2\right)$</span> و بعد إجراء حسابات بسيطة نجد:
+        <span class="math-inline" dir="ltr">$\vec{u}\cdot\vec{v} = xx' + yy'$</span>
+      </p>
+
+      <h2 class="lesson-subhead">3. الأشعة المتعامدة</h2>
+
+      <div class="split-fig-row" style="align-items:center;margin:1.2mm 0;">
+        <div class="def-box split-fig-text" style="margin:0;">
+          <p>
+            <span class="lbl-red">تعريف:</span>
+            القول أن الشعاعين غير المعدومين <span class="math-inline" dir="ltr">$\vec{u}$</span> و <span class="math-inline" dir="ltr">$\vec{v}$</span> متعامدان يعني أنه إذا كان:
+          </p>
+          <p style="padding-right:8mm;">
+            <span class="math-inline" dir="ltr">$\overrightarrow{AB} = \vec{u}$</span> و <span class="math-inline" dir="ltr">$\overrightarrow{AC} = \vec{v}$</span> يكون المستقيمان <span class="math-inline" dir="ltr">$(AB)$</span> و <span class="math-inline" dir="ltr">$(AC)$</span> متعامدين.
+          </p>
+        </div>
+        <div class="split-fig-svg">
+          <svg class="fig-frame" width="108" height="62" viewBox="0 0 108 62" aria-label="شعاعان متعامدان">
+            <defs>
+              <marker id="arr-p275" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+                <path d="M0,1 L5,3 L0,5 Z" fill="#2A4D7C"/>
+              </marker>
+            </defs>
+            <line x1="20" y1="48" x2="20" y2="12" stroke="#2A4D7C" stroke-width="1.6" marker-end="url(#arr-p275)"/>
+            <line x1="20" y1="48" x2="92" y2="48" stroke="#2A4D7C" stroke-width="1.6" marker-end="url(#arr-p275)"/>
+            <polyline points="20,39 29,39 29,48" fill="none" stroke="#1B1B1A" stroke-width="1"/>
+            <text x="10" y="18" font-size="10" font-weight="700" fill="#8B2D24">C</text>
+            <text x="10" y="53" font-size="10" font-weight="700" fill="#8B2D24">A</text>
+            <text x="94" y="52" font-size="10" font-weight="700" fill="#8B2D24">B</text>
+          </svg>
+        </div>
+      </div>
+
+      <p style="margin-top:1.5mm;">
+        <span class="lbl-red">ملاحظة:</span>
+        نصطلح على أن الشعاع المعدوم عمودي على كل الأشعة.
+      </p>
+
+      <div class="theorem-box">
+        <p>
+          <span class="lbl-red">مبرهنة:</span>
+          القول أن الشعاعين <span class="math-inline" dir="ltr">$\vec{u}$</span> و <span class="math-inline" dir="ltr">$\vec{v}$</span> متعامدان يعني أن <span class="math-inline" dir="ltr">$\vec{u}\cdot\vec{v} = 0$</span>.
+        </p>
+      </div>
+
+      <p>
+        <span class="lbl-red">البرهان:</span>
+        • إذا كان <span class="math-inline" dir="ltr">$\vec{u} = \vec{0}$</span> أو <span class="math-inline" dir="ltr">$\vec{v} = \vec{0}$</span> فمن الواضح أن: <span class="math-inline" dir="ltr">$\vec{u}\cdot\vec{v} = 0$</span>
+      </p>
+      <p style="padding-right:3mm;">
+        • إذا كان <span class="math-inline" dir="ltr">$\vec{u} \neq \vec{0}$</span> و <span class="math-inline" dir="ltr">$\vec{v} \neq \vec{0}$</span> فالقول أن <span class="math-inline" dir="ltr">$\vec{u}\cdot\vec{v} = 0$</span> يعني <span class="math-inline" dir="ltr">$\cos(\vec{u}, \vec{v}) = 0$</span> أي <span class="math-inline" dir="ltr">$\left(\vec{u}, \vec{v}\right) = \dfrac{\pi}{2} + k\pi$</span> حيث <span class="math-inline" dir="ltr">$k$</span> عدد صحيح
+      </p>
+      <p style="padding-right:5mm;">
+        و هذا يدل على أن الشعاعين <span class="math-inline" dir="ltr">$\vec{u}$</span> و <span class="math-inline" dir="ltr">$\vec{v}$</span> متعامدان.
+      </p>
+    </div>
+
+    <footer class="page-footer"><span class="page-num">275</span></footer>
+  </section>
+</div>
+
+<!-- ==================== ص 276 (ص 283 مطبوع) — طرائق ==================== -->
+<div class="page-spread" id="page-p276" data-page-label="ص 276 — التعليم في الفضاء">
+  <section class="textbook-page ch10-p273" aria-label="الصفحة 276">
+    <div>
+      <header class="onps-header">
+        <div class="onps-banner" style="background:#2D6F9E;color:#fff;">طرائق</div>
+        <span class="onps-chap-badge pos-left">11</span>
+      </header>
+
+      <!-- تمرين محلول 1 -->
+      <div style="margin-bottom:3mm;">
+        <div style="display:flex;justify-content:flex-start;">
+          <span class="solved-tag">تمرين محلول 1</span>
+        </div>
+        <div class="problem-box">
+          <p>
+            <span class="math-inline" dir="ltr">$ABC$</span> مثلث متقايس الأضلاع حيث <span class="math-inline" dir="ltr">$AB = AC = BC = 3$</span> و لتكن النقط <span class="math-inline" dir="ltr">$A'$</span> ، <span class="math-inline" dir="ltr">$B'$</span> و <span class="math-inline" dir="ltr">$C'$</span> منتصفات القطع المستقيمة <span class="math-inline" dir="ltr">$[BC]$</span> ، <span class="math-inline" dir="ltr">$[AC]$</span> و <span class="math-inline" dir="ltr">$[AB]$</span> على الترتيب.
+          </p>
+          <p>
+            أحسب الجداءات السلمية الآتية:
+            <span class="math-inline" dir="ltr">$\overrightarrow{AB}\cdot\overrightarrow{AC}$</span> ،
+            <span class="math-inline" dir="ltr">$\overrightarrow{BC}\cdot\overrightarrow{CA}$</span> ،
+            <span class="math-inline" dir="ltr">$\overrightarrow{CC'}\cdot\overrightarrow{AB}$</span> و
+            <span class="math-inline" dir="ltr">$\overrightarrow{A'B'}\cdot\overrightarrow{AB}$</span>.
+          </p>
+        </div>
+
+        <p><span class="lbl-sol">حـــــل:</span></p>
+
+        <div style="text-align:center;margin:1.5mm 0;">
+          <svg class="fig-frame" style="margin:0 auto;background:#D6D377;" width="275" height="122" viewBox="0 0 275 122" aria-label="المثلث المتقايس الأضلاع ABC">
+            <polygon points="32,102 128,102 80,18" fill="#89C4E1" stroke="#1E4B6E" stroke-width="1.5"/>
+            <line x1="128" y1="102" x2="255" y2="102" stroke="#1E4B6E" stroke-width="1.5"/>
+            <!-- Altitude CC' -->
+            <line x1="128" y1="102" x2="56" y2="60" stroke="#A63A2E" stroke-width="1.2" stroke-dasharray="3,2"/>
+            <!-- Segment A'B' -->
+            <line x1="80" y1="102" x2="104" y2="60" stroke="#2D6F9E" stroke-width="1.2"/>
+            <!-- Midpoint dots -->
+            <circle cx="80" cy="102" r="2" fill="#1B1B1A"/>
+            <circle cx="104" cy="60" r="2" fill="#1B1B1A"/>
+            <circle cx="56" cy="60" r="2" fill="#1B1B1A"/>
+            <!-- Tick marks on BC and CD -->
+            <line x1="78" y1="98" x2="80" y2="106" stroke="#1B1B1A" stroke-width="1"/>
+            <line x1="82" y1="98" x2="84" y2="106" stroke="#1B1B1A" stroke-width="1"/>
+            <line x1="189" y1="98" x2="191" y2="106" stroke="#1B1B1A" stroke-width="1"/>
+            <line x1="193" y1="98" x2="195" y2="106" stroke="#1B1B1A" stroke-width="1"/>
+            <text x="77" y="13" font-size="10" font-weight="700" fill="#8B2D24">A</text>
+            <text x="22" y="106" font-size="10" font-weight="700" fill="#8B2D24">B</text>
+            <text x="77" y="114" font-size="10" font-weight="700" fill="#8B2D24">A'</text>
+            <text x="125" y="114" font-size="10" font-weight="700" fill="#8B2D24">C</text>
+            <text x="257" y="106" font-size="10" font-weight="700" fill="#8B2D24">D</text>
+            <text x="109" y="61" font-size="10" font-weight="700" fill="#8B2D24">B'</text>
+            <text x="41" y="61" font-size="10" font-weight="700" fill="#8B2D24">C'</text>
+          </svg>
+        </div>
+
+        <div class="math-display" dir="ltr">$$\overrightarrow{AB}\cdot\overrightarrow{AC} = AB \times AC \cos\widehat{BAC} = 3 \times 3 \cos\frac{\pi}{3} = \frac{9}{2}$$</div>
+        <p>
+          نعتبر النقطة <span class="math-inline" dir="ltr">$D$</span> حيث <span class="math-inline" dir="ltr">$\overrightarrow{BC} = \overrightarrow{CD}$</span> و منه
+          <span class="math-inline" dir="ltr">$\overrightarrow{BC}\cdot\overrightarrow{CA} = \overrightarrow{CD}\cdot\overrightarrow{CA} = CD \times CA \cos\left(\pi - \dfrac{\pi}{3}\right) = 3 \times 3 \times \left(-\dfrac{1}{2}\right) = -\dfrac{9}{2}$</span>
+        </p>
+        <p>
+          <span class="math-inline" dir="ltr">$(CC')$</span> هو ارتفاع في المثلث <span class="math-inline" dir="ltr">$ABC$</span> و منه <span class="math-inline" dir="ltr">$(CC') \perp (AB)$</span> و بالتالي فإن
+          <span class="math-inline" dir="ltr">$\overrightarrow{CC'}\cdot\overrightarrow{AB} = 0$</span>
+        </p>
+        <p>
+          نعلم أن <span class="math-inline" dir="ltr">$\overrightarrow{A'B'} = -\dfrac{1}{2}\overrightarrow{AB}$</span> و منه الشعاعان <span class="math-inline" dir="ltr">$\overrightarrow{A'B'}$</span> و <span class="math-inline" dir="ltr">$\overrightarrow{AB}$</span> مرتبطين خطيا و اتجاهاهما متعاكسين و بالتالي فإن:
+        </p>
+        <div class="math-display" dir="ltr">$$\overrightarrow{A'B'}\cdot\overrightarrow{AB} = -A'B' \times AB = -\frac{3}{2} \times 3 = -\frac{9}{2}$$</div>
+      </div>
+
+      <!-- تمرين محلول 2 -->
+      <div>
+        <div style="display:flex;justify-content:flex-start;">
+          <span class="solved-tag">تمرين محلول 2</span>
+        </div>
+        <div class="problem-box">
+          <p>
+            <span class="math-inline" dir="ltr">$ABCD$</span> مربع. <span class="math-inline" dir="ltr">$I$</span> و <span class="math-inline" dir="ltr">$J$</span> هما منتصفا القطعتين المستقيمتين <span class="math-inline" dir="ltr">$[AD]$</span> و <span class="math-inline" dir="ltr">$[DC]$</span> على الترتيب.
+          </p>
+          <p style="text-align:center;">
+            برهن أن المستقيمين <span class="math-inline" dir="ltr">$(AJ)$</span> و <span class="math-inline" dir="ltr">$(BI)$</span> متعامدان.
+          </p>
+        </div>
+
+        <p><span class="lbl-sol">حـــــل:</span></p>
+
+        <div class="method-box">
+          <p style="text-align:center;">
+            <span class="lbl-red">طريقة:</span>
+            لإثبات أن مستقيمين <span class="math-inline" dir="ltr">$(AB)$</span> و <span class="math-inline" dir="ltr">$(CD)$</span> متعامدان يمكن إثبات أن
+            <span class="math-inline" dir="ltr">$\overrightarrow{AB}\cdot\overrightarrow{CD} = 0$</span>
+          </p>
+        </div>
+
+        <div class="split-fig-row" style="align-items:center;margin-top:2mm;">
+          <div class="split-fig-text">
+            <p>
+              لنبين أن <span class="math-inline" dir="ltr">$\overrightarrow{AJ}\cdot\overrightarrow{BI} = 0$</span>. و من أجل ذلك نعتبر المعلم المتعامد و المتجانس <span class="math-inline" dir="ltr">$(A; B, D)$</span>
+            </p>
+            <p>
+              لدينا: <span class="math-inline" dir="ltr">$A(0, 0)$</span> ،
+              <span class="math-inline" dir="ltr">$J\left(\dfrac{1}{2}, 1\right)$</span> ،
+              <span class="math-inline" dir="ltr">$B(1, 0)$</span> و
+              <span class="math-inline" dir="ltr">$I\left(0, \dfrac{1}{2}\right)$</span>
+              و منه <span class="math-inline" dir="ltr">$\overrightarrow{AJ}\left(\dfrac{1}{2}, 1\right)$</span> و <span class="math-inline" dir="ltr">$\overrightarrow{BI}\left(-1, \dfrac{1}{2}\right)$</span>
+            </p>
+            <p>
+              و هكذا: <span class="math-inline" dir="ltr">$\overrightarrow{AJ}\cdot\overrightarrow{BI} = \left(\dfrac{1}{2}\right)(-1) + (1)\left(\dfrac{1}{2}\right) = 0$</span>
+            </p>
+            <p>
+              نستنتج إذن أن الشعاعين <span class="math-inline" dir="ltr">$\overrightarrow{AJ}$</span> و <span class="math-inline" dir="ltr">$\overrightarrow{BI}$</span> متعامدان و منه المستقيمان <span class="math-inline" dir="ltr">$(AJ)$</span> و <span class="math-inline" dir="ltr">$(BI)$</span> متعامدان.
+            </p>
+          </div>
+          <div class="split-fig-svg">
+            <svg class="fig-frame" style="background:#8FAEC4;" width="126" height="118" viewBox="0 0 126 118" aria-label="المربع ABCD">
+              <polygon points="32,102 106,94 98,20 24,28" fill="#8FB5CF" stroke="#1E4B6E" stroke-width="1.5"/>
+              <!-- I midpoint of AD: (28,65), J midpoint of DC: (61,24) -->
+              <line x1="32" y1="102" x2="61" y2="24" stroke="#B54935" stroke-width="1.4"/>
+              <line x1="106" y1="94" x2="28" y2="65" stroke="#B54935" stroke-width="1.4"/>
+              <polyline points="31,93 40,92 41,101" fill="none" stroke="#1B1B1A" stroke-width="1"/>
+              <text x="20" y="109" font-size="10" font-weight="700" fill="#8B2D24">A</text>
+              <text x="109" y="98" font-size="10" font-weight="700" fill="#8B2D24">B</text>
+              <text x="100" y="18" font-size="10" font-weight="700" fill="#8B2D24">C</text>
+              <text x="14" y="29" font-size="10" font-weight="700" fill="#8B2D24">D</text>
+              <text x="16" y="68" font-size="10" font-weight="700" fill="#8B2D24">I</text>
+              <text x="58" y="17" font-size="10" font-weight="700" fill="#8B2D24">J</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="page-footer"><span class="page-num">276</span></footer>
+  </section>
+</div>
+
+<!-- ==================== ص 277 (ص 284 مطبوع) — الدرس ==================== -->
+<div class="page-spread" id="page-p277" data-page-label="ص 277 — التعليم في الفضاء">
+  <section class="textbook-page ch10-p273" aria-label="الصفحة 277">
+    <div>
+      <header class="onps-header">
+        <div class="onps-banner" style="background:#6D5D8A;color:#fff;">الدرس</div>
+        <span class="onps-chap-badge pos-right">11</span>
+      </header>
+
+      <h1 class="lesson-main-title">قواعد الحساب</h1>
+
+      <h2 class="lesson-subhead">1. خواص الجداء السلمي</h2>
+
+      <div class="theorem-box">
+        <p>
+          <span class="lbl-red">مبرهنة:</span>
+          من أجل كل ثلاث أشعة <span class="math-inline" dir="ltr">$\vec{u}$</span> ، <span class="math-inline" dir="ltr">$\vec{v}$</span> و <span class="math-inline" dir="ltr">$\vec{w}$</span> و من أجل كل عدد حقيقي <span class="math-inline" dir="ltr">$\lambda$</span> لدينا
+        </p>
+        <div class="math-display" dir="ltr">
+          $$(1)\;\vec{u}\cdot\vec{v} = \vec{v}\cdot\vec{u} \qquad (2)\;\vec{u}\cdot\left(\vec{v}+\vec{w}\right) = \vec{u}\cdot\vec{v} + \vec{u}\cdot\vec{w} \qquad (3)\;\left(\vec{u}+\vec{v}\right)\cdot\vec{w} = \vec{u}\cdot\vec{w} + \vec{v}\cdot\vec{w}$$
+        </div>
+        <div class="math-display" dir="ltr">
+          $$(4)\;\left(\lambda\vec{u}\right)\cdot\vec{v} = \lambda\left(\vec{u}\cdot\vec{v}\right) \qquad\qquad (5)\;\vec{u}\cdot\left(\lambda\vec{v}\right) = \lambda\left(\vec{u}\cdot\vec{v}\right)$$
+        </div>
+      </div>
+
+      <p>
+        <span class="lbl-red">البرهان:</span>
+        نعتبر في معلم متعامد ومتجانس الأشعة <span class="math-inline" dir="ltr">$\vec{u}(x, y)$</span> ، <span class="math-inline" dir="ltr">$\vec{v}(x', y')$</span> و <span class="math-inline" dir="ltr">$\vec{w}(x'', y'')$</span>
+      </p>
+      <p style="padding-right:3mm;">
+        1. لدينا
+        <span class="math-inline" dir="ltr">$\begin{cases} \vec{u}\cdot\vec{v} = xx' + yy' \\ \vec{v}\cdot\vec{u} = x'x + y'y \end{cases}$</span>
+        و بما أن <span class="math-inline" dir="ltr">$xx' = x'x$</span> و <span class="math-inline" dir="ltr">$yy' = y'y$</span> فإن <span class="math-inline" dir="ltr">$\vec{u}\cdot\vec{v} = \vec{v}\cdot\vec{u}$</span>
+      </p>
+      <p style="padding-right:3mm;">
+        2. إحداثيات الشعاع <span class="math-inline" dir="ltr">$\vec{v}+\vec{w}$</span> هي <span class="math-inline" dir="ltr">$(x'+x'', y'+y'')$</span>. لدينا إذن:
+      </p>
+      <div style="display:flex;align-items:center;justify-content:center;gap:3mm;flex-wrap:wrap;margin:1mm 0;">
+        <span class="math-inline" dir="ltr">$\begin{cases} \vec{u}\cdot\left(\vec{v}+\vec{w}\right) = x(x'+x'') + y(y'+y'') = xx' + xx'' + yy' + yy'' \\ \vec{u}\cdot\vec{v} + \vec{u}\cdot\vec{w} = xx' + yy' + xx'' + yy'' = xx' + xx'' + yy' + yy'' \end{cases}$</span>
+        <span>و منه <span class="math-inline" dir="ltr">$\vec{u}\cdot\left(\vec{v}+\vec{w}\right) = \vec{u}\cdot\vec{v} + \vec{u}\cdot\vec{w}$</span></span>
+      </div>
+      <p style="padding-right:3mm;">
+        3. إحداثيات الشعاع <span class="math-inline" dir="ltr">$\lambda\vec{u}$</span> هي <span class="math-inline" dir="ltr">$(\lambda x, \lambda y)$</span>. لدينا إذن:
+      </p>
+      <div class="math-display" dir="ltr">$$\left(\lambda\vec{u}\right)\cdot\vec{v} = (\lambda x)x' + (\lambda y)y' = \lambda(xx' + yy') = \lambda\left(\vec{u}\cdot\vec{v}\right)$$</div>
+
+      <p>
+        <span class="lbl-red">ملاحظة:</span>
+        يتم، بإتباع نفس الطريقة، البرهان على الخاصيتين <span class="math-inline" dir="ltr">$(3)$</span> و <span class="math-inline" dir="ltr">$(5)$</span>.
+      </p>
+
+      <p>
+        <span class="lbl-red">أمثلة:</span>
+        • <span class="math-inline" dir="ltr">$2\vec{u}\cdot\left(-3\vec{v} + \dfrac{1}{2}\vec{w}\right) = \left(2\vec{u}\right)\cdot\left(-3\vec{v}\right) + \left(2\vec{u}\right)\left(\dfrac{1}{2}\vec{w}\right) = -6\vec{u}\cdot\vec{v} + \vec{u}\cdot\vec{w}$</span>
+      </p>
+      <p style="padding-right:8mm;">
+        • <span class="math-inline" dir="ltr">$\left(2\vec{u}-\vec{v}\right)\cdot\left(\vec{u}+3\vec{v}\right) = 2\vec{u}^2 + 6\vec{u}\cdot\vec{v} - \vec{v}\cdot\vec{u} - 3\vec{v}^2 = 2\vec{u}^2 + 5\vec{u}\cdot\vec{v} - 3\vec{v}^2$</span>
+      </p>
+
+      <h2 class="lesson-subhead">2. المتطابقات الشهيرة</h2>
+
+      <p style="padding-right:3mm;">
+        • لدينا: <span class="math-inline" dir="ltr">$\left(\vec{u}+\vec{v}\right)^2 = \left(\vec{u}+\vec{v}\right)\left(\vec{u}+\vec{v}\right) = \vec{u}^2 + \vec{u}\cdot\vec{v} + \vec{v}\cdot\vec{u} + \vec{v}^2 = \vec{u}^2 + 2\vec{u}\cdot\vec{v} + \vec{v}^2$</span>
+      </p>
+      <p style="padding-right:3mm;">
+        • لدينا: <span class="math-inline" dir="ltr">$\left(\vec{u}-\vec{v}\right)^2 = \left(\vec{u}-\vec{v}\right)\left(\vec{u}-\vec{v}\right) = \vec{u}^2 - \vec{u}\cdot\vec{v} - \vec{v}\cdot\vec{u} + \vec{v}^2 = \vec{u}^2 - 2\vec{u}\cdot\vec{v} + \vec{v}^2$</span>
+      </p>
+      <p style="padding-right:3mm;">
+        • لدينا: <span class="math-inline" dir="ltr">$\left(\vec{u}+\vec{v}\right)\left(\vec{u}-\vec{v}\right) = \vec{u}^2 - \vec{u}\cdot\vec{v} + \vec{v}\cdot\vec{u} - \vec{v}^2 = \vec{u}^2 - \vec{v}^2$</span>
+      </p>
+
+      <div class="theorem-box" style="text-align:center;">
+        <p>
+          <span class="math-inline" dir="ltr">$\|\vec{u}+\vec{v}\|^2 = \|\vec{u}\|^2 + 2\vec{u}\cdot\vec{v} + \|\vec{v}\|^2$</span>
+          <strong>أو</strong>
+          <span class="math-inline" dir="ltr">$\left(\vec{u}+\vec{v}\right)^2 = \vec{u}^2 + 2\vec{u}\cdot\vec{v} + \vec{v}^2$</span>
+        </p>
+        <p>
+          <span class="math-inline" dir="ltr">$\|\vec{u}-\vec{v}\|^2 = \|\vec{u}\|^2 - 2\vec{u}\cdot\vec{v} + \|\vec{v}\|^2$</span>
+          <strong>أو</strong>
+          <span class="math-inline" dir="ltr">$\left(\vec{u}-\vec{v}\right)^2 = \vec{u}^2 - 2\vec{u}\cdot\vec{v} + \vec{v}^2$</span>
+        </p>
+        <p>
+          <span class="math-inline" dir="ltr">$\left(\vec{u}+\vec{v}\right)\left(\vec{u}-\vec{v}\right) = \|\vec{u}\|^2 - \|\vec{v}\|^2$</span>
+          <strong>أو</strong>
+          <span class="math-inline" dir="ltr">$\left(\vec{u}+\vec{v}\right)\left(\vec{u}-\vec{v}\right) = \vec{u}^2 - \vec{v}^2$</span>
+        </p>
+      </div>
+
+      <p style="margin-top:1.5mm;">
+        <span class="lbl-red">تطبيق:</span>
+        بين أن:
+        <span class="math-inline" dir="ltr">$\vec{u}\cdot\vec{v} = \dfrac{1}{2}\left(\|\vec{u}\|^2 + \|\vec{v}\|^2 - \|\vec{u}-\vec{v}\|^2\right)$</span>
+        ،
+        <span class="math-inline" dir="ltr">$\vec{u}\cdot\vec{v} = \dfrac{1}{2}\left(\|\vec{u}+\vec{v}\|^2 - \|\vec{u}\|^2 - \|\vec{v}\|^2\right)$</span>
+      </p>
+    </div>
+
+    <footer class="page-footer"><span class="page-num">277</span></footer>
+  </section>
+</div>
+
+<!-- ==================== ص 278 (ص 285 مطبوع) — طرائق ==================== -->
+<div class="page-spread" id="page-p278" data-page-label="ص 278 — التعليم في الفضاء">
+  <section class="textbook-page ch10-p273" aria-label="الصفحة 278">
+    <div>
+      <header class="onps-header">
+        <div class="onps-banner" style="background:#2D6F9E;color:#fff;">طرائق</div>
+        <span class="onps-chap-badge pos-left">11</span>
+      </header>
+
+      <!-- تمرين محلول 3 -->
+      <div style="margin-bottom:3.5mm;">
+        <div style="display:flex;justify-content:flex-start;">
+          <span class="solved-tag">تمرين محلول 3</span>
+        </div>
+        <div class="problem-box">
+          <p>
+            1. <span class="math-inline" dir="ltr">$A$</span>، <span class="math-inline" dir="ltr">$B$</span> و <span class="math-inline" dir="ltr">$C$</span> ثلاث نقط. بين أنه من أجل كل نقطة <span class="math-inline" dir="ltr">$M$</span> :
+            <span class="math-inline" dir="ltr">$\overrightarrow{AM}\cdot\overrightarrow{BC} + \overrightarrow{BM}\cdot\overrightarrow{CA} + \overrightarrow{CM}\cdot\overrightarrow{AB} = 0$</span>
+          </p>
+          <p>
+            2. استنتج أن ارتفاعات مثلث متقاطعة في نقطة <span class="math-inline" dir="ltr">$H$</span>.
+          </p>
+        </div>
+
+        <p><span class="lbl-sol">حـــــل:</span></p>
+        <p style="padding-right:2mm;">
+          1. نضع: <span class="math-inline" dir="ltr">$\alpha = \overrightarrow{AM}\cdot\overrightarrow{BC} + \overrightarrow{BM}\cdot\overrightarrow{CA} + \overrightarrow{CM}\cdot\overrightarrow{AB}$</span>
+        </p>
+        <p style="padding-right:4mm;">
+          لدينا: <span class="math-inline" dir="ltr">$\alpha = \overrightarrow{AM}\cdot\left(\overrightarrow{BA}+\overrightarrow{AC}\right) + \left(\overrightarrow{BA}+\overrightarrow{AM}\right)\cdot\overrightarrow{CA} + \left(\overrightarrow{CA}+\overrightarrow{AM}\right)\cdot\overrightarrow{AB}$</span> و منه:
+        </p>
+        <div class="math-display" dir="ltr">$$\alpha = \overrightarrow{AM}\cdot\overrightarrow{BA} + \overrightarrow{AM}\cdot\overrightarrow{AC} + \overrightarrow{BA}\cdot\overrightarrow{CA} + \overrightarrow{AM}\cdot\overrightarrow{CA} + \overrightarrow{CA}\cdot\overrightarrow{AB} + \overrightarrow{AM}\cdot\overrightarrow{AB}$$</div>
+        <p style="padding-right:4mm;">
+          و بما أن: <span class="math-inline" dir="ltr">$\overrightarrow{AM}\cdot\overrightarrow{BA} + \overrightarrow{AM}\cdot\overrightarrow{AB} = 0$</span> ، <span class="math-inline" dir="ltr">$\overrightarrow{AM}\cdot\overrightarrow{AC} + \overrightarrow{AM}\cdot\overrightarrow{CA} = 0$</span> و <span class="math-inline" dir="ltr">$\overrightarrow{BA}\cdot\overrightarrow{CA} + \overrightarrow{CA}\cdot\overrightarrow{AB} = 0$</span> فإن <span class="math-inline" dir="ltr">$\alpha = 0$</span>
+        </p>
+
+        <div class="split-fig-row" style="align-items:center;margin-top:1.5mm;">
+          <div class="split-fig-text">
+            <p style="padding-right:2mm;">
+              2. إذا كان <span class="math-inline" dir="ltr">$ABC$</span> مثلثا فإن (مثلا) ارتفاعيه اللذين يشملان <span class="math-inline" dir="ltr">$A$</span> و <span class="math-inline" dir="ltr">$B$</span> متقاطعان في نقطة <span class="math-inline" dir="ltr">$H$</span> لأنهما عموديان على مستقيمين متقاطعين. لنبين أن النقطة <span class="math-inline" dir="ltr">$H$</span> تنتمي إلى الارتفاع الذي يشمل النقطة <span class="math-inline" dir="ltr">$C$</span>.
+            </p>
+            <p style="padding-right:4mm;">
+              لدينا حسب السؤال 1 و بأخذ <span class="math-inline" dir="ltr">$M = H$</span> :
+              <span class="math-inline" dir="ltr">$\overrightarrow{AH}\cdot\overrightarrow{BC} + \overrightarrow{BH}\cdot\overrightarrow{CA} + \overrightarrow{CH}\cdot\overrightarrow{AB} = 0$</span>
+            </p>
+            <p style="padding-right:4mm;">
+              و بما أن <span class="math-inline" dir="ltr">$(AH) \perp (BC)$</span> و <span class="math-inline" dir="ltr">$(BH) \perp (AC)$</span> فإن <span class="math-inline" dir="ltr">$\overrightarrow{AH}\cdot\overrightarrow{BC} = 0$</span> و <span class="math-inline" dir="ltr">$\overrightarrow{BH}\cdot\overrightarrow{CA} = 0$</span>
+            </p>
+            <p style="padding-right:4mm;">
+              و منه: <span class="math-inline" dir="ltr">$\overrightarrow{CH}\cdot\overrightarrow{AB} = 0$</span> و هذا يعني أن <span class="math-inline" dir="ltr">$(CH) \perp (AB)$</span>
+            </p>
+            <p style="padding-right:4mm;">
+              نستنتج هكذا أن النقطة <span class="math-inline" dir="ltr">$H$</span> تنتمي إلى الارتفاع الذي يشمل النقطة <span class="math-inline" dir="ltr">$C$</span>.
+            </p>
+          </div>
+          <div class="split-fig-svg">
+            <svg class="fig-frame" width="128" height="106" viewBox="0 0 128 106" aria-label="نقطة ارتفاعات المثلث ABC">
+              <polygon points="16,88 112,78 72,14" fill="#B5D3E4" stroke="#1E4B6E" stroke-width="1.5"/>
+              <!-- Altitudes meeting at H -->
+              <line x1="72" y1="14" x2="78" y2="81.5" stroke="#B54935" stroke-width="1.1"/>
+              <line x1="16" y1="88" x2="90" y2="43" stroke="#B54935" stroke-width="1.1"/>
+              <line x1="112" y1="78" x2="46" y2="48.5" stroke="#B54935" stroke-width="1.1"/>
+              <circle cx="76.5" cy="61.5" r="1.8" fill="#8B2D24"/>
+              <text x="69" y="11" font-size="10" font-weight="700" fill="#8B2D24">A</text>
+              <text x="7" y="92" font-size="10" font-weight="700" fill="#8B2D24">B</text>
+              <text x="114" y="83" font-size="10" font-weight="700" fill="#8B2D24">C</text>
+              <text x="80" y="65" font-size="10" font-weight="700" fill="#8B2D24">H</text>
+            </svg>
+          </div>
+        </div>
+
+        <p style="text-align:center;margin-top:2mm;">
+          <span class="lbl-red">تعريف:</span>
+          تسمى النقطة <span class="math-inline" dir="ltr">$H$</span> <span class="lbl-red">نقطة ارتفاعات</span> " orthocentre " المثلث <span class="math-inline" dir="ltr">$ABC$</span>.
+        </p>
+      </div>
+
+      <!-- تمرين محلول 4 -->
+      <div>
+        <div style="display:flex;justify-content:flex-start;">
+          <span class="solved-tag">تمرين محلول 4</span>
+        </div>
+        <div class="problem-box">
+          <p>
+            <span class="math-inline" dir="ltr">$ABCD$</span> مربع طول ضلعه <span class="math-inline" dir="ltr">$a$</span>. <span class="math-inline" dir="ltr">$I$</span> و <span class="math-inline" dir="ltr">$J$</span> هما النقطتان المعرفتان بـ:
+            <span class="math-inline" dir="ltr">$\overrightarrow{BI} = \dfrac{1}{3}\overrightarrow{BC}$</span> و
+            <span class="math-inline" dir="ltr">$\overrightarrow{CJ} = \dfrac{1}{3}\overrightarrow{CD}$</span>.
+          </p>
+          <p style="padding-right:3mm;">
+            1. أحسب الجداءات السلمية التالية:
+            <span class="math-inline" dir="ltr">$\overrightarrow{AB}\cdot\overrightarrow{BC}$</span> ،
+            <span class="math-inline" dir="ltr">$\overrightarrow{BI}\cdot\overrightarrow{CJ}$</span> ،
+            <span class="math-inline" dir="ltr">$\overrightarrow{BI}\cdot\overrightarrow{BC}$</span> و
+            <span class="math-inline" dir="ltr">$\overrightarrow{AB}\cdot\overrightarrow{CJ}$</span>
+          </p>
+          <p style="padding-right:3mm;">
+            2. بكتابة <span class="math-inline" dir="ltr">$\overrightarrow{AI} = \overrightarrow{AB} + \overrightarrow{BI}$</span> و <span class="math-inline" dir="ltr">$\overrightarrow{BJ} = \overrightarrow{BC} + \overrightarrow{CJ}$</span> أثبت أن <span class="math-inline" dir="ltr">$\overrightarrow{AI}\cdot\overrightarrow{BJ} = 0$</span>. ماذا تستنتج ؟
+          </p>
+        </div>
+
+        <p><span class="lbl-sol">حـــــل:</span></p>
+
+        <div class="split-fig-row" style="align-items:center;">
+          <div class="split-fig-text">
+            <p style="padding-right:2mm;">
+              1. لدينا <span class="math-inline" dir="ltr">$\overrightarrow{AB}\cdot\overrightarrow{BC} = 0$</span> ، <span class="math-inline" dir="ltr">$\overrightarrow{BI}\cdot\overrightarrow{CJ} = 0$</span> بينما
+            </p>
+            <div class="math-display" dir="ltr">$$\overrightarrow{BI}\cdot\overrightarrow{BC} = \frac{1}{3}\overrightarrow{BC}\cdot\overrightarrow{BC} = \frac{1}{3}\overrightarrow{BC}^2 = \frac{a^2}{3}$$</div>
+            <p style="padding-right:4mm;">
+              و <span class="math-inline" dir="ltr">$\overrightarrow{AB}\cdot\overrightarrow{CJ} = \overrightarrow{AB}\cdot\left(\dfrac{1}{3}\overrightarrow{CD}\right) = \dfrac{1}{3}\overrightarrow{AB}\cdot\left(-\overrightarrow{AB}\right) = -\dfrac{a^2}{3}$</span>
+            </p>
+            <p style="padding-right:2mm;">
+              2. و منه <span class="math-inline" dir="ltr">$\overrightarrow{AI}\cdot\overrightarrow{BJ} = \left(\overrightarrow{AB}+\overrightarrow{BI}\right)\cdot\left(\overrightarrow{BC}+\overrightarrow{CJ}\right)$</span>
+            </p>
+            <div class="math-display" dir="ltr">$$\overrightarrow{AI}\cdot\overrightarrow{BJ} = \overrightarrow{AB}\cdot\overrightarrow{BC} + \overrightarrow{AB}\cdot\overrightarrow{CJ} + \overrightarrow{BI}\cdot\overrightarrow{BC} + \overrightarrow{BI}\cdot\overrightarrow{CJ}$$</div>
+            <p style="padding-right:4mm;">
+              و بالتالي: <span class="math-inline" dir="ltr">$\overrightarrow{AI}\cdot\overrightarrow{BJ} = 0 - \dfrac{a^2}{3} + \dfrac{a^2}{3} + 0 = 0$</span>. نستنتج أن <span class="math-inline" dir="ltr">$(AI) \perp (BJ)$</span>.
+            </p>
+          </div>
+          <div class="split-fig-svg">
+            <svg class="fig-frame" style="background:#8FAEC4;" width="128" height="128" viewBox="0 0 128 128" aria-label="المربع ABCD والنقطتان I و J">
+              <rect x="20" y="18" width="88" height="88" fill="#8FB5CF" stroke="#1E4B6E" stroke-width="1.5"/>
+              <!-- B=(108,18), C=(108,106), D=(20,106), A=(20,18) -->
+              <!-- I at 1/3 BC from B -> (108, 47.3) -->
+              <!-- J at 1/3 CD from C -> (78.7, 106) -->
+              <line x1="20" y1="18" x2="108" y2="47.3" stroke="#B54935" stroke-width="1.4"/>
+              <line x1="108" y1="18" x2="78.7" y2="106" stroke="#B54935" stroke-width="1.4"/>
+              <circle cx="108" cy="47.3" r="2" fill="#1B1B1A"/>
+              <circle cx="78.7" cy="106" r="2" fill="#1B1B1A"/>
+              <text x="14" y="15" font-size="10" font-weight="700" fill="#8B2D24">A</text>
+              <text x="109" y="15" font-size="10" font-weight="700" fill="#8B2D24">B</text>
+              <text x="110" y="114" font-size="10" font-weight="700" fill="#8B2D24">C</text>
+              <text x="14" y="114" font-size="10" font-weight="700" fill="#8B2D24">D</text>
+              <text x="112" y="51" font-size="10" font-weight="700" fill="#8B2D24">I</text>
+              <text x="76" y="119" font-size="10" font-weight="700" fill="#8B2D24">J</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="page-footer"><span class="page-num">278</span></footer>
+  </section>
+</div>

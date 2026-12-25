@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { TEXTBOOK_4AM_CHAPTERS } from '../lib/textbook4amMap';
 import { TEXTBOOK_1AS_CHAPTERS } from '../lib/textbook1asMap';
+import { TEXTBOOK_2AS_CHAPTERS } from '../lib/textbook2asMap';
 
 interface GrantRecord {
   id: string;
@@ -22,7 +23,7 @@ interface GrantRecord {
   expired: boolean;
   expiresAt: string | null;
   allowedChapters: number[] | null;
-  scopes?: Array<'textbook_4am' | 'textbook_1as' | 'diagnostic'>;
+  scopes?: Array<'textbook_4am' | 'textbook_1as' | 'textbook_2as' | 'diagnostic'>;
   maxDevices?: number | null;
   boundDevices?: string[];
   createdAt: string;
@@ -48,6 +49,7 @@ export const TextbookAccessManager: React.FC<TextbookAccessManagerProps> = ({ ed
   const [expiryPreset, setExpiryPreset] = useState<'7' | '30' | '90' | 'never'>('30');
   const [allow4am, setAllow4am] = useState(true);
   const [allow1as, setAllow1as] = useState(false);
+  const [allow2as, setAllow2as] = useState(false);
   const [allowDiagnostic, setAllowDiagnostic] = useState(true);
   const [maxDevicesPreset, setMaxDevicesPreset] = useState<'1' | '2' | '3' | 'unlimited'>('2');
   const [allChapters, setAllChapters] = useState(true);
@@ -98,21 +100,22 @@ export const TextbookAccessManager: React.FC<TextbookAccessManagerProps> = ({ ed
       setError('يُرجى إدخال اسم الأستاذ.');
       return;
     }
-    if (!allow4am && !allow1as) {
-      setError('اختر كتاباً واحداً على الأقل (4AM أو 1AS).');
+    if (!allow4am && !allow1as && !allow2as) {
+      setError('اختر كتاباً واحداً على الأقل (4AM أو 1AS أو 2AS).');
       return;
     }
     const effectiveChapters =
-      allow1as && !allow4am
+      allow1as && !allow4am && !allow2as
         ? selectedChapters.filter((n) => n >= 1 && n <= 9)
         : selectedChapters;
     if (!allChapters && effectiveChapters.length === 0) {
       setError('اختر باباً واحداً على الأقل أو فعّل «كل الأبواب».');
       return;
     }
-    const scopes: Array<'textbook_4am' | 'textbook_1as' | 'diagnostic'> = [];
+    const scopes: Array<'textbook_4am' | 'textbook_1as' | 'textbook_2as' | 'diagnostic'> = [];
     if (allow4am) scopes.push('textbook_4am');
     if (allow1as) scopes.push('textbook_1as');
+    if (allow2as) scopes.push('textbook_2as');
     if (allowDiagnostic) scopes.push('diagnostic');
     setCreating(true);
     setError(null);
@@ -191,8 +194,8 @@ export const TextbookAccessManager: React.FC<TextbookAccessManagerProps> = ({ ed
     window.setTimeout(() => setCopiedId((curr) => (curr === tag ? null : curr)), 1800);
   };
 
-  const buildInviteUrl = (g: GrantRecord, book: '4am' | '1as' = '4am') =>
-    `${window.location.origin}/#${book === '1as' ? 'textbook-1as' : 'textbook-4am'}?key=${encodeURIComponent(g.inviteToken)}`;
+  const buildInviteUrl = (g: GrantRecord, book: '4am' | '1as' | '2as' = '4am') =>
+    `${window.location.origin}/#${book === '2as' ? 'textbook-2as' : book === '1as' ? 'textbook-1as' : 'textbook-4am'}?key=${encodeURIComponent(g.inviteToken)}`;
 
   return (
     <div
@@ -318,6 +321,15 @@ export const TextbookAccessManager: React.FC<TextbookAccessManagerProps> = ({ ed
             <label className="inline-flex cursor-pointer items-center gap-1.5 font-semibold">
               <input
                 type="checkbox"
+                checked={allow2as}
+                onChange={(e) => setAllow2as(e.target.checked)}
+                style={{ accentColor: '#1E7A4C' }}
+              />
+              <span>كتاب 2AS (ع.ت / ر / ت.ر)</span>
+            </label>
+            <label className="inline-flex cursor-pointer items-center gap-1.5 font-semibold">
+              <input
+                type="checkbox"
                 checked={allowDiagnostic}
                 onChange={(e) => setAllowDiagnostic(e.target.checked)}
                 style={{ accentColor: '#25788C' }}
@@ -346,13 +358,20 @@ export const TextbookAccessManager: React.FC<TextbookAccessManagerProps> = ({ ed
         {/* Chapter Restrictions */}
         <div className="mt-4 border-t border-[#E5E2D9] pt-3.5 dark:border-[#232732]">
           {(() => {
-            const is1asOnly = allow1as && !allow4am;
-            const activeChapters = is1asOnly ? TEXTBOOK_1AS_CHAPTERS : TEXTBOOK_4AM_CHAPTERS;
+            const is1asOnly = allow1as && !allow4am && !allow2as;
+            const is2asOnly = allow2as && !allow4am && !allow1as;
+            const activeChapters = is1asOnly
+              ? TEXTBOOK_1AS_CHAPTERS
+              : is2asOnly
+                ? TEXTBOOK_2AS_CHAPTERS
+                : TEXTBOOK_4AM_CHAPTERS;
             const allLabel = is1asOnly
               ? 'كل الكتاب (9 أبواب)'
-              : allow1as && allow4am
-                ? 'كل الأبواب (4AM و 1AS)'
-                : 'كل الكتاب (14 باباً)';
+              : is2asOnly
+                ? 'كل الكتاب (14 محوراً)'
+                : (allow1as || allow2as) && allow4am
+                  ? 'كل الأبواب المحددة'
+                  : 'كل الكتاب (14 باباً)';
             return (
               <>
                 <div className="flex flex-wrap items-center gap-4 text-xs">
@@ -509,6 +528,17 @@ export const TextbookAccessManager: React.FC<TextbookAccessManagerProps> = ({ ed
                               <span>{copiedId === `${g.id}-link-1as` ? 'تم النسخ' : 'رابط 1AS'}</span>
                             </button>
                           )}
+                          {g.scopes?.includes('textbook_2as') && (
+                            <button
+                              type="button"
+                              onClick={() => copyText(buildInviteUrl(g, '2as'), `${g.id}-link-2as`)}
+                              className="inline-flex items-center gap-1 border border-[#1E7A4C] bg-[#DCECE8] px-2 py-0.5 text-[11px] font-bold text-[#155736] hover:bg-[#1E7A4C] hover:text-white dark:border-[#6EE7B7] dark:bg-[#143528] dark:text-[#6EE7B7]"
+                              title="نسخ رابط الدعوة المباشر لكتاب 2AS"
+                            >
+                              {copiedId === `${g.id}-link-2as` ? <Check className="h-3 w-3" /> : <Link2 className="h-3 w-3" />}
+                              <span>{copiedId === `${g.id}-link-2as` ? 'تم النسخ' : 'رابط 2AS'}</span>
+                            </button>
+                          )}
                         </div>
                       </td>
 
@@ -522,6 +552,11 @@ export const TextbookAccessManager: React.FC<TextbookAccessManagerProps> = ({ ed
                           {g.scopes?.includes('textbook_1as') && (
                             <span className="inline-block border border-[#2D6A4F] bg-[#D7EED8] px-1.5 py-0.5 text-[10.5px] font-bold text-[#1B4332] dark:border-[#6EE7B7] dark:bg-[#143528] dark:text-[#6EE7B7]">
                               1AS
+                            </span>
+                          )}
+                          {g.scopes?.includes('textbook_2as') && (
+                            <span className="inline-block border border-[#1E7A4C] bg-[#DCECE8] px-1.5 py-0.5 text-[10.5px] font-bold text-[#155736] dark:border-[#6EE7B7] dark:bg-[#143528] dark:text-[#6EE7B7]">
+                              2AS
                             </span>
                           )}
                           {g.scopes?.includes('diagnostic') && (

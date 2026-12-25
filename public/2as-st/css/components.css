@@ -1,0 +1,1011 @@
+/* ==========================================================================
+   Pedagogical Components — Official 4AM Algerian Mathematics Textbook
+   ========================================================================== */
+
+/* ---------- 1. Cover Page (الغلاف) ---------- */
+.cover-sheet {
+  width: 100%;
+  height: var(--page-h);
+  position: relative;
+  background: #2E6B6B;
+  color: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.cover-top {
+  padding: 14mm 16mm 10mm;
+  text-align: center;
+  background: #2C6A6A;
+}
+
+.cover-ministry {
+  font-size: 13.5pt;
+  font-weight: 700;
+  line-height: 1.6;
+  margin-bottom: 8mm;
+}
+
+.cover-main-title {
+  font-size: 62pt;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+  margin: 0;
+}
+
+.cover-grade-band {
+  background: #EFE32B;
+  color: #B43726;
+  padding: 3.5mm 18mm;
+  font-size: 17pt;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+}
+
+.cover-grade-num {
+  position: absolute;
+  left: 16mm;
+  top: -12mm;
+  width: 34mm;
+  height: 36mm;
+  background: #141413;
+  color: #EFE32B;
+  font-size: 66pt;
+  font-weight: 900;
+  border-radius: 5mm;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.cover-lower {
+  flex: 1;
+  background: #1C4866;
+  position: relative;
+  padding: 10mm 14mm 12mm;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 8mm;
+  align-items: center;
+}
+
+.cover-math-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 6mm;
+}
+
+.cover-eq-hero {
+  font-size: 20pt;
+  color: #FFFFFF;
+  text-align: left;
+  direction: ltr;
+}
+
+.cover-portrait-wrap {
+  background: #E8D9BE;
+  padding: 3mm;
+  border-radius: 4mm;
+  border: 2px solid #967A52;
+  max-width: 72mm;
+  justify-self: center;
+}
+
+.cover-portrait-wrap img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 2mm;
+}
+
+.cover-footer {
+  background: #B8D6E6;
+  color: #141413;
+  padding: 6mm 14mm;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6mm;
+}
+
+.cover-publisher {
+  background: #25645D;
+  color: #FFFFFF;
+  padding: 2.5mm 7mm;
+  font-weight: 800;
+  font-size: 12pt;
+}
+
+/* ---------- 2. Table of Contents (الفهرس) ---------- */
+.toc-heading {
+  text-align: center;
+  color: #B45A3C;
+  font-size: 22pt;
+  font-weight: 900;
+  margin: 4mm 0 8mm;
+}
+
+.toc-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11pt;
+}
+
+.toc-table th,
+.toc-table td {
+  border: 1px solid #5D7C87;
+  padding: 2.6mm 3.5mm;
+}
+
+.toc-table th {
+  background: #EBD8C3;
+  color: #B45A3C;
+  font-weight: 800;
+  text-align: center;
+}
+
+.toc-domain {
+  font-weight: 800;
+  text-align: center;
+  vertical-align: middle;
+  width: 34mm;
+}
+
+.toc-num {
+  text-align: center;
+  font-weight: 700;
+  width: 18mm;
+  font-variant-numeric: tabular-nums;
+}
+
+.toc-row-num  { background: #A7DCE3; }
+.toc-row-fn   { background: #DFC0A0; }
+.toc-row-geo  { background: #9FD8BE; }
+
+.toc-link {
+  color: inherit;
+  text-decoration: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.toc-link:hover {
+  text-decoration: underline;
+}
+
+.toc-dots {
+  flex: 1;
+  border-bottom: 1.5px dotted #4F5D63;
+  margin: 0 4px;
+}
+
+.toc-status {
+  font-family: var(--font-mono);
+  font-size: 8pt;
+  padding: 1px 5px;
+  border-radius: 2px;
+  background: #FFFFFF;
+  color: var(--qed-mastery);
+  border: 1px solid var(--qed-mastery);
+}
+
+/* ---------- 3. Chapter Opener (ص 7 — تقديم الباب) ---------- */
+.opener-page {
+  background: var(--opener-bg);
+  padding: 6mm 12mm 12mm 14mm !important;
+}
+
+.opener-header {
+  display: flex;
+  align-items: stretch;
+  margin-bottom: 5mm;
+}
+
+.opener-num-box {
+  background: var(--opener-red);
+  color: #FFFFFF;
+  width: 24mm;
+  font-size: 36pt;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-top-right-radius: 2mm;
+  border-bottom-right-radius: 2mm;
+}
+
+.opener-title-bar {
+  flex: 1;
+  background: #FFFFFF;
+  color: var(--opener-red);
+  font-size: 22pt;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  padding: 2mm 6mm;
+  border-top-left-radius: 10mm;
+  border-bottom-left-radius: 10mm;
+}
+
+.opener-top-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: 4mm;
+  margin-bottom: 4.5mm;
+}
+
+.objectives-box {
+  background: var(--opener-peach-bg);
+  border: 1px solid #D9B08A;
+}
+
+.objectives-head {
+  background: var(--opener-peach-head);
+  color: #A63A24;
+  font-weight: 800;
+  font-size: 11.5pt;
+  padding: 1.8mm 3.5mm;
+}
+
+.objectives-list {
+  padding: 2.5mm 6mm 3mm 3mm;
+  margin: 0;
+  list-style: disc;
+  font-size: 9.8pt;
+  line-height: 1.55;
+}
+
+.history-card {
+  background: #FFFFFF;
+  border: 1px solid #B7CED6;
+  padding: 3mm 3.5mm;
+  display: grid;
+  grid-template-columns: 1fr 31mm;
+  gap: 3mm;
+  align-items: start;
+  font-size: 9.2pt;
+  line-height: 1.48;
+}
+
+.history-portrait {
+  text-align: center;
+}
+
+.history-portrait img {
+  width: 29mm;
+  height: 29mm;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 50%;
+  border: 2px solid #C88A7C;
+  display: block;
+  margin: 0 auto 1.2mm;
+}
+
+.history-caption {
+  font-size: 7.8pt;
+  font-weight: 700;
+  color: #6B3226;
+  background: #F3D9D2;
+  padding: 0.6mm 1.5mm;
+  border-radius: 2px;
+}
+
+.challenge-box {
+  background: var(--opener-challenge-bg);
+  border: 1px solid #9EBCC7;
+  padding: 3mm 4mm;
+  display: grid;
+  grid-template-columns: 1fr 48mm;
+  gap: 4mm;
+  align-items: center;
+  margin-bottom: 4.5mm;
+}
+
+.challenge-label {
+  color: var(--opener-red);
+  font-size: 13pt;
+  font-weight: 900;
+  margin-bottom: 1mm;
+}
+
+.challenge-photo img {
+  width: 100%;
+  height: auto;
+  border-radius: 3mm;
+  border: 2px solid #FFFFFF;
+  display: block;
+}
+
+.ready-box {
+  background: var(--opener-ready-bg);
+  border: 1px solid #96BAC6;
+  padding: 2.5mm 3.5mm 3.5mm;
+}
+
+.ready-head {
+  display: flex;
+  align-items: baseline;
+  gap: 6mm;
+  margin-bottom: 2mm;
+}
+
+.ready-title {
+  color: var(--opener-red);
+  font-size: 13.5pt;
+  font-weight: 900;
+}
+
+.ready-subtitle {
+  font-weight: 800;
+  font-size: 10.2pt;
+}
+
+.ready-list {
+  background: #FFFFFF;
+  border: 1px solid var(--opener-ready-rule);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ready-list li {
+  padding: 1.5mm 3mm;
+  border-bottom: 1px solid var(--opener-ready-rule);
+  font-size: 9.6pt;
+  margin: 0;
+}
+
+.ready-list li:last-child {
+  border-bottom: none;
+}
+
+/* ---------- 4. Activities (أنشطة — ص 8–9) ---------- */
+.activity-block {
+  margin-bottom: 4.2mm;
+}
+
+.activity-head {
+  display: flex;
+  align-items: center;
+  gap: 2.2mm;
+  margin-bottom: 1.8mm;
+}
+
+.activity-num {
+  background: var(--act-accent);
+  color: #FFFFFF;
+  width: 5.5mm;
+  height: 5.5mm;
+  font-size: 10pt;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.activity-title {
+  color: var(--act-accent);
+  font-size: 11.5pt;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.activity-rule {
+  flex: 1;
+  height: 1px;
+  background: var(--act-accent);
+}
+
+.activity-subhead {
+  color: var(--act-accent);
+  font-weight: 700;
+  margin: 1.8mm 0 1mm;
+}
+
+.activity-split {
+  display: grid;
+  grid-template-columns: 1.35fr 0.78fr;
+  gap: 4mm;
+  align-items: start;
+}
+
+.act-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 9.2pt;
+  text-align: center;
+}
+
+.act-table th,
+.act-table td {
+  border: 1px solid var(--act-table-border);
+  padding: 1.2mm 2mm;
+}
+
+.act-table th {
+  background: var(--act-table-head);
+  font-weight: 800;
+}
+
+/* ---------- 5. Knowledge / Lessons (معارف — ص 10 & 12) ---------- */
+.know-topic {
+  margin-bottom: 4mm;
+}
+
+.know-head {
+  display: flex;
+  align-items: center;
+  gap: 2.2mm;
+  margin-bottom: 2mm;
+}
+
+.know-num {
+  background: #C57C47;
+  color: #FFFFFF;
+  width: 5.5mm;
+  height: 5.5mm;
+  font-size: 10pt;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.know-title {
+  color: #B46A34;
+  font-size: 11.5pt;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.know-rule {
+  flex: 1;
+  height: 1px;
+  background: #C57C47;
+}
+
+.know-grid {
+  display: grid;
+  grid-template-columns: 1.04fr 0.96fr;
+  gap: 4.5mm;
+  align-items: start;
+}
+
+.know-box {
+  background: var(--know-box-bg);
+  padding: 2.5mm 3.5mm;
+  margin-bottom: 2.5mm;
+  position: relative;
+}
+
+.know-box.alt {
+  background: var(--know-box-alt);
+}
+
+.know-box-label {
+  color: var(--know-label);
+  font-weight: 800;
+  font-size: 10pt;
+  margin-bottom: 0.8mm;
+}
+
+.know-note-label {
+  color: var(--know-label);
+  font-weight: 800;
+  margin-bottom: 0.8mm;
+}
+
+.example-col {
+  border-right: 1.5px dotted var(--know-dot);
+  padding-right: 3.5mm;
+  margin-bottom: 2.5mm;
+}
+
+.example-label {
+  color: var(--know-label);
+  font-weight: 800;
+  border-bottom: 1.5px dotted var(--know-dot);
+  padding-bottom: 0.6mm;
+  margin-bottom: 1.5mm;
+  display: inline-block;
+  min-width: 18mm;
+}
+
+/* Crisp Euclidean Long-Division Bracket (RTL-safe LTR widget) */
+.euclid-div {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-grid;
+  grid-template-columns: auto auto;
+  font-family: var(--font-mono);
+  font-size: 9.5pt;
+  line-height: 1.3;
+  vertical-align: middle;
+  margin: 0 2mm;
+}
+
+.euclid-dividend {
+  padding: 0 2.5mm 0 1mm;
+  text-align: right;
+  border-right: 1.3px solid var(--ink);
+}
+
+.euclid-divisor {
+  padding: 0 1mm 0 2.5mm;
+  border-bottom: 1.3px solid var(--ink);
+}
+
+.euclid-rem {
+  padding: 0.5mm 2.5mm 0 1mm;
+  text-align: right;
+  border-right: 1.3px solid var(--ink);
+}
+
+.euclid-quot {
+  padding: 0.5mm 1mm 0 2.5mm;
+}
+
+/* ---------- 6. Methods (طرائق — ص 11 & 13) ---------- */
+.method-topic {
+  margin-bottom: 4.5mm;
+}
+
+.method-head {
+  display: flex;
+  align-items: center;
+  gap: 2mm;
+  margin-bottom: 2mm;
+}
+
+.method-title {
+  color: var(--meth-accent);
+  font-size: 11.5pt;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.method-line {
+  flex: 1;
+  height: 1.2px;
+  background: var(--meth-accent);
+}
+
+.method-tag {
+  color: var(--meth-label);
+  font-weight: 800;
+}
+
+.method-rule-box {
+  margin-top: 2mm;
+}
+
+.method-rule-label {
+  color: var(--meth-label);
+  font-weight: 800;
+  font-size: 9.8pt;
+  margin-bottom: 0.4mm;
+}
+
+.method-rule-body {
+  background: var(--meth-rule-bg);
+  color: #162416;
+  padding: 2.2mm 3.5mm;
+  font-weight: 600;
+  font-size: 9.6pt;
+}
+
+.my-turn-bar {
+  display: inline-block;
+  background: var(--meth-rule-dark);
+  color: #FFFFFF;
+  font-weight: 800;
+  font-size: 9.5pt;
+  padding: 0.6mm 4mm;
+  margin-top: 2.5mm;
+}
+
+.my-turn-body {
+  border-top: 1.5px solid var(--meth-rule-dark);
+  padding-top: 1.8mm;
+  margin-bottom: 2mm;
+}
+
+/* ---------- 7. Exercises (أوظّف تعلّماتي & أتعمّق — ص 14, 15, 17) ---------- */
+.ex-two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5mm;
+  align-items: start;
+}
+
+.ex-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6mm;
+}
+
+.ex-col.divider-left {
+  border-left: 1px solid #96C1CD;
+  padding-left: 4mm;
+}
+
+.ex-subhead {
+  background: var(--ex-head-bg);
+  color: #FFFFFF;
+  font-weight: 800;
+  font-size: 10.5pt;
+  padding: 1.2mm 3.5mm;
+  margin: 1mm 0 1.5mm;
+}
+
+.ex-item {
+  padding: 1.6mm 2.2mm;
+  font-size: 9.5pt;
+  line-height: 1.48;
+}
+
+.ex-item.striped {
+  background: var(--ex-stripe);
+}
+
+.ex-item.deep-striped {
+  background: var(--deep-stripe);
+}
+
+.ex-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 5.5mm;
+  height: 5mm;
+  padding: 0 1mm;
+  background: var(--ex-num-bg);
+  color: #FFFFFF;
+  font-weight: 800;
+  font-size: 8.8pt;
+  margin-left: 1.5mm;
+  vertical-align: baseline;
+  font-variant-numeric: tabular-nums;
+}
+
+.ex-num.deep {
+  background: var(--deep-num-bg);
+}
+
+.calc-key {
+  display: inline-block;
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-family: var(--font-mono);
+  font-size: 8pt;
+  font-weight: 700;
+  background: #6A7276;
+  color: #FFFFFF;
+  padding: 0.3mm 1.5mm;
+  border-radius: 1.2mm;
+  margin: 0 0.5mm;
+}
+
+.ex-photo-float {
+  float: left;
+  width: 34mm;
+  margin: 1mm 0 1.5mm 0;
+  margin-right: 2.5mm;
+  border: 1px solid #6F9E78;
+  background: #FFFFFF;
+  padding: 0.8mm;
+  text-align: center;
+}
+
+.ex-photo-float img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.ex-photo-cap {
+  font-size: 7.5pt;
+  font-weight: 700;
+  color: #2A4D32;
+  margin-top: 0.6mm;
+}
+
+/* ---------- 8. Self-Assessment & Integration (ص 16) ---------- */
+.mcq-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 9pt;
+  text-align: center;
+  margin-bottom: 4.5mm;
+}
+
+.mcq-table th,
+.mcq-table td {
+  border: 1px solid #4E788A;
+  padding: 1.6mm 1.8mm;
+  vertical-align: middle;
+}
+
+.mcq-table thead th {
+  background: #F4F5F2;
+  color: #B44B38;
+  font-weight: 800;
+}
+
+.mcq-q-cell {
+  text-align: right;
+  background: #FFFFFF;
+  width: 34%;
+}
+
+.mcq-c1  { background: var(--assess-col1); width: 17%; }
+.mcq-c2  { background: var(--assess-col2); width: 18%; }
+.mcq-c3  { background: var(--assess-col3); width: 18%; }
+.mcq-ref { background: var(--assess-ref);  width: 13%; font-weight: 700; }
+
+.integration-panel {
+  background: var(--integ-bg);
+  border-radius: 3mm;
+  padding: 3.5mm 4mm;
+  font-size: 9.4pt;
+}
+
+.integ-head {
+  color: #B44B38;
+  font-size: 13pt;
+  font-weight: 900;
+  margin-bottom: 1.5mm;
+}
+
+.integ-story {
+  background: var(--integ-box);
+  padding: 2.8mm 3.5mm;
+  display: grid;
+  grid-template-columns: 1fr 40mm;
+  gap: 3.5mm;
+  align-items: start;
+  margin-bottom: 2.5mm;
+}
+
+.integ-photo img {
+  width: 100%;
+  height: auto;
+  border-radius: 2mm;
+  border: 1.5px solid #FFFFFF;
+  display: block;
+}
+
+.integ-photo-cap {
+  text-align: center;
+  font-size: 8.5pt;
+  font-weight: 700;
+  background: #FFFFFF;
+  margin-top: 1mm;
+  padding: 0.5mm;
+}
+
+/* ---------- 9. ICT Page (ص 18 — أوظّف تكنولوجيات الإعلام والاتصال) ---------- */
+.ict-banner {
+  background: var(--ict-head-bg);
+  color: #B44332;
+  font-weight: 800;
+  font-size: 11.5pt;
+  padding: 1.8mm 3.5mm;
+  margin-bottom: 2.5mm;
+}
+
+.ict-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 9.3pt;
+  margin-bottom: 3.5mm;
+}
+
+.ict-table th,
+.ict-table td {
+  border: 1px solid var(--ict-border);
+  padding: 2.5mm 3mm;
+  vertical-align: top;
+}
+
+.ict-table th {
+  background: var(--ict-head-bg);
+  color: #2B203B;
+  font-weight: 800;
+  text-align: center;
+}
+
+.sheet-grid {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 8.2pt;
+  margin: 2mm 0;
+  background: #FFFFFF;
+  text-align: center;
+}
+
+.sheet-grid th,
+.sheet-grid td {
+  border: 1px solid #9FA5AB;
+  padding: 0.8mm 1.5mm;
+}
+
+.sheet-grid th {
+  background: #EAECEF;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: #333;
+}
+
+.sheet-grid .sheet-row-hl {
+  background: #D7EFE6;
+  font-weight: 700;
+}
+
+.sheet-grid .sheet-col-hl {
+  background: #F4E082;
+}
+
+/* ---------- 10. Chapter 2 Rose Accents & Callouts ---------- */
+.tab-rose {
+  background: #F4D8E7;
+  color: #B93572;
+}
+
+.ch2-rose .activity-num,
+.ch2-rose .know-num {
+  background: #C43A78;
+}
+
+.ch2-rose .activity-title,
+.ch2-rose .activity-subhead,
+.ch2-rose .know-title {
+  color: #B93572;
+}
+
+.ch2-rose .activity-rule,
+.ch2-rose .know-rule {
+  background: #C43A78;
+}
+
+.ch2-rose .act-table th {
+  background: #F4D5E5;
+}
+
+.ch2-rose .act-table th,
+.ch2-rose .act-table td {
+  border-color: #C43A78;
+}
+
+.ch2-rose .know-box {
+  background: #F7E1EE;
+}
+
+.side-callout {
+  background: #BCE6F2;
+  color: #142830;
+  padding: 2mm 3.5mm;
+  font-weight: 700;
+  font-size: 9.4pt;
+  border-right: 3px solid #2C869B;
+  margin: 1.5mm 0;
+  display: inline-block;
+}
+
+.geogebra-icon {
+  display: inline-block;
+  border: 1px solid #6E767E;
+  background: #FFFFFF;
+  padding: 0.4mm 1.5mm;
+  border-radius: 1.5px;
+  font-family: var(--font-mono);
+  font-size: 8pt;
+  vertical-align: middle;
+  margin: 0 0.8mm;
+}
+
+
+
+/* ==========================================================================
+   Authentic 1AS-ST ONPS Chapter Opener Overrides (Overrides inherited 4AM peach)
+   Matches official 1AS Sciences & Technologies printed A4 textbook:
+   - Pale blue-grey sheet (#D8E8EE)
+   - Full-bleed slate-teal top title banner (#6CA6B8) + magenta corner tab (#B83B78)
+   - Flat unboxed "الكفاءات المستهدفة" directly on sheet (ZERO peach box)
+   - Clean archival historical text block separated by thin rule
+   ========================================================================== */
+.opener-page {
+  background: #D8E8EE !important;
+  padding-top: 0 !important;
+  padding-inline: 14mm !important;
+  padding-bottom: 12mm !important;
+}
+
+.opener-page > .opener-header {
+  position: relative;
+  margin: 0 -14mm 5mm !important;
+  padding: 5.5mm 16mm !important;
+  background: linear-gradient(180deg, #88B9CA 0%, #6CA6B8 100%) !important;
+  border-bottom: 1.5px solid #4F889B !important;
+  justify-content: center !important;
+}
+
+.opener-page > .opener-header::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 19mm;
+  height: 100%;
+  background: #B83B78;
+}
+
+.opener-page .opener-title-bar {
+  background: transparent !important;
+  color: #142A4A !important;
+  border-radius: 0 !important;
+  text-align: center !important;
+  font-size: 16pt !important;
+  font-weight: 800 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.opener-page .objectives-box {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 0 2mm 4mm !important;
+  margin-bottom: 4mm !important;
+  border-bottom: 1px solid #88A9B8 !important;
+}
+
+.opener-page .objectives-head {
+  background: transparent !important;
+  color: #1B3B6F !important;
+  font-size: 11.5pt !important;
+  font-weight: 800 !important;
+  padding: 0 0 2mm !important;
+  margin: 0 !important;
+  text-align: right !important;
+}
+
+.opener-page .objectives-list {
+  margin: 0 !important;
+  padding-right: 5mm !important;
+  font-size: 9.2pt !important;
+  line-height: 1.62 !important;
+  color: #141413 !important;
+}
+
+.opener-page .objectives-list li {
+  margin-bottom: 0.6mm !important;
+}
+
+.opener-page .history-card {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 2mm 1mm 0 !important;
+  font-size: 8.9pt !important;
+  line-height: 1.64 !important;
+  color: #1B1B1A !important;
+}
+
+.opener-page .history-card figure img {
+  max-height: 44mm;
+  width: auto;
+  object-fit: cover;
+  border: 1px solid #6E828E !important;
+}

@@ -1,0 +1,1926 @@
+<!-- ========================================================================
+     QED 2AS Digital Textbook — الباب 2: الدوال كثيرات الحدود (ص 35 إلى 41)
+     Source: كتاب الرياضيات للسنة الثانية ثانوي (علوم تجريبية · رياضيات · تقني رياضي) — ONPS
+     ======================================================================== -->
+
+<!-- ==================== ص 35 — افتتاحية المحور 2 ==================== -->
+<div class="page-spread" id="page-p035" data-page-label="ص 35 — الدوال كثيرات الحدود">
+  <section class="textbook-page opener-page" aria-label="الصفحة 35" style="background:linear-gradient(180deg,#DFDFDF 0%,#ECECEC 100%);padding:14mm 14mm 16mm !important;display:flex;flex-direction:column;justify-content:space-between;">
+    <div>
+      <!-- الرأس: الشعار الهندسي + عنوان المحور -->
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8mm;margin-bottom:6mm;">
+        <div style="flex:1;text-align:center;">
+          <h1 style="font-family:var(--font-display);font-size:24pt;font-weight:800;color:#2E5E7A;margin:0;line-height:1.35 !important;">
+            الدوال كثيرات الحدود<br>مسائل الدرجة الثانية
+          </h1>
+        </div>
+        <div style="flex:none;">
+          <svg viewBox="0 0 140 90" width="130" height="84" aria-label="شعار المحور الثاني">
+            <polygon points="70,6 132,45 70,84 8,45" fill="none" stroke="#8C6D9B" stroke-width="1"/>
+            <polygon points="70,15 118,45 70,75 22,45" fill="none" stroke="#8C6D9B" stroke-width="0.9"/>
+            <polygon points="70,24 104,45 70,66 36,45" fill="none" stroke="#8C6D9B" stroke-width="0.9"/>
+            <line x1="70" y1="6" x2="70" y2="84" stroke="#6B7FA6" stroke-width="1"/>
+            <line x1="8" y1="45" x2="132" y2="45" stroke="#6B7FA6" stroke-width="1"/>
+            <line x1="39" y1="25.5" x2="101" y2="64.5" stroke="#9B7BA8" stroke-width="0.8"/>
+            <line x1="101" y1="25.5" x2="39" y2="64.5" stroke="#9B7BA8" stroke-width="0.8"/>
+            <circle cx="70" cy="45" r="16" fill="#E8E4F0" stroke="#6D5D8A" stroke-width="1.2"/>
+            <text x="70" y="51" text-anchor="middle" font-family="var(--font-display)" font-size="16" font-weight="800" fill="#1E3A5F">2</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- الكفاءات المستهدفة + مثلث الكرخي -->
+      <div style="display:grid;grid-template-columns:1.05fr 0.95fr;gap:6mm;align-items:start;margin-bottom:5mm;">
+        <div>
+          <h2 style="font-family:var(--font-display);font-size:15pt;font-weight:800;color:#2E5E7A;text-align:center;margin:0 0 3mm;">الكفاءات المستهدفة</h2>
+          <div style="border:1.5px solid #4C4B47;border-radius:10mm;padding:5mm 6mm;background:rgba(255,255,255,0.45);font-size:10.5pt;line-height:1.8 !important;">
+            <ul style="list-style:none;margin:0;padding:0;">
+              <li style="position:relative;padding-right:5.5mm;margin-bottom:3mm;">
+                <span style="position:absolute;right:0;top:1.5mm;color:#B84A39;font-size:9pt;">◀</span>
+                التعرف على دالة كثير حدود و على درجتها.
+              </li>
+              <li style="position:relative;padding-right:5.5mm;">
+                <span style="position:absolute;right:0;top:1.5mm;color:#B84A39;font-size:9pt;">◀</span>
+                حل مسائل تستخدم فيها معادلات أو متراجحات من الدرجة الثانية.
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div style="text-align:center;">
+          <div style="border:1.5px solid #4C4B47;background:#F7F5EE;padding:2.5mm;display:inline-block;width:100%;box-sizing:border-box;">
+            <svg viewBox="0 0 260 190" width="100%" height="155" aria-label="مثلث الكرخي لنشر (a+b)^n">
+              <rect x="2" y="2" width="256" height="186" fill="#FAF7F0" stroke="#333330" stroke-width="1.2"/>
+              <g stroke="#55524B" stroke-width="0.7" fill="none">
+                <line x1="2" y1="24" x2="258" y2="24"/>
+                <line x1="2" y1="40" x2="258" y2="40"/>
+                <line x1="2" y1="56" x2="258" y2="56"/>
+                <line x1="2" y1="72" x2="258" y2="72"/>
+                <line x1="2" y1="88" x2="258" y2="88"/>
+                <line x1="2" y1="104" x2="258" y2="104"/>
+                <line x1="2" y1="120" x2="258" y2="120"/>
+                <line x1="2" y1="136" x2="258" y2="136"/>
+                <line x1="2" y1="152" x2="258" y2="152"/>
+                <line x1="2" y1="168" x2="258" y2="168"/>
+                <line x1="234" y1="24" x2="234" y2="188"/>
+                <line x1="210" y1="24" x2="210" y2="188"/>
+                <line x1="186" y1="24" x2="186" y2="188"/>
+                <line x1="162" y1="24" x2="162" y2="188"/>
+                <line x1="138" y1="24" x2="138" y2="188"/>
+                <line x1="114" y1="24" x2="114" y2="188"/>
+                <line x1="90" y1="24" x2="90" y2="188"/>
+                <line x1="66" y1="24" x2="66" y2="188"/>
+                <line x1="42" y1="24" x2="42" y2="188"/>
+              </g>
+              <g font-family="var(--font-ar)" font-size="8.5" fill="#2A2926" text-anchor="middle">
+                <text x="130" y="16" font-weight="700">جدول الكرخي لمعاملات نشر ذي الحدين</text>
+                <!-- الصف 1 -->
+                <text x="246" y="35">1</text><text x="222" y="35">1</text><text x="198" y="35">1</text><text x="174" y="35">1</text><text x="150" y="35">1</text><text x="126" y="35">1</text><text x="102" y="35">1</text><text x="78" y="35">1</text><text x="54" y="35">1</text><text x="22" y="35">1</text>
+                <!-- الصف 2 -->
+                <text x="246" y="51">1</text><text x="222" y="51">2</text><text x="198" y="51">3</text><text x="174" y="51">4</text><text x="150" y="51">5</text><text x="126" y="51">6</text><text x="102" y="51">7</text><text x="78" y="51">8</text><text x="54" y="51">9</text><text x="22" y="51">10</text>
+                <!-- الصف 3 -->
+                <text x="222" y="67">1</text><text x="198" y="67">3</text><text x="174" y="67">6</text><text x="150" y="67">10</text><text x="126" y="67">15</text><text x="102" y="67">21</text><text x="78" y="67">28</text><text x="54" y="67">36</text><text x="22" y="67">45</text>
+                <!-- الصف 4 -->
+                <text x="198" y="83">1</text><text x="174" y="83">4</text><text x="150" y="83">10</text><text x="126" y="83">20</text><text x="102" y="83">35</text><text x="78" y="83">56</text><text x="54" y="83">84</text><text x="22" y="83">120</text>
+                <!-- الصف 5 -->
+                <text x="174" y="99">1</text><text x="150" y="99">5</text><text x="126" y="99">15</text><text x="102" y="99">35</text><text x="78" y="99">70</text><text x="54" y="99">126</text><text x="22" y="99">210</text>
+                <!-- الصف 6 -->
+                <text x="150" y="115">1</text><text x="126" y="115">6</text><text x="102" y="115">21</text><text x="78" y="115">56</text><text x="54" y="115">126</text><text x="22" y="115">252</text>
+                <!-- الصف 7 -->
+                <text x="126" y="131">1</text><text x="102" y="131">7</text><text x="78" y="131">28</text><text x="54" y="131">84</text><text x="22" y="131">210</text>
+                <!-- الصف 8 -->
+                <text x="102" y="147">1</text><text x="78" y="147">8</text><text x="54" y="147">36</text><text x="22" y="147">120</text>
+                <!-- الصف 9 -->
+                <text x="78" y="163">1</text><text x="54" y="163">9</text><text x="22" y="163">45</text>
+                <!-- الصف 10 -->
+                <text x="54" y="179">1</text><text x="22" y="179">10</text>
+              </g>
+            </svg>
+          </div>
+          <div style="color:#9E3C2D;font-weight:700;font-size:10.5pt;margin-top:2mm;">
+            مثلث الكرخي لنشر <span class="math-inline" dir="ltr">$(a+b)^n$</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- نبذة تاريخية: أبو بكر الكرخي (الكرجي) -->
+      <div style="margin-top:2mm;">
+        <h3 style="font-family:var(--font-display);font-size:12.5pt;font-weight:800;color:#9E3C2D;margin:0 0 2.5mm 4mm;padding-right:4mm;">أبو بكر الكرخي (الكرجي)</h3>
+        <article style="border:1.5px solid #4C4B47;border-radius:10mm;padding:5.5mm 6.5mm;background:rgba(255,255,255,0.35);font-size:10pt;line-height:1.75 !important;text-align:justify;">
+          <p style="margin:0 0 2.5mm;">
+            هو أبو بكر محمد بن الحسن الكرخي . ولد في كرخ إحدى ضواحي بغداد، ولا يعرف تاريخ ولادته ويعد أحد كبار الرياضياتيين العرب . اهتم الكرخي اهتماماً كبيراً بعلمي الحساب والجبر إلا أنه لم يكن ميالاً لاستعمال الأرقام بل كان يثبت الأعداد مكتوبة بالأحرف على الطريقة اليونانية. اعتمد في أعماله على مؤلفات الخوارزمي خاصة في الجبر ولكنه زاد عليه في المعادلات والإكثار من البراهين سواء في الطول أو في درجات المعادلات .
+          </p>
+          <p style="margin:0;">
+            أوجد الكرخي في كتابه ( البديع في الجبر والمقابلة ) طرقاً جديدة لإيجاد القيم التقريبية للأعداد والكميات التي لا يمكن استخراج جذورها واستعمل في ذلك طرقاً جبرية تدل على قوة الفكر وسعة العقل ومعرفة تامة بعلم الجبر ، ومن أشهر كتب الكرخي كتاب ( الفخري في الجبر والمقابلة ) الذي اشتمل على نظريات جديدة لم يسبقه إليها أحد ، تدل على أصالة الكرخي في التفكير ومنها ( أن العدد الذي لو أضيف إليه مربع لكان الناتج مربعاً ولو طرح منه مربعه لكان الناتج مربعاً ) كما استنبط الكرخي قانوناً جديداً لإيجاد الجذر التربيعي . وفي كتاب ( الكافي في الحساب ) أوجد الكرخي حلولاً متنوعة وفريدة لمعادلات الدرجة الثانية . وتوفي الكرخي في عام 1020م.
+          </p>
+        </article>
+      </div>
+    </div>
+
+    <footer class="page-footer" style="text-align:center;font-weight:800;font-size:10.5pt;padding-top:3mm;">
+      <span class="page-num">35</span>
+    </footer>
+  </section>
+</div>
+
+<!-- ==================== ص 36 — أنشطة ==================== -->
+<div class="page-spread" id="page-p036" data-page-label="ص 36 — الدوال كثيرات الحدود">
+  <section class="textbook-page" aria-label="الصفحة 36" style="background:linear-gradient(180deg,#DFDFDF 0%,#ECECEC 100%);padding:0 14mm 12mm;display:flex;flex-direction:column;justify-content:space-between;">
+    <div>
+      <!-- ترويسة الصفحة -->
+      <header style="display:flex;align-items:flex-start;justify-content:space-between;margin:0 -14mm 5mm;">
+        <div style="width:14mm;"></div>
+        <div style="background:#4E8B2C;color:#fff;padding:2.5mm 16mm;border-bottom-left-radius:10mm;border-bottom-right-radius:10mm;font-family:var(--font-display);font-size:16pt;font-weight:800;">
+          أنشطة
+        </div>
+        <div style="padding:2mm 4mm;">
+          <span style="display:inline-flex;align-items:center;justify-content:center;width:9mm;height:9mm;border-radius:50%;background:#A8C6B5;border:1.5px solid #6D5D8A;font-weight:800;font-size:11pt;color:#1B1B1A;">2</span>
+        </div>
+      </header>
+
+      <!-- نشاط أول -->
+      <div class="activity-block" style="margin-bottom:5mm;">
+        <div style="display:flex;justify-content:flex-start;margin-bottom:2.5mm;">
+          <span style="background:#D9C9BC;border:1.2px solid #5C554E;padding:1mm 5mm;font-family:var(--font-display);font-size:12.5pt;font-weight:800;color:#1B1B1A;">نشاط أول</span>
+        </div>
+        <div style="padding-right:10mm;font-size:10.2pt;">
+          <p style="margin-bottom:1.5mm;"><span class="math-inline" dir="ltr">$x$</span> عدد حقيقي.</p>
+          <p style="margin-bottom:1.5mm;">1. أنشر و بسط ثم رتب العبارة: <span class="math-inline" dir="ltr">$(x^3 + 2x + 1)(x^2 + 1)$</span></p>
+          <p style="margin-bottom:0;">2. هل العدد <span class="math-inline" dir="ltr">$103121$</span> أولي ؟</p>
+        </div>
+      </div>
+
+      <!-- نشاط ثاني -->
+      <div class="activity-block" style="margin-bottom:5mm;">
+        <div style="display:flex;justify-content:flex-start;margin-bottom:2.5mm;">
+          <span style="background:#D9C9BC;border:1.2px solid #5C554E;padding:1mm 5mm;font-family:var(--font-display);font-size:12.5pt;font-weight:800;color:#1B1B1A;">نشاط ثاني</span>
+        </div>
+        <div style="font-size:10.2pt;">
+          <p style="margin-bottom:2mm;">
+            نعتبر الدالة <span class="math-inline" dir="ltr">$f$</span> المعرفة على <span class="math-inline" dir="ltr">$\mathbb{R}$</span> كما يلي: <span class="math-inline" dir="ltr">$f(x) = x^2 + 6x + 5$</span> و ليكن <span class="math-inline" dir="ltr">$(C_f)$</span> تمثيلها البياني في معلم <span class="math-inline" dir="ltr">$(O, I, J)$</span> .
+          </p>
+          <div style="padding-right:10mm;">
+            <p style="margin-bottom:1.5mm;">1. تحقق أن من أجل كل عدد حقيقي <span class="math-inline" dir="ltr">$x$</span> لدينا:</p>
+            <div class="math-display" dir="ltr" style="margin:1.5mm 0 2.5mm;">
+              $$f(x) = (x+1)(x+5) \qquad \text{و} \qquad f(x) = (x+3)^2 - 4$$
+            </div>
+            <p style="margin-bottom:2mm;">2. باستعمال عبارة <span class="math-inline" dir="ltr">$f(x)$</span> المناسبة حل في <span class="math-inline" dir="ltr">$\mathbb{R}$</span> المعادلات ذات المجهول <span class="math-inline" dir="ltr">$x$</span> التالية:</p>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:2mm 4mm;margin:1.5mm 0 2.5mm;">
+              <div>أ) <span class="math-inline" dir="ltr">$f(x) = 0$</span></div>
+              <div>ب) <span class="math-inline" dir="ltr">$f(x) = 5$</span></div>
+              <div>جـ) <span class="math-inline" dir="ltr">$f(x) + 3 = 0$</span></div>
+              <div>د) <span class="math-inline" dir="ltr">$f(x) = x + 1$</span></div>
+              <div>هـ) <span class="math-inline" dir="ltr">$f(x) = -4$</span></div>
+              <div>و) <span class="math-inline" dir="ltr">$f(x) + 20 = 0$</span></div>
+            </div>
+            <p style="margin-bottom:0;">ماذا تمثل حلول كل معادلة من المعادلات السابقة ؟</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- نشاط ثالث -->
+      <div class="activity-block" style="margin-bottom:2mm;">
+        <div style="display:flex;justify-content:flex-start;margin-bottom:2.5mm;">
+          <span style="background:#D9C9BC;border:1.2px solid #5C554E;padding:1mm 5mm;font-family:var(--font-display);font-size:12.5pt;font-weight:800;color:#1B1B1A;">نشاط ثالث</span>
+        </div>
+        <div style="display:grid;grid-template-columns:1.15fr 0.85fr;gap:5mm;align-items:start;">
+          <div style="font-size:10pt;">
+            <p style="margin-bottom:1.5mm;">
+              نعتبر في معلم <span class="math-inline" dir="ltr">$(O ; \vec{i}, \vec{j})$</span> المنحني <span class="math-inline" dir="ltr">$(P)$</span> ذا المعادلة: <span class="math-inline" dir="ltr">$y = (x-1)^2 - 3$</span>
+            </p>
+            <p style="text-align:center;margin-bottom:2mm;">( أنظر الشكل المقابل )</p>
+            <div style="padding-right:4mm;">
+              <p style="margin-bottom:2mm;">1. عين شعاع الانسحاب الذي يسمح بالانتقال من القطع المكافئ ذي المعادلة <span class="math-inline" dir="ltr">$y = x^2$</span> إلى المنحني <span class="math-inline" dir="ltr">$(P)$</span></p>
+              <p style="margin-bottom:1mm;">2. حل جبريا في <span class="math-inline" dir="ltr">$\mathbb{R}$</span> المعادلة ذات المجهول <span class="math-inline" dir="ltr">$x$</span> التالية:</p>
+              <div class="math-display" dir="ltr" style="margin:1mm 0;">$$(x-1)^2 - 3 = 0$$</div>
+              <p style="margin-bottom:2mm;">اشرح كيف يمكن إيجاد حلول المعادلة السابقة بيانيا.</p>
+              <p style="margin-bottom:1mm;">3. باستعمال المنحني <span class="math-inline" dir="ltr">$(P)$</span> و النتائج السابقة عين في <span class="math-inline" dir="ltr">$\mathbb{R}$</span> حلول المتراجحة:</p>
+              <div class="math-display" dir="ltr" style="margin:1mm 0;">$$(x-1)^2 - 3 < 0$$</div>
+              <p style="margin-bottom:1mm;">4. استنتج في <span class="math-inline" dir="ltr">$\mathbb{R}$</span> حلول المتراجحة ذات المجهول <span class="math-inline" dir="ltr">$x$</span> التالية:</p>
+              <div class="math-display" dir="ltr" style="margin:1mm 0;">$$(x-1)^2 - 3 \ge 0$$</div>
+              <p style="margin-bottom:0;">تحقق جبريا .</p>
+            </div>
+          </div>
+
+          <div style="background:#FFFFFF;border:1.5px solid #4C4B47;padding:2mm;">
+            <svg viewBox="0 0 265 322" width="100%" height="auto" aria-label="التمثيل البياني للمنحني y = (x-1)^2 - 3">
+              <defs>
+                <clipPath id="p036-grid-clip">
+                  <rect x="24" y="16" width="220" height="292"/>
+                </clipPath>
+              </defs>
+              <!-- خلفية الشبكة -->
+              <rect x="24" y="16" width="220" height="292" fill="#FBFBFB" stroke="#6E7478" stroke-width="1"/>
+              <!-- خطوط الشبكة الثانوية (0.5) -->
+              <g stroke="#DCE2E5" stroke-width="0.6">
+                <line x1="44" y1="16" x2="44" y2="308"/><line x1="64" y1="16" x2="64" y2="308"/>
+                <line x1="84" y1="16" x2="84" y2="308"/><line x1="104" y1="16" x2="104" y2="308"/>
+                <line x1="124" y1="16" x2="124" y2="308"/><line x1="144" y1="16" x2="144" y2="308"/>
+                <line x1="164" y1="16" x2="164" y2="308"/><line x1="184" y1="16" x2="184" y2="308"/>
+                <line x1="204" y1="16" x2="204" y2="308"/><line x1="224" y1="16" x2="224" y2="308"/>
+                <line x1="24" y1="36" x2="244" y2="36"/><line x1="24" y1="52" x2="244" y2="52"/>
+                <line x1="24" y1="68" x2="244" y2="68"/><line x1="24" y1="84" x2="244" y2="84"/>
+                <line x1="24" y1="100" x2="244" y2="100"/><line x1="24" y1="116" x2="244" y2="116"/>
+                <line x1="24" y1="132" x2="244" y2="132"/><line x1="24" y1="148" x2="244" y2="148"/>
+                <line x1="24" y1="164" x2="244" y2="164"/><line x1="24" y1="180" x2="244" y2="180"/>
+                <line x1="24" y1="196" x2="244" y2="196"/><line x1="24" y1="212" x2="244" y2="212"/>
+                <line x1="24" y1="228" x2="244" y2="228"/><line x1="24" y1="244" x2="244" y2="244"/>
+                <line x1="24" y1="260" x2="244" y2="260"/><line x1="24" y1="276" x2="244" y2="276"/>
+                <line x1="24" y1="292" x2="244" y2="292"/>
+              </g>
+              <!-- خطوط الشبكة الرئيسية (1) -->
+              <g stroke="#B8C0C6" stroke-width="0.9">
+                <line x1="64" y1="16" x2="64" y2="308"/>
+                <line x1="104" y1="16" x2="104" y2="308"/>
+                <line x1="144" y1="16" x2="144" y2="308"/>
+                <line x1="184" y1="16" x2="184" y2="308"/>
+                <line x1="224" y1="16" x2="224" y2="308"/>
+                <line x1="24" y1="36" x2="244" y2="36"/>
+                <line x1="24" y1="68" x2="244" y2="68"/>
+                <line x1="24" y1="100" x2="244" y2="100"/>
+                <line x1="24" y1="132" x2="244" y2="132"/>
+                <line x1="24" y1="164" x2="244" y2="164"/>
+                <line x1="24" y1="196" x2="244" y2="196"/>
+                <line x1="24" y1="228" x2="244" y2="228"/>
+                <line x1="24" y1="260" x2="244" y2="260"/>
+                <line x1="24" y1="292" x2="244" y2="292"/>
+              </g>
+              <!-- المحوران -->
+              <line x1="24" y1="196" x2="244" y2="196" stroke="#1B1B1A" stroke-width="1.3"/>
+              <line x1="104" y1="16" x2="104" y2="308" stroke="#1B1B1A" stroke-width="1.3"/>
+              <!-- أسهم المحورين -->
+              <polyline points="239,193 244,196 239,199" fill="none" stroke="#1B1B1A" stroke-width="1.2"/>
+              <polyline points="101,21 104,16 107,21" fill="none" stroke="#1B1B1A" stroke-width="1.2"/>
+              <!-- المنحني y = (x-1)^2 - 3 -->
+              <path d="M 28 22.88 Q 136 524 244 92" fill="none" stroke="#C83E2B" stroke-width="2" clip-path="url(#p036-grid-clip)"/>
+              <!-- التسميات والأرقام -->
+              <g font-family="var(--font-mono)" font-size="10" fill="#1B1B1A">
+                <text x="239" y="209" font-style="italic" font-weight="700">x</text>
+                <text x="93" y="25" font-style="italic" font-weight="700">y</text>
+                <!-- أرقام محور الفواصل -->
+                <text x="64" y="209" text-anchor="middle">-1</text>
+                <text x="96" y="209" text-anchor="middle">0</text>
+                <text x="144" y="209" text-anchor="middle">1</text>
+                <text x="184" y="209" text-anchor="middle">2</text>
+                <text x="224" y="209" text-anchor="middle">3</text>
+                <!-- أرقام محور التراتيب -->
+                <text x="98" y="39" text-anchor="end">5</text>
+                <text x="98" y="71" text-anchor="end">4</text>
+                <text x="98" y="103" text-anchor="end">3</text>
+                <text x="98" y="135" text-anchor="end">2</text>
+                <text x="98" y="167" text-anchor="end">1</text>
+                <text x="98" y="231" text-anchor="end">-1</text>
+                <text x="98" y="263" text-anchor="end">-2</text>
+                <text x="98" y="295" text-anchor="end">-3</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="page-footer" style="text-align:center;font-weight:800;font-size:10.5pt;padding-top:2mm;">
+      <span class="page-num">36</span>
+    </footer>
+  </section>
+</div>
+
+<!-- ==================== ص 37 — أنشطة ==================== -->
+<div class="page-spread" id="page-p037" data-page-label="ص 37 — الدوال كثيرات الحدود">
+  <section class="textbook-page" aria-label="الصفحة 37" style="background:linear-gradient(180deg,#DFDFDF 0%,#ECECEC 100%);padding:0 14mm 12mm;display:flex;flex-direction:column;justify-content:space-between;">
+    <div>
+      <!-- ترويسة الصفحة -->
+      <header style="display:flex;align-items:flex-start;justify-content:space-between;margin:0 -14mm 4mm;">
+        <div style="padding:2mm 4mm;">
+          <span style="display:inline-flex;align-items:center;justify-content:center;width:9mm;height:9mm;border-radius:50%;background:#A8C6B5;border:1.5px solid #6D5D8A;font-weight:800;font-size:11pt;color:#1B1B1A;">2</span>
+        </div>
+        <div style="background:#4E8B2C;color:#fff;padding:2.5mm 16mm;border-bottom-left-radius:10mm;border-bottom-right-radius:10mm;font-family:var(--font-display);font-size:16pt;font-weight:800;">
+          أنشطة
+        </div>
+        <div style="width:14mm;"></div>
+      </header>
+
+      <!-- نشاط رابع -->
+      <div class="activity-block" style="margin-bottom:4mm;">
+        <div style="display:flex;justify-content:flex-start;margin-bottom:2mm;">
+          <span style="background:#D9C9BC;border:1.2px solid #5C554E;padding:1mm 5mm;font-family:var(--font-display);font-size:12.5pt;font-weight:800;color:#1B1B1A;">نشاط رابع</span>
+        </div>
+        <p style="margin-bottom:2mm;font-size:10pt;">
+          ورد في كتاب " المختصر في حساب الجبر و المقابلة " لمحمد ابن موسى الخوارزمي ما يلي:
+        </p>
+        <blockquote style="margin:0 0 3mm;padding:2.5mm 4mm;background:rgba(255,255,255,0.4);border-right:3px solid #6D5D8A;font-size:9.8pt;line-height:1.65 !important;text-align:justify;">
+          "... و أما الجذور و العدد التي تعدل الأموال فنحو قولك ثلاثة أجذار و أربعة من العدد يعدل مالا فبابه أن تنصف الأجذار فتكون واحدا و نصف فاضربها في مثلها فتكون اثنين و ربعا فزدها على الأربعة فتكون ستة و ربعا فخذ جذرها و هو اثنان و نصف فزده على نصف الأجذار و هو واحد و نصف فتكون أربعة و هو جذر المال و المال ستة عشر. و كل ما كان أكثر من مال أو أقل فاردده إلى مال واحد ... "
+        </blockquote>
+
+        <div style="padding-right:6mm;font-size:9.9pt;">
+          <p style="margin-bottom:1.5mm;">
+            1. علما أن في النص السابق يعنى بالمال <span class="math-inline" dir="ltr">$x^2$</span> و بجذر المال <span class="math-inline" dir="ltr">$x$</span> تحقق أن المعادلات المشار إليها في النص هي من الشكل: "<span class="math-inline" dir="ltr">$bx + c = ax^2$</span>" و أن المثال المذكور هو : "<span class="math-inline" dir="ltr">$3x + 4 = x^2$</span>"
+          </p>
+          <p style="margin-bottom:1.5mm;">
+            2. أكتب باستعمال الرموز حل المعادلة <span class="math-inline" dir="ltr">$3x + 4 = x^2$</span> المقدم من قبل الخوارزمي - كلاميا -
+          </p>
+          <p style="margin-bottom:1.5mm;">
+            3. أعط حسب الخوارزمي في الحالة العامة صيغة الحل الموجب للمعادلات من الشكل: <span class="math-inline" dir="ltr">$bx + c = x^2$</span>
+          </p>
+          <p style="margin-bottom:1.5mm;">
+            <span style="color:#9E3C2D;font-weight:800;text-decoration:underline;">تطبيق:</span> عين الحل الموجب لكل من المعادلتين: <span class="math-inline" dir="ltr">$4x + 5 = x^2$</span> و <span class="math-inline" dir="ltr">$3x + 20 = 2x^2$</span>
+          </p>
+          <p style="margin-bottom:2mm;">
+            4. لتبرير الحل المقدم كلاميا للمعادلة <span class="math-inline" dir="ltr">$3x + 4 = x^2$</span> استعان الخوارزمي بالشكل الهندسي الموالي. كيف أنجز ذلك ؟
+          </p>
+        </div>
+
+        <!-- الشكل الهندسي + المعطيات -->
+        <div style="display:grid;grid-template-columns:0.85fr 1.15fr;gap:5mm;align-items:center;margin-top:2mm;">
+          <div style="padding-right:4mm;font-size:9.8pt;">
+            <div style="color:#9E3C2D;font-weight:800;text-decoration:underline;margin-bottom:2mm;">المعطيات :</div>
+            <div style="display:flex;flex-direction:column;gap:1.5mm;">
+              <div><span class="math-inline" dir="ltr">$ABCD$</span> مربع</div>
+              <div><span class="math-inline" dir="ltr">$AB = x$</span></div>
+              <div><span class="math-inline" dir="ltr">$EC = 3$</span></div>
+              <div><span class="math-inline" dir="ltr">$F$</span> منتصف القطعة <span class="math-inline" dir="ltr">$[EC]$</span></div>
+              <div><span class="math-inline" dir="ltr">$EFGH$</span> مربع</div>
+              <div><span class="math-inline" dir="ltr">$GI = BE$</span></div>
+            </div>
+          </div>
+
+          <div style="text-align:center;">
+            <svg viewBox="0 0 265 245" width="235" height="218" aria-label="الشكل الهندسي للخوارزمي">
+              <!-- المربع الكبير ABCD -->
+              <rect x="30" y="20" width="200" height="200" fill="#76BFCF" stroke="#1B1B1A" stroke-width="1.3"/>
+              <!-- المستطيل الأصفر العلوي AKJL -->
+              <rect x="30" y="20" width="85" height="30" fill="#E6CE52" stroke="#1B1B1A" stroke-width="1.1"/>
+              <!-- المستطيل الأصفر الداخلي JIGH -->
+              <rect x="115" y="50" width="30" height="85" fill="#E6CE52" stroke="#1B1B1A" stroke-width="1.1"/>
+              <!-- المربع الأخضر EFGH -->
+              <rect x="145" y="50" width="85" height="85" fill="#4E9D67" stroke="#1B1B1A" stroke-width="1.1"/>
+              <!-- الخطوط المحددة -->
+              <line x1="30" y1="50" x2="230" y2="50" stroke="#1B1B1A" stroke-width="1.1"/>
+              <line x1="115" y1="20" x2="115" y2="135" stroke="#1B1B1A" stroke-width="1.1"/>
+              <line x1="115" y1="135" x2="230" y2="135" stroke="#1B1B1A" stroke-width="1.1"/>
+              <!-- التسميات -->
+              <g font-family="var(--font-mono)" font-size="10.5" font-weight="700" fill="#1B1B1A">
+                <text x="24" y="15">A</text>
+                <text x="112" y="15">K</text>
+                <text x="230" y="15">B</text>
+                <text x="16" y="54">L</text>
+                <text x="102" y="62">J</text>
+                <text x="143" y="45">H</text>
+                <text x="235" y="54">E</text>
+                <text x="102" y="147">I</text>
+                <text x="142" y="148">G</text>
+                <text x="235" y="139">F</text>
+                <text x="22" y="234">D</text>
+                <text x="230" y="234">C</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- نشاط خامس -->
+      <div class="activity-block" style="margin-bottom:0;">
+        <div style="display:flex;justify-content:flex-start;margin-bottom:2mm;">
+          <span style="background:#D9C9BC;border:1.2px solid #5C554E;padding:1mm 5mm;font-family:var(--font-display);font-size:12.5pt;font-weight:800;color:#1B1B1A;">نشاط خامس</span>
+        </div>
+        <div style="font-size:10pt;">
+          <p style="margin-bottom:2mm;">
+            نعتبر المعادلة ذات المجهول <span class="math-inline" dir="ltr">$x$</span> :
+            <span class="math-inline" dir="ltr">$2x^2 + x - 1 = 0 \quad (*)$</span>
+          </p>
+          <div style="padding-right:8mm;">
+            <p style="margin-bottom:1.5mm;">
+              1. بين أن حل المعادلة <span class="math-inline" dir="ltr">$(*)$</span> يؤول إلى حل المعادلة <span class="math-inline" dir="ltr">$2x + 1 = \frac{1}{x}$</span>
+            </p>
+            <p style="margin-bottom:1.5mm;">
+              2. باستعمال ورق ميليمتري ارسم في معلم <span class="math-inline" dir="ltr">$(O, I, J)$</span> المستقيم ذا المعادلة <span class="math-inline" dir="ltr">$y = 2x + 1$</span> و القطع الزائد <span class="math-inline" dir="ltr">$(H)$</span> ذا المعادلة <span class="math-inline" dir="ltr">$y = \frac{1}{x}$</span>
+            </p>
+            <p style="margin-bottom:0;">
+              3. استنتج بيانيا حلول المعادلة <span class="math-inline" dir="ltr">$(*)$</span> . تحقق من صحة النتائج.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="page-footer" style="text-align:center;font-weight:800;font-size:10.5pt;padding-top:2mm;">
+      <span class="page-num">37</span>
+    </footer>
+  </section>
+</div>
+
+<!-- ==================== ص 38 — الدرس ==================== -->
+<div class="page-spread" id="page-p038" data-page-label="ص 38 — الدوال كثيرات الحدود">
+  <section class="textbook-page" aria-label="الصفحة 38" style="background:linear-gradient(180deg,#DFDFDF 0%,#ECECEC 100%);padding:0 14mm 12mm;display:flex;flex-direction:column;justify-content:space-between;">
+    <div>
+      <!-- ترويسة الصفحة -->
+      <header style="display:flex;align-items:flex-start;justify-content:space-between;margin:0 -14mm 4mm;">
+        <div style="width:14mm;"></div>
+        <div style="background:#6D5D8A;color:#fff;padding:2.5mm 16mm;border-bottom-left-radius:10mm;border-bottom-right-radius:10mm;font-family:var(--font-display);font-size:16pt;font-weight:800;">
+          الدرس
+        </div>
+        <div style="padding:2mm 4mm;">
+          <span style="display:inline-flex;align-items:center;justify-content:center;width:9mm;height:9mm;border-radius:50%;background:#A8C6B5;border:1.5px solid #6D5D8A;font-weight:800;font-size:11pt;color:#1B1B1A;">2</span>
+        </div>
+      </header>
+
+      <!-- عنوان رئيسي -->
+      <div style="display:flex;align-items:center;gap:2.5mm;margin-bottom:3mm;">
+        <span style="color:#8C2D2D;font-size:14pt;font-weight:800;">✦</span>
+        <h2 style="font-family:var(--font-display);font-size:16pt;font-weight:800;color:#2E5E7A;margin:0;border-bottom:1.5px solid #2E5E7A;padding-bottom:0.5mm;">الدوال كثيرات الحدود</h2>
+      </div>
+
+      <!-- 1. الدالة كثير حدود -->
+      <div style="margin-bottom:4mm;">
+        <h3 style="font-family:var(--font-display);font-size:13pt;font-weight:800;color:#1B1B1A;margin:0 0 2.5mm;border-bottom:1px solid #4C4B47;display:inline-block;padding-bottom:0.5mm;">1. الدالة كثير حدود</h3>
+        <div style="background:#C9D6DE;border:1.2px solid #4C4B47;border-radius:5mm;padding:3mm 5mm;margin-bottom:3mm;">
+          <div style="color:#9E3C2D;font-weight:800;font-size:10.5pt;margin-bottom:1.5mm;">تعريف:</div>
+          <p style="margin-bottom:1.5mm;">
+            نسمي دالة كثير حدود ( أو كثير حدود ) كل دالة <span class="math-inline" dir="ltr">$f$</span> معرفة على <span class="math-inline" dir="ltr">$\mathbb{R}$</span> بـ:
+          </p>
+          <div class="math-display" dir="ltr" style="margin:1.5mm 0;">
+            $$f(x) = a_n x^n + a_{n-1} x^{n-1} + \dots + a_1 x + a_0$$
+          </div>
+          <p style="margin-bottom:0;">
+            حيث <span class="math-inline" dir="ltr">$n$</span> عدد طبيعي و <span class="math-inline" dir="ltr">$a_0$</span> ، <span class="math-inline" dir="ltr">$a_1$</span> ، ... ، <span class="math-inline" dir="ltr">$a_n$</span> أعداد حقيقية ثابتة.
+          </p>
+        </div>
+
+        <div style="padding-right:2mm;">
+          <div style="color:#9E3C2D;font-weight:800;font-size:10.5pt;margin-bottom:1.5mm;">أمثلة:</div>
+          <ul style="list-style:square;margin:0;padding-right:7mm;font-size:10pt;">
+            <li style="margin-bottom:1.5mm;">
+              كل دالة ثابتة: <span class="math-inline" dir="ltr">$x \mapsto k$</span> (<span class="math-inline" dir="ltr">$k \in \mathbb{R}$</span>) هي دالة كثير حدود و بصفة خاصة الدالة المعدومة: <span class="math-inline" dir="ltr">$x \mapsto 0$</span> .
+            </li>
+            <li>
+              الدوال: <span class="math-inline" dir="ltr">$x \mapsto 0{,}3x^2 + x - \sqrt{2}$</span> ، <span class="math-inline" dir="ltr">$x \mapsto (x+2)(x^2-2)$</span> ، <span class="math-inline" dir="ltr">$x \mapsto x^5$</span> هي كثيرات حدود.
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 2. درجة كثير حدود -->
+      <div style="margin-bottom:4mm;">
+        <h3 style="font-family:var(--font-display);font-size:13pt;font-weight:800;color:#1B1B1A;margin:0 0 2.5mm;border-bottom:1px solid #4C4B47;display:inline-block;padding-bottom:0.5mm;">2. درجة كثير حدود</h3>
+        <div style="background:#C9D6DE;border:1.2px solid #4C4B47;border-radius:5mm;padding:3mm 5mm;margin-bottom:3mm;">
+          <div style="color:#9E3C2D;font-weight:800;font-size:10.5pt;margin-bottom:1.5mm;">مبرهنة و تعريف:</div>
+          <p style="margin-bottom:1.5mm;">
+            كل دالة كثير حدود غير معدومة <span class="math-inline" dir="ltr">$f$</span> تكتب بطريقة وحيدة على الشكل:
+          </p>
+          <div class="math-display" dir="ltr" style="margin:1.5mm 0;">
+            $$f(x) = a_n x^n + a_{n-1} x^{n-1} + \dots + a_1 x + a_0 \quad \text{مع} \quad a_n \ne 0$$
+          </div>
+          <p style="margin-bottom:0;">
+            يسمى العدد الطبيعي <span class="math-inline" dir="ltr">$n$</span> درجة كثير الحدود <span class="math-inline" dir="ltr">$f$</span> ، تسمى الأعداد <span class="math-inline" dir="ltr">$a_0$</span> ، <span class="math-inline" dir="ltr">$a_1$</span> ، ... ، <span class="math-inline" dir="ltr">$a_n$</span> معاملاته و يسمى <span class="math-inline" dir="ltr">$a_p x^p$</span> الحد الذي درجته <span class="math-inline" dir="ltr">$p$</span> .
+          </p>
+        </div>
+
+        <div style="padding-right:2mm;">
+          <div style="color:#9E3C2D;font-weight:800;font-size:10.5pt;margin-bottom:1.5mm;">أمثلة:</div>
+          <ul style="list-style:square;margin:0 0 2mm;padding-right:7mm;font-size:10pt;">
+            <li style="margin-bottom:1.2mm;">كل دالة ثابتة: <span class="math-inline" dir="ltr">$x \mapsto a_0$</span> (<span class="math-inline" dir="ltr">$a_0 \ne 0$</span>) هي كثير حدود درجته <span class="math-inline" dir="ltr">$0$</span>.</li>
+            <li style="margin-bottom:1.2mm;">كل دالة تآلفية: <span class="math-inline" dir="ltr">$x \mapsto ax + b$</span> (<span class="math-inline" dir="ltr">$a \ne 0$</span>) هي كثير حدود درجته <span class="math-inline" dir="ltr">$1$</span>.</li>
+            <li>كل دالة: <span class="math-inline" dir="ltr">$x \mapsto ax^2 + bx + c$</span> (<span class="math-inline" dir="ltr">$a \ne 0$</span>) هي كثير حدود درجته <span class="math-inline" dir="ltr">$2$</span> ( تسمى أيضا ثلاثي حدود من الدرجة الثانية)</li>
+          </ul>
+          <p style="margin-bottom:0;font-size:10pt;">
+            <span style="color:#9E3C2D;font-weight:800;">ملاحظة:</span> درجة كثير الحدود المعدوم غير معيّنة.
+          </p>
+        </div>
+      </div>
+
+      <!-- 3. تساوي كثيري حدود -->
+      <div style="margin-bottom:0;">
+        <h3 style="font-family:var(--font-display);font-size:13pt;font-weight:800;color:#1B1B1A;margin:0 0 2.5mm;border-bottom:1px solid #4C4B47;display:inline-block;padding-bottom:0.5mm;">3. تساوي كثيري حدود</h3>
+        <div style="background:#C9D6DE;border:1.2px solid #4C4B47;border-radius:5mm;padding:3mm 5mm;margin-bottom:3mm;">
+          <div style="color:#9E3C2D;font-weight:800;font-size:10.5pt;margin-bottom:1.5mm;">مبرهنة:</div>
+          <ul style="list-style:disc;margin:0;padding-right:6mm;font-size:10pt;">
+            <li style="margin-bottom:1.5mm;">يكون كثير حدود معدوما إذا و فقط إذا كانت كل معاملاته معدومة.</li>
+            <li>يكون كثيرا حدود ، غير معدومين، متساويين إذا و فقط إذا كانا من نفس الدرجة و كانت معاملات الحدود من نفس الدرجة متساوية.</li>
+          </ul>
+        </div>
+
+        <div style="padding-right:2mm;font-size:10pt;">
+          <p style="margin-bottom:1.5mm;">
+            <span style="color:#9E3C2D;font-weight:800;">مثال:</span> إذا كان لدينا من أجل كل عدد حقيقي <span class="math-inline" dir="ltr">$x$</span> :
+            <span class="math-inline" dir="ltr">$ax^3 + bx^2 + cx + d = 2x^3 - x + 3$</span>
+          </p>
+          <p style="margin-bottom:0;padding-right:10mm;">
+            فإن: <span class="math-inline" dir="ltr">$a = 2$</span> ، <span class="math-inline" dir="ltr">$b = 0$</span> ، <span class="math-inline" dir="ltr">$c = -1$</span> و <span class="math-inline" dir="ltr">$d = 3$</span> .
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <footer class="page-footer" style="text-align:center;font-weight:800;font-size:10.5pt;padding-top:2mm;">
+      <span class="page-num">38</span>
+    </footer>
+  </section>
+</div>
+
+<!-- ==================== ص 39 — طرائق ==================== -->
+<div class="page-spread" id="page-p039" data-page-label="ص 39 — الدوال كثيرات الحدود">
+  <section class="textbook-page" aria-label="الصفحة 39" style="background:linear-gradient(180deg,#DFDFDF 0%,#ECECEC 100%);padding:0 14mm 12mm;display:flex;flex-direction:column;justify-content:space-between;">
+    <div>
+      <!-- ترويسة الصفحة -->
+      <header style="display:flex;align-items:flex-start;justify-content:space-between;margin:0 -14mm 4mm;">
+        <div style="padding:2mm 4mm;">
+          <span style="display:inline-flex;align-items:center;justify-content:center;width:9mm;height:9mm;border-radius:50%;background:#A8C6B5;border:1.5px solid #6D5D8A;font-weight:800;font-size:11pt;color:#1B1B1A;">2</span>
+        </div>
+        <div style="background:#2D6F9E;color:#fff;padding:2.5mm 16mm;border-bottom-left-radius:10mm;border-bottom-right-radius:10mm;font-family:var(--font-display);font-size:16pt;font-weight:800;">
+          طرائق
+        </div>
+        <div style="width:14mm;"></div>
+      </header>
+
+      <!-- تمرين محلول 1 -->
+      <div class="method-topic" style="margin-bottom:5mm;">
+        <div style="display:flex;justify-content:flex-start;margin-bottom:2mm;">
+          <span style="background:#D9E2B6;border:1.2px solid #4C4B47;padding:1mm 5mm;font-family:var(--font-display);font-size:12pt;font-weight:800;color:#1B1B1A;">تمرين محلول 1</span>
+        </div>
+        <div style="border:1.5px solid #4C4B47;padding:3mm 4.5mm;background:rgba(255,255,255,0.45);margin-bottom:3mm;">
+          <p style="margin-bottom:2mm;font-weight:600;">هل الدوال التالية كثيرات حدود ؟ في حالة الإجابة بنعم حدد درجتها.</p>
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-around;gap:3mm;align-items:center;">
+            <div>أ) <span class="math-inline" dir="ltr">$f(x) = (x-1)(2x^2 + 3)$</span></div>
+            <div>ب) <span class="math-inline" dir="ltr">$g(x) = \dfrac{x^4 + 2x^2 + 1}{x^2 + 1}$</span></div>
+            <div>جـ) <span class="math-inline" dir="ltr">$h(x) = (\sin x)^2 - 3\sin x + 2$</span></div>
+          </div>
+        </div>
+
+        <div style="background:#CDE4C8;border-radius:4mm;padding:2.5mm 4.5mm;margin-bottom:3mm;font-size:9.8pt;">
+          <p style="margin-bottom:1.2mm;">
+            <span style="color:#9E3C2D;font-weight:800;">طريقة:</span> تكون الدالة <span class="math-inline" dir="ltr">$f$</span> كثير حدود إذا أجبنا بنعم على السؤالين التاليين:
+          </p>
+          <p style="margin-bottom:0;">
+            (1) هل <span class="math-inline" dir="ltr">$f$</span> معرفة على <span class="math-inline" dir="ltr">$\mathbb{R}$</span> ؟ &nbsp; (2) هل يمكن كتابة <span class="math-inline" dir="ltr">$f(x)$</span> على الشكل: <span class="math-inline" dir="ltr">$a_n x^n + a_{n-1} x^{n-1} + \dots + a_1 x + a_0$</span> ؟
+          </p>
+        </div>
+
+        <div style="font-size:10pt;">
+          <div style="color:#9E3C2D;font-weight:800;font-size:11pt;border-bottom:1px solid #9E3C2D;display:inline-block;margin-bottom:2mm;">حـــــل:</div>
+          <p style="margin-bottom:1.5mm;">
+            أ) الدالة <span class="math-inline" dir="ltr">$f$</span> معرفة على <span class="math-inline" dir="ltr">$\mathbb{R}$</span> و لدينا من أجل كل عدد حقيقي <span class="math-inline" dir="ltr">$x$</span> :
+            <span class="math-inline" dir="ltr">$f(x) = 2x^3 - 2x^2 + 3x - 3$</span>
+          </p>
+          <p style="margin-bottom:2.5mm;padding-right:10mm;">إذن الدالة <span class="math-inline" dir="ltr">$f$</span> دالة كثير حدود من الدرجة الثالثة.</p>
+
+          <p style="margin-bottom:1.5mm;">
+            ب) الدالة <span class="math-inline" dir="ltr">$g$</span> معرفة على <span class="math-inline" dir="ltr">$\mathbb{R}$</span> لأن من أجل كل عدد حقيقي <span class="math-inline" dir="ltr">$x$</span> ، <span class="math-inline" dir="ltr">$x^2 + 1 \ne 0$</span>
+          </p>
+          <p style="margin-bottom:1.5mm;padding-right:4mm;">
+            لدينا من أجل كل عدد حقيقي <span class="math-inline" dir="ltr">$x$</span> :
+            <span class="math-inline" dir="ltr">$g(x) = \dfrac{(x^2+1)^2}{x^2+1} = x^2 + 1$</span>
+          </p>
+          <p style="margin-bottom:2.5mm;padding-right:10mm;">إذن الدالة <span class="math-inline" dir="ltr">$g$</span> دالة كثير حدود من الدرجة الثانية.</p>
+
+          <p style="margin-bottom:0;">
+            جـ) الدالة <span class="math-inline" dir="ltr">$h$</span> ليست دالة كثير حدود لأنه لا يمكن كتابة <span class="math-inline" dir="ltr">$h(x)$</span> على الشكل: <span class="math-inline" dir="ltr">$a_n x^n + a_{n-1} x^{n-1} + \dots + a_1 x + a_0$</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- تمرين محلول 2 -->
+      <div class="method-topic" style="margin-bottom:0;">
+        <div style="display:flex;justify-content:flex-start;margin-bottom:2mm;">
+          <span style="background:#D9E2B6;border:1.2px solid #4C4B47;padding:1mm 5mm;font-family:var(--font-display);font-size:12pt;font-weight:800;color:#1B1B1A;">تمرين محلول 2</span>
+        </div>
+        <div style="border:1.5px solid #4C4B47;padding:3mm 4.5mm;background:rgba(255,255,255,0.45);margin-bottom:3mm;">
+          <p style="margin-bottom:1.5mm;">
+            <span class="math-inline" dir="ltr">$f$</span> دالة كثير حدود معرفة بـ: <span class="math-inline" dir="ltr">$f(x) = x^3 + x^2 - 4x - 4$</span>
+          </p>
+          <p style="margin-bottom:1mm;padding-right:4mm;">
+            1. عين الأعداد الحقيقية <span class="math-inline" dir="ltr">$a$</span> ، <span class="math-inline" dir="ltr">$b$</span> و <span class="math-inline" dir="ltr">$c$</span> بحيث يكون من أجل كل عدد حقيقي <span class="math-inline" dir="ltr">$x$</span> :
+          </p>
+          <div class="math-display" dir="ltr" style="margin:1mm 0;">$$f(x) = (x+1)(ax^2 + bx + c)$$</div>
+          <p style="margin-bottom:0;padding-right:4mm;">
+            2. حل في <span class="math-inline" dir="ltr">$\mathbb{R}$</span> المعادلة ذات المجهول <span class="math-inline" dir="ltr">$x$</span> : <span class="math-inline" dir="ltr">$f(x) = 0$</span>
+          </p>
+        </div>
+
+        <div style="font-size:10pt;">
+          <div style="color:#9E3C2D;font-weight:800;font-size:11pt;border-bottom:1px solid #9E3C2D;display:inline-block;margin-bottom:2mm;">حـــــل:</div>
+          <p style="margin-bottom:1.5mm;">
+            1. <span class="math-inline" dir="ltr">$(x+1)(ax^2 + bx + c) = ax^3 + bx^2 + cx + ax^2 + bx + c = ax^3 + (a+b)x^2 + (b+c)x + c$</span>
+          </p>
+          <p style="margin-bottom:2mm;padding-right:4mm;">
+            إذن من أجل كل عدد حقيقي <span class="math-inline" dir="ltr">$x$</span> : <span class="math-inline" dir="ltr">$ax^3 + (a+b)x^2 + (b+c)x + c = x^3 + x^2 - 4x - 4$</span>
+          </p>
+          <p style="margin-bottom:2mm;padding-right:4mm;">
+            وهذا يعني
+            <span class="math-inline" dir="ltr">$\begin{cases} a = 1 \\ a + b = 1 \\ b + c = -4 \\ c = -4 \end{cases}$</span>
+            أي:
+            <span class="math-inline" dir="ltr">$\begin{cases} a = 1 \\ b = 0 \\ c = -4 \end{cases}$</span>
+            ومنه من أجل كل عدد حقيقي <span class="math-inline" dir="ltr">$x$</span> : <span class="math-inline" dir="ltr">$f(x) = (x+1)(x^2 - 4)$</span>
+          </p>
+          <p style="margin-bottom:0;">
+            2. <span class="math-inline" dir="ltr">$f(x) = 0$</span> يعني <span class="math-inline" dir="ltr">$(x+1)(x^2 - 4) = 0$</span> أي <span class="math-inline" dir="ltr">$x + 1 = 0$</span> أو <span class="math-inline" dir="ltr">$x^2 - 4 = 0$</span> أي: <span class="math-inline" dir="ltr">$x = -1$</span> أو <span class="math-inline" dir="ltr">$x^2 = 4$</span> ومنه الحلول هي <span class="math-inline" dir="ltr">$-1$</span> ، <span class="math-inline" dir="ltr">$-2$</span> ، و <span class="math-inline" dir="ltr">$2$</span> إذن مجموعة الحلول هي : <span class="math-inline" dir="ltr">$S = \{-2, -1, 2\}$</span>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <footer class="page-footer" style="text-align:center;font-weight:800;font-size:10.5pt;padding-top:2mm;">
+      <span class="page-num">39</span>
+    </footer>
+  </section>
+</div>
+
+<!-- ==================== ص 40 — الدرس ==================== -->
+<div class="page-spread" id="page-p040" data-page-label="ص 40 — الدوال كثيرات الحدود">
+  <section class="textbook-page" aria-label="الصفحة 40" style="background:linear-gradient(180deg,#DFDFDF 0%,#ECECEC 100%);padding:0 14mm 12mm;display:flex;flex-direction:column;justify-content:space-between;">
+    <div>
+      <!-- ترويسة الصفحة -->
+      <header style="display:flex;align-items:flex-start;justify-content:space-between;margin:0 -14mm 4mm;">
+        <div style="width:14mm;"></div>
+        <div style="background:#6D5D8A;color:#fff;padding:2.5mm 16mm;border-bottom-left-radius:10mm;border-bottom-right-radius:10mm;font-family:var(--font-display);font-size:16pt;font-weight:800;">
+          الدرس
+        </div>
+        <div style="padding:2mm 4mm;">
+          <span style="display:inline-flex;align-items:center;justify-content:center;width:9mm;height:9mm;border-radius:50%;background:#A8C6B5;border:1.5px solid #6D5D8A;font-weight:800;font-size:11pt;color:#1B1B1A;">2</span>
+        </div>
+      </header>
+
+      <!-- عنوان رئيسي -->
+      <div style="display:flex;align-items:center;gap:2.5mm;margin-bottom:3mm;">
+        <span style="color:#8C2D2D;font-size:14pt;font-weight:800;">✦</span>
+        <h2 style="font-family:var(--font-display);font-size:16pt;font-weight:800;color:#2E5E7A;margin:0;border-bottom:1.5px solid #2E5E7A;padding-bottom:0.5mm;">عمليات على كثيرات الحدود</h2>
+      </div>
+
+      <!-- 1. عمليات على كثيرات الحدود -->
+      <div style="margin-bottom:4mm;">
+        <h3 style="font-family:var(--font-display);font-size:13pt;font-weight:800;color:#1B1B1A;margin:0 0 2mm;border-bottom:1px solid #4C4B47;display:inline-block;padding-bottom:0.5mm;">1. عمليات على كثيرات الحدود</h3>
+        <p style="margin-bottom:2mm;font-size:10pt;">تسمح قواعد الحساب الجبري من التوصل إلى النتائج التالية:</p>
+        <div style="background:#C9D6DE;border:1.2px solid #4C4B47;border-radius:5mm;padding:3mm 5mm;margin-bottom:3mm;">
+          <div style="color:#9E3C2D;font-weight:800;font-size:10.5pt;margin-bottom:1.5mm;">نتائج:</div>
+          <ol style="margin:0;padding-right:7mm;font-size:10pt;">
+            <li style="margin-bottom:1.2mm;">مجموع، فرق و جداء كثيرات حدود هي كثيرات حدود.</li>
+            <li style="margin-bottom:1.2mm;">مركب كثيري حدود هو كثير حدود.</li>
+            <li>جداء كثيري حدود غير معدومين درجتاهما <span class="math-inline" dir="ltr">$n$</span> و <span class="math-inline" dir="ltr">$p$</span> على الترتيب هو كثير حدود درجته <span class="math-inline" dir="ltr">$(n+p)$</span>.</li>
+          </ol>
+        </div>
+
+        <div style="padding-right:2mm;font-size:10pt;">
+          <p style="margin-bottom:1.5mm;">
+            <span style="color:#9E3C2D;font-weight:800;">ملاحظة:</span> بصفة عامة حاصل قسمة كثير حدود <span class="math-inline" dir="ltr">$f$</span> على كثير حدود <span class="math-inline" dir="ltr">$g$</span> ليس كثير حدود و تسمى الدالة:
+          </p>
+          <p style="text-align:center;margin-bottom:0;">
+            <span class="math-inline" dir="ltr">$h: x \mapsto \dfrac{f(x)}{g(x)}$</span> دالة ناطقة.
+          </p>
+        </div>
+      </div>
+
+      <!-- 2. جذر كثير حدود -->
+      <div style="margin-bottom:4mm;">
+        <h3 style="font-family:var(--font-display);font-size:13pt;font-weight:800;color:#1B1B1A;margin:0 0 2.5mm;border-bottom:1px solid #4C4B47;display:inline-block;padding-bottom:0.5mm;">2. جذر كثير حدود</h3>
+        <div style="background:#C9D6DE;border:1.2px solid #4C4B47;border-radius:5mm;padding:3mm 5mm;margin-bottom:3mm;">
+          <div style="color:#9E3C2D;font-weight:800;font-size:10.5pt;margin-bottom:1.5mm;">تعريف:</div>
+          <p style="margin-bottom:1.2mm;">ليكن <span class="math-inline" dir="ltr">$f$</span> كثير حدود درجته أكبر من أو تساوي <span class="math-inline" dir="ltr">$1$</span> و <span class="math-inline" dir="ltr">$\alpha$</span> عدد حقيقي.</p>
+          <p style="margin-bottom:0;">العدد <span class="math-inline" dir="ltr">$\alpha$</span> جذر لكثير الحدود <span class="math-inline" dir="ltr">$f$</span> يعني <span class="math-inline" dir="ltr">$f(\alpha) = 0$</span> .</p>
+        </div>
+
+        <div style="padding-right:2mm;font-size:10pt;">
+          <div style="color:#9E3C2D;font-weight:800;font-size:10.5pt;margin-bottom:1.5mm;">مثال:</div>
+          <p style="margin-bottom:1.5mm;padding-right:6mm;">
+            ليكن <span class="math-inline" dir="ltr">$f$</span> كثير الحدود المعرف بـ: <span class="math-inline" dir="ltr">$f(x) = x^3 - x^2 - x - 2$</span>
+          </p>
+          <p style="margin-bottom:0;padding-right:6mm;">
+            لدينا: <span class="math-inline" dir="ltr">$f(2) = 0$</span> ومنه <span class="math-inline" dir="ltr">$2$</span> هو جذر لكثير الحدود <span class="math-inline" dir="ltr">$f$</span> بينما العدد <span class="math-inline" dir="ltr">$0$</span> ليس جذرا له لأن <span class="math-inline" dir="ltr">$f(0) \ne 0$</span> ( <span class="math-inline" dir="ltr">$f(0) = -2$</span> )
+          </p>
+        </div>
+      </div>
+
+      <!-- 3. تحليل كثير حدود باستعمال العامل (x - \alpha) -->
+      <div style="margin-bottom:0;">
+        <h3 style="font-family:var(--font-display);font-size:13pt;font-weight:800;color:#1B1B1A;margin:0 0 2.5mm;border-bottom:1px solid #4C4B47;display:inline-block;padding-bottom:0.5mm;">
+          3. تحليل كثير حدود باستعمال العامل <span class="math-inline" dir="ltr" style="color:#9E3C2D;">$(x - \alpha)$</span>
+        </h3>
+        <div style="background:#C9D6DE;border:1.2px solid #4C4B47;border-radius:5mm;padding:3mm 5mm;margin-bottom:3mm;">
+          <div style="color:#9E3C2D;font-weight:800;font-size:10.5pt;margin-bottom:1.5mm;">مبرهنة:</div>
+          <p style="margin-bottom:1.2mm;">ليكن <span class="math-inline" dir="ltr">$f$</span> كثير حدود درجته أكبر من أو تساوي <span class="math-inline" dir="ltr">$1$</span> و <span class="math-inline" dir="ltr">$\alpha$</span> عدد حقيقي.</p>
+          <p style="margin-bottom:1.2mm;">
+            إذا كان <span class="math-inline" dir="ltr">$f(\alpha) = 0$</span> ( <span class="math-inline" dir="ltr">$\alpha$</span> جذر لكثير الحدود <span class="math-inline" dir="ltr">$f$</span> ) فإنه يوجد كثير حدود <span class="math-inline" dir="ltr">$g$</span> بحيث من أجل كل عدد حقيقي <span class="math-inline" dir="ltr">$x$</span> لدينا:
+          </p>
+          <div class="math-display" dir="ltr" style="margin:1mm 0 0;">$$f(x) = (x - \alpha) g(x)$$</div>
+        </div>
+
+        <div style="padding-right:2mm;font-size:10pt;">
+          <div style="color:#9E3C2D;font-weight:800;font-size:10.5pt;margin-bottom:1.5mm;">مثال:</div>
+          <p style="margin-bottom:1.5mm;padding-right:6mm;">
+            ليكن <span class="math-inline" dir="ltr">$f$</span> كثير الحدود المعرف بـ: <span class="math-inline" dir="ltr">$f(x) = x^3 - 6x^2 + 11x - 6$</span>
+          </p>
+          <p style="margin-bottom:1.5mm;padding-right:6mm;">
+            لدينا <span class="math-inline" dir="ltr">$f(1) = 0$</span> و <span class="math-inline" dir="ltr">$f(2) = 0$</span> و <span class="math-inline" dir="ltr">$f(3) = 0$</span>
+          </p>
+          <p style="margin-bottom:1.5mm;padding-right:6mm;">
+            و منه الأعداد <span class="math-inline" dir="ltr">$1$</span>، <span class="math-inline" dir="ltr">$2$</span> و <span class="math-inline" dir="ltr">$3$</span> هي جذور لكثير الحدود <span class="math-inline" dir="ltr">$f$</span> .
+          </p>
+          <p style="margin-bottom:1.5mm;padding-right:6mm;">يمكن إذن تحليل <span class="math-inline" dir="ltr">$f$</span> و لدينا:</p>
+          <div class="math-display" dir="ltr" style="margin:1mm 0 0;">$$f(x) = (x-1)(x-2)(x-3)$$</div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="page-footer" style="text-align:center;font-weight:800;font-size:10.5pt;padding-top:2mm;">
+      <span class="page-num">40</span>
+    </footer>
+  </section>
+</div>
+
+<!-- ==================== ص 41 — طرائق ==================== -->
+<div class="page-spread" id="page-p041" data-page-label="ص 41 — الدوال كثيرات الحدود">
+  <section class="textbook-page" aria-label="الصفحة 41" style="background:linear-gradient(180deg,#DFDFDF 0%,#ECECEC 100%);padding:0 14mm 12mm;display:flex;flex-direction:column;justify-content:space-between;">
+    <div>
+      <!-- ترويسة الصفحة -->
+      <header style="display:flex;align-items:flex-start;justify-content:space-between;margin:0 -14mm 4mm;">
+        <div style="padding:2mm 4mm;">
+          <span style="display:inline-flex;align-items:center;justify-content:center;width:9mm;height:9mm;border-radius:50%;background:#A8C6B5;border:1.5px solid #6D5D8A;font-weight:800;font-size:11pt;color:#1B1B1A;">2</span>
+        </div>
+        <div style="background:#2D6F9E;color:#fff;padding:2.5mm 16mm;border-bottom-left-radius:10mm;border-bottom-right-radius:10mm;font-family:var(--font-display);font-size:16pt;font-weight:800;">
+          طرائق
+        </div>
+        <div style="width:14mm;"></div>
+      </header>
+
+      <!-- تمرين محلول 3 -->
+      <div class="method-topic" style="margin-bottom:5mm;">
+        <div style="display:flex;justify-content:flex-start;margin-bottom:2mm;">
+          <span style="background:#D9E2B6;border:1.2px solid #4C4B47;padding:1mm 5mm;font-family:var(--font-display);font-size:12pt;font-weight:800;color:#1B1B1A;">تمرين محلول 3</span>
+        </div>
+        <div style="border:1.5px solid #4C4B47;padding:3mm 4.5mm;background:rgba(255,255,255,0.45);margin-bottom:3mm;">
+          <p style="margin-bottom:1.5mm;">
+            نعتبر الدالتين كثيري الحدود <span class="math-inline" dir="ltr">$f$</span> و <span class="math-inline" dir="ltr">$g$</span> المعرفتين بـ:
+            <span class="math-inline" dir="ltr">$f(x) = 2x + 1$</span> و <span class="math-inline" dir="ltr">$g(x) = -3x^2 + x - 1$</span>
+          </p>
+          <p style="margin-bottom:1mm;padding-right:4mm;">
+            1. عين كثيرات الحدود التالية: <span class="math-inline" dir="ltr">$f+g$</span> ، <span class="math-inline" dir="ltr">$2f-3g$</span> و <span class="math-inline" dir="ltr">$g \circ f$</span> .
+          </p>
+          <p style="margin-bottom:0;padding-right:4mm;">
+            2. عين كثير الحدود <span class="math-inline" dir="ltr">$f \times g$</span> محددا درجته.
+          </p>
+        </div>
+
+        <div style="font-size:10pt;">
+          <div style="color:#9E3C2D;font-weight:800;font-size:11pt;border-bottom:1px solid #9E3C2D;display:inline-block;margin-bottom:2mm;">حـــــل:</div>
+          <p style="margin-bottom:1.5mm;">1. بتطبيق قواعد الحساب الجبري نحصل على:</p>
+          <div class="math-display" dir="ltr" style="margin:1mm 0;">$$(f+g)(x) = f(x) + g(x) = -3x^2 + 3x$$</div>
+          <div class="math-display" dir="ltr" style="margin:1mm 0;">$$(2f-3g)(x) = 2f(x) - 3g(x) = 9x^2 + x + 5$$</div>
+          <div class="math-display" dir="ltr" style="margin:1mm 0 2mm;">$$(g \circ f)(x) = g\bigl[f(x)\bigr] = -12x^2 - 10x - 3$$</div>
+          <p style="margin-bottom:0;">
+            2. <span class="math-inline" dir="ltr">$(f \times g)(x) = f(x) \times g(x) = -6x^3 - x^2 - x - 1$</span> و لدينا درجة <span class="math-inline" dir="ltr">$f \times g$</span> هي <span class="math-inline" dir="ltr">$3$</span>.
+          </p>
+        </div>
+      </div>
+
+      <!-- تمرين محلول 4 -->
+      <div class="method-topic" style="margin-bottom:0;">
+        <div style="display:flex;justify-content:flex-start;margin-bottom:2mm;">
+          <span style="background:#D9E2B6;border:1.2px solid #4C4B47;padding:1mm 5mm;font-family:var(--font-display);font-size:12pt;font-weight:800;color:#1B1B1A;">تمرين محلول 4</span>
+        </div>
+        <div style="border:1.5px solid #4C4B47;padding:3mm 4.5mm;background:rgba(255,255,255,0.45);margin-bottom:3mm;">
+          <p style="margin-bottom:1.5mm;">
+            <span class="math-inline" dir="ltr">$f$</span> دالة كثير حدود معرفة بـ: <span class="math-inline" dir="ltr">$f(x) = x^3 - x^2 - 4x + 4$</span>
+          </p>
+          <p style="margin-bottom:1.2mm;padding-right:4mm;">
+            تحقق أن العدد <span class="math-inline" dir="ltr">$2$</span> جذر لكثير الحدود <span class="math-inline" dir="ltr">$f$</span>
+          </p>
+          <p style="margin-bottom:0;padding-right:4mm;">
+            عين كثير حدود <span class="math-inline" dir="ltr">$g$</span> بحيث يكون من أجل كل عدد حقيقي <span class="math-inline" dir="ltr">$x$</span> : <span class="math-inline" dir="ltr">$f(x) = (x-2)g(x)$</span>
+          </p>
+        </div>
+
+        <div style="font-size:10pt;">
+          <div style="color:#9E3C2D;font-weight:800;font-size:11pt;border-bottom:1px solid #9E3C2D;display:inline-block;margin-bottom:2mm;">حـــــل:</div>
+          <p style="margin-bottom:2.5mm;">
+            لدينا: <span class="math-inline" dir="ltr">$f(2) = 0$</span> و منه العدد <span class="math-inline" dir="ltr">$2$</span> جذر لكثير الحدود <span class="math-inline" dir="ltr">$f$</span> . إذن حسب المبرهنة يوجد كثير حدود <span class="math-inline" dir="ltr">$g$</span> بحيث من أجل كل عدد حقيقي <span class="math-inline" dir="ltr">$x$</span> لدينا: <span class="math-inline" dir="ltr">$f(x) = (x-2)g(x)$</span>
+          </p>
+
+          <div style="background:#CDE4C8;border-radius:4mm;padding:2.5mm 4.5mm;margin-bottom:3.5mm;font-size:9.8pt;">
+            <p style="margin-bottom:0;">
+              <span style="color:#9E3C2D;font-weight:800;">طريقة:</span> لتعيين <span class="math-inline" dir="ltr">$g(x)$</span> يمكن فرض <span class="math-inline" dir="ltr">$g(x) = ax^2 + bx + c$</span> ثم تعيين المعاملات <span class="math-inline" dir="ltr">$a$</span> ، <span class="math-inline" dir="ltr">$b$</span> و <span class="math-inline" dir="ltr">$c$</span> باستعمال تساوي كثيري حدود و ذلك بعد نشر و تبسيط و ترتيب العبارة <span class="math-inline" dir="ltr">$(x-2)g(x)$</span> كما يمكن استعمال خوارزمية القسمة.
+            </p>
+          </div>
+
+          <div style="color:#9E3C2D;font-weight:800;font-size:10pt;margin-bottom:2.5mm;">
+            الطريقة العملية لتعيين: <span class="math-inline" dir="ltr">$g(x)$</span>
+          </div>
+
+          <div style="display:grid;grid-template-columns:0.85fr 1.15fr;gap:6mm;align-items:start;">
+            <div style="padding-top:4mm;font-size:10pt;">
+              <p style="margin-bottom:2mm;">نجد هكذا: <span class="math-inline" dir="ltr">$g(x) = x^2 + x - 2$</span></p>
+              <p style="margin-bottom:0;">و منه: <span class="math-inline" dir="ltr">$f(x) = (x-2)(x^2 + x - 2)$</span></p>
+            </div>
+
+            <div dir="ltr" style="display:inline-grid;grid-template-columns:auto 1fr auto;font-size:10pt;line-height:1.45;justify-self:center;background:rgba(255,255,255,0.45);padding:3mm 4mm;border:1px solid #C8C5BC;">
+              <!-- الصف 1: المقسوم | المقسوم عليه -->
+              <div style="padding-right:2mm;"></div>
+              <div style="padding:0 4mm 0 1mm;border-right:1.5px solid #1B1B1A;text-align:left;">
+                <span class="math-inline" dir="ltr">$x^3 - x^2 - 4x + 4$</span>
+              </div>
+              <div style="padding:0 2mm 1mm 4mm;border-bottom:1.5px solid #1B1B1A;text-align:left;">
+                <span class="math-inline" dir="ltr">$x - 2$</span>
+              </div>
+
+              <!-- الصف 2: الطرح الأول | حاصل القسمة -->
+              <div style="padding-right:2mm;font-weight:700;">-</div>
+              <div style="padding:0 4mm 1mm 1mm;border-right:1.5px solid #1B1B1A;border-bottom:1.2px solid #1B1B1A;text-align:left;">
+                <span class="math-inline" dir="ltr">$x^3 - 2x^2$</span>
+              </div>
+              <div style="padding:1mm 2mm 0 4mm;text-align:left;">
+                <span class="math-inline" dir="ltr">$x^2 + x - 2$</span>
+              </div>
+
+              <!-- الصف 3: الباقي الأول -->
+              <div></div>
+              <div style="padding:1mm 4mm 0 3.5em;border-right:1.5px solid #1B1B1A;text-align:left;">
+                <span class="math-inline" dir="ltr">$x^2 - 4x + 4$</span>
+              </div>
+              <div></div>
+
+              <!-- الصف 4: الطرح الثاني -->
+              <div style="padding-right:2mm;font-weight:700;">-</div>
+              <div style="padding:0 4mm 1mm 3.5em;border-right:1.5px solid #1B1B1A;border-bottom:1.2px solid #1B1B1A;text-align:left;">
+                <span class="math-inline" dir="ltr">$x^2 - 2x$</span>
+              </div>
+              <div></div>
+
+              <!-- الصف 5: الباقي الثاني -->
+              <div></div>
+              <div style="padding:1mm 4mm 0 6.5em;border-right:1.5px solid #1B1B1A;text-align:left;">
+                <span class="math-inline" dir="ltr">$-2x + 4$</span>
+              </div>
+              <div></div>
+
+              <!-- الصف 6: الطرح الثالث -->
+              <div style="padding-right:2mm;font-weight:700;">-</div>
+              <div style="padding:0 4mm 1mm 6.5em;border-right:1.5px solid #1B1B1A;border-bottom:1.2px solid #1B1B1A;text-align:left;">
+                <span class="math-inline" dir="ltr">$-2x + 4$</span>
+              </div>
+              <div></div>
+
+              <!-- الصف 7: الباقي النهائي -->
+              <div></div>
+              <div style="padding:1mm 4mm 0 8.5em;border-right:1.5px solid #1B1B1A;text-align:left;">
+                <span class="math-inline" dir="ltr">$0$</span>
+              </div>
+              <div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="page-footer" style="text-align:center;font-weight:800;font-size:10.5pt;padding-top:2mm;">
+      <span class="page-num">41</span>
+    </footer>
+  </section>
+</div>
+
+
+<!-- ========================================================================
+     QED 2AS Digital Textbook — الباب 2: الدوال كثيرات الحدود (الصفحات 42 إلى 48)
+     Source: كتاب الرياضيات للسنة الثانية ثانوي (علوم تجريبية · رياضيات · تقني رياضي) — ONPS
+     ======================================================================== -->
+
+<!-- ==================== ص 42 — الدرس: المعادلات من الدرجة الثانية ==================== -->
+<div class="page-spread" id="page-p042" data-page-label="ص 42 — الدوال كثيرات الحدود">
+  <section class="textbook-page" aria-label="الصفحة 42">
+    <header style="display:flex;align-items:center;justify-content:space-between;margin:-14mm -13mm 4mm -14mm;padding:2.5mm 14mm;background:linear-gradient(180deg,#E6E0F0 0%,#D3C9E3 100%);border-bottom:2px solid #6D5D8A;">
+      <span style="width:18mm;"></span>
+      <span style="background:#6D5D8A;color:#fff;padding:1.2mm 9mm;border-radius:10mm;font-size:13pt;font-weight:800;">الدرس</span>
+      <span style="width:9mm;height:9mm;border-radius:50%;background:#FFFFFF;border:2px solid #6D5D8A;color:#6D5D8A;font-weight:800;font-size:12pt;display:inline-flex;align-items:center;justify-content:center;">2</span>
+    </header>
+
+    <h2 style="text-align:center;color:#5B4882;font-size:14.5pt;font-weight:800;margin:0 0 3.5mm;border-bottom:1.5px solid #5B4882;display:inline-block;padding-bottom:0.8mm;width:62%;margin-right:19%;">
+      <span style="color:#5B4882;margin-left:2mm;">✦</span> المعادلات من الدرجة الثانية
+    </h2>
+
+    <h3 style="color:#342E5C;font-size:11.5pt;font-weight:800;margin:2mm 0 2.5mm;border-bottom:1.2px solid #342E5C;display:inline-block;padding-bottom:0.5mm;">
+      1. المعادلة من الدرجة الثانية
+    </h3>
+
+    <div class="know-box" style="background:#E6ECE9;border:1.5px solid #4A5A54;border-radius:3mm;padding:3mm 4mm;margin-bottom:4mm;">
+      <p style="margin:0 0 1.5mm;">
+        <strong style="color:#B46A28;">تعريف:</strong>
+        نسمي معادلة من الدرجة الثانية، ذات المجهول <span class="math-inline" dir="ltr">$x$</span>، كل معادلة يمكن كتابتها على الشكل:
+      </p>
+      <p style="margin:0;">
+        <span class="math-inline" dir="ltr">$ax^2 + bx + c = 0$</span>
+        حيث <span class="math-inline" dir="ltr">$a$</span>، <span class="math-inline" dir="ltr">$b$</span> و <span class="math-inline" dir="ltr">$c$</span> أعداد حقيقية ثابتة مع <span class="math-inline" dir="ltr">$a \neq 0$</span>.
+      </p>
+    </div>
+
+    <h3 style="color:#342E5C;font-size:11.5pt;font-weight:800;margin:2mm 0 2.5mm;">
+      2. الشكل النموذجي لثلاثي الحدود:
+      <span class="math-inline" dir="ltr" style="color:#B46A28;">$ax^2 + bx + c$</span>
+      <span class="math-inline" dir="ltr">$(a \neq 0)$</span>
+    </h3>
+
+    <div style="font-size:10pt;line-height:1.7;margin-bottom:3.5mm;">
+      <p style="margin:0 0 1.5mm;">
+        من أجل كل عدد حقيقي <span class="math-inline" dir="ltr">$x$</span> لدينا:
+        <span class="math-inline" dir="ltr">$ax^2 + bx + c = a\left[x^2 + \dfrac{b}{a}x + \dfrac{c}{a}\right]$</span>
+      </p>
+      <p style="margin:0 0 1.5mm;">
+        و بما أن
+        <span class="math-inline" dir="ltr">$\left(x + \dfrac{b}{2a}\right)^2 = x^2 + \dfrac{b}{a}x + \dfrac{b^2}{4a^2}$</span>
+        فإن
+        <span class="math-inline" dir="ltr">$x^2 + \dfrac{b}{a}x = \left(x + \dfrac{b}{2a}\right)^2 - \dfrac{b^2}{4a^2}$</span>
+      </p>
+      <p style="margin:0 0 1.5mm;">
+        ومنه
+        <span class="math-inline" dir="ltr">$ax^2 + bx + c = a\left[\left(x + \dfrac{b}{2a}\right)^2 - \dfrac{b^2}{4a^2} + \dfrac{c}{a}\right] = a\left[\left(x + \dfrac{b}{2a}\right)^2 - \dfrac{b^2 - 4ac}{4a^2}\right]$</span>
+      </p>
+      <p style="margin:0;">
+        بوضع
+        <span class="math-inline" dir="ltr">$\Delta = b^2 - 4ac$</span>
+        نجد
+        <span class="math-inline" dir="ltr">$ax^2 + bx + c = a\left[\left(x + \dfrac{b}{2a}\right)^2 - \dfrac{\Delta}{4a^2}\right]$</span>
+      </p>
+    </div>
+
+    <div class="know-box" style="background:#E6ECE9;border:1.5px solid #4A5A54;border-radius:3mm;padding:3mm 4mm;margin-bottom:4mm;">
+      <p style="margin:0 0 1.5mm;">
+        <strong style="color:#B46A28;">تعاريف:</strong>
+        ليكن
+        <span class="math-inline" dir="ltr">$ax^2 + bx + c$</span>
+        ثلاثي حدود من الدرجة الثانية
+        <span class="math-inline" dir="ltr">$(a \neq 0)$</span>
+      </p>
+      <ul style="margin:0;padding-right:5mm;list-style-type:disc;">
+        <li style="margin-bottom:1.5mm;">
+          يسمى العدد <span class="math-inline" dir="ltr">$b^2 - 4ac$</span> مميز ثلاثي الحدود
+          <span class="math-inline" dir="ltr">$ax^2 + bx + c$</span>
+          و نرمز إليه بالرمز <span class="math-inline" dir="ltr">$\Delta$</span>
+        </li>
+        <li style="margin-bottom:0;">
+          يسمى
+          <span class="math-inline" dir="ltr">$a\left[\left(x + \dfrac{b}{2a}\right)^2 - \dfrac{\Delta}{4a^2}\right]$</span>
+          الشكل النموذجي لثلاثي الحدود
+          <span class="math-inline" dir="ltr">$ax^2 + bx + c$</span>
+        </li>
+      </ul>
+    </div>
+
+    <h3 style="color:#342E5C;font-size:11.5pt;font-weight:800;margin:2mm 0 2mm;">
+      3. حل المعادلة:
+      <span class="math-inline" dir="ltr" style="color:#B46A28;">$ax^2 + bx + c = 0$</span>
+      <span class="math-inline" dir="ltr">$(a \neq 0)$</span>
+    </h3>
+
+    <p style="margin:0 0 1mm;">
+      نعتبر المعادلة من الدرجة الثانية ذات المجهول <span class="math-inline" dir="ltr">$x$</span> التالية:
+      <span class="math-inline" dir="ltr">$ax^2 + bx + c = 0 \quad (a \neq 0)$</span>
+    </p>
+    <p style="margin:0 0 2.5mm;">باستعمال الشكل النموذجي نبرهن على المبرهنة التالية:</p>
+
+    <table style="width:100%;border-collapse:collapse;text-align:center;font-size:9.6pt;background:#E2ECE9;margin-bottom:3mm;">
+      <thead>
+        <tr>
+          <th rowspan="4" style="border:1.5px solid #2A3532;padding:2mm 3mm;width:16%;vertical-align:middle;color:#B45328;font-weight:800;font-size:10.5pt;">مبرهنة</th>
+          <th style="border:1.5px solid #2A3532;padding:2mm;width:15%;font-weight:800;">إذا كان:</th>
+          <th style="border:1.5px solid #2A3532;padding:2mm;width:36%;font-weight:800;">حلول المعادلة <span class="math-inline" dir="ltr">$ax^2 + bx + c = 0$</span> هي:</th>
+          <th style="border:1.5px solid #2A3532;padding:2mm;width:33%;font-weight:800;">يتم تحليل <span class="math-inline" dir="ltr">$ax^2 + bx + c$</span> على الشكل:</th>
+        </tr>
+        <tr>
+          <td style="border:1.5px solid #2A3532;padding:2.5mm 1.5mm;font-weight:700;"><span class="math-inline" dir="ltr">$\Delta &gt; 0$</span></td>
+          <td style="border:1.5px solid #2A3532;padding:2.5mm 1.5mm;">
+            <span class="math-inline" dir="ltr">$x_1 = \dfrac{-b + \sqrt{\Delta}}{2a}$</span>
+            ،
+            <span class="math-inline" dir="ltr">$x_2 = \dfrac{-b - \sqrt{\Delta}}{2a}$</span>
+          </td>
+          <td style="border:1.5px solid #2A3532;padding:2.5mm 1.5mm;"><span class="math-inline" dir="ltr">$a(x - x_1)(x - x_2)$</span></td>
+        </tr>
+        <tr>
+          <td style="border:1.5px solid #2A3532;padding:2.5mm 1.5mm;font-weight:700;"><span class="math-inline" dir="ltr">$\Delta = 0$</span></td>
+          <td style="border:1.5px solid #2A3532;padding:2.5mm 1.5mm;"><span class="math-inline" dir="ltr">$x_1 = x_2 = \dfrac{-b}{2a}$</span></td>
+          <td style="border:1.5px solid #2A3532;padding:2.5mm 1.5mm;"><span class="math-inline" dir="ltr">$a(x - x_1)^2$</span></td>
+        </tr>
+        <tr>
+          <td style="border:1.5px solid #2A3532;padding:2.5mm 1.5mm;font-weight:700;"><span class="math-inline" dir="ltr">$\Delta &lt; 0$</span></td>
+          <td style="border:1.5px solid #2A3532;padding:2.5mm 1.5mm;font-weight:700;">لا توجد حلول</td>
+          <td style="border:1.5px solid #2A3532;padding:2.5mm 1.5mm;font-weight:700;">لا يمكن تحليل <span class="math-inline" dir="ltr">$ax^2 + bx + c$</span></td>
+        </tr>
+      </thead>
+    </table>
+
+    <p style="margin:0 0 2mm;font-size:9.8pt;">
+      <strong style="color:#B45328;">ملاحظة:</strong>
+      إذا كان <span class="math-inline" dir="ltr">$\Delta = 0$</span> نقول أن المعادلة
+      <span class="math-inline" dir="ltr">$ax^2 + bx + c = 0$</span> تقبل حلا مضاعفا.
+    </p>
+
+    <footer class="page-footer"><span class="page-num">42</span></footer>
+  </section>
+</div>
+
+<!-- ==================== ص 43 — طرائق: تمرين محلول 5 و 6 ==================== -->
+<div class="page-spread" id="page-p043" data-page-label="ص 43 — الدوال كثيرات الحدود">
+  <section class="textbook-page page-odd" aria-label="الصفحة 43">
+    <header style="display:flex;align-items:center;justify-content:space-between;margin:-14mm -14mm 4mm -13mm;padding:2.5mm 14mm;background:linear-gradient(180deg,#D6E9F5 0%,#BBD9EC 100%);border-bottom:2px solid #2D6F9E;">
+      <span style="width:9mm;height:9mm;border-radius:50%;background:#FFFFFF;border:2px solid #2D6F9E;color:#2D6F9E;font-weight:800;font-size:12pt;display:inline-flex;align-items:center;justify-content:center;">2</span>
+      <span style="background:#2D6F9E;color:#fff;padding:1.2mm 9mm;border-radius:10mm;font-size:13pt;font-weight:800;">طرائق</span>
+      <span style="width:18mm;"></span>
+    </header>
+
+    <div style="margin-bottom:4mm;">
+      <div style="display:flex;justify-content:flex-end;margin-bottom:0;">
+        <span style="background:#D9CE98;border:1.2px solid #5B5742;border-bottom:none;padding:0.8mm 4mm;font-weight:800;font-size:10.5pt;border-top-right-radius:2mm;border-top-left-radius:2mm;">تمرين محلول 5</span>
+      </div>
+      <div style="background:#DDE6B5;border:1.2px solid #5B5742;padding:2.8mm 4mm;font-size:9.8pt;">
+        <p style="margin:0 0 1.2mm;">
+          نعتبر ثلاثي الحدود من الدرجة الثانية <span class="math-inline" dir="ltr">$f$</span> المعرف بـ:
+          <span class="math-inline" dir="ltr">$f(x) = x^2 + 3x - 4$</span>
+        </p>
+        <p style="margin:0 0 1.2mm;">
+          <strong>1.</strong> عين الشكل النموذجي لـ <span class="math-inline" dir="ltr">$f(x)$</span>.
+        </p>
+        <p style="margin:0;">
+          <strong>2.</strong> بين أنه من أجل كل عدد حقيقي <span class="math-inline" dir="ltr">$x$</span> لدينا:
+          <span class="math-inline" dir="ltr">$f(x) \ge -\dfrac{25}{4}$</span>.
+          استنتج أن <span class="math-inline" dir="ltr">$f$</span> تقبل على <span class="math-inline" dir="ltr">$\mathbb{R}$</span> قيمة حدية يطلب تحديدها.
+        </p>
+      </div>
+    </div>
+
+    <div style="margin-bottom:5mm;font-size:9.8pt;">
+      <div style="color:#B45328;font-weight:800;font-size:10.5pt;margin-bottom:1.5mm;">حل:</div>
+      <p style="margin:0 0 1.5mm;">
+        <strong>1.</strong> من أجل كل عدد حقيقي <span class="math-inline" dir="ltr">$x$</span> لدينا:
+        <span class="math-inline" dir="ltr">$x^2 + 3x - 4 = \left(x + \dfrac{3}{2}\right)^2 - \dfrac{9}{4} - 4 = \left(x + \dfrac{3}{2}\right)^2 - \dfrac{25}{4}$</span>
+      </p>
+      <p style="margin:0 0 2.5mm;padding-right:4mm;">
+        و منه
+        <span class="math-inline" dir="ltr">$f(x) = \left(x + \dfrac{3}{2}\right)^2 - \dfrac{25}{4}$</span>
+        و هو الشكل النموذجي لـ <span class="math-inline" dir="ltr">$f(x)$</span>.
+      </p>
+
+      <p style="margin:0 0 1.5mm;">
+        <strong>2.</strong> لمقارنة <span class="math-inline" dir="ltr">$f(x)$</span> بالعدد
+        <span class="math-inline" dir="ltr">$-\dfrac{25}{4}$</span>
+        نقوم بدراسة إشارة الفرق
+        <span class="math-inline" dir="ltr">$\left[f(x) - \left(-\dfrac{25}{4}\right)\right]$</span>
+      </p>
+      <p style="margin:0 0 1.5mm;padding-right:4mm;">
+        لدينا من السؤال الأول:
+        <span class="math-inline" dir="ltr">$f(x) - \left(-\dfrac{25}{4}\right) = \left(x + \dfrac{3}{2}\right)^2$</span>
+        وبما أن
+        <span class="math-inline" dir="ltr">$\left(x + \dfrac{3}{2}\right)^2 \ge 0$</span>
+        نستنتج أن
+        <span class="math-inline" dir="ltr">$f(x) - \left(-\dfrac{25}{4}\right) \ge 0$</span>
+      </p>
+      <p style="margin:0 0 1.5mm;padding-right:4mm;">
+        إذن من أجل كل عدد حقيقي <span class="math-inline" dir="ltr">$x$</span> لدينا:
+        <span class="math-inline" dir="ltr">$f(x) \ge -\dfrac{25}{4}$</span>.
+      </p>
+      <p style="margin:0;padding-right:4mm;">
+        بما أن
+        <span class="math-inline" dir="ltr">$f(x) \ge -\dfrac{25}{4}$</span>
+        و
+        <span class="math-inline" dir="ltr">$f\left(-\dfrac{3}{2}\right) = -\dfrac{25}{4}$</span>
+        فإن
+        <span class="math-inline" dir="ltr">$f(x) \ge f\left(-\dfrac{3}{2}\right)$</span>
+        نستنتج أن الدالة <span class="math-inline" dir="ltr">$f$</span> تقبل على <span class="math-inline" dir="ltr">$\mathbb{R}$</span> قيمة حدية صغرى هي
+        <span class="math-inline" dir="ltr">$-\dfrac{25}{4}$</span>
+        و تبلغها من أجل القيمة
+        <span class="math-inline" dir="ltr">$-\dfrac{3}{2}$</span>
+        للمتغير.
+      </p>
+    </div>
+
+    <div style="margin-bottom:3.5mm;">
+      <div style="display:flex;justify-content:flex-end;margin-bottom:0;">
+        <span style="background:#D9CE98;border:1.2px solid #5B5742;border-bottom:none;padding:0.8mm 4mm;font-weight:800;font-size:10.5pt;border-top-right-radius:2mm;border-top-left-radius:2mm;">تمرين محلول 6</span>
+      </div>
+      <div style="background:#DDE6B5;border:1.2px solid #5B5742;padding:2.8mm 4mm;font-size:9.8pt;">
+        <p style="margin:0 0 1.5mm;">حل في <span class="math-inline" dir="ltr">$\mathbb{R}$</span> المعادلات التالية:</p>
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:3mm;padding:0 2mm;">
+          <span><strong>أ)</strong> <span class="math-inline" dir="ltr">$x^2 + 2x = 0$</span></span>
+          <span><strong>ب)</strong> <span class="math-inline" dir="ltr">$x^2 + x + 1 = 0$</span></span>
+          <span><strong>جـ)</strong> <span class="math-inline" dir="ltr">$x^2 - 4x + 4 = 0$</span></span>
+          <span><strong>د)</strong> <span class="math-inline" dir="ltr">$x^2 + x - 6 = 0$</span></span>
+        </div>
+      </div>
+    </div>
+
+    <div style="background:#C2DCAC;border-radius:4mm;padding:2.8mm 4mm;margin-bottom:3.5mm;font-size:9.7pt;">
+      <p style="margin:0 0 1mm;">
+        <strong style="color:#B45328;">طريقة:</strong>
+        عند حل المعادلة
+        <span class="math-inline" dir="ltr">$ax^2 + bx + c = 0 \quad (a \neq 0)$</span>
+        نستعمل بصفة عامة المميز إلا أنه يمكن في بعض الحالات ملاحظة ما إذا كان ثلاثي الحدود
+        <span class="math-inline" dir="ltr">$ax^2 + bx + c$</span>
+        يقبل تحليلا ظاهرا.
+      </p>
+    </div>
+
+    <div style="font-size:9.8pt;">
+      <div style="color:#B45328;font-weight:800;font-size:10.5pt;margin-bottom:1.5mm;">حل:</div>
+      <p style="margin:0 0 1.5mm;">
+        <strong>أ)</strong>
+        <span class="math-inline" dir="ltr">$x^2 + 2x = 0$</span>
+        تعني
+        <span class="math-inline" dir="ltr">$x(x + 2) = 0$</span>
+        أي
+        <span class="math-inline" dir="ltr">$x = 0$</span>
+        أو
+        <span class="math-inline" dir="ltr">$x = -2$</span>
+        ومنه مجموعة الحلول هي
+        <span class="math-inline" dir="ltr">$S = \{-2, 0\}$</span>
+      </p>
+      <p style="margin:0 0 1.5mm;">
+        <strong>ب)</strong>
+        لدينا <span class="math-inline" dir="ltr">$a = 1$</span>، <span class="math-inline" dir="ltr">$b = 1$</span> و <span class="math-inline" dir="ltr">$c = 1$</span>
+        ومنه
+        <span class="math-inline" dir="ltr">$\Delta = (1)^2 - 4(1)(1) = -3$</span>
+        إذن ليس للمعادلة حلول ومنه
+        <span class="math-inline" dir="ltr">$S = \varnothing$</span>
+      </p>
+      <p style="margin:0 0 1.5mm;">
+        <strong>جـ)</strong>
+        <span class="math-inline" dir="ltr">$x^2 - 4x + 4 = 0$</span>
+        تكافئ
+        <span class="math-inline" dir="ltr">$(x - 2)^2 = 0$</span>
+        إذن للمعادلة حل مضاعف
+        <span class="math-inline" dir="ltr">$x = 2$</span>
+        ومنه
+        <span class="math-inline" dir="ltr">$S = \{2\}$</span>
+      </p>
+      <p style="margin:0 0 1.5mm;">
+        <strong>د)</strong>
+        لدينا <span class="math-inline" dir="ltr">$a = 1$</span>، <span class="math-inline" dir="ltr">$b = 1$</span> و <span class="math-inline" dir="ltr">$c = -6$</span>
+        ومنه
+        <span class="math-inline" dir="ltr">$\Delta = (1)^2 - 4(1)(-6) = 25$</span>
+        إذن للمعادلة حلان متمايزان:
+      </p>
+      <div class="math-display" dir="ltr" style="margin:1.5mm 0;">
+        $$x_1 = \frac{-1 + \sqrt{25}}{2} = 2 \quad \text{،} \quad x_2 = \frac{-1 - \sqrt{25}}{2} = -3 \quad \text{ومنه} \quad S = \{-3, 2\}$$
+      </div>
+    </div>
+
+    <footer class="page-footer"><span class="page-num">43</span></footer>
+  </section>
+</div>
+
+<!-- ==================== ص 44 — الدرس: المتراجحات من الدرجة الثانية ==================== -->
+<div class="page-spread" id="page-p044" data-page-label="ص 44 — الدوال كثيرات الحدود">
+  <section class="textbook-page" aria-label="الصفحة 44">
+    <header style="display:flex;align-items:center;justify-content:space-between;margin:-14mm -13mm 4mm -14mm;padding:2.5mm 14mm;background:linear-gradient(180deg,#E6E0F0 0%,#D3C9E3 100%);border-bottom:2px solid #6D5D8A;">
+      <span style="width:18mm;"></span>
+      <span style="background:#6D5D8A;color:#fff;padding:1.2mm 9mm;border-radius:10mm;font-size:13pt;font-weight:800;">الدرس</span>
+      <span style="width:9mm;height:9mm;border-radius:50%;background:#FFFFFF;border:2px solid #6D5D8A;color:#6D5D8A;font-weight:800;font-size:12pt;display:inline-flex;align-items:center;justify-content:center;">2</span>
+    </header>
+
+    <h2 style="text-align:center;color:#5B4882;font-size:14.5pt;font-weight:800;margin:0 0 3mm;border-bottom:1.5px solid #5B4882;display:inline-block;padding-bottom:0.8mm;width:62%;margin-right:19%;">
+      <span style="color:#5B4882;margin-left:2mm;">✦</span> المتراجحات من الدرجة الثانية
+    </h2>
+
+    <h3 style="color:#342E5C;font-size:11.5pt;font-weight:800;margin:1.5mm 0 2mm;border-bottom:1.2px solid #342E5C;display:inline-block;padding-bottom:0.5mm;">
+      1. المتراجحة من الدرجة الثانية
+    </h3>
+
+    <div class="know-box" style="background:#E6ECE9;border:1.5px solid #4A5A54;border-radius:3mm;padding:2.5mm 4mm;margin-bottom:3.5mm;">
+      <p style="margin:0;">
+        <strong style="color:#B46A28;">تعريف:</strong>
+        نسمي متراجحة من الدرجة الثانية، ذات المجهول <span class="math-inline" dir="ltr">$x$</span>، كل متراجحة يمكن كتابتها على أحد الشكلين التاليين:
+        <span class="math-inline" dir="ltr">$ax^2 + bx + c \ge 0$</span>،
+        <span class="math-inline" dir="ltr">$ax^2 + bx + c &gt; 0$</span>
+        حيث <span class="math-inline" dir="ltr">$a$</span>، <span class="math-inline" dir="ltr">$b$</span> و <span class="math-inline" dir="ltr">$c$</span> أعداد حقيقية ثابتة مع <span class="math-inline" dir="ltr">$a \neq 0$</span>.
+      </p>
+    </div>
+
+    <h3 style="color:#342E5C;font-size:11.5pt;font-weight:800;margin:1.5mm 0 2.5mm;">
+      2. إشارة ثلاثي الحدود:
+      <span class="math-inline" dir="ltr" style="color:#B46A28;">$ax^2 + bx + c$</span>
+      <span class="math-inline" dir="ltr">$(a \neq 0)$</span>
+    </h3>
+
+    <div style="display:grid;grid-template-columns:0.98fr 1.02fr;gap:4mm;align-items:start;margin-bottom:3.5mm;">
+      <div>
+        <p style="margin:0 0 1.2mm;">
+          <strong style="color:#B46A28;">الحالة 1:</strong>
+          <span class="math-inline" dir="ltr">$\Delta &gt; 0$</span>
+        </p>
+        <p style="margin:0 0 1.2mm;">
+          لدينا
+          <span class="math-inline" dir="ltr">$ax^2 + bx + c = a(x - x_1)(x - x_2)$</span>
+          حيث:
+        </p>
+        <div class="math-display" dir="ltr" style="margin:1mm 0 1.5mm;">
+          $$x_1 = \frac{-b + \sqrt{\Delta}}{2a} \quad \text{و} \quad x_2 = \frac{-b - \sqrt{\Delta}}{2a}$$
+        </div>
+        <p style="margin:0;">
+          بفرض <span class="math-inline" dir="ltr">$x_1 &lt; x_2$</span> نحصل على الجدول المقابل
+        </p>
+      </div>
+
+      <div>
+        <table dir="ltr" style="width:100%;border-collapse:collapse;text-align:center;font-size:9pt;background:#E8EFEF;">
+          <tr>
+            <th style="border:1.2px solid #2A3532;padding:1.4mm 2mm;width:32%;">$x$</th>
+            <th style="border:1.2px solid #2A3532;border-left:none;padding:1.4mm 1mm;">$-\infty$</th>
+            <th style="border:1.2px solid #2A3532;border-left:none;border-right:none;padding:1.4mm 1mm;">$x_1$</th>
+            <th style="border:1.2px solid #2A3532;border-left:none;border-right:none;padding:1.4mm 1mm;">$x_2$</th>
+            <th style="border:1.2px solid #2A3532;border-right:none;padding:1.4mm 1mm;">$+\infty$</th>
+          </tr>
+          <tr>
+            <td style="border:1.2px solid #2A3532;padding:1.4mm 2mm;"><span class="math-inline" dir="ltr">$x - x_1$</span></td>
+            <td style="border-bottom:1.2px solid #2A3532;padding:1.4mm;">$-$</td>
+            <td style="border-bottom:1.2px solid #2A3532;padding:1.4mm;">$0$</td>
+            <td style="border-bottom:1.2px solid #2A3532;border-right:1.2px solid #2A3532;padding:1.4mm;">$+$</td>
+            <td style="border-bottom:1.2px solid #2A3532;border-right:1.2px solid #2A3532;padding:1.4mm;">$+$</td>
+          </tr>
+          <tr>
+            <td style="border:1.2px solid #2A3532;padding:1.4mm 2mm;"><span class="math-inline" dir="ltr">$x - x_2$</span></td>
+            <td style="border-bottom:1.2px solid #2A3532;padding:1.4mm;">$-$</td>
+            <td style="border-bottom:1.2px solid #2A3532;border-left:1.2px solid #2A3532;padding:1.4mm;">$-$</td>
+            <td style="border-bottom:1.2px solid #2A3532;padding:1.4mm;">$0$</td>
+            <td style="border-bottom:1.2px solid #2A3532;border-right:1.2px solid #2A3532;padding:1.4mm;">$+$</td>
+          </tr>
+          <tr>
+            <td style="border:1.2px solid #2A3532;padding:1.4mm 2mm;"><span class="math-inline" dir="ltr">$a(x - x_1)(x - x_2)$</span></td>
+            <td style="border-bottom:1.2px solid #2A3532;padding:1.4mm 1mm;">إشارة <span class="math-inline" dir="ltr">$a$</span></td>
+            <td style="border-bottom:1.2px solid #2A3532;padding:1.4mm 1mm;">$0$</td>
+            <td style="border-bottom:1.2px solid #2A3532;padding:1.4mm 1mm;">إشارة <span class="math-inline" dir="ltr">$(-a)$</span></td>
+            <td style="border-bottom:1.2px solid #2A3532;border-right:1.2px solid #2A3532;padding:1.4mm 1mm;"><span class="math-inline" dir="ltr">$0$</span> &nbsp; إشارة <span class="math-inline" dir="ltr">$a$</span></td>
+          </tr>
+        </table>
+      </div>
+    </div>
+
+    <div style="margin-bottom:3.5mm;font-size:9.8pt;">
+      <p style="margin:0 0 1mm;">
+        <strong style="color:#B46A28;">الحالة 2:</strong>
+        <span class="math-inline" dir="ltr">$\Delta = 0$</span>
+      </p>
+      <p style="margin:0;">
+        لدينا
+        <span class="math-inline" dir="ltr">$ax^2 + bx + c = a(x - x_1)^2$</span>
+        حيث:
+        <span class="math-inline" dir="ltr">$x_1 = \dfrac{-b}{2a}$</span>
+        ومنه
+        <span class="math-inline" dir="ltr">$ax^2 + bx + c = 0$</span>
+        من أجل
+        <span class="math-inline" dir="ltr">$x = x_1$</span>
+        و إشارته هي إشارة <span class="math-inline" dir="ltr">$a$</span> من أجل كل
+        <span class="math-inline" dir="ltr">$x \neq x_1$</span>.
+      </p>
+    </div>
+
+    <div style="margin-bottom:4mm;font-size:9.8pt;">
+      <p style="margin:0 0 1mm;">
+        <strong style="color:#B46A28;">الحالة 3:</strong>
+        <span class="math-inline" dir="ltr">$\Delta &lt; 0$</span>
+      </p>
+      <p style="margin:0 0 1.2mm;">
+        لدينا
+        <span class="math-inline" dir="ltr">$ax^2 + bx + c = a\left[\left(x + \dfrac{b}{2a}\right)^2 + \left(-\dfrac{\Delta}{4a^2}\right)\right]$</span>
+        و بما أن
+        <span class="math-inline" dir="ltr">$\left[\left(x + \dfrac{b}{2a}\right)^2 + \left(-\dfrac{\Delta}{4a^2}\right)\right] &gt; 0$</span>
+      </p>
+      <p style="margin:0;">
+        فإن من أجل كل عدد حقيقي <span class="math-inline" dir="ltr">$x$</span>، إشارة
+        <span class="math-inline" dir="ltr">$ax^2 + bx + c$</span>
+        هي إشارة <span class="math-inline" dir="ltr">$a$</span>.
+      </p>
+    </div>
+
+    <div style="margin-bottom:2mm;">
+      <div style="text-align:center;margin-bottom:0;">
+        <span style="display:inline-block;background:#E2ECE9;border:1.5px solid #2A3532;border-bottom:none;padding:0.8mm 6mm;color:#B45328;font-weight:800;font-size:10.5pt;">مبرهنة</span>
+      </div>
+      <div style="background:#D9ECE9;border:1.5px solid #2A3532;font-size:9.5pt;">
+        <div style="text-align:center;padding:2.5mm 4mm;border-bottom:1.5px solid #2A3532;">
+          <div style="font-size:12pt;font-weight:700;margin-bottom:1mm;"><span class="math-inline" dir="ltr">$\underline{\Delta &lt; 0}$</span></div>
+          <p style="margin:0 0 1mm;">المعادلة <span class="math-inline" dir="ltr">$ax^2 + bx + c = 0$</span> لا تقبل حلولا</p>
+          <p style="margin:0;">من أجل كل عدد حقيقي <span class="math-inline" dir="ltr">$x$</span>، إشارة <span class="math-inline" dir="ltr">$ax^2 + bx + c$</span> هي من نفس إشارة <span class="math-inline" dir="ltr">$a$</span></p>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;">
+          <div style="padding:2.5mm 3mm;border-left:1.5px solid #2A3532;text-align:center;">
+            <div style="font-size:12pt;font-weight:700;margin-bottom:1mm;"><span class="math-inline" dir="ltr">$\underline{\Delta = 0}$</span></div>
+            <p style="margin:0 0 2mm;">المعادلة <span class="math-inline" dir="ltr">$ax^2 + bx + c = 0$</span> تقبل حلا مضاعفا <span class="math-inline" dir="ltr">$x_1$</span></p>
+            <table dir="ltr" style="width:100%;border-collapse:collapse;text-align:center;font-size:8.8pt;background:#E8EFEF;">
+              <tr>
+                <th style="border:1.2px solid #2A3532;padding:1.4mm 2mm;">$x$</th>
+                <th style="border:1.2px solid #2A3532;border-left:none;padding:1.4mm 1mm;">$-\infty$</th>
+                <th style="border:1.2px solid #2A3532;border-left:none;border-right:none;padding:1.4mm 1mm;">$x_1$</th>
+                <th style="border:1.2px solid #2A3532;border-right:none;padding:1.4mm 1mm;">$+\infty$</th>
+              </tr>
+              <tr>
+                <td style="border:1.2px solid #2A3532;padding:1.4mm 2mm;"><span class="math-inline" dir="ltr">$ax^2 + bx + c$</span></td>
+                <td style="border-bottom:1.2px solid #2A3532;padding:1.4mm 1mm;">إشارة <span class="math-inline" dir="ltr">$a$</span></td>
+                <td style="border-bottom:1.2px solid #2A3532;padding:1.4mm 1mm;">$0$</td>
+                <td style="border-bottom:1.2px solid #2A3532;border-right:1.2px solid #2A3532;padding:1.4mm 1mm;">إشارة <span class="math-inline" dir="ltr">$a$</span></td>
+              </tr>
+            </table>
+          </div>
+          <div style="padding:2.5mm 3mm;text-align:center;">
+            <div style="font-size:12pt;font-weight:700;margin-bottom:1mm;"><span class="math-inline" dir="ltr">$\underline{\Delta &gt; 0}$</span></div>
+            <p style="margin:0 0 2mm;">المعادلة <span class="math-inline" dir="ltr">$ax^2 + bx + c = 0$</span> تقبل حلين متمايزين <span class="math-inline" dir="ltr">$x_1$</span> و <span class="math-inline" dir="ltr">$x_2$</span></p>
+            <table dir="ltr" style="width:100%;border-collapse:collapse;text-align:center;font-size:8.8pt;background:#E8EFEF;">
+              <tr>
+                <th style="border:1.2px solid #2A3532;padding:1.4mm 1.5mm;">$x$</th>
+                <th style="border:1.2px solid #2A3532;border-left:none;padding:1.4mm 1mm;">$-\infty$</th>
+                <th style="border:1.2px solid #2A3532;border-left:none;border-right:none;padding:1.4mm 1mm;">$x_1$</th>
+                <th style="border:1.2px solid #2A3532;border-left:none;border-right:none;padding:1.4mm 1mm;">$x_2$</th>
+                <th style="border:1.2px solid #2A3532;border-right:none;padding:1.4mm 1mm;">$+\infty$</th>
+              </tr>
+              <tr>
+                <td style="border:1.2px solid #2A3532;padding:1.4mm 1.5mm;"><span class="math-inline" dir="ltr">$ax^2 + bx + c$</span></td>
+                <td style="border-bottom:1.2px solid #2A3532;padding:1.4mm 1mm;">إشارة <span class="math-inline" dir="ltr">$a$</span></td>
+                <td style="border-bottom:1.2px solid #2A3532;padding:1.4mm 1mm;">$0$</td>
+                <td style="border-bottom:1.2px solid #2A3532;padding:1.4mm 1mm;">إشارة <span class="math-inline" dir="ltr">$(-a)$</span></td>
+                <td style="border-bottom:1.2px solid #2A3532;border-right:1.2px solid #2A3532;padding:1.4mm 1mm;"><span class="math-inline" dir="ltr">$0$</span> &nbsp; إشارة <span class="math-inline" dir="ltr">$a$</span></td>
+              </tr>
+            </table>
+            <div style="margin-top:1.5mm;"><span class="math-inline" dir="ltr">$\underline{(x_1 &lt; x_2)}$</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="page-footer"><span class="page-num">44</span></footer>
+  </section>
+</div>
+
+<!-- ==================== ص 45 — طرائق: تمرين محلول 7 و 8 ==================== -->
+<div class="page-spread" id="page-p045" data-page-label="ص 45 — الدوال كثيرات الحدود">
+  <section class="textbook-page page-odd" aria-label="الصفحة 45">
+    <header style="display:flex;align-items:center;justify-content:space-between;margin:-14mm -14mm 4mm -13mm;padding:2.5mm 14mm;background:linear-gradient(180deg,#D6E9F5 0%,#BBD9EC 100%);border-bottom:2px solid #2D6F9E;">
+      <span style="width:9mm;height:9mm;border-radius:50%;background:#FFFFFF;border:2px solid #2D6F9E;color:#2D6F9E;font-weight:800;font-size:12pt;display:inline-flex;align-items:center;justify-content:center;">2</span>
+      <span style="background:#2D6F9E;color:#fff;padding:1.2mm 9mm;border-radius:10mm;font-size:13pt;font-weight:800;">طرائق</span>
+      <span style="width:18mm;"></span>
+    </header>
+
+    <div style="margin-bottom:3mm;">
+      <div style="display:flex;justify-content:flex-end;margin-bottom:0;">
+        <span style="background:#D9CE98;border:1.2px solid #5B5742;border-bottom:none;padding:0.8mm 4mm;font-weight:800;font-size:10.5pt;border-top-right-radius:2mm;border-top-left-radius:2mm;">تمرين محلول 7</span>
+      </div>
+      <div style="background:#DDE6B5;border:1.2px solid #5B5742;padding:2.5mm 4mm;font-size:9.8pt;">
+        <p style="margin:0 0 1.2mm;">حل في <span class="math-inline" dir="ltr">$\mathbb{R}$</span> المتراجحات التالية:</p>
+        <div style="display:flex;justify-content:space-around;flex-wrap:wrap;gap:4mm;">
+          <span><strong>أ)</strong> <span class="math-inline" dir="ltr">$2x^2 + 4x - 6 \le 0$</span></span>
+          <span><strong>ب)</strong> <span class="math-inline" dir="ltr">$-x^2 + 10x - 25 \ge 0$</span></span>
+          <span><strong>جـ)</strong> <span class="math-inline" dir="ltr">$x^2 - x + 4 &lt; 0$</span></span>
+        </div>
+      </div>
+    </div>
+
+    <div style="background:#C2DCAC;border-radius:4mm;padding:2.4mm 4mm;margin-bottom:3mm;font-size:9.6pt;">
+      <p style="margin:0;text-align:center;">
+        <strong style="color:#B45328;">طريقة:</strong>
+        يؤول حل متراجحة من الشكل
+        <span class="math-inline" dir="ltr">$ax^2 + bx + c \ge 0$</span>،
+        <span class="math-inline" dir="ltr">$ax^2 + bx + c &gt; 0$</span>،
+        <span class="math-inline" dir="ltr">$ax^2 + bx + c \le 0$</span>
+        أو
+        <span class="math-inline" dir="ltr">$ax^2 + bx + c &lt; 0$</span>
+        إلى دراسة إشارة ثلاثي الحدود
+        <span class="math-inline" dir="ltr">$ax^2 + bx + c$</span>
+      </p>
+    </div>
+
+    <div style="margin-bottom:3.5mm;font-size:9.6pt;">
+      <div style="color:#B45328;font-weight:800;font-size:10.5pt;margin-bottom:1.5mm;">حل:</div>
+
+      <div style="display:grid;grid-template-columns:1.05fr 0.95fr;gap:4mm;align-items:center;margin-bottom:2.5mm;">
+        <div>
+          <p style="margin:0 0 1mm;">
+            <strong>أ)</strong>
+            لدينا <span class="math-inline" dir="ltr">$\Delta = 64$</span> ومنه حلول المعادلة
+            <span class="math-inline" dir="ltr">$2x^2 + 4x - 6 = 0$</span> هما: <span class="math-inline" dir="ltr">$-3$</span> و <span class="math-inline" dir="ltr">$1$</span>
+          </p>
+          <p style="margin:0;">
+            مجموعة الحلول هي إذن:
+            <span class="math-inline" dir="ltr">$S = [-3 ; 1]$</span>
+          </p>
+        </div>
+        <table dir="ltr" style="width:100%;border-collapse:collapse;text-align:center;font-size:8.8pt;background:#E8EFEF;">
+          <tr>
+            <th style="border:1.2px solid #2A3532;padding:1.2mm 2mm;">$x$</th>
+            <th style="border:1.2px solid #2A3532;border-left:none;padding:1.2mm 1mm;">$-\infty$</th>
+            <th style="border:1.2px solid #2A3532;border-left:none;border-right:none;padding:1.2mm 1mm;">$-3$</th>
+            <th style="border:1.2px solid #2A3532;border-left:none;border-right:none;padding:1.2mm 1mm;">$1$</th>
+            <th style="border:1.2px solid #2A3532;border-right:none;padding:1.2mm 1mm;">$+\infty$</th>
+          </tr>
+          <tr>
+            <td style="border:1.2px solid #2A3532;padding:1.2mm 2mm;"><span class="math-inline" dir="ltr">$2x^2 + 4x - 6$</span></td>
+            <td style="border-bottom:1.2px solid #2A3532;padding:1.2mm;">$+$</td>
+            <td style="border-bottom:1.2px solid #2A3532;padding:1.2mm;">$0$</td>
+            <td style="border-bottom:1.2px solid #2A3532;padding:1.2mm;">$-$</td>
+            <td style="border-bottom:1.2px solid #2A3532;border-right:1.2px solid #2A3532;padding:1.2mm;">$0 \quad +$</td>
+          </tr>
+        </table>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1.05fr 0.95fr;gap:4mm;align-items:center;margin-bottom:2.5mm;">
+        <div>
+          <p style="margin:0 0 1mm;">
+            <strong>ب)</strong>
+            لدينا <span class="math-inline" dir="ltr">$\Delta = 0$</span> ومنه للمعادلة
+            <span class="math-inline" dir="ltr">$-x^2 + 10x - 25 = 0$</span> حلا مضاعفا هو <span class="math-inline" dir="ltr">$5$</span>.
+          </p>
+          <p style="margin:0;">
+            مجموعة الحلول هي إذن:
+            <span class="math-inline" dir="ltr">$S = \{5\}$</span>
+          </p>
+        </div>
+        <table dir="ltr" style="width:100%;border-collapse:collapse;text-align:center;font-size:8.8pt;background:#E8EFEF;">
+          <tr>
+            <th style="border:1.2px solid #2A3532;padding:1.2mm 2mm;">$x$</th>
+            <th style="border:1.2px solid #2A3532;border-left:none;padding:1.2mm 1mm;">$-\infty$</th>
+            <th style="border:1.2px solid #2A3532;border-left:none;border-right:none;padding:1.2mm 1mm;">$5$</th>
+            <th style="border:1.2px solid #2A3532;border-right:none;padding:1.2mm 1mm;">$+\infty$</th>
+          </tr>
+          <tr>
+            <td style="border:1.2px solid #2A3532;padding:1.2mm 2mm;"><span class="math-inline" dir="ltr">$-x^2 + 10x - 25$</span></td>
+            <td style="border-bottom:1.2px solid #2A3532;padding:1.2mm;">$-$</td>
+            <td style="border-bottom:1.2px solid #2A3532;padding:1.2mm;">$0$</td>
+            <td style="border-bottom:1.2px solid #2A3532;border-right:1.2px solid #2A3532;padding:1.2mm;">$-$</td>
+          </tr>
+        </table>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1.05fr 0.95fr;gap:4mm;align-items:center;">
+        <div>
+          <p style="margin:0 0 1mm;">
+            <strong>جـ)</strong>
+            لدينا <span class="math-inline" dir="ltr">$\Delta = -15$</span> ومنه ليس للمعادلة
+            <span class="math-inline" dir="ltr">$x^2 - x + 4 = 0$</span> حلولا لأن <span class="math-inline" dir="ltr">$\Delta &lt; 0$</span>
+          </p>
+          <p style="margin:0;">
+            مجموعة الحلول هي إذن:
+            <span class="math-inline" dir="ltr">$S = \varnothing$</span>
+          </p>
+        </div>
+        <table dir="ltr" style="width:100%;border-collapse:collapse;text-align:center;font-size:8.8pt;background:#E8EFEF;">
+          <tr>
+            <th style="border:1.2px solid #2A3532;padding:1.2mm 2mm;">$x$</th>
+            <th style="border:1.2px solid #2A3532;border-left:none;padding:1.2mm 2mm;">$-\infty$</th>
+            <th style="border:1.2px solid #2A3532;border-right:none;padding:1.2mm 2mm;">$+\infty$</th>
+          </tr>
+          <tr>
+            <td style="border:1.2px solid #2A3532;padding:1.2mm 2mm;"><span class="math-inline" dir="ltr">$x^2 - x + 4$</span></td>
+            <td colspan="2" style="border-bottom:1.2px solid #2A3532;border-right:1.2px solid #2A3532;padding:1.2mm;">$+$</td>
+          </tr>
+        </table>
+      </div>
+    </div>
+
+    <div style="margin-bottom:3mm;">
+      <div style="display:flex;justify-content:flex-end;margin-bottom:0;">
+        <span style="background:#D9CE98;border:1.2px solid #5B5742;border-bottom:none;padding:0.8mm 4mm;font-weight:800;font-size:10.5pt;border-top-right-radius:2mm;border-top-left-radius:2mm;">تمرين محلول 8</span>
+      </div>
+      <div style="background:#DDE6B5;border:1.2px solid #5B5742;padding:2.5mm 4mm;font-size:9.8pt;">
+        <p style="margin:0 0 1mm;">
+          <strong>1.</strong> باستعمال أحد راسمات المنحنيات مثل بيانيا الدالة <span class="math-inline" dir="ltr">$f$</span> المعرفة على <span class="math-inline" dir="ltr">$\mathbb{R}$</span> بـ:
+          <span class="math-inline" dir="ltr">$f(x) = -x^2 + x + 2$</span>
+        </p>
+        <p style="margin:0;">
+          <strong>2.</strong> استنتج بيانيا حلول المتراجحة
+          <span class="math-inline" dir="ltr">$-x^2 + x + 2 \le 0$</span>
+        </p>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1.18fr 0.82fr;gap:4mm;align-items:start;font-size:9.5pt;">
+      <div>
+        <div style="color:#B45328;font-weight:800;font-size:10.5pt;margin-bottom:1mm;">حل:</div>
+        <p style="margin:0 0 1.2mm;"><strong>1.</strong> انظر الشكل المقابل.</p>
+        <p style="margin:0 0 2mm;">
+          <strong>2.</strong> نلاحظ أن المنحني الممثل للدالة <span class="math-inline" dir="ltr">$f$</span> يقطع محور الفواصل في نقطتين فاصلتاهما
+          <span class="math-inline" dir="ltr">$-1$</span> و <span class="math-inline" dir="ltr">$2$</span> على الترتيب
+          كما نلاحظ أنه يقع فوق هذا المحور من أجل
+          <span class="math-inline" dir="ltr">$x \in [-1 ; 2]$</span>
+          و يقع تحته من أجل
+          <span class="math-inline" dir="ltr">$x \in ]-\infty ; -1] \cup [2 ; +\infty[$</span>.
+          لدينا إذن:
+        </p>
+
+        <table dir="ltr" style="width:100%;border-collapse:collapse;text-align:center;font-size:8.6pt;background:#E8EFEF;margin-bottom:2mm;">
+          <tr>
+            <th style="border:1.2px solid #2A3532;padding:1.2mm 1.5mm;">$x$</th>
+            <th style="border:1.2px solid #2A3532;border-left:none;padding:1.2mm 1mm;">$-\infty$</th>
+            <th style="border:1.2px solid #2A3532;border-left:none;border-right:none;padding:1.2mm 1mm;">$-1$</th>
+            <th style="border:1.2px solid #2A3532;border-left:none;border-right:none;padding:1.2mm 1mm;">$2$</th>
+            <th style="border:1.2px solid #2A3532;border-right:none;padding:1.2mm 1mm;">$+\infty$</th>
+          </tr>
+          <tr>
+            <td style="border:1.2px solid #2A3532;padding:1.2mm 1.5mm;"><span class="math-inline" dir="ltr">$-x^2 + x + 2$</span></td>
+            <td style="border-bottom:1.2px solid #2A3532;padding:1.2mm;">$-$</td>
+            <td style="border-bottom:1.2px solid #2A3532;padding:1.2mm;">$0$</td>
+            <td style="border-bottom:1.2px solid #2A3532;padding:1.2mm;">$+$</td>
+            <td style="border-bottom:1.2px solid #2A3532;border-right:1.2px solid #2A3532;padding:1.2mm;">$0 \quad -$</td>
+          </tr>
+        </table>
+
+        <p style="margin:0;">
+          إذن مجموعة الحلول هي:
+          <span class="math-inline" dir="ltr">$S = ]-\infty ; -1] \cup [2 ; +\infty[$</span>
+        </p>
+      </div>
+
+      <div style="border:1.5px solid #2A3532;background:#FFFFFF;padding:1mm;">
+        <svg viewBox="0 0 260 260" width="100%" height="auto" role="img" aria-label="التمثيل البياني للدالة f(x) = -x² + x + 2">
+          <defs>
+            <clipPath id="p045-grid-clip">
+              <rect x="10" y="6" width="240" height="248"/>
+            </clipPath>
+          </defs>
+          <rect x="10" y="6" width="240" height="248" fill="#FAFBF8" stroke="#6B7280" stroke-width="0.8"/>
+          <!-- Minor grid (0.2 unit = 8px) -->
+          <g stroke="#DCE2E8" stroke-width="0.5" clip-path="url(#p045-grid-clip)">
+            <path d="M18 6v248 M26 6v248 M34 6v248 M42 6v248 M50 6v248 M58 6v248 M66 6v248 M74 6v248 M82 6v248 M90 6v248 M98 6v248 M114 6v248 M122 6v248 M130 6v248 M138 6v248 M146 6v248 M154 6v248 M162 6v248 M170 6v248 M178 6v248 M186 6v248 M194 6v248 M202 6v248 M210 6v248 M218 6v248 M226 6v248 M234 6v248 M242 6v248"/>
+            <path d="M10 14h240 M10 22h240 M10 30h240 M10 38h240 M10 46h240 M10 54h240 M10 62h240 M10 70h240 M10 78h240 M10 86h240 M10 94h240 M10 102h240 M10 110h240 M10 126h240 M10 134h240 M10 142h240 M10 150h240 M10 158h240 M10 166h240 M10 174h240 M10 182h240 M10 190h240 M10 198h240 M10 206h240 M10 214h240 M10 222h240 M10 230h240 M10 238h240 M10 246h240"/>
+          </g>
+          <!-- Major grid (1 unit = 40px) -->
+          <g stroke="#9AA5B1" stroke-width="0.8" clip-path="url(#p045-grid-clip)">
+            <path d="M26 6v248 M66 6v248 M146 6v248 M186 6v248 M226 6v248"/>
+            <path d="M10 38h240 M10 78h240 M10 158h240 M10 198h240 M10 238h240"/>
+          </g>
+          <!-- Axes -->
+          <line x1="10" y1="118" x2="248" y2="118" stroke="#1B1B1A" stroke-width="1.2"/>
+          <polyline points="244,115 249,118 244,121" fill="none" stroke="#1B1B1A" stroke-width="1.2"/>
+          <line x1="106" y1="254" x2="106" y2="8" stroke="#1B1B1A" stroke-width="1.2"/>
+          <polyline points="103,12 106,7 109,12" fill="none" stroke="#1B1B1A" stroke-width="1.2"/>
+          <!-- Axis Labels -->
+          <g font-family="Times New Roman, serif" font-size="11" fill="#1B1B1A" direction="ltr">
+            <text x="242" y="130" font-style="italic">x</text>
+            <text x="97" y="16" font-style="italic">y</text>
+            <text x="19" y="130">-2</text>
+            <text x="59" y="130">-1</text>
+            <text x="97" y="130">0</text>
+            <text x="143" y="130">1</text>
+            <text x="183" y="130">2</text>
+            <text x="223" y="130">3</text>
+            <text x="97" y="42">2</text>
+            <text x="97" y="82">1</text>
+            <text x="91" y="162">-1</text>
+            <text x="91" y="202">-2</text>
+            <text x="91" y="242">-3</text>
+          </g>
+          <!-- Exact Parabola y = -x^2 + x + 2 -->
+          <path d="M 32 248.9 Q 126 -192.9 220 248.9" fill="none" stroke="#C81E32" stroke-width="2" clip-path="url(#p045-grid-clip)"/>
+        </svg>
+      </div>
+    </div>
+
+    <footer class="page-footer"><span class="page-num">45</span></footer>
+  </section>
+</div>
+
+<!-- ==================== ص 46 — أعمال موجهة: مجموع وجداء حلي معادلة من الدرجة الثانية ==================== -->
+<div class="page-spread" id="page-p046" data-page-label="ص 46 — الدوال كثيرات الحدود">
+  <section class="textbook-page" aria-label="الصفحة 46">
+    <header style="display:flex;align-items:center;justify-content:space-between;margin:-14mm -13mm 4mm -14mm;padding:2.5mm 14mm;background:linear-gradient(180deg,#F6E9C9 0%,#ECD497 100%);border-bottom:2px solid #B88625;">
+      <span style="width:18mm;"></span>
+      <span style="background:#D4A037;color:#1B1B1A;padding:1.2mm 9mm;border-radius:10mm;font-size:13pt;font-weight:800;">أعمال موجهة</span>
+      <span style="width:9mm;height:9mm;border-radius:50%;background:#FFFFFF;border:2px solid #B88625;color:#1B1B1A;font-weight:800;font-size:12pt;display:inline-flex;align-items:center;justify-content:center;">2</span>
+    </header>
+
+    <h2 style="text-align:center;color:#5B4882;font-size:14pt;font-weight:800;margin:0 0 3mm;border-bottom:1.5px solid #5B4882;display:inline-block;padding-bottom:0.8mm;width:68%;margin-right:16%;">
+      <span style="color:#5B4882;margin-left:2mm;">✦</span> مجموع و جداء حلي معادلة من الدرجة الثانية
+    </h2>
+
+    <div style="font-size:9.8pt;margin-bottom:3mm;">
+      <p style="margin:0 0 1.2mm;">نعتبر المعادلة من الدرجة الثانية ذات المجهول الحقيقي <span class="math-inline" dir="ltr">$x$</span> التالية:</p>
+      <div class="math-display" dir="ltr" style="margin:1mm 0;">
+        $$ax^2 + bx + c = 0 \dots (1) \qquad \text{مع} \quad (a \neq 0)$$
+      </div>
+      <p style="margin:0 0 1.2mm;">
+        نعلم أنه إذا كان <span class="math-inline" dir="ltr">$\Delta \ge 0$</span> فإن المعادلة <span class="math-inline" dir="ltr">$(1)$</span> تقبل حلين ( جذرين )
+        <span class="math-inline" dir="ltr">$x'$</span> و <span class="math-inline" dir="ltr">$x''$</span> حيث:
+      </p>
+      <div class="math-display" dir="ltr" style="margin:1mm 0;">
+        $$x' = \frac{-b - \sqrt{b^2 - 4ac}}{2a} \quad \text{و} \quad x'' = \frac{-b + \sqrt{b^2 - 4ac}}{2a}$$
+      </div>
+      <p style="margin:0 0 2mm;">
+        إذا وضعنا
+        <span class="math-inline" dir="ltr">$S = x' + x''$</span>
+        و
+        <span class="math-inline" dir="ltr">$P = x' \times x''$</span>
+        حيث <span class="math-inline" dir="ltr">$S$</span> هو مجموع الحلين و <span class="math-inline" dir="ltr">$P$</span> جداؤهما بين أن:
+      </p>
+      <div style="text-align:center;">
+        <span style="display:inline-block;background:#E2DC82;padding:1.5mm 7mm;border-radius:1.5mm;">
+          <span class="math-inline" dir="ltr">$S = -\dfrac{b}{a}$</span>
+          &nbsp;&nbsp; و &nbsp;&nbsp;
+          <span class="math-inline" dir="ltr">$P = \dfrac{c}{a}$</span>
+        </span>
+      </div>
+    </div>
+
+    <div style="margin-bottom:3mm;font-size:9.7pt;">
+      <h3 style="color:#342E5C;font-size:10.8pt;font-weight:800;margin:0 0 1.5mm;border-bottom:1px solid #342E5C;display:inline-block;">
+        تطبيق 1: حساب أحد الحلين بمعرفة الآخر
+      </h3>
+      <p style="margin:0 0 1.5mm;padding-right:4mm;">
+        إذا علم أحد الجذرين يمكن حساب الجذر الآخر و ذلك باستعمال المجموع <span class="math-inline" dir="ltr">$S$</span> أو الجداء <span class="math-inline" dir="ltr">$P$</span>
+      </p>
+      <p style="margin:0 0 1mm;">
+        <strong style="color:#B45328;">تمرين تطبيقي:</strong>
+        نعتبر المعادلة التالية:
+        <span class="math-inline" dir="ltr">$2x^2 + \alpha x - 3 = 0$</span>
+        حيث <span class="math-inline" dir="ltr">$\alpha$</span> عدد حقيقي.
+      </p>
+      <p style="margin:0;padding-right:8mm;">
+        عين <span class="math-inline" dir="ltr">$\alpha$</span> حتى يكون <span class="math-inline" dir="ltr">$(-3)$</span> حلا لهذه المعادلة ثم استنتج الحل الآخر.
+      </p>
+    </div>
+
+    <div style="margin-bottom:3mm;font-size:9.7pt;">
+      <h3 style="color:#342E5C;font-size:10.8pt;font-weight:800;margin:0 0 2mm;border-bottom:1px solid #342E5C;display:inline-block;">
+        تطبيق 2: تعيين عددين علم مجموعهما و جداؤهما
+      </h3>
+      <div style="background:#D9DFBE;border:1.2px solid #5B5742;border-radius:3mm;padding:2.2mm 4mm;margin-bottom:2mm;">
+        <p style="margin:0 0 1mm;">
+          <strong style="color:#B45328;">مبرهنة:</strong>
+          يكون مجموع عددين هو <span class="math-inline" dir="ltr">$S$</span> و جداؤهما هو <span class="math-inline" dir="ltr">$P$</span>
+          إذا و فقط إذا كانا حلين للمعادلة ذات المجهول <span class="math-inline" dir="ltr">$x$</span> :
+        </p>
+        <div class="math-display" dir="ltr" style="margin:0.5mm 0 0;">$$x^2 - Sx + P = 0$$</div>
+      </div>
+      <p style="margin:0 0 1.5mm;padding-right:4mm;">أنجز برهانا لهذه المبرهنة.</p>
+      <p style="margin:0 0 1mm;">
+        <strong style="color:#B45328;">تمرين تطبيقي:</strong>
+        عين بعدي مستطيل مساحته <span class="math-inline" dir="ltr">$77\,\text{cm}^2$</span> و محيطه <span class="math-inline" dir="ltr">$36\,\text{cm}$</span>.
+      </p>
+      <p style="margin:0;padding-right:16mm;">
+        هل يوجد مستطيلا مساحته <span class="math-inline" dir="ltr">$30\,\text{cm}^2$</span> و محيطه <span class="math-inline" dir="ltr">$20\,\text{cm}$</span> ؟
+      </p>
+    </div>
+
+    <div style="font-size:9.7pt;">
+      <h3 style="color:#342E5C;font-size:10.8pt;font-weight:800;margin:0 0 2mm;border-bottom:1px solid #342E5C;display:inline-block;">
+        تطبيق 3: تعيين إشارة حلي معادلة من الدرجة الثانية
+      </h3>
+      <div style="background:#D9DFBE;border:1.2px solid #5B5742;border-radius:3mm;padding:2.2mm 4mm;margin-bottom:2mm;">
+        <p style="margin:0 0 1.5mm;">
+          <strong style="color:#B45328;">مبرهنة:</strong>
+          نعتبر المعادلة:
+          <span class="math-inline" dir="ltr">$ax^2 + bx + c = 0 \dots (1) \quad \text{مع} \quad (a \neq 0).$</span>
+        </p>
+        <p style="margin:0 0 1.2mm;padding-right:4mm;">
+          <strong>1.</strong> إذا كان <span class="math-inline" dir="ltr">$\dfrac{c}{a} &lt; 0$</span>
+          فإن المعادلة <span class="math-inline" dir="ltr">$(1)$</span> تقبل حلين إشارتاهما مختلفتان.
+        </p>
+        <p style="margin:0 0 1.2mm;padding-right:4mm;">
+          <strong>2.</strong> إذا كان <span class="math-inline" dir="ltr">$\dfrac{c}{a} &gt; 0$</span>
+          و <span class="math-inline" dir="ltr">$\Delta &gt; 0$</span>
+          و <span class="math-inline" dir="ltr">$-\dfrac{b}{a} &gt; 0$</span>
+          فإن المعادلة <span class="math-inline" dir="ltr">$(1)$</span> تقبل حلين موجبين تماما.
+        </p>
+        <p style="margin:0;padding-right:4mm;">
+          <strong>3.</strong> إذا كان <span class="math-inline" dir="ltr">$\dfrac{c}{a} &gt; 0$</span>
+          و <span class="math-inline" dir="ltr">$\Delta &gt; 0$</span>
+          و <span class="math-inline" dir="ltr">$-\dfrac{b}{a} &lt; 0$</span>
+          فإن المعادلة <span class="math-inline" dir="ltr">$(1)$</span> تقبل حلين سالبين تماما.
+        </p>
+      </div>
+      <p style="margin:0 0 1.5mm;padding-right:4mm;">أنجز برهانا لهذه المبرهنة.</p>
+      <p style="margin:0 0 1mm;">
+        <strong style="color:#B45328;">تمرين تطبيقي:</strong>
+        ناقش حسب قيم الوسيط الحقيقي <span class="math-inline" dir="ltr">$m$</span> وجود و إشارة حلول المعادلة ذات المجهول <span class="math-inline" dir="ltr">$x$</span> التالية:
+      </p>
+      <div class="math-display" dir="ltr" style="margin:1mm 0 0;">$$(m - 1)x^2 + 2(m + 1)x + m = 0$$</div>
+    </div>
+
+    <footer class="page-footer"><span class="page-num">46</span></footer>
+  </section>
+</div>
+
+<!-- ==================== ص 47 — أعمال موجهة: المعادلات والمتراجحات مضاعفة التربيع ==================== -->
+<div class="page-spread" id="page-p047" data-page-label="ص 47 — الدوال كثيرات الحدود">
+  <section class="textbook-page page-odd" aria-label="الصفحة 47">
+    <header style="display:flex;align-items:center;justify-content:space-between;margin:-14mm -14mm 4mm -13mm;padding:2.5mm 14mm;background:linear-gradient(180deg,#F6E9C9 0%,#ECD497 100%);border-bottom:2px solid #B88625;">
+      <span style="width:9mm;height:9mm;border-radius:50%;background:#FFFFFF;border:2px solid #B88625;color:#1B1B1A;font-weight:800;font-size:12pt;display:inline-flex;align-items:center;justify-content:center;">2</span>
+      <span style="background:#D4A037;color:#1B1B1A;padding:1.2mm 9mm;border-radius:10mm;font-size:13pt;font-weight:800;">أعمال موجهة</span>
+      <span style="width:18mm;"></span>
+    </header>
+
+    <h2 style="text-align:center;color:#5B4882;font-size:14pt;font-weight:800;margin:0 0 3.5mm;border-bottom:1.5px solid #5B4882;display:inline-block;padding-bottom:0.8mm;width:68%;margin-right:16%;">
+      <span style="color:#5B4882;margin-left:2mm;">✦</span> المعادلات و المتراجحات مضاعفة التربيع
+    </h2>
+
+    <h3 style="color:#342E5C;font-size:11.5pt;font-weight:800;margin:1.5mm 0 2.5mm;">
+      1. المعادلات مضاعفة التربيع
+    </h3>
+
+    <div class="know-box" style="background:#E6ECE9;border:1.5px solid #4A5A54;border-radius:3mm;padding:3mm 4mm;margin-bottom:4mm;">
+      <p style="margin:0 0 1.2mm;">
+        <strong style="color:#B46A28;">تعريف:</strong>
+        نسمي معادلة مضاعفة التربيع، ذات المجهول <span class="math-inline" dir="ltr">$x$</span>، كل معادلة يمكن كتابتها على الشكل:
+        <span class="math-inline" dir="ltr">$ax^4 + bx^2 + c = 0$</span>
+      </p>
+      <p style="margin:0;">
+        حيث <span class="math-inline" dir="ltr">$a$</span>، <span class="math-inline" dir="ltr">$b$</span> و <span class="math-inline" dir="ltr">$c$</span> أعداد حقيقية ثابتة مع <span class="math-inline" dir="ltr">$a \neq 0$</span>.
+      </p>
+    </div>
+
+    <div style="font-size:9.8pt;margin-bottom:4mm;">
+      <p style="margin:0 0 1.5mm;">
+        بين أن حل المعادلة <span class="math-inline" dir="ltr">$ax^4 + bx^2 + c = 0$</span> يؤول إلى حل الجملة:
+      </p>
+      <div class="math-display" dir="ltr" style="margin:1.5mm 0;">
+        $$\begin{cases} X = x^2 \\ aX^2 + bX + c = 0 \end{cases}$$
+      </div>
+      <p style="margin:0 0 2.5mm;">يسمى المجهول <span class="math-inline" dir="ltr">$X$</span> مجهولا مساعدا.</p>
+      <div style="text-align:center;margin-bottom:3mm;">
+        <span style="display:inline-block;background:#E2DC82;padding:1.5mm 5mm;border-radius:1mm;">
+          بعد حل المعادلة <span class="math-inline" dir="ltr">$aX^2 + bX + c = 0$</span> نستنتج حلول المعادلة <span class="math-inline" dir="ltr">$ax^4 + bx^2 + c = 0$</span>
+        </span>
+      </div>
+      <p style="margin:0 0 1.5mm;">
+        <strong style="color:#B45328;border-bottom:1px solid #B45328;">تطبيق:</strong>
+        حل في <span class="math-inline" dir="ltr">$\mathbb{R}$</span> المعادلات ذات المجهول <span class="math-inline" dir="ltr">$x$</span> التالية:
+      </p>
+      <div style="display:flex;justify-content:space-around;flex-wrap:wrap;gap:4mm;margin-top:1.5mm;">
+        <span><span class="math-inline" dir="ltr">1) \; x^4 + x^2 - 6 = 0</span></span>
+        <span><span class="math-inline" dir="ltr">2) \; x^4 - 5x^2 + 4 = 0</span></span>
+        <span><span class="math-inline" dir="ltr">3) \; 2x^4 + 5x^2 + 2 = 0</span></span>
+      </div>
+    </div>
+
+    <h3 style="color:#342E5C;font-size:11.5pt;font-weight:800;margin:2mm 0 2.5mm;">
+      2. المتراجحات مضاعفة التربيع
+    </h3>
+
+    <div class="know-box" style="background:#E6ECE9;border:1.5px solid #4A5A54;border-radius:3mm;padding:3mm 4mm;margin-bottom:4mm;">
+      <p style="margin:0 0 1.2mm;">
+        <strong style="color:#B46A28;">تعريف:</strong>
+        نسمي متراجحة مضاعفة التربيع، ذات المجهول <span class="math-inline" dir="ltr">$x$</span>، كل متراجحة يمكن كتابتها على أحد الشكلين التاليين:
+      </p>
+      <p style="margin:0;">
+        <span class="math-inline" dir="ltr">$ax^4 + bx^2 + c \ge 0$</span>،
+        <span class="math-inline" dir="ltr">$ax^4 + bx^2 + c &gt; 0$</span>
+        حيث <span class="math-inline" dir="ltr">$a$</span>، <span class="math-inline" dir="ltr">$b$</span> و <span class="math-inline" dir="ltr">$c$</span> أعداد حقيقية ثابتة مع <span class="math-inline" dir="ltr">$a \neq 0$</span>.
+      </p>
+    </div>
+
+    <div style="font-size:9.8pt;">
+      <p style="margin:0 0 2.5mm;">
+        يؤول حل متراجحة مضاعفة التربيع إلى دراسة إشارة <span class="math-inline" dir="ltr">$ax^4 + bx^2 + c$</span>
+      </p>
+      <p style="margin:0 0 1.5mm;">
+        <strong style="color:#B45328;border-bottom:1px solid #B45328;">دراسة مثال:</strong>
+      </p>
+      <p style="margin:0 0 1.5mm;padding-right:6mm;">
+        نعتبر في <span class="math-inline" dir="ltr">$\mathbb{R}$</span> المتراجحة ذات المجهول <span class="math-inline" dir="ltr">$x$</span> :
+        <span class="math-inline" dir="ltr">$x^4 - 7x^2 + 12 &lt; 0 \dots (*)$</span>
+      </p>
+      <div style="padding-right:6mm;margin-bottom:3mm;">
+        <p style="margin:0 0 1.2mm;">
+          <strong>1.</strong> نضع:
+          <span class="math-inline" dir="ltr">$f(x) = x^4 - 7x^2 + 12$</span>
+        </p>
+        <p style="margin:0 0 1.5mm;padding-right:4mm;">
+          تحقق أن <span class="math-inline" dir="ltr">$3$</span> و <span class="math-inline" dir="ltr">$4$</span> هما حلا المعادلة ذات المجهول <span class="math-inline" dir="ltr">$X$</span> :
+          <span class="math-inline" dir="ltr">$X^2 - 7X + 12 = 0$</span>
+        </p>
+        <p style="margin:0 0 1.5mm;">
+          <strong>2.</strong> بين أنه من أجل كل عدد حقيقي <span class="math-inline" dir="ltr">$x$</span> لدينا:
+          <span class="math-inline" dir="ltr">$f(x) = (x^2 - 3)(x^2 - 4)$</span>
+        </p>
+        <p style="margin:0 0 1.5mm;">
+          <strong>3.</strong> أدرس حسب قيم <span class="math-inline" dir="ltr">$x$</span> إشارة <span class="math-inline" dir="ltr">$f(x)$</span> ( يمكنك استعمال جدول )
+        </p>
+        <p style="margin:0;">
+          <strong>4.</strong> استنتج حلول المتراجحة <span class="math-inline" dir="ltr">$(*)$</span>
+        </p>
+      </div>
+
+      <p style="margin:0 0 1.5mm;">
+        <strong style="color:#B45328;border-bottom:1px solid #B45328;">تطبيق:</strong>
+        حل في <span class="math-inline" dir="ltr">$\mathbb{R}$</span> المتراجحة ذات المجهول <span class="math-inline" dir="ltr">$x$</span> التالية:
+      </p>
+      <div class="math-display" dir="ltr" style="margin:1mm 0;">$$-x^4 + 4x^2 + 5 \le 0$$</div>
+    </div>
+
+    <footer class="page-footer"><span class="page-num">47</span></footer>
+  </section>
+</div>
+
+<!-- ==================== ص 48 — مسائل محلولة ==================== -->
+<div class="page-spread" id="page-p048" data-page-label="ص 48 — الدوال كثيرات الحدود">
+  <section class="textbook-page" aria-label="الصفحة 48">
+    <header style="display:flex;align-items:center;justify-content:space-between;margin:-14mm -13mm 4mm -14mm;padding:2.5mm 14mm;background:linear-gradient(180deg,#D4ECE9 0%,#AFDBD5 100%);border-bottom:2px solid #3F8B85;">
+      <span style="width:18mm;"></span>
+      <span style="background:#3F8B85;color:#fff;padding:1.2mm 9mm;border-radius:10mm;font-size:13pt;font-weight:800;">مسائل محلولة</span>
+      <span style="width:9mm;height:9mm;border-radius:50%;background:#FFFFFF;border:2px solid #3F8B85;color:#3F8B85;font-weight:800;font-size:12pt;display:inline-flex;align-items:center;justify-content:center;">2</span>
+    </header>
+
+    <div style="background:#CBE3EE;border:1.5px solid #2A7088;padding:3mm 4mm;margin-bottom:3.5mm;font-size:9.6pt;">
+      <p style="margin:0 0 1.5mm;font-weight:700;">
+        نهدف إلى حساب المجموعين التاليين:
+        <span class="math-inline" dir="ltr">$S_1 = 1 + 2 + \dots + n$</span>
+        و
+        <span class="math-inline" dir="ltr">$S_2 = 1^2 + 2^2 + \dots + n^2$</span>
+        حيث <span class="math-inline" dir="ltr">$n$</span> عدد طبيعي.
+      </p>
+
+      <p style="margin:0 0 1mm;font-weight:700;">1. حساب <span class="math-inline" dir="ltr">$S_1$</span></p>
+      <ul style="margin:0 0 2mm;padding-right:6mm;list-style-type:disc;">
+        <li style="margin-bottom:1mm;">
+          عين كثير حدود <span class="math-inline" dir="ltr">$f$</span> من الدرجة الثانية يحقق من أجل كل عدد حقيقي <span class="math-inline" dir="ltr">$x$</span> :
+          <span class="math-inline" dir="ltr">$f(x + 1) - f(x) = x$</span>
+        </li>
+        <li style="margin-bottom:1mm;">
+          بين أن:
+          <span class="math-inline" dir="ltr">$S_1 = f(n + 1) - f(1)$</span>
+          ثم استنتج حساب <span class="math-inline" dir="ltr">$S_1$</span> بدلالة <span class="math-inline" dir="ltr">$n$</span>.
+        </li>
+        <li style="margin-bottom:0;">أحسب مجموع الألف عدد طبيعي غير المعدومة الأولى.</li>
+      </ul>
+
+      <p style="margin:0 0 1mm;font-weight:700;">2. حساب <span class="math-inline" dir="ltr">$S_2$</span></p>
+      <ul style="margin:0;padding-right:6mm;list-style-type:disc;">
+        <li style="margin-bottom:1mm;">
+          عين كثير حدود <span class="math-inline" dir="ltr">$g$</span> من الدرجة الثالثة يحقق من أجل كل عدد حقيقي <span class="math-inline" dir="ltr">$x$</span> :
+          <span class="math-inline" dir="ltr">$g(x + 1) - g(x) = x^2$</span>
+        </li>
+        <li style="margin-bottom:0;">
+          أحسب <span class="math-inline" dir="ltr">$S_2$</span> بدلالة <span class="math-inline" dir="ltr">$n$</span> ثم استنتج مجموع مربعات الألف عدد طبيعي غير المعدومة الأولى.
+        </li>
+      </ul>
+    </div>
+
+    <div style="background:#D8E7EC;border:1.5px solid #96A854;padding:3mm 4mm;font-size:9.5pt;">
+      <p style="margin:0 0 1.5mm;font-weight:700;">1. حساب <span class="math-inline" dir="ltr">$S_1$</span></p>
+
+      <div style="padding-right:3mm;margin-bottom:3mm;">
+        <p style="margin:0 0 1.2mm;">
+          <span style="margin-left:1.5mm;">•</span>
+          نفرض
+          <span class="math-inline" dir="ltr">$f(x) = ax^2 + bx + c$</span>
+          حيث <span class="math-inline" dir="ltr">$a$</span>، <span class="math-inline" dir="ltr">$b$</span> و <span class="math-inline" dir="ltr">$c$</span> أعداد حقيقية مع <span class="math-inline" dir="ltr">$a \neq 0$</span>
+        </p>
+        <p style="margin:0 0 1.2mm;">
+          لدينا:
+          <span class="math-inline" dir="ltr">$f(x + 1) = a(x + 1)^2 + b(x + 1) + c = ax^2 + (2a + b)x + a + b + c$</span>
+        </p>
+        <p style="margin:0 0 1.2mm;">
+          ومنه
+          <span class="math-inline" dir="ltr">$f(x + 1) - f(x) = (ax^2 + (2a + b)x + a + b + c) - (ax^2 + bx + c) = 2ax + a + b$</span>
+        </p>
+        <p style="margin:0 0 1.5mm;">
+          يكون
+          <span class="math-inline" dir="ltr">$f(x + 1) - f(x) = x$</span>
+          من أجل كل عدد حقيقي <span class="math-inline" dir="ltr">$x$</span> إذا و فقط إذا كان:
+        </p>
+        <div class="math-display" dir="ltr" style="margin:1mm 0 1.8mm;">
+          $$\begin{cases} 2a = 1 \\ a + b = 0 \end{cases} \quad \text{أي} \quad \begin{cases} a = \dfrac{1}{2} \\ b = -\dfrac{1}{2} \end{cases} \quad \text{نجد هكذا:} \quad f(x) = \frac{1}{2}x^2 - \frac{1}{2}x + c \quad \text{ويمكن مثلا أخذ } c = 0.$$
+        </div>
+        <div style="text-align:center;margin-bottom:2mm;">
+          <span style="display:inline-block;background:#E0DA6C;padding:1.2mm 4mm;">
+            و منه <span class="math-inline" dir="ltr">$f(x) = \dfrac{1}{2}x^2 - \dfrac{1}{2}x$</span>
+          </span>
+        </div>
+
+        <p style="margin:0 0 1.2mm;">
+          <span style="margin-left:1.5mm;">•</span>
+          نلاحظ أن
+          <span class="math-inline" dir="ltr">$1 = f(2) - f(1)$</span>،
+          <span class="math-inline" dir="ltr">$2 = f(3) - f(2)$</span>،
+          <span class="math-inline" dir="ltr">$\dots$</span>،
+          <span class="math-inline" dir="ltr">$n = f(n + 1) - f(n)$</span>
+        </p>
+        <p style="margin:0 0 1.5mm;">
+          و منه
+          <span class="math-inline" dir="ltr">$1 + 2 + \dots + n = [f(2) - f(1)] + [f(3) - f(2)] + \dots + [f(n + 1) - f(n)]$</span>
+        </p>
+        <p style="margin:0 0 1.5mm;">
+          نجد هكذا بعد عملية الاختزال:
+          <span style="display:inline-block;background:#E0DA6C;padding:0.8mm 3mm;margin-right:2mm;">
+            <span class="math-inline" dir="ltr">$S_1 = f(n + 1) - f(1)$</span>
+          </span>
+        </p>
+        <p style="margin:0 0 1.8mm;">
+          بما أن <span class="math-inline" dir="ltr">$f(1) = 0$</span> و
+          <span class="math-inline" dir="ltr">$f(n + 1) = \dfrac{(n + 1)^2 - (n + 1)}{2} = \dfrac{n(n + 1)}{2}$</span>
+          فإن:
+          <span style="display:inline-block;background:#E0DA6C;padding:1mm 3mm;margin-right:2mm;">
+            <span class="math-inline" dir="ltr">$1 + 2 + \dots + n = \dfrac{n(n + 1)}{2}$</span>
+          </span>
+        </p>
+        <div style="text-align:center;">
+          <span style="display:inline-block;background:#E0DA6C;padding:1.2mm 4mm;">
+            <span class="math-inline" dir="ltr">$1 + 2 + \dots + 1000 = \dfrac{1000 \times 1001}{2} = 500500$</span>
+          </span>
+        </div>
+      </div>
+
+      <p style="margin:0 0 1.5mm;font-weight:700;">2. حساب <span class="math-inline" dir="ltr">$S_2$</span> ( نتبع نفس الطريقة)</p>
+      <ul style="margin:0;padding-right:6mm;list-style-type:disc;">
+        <li style="margin-bottom:1.5mm;">
+          <span class="math-inline" dir="ltr">$g(x) = \dfrac{1}{3}x^3 - \dfrac{1}{2}x^2 + \dfrac{1}{6}x + c$</span>
+        </li>
+        <li style="margin-bottom:1.5mm;">
+          <span class="math-inline" dir="ltr">$1^2 + 2^2 + \dots + n^2 = \dfrac{n(n + 1)(2n + 1)}{6}$</span>
+        </li>
+        <li style="margin-bottom:0;">
+          <span class="math-inline" dir="ltr">$1^2 + 2^2 + \dots + (1000)^2 = \dfrac{1000 \times 1001 \times 2001}{6}$</span>
+        </li>
+      </ul>
+    </div>
+
+    <footer class="page-footer"><span class="page-num">48</span></footer>
+  </section>
+</div>

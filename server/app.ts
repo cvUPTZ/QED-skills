@@ -34,6 +34,10 @@ import {
   searchTextbook1asServer,
 } from './textbook1asService.js';
 import {
+  getTextbook2asChapterPayload,
+  searchTextbook2as,
+} from './textbook2asService.js';
+import {
   bindOrVerifyGrantDevice,
   createTextbookGrant,
   deleteTextbookGrant,
@@ -1547,6 +1551,63 @@ export function createApiApp(): Express {
       res.json({ ok: true });
     } catch {
       res.status(500).json({ error: 'تعذّر حذف الصلاحية.' });
+    }
+  });
+
+  // Fast single-request cached 2AS Digital Textbook API (Gated behind Teacher/Admin Access Control)
+  app.get('/api/textbook-2as/chapter/:num', async (req: Request, res: Response) => {
+    const rawNum = Number.parseInt(String(req.params.num ?? '0'), 10);
+    const chapterNum = Number.isFinite(rawNum) && rawNum >= 0 && rawNum <= 14 ? rawNum : 0;
+    const includeCss = req.query.css === '1' || req.query.css === 'true';
+    try {
+      const access = await verifyTextbookRequestAccess(req, chapterNum);
+      const has2asScope =
+        access.authorized && (access.role === 'admin' || access.scopes.includes('textbook_2as'));
+      if (!has2asScope) {
+        const msg =
+          access.reason === 'chapter_locked'
+            ? `المحور ${chapterNum} غير مشمول ضمن صلاحية الدخول الحالية.`
+            : access.reason === 'revoked'
+              ? 'تم إيقاف صلاحية الدخول إلى كتاب 2AS.'
+              : access.reason === 'expired'
+                ? 'انتهت مدة صلاحية الدخول إلى كتاب 2AS.'
+                : access.reason === 'device_limit'
+                  ? 'تم بلوغ الحد الأقصى للأجهزة المصرّح بها لهذا الرمز.'
+                  : 'الوصول إلى كتاب 2AS مخصّص للأساتذة المصرّح لهم فقط.';
+        res.setHeader('Cache-Control', 'no-store');
+        res.status(403).json({
+          error: msg,
+          reason: access.authorized ? 'scope_denied' : access.reason,
+          allowedChapters: access.allowedChapters,
+        });
+        return;
+      }
+      if (access.role === 'teacher' && access.grantId) {
+        void recordTextbookAccessHit(access.grantId, chapterNum);
+      }
+      const payload = getTextbook2asChapterPayload(chapterNum, includeCss);
+      res.setHeader('Cache-Control', 'no-store');
+      res.json(payload);
+    } catch {
+      res.status(500).json({ error: 'تعذّر تحميل المحور المطلوب من كتاب 2AS.' });
+    }
+  });
+
+  app.get('/api/textbook-2as/search', async (req: Request, res: Response) => {
+    const q = typeof req.query.q === 'string' ? req.query.q : '';
+    try {
+      const access = await verifyTextbookRequestAccess(req);
+      const has2asScope =
+        access.authorized && (access.role === 'admin' || access.scopes.includes('textbook_2as'));
+      if (!has2asScope) {
+        res.status(403).json({ error: 'الوصول إلى البحث في كتاب 2AS مخصّص للأساتذة المصرّح لهم فقط.' });
+        return;
+      }
+      const results = searchTextbook2as(q);
+      res.setHeader('Cache-Control', 'no-store');
+      res.json({ results });
+    } catch {
+      res.status(500).json({ results: [] });
     }
   });
 
