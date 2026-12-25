@@ -1,15 +1,5 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import {
-  Activity,
-  AlertTriangle,
-  BookOpen,
-  CheckCircle2,
-  Clock,
-  ExternalLink,
-  KeyRound,
-  RefreshCw,
-  ShieldCheck,
-} from 'lucide-react';
+import React, { useCallback, useEffect, useState } from 'react';
+import { RefreshCw } from 'lucide-react';
 import type { StudioTab } from './AppSidebar';
 
 type LifecycleStage =
@@ -37,6 +27,7 @@ interface WorkflowTrackRow {
   sympyVerifiedSteps: number;
   charterBlockers: number;
   charterWarnings: number;
+  textbookTabId: 'textbook-4am' | 'textbook-1as' | 'textbook-2as' | null;
   readinessStatus: 'ready' | 'needs_charter_fix' | 'in_qa' | 'seed_only';
 }
 
@@ -44,7 +35,7 @@ interface WorkflowTextbookRow {
   id: string;
   labelAr: string;
   track: string;
-  routeHash: string | null;
+  tabId: 'textbook-4am' | 'textbook-1as' | 'textbook-2as' | null;
   status: 'published_live' | 'partial' | 'planned';
   chaptersExpected: number;
   chaptersPresent: number;
@@ -54,35 +45,46 @@ interface WorkflowTextbookRow {
 interface WorkflowGateCheck {
   id: string;
   labelAr: string;
-  realityLayer: 'code' | 'runtime' | 'ci_gate' | 'empirical';
-  status: 'active' | 'warning' | 'pending_empirical';
+  realityLayer: 'runtime' | 'ci_gate' | 'empirical';
+  status: 'pass' | 'fail' | 'pending_empirical';
+  durationMs: number | null;
   detailAr: string;
   command?: string;
 }
 
+interface WorkflowGrantSummary {
+  id: string;
+  teacherName: string;
+  note: string;
+  code: string;
+  scopes: string[];
+  active: boolean;
+  expired: boolean;
+  accessCount: number;
+  boundDevicesCount: number;
+  maxDevices: number | null;
+  lastAccessAt: string | null;
+  lastChapter: number | null;
+}
+
 interface TriageItem {
   ruleNumber: number;
-  severity: 'BLOCKER' | 'WARNING';
   track: string;
-  recordType: 'skill' | 'step';
   recordId: string;
-  skillId?: string;
   code: string;
   message: string;
-  evidence?: string;
 }
 
 interface WorkflowOverview {
   generatedAt: string;
+  computeMs: number;
   datasetMeta: {
-    schemaVersion: string;
     kbVersion: string;
     examsVersion: string;
     totalTracks: number;
     totalSkills: number;
     totalSteps: number;
     totalBacktrackRoutes: number;
-    totalMisconceptions: number;
   };
   lifecycleCounts: Record<LifecycleStage, number>;
   charterTotals: {
@@ -99,6 +101,7 @@ interface WorkflowOverview {
     totalHits: number;
     boundDevices: number;
   };
+  grants: WorkflowGrantSummary[];
   gates: WorkflowGateCheck[];
   triageQueue: TriageItem[];
 }
@@ -106,26 +109,23 @@ interface WorkflowOverview {
 interface WorkflowTrackerViewProps {
   educatorToken: string;
   qaRevision: number;
-  onNavigateTab: (tab: StudioTab) => void;
+  onNavigateTab: (tab: StudioTab, opts?: { track?: string }) => void;
   onOpenStudentDiagnostic?: (track?: string) => void;
 }
 
-const LIFECYCLE_STAGES: Array<{ key: LifecycleStage; labelAr: string; tone: string }> = [
-  { key: 'draft', labelAr: 'مسودة (Draft)', tone: 'border-[#B8B4A8] bg-[#F4F2EC] text-[#4C4B47] dark:border-[#334155] dark:bg-[#1A2030] dark:text-[#9BA5BE]' },
-  { key: 'mathematically_checked', labelAr: 'مدقّق رياضياً', tone: 'border-[#25788C] bg-[#E5F3F6] text-[#1B5E6F] dark:border-[#62C3D8] dark:bg-[#132933] dark:text-[#62C3D8]' },
-  { key: 'mapping_reviewed', labelAr: 'مراجعة الربط', tone: 'border-[#25788C] bg-[#E5F3F6] text-[#1B5E6F] dark:border-[#62C3D8] dark:bg-[#132933] dark:text-[#62C3D8]' },
-  { key: 'teacher_reviewed', labelAr: 'مراجعة الأستاذ', tone: 'border-[#B87314] bg-[#FDF5E6] text-[#8A540E] dark:border-[#FCD34D] dark:bg-[#2B2210] dark:text-[#FCD34D]' },
-  { key: 'approved', labelAr: 'معتمد', tone: 'border-[#2D6A4F] bg-[#E4F3EA] text-[#1B4332] dark:border-[#6EE7B7] dark:bg-[#122920] dark:text-[#6EE7B7]' },
-  { key: 'published', labelAr: 'منشور للتلميذ', tone: 'border-[#2D6A4F] bg-[#D7EED8] text-[#1B4332] dark:border-[#6EE7B7] dark:bg-[#143528] dark:text-[#6EE7B7]' },
-  { key: 'rejected', labelAr: 'مرفوض', tone: 'border-[#C83E2B] bg-[#FDECE9] text-[#9E2D1E] dark:border-[#FCA5A5] dark:bg-[#2E1515] dark:text-[#FCA5A5]' },
-  { key: 'retired', labelAr: 'مؤرشف', tone: 'border-[#B8B4A8] bg-[#EFECE4] text-[#5C5A54] dark:border-[#334155] dark:bg-[#191D26] dark:text-[#868B96]' },
-];
+type ViewTab = 'tracks' | 'gates' | 'books_access';
 
-const REALITY_LAYER_LABELS: Record<WorkflowGateCheck['realityLayer'], string> = {
-  code: 'كود موجود',
-  runtime: 'مفعّل أثناء التشغيل',
-  ci_gate: 'بوابة CI حتمية',
-  empirical: 'تحقق ميداني إمبيريقي',
+const SCOPE_LABELS: Record<string, string> = {
+  textbook_4am: '4AM',
+  textbook_1as: '1AS',
+  textbook_2as: '2AS',
+  diagnostic: 'تشخيص',
+};
+
+const LAYER_LABEL: Record<WorkflowGateCheck['realityLayer'], string> = {
+  runtime: 'تشغيل حي',
+  ci_gate: 'CI حتمي',
+  empirical: 'ميداني',
 };
 
 export const WorkflowTrackerView: React.FC<WorkflowTrackerViewProps> = ({
@@ -137,8 +137,7 @@ export const WorkflowTrackerView: React.FC<WorkflowTrackerViewProps> = ({
   const [data, setData] = useState<WorkflowOverview | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
-  const [cycleFilter, setCycleFilter] = useState<'ALL' | 'Primary' | 'Middle' | 'High'>('ALL');
-  const [triageTrackFilter, setTriageTrackFilter] = useState<string>('ALL');
+  const [activeSubTab, setActiveSubTab] = useState<ViewTab>('tracks');
 
   const fetchOverview = useCallback(async () => {
     setLoading(true);
@@ -149,7 +148,7 @@ export const WorkflowTrackerView: React.FC<WorkflowTrackerViewProps> = ({
       });
       const json = (await res.json().catch(() => ({}))) as WorkflowOverview & { error?: string };
       if (!res.ok) {
-        setError(json.error || 'تعذّر تحميل لوحة المتابعة.');
+        setError(json.error || 'تعذّر تحميل بيانات المسار.');
         return;
       }
       setData(json);
@@ -164,322 +163,222 @@ export const WorkflowTrackerView: React.FC<WorkflowTrackerViewProps> = ({
     void fetchOverview();
   }, [fetchOverview, qaRevision]);
 
-  const filteredTracks = useMemo(() => {
-    if (!data) return [];
-    if (cycleFilter === 'ALL') return data.tracks;
-    return data.tracks.filter((t) => t.cycle === cycleFilter);
-  }, [data, cycleFilter]);
-
-  const triageTracks = useMemo(() => {
-    if (!data) return [];
-    return Array.from(new Set(data.triageQueue.map((item) => item.track)));
-  }, [data]);
-
-  const filteredTriage = useMemo(() => {
-    if (!data) return [];
-    if (triageTrackFilter === 'ALL') return data.triageQueue;
-    return data.triageQueue.filter((item) => item.track === triageTrackFilter);
-  }, [data, triageTrackFilter]);
-
   if (loading && !data) {
     return (
-      <div dir="rtl" className="mx-auto max-w-6xl px-6 py-10 text-sm text-[#5C5A54] dark:text-[#9BA5BE]">
-        جاري تحميل بيانات المسار وبوابات الجودة الحية...
+      <div dir="rtl" className="mx-auto max-w-6xl px-6 py-8 text-xs text-[#5C5A54] dark:text-[#9BA5BE]">
+        جاري تشغيل الفحص الحي للنظام...
       </div>
     );
   }
 
   if (error || !data) {
     return (
-      <div dir="rtl" className="mx-auto max-w-6xl px-6 py-10">
-        <div className="border border-[#C83E2B] bg-[#FDECE9] p-4 text-sm text-[#9E2D1E] dark:border-[#FCA5A5] dark:bg-[#2E1515] dark:text-[#FCA5A5]">
-          {error || 'لا توجد بيانات متاحة.'}
-        </div>
+      <div dir="rtl" className="mx-auto max-w-6xl px-6 py-8 text-xs font-bold text-[#C83E2B] dark:text-[#FCA5A5]">
+        {error || 'لا توجد بيانات متاحة.'}
       </div>
     );
   }
 
-  const publishedTextbooksCount = data.textbooks.filter((t) => t.status === 'published_live').length;
+  const totalSteps = Math.max(1, data.datasetMeta.totalSteps);
+  const pubPct = Math.round((data.lifecycleCounts.published / totalSteps) * 100);
+  const liveBooks = data.textbooks.filter((t) => t.status === 'published_live').length;
 
   return (
     <div
       dir="rtl"
-      className="mx-auto max-w-6xl space-y-6 px-5 py-6 text-[#1B1B1A] dark:text-[#F1EFEA]"
+      className="mx-auto max-w-6xl px-6 py-6 text-[#1B1B1A] dark:text-[#F1EFEA]"
       style={{ fontFamily: "'IBM Plex Sans Arabic', 'Cairo', 'Tahoma', sans-serif" }}
     >
-      {/* Header */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#D4D1C7] pb-4 dark:border-[#232732]">
-        <div>
-          <div className="flex items-center gap-2">
-            <Activity className="h-5 w-5 text-[#25788C] dark:text-[#62C3D8]" />
-            <h1 className="text-xl font-extrabold tracking-tight">
-              لوحة متابعة المسار والعمليات — QED (1AP–3AS)
+      {/* Top Editorial Header + Inline Telemetry (Zero KPI Cards) */}
+      <header className="border-b border-[#D4D1C7] pb-4 dark:border-[#232732]">
+        <div className="flex flex-wrap items-baseline justify-between gap-3">
+          <div>
+            <h1 className="text-lg font-extrabold tracking-tight">
+              متابعة المسار والجودة — QED
             </h1>
+            <p className="mt-0.5 text-[11.5px] text-[#5C5A54] dark:text-[#9BA5BE]">
+              {data.datasetMeta.kbVersion} · {data.datasetMeta.examsVersion} · فحص حي في{' '}
+              <span className="font-mono" dir="ltr">
+                {data.computeMs}ms
+              </span>
+            </p>
           </div>
-          <p className="mt-1 text-xs text-[#5C5A54] dark:text-[#9BA5BE]">
-            قراءة حية من المصدر المعتمد ({data.datasetMeta.kbVersion} · {data.datasetMeta.examsVersion}) — آخر تحديث:{' '}
-            <span className="font-mono" dir="ltr">
-              {new Date(data.generatedAt).toLocaleTimeString('ar-DZ')}
-            </span>
-          </p>
-        </div>
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={() => onNavigateTab('qa')}
-            className="border border-[#25788C] bg-[#25788C] px-3 py-1.5 text-xs font-bold text-white hover:bg-[#1E6375] dark:border-[#62C3D8] dark:bg-[#62C3D8] dark:text-[#0E1117]"
-          >
-            فتح المراجعة والاعتماد (QA)
-          </button>
           <button
             type="button"
             onClick={() => void fetchOverview()}
             disabled={loading}
-            className="inline-flex items-center gap-1.5 border border-[#B8B4A8] bg-white px-3 py-1.5 text-xs font-bold text-[#1B1B1A] hover:bg-[#F1EEE6] disabled:opacity-50 dark:border-[#334155] dark:bg-[#151A2C] dark:text-[#F1EFEA]"
+            className="inline-flex items-center gap-1.5 border border-[#B8B4A8] bg-transparent px-3 py-1 text-xs font-bold hover:border-[#25788C] hover:text-[#25788C] disabled:opacity-50 dark:border-[#334155] dark:hover:border-[#62C3D8] dark:hover:text-[#62C3D8]"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
-            <span>تحديث حي</span>
+            <span>إعادة الفحص الحي</span>
           </button>
         </div>
-      </div>
 
-      {/* Top KPI Strip */}
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-        <div className="border border-[#D4D1C7] bg-white p-3.5 dark:border-[#232732] dark:bg-[#14171F]">
-          <div className="text-[11px] font-bold text-[#5C5A54] dark:text-[#9BA5BE]">المسارات والمهارات</div>
-          <div className="mt-1 font-mono text-2xl font-extrabold tabular-nums">
-            {data.datasetMeta.totalTracks}
-          </div>
-          <div className="mt-0.5 text-[11px] text-[#5C5A54] dark:text-[#9BA5BE]">
-            {data.datasetMeta.totalSkills} مهارة · {data.datasetMeta.totalBacktrackRoutes} رابط قبلي
-          </div>
-        </div>
-
-        <div className="border border-[#D4D1C7] bg-white p-3.5 dark:border-[#232732] dark:bg-[#14171F]">
-          <div className="text-[11px] font-bold text-[#5C5A54] dark:text-[#9BA5BE]">الخطوات المنشورة</div>
-          <div className="mt-1 font-mono text-2xl font-extrabold tabular-nums text-[#2D6A4F] dark:text-[#6EE7B7]">
-            {data.lifecycleCounts.published}
-            <span className="text-xs font-semibold text-[#5C5A54] dark:text-[#9BA5BE]">
-              {' '}/ {data.datasetMeta.totalSteps}
+        {/* Single Inline Telemetry Strip */}
+        <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs">
+          <div>
+            <span className="text-[#5C5A54] dark:text-[#9BA5BE]">المنشور للتلاميذ: </span>
+            <span className="font-mono font-extrabold tabular-nums text-[#2D6A4F] dark:text-[#6EE7B7]">
+              {data.lifecycleCounts.published}/{data.datasetMeta.totalSteps}
+            </span>
+            <span className="mr-1 font-mono text-[11px] text-[#5C5A54] dark:text-[#9BA5BE]">
+              ({pubPct}%)
             </span>
           </div>
-          <div className="mt-0.5 text-[11px] text-[#5C5A54] dark:text-[#9BA5BE]">
-            مسودات محجوبة: {data.lifecycleCounts.draft}
+          <div>
+            <span className="text-[#5C5A54] dark:text-[#9BA5BE]">مسودات محجوبة: </span>
+            <span className="font-mono font-bold tabular-nums">{data.lifecycleCounts.draft}</span>
+          </div>
+          <div>
+            <span className="text-[#5C5A54] dark:text-[#9BA5BE]">عوائق الميثاق: </span>
+            <span
+              className={`font-mono font-extrabold tabular-nums ${
+                data.charterTotals.totalBlockers === 0
+                  ? 'text-[#2D6A4F] dark:text-[#6EE7B7]'
+                  : 'text-[#C83E2B] dark:text-[#FCA5A5]'
+              }`}
+            >
+              {data.charterTotals.totalBlockers}
+            </span>
+          </div>
+          <div>
+            <span className="text-[#5C5A54] dark:text-[#9BA5BE]">الكتب المنشورة: </span>
+            <span className="font-mono font-bold tabular-nums">{liveBooks}/5</span>
+          </div>
+          <div>
+            <span className="text-[#5C5A54] dark:text-[#9BA5BE]">الأساتذة النشطون: </span>
+            <span className="font-mono font-bold tabular-nums">
+              {data.accessSummary.activeGrants}/{data.accessSummary.totalGrants}
+            </span>
+            <span className="mr-1 text-[11px] text-[#5C5A54] dark:text-[#9BA5BE]">
+              ({data.accessSummary.totalHits} دخول)
+            </span>
           </div>
         </div>
 
-        <div className="border border-[#D4D1C7] bg-white p-3.5 dark:border-[#232732] dark:bg-[#14171F]">
-          <div className="text-[11px] font-bold text-[#5C5A54] dark:text-[#9BA5BE]">عوائق الميثاق (Charter)</div>
+        {/* Minimal 4px Publication Progress Bar */}
+        <div className="mt-3 h-1 w-full bg-[#E5E2D9] dark:bg-[#232732]">
           <div
-            className={`mt-1 font-mono text-2xl font-extrabold tabular-nums ${
-              data.charterTotals.totalBlockers === 0
-                ? 'text-[#2D6A4F] dark:text-[#6EE7B7]'
-                : 'text-[#C83E2B] dark:text-[#FCA5A5]'
+            className="h-full bg-[#2D6A4F] dark:bg-[#6EE7B7]"
+            style={{ width: `${pubPct}%` }}
+          />
+        </div>
+      </header>
+
+      {/* Clean Underline Navigation (3 focused views, zero filter clutter) */}
+      <nav className="flex items-center gap-6 border-b border-[#D4D1C7] text-xs font-bold dark:border-[#232732]">
+        {(
+          [
+            ['tracks', `المسارات التشخيصية (${data.tracks.length})`],
+            [
+              'gates',
+              `البوابات والفحص الحي${data.charterTotals.totalBlockers > 0 ? ` (${data.charterTotals.totalBlockers})` : ''}`,
+            ],
+            ['books_access', `الكتب والأساتذة (${data.accessSummary.totalGrants})`],
+          ] as Array<[ViewTab, string]>
+        ).map(([id, label]) => (
+          <button
+            key={id}
+            type="button"
+            onClick={() => setActiveSubTab(id)}
+            className={`-mb-px border-b-2 py-2.5 transition-colors ${
+              activeSubTab === id
+                ? 'border-[#25788C] text-[#1B1B1A] dark:border-[#62C3D8] dark:text-[#F1EFEA]'
+                : 'border-transparent text-[#5C5A54] hover:text-[#1B1B1A] dark:text-[#9BA5BE] dark:hover:text-[#F1EFEA]'
             }`}
           >
-            {data.charterTotals.totalBlockers}
-          </div>
-          <div className="mt-0.5 text-[11px] text-[#5C5A54] dark:text-[#9BA5BE]">
-            مسارات نظيفة تماماً: {data.charterTotals.cleanTracksCount} / {data.datasetMeta.totalTracks}
-          </div>
-        </div>
+            {label}
+          </button>
+        ))}
+      </nav>
 
-        <div className="border border-[#D4D1C7] bg-white p-3.5 dark:border-[#232732] dark:bg-[#14171F]">
-          <div className="text-[11px] font-bold text-[#5C5A54] dark:text-[#9BA5BE]">الكتب الرقمية المنشورة</div>
-          <div className="mt-1 font-mono text-2xl font-extrabold tabular-nums text-[#25788C] dark:text-[#62C3D8]">
-            {publishedTextbooksCount}
-            <span className="text-xs font-semibold text-[#5C5A54] dark:text-[#9BA5BE]">
-              {' '}/ {data.textbooks.length}
-            </span>
-          </div>
-          <div className="mt-0.5 text-[11px] text-[#5C5A54] dark:text-[#9BA5BE]">
-            4AM (170ص) · 1AS (279ص) · 2AS (387ص)
-          </div>
-        </div>
-
-        <div className="border border-[#D4D1C7] bg-white p-3.5 dark:border-[#232732] dark:bg-[#14171F]">
-          <div className="text-[11px] font-bold text-[#5C5A54] dark:text-[#9BA5BE]">صلاحيات الأساتذة</div>
-          <div className="mt-1 font-mono text-2xl font-extrabold tabular-nums">
-            {data.accessSummary.activeGrants}
-            <span className="text-xs font-semibold text-[#5C5A54] dark:text-[#9BA5BE]">
-              {' '}نشط
-            </span>
-          </div>
-          <div className="mt-0.5 text-[11px] text-[#5C5A54] dark:text-[#9BA5BE]">
-            {data.accessSummary.totalHits} فتح · {data.accessSummary.boundDevices} جهاز · {data.accessSummary.storageMode}
-          </div>
-        </div>
-      </div>
-
-      {/* Section 1: Publication Lifecycle Pipeline */}
-      <section className="border border-[#D4D1C7] bg-white p-4 dark:border-[#232732] dark:bg-[#14171F]">
-        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <h2 className="text-sm font-extrabold">دورة حياة الاعتماد والنشر (Publication Lifecycle)</h2>
-          <span className="font-mono text-[11px] text-[#5C5A54] dark:text-[#9BA5BE]" dir="ltr">
-            draft → mathematically_checked → mapping_reviewed → teacher_reviewed → approved → published
-          </span>
-        </div>
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-8">
-          {LIFECYCLE_STAGES.map((st) => (
-            <div key={st.key} className={`border p-2.5 text-center ${st.tone}`}>
-              <div className="font-mono text-lg font-extrabold tabular-nums">
-                {data.lifecycleCounts[st.key]}
-              </div>
-              <div className="mt-0.5 text-[11px] font-bold leading-tight">{st.labelAr}</div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Section 2: 20-Track Diagnostic & Charter Matrix */}
-      <section className="border border-[#D4D1C7] bg-white dark:border-[#232732] dark:bg-[#14171F]">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#D4D1C7] px-4 py-3 dark:border-[#232732]">
-          <div>
-            <h2 className="text-sm font-extrabold">مصفوفة الجاهزية عبر جميع المسارات (1AP–3AS)</h2>
-            <p className="text-[11px] text-[#5C5A54] dark:text-[#9BA5BE]">
-              تغطية المهارات، التحقق بـ SymPy، وعوائق الميثاق البيداغوجي لكل مستوى وشعبة
-            </p>
-          </div>
-          <div className="flex flex-wrap items-center gap-1.5 text-xs">
-            {(
-              [
-                ['ALL', 'الكل (20)'],
-                ['Primary', 'الابتدائي'],
-                ['Middle', 'المتوسط'],
-                ['High', 'الثانوي'],
-              ] as const
-            ).map(([code, label]) => (
-              <button
-                key={code}
-                type="button"
-                onClick={() => setCycleFilter(code)}
-                className={`border px-2.5 py-1 text-xs font-bold transition-colors ${
-                  cycleFilter === code
-                    ? 'border-[#25788C] bg-[#25788C] text-white dark:border-[#62C3D8] dark:bg-[#62C3D8] dark:text-[#0E1117]'
-                    : 'border-[#D4D1C7] bg-[#FAF9F5] text-[#4C4B47] hover:bg-[#EFECE4] dark:border-[#232732] dark:bg-[#10131A] dark:text-[#9BA5BE]'
-                }`}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div className="overflow-x-auto">
+      {/* VIEW 1: Flat 20-Track Operational Ledger */}
+      {activeSubTab === 'tracks' && (
+        <div className="mt-2 overflow-x-auto">
           <table className="w-full border-collapse text-right text-xs">
             <thead>
-              <tr className="border-b border-[#D4D1C7] bg-[#FAF9F5] text-[11px] text-[#5C5A54] dark:border-[#232732] dark:bg-[#10131A] dark:text-[#9BA5BE]">
-                <th className="px-3.5 py-2.5 font-bold">المسار</th>
-                <th className="px-3 py-2.5 font-bold">الطور</th>
-                <th className="px-3 py-2.5 font-bold">المهارات (بنك / معرفي)</th>
-                <th className="px-3 py-2.5 font-bold">الخطوات المنشورة</th>
-                <th className="px-3 py-2.5 font-bold">تحقق SymPy</th>
-                <th className="px-3 py-2.5 font-bold">عوائق الميثاق</th>
-                <th className="px-3 py-2.5 font-bold">الحالة</th>
-                <th className="px-3 py-2.5 font-bold">إجراء</th>
+              <tr className="border-b border-[#D4D1C7] text-[11px] text-[#5C5A54] dark:border-[#232732] dark:text-[#9BA5BE]">
+                <th className="py-2.5 pl-3 font-bold">المسار</th>
+                <th className="px-3 py-2.5 font-bold">المهارات</th>
+                <th className="px-3 py-2.5 font-bold">المنشور / الإجمالي</th>
+                <th className="px-3 py-2.5 font-bold">SymPy</th>
+                <th className="px-3 py-2.5 font-bold">الميثاق</th>
+                <th className="py-2.5 pr-3 font-bold">إجراءات مباشرة</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[#E8E5DC] dark:divide-[#1F2430]">
-              {filteredTracks.map((tr) => {
+              {data.tracks.map((tr) => {
                 const sympyPct =
                   tr.totalSteps > 0 ? Math.round((tr.sympyVerifiedSteps / tr.totalSteps) * 100) : 0;
-                const badge =
-                  tr.readinessStatus === 'ready'
-                    ? {
-                        label: 'جاهز (0 عوائق)',
-                        cls: 'border-[#2D6A4F] bg-[#D7EED8] text-[#1B4332] dark:border-[#6EE7B7] dark:bg-[#143528] dark:text-[#6EE7B7]',
-                      }
-                    : tr.readinessStatus === 'needs_charter_fix'
-                      ? {
-                          label: `يحتاج معالجة (${tr.charterBlockers})`,
-                          cls: 'border-[#C83E2B] bg-[#FDECE9] text-[#9E2D1E] dark:border-[#FCA5A5] dark:bg-[#2E1515] dark:text-[#FCA5A5]',
-                        }
-                      : tr.readinessStatus === 'in_qa'
-                        ? {
-                            label: 'في المراجعة',
-                            cls: 'border-[#B87314] bg-[#FDF5E6] text-[#8A540E] dark:border-[#FCD34D] dark:bg-[#2B2210] dark:text-[#FCD34D]',
-                          }
-                        : {
-                            label: 'بذور معرفية فقط',
-                            cls: 'border-[#B8B4A8] bg-[#F4F2EC] text-[#5C5A54] dark:border-[#334155] dark:bg-[#1A2030] dark:text-[#9BA5BE]',
-                          };
-
                 return (
-                  <tr
-                    key={tr.track}
-                    className="hover:bg-[#FAF9F5] dark:hover:bg-[#191D27]"
-                  >
-                    <td className="px-3.5 py-2.5">
-                      <div className="font-mono font-extrabold text-[#25788C] dark:text-[#62C3D8]" dir="ltr">
+                  <tr key={tr.track} className="hover:bg-[#F4F2EC]/70 dark:hover:bg-[#171B24]">
+                    <td className="py-2.5 pl-3">
+                      <span className="font-mono font-extrabold text-[#25788C] dark:text-[#62C3D8]" dir="ltr">
                         {tr.track}
-                      </div>
-                      <div className="text-[11px] text-[#5C5A54] dark:text-[#9BA5BE]">
-                        {tr.fullLabelAr}
-                      </div>
-                    </td>
-                    <td className="px-3 py-2.5 text-[11.5px]">{tr.cycleAr}</td>
-                    <td className="px-3 py-2.5 font-mono tabular-nums">
-                      <span className="font-bold">{tr.skillCount}</span>
-                      <span className="text-[11px] text-[#5C5A54] dark:text-[#9BA5BE]">
-                        {' '}({tr.examSkillCount} / {tr.kbOnlySkillCount})
+                      </span>
+                      <span className="mr-2 text-[11px] text-[#5C5A54] dark:text-[#9BA5BE]">
+                        {tr.cycleAr}
                       </span>
                     </td>
                     <td className="px-3 py-2.5 font-mono tabular-nums">
-                      <span className="font-bold text-[#2D6A4F] dark:text-[#6EE7B7]">
-                        {tr.publishedSteps}
+                      {tr.skillCount}
+                      <span className="text-[10.5px] text-[#75726A] dark:text-[#868B96]">
+                        {' '}({tr.examSkillCount} بنك)
                       </span>
-                      <span className="text-[#5C5A54] dark:text-[#9BA5BE]"> / {tr.totalSteps}</span>
-                    </td>
-                    <td className="px-3 py-2.5">
-                      <div className="flex items-center gap-2">
-                        <div className="h-1.5 w-16 bg-[#E5E2D9] dark:bg-[#232732]">
-                          <div
-                            className="h-full bg-[#25788C] dark:bg-[#62C3D8]"
-                            style={{ width: `${sympyPct}%` }}
-                          />
-                        </div>
-                        <span className="font-mono text-[11px] tabular-nums">{sympyPct}%</span>
-                      </div>
                     </td>
                     <td className="px-3 py-2.5 font-mono tabular-nums">
                       <span
                         className={
-                          tr.charterBlockers > 0
-                            ? 'font-extrabold text-[#C83E2B] dark:text-[#FCA5A5]'
-                            : 'font-bold text-[#2D6A4F] dark:text-[#6EE7B7]'
+                          tr.publishedSteps > 0
+                            ? 'font-bold text-[#2D6A4F] dark:text-[#6EE7B7]'
+                            : 'text-[#75726A] dark:text-[#868B96]'
                         }
                       >
-                        {tr.charterBlockers}
+                        {tr.publishedSteps}
                       </span>
-                      {tr.charterWarnings > 0 && (
-                        <span className="mr-1 text-[10.5px] text-[#8A540E] dark:text-[#FCD34D]">
-                          ({tr.charterWarnings} تنبيه)
+                      <span className="text-[#75726A] dark:text-[#868B96]"> / {tr.totalSteps}</span>
+                    </td>
+                    <td className="px-3 py-2.5 font-mono text-[11px] tabular-nums">
+                      {tr.totalSteps > 0 ? `${sympyPct}%` : '—'}
+                    </td>
+                    <td className="px-3 py-2.5 font-mono text-[11px] tabular-nums">
+                      {tr.publishedSteps === 0 ? (
+                        <span className="text-[#75726A] dark:text-[#868B96]">بذور معرفية</span>
+                      ) : tr.charterBlockers === 0 ? (
+                        <span className="font-bold text-[#2D6A4F] dark:text-[#6EE7B7]">0 عوائق</span>
+                      ) : (
+                        <span className="font-extrabold text-[#C83E2B] dark:text-[#FCA5A5]">
+                          {tr.charterBlockers} عائق
                         </span>
                       )}
                     </td>
-                    <td className="px-3 py-2.5">
-                      <span className={`inline-block border px-2 py-0.5 text-[11px] font-bold ${badge.cls}`}>
-                        {badge.label}
-                      </span>
-                    </td>
-                    <td className="px-3 py-2.5">
-                      <div className="flex items-center gap-1.5">
-                        {onOpenStudentDiagnostic && tr.publishedSteps > 0 && (
+                    <td className="py-2.5 pr-3">
+                      <div className="flex flex-wrap items-center gap-3 text-[11.5px] font-bold">
+                        {tr.publishedSteps > 0 && onOpenStudentDiagnostic ? (
                           <button
                             type="button"
                             onClick={() => onOpenStudentDiagnostic(tr.track)}
-                            className="border border-[#D4D1C7] bg-[#FAF9F5] px-2 py-0.5 text-[11px] font-bold hover:border-[#25788C] hover:text-[#25788C] dark:border-[#334155] dark:bg-[#10131A] dark:hover:border-[#62C3D8] dark:hover:text-[#62C3D8]"
+                            className="text-[#25788C] hover:underline dark:text-[#62C3D8]"
                           >
-                            معاينة التشخيص
+                            تشخيص
                           </button>
+                        ) : (
+                          <span className="text-[#B8B4A8] dark:text-[#334155]">—</span>
                         )}
-                        {tr.charterBlockers > 0 && (
+                        <button
+                          type="button"
+                          onClick={() => onNavigateTab('qa', { track: tr.track })}
+                          className="text-[#4C4B47] hover:text-[#1B1B1A] hover:underline dark:text-[#9BA5BE] dark:hover:text-[#F1EFEA]"
+                        >
+                          مراجعة QA
+                        </button>
+                        {tr.textbookTabId && (
                           <button
                             type="button"
-                            onClick={() => setTriageTrackFilter(tr.track)}
-                            className="border border-[#C83E2B] bg-[#FDECE9] px-2 py-0.5 text-[11px] font-bold text-[#9E2D1E] hover:bg-[#C83E2B] hover:text-white dark:border-[#FCA5A5] dark:bg-[#2E1515] dark:text-[#FCA5A5]"
+                            onClick={() => onNavigateTab(tr.textbookTabId!)}
+                            className="text-[#2D6A4F] hover:underline dark:text-[#6EE7B7]"
                           >
-                            العوائق
+                            الكتاب الرقمي
                           </button>
                         )}
                       </div>
@@ -490,187 +389,209 @@ export const WorkflowTrackerView: React.FC<WorkflowTrackerViewProps> = ({
             </tbody>
           </table>
         </div>
-      </section>
+      )}
 
-      {/* Section 3: Digital Textbooks & Reality-Layer Gates (2-column grid) */}
-      <div className="grid gap-6 lg:grid-cols-2">
-        {/* Digital Textbooks */}
-        <section className="border border-[#D4D1C7] bg-white p-4 dark:border-[#232732] dark:bg-[#14171F]">
-          <div className="mb-3 flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <BookOpen className="h-4 w-4 text-[#25788C] dark:text-[#62C3D8]" />
-              <h2 className="text-sm font-extrabold">مسار الكتب المدرسية الرقمية (ONPS)</h2>
-            </div>
-            <button
-              type="button"
-              onClick={() => onNavigateTab('textbook-access')}
-              className="inline-flex items-center gap-1 border border-[#D4D1C7] bg-[#FAF9F5] px-2 py-1 text-[11px] font-bold hover:border-[#25788C] dark:border-[#334155] dark:bg-[#10131A]"
-            >
-              <KeyRound className="h-3 w-3" />
-              <span>إدارة الصلاحيات</span>
-            </button>
+      {/* VIEW 2: Live Server Gates + Triage Ledger */}
+      {activeSubTab === 'gates' && (
+        <div className="mt-2 space-y-6">
+          <div className="overflow-x-auto">
+            <table className="w-full border-collapse text-right text-xs">
+              <thead>
+                <tr className="border-b border-[#D4D1C7] text-[11px] text-[#5C5A54] dark:border-[#232732] dark:text-[#9BA5BE]">
+                  <th className="py-2.5 pl-3 font-bold">البوابة</th>
+                  <th className="px-3 py-2.5 font-bold">الطبقة</th>
+                  <th className="px-3 py-2.5 font-bold">الحالة</th>
+                  <th className="px-3 py-2.5 font-bold">الزمن</th>
+                  <th className="py-2.5 pr-3 font-bold">المخرجات الحية</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#E8E5DC] dark:divide-[#1F2430]">
+                {data.gates.map((g) => (
+                  <tr key={g.id}>
+                    <td className="py-2.5 pl-3 font-bold">{g.labelAr}</td>
+                    <td className="px-3 py-2.5 text-[11px] text-[#5C5A54] dark:text-[#9BA5BE]">
+                      {LAYER_LABEL[g.realityLayer]}
+                    </td>
+                    <td className="px-3 py-2.5 font-mono text-[11px] font-bold">
+                      {g.status === 'pass' ? (
+                        <span className="text-[#2D6A4F] dark:text-[#6EE7B7]">PASS</span>
+                      ) : g.status === 'fail' ? (
+                        <span className="text-[#C83E2B] dark:text-[#FCA5A5]">FAIL</span>
+                      ) : (
+                        <span className="text-[#B87314] dark:text-[#FCD34D]">PENDING</span>
+                      )}
+                    </td>
+                    <td className="px-3 py-2.5 font-mono text-[11px] tabular-nums text-[#5C5A54] dark:text-[#9BA5BE]" dir="ltr">
+                      {g.durationMs !== null ? `${g.durationMs}ms` : 'CI'}
+                    </td>
+                    <td className="py-2.5 pr-3 text-[11.5px] text-[#4C4B47] dark:text-[#9BA5BE]">
+                      <div>{g.detailAr}</div>
+                      {g.command && (
+                        <code dir="ltr" className="font-mono text-[10.5px] text-[#25788C] dark:text-[#62C3D8]">
+                          {g.command}
+                        </code>
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
-          <div className="divide-y divide-[#E8E5DC] dark:divide-[#1F2430]">
-            {data.textbooks.map((tb) => {
-              const pct =
-                tb.chaptersExpected > 0
-                  ? Math.min(100, Math.round((tb.chaptersPresent / tb.chaptersExpected) * 100))
-                  : 0;
-              const targetTab: StudioTab | null =
-                tb.id === '4am'
-                  ? 'textbook-4am'
-                  : tb.id === '1as'
-                    ? 'textbook-1as'
-                    : tb.id === '2as'
-                      ? 'textbook-2as'
-                      : null;
 
-              return (
-                <div key={tb.id} className="flex items-center justify-between gap-3 py-2.5">
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-2">
-                      <span className="truncate text-xs font-bold">{tb.labelAr}</span>
-                      <span
-                        className={`shrink-0 border px-1.5 py-0.5 text-[10px] font-bold ${
-                          tb.status === 'published_live'
-                            ? 'border-[#2D6A4F] bg-[#D7EED8] text-[#1B4332] dark:border-[#6EE7B7] dark:bg-[#143528] dark:text-[#6EE7B7]'
-                            : tb.status === 'partial'
-                              ? 'border-[#B87314] bg-[#FDF5E6] text-[#8A540E] dark:border-[#FCD34D] dark:bg-[#2B2210] dark:text-[#FCD34D]'
-                              : 'border-[#B8B4A8] bg-[#F4F2EC] text-[#5C5A54] dark:border-[#334155] dark:bg-[#1A2030] dark:text-[#9BA5BE]'
-                        }`}
-                      >
-                        {tb.status === 'published_live'
-                          ? 'منشور بالكامل'
-                          : tb.status === 'partial'
-                            ? 'جزئي'
-                            : 'مخطّط'}
+          <div className="border-t border-[#D4D1C7] pt-4 dark:border-[#232732]">
+            <div className="mb-2 flex items-center justify-between">
+              <h2 className="text-xs font-extrabold">
+                طابور العوائق ({data.triageQueue.length})
+              </h2>
+              <button
+                type="button"
+                onClick={() => onNavigateTab('qa')}
+                className="text-xs font-bold text-[#25788C] hover:underline dark:text-[#62C3D8]"
+              >
+                فتح المراجعة والاعتماد ←
+              </button>
+            </div>
+            {data.triageQueue.length === 0 ? (
+              <p className="text-xs font-bold text-[#2D6A4F] dark:text-[#6EE7B7]">
+                0 عوائق — جميع المسارات الـ 20 اجتازت بوابة ميثاق QED بنجاح.
+              </p>
+            ) : (
+              <div className="divide-y divide-[#E8E5DC] dark:divide-[#1F2430]">
+                {data.triageQueue.slice(0, 30).map((item, i) => (
+                  <div key={`${item.recordId}-${i}`} className="flex items-baseline justify-between gap-3 py-2 text-xs">
+                    <div className="min-w-0">
+                      <span className="font-mono text-[11px] font-bold text-[#C83E2B] dark:text-[#FCA5A5]">
+                        {item.code}
+                      </span>
+                      <span className="mx-2 font-mono text-[11px] text-[#25788C] dark:text-[#62C3D8]" dir="ltr">
+                        {item.track} · {item.recordId}
+                      </span>
+                      <span className="text-[11.5px] text-[#4C4B47] dark:text-[#9BA5BE]">
+                        {item.message}
                       </span>
                     </div>
-                    <div className="mt-1 flex items-center gap-2 text-[11px] text-[#5C5A54] dark:text-[#9BA5BE]">
-                      <span>{tb.pagesLabelAr}</span>
-                      <span>·</span>
-                      <span className="font-mono tabular-nums">
-                        {tb.chaptersPresent}/{tb.chaptersExpected} ({pct}%)
-                      </span>
-                    </div>
-                  </div>
-                  {targetTab && (
                     <button
                       type="button"
-                      onClick={() => onNavigateTab(targetTab)}
-                      className="inline-flex shrink-0 items-center gap-1 border border-[#25788C] bg-[#E5F3F6] px-2.5 py-1 text-[11px] font-bold text-[#1B5E6F] hover:bg-[#25788C] hover:text-white dark:border-[#62C3D8] dark:bg-[#132933] dark:text-[#62C3D8]"
+                      onClick={() => onNavigateTab('qa', { track: item.track })}
+                      className="shrink-0 text-[11px] font-bold text-[#25788C] hover:underline dark:text-[#62C3D8]"
                     >
-                      <span>فتح</span>
-                      <ExternalLink className="h-3 w-3" />
+                      معالجة في QA
                     </button>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-        </section>
-
-        {/* Reality-Layer & CI Gates */}
-        <section className="border border-[#D4D1C7] bg-white p-4 dark:border-[#232732] dark:bg-[#14171F]">
-          <div className="mb-3 flex items-center gap-2">
-            <ShieldCheck className="h-4 w-4 text-[#2D6A4F] dark:text-[#6EE7B7]" />
-            <h2 className="text-sm font-extrabold">بوابات الجودة وطبقات الواقع (Reality Layers)</h2>
-          </div>
-          <div className="divide-y divide-[#E8E5DC] dark:divide-[#1F2430]">
-            {data.gates.map((g) => (
-              <div key={g.id} className="py-2.5">
-                <div className="flex items-start justify-between gap-2">
-                  <div className="flex items-center gap-1.5">
-                    {g.status === 'active' ? (
-                      <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#2D6A4F] dark:text-[#6EE7B7]" />
-                    ) : g.status === 'warning' ? (
-                      <AlertTriangle className="h-3.5 w-3.5 shrink-0 text-[#C83E2B] dark:text-[#FCA5A5]" />
-                    ) : (
-                      <Clock className="h-3.5 w-3.5 shrink-0 text-[#B87314] dark:text-[#FCD34D]" />
-                    )}
-                    <span className="text-xs font-bold">{g.labelAr}</span>
                   </div>
-                  <span className="shrink-0 border border-[#D4D1C7] bg-[#FAF9F5] px-1.5 py-0.5 text-[10px] font-bold text-[#5C5A54] dark:border-[#334155] dark:bg-[#10131A] dark:text-[#9BA5BE]">
-                    {REALITY_LAYER_LABELS[g.realityLayer]}
-                  </span>
-                </div>
-                <p className="mt-1 text-[11px] leading-relaxed text-[#5C5A54] dark:text-[#9BA5BE]">
-                  {g.detailAr}
-                </p>
-                {g.command && (
-                  <code
-                    dir="ltr"
-                    className="mt-1 inline-block border border-[#E5E2D9] bg-[#FAF9F5] px-1.5 py-0.5 font-mono text-[10.5px] text-[#25788C] dark:border-[#232732] dark:bg-[#10131A] dark:text-[#62C3D8]"
-                  >
-                    {g.command}
-                  </code>
-                )}
+                ))}
               </div>
-            ))}
-          </div>
-        </section>
-      </div>
-
-      {/* Section 4: Live Triage / Quarantine Queue */}
-      <section className="border border-[#D4D1C7] bg-white dark:border-[#232732] dark:bg-[#14171F]">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#D4D1C7] px-4 py-3 dark:border-[#232732]">
-          <div>
-            <h2 className="text-sm font-extrabold">
-              طابور الفرز والمعالجة (Triage Queue — {filteredTriage.length} عائق)
-            </h2>
-            <p className="text-[11px] text-[#5C5A54] dark:text-[#9BA5BE]">
-              العناصر التي رصدتها بوابة ميثاق QED وتحتاج إصلاحاً في المصدر قبل الاعتماد الكامل
-            </p>
-          </div>
-          <div className="flex items-center gap-2 text-xs">
-            <label className="font-bold text-[#5C5A54] dark:text-[#9BA5BE]">تصفية بالمسار:</label>
-            <select
-              value={triageTrackFilter}
-              onChange={(e) => setTriageTrackFilter(e.target.value)}
-              className="border border-[#B8B4A8] bg-[#FAF9F5] px-2.5 py-1 text-xs font-bold dark:border-[#334155] dark:bg-[#10131A]"
-            >
-              <option value="ALL">كل المسارات ({data.triageQueue.length})</option>
-              {triageTracks.map((t) => (
-                <option key={t} value={t}>
-                  {t}
-                </option>
-              ))}
-            </select>
+            )}
           </div>
         </div>
+      )}
 
-        {filteredTriage.length === 0 ? (
-          <div className="p-6 text-center text-xs font-bold text-[#2D6A4F] dark:text-[#6EE7B7]">
-            لا توجد أي عوائق في هذا النطاق — جميع البنود مطابقة لميثاق QED.
+      {/* VIEW 3: Digital Textbooks + Live Teacher Grants Ledger */}
+      {activeSubTab === 'books_access' && (
+        <div className="mt-2 space-y-8">
+          <div>
+            <h2 className="mb-2 text-xs font-extrabold text-[#5C5A54] dark:text-[#9BA5BE]">
+              الكتب الرقمية الرسمية (ONPS)
+            </h2>
+            <table className="w-full border-collapse text-right text-xs">
+              <thead>
+                <tr className="border-b border-[#D4D1C7] text-[11px] text-[#5C5A54] dark:border-[#232732] dark:text-[#9BA5BE]">
+                  <th className="py-2 pl-3 font-bold">الكتاب</th>
+                  <th className="px-3 py-2 font-bold">التغطية</th>
+                  <th className="px-3 py-2 font-bold">الحالة</th>
+                  <th className="py-2 pr-3 font-bold">إجراء</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#E8E5DC] dark:divide-[#1F2430]">
+                {data.textbooks.map((tb) => (
+                  <tr key={tb.id}>
+                    <td className="py-2.5 pl-3 font-bold">{tb.labelAr}</td>
+                    <td className="px-3 py-2.5 font-mono text-[11px] tabular-nums">
+                      {tb.chaptersPresent}/{tb.chaptersExpected} · {tb.pagesLabelAr}
+                    </td>
+                    <td className="px-3 py-2.5 text-[11px] font-bold">
+                      {tb.status === 'published_live' ? (
+                        <span className="text-[#2D6A4F] dark:text-[#6EE7B7]">منشور</span>
+                      ) : tb.status === 'partial' ? (
+                        <span className="text-[#B87314] dark:text-[#FCD34D]">جزئي</span>
+                      ) : (
+                        <span className="text-[#75726A] dark:text-[#868B96]">مخطّط</span>
+                      )}
+                    </td>
+                    <td className="py-2.5 pr-3">
+                      {tb.tabId ? (
+                        <button
+                          type="button"
+                          onClick={() => onNavigateTab(tb.tabId!)}
+                          className="text-xs font-bold text-[#25788C] hover:underline dark:text-[#62C3D8]"
+                        >
+                          فتح الكتاب ←
+                        </button>
+                      ) : (
+                        <span className="text-[#B8B4A8] dark:text-[#334155]">—</span>
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
-        ) : (
-          <div className="max-h-80 divide-y divide-[#E8E5DC] overflow-y-auto dark:divide-[#1F2430]">
-            {filteredTriage.slice(0, 50).map((item, idx) => (
-              <div key={`${item.recordId}-${item.code}-${idx}`} className="px-4 py-2.5 text-xs">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="border border-[#C83E2B] bg-[#FDECE9] px-1.5 py-0.5 font-mono text-[10.5px] font-bold text-[#9E2D1E] dark:border-[#FCA5A5] dark:bg-[#2E1515] dark:text-[#FCA5A5]">
-                    {item.code}
-                  </span>
-                  <span className="font-mono text-[11px] font-bold text-[#25788C] dark:text-[#62C3D8]" dir="ltr">
-                    {item.track} · {item.recordId}
-                  </span>
-                  <span className="text-[10.5px] text-[#5C5A54] dark:text-[#9BA5BE]">
-                    (القاعدة {item.ruleNumber})
-                  </span>
-                </div>
-                <div className="mt-1 text-[11.5px] text-[#3A3833] dark:text-[#D5D3CC]">
-                  {item.message}
-                </div>
-                {item.evidence && (
-                  <div className="mt-0.5 truncate text-[11px] text-[#75726A] dark:text-[#868B96]">
-                    {item.evidence}
-                  </div>
-                )}
-              </div>
-            ))}
+
+          <div>
+            <div className="mb-2 flex items-center justify-between">
+              <h2 className="text-xs font-extrabold text-[#5C5A54] dark:text-[#9BA5BE]">
+                الأساتذة المصرّح لهم ({data.grants.length}) · التخزين: {data.accessSummary.storageMode}
+              </h2>
+              <button
+                type="button"
+                onClick={() => onNavigateTab('textbook-access')}
+                className="text-xs font-bold text-[#25788C] hover:underline dark:text-[#62C3D8]"
+              >
+                إدارة وتعديل الصلاحيات ←
+              </button>
+            </div>
+            {data.grants.length === 0 ? (
+              <p className="text-xs text-[#5C5A54]">لا توجد صلاحيات مسجّلة حالياً.</p>
+            ) : (
+              <table className="w-full border-collapse text-right text-xs">
+                <thead>
+                  <tr className="border-b border-[#D4D1C7] text-[11px] text-[#5C5A54] dark:border-[#232732] dark:text-[#9BA5BE]">
+                    <th className="py-2 pl-3 font-bold">الأستاذ</th>
+                    <th className="px-3 py-2 font-bold">الرمز</th>
+                    <th className="px-3 py-2 font-bold">الكتب</th>
+                    <th className="px-3 py-2 font-bold">الدخول / الأجهزة</th>
+                    <th className="py-2 pr-3 font-bold">الحالة</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#E8E5DC] dark:divide-[#1F2430]">
+                  {data.grants.map((g) => (
+                    <tr key={g.id}>
+                      <td className="py-2.5 pl-3 font-bold">{g.teacherName}</td>
+                      <td className="px-3 py-2.5 font-mono text-[11px]" dir="ltr">
+                        {g.code}
+                      </td>
+                      <td className="px-3 py-2.5 text-[11px]">
+                        {g.scopes.map((s) => SCOPE_LABELS[s] || s).join(' · ')}
+                      </td>
+                      <td className="px-3 py-2.5 font-mono text-[11px] tabular-nums">
+                        {g.accessCount} فتح · {g.boundDevicesCount}/{g.maxDevices ?? '∞'} جهاز
+                      </td>
+                      <td className="py-2.5 pr-3 text-[11px] font-bold">
+                        {!g.active ? (
+                          <span className="text-[#C83E2B] dark:text-[#FCA5A5]">موقوف</span>
+                        ) : g.expired ? (
+                          <span className="text-[#B87314] dark:text-[#FCD34D]">منتهي</span>
+                        ) : (
+                          <span className="text-[#2D6A4F] dark:text-[#6EE7B7]">نشط</span>
+                        )}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
           </div>
-        )}
-      </section>
+        </div>
+      )}
     </div>
   );
 };

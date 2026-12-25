@@ -30,6 +30,7 @@ import { MathText } from './MathText';
 interface QAReviewViewProps {
   educatorToken?: string | null;
   qaRevision: number;
+  initialTrack?: string;
   onQAChanged: () => void;
 }
 
@@ -125,6 +126,7 @@ function stateDotColor(state: string): string {
 export const QAReviewView: React.FC<QAReviewViewProps> = ({
   educatorToken,
   qaRevision,
+  initialTrack,
   onQAChanged,
 }) => {
   const [sourceMode, setSourceMode] = useState<'server' | 'local'>(
@@ -133,7 +135,13 @@ export const QAReviewView: React.FC<QAReviewViewProps> = ({
 
   // ==================== SERVER UNIFIED SOURCE OF TRUTH STATE ====================
   const [serverRecordType, setServerRecordType] = useState<'step' | 'skill'>('step');
-  const [serverTrack, setServerTrack] = useState<string>('ALL');
+  const [serverTrack, setServerTrack] = useState<string>(initialTrack || 'ALL');
+
+  useEffect(() => {
+    if (initialTrack) {
+      setServerTrack(initialTrack);
+    }
+  }, [initialTrack]);
   const [serverGateFilter, setServerGateFilter] = useState<string>('all');
   const [serverQuery, setServerQuery] = useState<string>('');
   const [serverData, setServerData] = useState<ServerQAOverviewResponse | null>(null);

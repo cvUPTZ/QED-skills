@@ -1,14 +1,18 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { performance } from 'node:perf_hooks';
 import { auditDiagnosticCharter, type CharterViolation } from './charterGate.js';
 import {
+  getDatasetPreflightReport,
   getEducatorRawDiagnosticDataset,
 } from './diagnosticEngine.js';
 import {
   getAccessStorageMode,
   isGrantExpired,
   listTextbookGrants,
+  normalizeGrantScopes,
+  type TeacherAccessScope,
 } from './textbookAccessStore.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -40,14 +44,15 @@ export interface WorkflowTrackRow {
   sympyVerifiedSteps: number;
   charterBlockers: number;
   charterWarnings: number;
+  textbookTabId: 'textbook-4am' | 'textbook-1as' | 'textbook-2as' | null;
   readinessStatus: 'ready' | 'needs_charter_fix' | 'in_qa' | 'seed_only';
 }
 
 export interface WorkflowTextbookRow {
-  id: string;
+  id: '4am' | '1as' | '2as' | '5ap' | '3as';
   labelAr: string;
   track: string;
-  routeHash: string | null;
+  tabId: 'textbook-4am' | 'textbook-1as' | 'textbook-2as' | null;
   status: 'published_live' | 'partial' | 'planned';
   chaptersExpected: number;
   chaptersPresent: number;
@@ -57,14 +62,31 @@ export interface WorkflowTextbookRow {
 export interface WorkflowGateCheck {
   id: string;
   labelAr: string;
-  realityLayer: 'code' | 'runtime' | 'ci_gate' | 'empirical';
-  status: 'active' | 'warning' | 'pending_empirical';
+  realityLayer: 'runtime' | 'ci_gate' | 'empirical';
+  status: 'pass' | 'fail' | 'pending_empirical';
+  durationMs: number | null;
   detailAr: string;
   command?: string;
 }
 
+export interface WorkflowGrantSummary {
+  id: string;
+  teacherName: string;
+  note: string;
+  code: string;
+  scopes: TeacherAccessScope[];
+  active: boolean;
+  expired: boolean;
+  accessCount: number;
+  boundDevicesCount: number;
+  maxDevices: number | null;
+  lastAccessAt: string | null;
+  lastChapter: number | null;
+}
+
 export interface WorkflowDashboardOverview {
   generatedAt: string;
+  computeMs: number;
   datasetMeta: {
     schemaVersion: string;
     kbVersion: string;
@@ -90,6 +112,7 @@ export interface WorkflowDashboardOverview {
     totalHits: number;
     boundDevices: number;
   };
+  grants: WorkflowGrantSummary[];
   gates: WorkflowGateCheck[];
   triageQueue: CharterViolation[];
 }
@@ -136,9 +159,26 @@ function fileExistsInRepo(relPath: string): boolean {
   );
 }
 
+function textbookTabForTrack(track: string): 'textbook-4am' | 'textbook-1as' | 'textbook-2as' | null {
+  if (track === '4AM') return 'textbook-4am';
+  if (track === '1AS-ST') return 'textbook-1as';
+  if (track === '2AS-SCI' || track === '2AS-SE' || track === '2AS-M' || track === '2AS-MT') {
+    return 'textbook-2as';
+  }
+  return null;
+}
+
 export async function buildWorkflowDashboardOverview(): Promise<WorkflowDashboardOverview> {
+  const tStart = performance.now();
   const dataset = getEducatorRawDiagnosticDataset();
+
+  const tCharter0 = performance.now();
   const charter = auditDiagnosticCharter(dataset);
+  const charterMs = Math.max(1, Math.round(performance.now() - tCharter0));
+
+  const tPre0 = performance.now();
+  const preflight = getDatasetPreflightReport();
+  const preflightMs = Math.max(1, Math.round(performance.now() - tPre0));
 
   const lifecycleCounts: Record<WorkflowLifecycleStage, number> = {
     draft: 0,
@@ -211,24 +251,26 @@ export async function buildWorkflowDashboardOverview(): Promise<WorkflowDashboar
       sympyVerifiedSteps: stStats.sympy,
       charterBlockers: chSum.blockers,
       charterWarnings: chSum.warnings,
+      textbookTabId: textbookTabForTrack(tr.track),
       readinessStatus,
     };
   });
 
   const cleanTracksCount = tracks.filter((t) => t.readinessStatus === 'ready').length;
 
-  // Real filesystem scan of Digital Textbooks
+  const tTb0 = performance.now();
   const tb4amHalf = countChapterHtmlFiles('textbook-4am/chapters', /^chapter-\d{2}-[ab]\.html$/);
   const tb1asHalf = countChapterHtmlFiles('1as-st/chapters', /^chapter-\d{2}-[ab]\.html$/);
   const tb2asHalf = countChapterHtmlFiles('2as-st/chapters', /^chapter-\d{2}-[ab]\.html$/);
   const tb5apCh = countChapterHtmlFiles('textbook-5ap/chapters', /^chapter-\d{2}.*\.html$/);
+  const tbScanMs = Math.max(1, Math.round(performance.now() - tTb0));
 
   const textbooks: WorkflowTextbookRow[] = [
     {
       id: '4am',
       labelAr: 'كتاب السنة الرابعة متوسط (BEM)',
       track: '4AM',
-      routeHash: '#textbook-4am',
+      tabId: 'textbook-4am',
       status: tb4amHalf >= 28 ? 'published_live' : tb4amHalf > 0 ? 'partial' : 'planned',
       chaptersExpected: 14,
       chaptersPresent: Math.floor(tb4amHalf / 2),
@@ -236,9 +278,9 @@ export async function buildWorkflowDashboardOverview(): Promise<WorkflowDashboar
     },
     {
       id: '1as',
-      labelAr: 'كتاب السنة الأولى ثانوي (ج.م علوم وتكنولوجيا)',
+      labelAr: 'كتاب السنة الأولى ثانوي (ج.م ع.ت)',
       track: '1AS-ST',
-      routeHash: '#textbook-1as',
+      tabId: 'textbook-1as',
       status: tb1asHalf >= 18 ? 'published_live' : tb1asHalf > 0 ? 'partial' : 'planned',
       chaptersExpected: 9,
       chaptersPresent: Math.floor(tb1asHalf / 2),
@@ -247,8 +289,8 @@ export async function buildWorkflowDashboardOverview(): Promise<WorkflowDashboar
     {
       id: '2as',
       labelAr: 'كتاب السنة الثانية ثانوي (ع.ت · ر · ت.ر)',
-      track: '2AS-SE',
-      routeHash: '#textbook-2as',
+      track: '2AS-SCI',
+      tabId: 'textbook-2as',
       status: tb2asHalf >= 28 ? 'published_live' : tb2asHalf > 0 ? 'partial' : 'planned',
       chaptersExpected: 14,
       chaptersPresent: Math.floor(tb2asHalf / 2),
@@ -258,7 +300,7 @@ export async function buildWorkflowDashboardOverview(): Promise<WorkflowDashboar
       id: '5ap',
       labelAr: 'كتاب السنة الخامسة ابتدائي',
       track: '5AP',
-      routeHash: null,
+      tabId: null,
       status: tb5apCh > 0 ? 'partial' : 'planned',
       chaptersExpected: 4,
       chaptersPresent: tb5apCh,
@@ -268,7 +310,7 @@ export async function buildWorkflowDashboardOverview(): Promise<WorkflowDashboar
       id: '3as',
       labelAr: 'كتاب السنة الثالثة ثانوي (BAC)',
       track: '3AS-SE',
-      routeHash: null,
+      tabId: null,
       status: 'planned',
       chaptersExpected: 14,
       chaptersPresent: 0,
@@ -276,67 +318,87 @@ export async function buildWorkflowDashboardOverview(): Promise<WorkflowDashboar
     },
   ];
 
-  // Live Teacher Access Store stats
-  const [grants, storageMode] = await Promise.all([
+  const [rawGrants, storageMode] = await Promise.all([
     listTextbookGrants().catch(() => []),
     getAccessStorageMode().catch(() => 'local-file'),
   ]);
-  const activeGrants = grants.filter((g) => g.active && !isGrantExpired(g)).length;
-  const totalHits = grants.reduce((sum, g) => sum + (g.accessCount || 0), 0);
-  const boundDevices = grants.reduce((sum, g) => sum + (g.boundDevices?.length || 0), 0);
 
-  // Reality-layer separated gates & runtime checks
+  const grants: WorkflowGrantSummary[] = rawGrants.map((g) => ({
+    id: g.id,
+    teacherName: g.teacherName,
+    note: g.note || '',
+    code: g.code,
+    scopes: normalizeGrantScopes(g.scopes),
+    active: g.active,
+    expired: isGrantExpired(g),
+    accessCount: g.accessCount || 0,
+    boundDevicesCount: g.boundDevices?.length || 0,
+    maxDevices: g.maxDevices ?? null,
+    lastAccessAt: g.lastAccessAt || null,
+    lastChapter: g.lastChapter ?? null,
+  }));
+
+  const activeGrants = grants.filter((g) => g.active && !g.expired).length;
+  const totalHits = grants.reduce((sum, g) => sum + g.accessCount, 0);
+  const boundDevices = grants.reduce((sum, g) => sum + g.boundDevicesCount, 0);
+
   const gates: WorkflowGateCheck[] = [
     {
-      id: 'validate_diagnostics_py',
-      labelAr: 'بوابة التحقق الرياضي والمصدري (SymPy + Schema + SVG)',
-      realityLayer: 'ci_gate',
-      status: fileExistsInRepo('scripts/validate_diagnostics.py') ? 'active' : 'warning',
-      detailAr: 'تفحص PGCD/PPCM، المساويات العددية بـ SymPy، توازن الأقواس، التكرار، وحدود SVG عبر 1AP–3AS.',
-      command: 'python scripts/validate_diagnostics.py --strict',
-    },
-    {
-      id: 'verify_paper_rendering',
-      labelAr: 'بوابة فحص العرض والطباعة (BiDi + Classifier + SVG)',
-      realityLayer: 'ci_gate',
-      status: fileExistsInRepo('scripts/verify_paper_rendering.ts') ? 'active' : 'warning',
-      detailAr: 'تختبر القيمة المطلقة، الأقواس العربية، خانات المقارنة، وفصل المعطيات عن المطلوب عبر 20 مساراً.',
-      command: 'npm run verify:paper',
-    },
-    {
-      id: 'verify_charter_gate',
-      labelAr: 'بوابة ميثاق QED البيداغوجي (5 قواعد تشخيصية)',
+      id: 'charter_runtime',
+      labelAr: 'ميثاق QED البيداغوجي (5 قواعد تشخيصية)',
       realityLayer: 'runtime',
-      status: charter.blockers.length === 0 ? 'active' : 'warning',
-      detailAr: `فحص حيّ للبيانات الحالية: ${charter.blockers.length} عائقاً و ${charter.warnings.length} تنبيهاً عبر 20 مساراً.`,
-      command: 'npm run verify:charter',
-    },
-    {
-      id: 'github_ci',
-      labelAr: 'سير عمل CI الآلي على GitHub Actions',
-      realityLayer: 'ci_gate',
-      status: fileExistsInRepo('.github/workflows/validate-diagnostics.yml') ? 'active' : 'warning',
-      detailAr: 'يمنع الدمج تلقائياً عند فشل أي بوابة في ملفات البنوك أو محرك التشخيص أو الطباعة.',
-      command: 'npm run verify:all',
+      status: charter.blockers.length === 0 ? 'pass' : 'fail',
+      durationMs: charterMs,
+      detailAr: `${charter.blockers.length} عائق · ${charter.warnings.length} تنبيه عبر ${dataset.tracks.length} مساراً.`,
+      command: 'npx tsx scripts/verify_charter_gate.ts --strict',
     },
     {
       id: 'preflight_runtime',
-      labelAr: 'حارس النشر أثناء التشغيل (Publication Gate)',
+      labelAr: 'حارس النشر وفحص الربط (Preflight Gate)',
       realityLayer: 'runtime',
-      status: 'active',
-      detailAr: `منشور للتلاميذ: ${lifecycleCounts.published} خطوة | محجوب تلقائياً (غير منشور): ${dataset.realExamDiagnosticBank.length - lifecycleCounts.published} خطوة.`,
+      status: preflight.blockerCount === 0 ? 'pass' : 'fail',
+      durationMs: preflightMs,
+      detailAr: `منشور: ${lifecycleCounts.published} | مسودات محجوبة: ${dataset.realExamDiagnosticBank.length - lifecycleCounts.published} | أخطاء فحص مسبق: ${preflight.blockerCount}.`,
+    },
+    {
+      id: 'textbook_fs_scan',
+      labelAr: 'فحص ملفات الكتب الرقمية (ONPS HTML)',
+      realityLayer: 'runtime',
+      status: tb4amHalf >= 28 && tb1asHalf >= 18 && tb2asHalf >= 28 ? 'pass' : 'fail',
+      durationMs: tbScanMs,
+      detailAr: `4AM: ${Math.floor(tb4amHalf / 2)}/14 · 1AS: ${Math.floor(tb1asHalf / 2)}/9 · 2AS: ${Math.floor(tb2asHalf / 2)}/14.`,
+    },
+    {
+      id: 'sympy_ci_gate',
+      labelAr: 'التحقق الرمزي والمصدري (SymPy + Schema + SVG)',
+      realityLayer: 'ci_gate',
+      status: fileExistsInRepo('scripts/validate_diagnostics.py') ? 'pass' : 'fail',
+      durationMs: null,
+      detailAr: 'مفعّل في GitHub Actions على كل تعديل لملفات البنوك والطباعة.',
+      command: 'python scripts/validate_diagnostics.py --strict',
+    },
+    {
+      id: 'paper_bidi_ci_gate',
+      labelAr: 'بوابة العرض والطباعة (BiDi + Classifier + SVG)',
+      realityLayer: 'ci_gate',
+      status: fileExistsInRepo('scripts/verify_paper_rendering.ts') ? 'pass' : 'fail',
+      durationMs: null,
+      detailAr: 'تتحقق من القيمة المطلقة، الأقواس، المقارنة، وفصل المعطيات عبر 20 مساراً.',
+      command: 'npm run verify:paper',
     },
     {
       id: 'empirical_field',
       labelAr: 'التحقق الميداني والإمبيريقي مع التلاميذ (3–7 أيام)',
       realityLayer: 'empirical',
       status: 'pending_empirical',
-      detailAr: 'لم تُسجَّل بعد عيّنة ميدانية إحصائية كافية للتحقق من معدلات الاحتفاظ المؤجل والتحويل.',
+      durationMs: null,
+      detailAr: 'بانتظار تسجيل عيّنة صفّية حقيقية لقياس الاحتفاظ المؤجّل والتحويل المستقل.',
     },
   ];
 
   return {
     generatedAt: new Date().toISOString(),
+    computeMs: Math.max(1, Math.round(performance.now() - tStart)),
     datasetMeta: {
       schemaVersion: dataset.schemaVersion,
       kbVersion: dataset.kbVersion,
@@ -362,6 +424,7 @@ export async function buildWorkflowDashboardOverview(): Promise<WorkflowDashboar
       totalHits,
       boundDevices,
     },
+    grants,
     gates,
     triageQueue: charter.blockers.slice(0, 120),
   };

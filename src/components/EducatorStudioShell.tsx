@@ -68,6 +68,7 @@ const EducatorStudioShell: React.FC<EducatorStudioShellProps> = ({
   initialIntent,
 }) => {
   const [activeTab, setActiveTab] = useState<StudioTab>('universe');
+  const [qaInitialTrack, setQaInitialTrack] = useState<string | undefined>(undefined);
   const [universeMode, setUniverseMode] = useState<UniverseMode>('explore');
   const [decompositionSubTab, setDecompositionSubTab] = useState<DecompositionSubTab>('4am');
   const [diagnosticsSubTab, setDiagnosticsSubTab] = useState<DiagnosticsSubTab>('qcm');
@@ -214,7 +215,12 @@ const EducatorStudioShell: React.FC<EducatorStudioShellProps> = ({
           <WorkflowTrackerView
             educatorToken={educatorToken}
             qaRevision={qaRevision}
-            onNavigateTab={setActiveTab}
+            onNavigateTab={(tab, opts) => {
+              if (tab === 'qa' && opts?.track) {
+                setQaInitialTrack(opts.track);
+              }
+              setActiveTab(tab);
+            }}
             onOpenStudentDiagnostic={(track) => onOpenStudentPortal(track)}
           />
         )}
@@ -331,6 +337,7 @@ const EducatorStudioShell: React.FC<EducatorStudioShellProps> = ({
           <QAReviewView
             educatorToken={educatorToken}
             qaRevision={qaRevision}
+            initialTrack={qaInitialTrack}
             onQAChanged={() => setQaRevision((r) => r + 1)}
           />
         )}
