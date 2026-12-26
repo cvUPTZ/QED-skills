@@ -25,7 +25,18 @@ import {
   resetAllQAOverrides,
   transitionQAItem,
 } from '../lib/qaStore';
-import { MathText } from './MathText';
+import { ExamStatementLines, MathText } from './MathText';
+
+function splitModelAnswerLines(raw: string): string[] {
+  const s = (raw || '').trim();
+  if (!s) return ['—'];
+  // Split only on spaced pipe separators (" | "), preserving absolute values like |x - 3|.
+  const parts = s
+    .split(/\s+\|\s+/)
+    .map((p) => p.trim())
+    .filter(Boolean);
+  return parts.length > 0 ? parts : [s];
+}
 
 interface QAReviewViewProps {
   educatorToken?: string | null;
@@ -152,7 +163,7 @@ export const QAReviewView: React.FC<QAReviewViewProps> = ({
   const [exportingXlsx, setExportingXlsx] = useState<boolean>(false);
 
   // Form fields for active review item (shared between modes)
-  const [reviewer, setReviewer] = useState<string>('أ. سليم بن عمر');
+  const [reviewer, setReviewer] = useState<string>('');
   const [notes, setNotes] = useState<string>('');
   const [rejectReason, setRejectReason] = useState<string>('');
   const [verifiedExpected, setVerifiedExpected] = useState<string>('');
@@ -469,7 +480,7 @@ export const QAReviewView: React.FC<QAReviewViewProps> = ({
       style={{ fontFamily: "'IBM Plex Sans Arabic', 'Tahoma', sans-serif" }}
     >
       {/* Header */}
-      <div className="flex flex-wrap items-center justify-end gap-4 border-b border-[#DDD9D0] px-4 py-2">
+      <div className="flex flex-wrap items-center justify-end gap-4 border-b border-[#DDD9D0] px-4 pt-3 pb-2.5">
         <h1 className="sr-only">
           المراجعة والاعتماد
         </h1>
@@ -781,15 +792,19 @@ export const QAReviewView: React.FC<QAReviewViewProps> = ({
                   )}
 
                   {/* Statement & Model Answer Surface */}
-                  <div className="rounded border border-[#DDD9D0] bg-[#FFFFFF] px-5 py-3 text-sm leading-7">
+                  <div className="rounded border border-[#DDD9D0] bg-[#FFFFFF] px-5 py-3.5 text-sm leading-7">
                     <div className="text-[#14201A]">
-                      <MathText text={activeServerItem.statementAr} />
+                      <ExamStatementLines text={activeServerItem.statementAr} extraMarginLines={0} />
                     </div>
                     <div className="mt-3 border-t border-[#DDD9D0] pt-3 text-xs">
-                      <span className="font-bold text-[#5C655F]">الإجابة النموذجية: </span>
-                      <span className="text-[#14201A]">
-                        <MathText text={activeServerItem.expectedAnswerAr} />
-                      </span>
+                      <div className="font-bold text-[#5C655F]">الإجابة النموذجية:</div>
+                      <ul className="mt-1.5 space-y-1 text-[#14201A]">
+                        {splitModelAnswerLines(activeServerItem.expectedAnswerAr).map((part, idx) => (
+                          <li key={idx} className="leading-6">
+                            <MathText text={part} />
+                          </li>
+                        ))}
+                      </ul>
                     </div>
                   </div>
 

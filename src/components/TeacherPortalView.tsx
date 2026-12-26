@@ -976,8 +976,16 @@ export const TeacherPortalView: React.FC<TeacherPortalViewProps> = ({
                           <div className="text-[11px] font-bold text-[#14201A]">
                             الإجابة النموذجية
                           </div>
-                          <div className="mt-1 text-xs leading-relaxed text-[#14201A]">
-                            <MathText text={selectedItem.expectedAnswerAr || '—'} />
+                          <div className="mt-1 space-y-1 text-xs leading-relaxed text-[#14201A]">
+                            {(selectedItem.expectedAnswerAr || '—')
+                              .split(/\s+\|\s+/)
+                              .map((part) => part.trim())
+                              .filter(Boolean)
+                              .map((part, idx) => (
+                                <div key={idx}>
+                                  <MathText text={part} />
+                                </div>
+                              ))}
                           </div>
                         </div>
 
