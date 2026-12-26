@@ -487,67 +487,46 @@ export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
   };
 
   return (
-    <div className="mx-auto max-w-[1320px] px-4 py-6 sm:px-6">
-      {/* Compact Editorial Masthead */}
-      <header className="border-b border-[#DDD9D0] pb-4">
-        <div className="flex flex-wrap items-end justify-between gap-4">
+    <div className="w-full px-4 py-6 text-[#14201A] sm:px-12">
+      {/* Clean Editorial Masthead (design/png/Library.png, Decompose.png, Exercise.png) */}
+      <header className="mb-5">
+        <div className="flex flex-wrap items-baseline justify-between gap-4">
           <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11px] font-semibold text-[#5C655F]">
-              {screen === 'library' ? (
-                <span>
-                  المنهاج الجزائري <bdi dir="ltr">1AP–3AS</bdi> · {library.length} تمريناً مفكّكاً ·{' '}
-                  {totalStepsCount} خطوة ذرية · {coveredSkillsCount} مهارة مرتبطة
-                </span>
-              ) : (
-                <>
-                  <bdi dir="ltr" className="tabular-nums font-bold text-[#1F6F80]">
-                    {activeEx.id}
-                  </bdi>
-                  {activeEx.gradeTrack && (
-                    <>
-                      <span>·</span>
-                      <bdi dir="ltr" className="tabular-nums">
-                        {activeEx.gradeTrack}
-                      </bdi>
-                    </>
-                  )}
-                  {[
-                    activeEx.term,
-                    activeEx.docType,
-                    activeEx.level,
-                    `${activeEx.points} ن`,
-                    activeEx.estimatedMinutes ? `${activeEx.estimatedMinutes} د` : '',
-                    activeEx.sympyVerified ? 'محقّق رمزياً' : '',
-                  ]
-                    .filter(Boolean)
-                    .map((part, idx) => (
-                      <React.Fragment key={idx}>
-                        <span>·</span>
-                        <span>{part}</span>
-                      </React.Fragment>
-                    ))}
-                </>
-              )}
-            </div>
-            <h1 className="mt-1 text-xl font-bold tracking-tight text-[#14201A] sm:text-2xl">
-              {screen === 'library' ? (
-                <>
-                  مكتبة تفكيك التمارين (<bdi dir="ltr">1AP–3AS</bdi>)
-                </>
-              ) : (
-                activeEx.title
-              )}
+            <h1 className="text-[22px] font-bold tracking-tight text-[#14201A]">
+              {screen === 'library' ? 'مكتبة تفكيك التمارين' : activeEx.title}
             </h1>
-            {screen === 'library' && (
-              <p className="mt-1 max-w-3xl text-xs leading-relaxed text-[#5C655F]">
-                فروض واختبارات جزائرية وبكالوريا 2026 مفكّكة إلى خطوات ذرية محقّقة رمزياً ومربوطة
-                بمهارات الخريطة الوطنية، مع عزل تتالي الأخطاء والمسار العلاجي.
-              </p>
+            {screen === 'analyzer' && (
+              <div className="mt-1 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-xs text-[#5C655F]">
+                <bdi dir="ltr" className="tabular-nums font-semibold text-[#1F6F80]">
+                  {activeEx.id}
+                </bdi>
+                {activeEx.gradeTrack && (
+                  <>
+                    <span>·</span>
+                    <bdi dir="ltr" className="tabular-nums">
+                      {activeEx.gradeTrack}
+                    </bdi>
+                  </>
+                )}
+                {[
+                  activeEx.term,
+                  activeEx.docType,
+                  `${activeEx.points} ن`,
+                  activeEx.estimatedMinutes ? `${activeEx.estimatedMinutes} د` : '',
+                ]
+                  .filter(Boolean)
+                  .map((part, idx) => (
+                    <React.Fragment key={idx}>
+                      <span>·</span>
+                      <span>{part}</span>
+                    </React.Fragment>
+                  ))}
+              </div>
             )}
           </div>
 
           {screen === 'analyzer' && (
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center gap-4 text-xs">
               {onOpenTextbook4AM &&
                 (activeEx.gradeTrack === '4AM' || activeEx.level === '4AM') &&
                 (() => {
@@ -557,28 +536,14 @@ export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
                     inferTextbook4amRefFromText('4AM', `${activeEx.chapter} ${activeEx.title}`);
                   if (!tbRef) return null;
                   return (
-                    <>
-                      <button
-                        type="button"
-                        onClick={() => onOpenTextbook4AM(tbRef.methodsPageId)}
-                        className="inline-flex h-8 items-center gap-1.5 rounded-[4px] border border-[#228055] bg-[#228055] px-3 text-xs font-semibold text-white transition-colors hover:bg-[#1A6644]"
-                        title={`فتح ${tbRef.shortLabelAr} في كتاب 4AM الرقمي`}
-                      >
-                        <BookOpen className="h-3.5 w-3.5" />
-                        <span>
-                          كتاب <bdi dir="ltr">4AM</bdi>: طرائق (ص {tbRef.methodsPageNumber})
-                        </span>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => onOpenTextbook4AM(tbRef.exercisesPageId)}
-                        className="inline-flex h-8 items-center gap-1.5 rounded-[4px] border border-[#228055]/40 bg-[#228055]/8 px-2.5 text-xs font-semibold text-[#228055] transition-colors hover:border-[#228055]"
-                        title={`فتح تمارين أوظّف تعلّماتي للباب ${tbRef.chapterNumber}`}
-                      >
-                        <BookOpen className="h-3.5 w-3.5" />
-                        <span>أوظّف (ص {tbRef.exercisesPageNumber})</span>
-                      </button>
-                    </>
+                    <button
+                      type="button"
+                      onClick={() => onOpenTextbook4AM(tbRef.methodsPageId)}
+                      className="font-semibold text-[#1F6F80] underline underline-offset-4"
+                      title={`فتح ${tbRef.shortLabelAr} في كتاب 4AM الرقمي`}
+                    >
+                      كتاب <bdi dir="ltr">4AM</bdi> (ص {tbRef.methodsPageNumber})
+                    </button>
                   );
                 })()}
               {onTraceOnSkillMap && (
@@ -588,21 +553,19 @@ export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
                     writeExerciseStepEvidence(activeEx.id, rawState, verdicts);
                     onTraceOnSkillMap(activeEx.id);
                   }}
-                  className="inline-flex h-8 items-center gap-1.5 rounded-[4px] border border-[#1F6F80] bg-[#1F6F80] px-3 text-xs font-semibold text-white transition-colors hover:bg-[#1F6F80]"
+                  className="font-semibold text-[#1F6F80] underline underline-offset-4"
                 >
-                  <Compass className="h-3.5 w-3.5" />
                   تتبّع على خريطة المهارات
                 </button>
               )}
               <button
                 type="button"
                 onClick={() => setScreen('library')}
-                className="inline-flex h-8 items-center gap-1.5 rounded-[4px] border border-[#DDD9D0] bg-[#FFFFFF] px-3 text-xs font-semibold text-[#14201A] transition-colors hover:border-[#1F6F80] hover:text-[#1F6F80]"
+                className="font-semibold text-[#1F6F80] underline underline-offset-4"
               >
-                <BookOpen className="h-3.5 w-3.5" />
-                المكتبة ({library.length})
+                العودة إلى المكتبة
               </button>
-              <div className="inline-flex items-center rounded-[4px] border border-[#DDD9D0] bg-[#FFFFFF]">
+              <div className="inline-flex items-center rounded border border-[#DDD9D0] bg-[#FFFFFF]">
                 <button
                   type="button"
                   disabled={exIndex <= 0}
@@ -630,151 +593,113 @@ export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
         </div>
       </header>
 
-      {/* SCREEN B: EXERCISE LIBRARY (3-TIER DISCOVERY ARCHITECTURE) */}
+      {/* SCREEN B: EXERCISE LIBRARY (design/png/Library.png) */}
       {screen === 'library' ? (
-        <section className="mt-5 space-y-4">
-          {/* Cycle Segmented Tabs (Primary / Middle / Secondary / BAC 2026) */}
-          <div
-            role="tablist"
-            aria-label="تصفية حسب الطور التعليمي"
-            className="flex flex-wrap items-center gap-1.5 border-b border-[#DDD9D0] pb-3"
-          >
-            {(
-              [
-                { key: 'all', label: 'جميع الأطوار', count: cycleCounts.all },
-                { key: 'primary', label: 'الابتدائي (1AP–5AP)', count: cycleCounts.primary },
-                { key: 'middle', label: 'المتوسط (1AM–4AM)', count: cycleCounts.middle },
-                { key: 'secondary', label: 'الثانوي (1AS–3AS)', count: cycleCounts.secondary },
-                { key: 'bac', label: 'بكالوريا 2026', count: cycleCounts.bac },
-              ] as Array<{ key: CycleFilter; label: string; count: number }>
-            ).map((tab) => {
-              const active = cycleFilter === tab.key;
-              return (
-                <button
-                  key={tab.key}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => {
-                    setCycleFilter(tab.key);
-                    setTrackFilter(null);
-                    setVisibleCount(24);
-                  }}
-                  className={`inline-flex h-9 shrink-0 items-center gap-1.5 rounded-[4px] border px-3 text-xs whitespace-nowrap transition-colors ${
-                    active
-                      ? 'border-[#14201A] bg-[#EBE5DC] font-bold text-[#14201A]'
-                      : 'border-[#DDD9D0] bg-[#FFFFFF] font-semibold text-[#5C655F] hover:border-[#1F6F80] hover:text-[#14201A]'
-                  }`}
-                >
-                  <span>{tab.label}</span>
-                  <span className="tabular-nums text-[11px] tabular-nums opacity-80">
-                    {tab.count}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Tier 1: Primary Discovery (Search + Action Family + Collapsible Management Toggle) */}
-          <div className="flex flex-wrap items-center gap-2.5">
-            <div className="relative min-w-[260px] flex-1">
-              <Search className="pointer-events-none absolute top-1/2 right-3.5 h-4 w-4 -translate-y-1/2 text-[#5C655F]" />
-              <input
-                type="search"
-                value={query}
-                onChange={(e) => {
-                  setQuery(e.target.value);
-                  setVisibleCount(24);
-                }}
-                placeholder="ابحث بالعنوان، نص التمرين، خطوة، أو مهارة قبلية…"
-                className="h-10 w-full rounded-[4px] border border-[#DDD9D0] bg-[#FFFFFF] pr-10 pl-9 text-sm text-[#14201A] placeholder:text-[#5C655F] focus:border-[#1F6F80] focus:outline-none"
-              />
-              {query && (
-                <button
-                  type="button"
-                  onClick={() => setQuery('')}
-                  aria-label="مسح البحث"
-                  className="absolute top-1/2 left-2.5 -translate-y-1/2 rounded p-1 text-[#5C655F] hover:text-[#14201A]"
-                >
-                  <X className="h-3.5 w-3.5" />
-                </button>
-              )}
-            </div>
-
-            {/* Segmented Action Family Switcher */}
-            <div
-              role="group"
-              aria-label="تصفية حسب نوع الفعل الرياضي"
-              className="inline-flex h-10 items-center rounded-[4px] border border-[#DDD9D0] bg-[#FFFFFF] p-1 text-xs"
-            >
+        <section className="space-y-4">
+          {/* Full-width Search Bar directly under title (Library.png) */}
+          <div className="relative w-full">
+            <Search className="pointer-events-none absolute top-1/2 right-4 h-4 w-4 -translate-y-1/2 text-[#5C655F]" />
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => {
+                setQuery(e.target.value);
+                setVisibleCount(24);
+              }}
+              placeholder="ابحث بالعنوان أو نص التمرين أو المهارة"
+              className="h-11 w-full rounded border border-[#DDD9D0] bg-[#FFFFFF] pr-11 pl-10 text-sm text-[#14201A] placeholder:text-[#5C655F] focus:border-[#1F6F80] focus:outline-none"
+            />
+            {query && (
               <button
                 type="button"
-                onClick={() => {
-                  setFamilyFilter(null);
-                  setVisibleCount(24);
-                }}
-                className={`h-full rounded-[3px] px-3 font-semibold transition-colors ${
-                  familyFilter === null
-                    ? 'bg-[#EBE5DC] text-[#14201A]'
-                    : 'text-[#5C655F] hover:text-[#14201A]'
-                }`}
+                onClick={() => setQuery('')}
+                aria-label="مسح البحث"
+                className="absolute top-1/2 left-3 -translate-y-1/2 rounded p-1 text-[#5C655F] hover:text-[#14201A]"
               >
-                الكل
+                <X className="h-3.5 w-3.5" />
               </button>
-              {(['calc', 'prove', 'write'] as ActionFamily[]).map((fam) => {
-                const meta = ACTION_FAMILIES[fam];
-                const active = familyFilter === fam;
+            )}
+          </div>
+
+          {/* Cycle Filter Pills Row (Library.png) + Quiet Secondary Tools */}
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div
+              role="tablist"
+              aria-label="تصفية حسب الطور التعليمي"
+              className="flex flex-wrap items-center gap-2"
+            >
+              {(
+                [
+                  { key: 'all', label: `جميع الأطوار ${cycleCounts.all}` },
+                  { key: 'primary', label: `الابتدائي ${cycleCounts.primary}` },
+                  { key: 'middle', label: `المتوسط ${cycleCounts.middle}` },
+                  { key: 'secondary', label: `الثانوي ${cycleCounts.secondary}` },
+                  { key: 'bac', label: `بكالوريا 2026: ${cycleCounts.bac}` },
+                ] as Array<{ key: CycleFilter; label: string }>
+              ).map((tab) => {
+                const active = cycleFilter === tab.key;
                 return (
                   <button
-                    key={fam}
+                    key={tab.key}
                     type="button"
+                    role="tab"
+                    aria-selected={active}
                     onClick={() => {
-                      setFamilyFilter(active ? null : fam);
+                      setCycleFilter(tab.key);
+                      setTrackFilter(null);
                       setVisibleCount(24);
                     }}
-                    className={`inline-flex h-full items-center gap-1.5 rounded-[3px] px-3 font-semibold transition-colors ${
+                    className={`inline-flex h-10 shrink-0 items-center rounded border px-4 text-xs whitespace-nowrap transition-colors ${
                       active
-                        ? 'bg-[#1F6F80] text-white'
-                        : 'text-[#5C655F] hover:text-[#14201A]'
+                        ? 'border-[#DDD9D0] bg-[#EBE5DC] font-bold text-[#14201A]'
+                        : 'border-[#DDD9D0] bg-[#FFFFFF] font-medium text-[#14201A] hover:border-[#1F6F80]'
                     }`}
                   >
-                    <span
-                      className="h-2 w-2 rounded-[2px]"
-                      style={{ backgroundColor: active ? 'currentColor' : meta.accent }}
-                    />
-                    <span>{meta.label}</span>
-                    <span className="tabular-nums text-[11px] opacity-75">
-                      {familyCounts[fam]}
-                    </span>
+                    {tab.label}
                   </button>
                 );
               })}
             </div>
 
-            {/* Tier 3 Trigger: Collapsible Data Management */}
-            <button
-              type="button"
-              onClick={() => setShowDataTools((v) => !v)}
-              aria-expanded={showDataTools}
-              className={`inline-flex h-10 items-center gap-1.5 rounded-[4px] border px-3 text-xs font-semibold transition-colors ${
-                showDataTools
-                  ? 'border-[#1F6F80] bg-[#EBE5DC] text-[#14201A]'
-                  : 'border-[#DDD9D0] bg-[#FFFFFF] text-[#5C655F] hover:border-[#1F6F80] hover:text-[#14201A]'
-              }`}
-            >
-              <Database className="h-3.5 w-3.5" />
-              <span>إدارة البيانات</span>
-              {customCount > 0 && (
-                <span className="tabular-nums text-[10.5px] text-[#1F6F80]">
-                  (+{customCount})
-                </span>
-              )}
-              {showDataTools ? (
-                <ChevronUp className="h-3.5 w-3.5" />
-              ) : (
-                <ChevronDown className="h-3.5 w-3.5" />
-              )}
-            </button>
+            <div className="flex flex-wrap items-center gap-3 text-xs">
+              <div
+                role="group"
+                aria-label="تصفية حسب نوع الفعل الرياضي"
+                className="inline-flex items-center gap-1"
+              >
+                {(['calc', 'prove', 'write'] as ActionFamily[]).map((fam) => {
+                  const meta = ACTION_FAMILIES[fam];
+                  const active = familyFilter === fam;
+                  return (
+                    <button
+                      key={fam}
+                      type="button"
+                      onClick={() => {
+                        setFamilyFilter(active ? null : fam);
+                        setVisibleCount(24);
+                      }}
+                      className={`h-8 rounded border px-2.5 font-semibold transition-colors ${
+                        active
+                          ? 'border-[#1F6F80] bg-[#EBE5DC] text-[#14201A]'
+                          : 'border-[#DDD9D0] bg-[#FFFFFF] text-[#5C655F] hover:text-[#14201A]'
+                      }`}
+                    >
+                      {meta.label}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setShowDataTools((v) => !v)}
+                aria-expanded={showDataTools}
+                className="font-semibold text-[#1F6F80] underline underline-offset-4"
+              >
+                {showDataTools ? 'إخفاء الأدوات' : 'إدارة البيانات'}
+                {customCount > 0 ? ` (+${customCount})` : ''}
+              </button>
+            </div>
 
             <input
               ref={fileInputRef}
@@ -954,146 +879,39 @@ export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
           {/* Exercise Grid */}
           {filteredRows.length > 0 ? (
             <>
-              <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-                {filteredRows.slice(0, visibleCount).map(({ ex, idx, stats, famBreakdown }) => {
-                  const excerpt = stripHtml(ex.statement);
+              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {filteredRows.slice(0, visibleCount).map(({ ex, idx, famBreakdown }) => {
+                  const primaryFam = (['calc', 'prove', 'write'] as ActionFamily[]).sort(
+                    (a, b) => famBreakdown[b] - famBreakdown[a]
+                  )[0];
+                  const primaryMeta = ACTION_FAMILIES[primaryFam];
+                  const durationLabel = ex.estimatedMinutes
+                    ? `${ex.estimatedMinutes} دقائق`
+                    : `${ex.points} ن`;
                   return (
                     <button
                       key={ex.id}
                       type="button"
                       onClick={() => openExerciseFromLibrary(idx)}
-                      className="group flex flex-col justify-between rounded-[4px] border border-[#DDD9D0] bg-[#FFFFFF] p-5 text-right transition-colors hover:border-[#1F6F80]"
+                      className="group flex min-h-[144px] flex-col justify-between rounded border border-[#DDD9D0] bg-[#FFFFFF] p-5 text-right transition-colors hover:border-[#1F6F80]"
                     >
                       <div className="w-full">
-                        {/* Unboxed Editorial Meta Row */}
-                        <div className="flex items-center justify-between gap-2 text-[11px]">
-                          <div className="flex min-w-0 items-center gap-1.5">
-                            <span className="tabular-nums shrink-0 font-bold text-[#1F6F80]">
-                              <bdi dir="ltr">{ex.gradeTrack || ex.id}</bdi>
-                            </span>
-                            {ex.term && (
-                              <>
-                                <span className="text-[#DDD9D0]">·</span>
-                                <span className="shrink-0 font-medium text-[#5C655F]">
-                                  {ex.term}
-                                </span>
-                              </>
-                            )}
-                            {ex.docType && (
-                              <>
-                                <span className="text-[#DDD9D0]">·</span>
-                                <span className="truncate font-medium text-[#5C655F]">
-                                  {ex.docType}
-                                </span>
-                              </>
-                            )}
-                          </div>
-                          <span className="tabular-nums shrink-0 font-bold tabular-nums text-[#14201A]">
-                            {ex.points} ن
-                          </span>
+                        <div className="text-xs text-[#5C655F]">
+                          <bdi dir="ltr">{ex.gradeTrack || ex.id}</bdi>
+                          {ex.docType || ex.term ? `، ${ex.docType || ex.term}` : ''}
                         </div>
-
-                        {/* Readable Arabic Title */}
-                        <h2 className="mt-2 text-[15px] font-bold leading-snug text-[#14201A] group-hover:text-[#1F6F80]">
+                        <h2 className="mt-2.5 text-[16px] font-bold leading-snug text-[#14201A] group-hover:text-[#1F6F80]">
                           <MathText text={ex.title} />
                         </h2>
-
-                        {/* Clean Statement Excerpt with Isolated Math */}
-                        {excerpt && (
-                          <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[#5C655F]">
-                            <MathText text={excerpt} />
-                          </p>
-                        )}
-
-                        {/* Explicit Named Action Family Summary */}
-                        <div className="mt-3.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-medium text-[#5C655F]">
-                          {(['calc', 'prove', 'write'] as ActionFamily[])
-                            .filter((fam) => famBreakdown[fam] > 0)
-                            .map((fam) => {
-                              const meta = ACTION_FAMILIES[fam];
-                              return (
-                                <span key={fam} className="inline-flex items-center gap-1.5">
-                                  <span
-                                    className="h-2 w-2 rounded-[2px]"
-                                    style={{ backgroundColor: meta.accent }}
-                                  />
-                                  <span>{meta.label}</span>
-                                  <span className="tabular-nums font-semibold tabular-nums text-[#14201A]">
-                                    {famBreakdown[fam]}
-                                  </span>
-                                </span>
-                              );
-                            })}
-                          {ex.sympyVerified && (
-                            <span className="mr-auto text-[10.5px] font-semibold text-[#228055]">
-                              محقّق ✓
-                            </span>
-                          )}
-                        </div>
-
-                        {(ex.gradeTrack === '4AM' || ex.level === '4AM') &&
-                          (() => {
-                            const primarySkill =
-                              ex.skillIds?.[0] ?? ex.steps.find((s) => s.skillId)?.skillId;
-                            const tbRef =
-                              getTextbook4amRefForSkill(primarySkill) ||
-                              inferTextbook4amRefFromText('4AM', `${ex.chapter} ${ex.title}`);
-                            if (!tbRef) return null;
-                            return (
-                              <div className="mt-2.5 flex flex-wrap items-center gap-2 text-[11px]">
-                                <span
-                                  role={onOpenTextbook4AM ? 'link' : undefined}
-                                  tabIndex={onOpenTextbook4AM ? 0 : undefined}
-                                  onClick={(e) => {
-                                    if (!onOpenTextbook4AM) return;
-                                    e.stopPropagation();
-                                    onOpenTextbook4AM(tbRef.methodsPageId);
-                                  }}
-                                  onKeyDown={(e) => {
-                                    if (!onOpenTextbook4AM) return;
-                                    if (e.key === 'Enter' || e.key === ' ') {
-                                      e.preventDefault();
-                                      e.stopPropagation();
-                                      onOpenTextbook4AM(tbRef.methodsPageId);
-                                    }
-                                  }}
-                                  className="inline-flex items-center gap-1 rounded-[3px] border border-[#228055]/35 bg-[#228055]/8 px-2 py-0.5 font-semibold text-[#228055] hover:border-[#228055]"
-                                >
-                                  <BookOpen className="h-3 w-3" />
-                                  <span>
-                                    كتاب <bdi dir="ltr">4AM</bdi> · الباب {tbRef.chapterNumber} (ص{' '}
-                                    {tbRef.methodsPageNumber}–{tbRef.exercisesPageNumber})
-                                  </span>
-                                </span>
-                              </div>
-                            );
-                          })()}
                       </div>
 
-                      {/* Card Footer with Structural Metrics & Explicit Inspection CTA */}
-                      <div className="mt-4 flex w-full items-center justify-between gap-2 border-t border-[#DDD9D0] pt-3 text-[11px]">
-                        <div className="flex min-w-0 items-center gap-2 text-[#5C655F]">
-                          <span className="shrink-0 font-semibold tabular-nums text-[#14201A]">
-                            {stats.n} {stats.n === 1 ? 'خطوة' : 'خطوات'}
-                          </span>
-                          <span>·</span>
-                          <span className="shrink-0 tabular-nums">عمق {stats.depth}</span>
-                          {ex.estimatedMinutes && (
-                            <>
-                              <span>·</span>
-                              <span className="shrink-0 tabular-nums">{ex.estimatedMinutes} د</span>
-                            </>
-                          )}
-                          {ex.chapter && (
-                            <>
-                              <span>·</span>
-                              <span className="truncate">{ex.chapter}</span>
-                            </>
-                          )}
-                        </div>
-                        <span className="inline-flex shrink-0 items-center gap-1 font-bold text-[#1F6F80] transition-transform group-hover:-translate-x-0.5">
-                          <span>تحليل</span>
-                          <ArrowLeft className="h-3 w-3" />
+                      <div className="mt-5 flex w-full items-center justify-between gap-2 text-xs">
+                        <span className="font-bold" style={{ color: primaryMeta.accent }}>
+                          {primaryMeta.label}
+                        </span>
+                        <span className="truncate text-[#5C655F]">
+                          {ex.chapter ? `${ex.chapter}، ` : ''}
+                          {durationLabel}
                         </span>
                       </div>
                     </button>
@@ -1101,17 +919,20 @@ export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
                 })}
               </div>
 
-              {filteredRows.length > visibleCount && (
-                <div className="pt-2 text-center">
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs text-[#5C655F]">
+                <span>
+                  {Math.min(visibleCount, filteredRows.length)} من {filteredRows.length} تمريناً
+                </span>
+                {filteredRows.length > visibleCount && (
                   <button
                     type="button"
                     onClick={() => setVisibleCount((n) => n + 24)}
-                    className="rounded-[4px] border border-[#DDD9D0] bg-[#FFFFFF] px-5 py-2.5 text-xs font-semibold text-[#14201A] transition-colors hover:border-[#1F6F80] hover:text-[#1F6F80]"
+                    className="font-semibold text-[#1F6F80] underline underline-offset-4"
                   >
-                    عرض المزيد ({filteredRows.length - visibleCount} تمريناً إضافياً)
+                    عرض المزيد ({filteredRows.length - visibleCount})
                   </button>
-                </div>
-              )}
+                )}
+              </div>
             </>
           ) : (
             <div className="rounded-[4px] border border-dashed border-[#DDD9D0] py-12 text-center text-xs text-[#5C655F]">
