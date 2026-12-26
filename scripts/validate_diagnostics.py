@@ -3,31 +3,40 @@
 QED Upstream Diagnostic Validator & Quarantine Gate (1AP–3AS)
 
 Deterministic pre-export gate covering:
-  1. Schema, Foreign-Key Provenance & Explicit qaGate Lifecycle
-  2. SymPy Symbolic Math Consistency (PGCD, PPCM, pure numeric/fraction equalities)
-     + Delimiter/Formula Truncation Checks
-  3. Duplicate / Concatenated Prompts, Leaked Internal Codes & Missing-Graph Leaks
-  4. Canonical SVG XML Balance, viewBox Bounds & Solution-Leak Checks
-  5. Machine-Readable Triage / Quarantine Queue Export (--quarantine-out)
+  1. Schema, Foreign-Key Provenance & Explicit 6-State qaGate Lifecycle
+  2. Exact Symbolic/Rational Math Verification (SymPy + stdlib Fraction/AST engine):
+     - PGCD & PPCM identities
+     - Pure numeric & fraction equalities
+     - Reduced fraction (اختزال) coprimality checks
+     - Scientific notation normalization (1 <= |a| < 10) & order-of-magnitude rules
+     - Signed product interval bounds (حصر x × y)
+  3. Official Algerian Annual Curriculum Pacing Alignment (PACING_MISMATCH)
+  4. Delimiter/Formula Truncation, Flattened Math Notation (x2, cm2), Duplicate Clauses,
+     Leaked Internal Codes & Missing-Graph Leaks
+  5. Canonical SVG XML Balance, viewBox Bounds & Solution-Leak Checks (code + JSON)
+  6. Machine-Readable Triage / Quarantine Queue Export (--quarantine-out)
 
 Usage:
-  python scripts/validate_diagnostics.py
-  python scripts/validate_diagnostics.py --strict
-  python scripts/validate_diagnostics.py --track=1AS-ST --strict
-  python scripts/validate_diagnostics.py --quarantine-out server/exports/triage_queue.json
+  python3 scripts/validate_diagnostics.py
+  python3 scripts/validate_diagnostics.py --strict
+  python3 scripts/validate_diagnostics.py --track=1AS-ST --strict
+  python3 scripts/validate_diagnostics.py --quarantine-out server/exports/triage_queue.json
 """
 
 from __future__ import annotations
 
 import argparse
+import ast
 import json
 import math
+import operator
 import re
 import sys
 import xml.etree.ElementTree as ET
-from collections import Counter, defaultdict
+from collections import Counter
+from fractions import Fraction
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Set, Tuple
 
 try:
     import sympy as sp
@@ -46,6 +55,7 @@ except ImportError:
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_DATASET = ROOT / "server" / "data" / "diagnostic_runner.json"
 DEFAULT_SVG_SOURCES = [
+    ROOT / "src" / "lib" / "textbook4amFigures.ts",
     ROOT / "server" / "textbook4amService.ts",
     ROOT / "server" / "diagnosticEngine.ts",
 ]
@@ -57,7 +67,60 @@ VALID_GATES = {
     "teacher-reviewed",
     "approved",
     "published",
+    "rejected",
+    "retired",
 }
+
+# Mirrors server/curriculumPacing.ts OFFICIAL_TRACK_TERM_UNITS
+OFFICIAL_TRACK_TERM_UNITS: Dict[str, Dict[str, List[int]]] = {
+    "1AP": {"T1": [1, 2], "T2": [3, 4], "T3": [4, 5]},
+    "2AP": {"T1": [1, 2], "T2": [2, 3], "T3": [3, 4]},
+    "3AP": {"T1": [1, 2], "T2": [2, 3], "T3": [3, 4]},
+    "4AP": {"T1": [1, 2], "T2": [2, 3], "T3": [3, 4]},
+    "5AP": {"T1": [1, 2], "T2": [2, 3], "T3": [3, 4]},
+    "1AM": {"T1": [1, 2, 3], "T2": [4, 5, 6], "T3": [6, 7, 8]},
+    "2AM": {"T1": [1, 2, 3], "T2": [3, 4, 5], "T3": [5, 6, 7]},
+    "3AM": {"T1": [1, 2, 3], "T2": [3, 4, 5], "T3": [5, 6, 7]},
+    "4AM": {"T1": [1, 2], "T2": [3, 4, 5], "T3": [5, 6, 7]},
+    "1AS-L": {"T1": [1, 2], "T2": [2, 3], "T3": [3, 4]},
+    "1AS-ST": {"T1": [1, 2], "T2": [3, 4, 6], "T3": [4, 5, 7]},
+    "2AS-GE": {"T1": [1, 2], "T2": [3, 4], "T3": [5, 6]},
+    "2AS-LP": {"T1": [1, 2], "T2": [3, 4], "T3": [4, 5]},
+    "2AS-MT": {"T1": [1, 2], "T2": [2, 3], "T3": [3, 4]},
+    "2AS-SCI": {"T1": [1, 2], "T2": [3, 4, 5], "T3": [5, 6, 7]},
+    "3AS-GE": {"T1": [1, 2], "T2": [3, 4], "T3": [5, 6]},
+    "3AS-LP": {"T1": [1, 2], "T2": [2, 3], "T3": [3, 4]},
+    "3AS-M": {"T1": [1, 2, 3], "T2": [4, 5, 6], "T3": [6, 7, 8]},
+    "3AS-SE": {"T1": [1, 2], "T2": [3, 4, 5], "T3": [5, 6, 7]},
+    "3AS-TM": {"T1": [1, 2], "T2": [3, 4, 5], "T3": [5, 6, 7]},
+}
+
+TOPIC_PACING_RULES: List[Tuple[re.Pattern[str], Set[str], re.Pattern[str], str]] = [
+    (
+        re.compile(r"^1AS-ST$", re.IGNORECASE),
+        {"T1"},
+        re.compile(r"(?:الدائرة\s+المثلثية|\bcos\s*\(|\bsin\s*\(|راديان|π\s*/\s*[2346])", re.IGNORECASE),
+        "Unit-circle trig (cos/sin) is scheduled from T2 onward in 1AS-ST",
+    ),
+    (
+        re.compile(r"^1AS-ST$", re.IGNORECASE),
+        {"T1"},
+        re.compile(r"(?:التباين\s*\(?V\)?|الانحراف\s+المعياري|تذبذب\s+العينات)"),
+        "Variance/std/sampling statistics belong to T3 in 1AS-ST",
+    ),
+    (
+        re.compile(r"^4AM$", re.IGNORECASE),
+        {"T1"},
+        re.compile(r"(?:الدالة\s+الخطية|الدالة\s+التآلفية|جملة\s+معادلتين|التكرار\s+المجمع|الانسحاب\s+الذي\s+شعاعه)"),
+        "Functions, linear systems, vectors, and statistics belong to T2/T3 in 4AM",
+    ),
+    (
+        re.compile(r"^3AS-(?:SE|M|TM)$", re.IGNORECASE),
+        {"T1"},
+        re.compile(r"(?:التكامل\s+بالتجزئة|دالة\s+أصلية|الأعداد\s+المركبة|الشكل\s+الأسي|الاحتمالات\s+الشرطية)"),
+        "Integrals, complex numbers, and conditional probability belong to T2/T3 in 3AS",
+    ),
+]
 
 INTERNAL_CODE_RE = re.compile(
     r"\b(?:DZ-[1-5]A[PMS][A-Z0-9-]*|[1-5]A[PMS](?:-[A-Z]{1,3})?-\d{3}|MIS-[A-Z0-9-]+|KB-[A-Z0-9-]+)\b"
@@ -77,7 +140,6 @@ PPCM_EQ_RE = re.compile(
 )
 
 # Pure arithmetic equality (no variables, no units, no ellipses, no chained "+/-" after RHS)
-# Supports French thousands spaces (e.g. "16 575")
 NUM_PAT = r"\d{1,3}(?:[ \u00A0]\d{3})*(?:[.,]\d+)?|\d+(?:[.,]\d+)?"
 PURE_ARITH_EQ_RE = re.compile(
     r"(?<![A-Za-z0-9_])"
@@ -87,52 +149,112 @@ PURE_ARITH_EQ_RE = re.compile(
     r"(?!\s*[\+\-−×\*÷/\^A-Za-z0-9_.,°%])"
 )
 
+# Scientific notation claim in answers: e.g. "الكتابة العلمية ... = 6 × 10⁻¹" or "3,5 × 10⁴"
+SUPERSCRIPT_MAP = str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺", "0123456789-+")
+SCI_CLAIM_RE = re.compile(
+    r"(?:الكتابة\s+العلمية[^=\n]{0,30}[=:]\s*|(?<![\d.,])=\s*)"
+    r"([\-−+]?\d+(?:[.,]\d+)?)\s*[×\*]\s*10(?:\^?\s*([\-−+]?\d+)|([⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+))"
+)
+
+# Signed bounds pair: e.g. "2 ≤ x ≤ 5 و −3 ≤ y ≤ −1"
+BOUNDS_PAIR_RE = re.compile(
+    r"([\-−+]?\d+(?:[.,]\d+)?)\s*[≤<=]\s*x\s*[≤<=]\s*([\-−+]?\d+(?:[.,]\d+)?)"
+    r"\s*(?:و|،|,|;|؛)\s*"
+    r"([\-−+]?\d+(?:[.,]\d+)?)\s*[≤<=]\s*y\s*[≤<=]\s*([\-−+]?\d+(?:[.,]\d+)?)"
+)
+BOUNDS_PROD_ANSWER_RE = re.compile(
+    r"([\-−+]?\d+(?:[.,]\d+)?)\s*[≤<=]\s*x\s*[×\*·]?\s*y\s*[≤<=]\s*([\-−+]?\d+(?:[.,]\d+)?)"
+)
+
+# Irreducible fraction check: "غير قابل للاختزال ... = a/b"
+IRREDUCIBLE_RE = re.compile(
+    r"(?:غير\s+قابل\s+للاختزال|مختزل)[^\n]{0,35}?(?:=|:)\s*([\-−+]?\d+)\s*/\s*(\d+)"
+)
+
+# Flattened math notation (e.g., "4x2 - 1", "x2 + 2x", "cm2", "10-3")
+FLATTENED_NOTATION_RE = re.compile(
+    r"(?:\d[xyz][23](?![0-9])|(?<![A-Za-z0-9_])[xyz][23]\s*[+\-−=]|\b(?:cm|mm|dm|km|m)[23]\b(?![A-Za-z0-9_]))"
+)
+
 TRAILING_TRUNC_RE = re.compile(r"(?:[+\-−×÷=≤≥<>]\s*$|\(\s*$)")
 
 SVG_LEAK_RE = re.compile(r"(?:الإجابة\s+النموذجية|الحل\s+المقترح|النتيجة\s+النهائية)")
 
+_SAFE_BINOPS = {
+    ast.Add: operator.add,
+    ast.Sub: operator.sub,
+    ast.Mult: operator.mul,
+    ast.Div: operator.truediv,
+    ast.Pow: operator.pow,
+}
+_SAFE_UNARY = {
+    ast.UAdd: operator.pos,
+    ast.USub: operator.neg,
+}
 
-def normalize_arith_for_sympy(expr: str) -> str:
+
+def normalize_arith_for_eval(expr: str) -> str:
     s = expr.strip()
-    # Collapse French thousands spaces: "16 575" -> "16575"
     s = re.sub(r"(?<=\d)[ \u00A0](?=\d{3}(?!\d))", "", s)
     s = s.replace("−", "-").replace("×", "*").replace("÷", "/").replace("^", "**")
     s = s.replace("²", "**2").replace("³", "**3")
-    # Convert French decimal comma (3,5 -> 3.5)
     s = re.sub(r"(\d),(\d)", r"\1.\2", s)
     return s
 
 
-def safe_sympy_eval(expr_str: str) -> Optional[Any]:
-    if not HAS_SYMPY:
-        return None
-    norm = normalize_arith_for_sympy(expr_str)
-    # Guard against huge exponents or weird tokens
+def _eval_ast_fraction(node: ast.AST) -> Fraction:
+    if isinstance(node, ast.Expression):
+        return _eval_ast_fraction(node.body)
+    if isinstance(node, ast.Constant) and isinstance(node.value, (int, float)):
+        return Fraction(str(node.value))
+    if isinstance(node, ast.UnaryOp) and type(node.op) in _SAFE_UNARY:
+        return _SAFE_UNARY[type(node.op)](_eval_ast_fraction(node.operand))
+    if isinstance(node, ast.BinOp) and type(node.op) in _SAFE_BINOPS:
+        left = _eval_ast_fraction(node.left)
+        right = _eval_ast_fraction(node.right)
+        if isinstance(node.op, ast.Pow):
+            if right.denominator != 1 or abs(right.numerator) > 20:
+                raise ValueError("Exponent out of exact bounds")
+            return left ** int(right.numerator)
+        if isinstance(node.op, ast.Div) and right == 0:
+            raise ZeroDivisionError()
+        return _SAFE_BINOPS[type(node.op)](left, right)
+    raise ValueError("Unsupported AST node")
+
+
+def safe_exact_eval(expr_str: str) -> Optional[float]:
+    norm = normalize_arith_for_eval(expr_str)
     if "**" in norm and re.search(r"\*\*\s*\d{3,}", norm):
         return None
+    if HAS_SYMPY:
+        try:
+            val = parse_expr(norm, transformations=SYMPY_TRANSFORMS, evaluate=True)
+            return float(sp.N(val))
+        except Exception:
+            pass
     try:
-        # Use Rational for exact decimal/fraction arithmetic where possible
-        val = parse_expr(norm, transformations=SYMPY_TRANSFORMS, evaluate=True)
-        return val
+        tree = ast.parse(norm, mode="eval")
+        frac = _eval_ast_fraction(tree)
+        return float(frac)
     except Exception:
         return None
 
 
-# Algerian exam list markers ONLY at line/sentence boundaries (digits never after '،', Arabic sub-letters may follow '،')
+def parse_decimal_num(s: str) -> float:
+    return float(s.strip().replace("−", "-").replace(",", "."))
+
+
 LIST_MARKER_RE = re.compile(
     r"(?:(?:^|(?<=[\n.:؛؟]))\s*(?:\d{1,2}|I{1,3}|IV|[أبجدهـ])\)|(?<=،)\s*[أبجدهـ]\))(?=\s)"
 )
-# French/Algerian geometric half-line (ray) notation like [AB), [Ox), [CA)
 RAY_NOTATION_RE = re.compile(r"\[[A-Za-z][A-Za-z0-9'′]{1,2}\)")
 
 
 def check_delimiters(text: str) -> Optional[str]:
     if not text:
         return None
-    # Ignore Algerian exam list markers ("1) ", "أ) ") and ray notations ("[AB)", "[Ox)")
     cleaned = RAY_NOTATION_RE.sub(" RAY ", text)
     cleaned = LIST_MARKER_RE.sub(" ", cleaned)
-    # Parentheses balance
     depth = 0
     for ch in cleaned:
         if ch == "(":
@@ -144,7 +266,6 @@ def check_delimiters(text: str) -> Optional[str]:
     if depth != 0:
         return f"Unclosed parenthesis '(' (depth={depth})"
 
-    # Curly braces balance
     cdepth = 0
     for ch in cleaned:
         if ch == "{":
@@ -156,7 +277,6 @@ def check_delimiters(text: str) -> Optional[str]:
     if cdepth != 0:
         return f"Unclosed brace '{{' (depth={cdepth})"
 
-    # Pipe |...| count (must be even when used for absolute values)
     pipes = cleaned.count("|")
     if pipes % 2 != 0:
         return f"Unbalanced absolute-value pipe '|' (count={pipes})"
@@ -168,14 +288,155 @@ def check_duplicate_clause(text: str) -> Optional[str]:
     cleaned = re.sub(r"\s+", " ", text).strip()
     if len(cleaned) < 40:
         return None
-    # Detect exact repeated sentence/clause of >= 28 chars inside the same prompt
     m = re.search(r"(.{28,}?)\s+\1", cleaned)
     if m:
         return f"Repeated clause inside prompt: '{m.group(1)[:60]}...'"
     return None
 
 
-def validate_canonical_svgs(svg_paths: List[Path], issues: List[Dict[str, Any]]) -> int:
+def check_pacing_alignment(track: str, unit: Any, term: str, stmt: str) -> Optional[str]:
+    t = (term or "").strip().upper()
+    if t not in ("T1", "T2", "T3"):
+        return None
+    try:
+        u = int(unit)
+    except (TypeError, ValueError):
+        return None
+
+    track_map = OFFICIAL_TRACK_TERM_UNITS.get(track)
+    if track_map:
+        allowed: Set[int] = set(track_map["T1"])
+        if t in ("T2", "T3"):
+            allowed.update(track_map["T2"])
+        if t == "T3":
+            allowed.update(track_map["T3"])
+        if u > 0 and u not in allowed:
+            return f"Unit {u} is not scheduled in {t} for track {track} (allowed up to {t}: {sorted(allowed)})"
+
+    for track_re, forbidden_terms, topic_re, reason in TOPIC_PACING_RULES:
+        if track_re.match(track) and t in forbidden_terms:
+            m = topic_re.search(stmt)
+            if m:
+                return f"{reason} (matched '{m.group(0)}')"
+    return None
+
+
+def validate_single_svg(
+    raw_svg: str,
+    svg_id: str,
+    track: str,
+    issues: List[Dict[str, Any]],
+    check_solution_leak: bool = True,
+) -> None:
+    try:
+        root = ET.fromstring(raw_svg)
+    except ET.ParseError as exc:
+        issues.append(
+            {
+                "code": "SVG_INVALID_XML",
+                "severity": "blocker",
+                "track": track,
+                "itemId": svg_id,
+                "qaGate": "published",
+                "detail": f"Malformed SVG XML: {exc}",
+                "snippet": raw_svg[:100].replace("\n", " "),
+            }
+        )
+        return
+
+    vb = root.attrib.get("viewBox") or root.attrib.get("viewbox")
+    if not vb:
+        issues.append(
+            {
+                "code": "SVG_MISSING_VIEWBOX",
+                "severity": "blocker",
+                "track": track,
+                "itemId": svg_id,
+                "qaGate": "published",
+                "detail": "Static canonical SVG is missing a viewBox attribute",
+                "snippet": raw_svg[:100].replace("\n", " "),
+            }
+        )
+        return
+
+    vb_parts = [float(p) for p in re.split(r"[\s,]+", vb.strip()) if p]
+    if len(vb_parts) != 4 or vb_parts[2] <= 0 or vb_parts[3] <= 0:
+        issues.append(
+            {
+                "code": "SVG_MISSING_VIEWBOX",
+                "severity": "blocker",
+                "track": track,
+                "itemId": svg_id,
+                "qaGate": "published",
+                "detail": f"Invalid viewBox '{vb}'",
+                "snippet": raw_svg[:100].replace("\n", " "),
+            }
+        )
+        return
+
+    vx, vy, vw, vh = vb_parts
+    margin = max(vw, vh) * 0.25
+    for elem in root.iter():
+        for attr_x in ("x", "cx", "x1", "x2"):
+            if attr_x in elem.attrib:
+                try:
+                    val = float(elem.attrib[attr_x])
+                    if val < vx - margin or val > vx + vw + margin:
+                        issues.append(
+                            {
+                                "code": "SVG_OUT_OF_BOUNDS",
+                                "severity": "warning",
+                                "track": track,
+                                "itemId": svg_id,
+                                "qaGate": "published",
+                                "detail": f"Attribute {attr_x}={val} outside viewBox [{vx}, {vx + vw}]",
+                                "snippet": ET.tostring(elem, encoding="unicode")[:100],
+                            }
+                        )
+                        break
+                except ValueError:
+                    pass
+        for attr_y in ("y", "cy", "y1", "y2"):
+            if attr_y in elem.attrib:
+                try:
+                    val = float(elem.attrib[attr_y])
+                    if val < vy - margin or val > vy + vh + margin:
+                        issues.append(
+                            {
+                                "code": "SVG_OUT_OF_BOUNDS",
+                                "severity": "warning",
+                                "track": track,
+                                "itemId": svg_id,
+                                "qaGate": "published",
+                                "detail": f"Attribute {attr_y}={val} outside viewBox [{vy}, {vy + vh}]",
+                                "snippet": ET.tostring(elem, encoding="unicode")[:100],
+                            }
+                        )
+                        break
+                except ValueError:
+                    pass
+
+    if check_solution_leak:
+        text_content = " ".join(root.itertext())
+        if SVG_LEAK_RE.search(text_content):
+            issues.append(
+                {
+                    "code": "SVG_SOLUTION_LEAK",
+                    "severity": "blocker",
+                    "track": track,
+                    "itemId": svg_id,
+                    "qaGate": "published",
+                    "detail": "Canonical prompt SVG contains solution-leak wording",
+                    "snippet": text_content[:100],
+                }
+            )
+
+
+def validate_canonical_svgs(
+    svg_paths: List[Path],
+    dataset_steps: List[Dict[str, Any]],
+    issues: List[Dict[str, Any]],
+) -> int:
     checked = 0
     for engine_path in svg_paths:
         if not engine_path.exists():
@@ -184,114 +445,26 @@ def validate_canonical_svgs(svg_paths: List[Path], issues: List[Dict[str, Any]])
         svg_matches = list(re.finditer(r"<svg\b[\s\S]*?</svg>", src))
 
         for m in svg_matches:
-            raw_svg = m.group(0)
+            raw_svg = m.group(0).replace("${FONT}", "STIX Two Text, Georgia, serif")
             if "${" in raw_svg:
                 continue
             checked += 1
             line_no = src[: m.start()].count("\n") + 1
             svg_id = f"{engine_path.name}:L{line_no}"
+            validate_single_svg(raw_svg, svg_id, "GLOBAL", issues, check_solution_leak=True)
 
-            try:
-                root = ET.fromstring(raw_svg)
-            except ET.ParseError as exc:
-                issues.append(
-                    {
-                        "code": "SVG_INVALID_XML",
-                        "severity": "blocker",
-                        "track": "GLOBAL",
-                        "itemId": svg_id,
-                        "qaGate": "published",
-                        "detail": f"Malformed SVG XML: {exc}",
-                        "snippet": raw_svg[:100].replace("\n", " "),
-                    }
-                )
-                continue
-
-            vb = root.attrib.get("viewBox") or root.attrib.get("viewbox")
-            if not vb:
-                issues.append(
-                    {
-                        "code": "SVG_MISSING_VIEWBOX",
-                        "severity": "blocker",
-                        "track": "GLOBAL",
-                        "itemId": svg_id,
-                        "qaGate": "published",
-                        "detail": "Static canonical SVG is missing a viewBox attribute",
-                        "snippet": raw_svg[:100].replace("\n", " "),
-                    }
-                )
-                continue
-
-            vb_parts = [float(p) for p in re.split(r"[\s,]+", vb.strip()) if p]
-            if len(vb_parts) != 4 or vb_parts[2] <= 0 or vb_parts[3] <= 0:
-                issues.append(
-                    {
-                        "code": "SVG_MISSING_VIEWBOX",
-                        "severity": "blocker",
-                        "track": "GLOBAL",
-                        "itemId": svg_id,
-                        "qaGate": "published",
-                        "detail": f"Invalid viewBox '{vb}'",
-                        "snippet": raw_svg[:100].replace("\n", " "),
-                    }
-                )
-                continue
-
-            vx, vy, vw, vh = vb_parts
-            margin = max(vw, vh) * 0.25
-            for elem in root.iter():
-                for attr_x in ("x", "cx", "x1", "x2"):
-                    if attr_x in elem.attrib:
-                        try:
-                            val = float(elem.attrib[attr_x])
-                            if val < vx - margin or val > vx + vw + margin:
-                                issues.append(
-                                    {
-                                        "code": "SVG_OUT_OF_BOUNDS",
-                                        "severity": "warning",
-                                        "track": "GLOBAL",
-                                        "itemId": svg_id,
-                                        "qaGate": "published",
-                                        "detail": f"Attribute {attr_x}={val} outside viewBox [{vx}, {vx + vw}]",
-                                        "snippet": ET.tostring(elem, encoding="unicode")[:100],
-                                    }
-                                )
-                                break
-                        except ValueError:
-                            pass
-                for attr_y in ("y", "cy", "y1", "y2"):
-                    if attr_y in elem.attrib:
-                        try:
-                            val = float(elem.attrib[attr_y])
-                            if val < vy - margin or val > vy + vh + margin:
-                                issues.append(
-                                    {
-                                        "code": "SVG_OUT_OF_BOUNDS",
-                                        "severity": "warning",
-                                        "track": "GLOBAL",
-                                        "itemId": svg_id,
-                                        "qaGate": "published",
-                                        "detail": f"Attribute {attr_y}={val} outside viewBox [{vy}, {vy + vh}]",
-                                        "snippet": ET.tostring(elem, encoding="unicode")[:100],
-                                    }
-                                )
-                                break
-                        except ValueError:
-                            pass
-
-            text_content = " ".join(root.itertext())
-            if SVG_LEAK_RE.search(text_content):
-                issues.append(
-                    {
-                        "code": "SVG_SOLUTION_LEAK",
-                        "severity": "blocker",
-                        "track": "GLOBAL",
-                        "itemId": svg_id,
-                        "qaGate": "published",
-                        "detail": "Canonical prompt SVG contains solution-leak wording",
-                        "snippet": text_content[:100],
-                    }
-                )
+    # Also validate embedded canonicalFigureSvg & solutionFigureSvg inside diagnostic_runner.json
+    for st in dataset_steps:
+        step_id = st.get("stepId", "UNKNOWN")
+        track = st.get("track", "GLOBAL")
+        prompt_svg = (st.get("canonicalFigureSvg") or "").strip()
+        if prompt_svg.startswith("<svg"):
+            checked += 1
+            validate_single_svg(prompt_svg, f"{step_id}:canonicalFigureSvg", track, issues, check_solution_leak=True)
+        sol_svg = (st.get("solutionFigureSvg") or "").strip()
+        if sol_svg.startswith("<svg"):
+            checked += 1
+            validate_single_svg(sol_svg, f"{step_id}:solutionFigureSvg", track, issues, check_solution_leak=False)
 
     return checked
 
@@ -363,7 +536,8 @@ def validate_dataset(
     seen_statements: Dict[str, Tuple[str, str]] = {}
     steps_checked = 0
     published_checked = 0
-    sympy_checks_run = 0
+    math_checks_run = 0
+    pacing_checks_run = 0
 
     for st in steps:
         track = st.get("track", "")
@@ -373,7 +547,7 @@ def validate_dataset(
         step_id = st.get("stepId", "UNKNOWN")
         skill_id = st.get("skillId", "")
         gate = st.get("qaGate", "")
-        is_pub = gate == "published"
+        is_pub = gate in ("published", "approved")
         if is_pub:
             published_checked += 1
 
@@ -421,7 +595,25 @@ def validate_dataset(
                 }
             )
 
-        # 2b. Delimiter / formula truncation checks
+        # 2b. Official Algerian curriculum pacing alignment (PACING_MISMATCH)
+        step_term = st.get("term") or ""
+        if step_term:
+            pacing_checks_run += 1
+            pacing_err = check_pacing_alignment(track, st.get("unit"), step_term, stmt)
+            if pacing_err:
+                issues.append(
+                    {
+                        "code": "PACING_MISMATCH",
+                        "severity": "blocker" if is_pub else "warning",
+                        "track": track,
+                        "itemId": step_id,
+                        "qaGate": gate,
+                        "detail": pacing_err,
+                        "snippet": snippet,
+                    }
+                )
+
+        # 2c. Delimiter / formula truncation & flattened math notation checks
         delim_err = check_delimiters(stmt)
         if delim_err:
             issues.append(
@@ -447,8 +639,21 @@ def validate_dataset(
                     "snippet": snippet,
                 }
             )
+        flat_m = FLATTENED_NOTATION_RE.search(stmt)
+        if flat_m:
+            issues.append(
+                {
+                    "code": "FLATTENED_MATH_NOTATION",
+                    "severity": "warning",
+                    "track": track,
+                    "itemId": step_id,
+                    "qaGate": gate,
+                    "detail": f"Flattened power/unit '{flat_m.group(0)}' in student prompt (use superscript or LaTeX)",
+                    "snippet": snippet,
+                }
+            )
 
-        # 2c. Duplicate clause & cross-skill duplicate prompt checks
+        # 2d. Duplicate clause & cross-skill duplicate prompt checks
         dup_clause = check_duplicate_clause(stmt)
         if dup_clause:
             issues.append(
@@ -481,7 +686,7 @@ def validate_dataset(
             else:
                 seen_statements[norm_stmt] = (step_id, skill_id)
 
-        # 2d. Leaked internal codes in student-facing prompt
+        # 2e. Leaked internal codes in student-facing prompt
         code_m = INTERNAL_CODE_RE.search(stmt)
         if code_m:
             issues.append(
@@ -496,8 +701,8 @@ def validate_dataset(
                 }
             )
 
-        # 2e. Missing-graph leak on published steps without figure
-        if is_pub and not st.get("hasFigure") and MISSING_GRAPH_RE.search(stmt):
+        # 2f. Missing-graph leak on published steps without figure
+        if is_pub and not st.get("hasFigure") and not st.get("canonicalFigureSvg") and MISSING_GRAPH_RE.search(stmt):
             issues.append(
                 {
                     "code": "MISSING_GRAPH_LEAK",
@@ -510,83 +715,143 @@ def validate_dataset(
                 }
             )
 
-        # 2f. SymPy consistency checks on expectedAnswerAr & statementAr
-        if HAS_SYMPY:
-            for field_name, text in (("statementAr", stmt), ("expectedAnswerAr", expected)):
-                for m in PGCD_EQ_RE.finditer(text):
-                    sympy_checks_run += 1
-                    a, b, claimed = int(m.group(1)), int(m.group(2)), int(m.group(3))
-                    actual = int(sp.gcd(a, b))
-                    if actual != claimed:
+        # 2g. Exact Symbolic / Rational Math Verification (SymPy + stdlib math/Fraction)
+        for field_name, text in (("statementAr", stmt), ("expectedAnswerAr", expected)):
+            for m in PGCD_EQ_RE.finditer(text):
+                math_checks_run += 1
+                a, b, claimed = int(m.group(1)), int(m.group(2)), int(m.group(3))
+                actual = math.gcd(a, b)
+                if actual != claimed:
+                    issues.append(
+                        {
+                            "code": "SYMPY_MISMATCH",
+                            "severity": "blocker" if is_pub else "warning",
+                            "track": track,
+                            "itemId": step_id,
+                            "qaGate": gate,
+                            "detail": f"{field_name}: PGCD({a}, {b}) claimed {claimed}, actual={actual}",
+                            "snippet": m.group(0),
+                        }
+                    )
+            for m in PPCM_EQ_RE.finditer(text):
+                math_checks_run += 1
+                a, b, claimed = int(m.group(1)), int(m.group(2)), int(m.group(3))
+                actual = math.lcm(a, b)
+                if actual != claimed:
+                    issues.append(
+                        {
+                            "code": "SYMPY_MISMATCH",
+                            "severity": "blocker" if is_pub else "warning",
+                            "track": track,
+                            "itemId": step_id,
+                            "qaGate": gate,
+                            "detail": f"{field_name}: PPCM({a}, {b}) claimed {claimed}, actual={actual}",
+                            "snippet": m.group(0),
+                        }
+                    )
+
+        # Pure numeric & fraction equalities in expectedAnswerAr
+        if expected and "≈" not in expected and "بالتقريب" not in expected and "المدور" not in expected:
+            for m in PURE_ARITH_EQ_RE.finditer(expected):
+                lhs_s, rhs_s = m.group(1), m.group(2)
+                if re.search(r"\d+\s*/\s*\d+\s*/\s*\d+", lhs_s):
+                    continue
+                lhs_v = safe_exact_eval(lhs_s)
+                rhs_v = safe_exact_eval(rhs_s)
+                if lhs_v is not None and rhs_v is not None:
+                    math_checks_run += 1
+                    diff = abs(lhs_v - rhs_v)
+                    if not math.isfinite(diff) or diff > 1e-4:
                         issues.append(
                             {
                                 "code": "SYMPY_MISMATCH",
-                                "severity": "blocker" if is_pub else "warning",
+                                "severity": "warning",
                                 "track": track,
                                 "itemId": step_id,
                                 "qaGate": gate,
-                                "detail": f"{field_name}: PGCD({a}, {b}) claimed {claimed}, SymPy={actual}",
-                                "snippet": m.group(0),
-                            }
-                        )
-                for m in PPCM_EQ_RE.finditer(text):
-                    sympy_checks_run += 1
-                    a, b, claimed = int(m.group(1)), int(m.group(2)), int(m.group(3))
-                    actual = int(sp.lcm(a, b))
-                    if actual != claimed:
-                        issues.append(
-                            {
-                                "code": "SYMPY_MISMATCH",
-                                "severity": "blocker" if is_pub else "warning",
-                                "track": track,
-                                "itemId": step_id,
-                                "qaGate": gate,
-                                "detail": f"{field_name}: PPCM({a}, {b}) claimed {claimed}, SymPy={actual}",
-                                "snippet": m.group(0),
+                                "detail": f"expectedAnswerAr: '{lhs_s.strip()} = {rhs_s.strip()}' evaluated to {lhs_v:.6g} != {rhs_v:.6g}",
+                                "snippet": expected[:100],
                             }
                         )
 
-            # Check pure numeric equalities in expectedAnswerAr (skip rounded/approx answers with ≈)
-            if expected and "≈" not in expected and "بالتقريب" not in expected and "المدور" not in expected:
-                for m in PURE_ARITH_EQ_RE.finditer(expected):
-                    lhs_s, rhs_s = m.group(1), m.group(2)
-                    # Skip date/ratio/time-like patterns
-                    if re.search(r"\d+\s*/\s*\d+\s*/\s*\d+", lhs_s):
-                        continue
-                    lhs_v = safe_sympy_eval(lhs_s)
-                    rhs_v = safe_sympy_eval(rhs_s)
-                    if lhs_v is not None and rhs_v is not None:
-                        sympy_checks_run += 1
-                        try:
-                            diff = abs(float(sp.N(lhs_v - rhs_v)))
-                            if not math.isfinite(diff) or diff > 1e-4:
-                                issues.append(
-                                    {
-                                        "code": "SYMPY_MISMATCH",
-                                        "severity": "warning",
-                                        "track": track,
-                                        "itemId": step_id,
-                                        "qaGate": gate,
-                                        "detail": f"expectedAnswerAr: '{lhs_s.strip()} = {rhs_s.strip()}' evaluated to {sp.N(lhs_v, 6)} != {sp.N(rhs_v, 6)}",
-                                        "snippet": expected[:100],
-                                    }
-                                )
-                        except Exception:
-                            pass
+        # Reduced fraction (اختزال) coprimality verification
+        for m in IRREDUCIBLE_RE.finditer(expected):
+            num = abs(int(m.group(1).replace("−", "-")))
+            den = int(m.group(2))
+            if den > 0:
+                math_checks_run += 1
+                g = math.gcd(num, den)
+                if g > 1:
+                    issues.append(
+                        {
+                            "code": "SYMPY_MISMATCH",
+                            "severity": "blocker" if is_pub else "warning",
+                            "track": track,
+                            "itemId": step_id,
+                            "qaGate": gate,
+                            "detail": f"Claimed irreducible fraction {num}/{den} is still divisible by {g}",
+                            "snippet": m.group(0),
+                        }
+                    )
 
-    # 3. Canonical SVG XML & bounds checks
-    svgs_checked = validate_canonical_svgs(svg_paths, issues)
+        # Scientific notation normalization check (1 <= |a| < 10)
+        if "الكتابة العلمية" in stmt or "كتابة علمية" in stmt:
+            for m in SCI_CLAIM_RE.finditer(expected):
+                mantissa = abs(parse_decimal_num(m.group(1)))
+                math_checks_run += 1
+                if not (1.0 <= mantissa < 10.0):
+                    issues.append(
+                        {
+                            "code": "SYMPY_MISMATCH",
+                            "severity": "blocker" if is_pub else "warning",
+                            "track": track,
+                            "itemId": step_id,
+                            "qaGate": gate,
+                            "detail": f"Scientific notation mantissa {m.group(1)} violates 1 <= |a| < 10",
+                            "snippet": m.group(0),
+                        }
+                    )
+
+        # Signed interval bounds product verification (a <= x <= b & c <= y <= d => x*y)
+        bp = BOUNDS_PAIR_RE.search(stmt)
+        if bp and expected:
+            ba = BOUNDS_PROD_ANSWER_RE.search(expected)
+            if ba:
+                math_checks_run += 1
+                x1, x2 = parse_decimal_num(bp.group(1)), parse_decimal_num(bp.group(2))
+                y1, y2 = parse_decimal_num(bp.group(3)), parse_decimal_num(bp.group(4))
+                corners = [x1 * y1, x1 * y2, x2 * y1, x2 * y2]
+                lo_exp, hi_exp = min(corners), max(corners)
+                lo_got, hi_got = parse_decimal_num(ba.group(1)), parse_decimal_num(ba.group(2))
+                if abs(lo_exp - lo_got) > 1e-6 or abs(hi_exp - hi_got) > 1e-6:
+                    issues.append(
+                        {
+                            "code": "SYMPY_MISMATCH",
+                            "severity": "blocker" if is_pub else "warning",
+                            "track": track,
+                            "itemId": step_id,
+                            "qaGate": gate,
+                            "detail": f"Signed product bounds mismatch: expected [{lo_exp:g} ; {hi_exp:g}], got [{lo_got:g} ; {hi_got:g}]",
+                            "snippet": ba.group(0),
+                        }
+                    )
+
+    # 3. Canonical SVG XML & bounds checks (code sources + JSON dataset)
+    svgs_checked = validate_canonical_svgs(svg_paths, steps, issues)
 
     blockers = [i for i in issues if i["severity"] == "blocker"]
     warnings = [i for i in issues if i["severity"] == "warning"]
 
+    engine_label = f"SymPy {sp.__version__} + exact-rational" if HAS_SYMPY else "exact-rational (Python Fraction/AST)"
     summary = {
         "dataset": str(dataset_path.relative_to(ROOT)),
         "trackFilter": track_filter or "ALL (1AP–3AS)",
-        "sympyVersion": sp.__version__ if HAS_SYMPY else "unavailable",
+        "mathEngine": engine_label,
+        "sympyVersion": sp.__version__ if HAS_SYMPY else "stdlib-exact-fallback",
         "stepsChecked": steps_checked,
         "publishedStepsChecked": published_checked,
-        "sympyChecksRun": sympy_checks_run,
+        "mathChecksRun": math_checks_run,
+        "pacingChecksRun": pacing_checks_run,
         "canonicalSvgsChecked": svgs_checked,
         "blockerCount": len(blockers),
         "warningCount": len(warnings),
@@ -615,7 +880,7 @@ def main() -> int:
 
     print(
         f"\nQED Upstream Diagnostic Validator — {summary['trackFilter']}\n"
-        f"  SymPy: {summary['sympyVersion']} ({summary['sympyChecksRun']} symbolic checks)\n"
+        f"  Math Engine: {summary['mathEngine']} ({summary['mathChecksRun']} exact checks, {summary['pacingChecksRun']} pacing checks)\n"
         f"  Steps: {summary['stepsChecked']} total ({summary['publishedStepsChecked']} published) | "
         f"Canonical SVGs: {summary['canonicalSvgsChecked']}\n"
         f"  Result: {summary['blockerCount']} blocker(s), {summary['warningCount']} warning(s)"

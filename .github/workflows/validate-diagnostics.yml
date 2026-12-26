@@ -49,11 +49,17 @@ jobs:
       - name: Install SymPy
         run: pip install sympy
 
-      - name: Gate 1 — Upstream SymPy, Schema, String & SVG Validation (1AP–3AS)
+      - name: Gate 1 — Upstream SymPy/Exact Math, Pacing, Schema, String & SVG Validation (1AP–3AS)
         run: python scripts/validate_diagnostics.py --strict
 
-      - name: Gate 2 — 20-Track Paper Rendering, BiDi, Classifier & SVG Regression Gate
+      - name: Gate 2 — QED Diagnostic Charter Preflight Gate (All 20 Tracks)
+        run: npx tsx scripts/verify_charter_gate.ts --strict
+
+      - name: Gate 3 — 20-Track Paper Rendering, BiDi, Classifier & SVG Regression Gate
         run: npm run verify:paper
 
-      - name: Gate 3 — TypeScript Typecheck
+      - name: Gate 4 — Selective Page Structural & Visual-Digest Diff Check
+        run: npm run verify:diff
+
+      - name: Gate 5 — TypeScript Typecheck
         run: npm run lint

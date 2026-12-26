@@ -65,6 +65,7 @@ export interface PaperStudentItem {
   textbookRefAr?: string | null;
   titleAr: string;
   statementAr: string;
+  promptLatex?: string | null;
   isolatedEntryGivensAr: string | null;
   hasFigure: boolean;
   figureSvg?: string | null;
@@ -102,6 +103,8 @@ export interface PaperEducatorItem {
   textbookPageId?: string | null;
   subQuestionSkills?: PaperSubQuestionSkillTarget[];
   expectedAnswerAr: string;
+  expectedLatex?: string | null;
+  solutionFigureSvg?: string | null;
   acceptedAlternativesAr: string;
   commonTrapAr: string;
   misconceptionAnalysisAr: string;
@@ -2141,6 +2144,34 @@ export const PaperDiagnosticSheet: React.FC<PaperDiagnosticSheetProps> = ({
                         </div>
                       )}
                       <SolutionStepLines text={edu.expectedAnswerAr} extraMarginLines={0} />
+                      {edu.solutionFigureSvg && (
+                        <figure
+                          className="qp-edu-solution-figure"
+                          style={{
+                            marginTop: 8,
+                            padding: 6,
+                            border: '1px solid #D6D3D1',
+                            borderRadius: 4,
+                            background: '#FFFFFF',
+                          }}
+                        >
+                          <div
+                            dir="ltr"
+                            style={{ maxWidth: 320, margin: '0 auto' }}
+                            dangerouslySetInnerHTML={{ __html: edu.solutionFigureSvg }}
+                          />
+                          <figcaption
+                            style={{
+                              fontSize: 11,
+                              color: '#57534E',
+                              textAlign: 'center',
+                              marginTop: 4,
+                            }}
+                          >
+                            الشكل التوضيحي للحل النموذجي (محجوب عن ورقة التلميذ)
+                          </figcaption>
+                        </figure>
+                      )}
                       {edu.acceptedAlternativesAr && (
                         <div style={{ marginTop: 4, fontSize: 13, color: '#44403C' }}>
                           <MathText text={edu.acceptedAlternativesAr} inlineOnly />

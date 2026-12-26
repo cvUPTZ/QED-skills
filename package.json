@@ -10,10 +10,12 @@
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit",
-    "verify:diagnostics": "python scripts/validate_diagnostics.py",
+    "verify:diagnostics": "python3 scripts/validate_diagnostics.py",
     "verify:paper": "tsx scripts/verify_paper_rendering.ts",
     "verify:charter": "tsx scripts/verify_charter_gate.ts",
-    "verify:all": "python scripts/validate_diagnostics.py --strict && npm run verify:paper && npm run lint"
+    "verify:diff": "tsx scripts/verify_paper_diff.ts",
+    "verify:diff:update": "tsx scripts/verify_paper_diff.ts --update",
+    "verify:all": "python3 scripts/validate_diagnostics.py --strict && tsx scripts/verify_charter_gate.ts --strict && npm run verify:paper && npm run verify:diff && npm run lint"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",

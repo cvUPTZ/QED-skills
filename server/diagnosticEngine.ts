@@ -21,6 +21,12 @@ import {
   summarizeSessionTiming,
   TimingSignal,
 } from './diagnosticLatency.js';
+import { OFFICIAL_TRACK_TERM_UNITS } from './curriculumPacing.js';
+import {
+  auditDiagnosticCharter,
+  type CharterAuditReport,
+  type CharterViolation,
+} from './charterGate.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -316,6 +322,7 @@ interface RealExamDiagnosticStep {
   track: string;
   grade: string;
   unit: number;
+  term?: string;
   exerciseId: string;
   sourceAr: string;
   subQuestion: string;
@@ -323,25 +330,32 @@ interface RealExamDiagnosticStep {
   points: number;
   titleAr: string;
   statementAr: string;
+  promptLatex?: string;
   hasFigure: boolean;
+  canonicalFigureId?: string;
+  canonicalFigureSvg?: string;
+  solutionFigureSvg?: string;
   cascadeRisk: boolean;
   isolatedEntryGivensAr: string;
   prereqSkillIds: string[];
   cognitiveDemand: string;
   triggerClueAr: string;
   expectedAnswerAr: string;
+  expectedLatex?: string;
   acceptedAlternativesAr: string;
   commonTrapAr: string;
   errorCategory: string;
   discriminatingProbe: {
     promptAr: string;
     answerAr: string;
+    hintsAllowed?: number;
   };
   hints: DiagnosticHintItem[];
   transferVariantAr: string;
   sympyVerified: boolean;
   assistedNeqMastery: boolean;
   qaGate: string;
+  quarantineReason?: string;
   qaReview?: TeacherQAReviewMeta;
 }
 
@@ -650,6 +664,11 @@ export function getDatasetPreflightReport(): DatasetPreflightReport {
   return runDatasetPreflightAudit(index.dataset);
 }
 
+export function getDatasetCharterReport(track?: string): CharterAuditReport {
+  const index = loadPrivateIndex();
+  return auditDiagnosticCharter(index.dataset, { track });
+}
+
 /**
  * Only for authenticated Educator Studio access (never exposed on student routes).
  */
@@ -665,20 +684,27 @@ export interface EducatorQAItemSummary {
   track: string;
   grade: string;
   unit: number;
+  term: string | null;
   titleAr: string;
   statementAr: string;
+  promptLatex?: string | null;
   expectedAnswerAr: string;
+  expectedLatex?: string | null;
   sourceAr: string;
   hasFigure: boolean;
+  hasSolutionFigure: boolean;
   sympyVerified: boolean;
   qaGate: string;
   qaBadgeAr: string;
+  quarantineReason: string;
+  quarantined: boolean;
   checklist: TeacherQAChecklist;
   reviewer: string;
   reviewerNotes: string;
   rejectReason: string;
   updatedAt: string | null;
   preflight: PreflightItemResult;
+  charterViolations: CharterViolation[];
 }
 
 export function getEducatorQAOverview(filters?: {
@@ -691,6 +717,15 @@ export function getEducatorQAOverview(filters?: {
 }) {
   const index = loadPrivateIndex();
   const audit = runDatasetPreflightAudit(index.dataset);
+  const charterReport = auditDiagnosticCharter(index.dataset);
+  const charterByKey = new Map<string, CharterViolation[]>();
+  for (const v of [...charterReport.blockers, ...charterReport.warnings]) {
+    const key = `${v.recordType}:${v.recordId}`;
+    const list = charterByKey.get(key) ?? [];
+    list.push(v);
+    charterByKey.set(key, list);
+  }
+
   const recordTypeFilter = filters?.recordType || 'step';
   const trackFilter = (filters?.track || '').trim();
   const gateFilter = (filters?.qaGate || '').trim().toLowerCase();
@@ -706,6 +741,22 @@ export function getEducatorQAOverview(filters?: {
         rubric_ok: isPublishedQAGate(st.qaGate),
         language_ok: isPublishedQAGate(st.qaGate),
       };
+      const preflight = audit.stepResults[st.stepId] ?? {
+        recordId: st.stepId,
+        recordType: 'step' as const,
+        ok: true,
+        blockers: [],
+        warnings: [],
+      };
+      const charterViolations = charterByKey.get(`step:${st.stepId}`) ?? [];
+      const hasCharterBlocker = charterViolations.some((v) => v.severity === 'BLOCKER');
+      const quarantineReason = st.quarantineReason || '';
+      const quarantined =
+        !preflight.ok ||
+        hasCharterBlocker ||
+        Boolean(quarantineReason) ||
+        (st.qaGate || '').toLowerCase() === 'rejected';
+
       items.push({
         recordType: 'step',
         recordId: st.stepId,
@@ -714,26 +765,27 @@ export function getEducatorQAOverview(filters?: {
         track: st.track,
         grade: st.grade,
         unit: st.unit,
+        term: st.term || null,
         titleAr: st.titleAr,
         statementAr: st.statementAr,
+        promptLatex: st.promptLatex || null,
         expectedAnswerAr: st.expectedAnswerAr,
+        expectedLatex: st.expectedLatex || null,
         sourceAr: st.sourceAr,
-        hasFigure: Boolean(st.hasFigure),
+        hasFigure: Boolean(st.hasFigure || st.canonicalFigureSvg),
+        hasSolutionFigure: Boolean(st.solutionFigureSvg),
         sympyVerified: Boolean(st.sympyVerified),
         qaGate: st.qaGate || 'draft',
         qaBadgeAr: getQAGateBadgeAr(st.qaGate),
+        quarantineReason,
+        quarantined,
         checklist,
         reviewer: st.qaReview?.reviewer || '',
         reviewerNotes: st.qaReview?.reviewerNotes || '',
         rejectReason: st.qaReview?.rejectReason || '',
         updatedAt: st.qaReview?.updatedAt || null,
-        preflight: audit.stepResults[st.stepId] ?? {
-          recordId: st.stepId,
-          recordType: 'step',
-          ok: true,
-          blockers: [],
-          warnings: [],
-        },
+        preflight,
+        charterViolations,
       });
     }
   }
@@ -746,6 +798,20 @@ export function getEducatorQAOverview(filters?: {
         rubric_ok: isPublishedQAGate(sk.qaGate),
         language_ok: isPublishedQAGate(sk.qaGate),
       };
+      const preflight = audit.skillResults[sk.skillId] ?? {
+        recordId: sk.skillId,
+        recordType: 'skill' as const,
+        ok: true,
+        blockers: [],
+        warnings: [],
+      };
+      const charterViolations = charterByKey.get(`skill:${sk.skillId}`) ?? [];
+      const hasCharterBlocker = charterViolations.some((v) => v.severity === 'BLOCKER');
+      const quarantined =
+        !preflight.ok ||
+        hasCharterBlocker ||
+        (sk.qaGate || '').toLowerCase() === 'rejected';
+
       items.push({
         recordType: 'skill',
         recordId: sk.skillId,
@@ -754,50 +820,60 @@ export function getEducatorQAOverview(filters?: {
         track: sk.track,
         grade: sk.grade,
         unit: sk.unit,
+        term: null,
         titleAr: sk.skillNameAr,
         statementAr: sk.phase1InitialDiagnostic.statementAr,
+        promptLatex: null,
         expectedAnswerAr: sk.phase1InitialDiagnostic.expectedAnswerAr,
+        expectedLatex: null,
         sourceAr: sk.phase1InitialDiagnostic.sourceLabelAr,
         hasFigure: false,
+        hasSolutionFigure: false,
         sympyVerified: Boolean(sk.phase1InitialDiagnostic.sympyVerified),
         qaGate: sk.qaGate || 'draft',
         qaBadgeAr: getQAGateBadgeAr(sk.qaGate),
+        quarantineReason: '',
+        quarantined,
         checklist,
         reviewer: sk.qaReview?.reviewer || '',
         reviewerNotes: sk.qaReview?.reviewerNotes || '',
         rejectReason: sk.qaReview?.rejectReason || '',
         updatedAt: sk.qaReview?.updatedAt || null,
-        preflight: audit.skillResults[sk.skillId] ?? {
-          recordId: sk.skillId,
-          recordType: 'skill',
-          ok: true,
-          blockers: [],
-          warnings: [],
-        },
+        preflight,
+        charterViolations,
       });
     }
   }
 
-  // Gate summary across all records in the selected recordType
+  // Gate summary across all 6 lifecycle states + rejected/retired + quarantine queue
   const counts = {
     total: items.length,
     published: 0,
     approved: 0,
     draft: 0,
+    mathematicallyChecked: 0,
+    mappingReviewed: 0,
+    teacherReviewed: 0,
     rejected: 0,
     retired: 0,
     other: 0,
     preflightFailing: 0,
+    charterBlockers: charterReport.blockers.length,
+    quarantined: 0,
   };
   for (const it of items) {
     const g = it.qaGate.toLowerCase();
     if (g === 'published') counts.published += 1;
     else if (g === 'approved') counts.approved += 1;
     else if (g === 'draft') counts.draft += 1;
+    else if (g === 'mathematically-checked') counts.mathematicallyChecked += 1;
+    else if (g === 'mapping-reviewed') counts.mappingReviewed += 1;
+    else if (g === 'teacher-reviewed') counts.teacherReviewed += 1;
     else if (g === 'rejected') counts.rejected += 1;
     else if (g === 'retired') counts.retired += 1;
     else counts.other += 1;
     if (!it.preflight.ok) counts.preflightFailing += 1;
+    if (it.quarantined) counts.quarantined += 1;
   }
 
   const filtered = items.filter((it) => {
@@ -805,12 +881,14 @@ export function getEducatorQAOverview(filters?: {
     if (gateFilter && gateFilter !== 'all') {
       if (gateFilter === 'published_or_approved') {
         if (!isPublishedQAGate(it.qaGate)) return false;
+      } else if (gateFilter === 'quarantined') {
+        if (!it.quarantined) return false;
       } else if (it.qaGate.toLowerCase() !== gateFilter) {
         return false;
       }
     }
     if (q) {
-      const hay = `${it.recordId} ${it.exerciseId || ''} ${it.skillId} ${it.titleAr} ${it.statementAr} ${it.reviewerNotes} ${it.rejectReason}`.toLowerCase();
+      const hay = `${it.recordId} ${it.exerciseId || ''} ${it.skillId} ${it.term || ''} ${it.titleAr} ${it.statementAr} ${it.reviewerNotes} ${it.rejectReason} ${it.quarantineReason}`.toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
@@ -831,6 +909,12 @@ export function getEducatorQAOverview(filters?: {
       failingSkills: audit.failingSkills,
       blockerCount: audit.blockerCount,
       byCode: audit.byCode,
+    },
+    charterSummary: {
+      ok: charterReport.ok,
+      checkedAt: charterReport.checkedAt,
+      blockerCount: charterReport.blockers.length,
+      warningCount: charterReport.warnings.length,
     },
     tracks: index.dataset.tracks.map((t) => ({
       track: t.track,
@@ -907,6 +991,19 @@ export function updateDiagnosticItemQA(input: UpdateDiagnosticQAInput): {
         const reasons = preflight.blockers.map((b) => b.messageAr).join(' | ');
         throw new Error(`تعذّر النشر لفشل فحص ما قبل النشر (Pre-flight): ${reasons}`);
       }
+      // Enforce Charter Gate (atomicity, figures, non-leaking probes, pacing) before allowing publish
+      const prevGate = step.qaGate;
+      step.qaGate = input.qaGate;
+      const charterCheck = auditDiagnosticCharter(dataset, { track: step.track });
+      const stepCharterBlockers = charterCheck.blockers.filter(
+        (b) => b.recordType === 'step' && b.recordId === step.stepId
+      );
+      if (stepCharterBlockers.length > 0) {
+        step.qaGate = prevGate;
+        const reasons = stepCharterBlockers.map((b) => `[${b.code}] ${b.message}`).join(' | ');
+        throw new Error(`تعذّر النشر لفشل بوابة الميثاق البيداغوجي (Charter Gate): ${reasons}`);
+      }
+      delete step.quarantineReason;
     }
     step.qaGate = input.qaGate;
     step.qaReview = reviewMeta;
@@ -925,6 +1022,14 @@ export function updateDiagnosticItemQA(input: UpdateDiagnosticQAInput): {
       if (!preflight.ok) {
         const reasons = preflight.blockers.map((b) => b.messageAr).join(' | ');
         throw new Error(`تعذّر النشر لفشل فحص ما قبل النشر (Pre-flight): ${reasons}`);
+      }
+      const charterCheck = auditDiagnosticCharter(dataset, { track: skill.track });
+      const skillCharterBlockers = charterCheck.blockers.filter(
+        (b) => b.recordType === 'skill' && b.recordId === skill.skillId
+      );
+      if (skillCharterBlockers.length > 0) {
+        const reasons = skillCharterBlockers.map((b) => `[${b.code}] ${b.message}`).join(' | ');
+        throw new Error(`تعذّر النشر لفشل بوابة الميثاق البيداغوجي (Charter Gate): ${reasons}`);
       }
     }
     skill.qaGate = input.qaGate;
@@ -1038,24 +1143,14 @@ function getTermLabelAr(term: AcademicTermCode): string {
 }
 
 /**
- * Maps each track's ordered syllabus units to Algerian trimesters (T1 / T2 / T3).
- * Uses explicit alignment for key exam tracks and balanced 3-term splits for all others.
+ * Maps each track's ordered syllabus units to official Algerian trimesters (T1 / T2 / T3)
+ * using the unified curriculum pacing source of truth (`OFFICIAL_TRACK_TERM_UNITS`).
  */
-const EXPLICIT_TERM_UNITS: Record<string, Record<'T1' | 'T2' | 'T3', number[]>> = {
-  '1AM': { T1: [1, 2, 3], T2: [4, 5, 6], T3: [6, 7, 8] },
-  '2AM': { T1: [1, 2, 3], T2: [3, 4, 5], T3: [5, 6, 7] },
-  '3AM': { T1: [1, 2, 3], T2: [3, 4, 5], T3: [5, 6, 7] },
-  '4AM': { T1: [1, 2], T2: [3, 4, 5], T3: [5, 6, 7] },
-  '3AS-SE': { T1: [1, 2], T2: [3, 4, 5], T3: [5, 6, 7] },
-  '3AS-M': { T1: [1, 2, 3], T2: [4, 5, 6], T3: [6, 7, 8] },
-  '3AS-TM': { T1: [1, 2], T2: [3, 4, 5], T3: [5, 6, 7] },
-};
-
 function getUnitsForTerm(trackId: string, allUnits: number[], term: AcademicTermCode): number[] {
   const sorted = [...allUnits].sort((a, b) => a - b);
   if (term === 'all' || sorted.length <= 2) return sorted;
 
-  const explicit = EXPLICIT_TERM_UNITS[trackId]?.[term];
+  const explicit = OFFICIAL_TRACK_TERM_UNITS[trackId]?.[term];
   if (explicit) {
     const valid = explicit.filter((u) => sorted.includes(u));
     if (valid.length > 0) return valid;
@@ -3057,6 +3152,7 @@ export interface PaperStudentItem {
   textbookRefAr?: string | null;
   titleAr: string;
   statementAr: string;
+  promptLatex?: string | null;
   isolatedEntryGivensAr: string | null;
   hasFigure: boolean;
   figureSvg?: string | null;
@@ -3094,6 +3190,8 @@ export interface PaperEducatorItem {
   textbookPageId?: string | null;
   subQuestionSkills: PaperSubQuestionSkillTarget[];
   expectedAnswerAr: string;
+  expectedLatex?: string | null;
+  solutionFigureSvg?: string | null;
   acceptedAlternativesAr: string;
   commonTrapAr: string;
   misconceptionAnalysisAr: string;
@@ -3820,6 +3918,8 @@ export function generatePaperDiagnosticPacket(params: {
       trackMeta.track === '4AM'
         ? getCanonical4amFigure(resolvedExerciseId, cleanStatement)
         : null;
+    const resolvedPromptSvg = canonicalFig?.svg ?? activeStep?.canonicalFigureSvg ?? null;
+    const resolvedSolutionSvg = activeStep?.solutionFigureSvg ?? null;
 
     preflightItems.push({
       exerciseId: resolvedExerciseId,
@@ -3828,7 +3928,7 @@ export function generatePaperDiagnosticPacket(params: {
       isolatedEntryGivensAr: cleanIsolated || undefined,
       skillId: skill.skillId,
       prereqSkillIds: activeStep?.prereqSkillIds || skill.prereqSkillIds,
-      figureSvg: canonicalFig?.svg ?? null,
+      figureSvg: resolvedPromptSvg,
       points: null,
     });
 
@@ -3845,9 +3945,10 @@ export function generatePaperDiagnosticPacket(params: {
         ? activeStep.titleAr
         : skill.phase1InitialDiagnostic.titleAr || skill.skillNameAr,
       statementAr: cleanStatement,
+      promptLatex: activeStep?.promptLatex ?? null,
       isolatedEntryGivensAr: cleanIsolated,
-      hasFigure: Boolean(canonicalFig) || (activeStep ? activeStep.hasFigure : false),
-      figureSvg: canonicalFig?.svg ?? null,
+      hasFigure: Boolean(resolvedPromptSvg) || (activeStep ? activeStep.hasFigure : false),
+      figureSvg: resolvedPromptSvg,
       figureCaptionAr: canonicalFig?.captionAr ?? null,
       actionVerbAr: activeStep ? activeStep.actionVerbAr : '',
       // Diagnostic packets do not display partial micro-step exam weights (which summed to 7.5/20);
@@ -3907,6 +4008,8 @@ export function generatePaperDiagnosticPacket(params: {
         expectedAnswerAr: activeStep
           ? activeStep.expectedAnswerAr
           : skill.phase1InitialDiagnostic.expectedAnswerAr,
+        expectedLatex: activeStep?.expectedLatex ?? null,
+        solutionFigureSvg: resolvedSolutionSvg,
         acceptedAlternativesAr: activeStep
           ? activeStep.acceptedAlternativesAr
           : skill.phase1InitialDiagnostic.acceptedAlternativesAr,

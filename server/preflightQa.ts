@@ -10,6 +10,7 @@
 // ============================================================================
 
 import { auditSvgVertexCoherence } from '../src/lib/textbook4amFigures.js';
+import { checkStepPacingAlignment } from './curriculumPacing.js';
 
 export type PreflightSeverity = 'blocker' | 'warning';
 
@@ -27,7 +28,9 @@ export type PreflightIssueCode =
   | 'SVG_DUPLICATE_VERTEX'
   | 'SVG_INVENTED_VERTEX'
   | 'INVALID_BAREME_TOTAL'
-  | 'INVALID_BAREME_GRANULARITY';
+  | 'INVALID_BAREME_GRANULARITY'
+  | 'PACING_MISMATCH'
+  | 'FLATTENED_MATH_NOTATION';
 
 export interface PreflightIssue {
   code: PreflightIssueCode;
@@ -67,6 +70,9 @@ export interface DatasetPreflightReport {
 export interface MinimalStepForPreflight {
   stepId: string;
   skillId: string;
+  track?: string;
+  unit?: number;
+  term?: string | null;
   exerciseId: string;
   statementAr: string;
   isolatedEntryGivensAr?: string;
@@ -159,6 +165,13 @@ const DIRECT_ANSWER_LEAK_PATTERNS: Array<{ label: string; regex: RegExp }> = [
     label: 'تفسير جواب بين قوسين',
     regex: /\(\s*(?:الجواب|الإجابة|أي\s+الناتج|الناتج\s*=)\s*[^)]{1,60}\)/u,
   },
+];
+
+// Detects flattened powers/units (e.g. "4x2 - 1", "x2 + 3x", "cm2", "10-3") while ignoring indexed variables like x1, x2, d1, d2
+const FLATTENED_POWER_PATTERNS: Array<{ label: string; regex: RegExp }> = [
+  { label: 'أسّ مسطّح في عبارة جبرية', regex: /(?:\d[xyz][23](?![0-9])|(?<![A-Za-z0-9_])[xyz][23]\s*[+\-−=])/ },
+  { label: 'وحدة مساحة/حجم مسطّحة', regex: /\b(?:cm|mm|dm|km|m)[23]\b(?![A-Za-z0-9_])/ },
+  { label: 'قوة عشرة مسطّحة', regex: /(?<![0-9])10\s*-\s*[1-9]\b(?=\s*(?:×|\*|$|[،.;؛]))/ },
 ];
 
 // ----------------------------------------------------------------------------
@@ -399,6 +412,46 @@ export function validateStepPreflight(
         messageAr: `مرجع التصور الخاطئ غير موجود: ${step.misconceptionId}`,
         evidence: step.misconceptionId,
       });
+    }
+  }
+
+  // Official Algerian annual curriculum pacing check (PACING_MISMATCH)
+  if (step.track && step.term && typeof step.unit === 'number') {
+    const pacing = checkStepPacingAlignment({
+      track: step.track,
+      unit: step.unit,
+      term: step.term,
+      statementAr: text,
+    });
+    if (!pacing.ok) {
+      blockers.push({
+        code: 'PACING_MISMATCH',
+        severity: 'blocker',
+        recordType: 'step',
+        recordId: step.stepId,
+        field: 'term',
+        messageAr: pacing.reasonAr || 'عدم توافق مع التدرّج السنوي الرسمي.',
+        evidence: pacing.evidence,
+      });
+    }
+  }
+
+  // Flattened math notation lint (x2 instead of x², cm2 instead of cm²)
+  if (text) {
+    for (const pat of FLATTENED_POWER_PATTERNS) {
+      const m = text.match(pat.regex);
+      if (m) {
+        warnings.push({
+          code: 'FLATTENED_MATH_NOTATION',
+          severity: 'warning',
+          recordType: 'step',
+          recordId: step.stepId,
+          field: 'statementAr',
+          messageAr: `ترميز رياضي مسطّح (${pat.label}): يُنصح باستعمال الأسّ العلوي أو صيغة LaTeX.`,
+          evidence: m[0],
+        });
+        break;
+      }
     }
   }
 

@@ -12,19 +12,21 @@
 // ============================================================================
 
 import { getCanonical4amFigure } from '../src/lib/textbook4amFigures.js';
+import { checkStepPacingAlignment } from './curriculumPacing.js';
 
 export type CharterRuleId =
   | 'RULE_1_SKILL_MAPPING_AND_ATOMICITY'
   | 'RULE_2_ERROR_REVEALING_CONTEXT'
   | 'RULE_3_ISOLATED_CLEAN_MEDIA'
   | 'RULE_4_SYMBOLIC_VERIFICATION'
-  | 'RULE_5_MASTERY_AND_RETENTION';
+  | 'RULE_5_MASTERY_AND_RETENTION'
+  | 'RULE_6_CURRICULUM_PACING';
 
 export type CharterSeverity = 'BLOCKER' | 'WARNING';
 
 export interface CharterViolation {
   rule: CharterRuleId;
-  ruleNumber: 1 | 2 | 3 | 4 | 5;
+  ruleNumber: 1 | 2 | 3 | 4 | 5 | 6;
   severity: CharterSeverity;
   track: string;
   recordType: 'skill' | 'step';
@@ -652,6 +654,32 @@ export function auditDiagnosticCharter(
         code: 'R4_MISSING_ACCEPTED_ALTERNATIVES',
         message: 'Published step is missing acceptedAlternativesAr.',
       });
+    }
+
+    // --- Rule 6: Official Annual Curriculum Pacing Alignment (PACING_MISMATCH) ---
+    const stepUnit = typeof step.unit === 'number' ? step.unit : Number(step.unit);
+    const stepTerm = asNonEmptyString(step.term);
+    if (stepTerm && Number.isFinite(stepUnit)) {
+      const pacing = checkStepPacingAlignment({
+        track,
+        unit: stepUnit,
+        term: stepTerm,
+        statementAr,
+      });
+      if (!pacing.ok) {
+        pushViolation({
+          rule: 'RULE_6_CURRICULUM_PACING',
+          ruleNumber: 6,
+          severity: 'BLOCKER',
+          track,
+          recordType: 'step',
+          recordId: stepId,
+          skillId: skillId || undefined,
+          code: 'PACING_MISMATCH',
+          message: pacing.reasonAr || 'Published step violates official Algerian trimester progression.',
+          evidence: pacing.evidence,
+        });
+      }
     }
   }
 
