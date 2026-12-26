@@ -20,5 +20,27 @@
         ]
       }
     ]
+  },
+  "qed-diagnostic-pedagogy-guard": {
+    "enabled": true,
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "python -c \"import json; print(json.dumps({'injectSteps': [{'systemMessage': {'systemMessage': 'QED DIAGNOSTIC PEDAGOGY GUARD ACTIVE: Never publish raw multi-part exam dumps (ج1/ج2 or 3+ chained numbered questions) as single diagnostic items. Every published diagnostic item MUST test 1 atomic skill, be independently math-verified (SymPy/coordinates, never trust legacy expectedAnswerAr), use proper vector arrows (\\\\vec / \\\\overrightarrow) for barycenter/vector items, separate givens from request, and include a 1-minute discriminating probe. Keep unverified items as qaGate=draft.'}}]}))\"",
+        "timeout": 10
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "edit_file|write_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python ../scripts/diagnostic_pedagogy_guard.py",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
   }
 }
