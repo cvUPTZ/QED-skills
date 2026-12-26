@@ -4,7 +4,7 @@
 @theme {
   --font-sans: 'IBM Plex Sans Arabic', 'Tahoma', 'Segoe UI', system-ui, -apple-system, sans-serif;
   --font-serif: 'Amiri', 'STIX Two Text', Georgia, serif;
-  --font-mono: 'JetBrains Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  --tabular-nums: 'IBM Plex Sans Arabic', ui-monospace, SFMono-Regular, monospace;
 }
 
 @layer base {
@@ -19,7 +19,7 @@
     --mute: #5C655F;
     --bd: #DDD9D0;
     --hl: #EBE5DC;
-    --hl2: #C8C2B6;
+    --hl2: #DDD9D0;
     --accent: #1F6F80;
     --red: #C8372D;
     --qed-ok: #228055;
@@ -29,15 +29,15 @@
     --qed-canvas: #FAF9F6;
     --qed-desk: #FAF9F6;
     --qed-surface: #FFFFFF;
-    --qed-surface-muted: #F3F0EA;
+    --qed-surface-muted: #EBE5DC;
     --qed-selected: #EBE5DC;
     --qed-ink: #14201A;
     --qed-ink-muted: #5C655F;
     --qed-border: #DDD9D0;
-    --qed-border-strong: #C5BFB4;
+    --qed-border-strong: #DDD9D0;
     --qed-accent: #1F6F80;
-    --qed-accent-strong: #175866;
-    --qed-accent-soft: #E3F1F4;
+    --qed-accent-strong: #1F6F80;
+    --qed-accent-soft: #EBE5DC;
     --qed-stamp: #C8372D;
     --qed-rule-yellow: #E8E27A;
     --qed-verb-calc: #1F6F80;
@@ -56,7 +56,7 @@
 
     --qed-font-ar: 'IBM Plex Sans Arabic', 'Tahoma', 'Segoe UI', system-ui, sans-serif;
     --qed-font-print: 'Amiri', 'STIX Two Text', Georgia, serif;
-    --qed-font-mono: 'JetBrains Mono', 'IBM Plex Mono', ui-monospace, monospace;
+    --qed-tabular-nums: 'IBM Plex Sans Arabic', ui-monospace, monospace;
     --qed-radius-sm: 1px;
     --qed-radius-md: 3px;
     --qed-radius-lg: 4px;
@@ -125,7 +125,7 @@
 }
 
 .font-mono-math {
-  font-family: 'JetBrains Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  font-family: 'IBM Plex Sans Arabic', ui-monospace, SFMono-Regular, monospace;
   font-variant-numeric: tabular-nums;
 }
 

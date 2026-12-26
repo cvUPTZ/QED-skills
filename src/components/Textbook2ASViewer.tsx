@@ -542,17 +542,17 @@ export const Textbook2ASViewer: React.FC<Textbook2ASViewerProps> = ({
               {ch.titleAr}
             </span>
           </span>
-          <span className="shrink-0 font-mono text-[11px] tabular-nums text-[#8A877E] dark:text-[#6E7482]">
+          <span className="shrink-0 tabular-nums text-[11px] tabular-nums text-[#8A877E]">
             {ch.startPage}–{ch.endPage}
           </span>
         </button>
 
         {isActive && (
-          <div className="flex items-center gap-2 pr-8 pb-2 pt-1 text-[11.5px] text-[#5C5A54] dark:text-[#989DA8]">
+          <div className="flex items-center gap-2 pr-8 pb-2 pt-1 text-[11.5px] text-[#5C5A54]">
             <button
               type="button"
               onClick={() => jumpToPage(ch.lessonsPageId, true)}
-              className="hover:text-[#1F6F80] hover:underline dark:hover:text-[#62C3D8]"
+              className="hover:text-[#1F6F80] hover:underline"
             >
               معارف
             </button>
@@ -560,7 +560,7 @@ export const Textbook2ASViewer: React.FC<Textbook2ASViewerProps> = ({
             <button
               type="button"
               onClick={() => jumpToPage(ch.solvedPageId, true)}
-              className="hover:text-[#1F6F80] hover:underline dark:hover:text-[#62C3D8]"
+              className="hover:text-[#1F6F80] hover:underline"
             >
               طرائق
             </button>
@@ -568,7 +568,7 @@ export const Textbook2ASViewer: React.FC<Textbook2ASViewerProps> = ({
             <button
               type="button"
               onClick={() => jumpToPage(ch.exercisesPageId, true)}
-              className="hover:text-[#1F6F80] hover:underline dark:hover:text-[#62C3D8]"
+              className="hover:text-[#1F6F80] hover:underline"
             >
               تمارين
             </button>
@@ -582,22 +582,22 @@ export const Textbook2ASViewer: React.FC<Textbook2ASViewerProps> = ({
     return (
       <div
         dir="rtl"
-        className="flex min-h-screen flex-col bg-[#EBE5DC] text-[#14201A] dark:bg-[#14171F] dark:text-[#F1EFEA]"
+        className="flex min-h-screen flex-col bg-[#EBE5DC] text-[#14201A]"
       >
-        <header className="flex h-11 shrink-0 items-center justify-between border-b border-[#DDD9D0] bg-[#FAF9F6] px-4 dark:border-[#232732] dark:bg-[#12151C]">
+        <header className="flex h-11 shrink-0 items-center justify-between border-b border-[#DDD9D0] bg-[#FAF9F6] px-4">
           <div className="flex items-center gap-2.5">
             <span
               dir="ltr"
-              className="inline-flex items-center gap-1.5 font-mono text-[15px] font-bold leading-none"
+              className="inline-flex items-center gap-1.5 tabular-nums text-[15px] font-bold leading-none"
             >
               <span className="tracking-[0.22em]">QED</span>
               <span
-                className="inline-block h-[0.72em] w-[0.72em] shrink-0 rounded-[1px] bg-[#C8372D] dark:bg-[#FCA5A5]"
+                className="inline-block h-[0.72em] w-[0.72em] shrink-0 rounded-[1px] bg-[#C8372D]"
                 aria-hidden="true"
               />
             </span>
-            <span className="h-[18px] w-px bg-[#DDD9D0] dark:bg-[#232732]" aria-hidden="true" />
-            <span className="text-[13px] font-semibold text-[#5C655F] dark:text-[#9BA5BE]">
+            <span className="h-[18px] w-px bg-[#DDD9D0]" aria-hidden="true" />
+            <span className="text-[13px] font-semibold text-[#5C655F]">
               2AS · كتاب الرياضيات
             </span>
           </div>
@@ -606,7 +606,7 @@ export const Textbook2ASViewer: React.FC<Textbook2ASViewerProps> = ({
             <button
               type="button"
               onClick={onToggleDark}
-              className="inline-flex h-8 w-8 items-center justify-center rounded-[3px] border border-[#C5BFB4] bg-white text-[#14201A] transition-colors hover:border-[#1F6F80] hover:text-[#1F6F80] dark:border-[#334155] dark:bg-[#11172A] dark:text-[#F1EFEA]"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-[3px] border border-[#DDD9D0] bg-white text-[#14201A] transition-colors hover:border-[#1F6F80] hover:text-[#1F6F80]"
               title={darkMode ? 'الوضع النهاري' : 'الوضع الليلي'}
               aria-label={darkMode ? 'الوضع النهاري' : 'الوضع الليلي'}
             >
@@ -617,28 +617,28 @@ export const Textbook2ASViewer: React.FC<Textbook2ASViewerProps> = ({
 
         <main className="flex flex-1 items-center justify-center p-4">
           {!accessState.checked ? (
-            <p className="text-xs font-medium text-[#5C655F] dark:text-[#9BA5BE]">
+            <p className="text-xs font-medium text-[#5C655F]">
               جاري التحقق من صلاحية الدخول…
             </p>
           ) : (
-            <section className="w-full max-w-[460px] border border-[#B7CED6] bg-[#D4E6EB] p-6 dark:border-[#324859] dark:bg-[#18232E]">
+            <section className="w-full max-w-[460px] border border-[#B7CED6] bg-[#D4E6EB] p-6">
               <div className="flex items-stretch">
                 <div className="flex w-11 shrink-0 items-center justify-center bg-[#C8372D] text-white">
                   <Lock className="h-5 w-5" />
                 </div>
-                <div className="flex flex-1 items-center rounded-l-full bg-white px-4 py-2.5 dark:bg-[#11172A]">
-                  <h1 className="text-[16px] font-bold text-[#C8372D] dark:text-[#FCA5A5]">
+                <div className="flex flex-1 items-center rounded-l-full bg-white px-4 py-2.5">
+                  <h1 className="text-[16px] font-bold text-[#C8372D]">
                     الدخول إلى كتاب الرياضيات · 2AS
                   </h1>
                 </div>
               </div>
 
-              <div className="mt-4 border border-[#B7CED6] bg-white p-4 text-[13px] leading-relaxed text-[#5C655F] dark:border-[#324859] dark:bg-[#11172A] dark:text-[#9BA5BE]">
+              <div className="mt-4 border border-[#B7CED6] bg-white p-4 text-[13px] leading-relaxed text-[#5C655F]">
                 الوصول إلى النسخة الرقمية لكتاب السنة الأولى ثانوي (علوم وتكنولوجيا) محصور بالأساتذة المصرّح لهم. أدخل رمز الدعوة الذي استلمته من المشرف أو افتح رابط الدعوة المباشر.
               </div>
 
-              <form onSubmit={(e) => void handleUnlockSubmit(e)} className="mt-4 border border-[#9EBCC7] bg-[#BDD3DC] p-4 dark:border-[#3B5466] dark:bg-[#1E2C38]">
-                <label className="block text-xs font-bold text-[#C8372D] dark:text-[#FCA5A5]">
+              <form onSubmit={(e) => void handleUnlockSubmit(e)} className="mt-4 border border-[#9EBCC7] bg-[#BDD3DC] p-4">
+                <label className="block text-xs font-bold text-[#C8372D]">
                   رمز دخول الأستاذ
                 </label>
                 <div className="mt-2 flex flex-col gap-2 sm:flex-row">
@@ -651,7 +651,7 @@ export const Textbook2ASViewer: React.FC<Textbook2ASViewerProps> = ({
                       onChange={(e) => setAccessCodeInput(e.target.value)}
                       placeholder="QED-2AS-XXXXXX"
                       autoFocus
-                      className="h-10 w-full border border-[#B7CED6] bg-white pr-9 pl-3 font-mono text-sm font-semibold text-[#14201A] focus:border-[#C8372D] focus:outline-none dark:border-[#324859] dark:bg-[#11172A] dark:text-[#F1EFEA]"
+                      className="h-10 w-full border border-[#B7CED6] bg-white pr-9 pl-3 tabular-nums text-sm font-semibold text-[#14201A] focus:border-[#C8372D] focus:outline-none"
                     />
                   </div>
                   <button
@@ -664,7 +664,7 @@ export const Textbook2ASViewer: React.FC<Textbook2ASViewerProps> = ({
                 </div>
 
                 {unlockError && (
-                  <p className="mt-2.5 text-xs font-bold text-[#C8372D] dark:text-[#FCA5A5]" role="alert">
+                  <p className="mt-2.5 text-xs font-bold text-[#C8372D]" role="alert">
                     {unlockError}
                   </p>
                 )}
@@ -679,7 +679,7 @@ export const Textbook2ASViewer: React.FC<Textbook2ASViewerProps> = ({
   return (
     <div
       dir="rtl"
-      className={`flex flex-col bg-[#EBE5DC] text-[#14201A] dark:bg-[#14171F] dark:text-[#F1EFEA] ${
+      className={`flex flex-col bg-[#EBE5DC] text-[#14201A] ${
         embeddedInStudio ? 'h-screen' : 'h-screen min-h-screen'
       }`}
     >
@@ -716,7 +716,7 @@ export const Textbook2ASViewer: React.FC<Textbook2ASViewerProps> = ({
             <button
               type="button"
               onClick={onBack}
-              className="inline-flex h-8 shrink-0 items-center gap-1.5 px-2 text-[12.5px] font-semibold text-[#5C655F] transition-colors hover:bg-[#EBE5DC] hover:text-[#14201A] dark:text-[#9BA5BE] dark:hover:bg-[#1A223B] dark:hover:text-[#F1EFEA]"
+              className="inline-flex h-8 shrink-0 items-center gap-1.5 px-2 text-[12.5px] font-semibold text-[#5C655F] transition-colors hover:bg-[#EBE5DC] hover:text-[#14201A]"
             >
               <ArrowRight className="h-3.5 w-3.5" />
               <span className="hidden whitespace-nowrap md:inline">{backLabel}</span>
@@ -726,7 +726,7 @@ export const Textbook2ASViewer: React.FC<Textbook2ASViewerProps> = ({
           <button
             type="button"
             onClick={() => setTocOpen((v) => !v)}
-            className="inline-flex h-8 w-8 shrink-0 items-center justify-center text-[#5C655F] transition-colors hover:bg-[#EBE5DC] hover:text-[#14201A] dark:text-[#9BA5BE] dark:hover:bg-[#1A223B] dark:hover:text-[#F1EFEA]"
+            className="inline-flex h-8 w-8 shrink-0 items-center justify-center text-[#5C655F] transition-colors hover:bg-[#EBE5DC] hover:text-[#14201A]"
             title={tocOpen ? 'إخفاء الفهرس' : 'إظهار الفهرس'}
             aria-label={tocOpen ? 'إخفاء الفهرس' : 'إظهار الفهرس'}
           >
@@ -775,8 +775,8 @@ export const Textbook2ASViewer: React.FC<Textbook2ASViewerProps> = ({
                 aria-pressed={compareOn}
                 className={`whitespace-nowrap transition-colors ${
                   compareOn
-                    ? 'font-semibold text-[#1F6F80] underline decoration-[#1F6F80]/50 underline-offset-4 dark:text-[#62C3D8]'
-                    : 'text-[#5C655F] hover:text-[#14201A] dark:text-[#9BA5BE] dark:hover:text-[#F1EFEA]'
+                    ? 'font-semibold text-[#1F6F80] underline decoration-[#1F6F80]/50 underline-offset-4'
+                    : 'text-[#5C655F] hover:text-[#14201A]'
                 }`}
                 title="مقارنة الصفحة بالنسخة الممسوحة الأصلية"
               >
@@ -786,7 +786,7 @@ export const Textbook2ASViewer: React.FC<Textbook2ASViewerProps> = ({
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="inline-flex items-center gap-1 whitespace-nowrap text-[#5C655F] transition-colors hover:text-[#14201A] dark:text-[#9BA5BE] dark:hover:text-[#F1EFEA]"
+                className="inline-flex items-center gap-1 whitespace-nowrap text-[#5C655F] transition-colors hover:text-[#14201A]"
                 title="طباعة الباب الحالي بصيغة A4"
               >
                 <Printer className="h-3.5 w-3.5" />
@@ -799,7 +799,7 @@ export const Textbook2ASViewer: React.FC<Textbook2ASViewerProps> = ({
             <button
               type="button"
               onClick={() => onStartDiagnostic('2AS-SCI')}
-              className="hidden h-9 items-center whitespace-nowrap rounded-[3px] bg-[#1F6F80] px-4 text-[13px] font-semibold text-white transition-colors hover:bg-[#175866] sm:inline-flex"
+              className="hidden h-9 items-center whitespace-nowrap rounded-[3px] bg-[#1F6F80] px-4 text-[13px] font-semibold text-white transition-colors hover:bg-[#1F6F80] sm:inline-flex"
             >
               تشخيص 2AS
             </button>
@@ -819,20 +819,20 @@ export const Textbook2ASViewer: React.FC<Textbook2ASViewerProps> = ({
             onClick={isMobile ? () => setTocOpen(false) : undefined}
           >
             <aside
-              className={`no-print flex flex-col border-l border-[#DDD9D0] bg-[#FAF9F6] dark:border-[#232732] dark:bg-[#12151C] ${
+              className={`no-print flex flex-col border-l border-[#DDD9D0] bg-[#FAF9F6] ${
                 isMobile ? 'h-full w-[84vw] max-w-[300px]' : 'w-64 shrink-0'
               }`}
               onClick={isMobile ? (e) => e.stopPropagation() : undefined}
             >
               {isMobile && (
-                <div className="flex h-11 shrink-0 items-center justify-between border-b border-[#DDD9D0] px-3 dark:border-[#232732]">
-                  <span className="text-xs font-bold text-[#14201A] dark:text-[#F1EFEA]">
+                <div className="flex h-11 shrink-0 items-center justify-between border-b border-[#DDD9D0] px-3">
+                  <span className="text-xs font-bold text-[#14201A]">
                     فهرس كتاب 2AS-SE
                   </span>
                   <button
                     type="button"
                     onClick={() => setTocOpen(false)}
-                    className="inline-flex h-8 w-8 items-center justify-center rounded-[3px] text-[#5C655F] hover:bg-[#EAE6DC] hover:text-[#14201A] dark:text-[#9BA5BE] dark:hover:bg-[#1E232E]"
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-[3px] text-[#5C655F] hover:bg-[#EBE5DC] hover:text-[#14201A]"
                     aria-label="إغلاق الفهرس"
                   >
                     <X className="h-4 w-4" />
@@ -840,7 +840,7 @@ export const Textbook2ASViewer: React.FC<Textbook2ASViewerProps> = ({
                 </div>
               )}
 
-              <div className="border-b border-[#DDD9D0] px-3 py-2 dark:border-[#212530]">
+              <div className="border-b border-[#DDD9D0] px-3 py-2">
                 <div className="relative">
                   <Search className="pointer-events-none absolute top-1/2 right-2 h-3.5 w-3.5 -translate-y-1/2 text-[#7C7970]" />
                   <input
@@ -848,13 +848,13 @@ export const Textbook2ASViewer: React.FC<Textbook2ASViewerProps> = ({
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="بحث في كتاب 2AS…"
-                    className="h-7 w-full bg-transparent pr-7 pl-6 text-xs text-[#14201A] placeholder:text-[#7C7970] focus:outline-none dark:text-[#F1EFEA] dark:placeholder:text-[#6E7482]"
+                    className="h-7 w-full bg-transparent pr-7 pl-6 text-xs text-[#14201A] placeholder:text-[#7C7970] focus:outline-none"
                   />
                   {searchQuery && (
                     <button
                       type="button"
                       onClick={() => setSearchQuery('')}
-                      className="absolute top-1/2 left-1.5 -translate-y-1/2 text-[#5C655F] hover:text-[#14201A] dark:hover:text-[#F1EFEA]"
+                      className="absolute top-1/2 left-1.5 -translate-y-1/2 text-[#5C655F] hover:text-[#14201A]"
                       aria-label="مسح البحث"
                     >
                       <X className="h-3.5 w-3.5" />
@@ -866,26 +866,26 @@ export const Textbook2ASViewer: React.FC<Textbook2ASViewerProps> = ({
               <nav className="flex-1 overflow-y-auto px-2 py-3" aria-label="فهرس أبواب كتاب 2AS">
                 {searchQuery.trim().length >= 2 ? (
                   <div>
-                    <div className="px-2.5 pb-2 text-[11px] font-medium text-[#5C655F] dark:text-[#868B96]">
+                    <div className="px-2.5 pb-2 text-[11px] font-medium text-[#5C655F]">
                       النتائج ({searchResults.length})
                     </div>
                     {searchResults.length === 0 ? (
-                      <p className="px-2.5 py-4 text-xs text-[#5C655F] dark:text-[#868B96]">
+                      <p className="px-2.5 py-4 text-xs text-[#5C655F]">
                         لا توجد نتائج مطابقة لـ «{searchQuery}».
                       </p>
                     ) : (
-                      <ul className="divide-y divide-[#ECE9E0] dark:divide-[#1E232E]">
+                      <ul className="divide-y divide-[#ECE9E0]">
                         {searchResults.map((r) => (
                           <li key={r.pageId}>
                             <button
                               type="button"
                               onClick={() => jumpToPage(r.pageId, true)}
-                              className="block w-full px-2.5 py-2.5 text-right transition-colors hover:bg-[#F1EEE6] dark:hover:bg-[#171B24]"
+                              className="block w-full px-2.5 py-2.5 text-right transition-colors hover:bg-[#F1EEE6]"
                             >
-                              <div className="text-xs font-semibold text-[#1F6F80] dark:text-[#62C3D8]">
+                              <div className="text-xs font-semibold text-[#1F6F80]">
                                 {r.label}
                               </div>
-                              <p className="mt-0.5 line-clamp-2 text-[11px] leading-relaxed text-[#5C5A54] dark:text-[#989DA8]">
+                              <p className="mt-0.5 line-clamp-2 text-[11px] leading-relaxed text-[#5C5A54]">
                                 {r.snippet}
                               </p>
                             </button>
@@ -903,25 +903,25 @@ export const Textbook2ASViewer: React.FC<Textbook2ASViewerProps> = ({
                           onClick={() => jumpToPage('page-cover', false)}
                           className={`flex w-full items-baseline justify-between border-r-2 px-2.5 py-1.5 text-right text-[13px] transition-colors ${
                             activeChapterNum === 0
-                              ? 'border-[#1F6F80] bg-[#EAE6DC] font-bold text-[#14201A] dark:border-[#62C3D8] dark:bg-[#1E232E] dark:text-[#F5F4F0]'
-                              : 'border-transparent font-medium text-[#3A3833] hover:bg-[#F1EEE6] dark:text-[#B4B2AA] dark:hover:bg-[#171B24]'
+                              ? 'border-[#1F6F80] bg-[#EBE5DC] font-bold text-[#14201A]'
+                              : 'border-transparent font-medium text-[#3A3833] hover:bg-[#F1EEE6]'
                           }`}
                         >
                           <span>الغلاف والتقديم والفهرس</span>
-                          <span className="font-mono text-[11px] tabular-nums text-[#8A877E]">1–4</span>
+                          <span className="tabular-nums text-[11px] tabular-nums text-[#8A877E]">1–4</span>
                         </button>
                       </li>
                     </ul>
 
                     <div>
-                      <div className="px-2.5 pb-1.5 text-[11px] font-semibold text-[#5C655F] dark:text-[#7E8492]">
+                      <div className="px-2.5 pb-1.5 text-[11px] font-semibold text-[#5C655F]">
                         الأنشطة العددية والدوال والإحصاء
                       </div>
                       <ul className="space-y-0.5">{numericChapters.map(renderChapterRow)}</ul>
                     </div>
 
                     <div>
-                      <div className="px-2.5 pb-1.5 text-[11px] font-semibold text-[#5C655F] dark:text-[#7E8492]">
+                      <div className="px-2.5 pb-1.5 text-[11px] font-semibold text-[#5C655F]">
                         الأنشطة الهندسية
                       </div>
                       <ul className="space-y-0.5">{geometryChapters.map(renderChapterRow)}</ul>
@@ -931,14 +931,14 @@ export const Textbook2ASViewer: React.FC<Textbook2ASViewerProps> = ({
               </nav>
 
               {isMobile && hasDiagnosticScope && onStartDiagnostic && (
-                <div className="border-t border-[#DDD9D0] p-2.5 dark:border-[#232732]">
+                <div className="border-t border-[#DDD9D0] p-2.5">
                   <button
                     type="button"
                     onClick={() => {
                       setTocOpen(false);
                       onStartDiagnostic('2AS-SE');
                     }}
-                    className="flex h-9 w-full items-center justify-center rounded-[3px] bg-[#1F6F80] text-xs font-semibold text-white transition-colors hover:bg-[#175866] dark:bg-[#62C3D8] dark:text-[#11172A]"
+                    className="flex h-9 w-full items-center justify-center rounded-[3px] bg-[#1F6F80] text-xs font-semibold text-white transition-colors hover:bg-[#1F6F80]"
                   >
                     بدء تشخيص 2AS-SE
                   </button>
@@ -946,13 +946,13 @@ export const Textbook2ASViewer: React.FC<Textbook2ASViewerProps> = ({
               )}
 
               {!embeddedInStudio && accessState.role === 'teacher' && (
-                <div className="border-t border-[#DDD9D0] bg-[#EBE5DC] px-3 py-2.5 text-[11.5px] dark:border-[#232732] dark:bg-[#151923]">
+                <div className="border-t border-[#DDD9D0] bg-[#EBE5DC] px-3 py-2.5 text-[11.5px]">
                   <div className="flex items-center justify-between gap-2">
                     <div className="min-w-0">
-                      <div className="truncate font-bold text-[#14201A] dark:text-[#F1EFEA]">
+                      <div className="truncate font-bold text-[#14201A]">
                         {accessState.teacherName || 'أستاذ مصرّح له'}
                       </div>
-                      <div className="text-[10.5px] text-[#5C655F] dark:text-[#868B96]">
+                      <div className="text-[10.5px] text-[#5C655F]">
                         كتاب 2AS الرقمي
                         {accessState.expiresAt
                           ? ` · حتى ${new Date(accessState.expiresAt).toLocaleDateString('ar-DZ')}`
@@ -962,7 +962,7 @@ export const Textbook2ASViewer: React.FC<Textbook2ASViewerProps> = ({
                     <button
                       type="button"
                       onClick={() => void handleTeacherLock()}
-                      className="inline-flex h-7 w-7 shrink-0 items-center justify-center text-[#5C655F] hover:bg-[#EAE6DC] hover:text-[#C8372D] dark:text-[#9BA5BE]"
+                      className="inline-flex h-7 w-7 shrink-0 items-center justify-center text-[#5C655F] hover:bg-[#EBE5DC] hover:text-[#C8372D]"
                       title="تسجيل خروج الأستاذ"
                       aria-label="تسجيل خروج الأستاذ"
                     >
@@ -976,7 +976,7 @@ export const Textbook2ASViewer: React.FC<Textbook2ASViewerProps> = ({
         )}
 
         {/* Textbook Stage */}
-        <div className="relative min-w-0 flex-1 bg-[#EBE5DC] dark:bg-[#14171F]">
+        <div className="relative min-w-0 flex-1 bg-[#EBE5DC]">
           {viewMode === 'probes' && (
             <div className="no-print absolute inset-0 z-20">
               <TextbookTrackProbesPanel
@@ -994,23 +994,23 @@ export const Textbook2ASViewer: React.FC<Textbook2ASViewerProps> = ({
           )}
 
           {loading && viewMode === 'reader' && (
-            <div className="no-print pointer-events-none absolute inset-0 z-10 flex items-center justify-center bg-[#EBE5DC]/80 dark:bg-[#14171F]/80">
-              <span className="text-xs font-medium text-[#5C655F] dark:text-[#9CA1AC]">
+            <div className="no-print pointer-events-none absolute inset-0 z-10 flex items-center justify-center bg-[#EBE5DC]/80">
+              <span className="text-xs font-medium text-[#5C655F]">
                 جاري فتح الباب…
               </span>
             </div>
           )}
 
           {loadError && (
-            <div className="no-print absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-[#EBE5DC] p-6 text-center dark:bg-[#14171F]">
-              <p className="text-sm font-medium text-[#C8372D] dark:text-[#FCA5A5]">{loadError}</p>
+            <div className="no-print absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-[#EBE5DC] p-6 text-center">
+              <p className="text-sm font-medium text-[#C8372D]">{loadError}</p>
               <button
                 type="button"
                 onClick={() => {
                   renderedChapterRef.current = -1;
                   setTargetPageReq((prev) => ({ ...prev, seq: prev.seq + 1 }));
                 }}
-                className="border border-[#14201A] px-4 py-1.5 text-xs font-semibold text-[#14201A] hover:bg-[#14201A] hover:text-[#FAF9F6] dark:border-[#F1EFEA] dark:text-[#F1EFEA]"
+                className="border border-[#14201A] px-4 py-1.5 text-xs font-semibold text-[#14201A] hover:bg-[#14201A] hover:text-[#FAF9F6]"
               >
                 إعادة المحاولة
               </button>
@@ -1023,21 +1023,21 @@ export const Textbook2ASViewer: React.FC<Textbook2ASViewerProps> = ({
 
           {(isMobile || fitScale < 0.98 || zoomMode !== 'fit') && (
             <div className="no-print pointer-events-none absolute inset-x-0 bottom-3 z-20 flex justify-center px-3">
-              <div className="pointer-events-auto inline-flex items-center gap-1 rounded-[3px] border border-[#C5BFB4] bg-[#FAF9F6]/95 px-1.5 py-1 text-xs text-[#14201A] backdrop-blur-sm dark:border-[#334155] dark:bg-[#12151C]/95 dark:text-[#F1EFEA]">
+              <div className="pointer-events-auto inline-flex items-center gap-1 rounded-[3px] border border-[#DDD9D0] bg-[#FAF9F6]/95 px-1.5 py-1 text-xs text-[#14201A] backdrop-blur-sm">
                 <button
                   type="button"
                   disabled={activeChapterNum <= 0}
                   onClick={() => {
                     if (activeChapterNum > 0) jumpToChapter(activeChapterNum - 1);
                   }}
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-[2px] text-[#5C655F] hover:bg-[#EAE6DC] hover:text-[#14201A] disabled:opacity-35 dark:text-[#9BA5BE] dark:hover:bg-[#1E232E]"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-[2px] text-[#5C655F] hover:bg-[#EBE5DC] hover:text-[#14201A] disabled:opacity-35"
                   title="الباب السابق"
                   aria-label="الباب السابق"
                 >
                   <ChevronRight className="h-4 w-4" />
                 </button>
 
-                <span className="max-w-[110px] truncate px-1 text-[11px] font-semibold text-[#5C655F] dark:text-[#9BA5BE]">
+                <span className="max-w-[110px] truncate px-1 text-[11px] font-semibold text-[#5C655F]">
                   {currentPageLabel}
                 </span>
 
@@ -1047,21 +1047,21 @@ export const Textbook2ASViewer: React.FC<Textbook2ASViewerProps> = ({
                   onClick={() => {
                     if (activeChapterNum < 14) jumpToChapter(activeChapterNum + 1);
                   }}
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-[2px] text-[#5C655F] hover:bg-[#EAE6DC] hover:text-[#14201A] disabled:opacity-35 dark:text-[#9BA5BE] dark:hover:bg-[#1E232E]"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-[2px] text-[#5C655F] hover:bg-[#EBE5DC] hover:text-[#14201A] disabled:opacity-35"
                   title="الباب التالي"
                   aria-label="الباب التالي"
                 >
                   <ChevronLeft className="h-4 w-4" />
                 </button>
 
-                <span className="mx-0.5 h-4 w-px bg-[#DDD9D0] dark:bg-[#232732]" aria-hidden="true" />
+                <span className="mx-0.5 h-4 w-px bg-[#DDD9D0]" aria-hidden="true" />
 
                 <button
                   type="button"
                   onClick={() =>
                     setZoomMode(Math.max(0.36, Number((effectiveScale - 0.15).toFixed(2))))
                   }
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-[2px] text-[#5C655F] hover:bg-[#EAE6DC] hover:text-[#14201A] dark:text-[#9BA5BE] dark:hover:bg-[#1E232E]"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-[2px] text-[#5C655F] hover:bg-[#EBE5DC] hover:text-[#14201A]"
                   title="تصغير الصفحة"
                   aria-label="تصغير الصفحة"
                 >
@@ -1071,7 +1071,7 @@ export const Textbook2ASViewer: React.FC<Textbook2ASViewerProps> = ({
                 <button
                   type="button"
                   onClick={() => setZoomMode((prev) => (prev === 'fit' ? 1 : 'fit'))}
-                  className="inline-flex h-8 min-w-[54px] items-center justify-center rounded-[2px] px-1.5 font-mono text-[11px] font-bold tabular-nums text-[#1F6F80] hover:bg-[#E3F1F4] dark:text-[#62C3D8] dark:hover:bg-[#62C3D8]/15"
+                  className="inline-flex h-8 min-w-[54px] items-center justify-center rounded-[2px] px-1.5 tabular-nums text-[11px] font-bold tabular-nums text-[#1F6F80] hover:bg-[#EBE5DC]"
                   title={zoomMode === 'fit' ? 'تكبير إلى الحجم الأصلي 100%' : 'ملاءمة عرض الشاشة'}
                 >
                   {zoomMode === 'fit' ? 'ملاءمة' : `${Math.round(effectiveScale * 100)}%`}
@@ -1082,7 +1082,7 @@ export const Textbook2ASViewer: React.FC<Textbook2ASViewerProps> = ({
                   onClick={() =>
                     setZoomMode(Math.min(1.6, Number((effectiveScale + 0.15).toFixed(2))))
                   }
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-[2px] text-[#5C655F] hover:bg-[#EAE6DC] hover:text-[#14201A] dark:text-[#9BA5BE] dark:hover:bg-[#1E232E]"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-[2px] text-[#5C655F] hover:bg-[#EBE5DC] hover:text-[#14201A]"
                   title="تكبير الصفحة"
                   aria-label="تكبير الصفحة"
                 >

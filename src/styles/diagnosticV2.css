@@ -4,10 +4,10 @@
    Desk Canvas: #E5E3DC (Dark: #14171F)
    Printed A4 Sheet: #FFFFFF (Dark: #11172A)
    Archival Top Bar / Desk: #FAF9F5 (Dark: #12151C)
-   Ink: #1B1B1A · Muted: #4C4B47 · Hairline: #D4D1C7 (Dark: #232732)
-   Primary Accent: Textbook Teal #25788C (Dark: #62C3D8)
+   Ink: #1B1B1A · Muted: #4C4B47 · Hairline: #DDD9D0 (Dark: #232732)
+   Primary Accent: Textbook Teal #1F6F80 (Dark: #62C3D8)
    Mastery: Textbook Forest #2D6A4F (Dark: #6EE7B7)
-   Error / Brick Red: #C83E2B (Dark: #FCA5A5) · Paper Tint: #F7F2D9
+   Error / Brick Red: #C8372D (Dark: #FCA5A5) · Paper Tint: #F7F2D9
    ========================================================================= */
 
 .qv2 {
@@ -18,10 +18,10 @@
   --ink: #14201A;
   --muted: #5C655F;
   --border: #DDD9D0;
-  --border-strong: #C5BFB4;
+  --border-strong: #DDD9D0;
   --brand: #1F6F80;
-  --brand-hover: #175866;
-  --brand-soft: #E3F1F4;
+  --brand-hover: #1F6F80;
+  --brand-soft: #EBE5DC;
   --brand-ink: #FFFFFF;
   --teal: #228055;
   --teal-ink: #FFFFFF;
@@ -85,7 +85,7 @@
   /* Dark-mode counterparts for 4AM Textbook Chapter-Opener Tokens */
   --opener-bg: #18232E;
   --opener-red: #E05A47;
-  --opener-red-hover: #C83E2B;
+  --opener-red-hover: #C8372D;
   --opener-peach-head: #B87A4E;
   --opener-peach-bg: #2E2218;
   --opener-challenge-bg: #1E2C38;
@@ -101,8 +101,8 @@
   --level-cover: #4A7337;
   --level-rule: #E8E27A;
   --brand: #1F6F80;
-  --brand-hover: #175866;
-  --brand-soft: #E3F1F4;
+  --brand-hover: #1F6F80;
+  --brand-soft: #EBE5DC;
   --blue: #1F6F80;
   --opener-bg: #E5EFE0;
   --opener-red: #4A7337;
@@ -134,8 +134,8 @@
   --level-cover: #47609F;
   --level-rule: #E8E27A;
   --brand: #1F6F80;
-  --brand-hover: #175866;
-  --brand-soft: #E3F1F4;
+  --brand-hover: #1F6F80;
+  --brand-soft: #EBE5DC;
   --blue: #1F6F80;
   --opener-bg: #E4E9F5;
   --opener-red: #47609F;
@@ -167,8 +167,8 @@
   --level-cover: #C6C8B5;
   --level-rule: #C8372D;
   --brand: #1F6F80;
-  --brand-hover: #175866;
-  --brand-soft: #E3F1F4;
+  --brand-hover: #1F6F80;
+  --brand-soft: #EBE5DC;
   --blue: #1F6F80;
   --opener-bg: #E8E9DF;
   --opener-red: #C8372D;
@@ -307,23 +307,23 @@
 }
 
 .qv2-brand-monogram {
-  font-family: 'JetBrains Mono', 'IBM Plex Mono', monospace;
+  font-family: 'IBM Plex Sans Arabic', sans-serif;
+  font-size: 18px !important;
   font-weight: 700;
   line-height: 1;
+  gap: 5px !important;
 }
 
 .qv2-brand-letters {
-  letter-spacing: 0.22em;
+  letter-spacing: 4px;
   color: var(--ink);
-  transition: color 120ms ease;
 }
 
 .qv2-brand-stamp {
   display: inline-block;
-  width: 0.72em;
-  height: 0.72em;
-  border-radius: 1px;
-  background: #C83E2B;
+  width: 11px;
+  height: 11px;
+  background: #C8372D;
   flex-shrink: 0;
 }
 

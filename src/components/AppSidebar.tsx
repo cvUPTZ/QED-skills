@@ -369,7 +369,7 @@ export const AppSidebar: React.FC<AppSidebarProps> = ({
                   title={isCollapsed ? sub.label : undefined}
                   className={`flex w-full items-center gap-2.5 rounded-[4px] py-2 text-xs font-semibold transition-colors ${
                     subActive
-                      ? 'bg-[#1F6F80] text-white hover:bg-[#175866]'
+                      ? 'bg-[#1F6F80] text-white hover:bg-[#1F6F80]'
                       : 'border border-transparent text-[#5C655F] hover:bg-[#EBE5DC]/70 hover:text-[#14201A]'
                   } ${isCollapsed ? 'justify-center px-0' : 'px-2.5 text-right'}`}
                 >
@@ -480,7 +480,7 @@ export const AppSidebar: React.FC<AppSidebarProps> = ({
                 closeMobile?.();
               }}
               title="فتح بوابة التلميذ"
-              className={`flex h-8 w-full items-center gap-2 rounded-[4px] text-xs font-bold text-[#1F6F80] transition-colors hover:bg-[#EBE5DC] hover:text-[#175866] ${
+              className={`flex h-8 w-full items-center gap-2 rounded-[4px] text-xs font-bold text-[#1F6F80] transition-colors hover:bg-[#EBE5DC] hover:text-[#1F6F80] ${
                 isCollapsed ? 'justify-center px-0' : 'px-2.5'
               }`}
             >

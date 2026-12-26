@@ -125,7 +125,7 @@ const CSS = `
   --rule:#DDD9D0;
   --rule-strong:#C2BDB2;
   --brand:#1F6F80;
-  --brand-hover:#175866;
+  --brand-hover:#1F6F80;
   --brand-tint:#E9F3F5;
   --green:#228055;
   --ochre:#1F6F80;

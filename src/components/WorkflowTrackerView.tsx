@@ -246,7 +246,7 @@ export const WorkflowTrackerView: React.FC<WorkflowTrackerViewProps> = ({
     <div
       dir="rtl"
       className="w-full px-4 py-5 text-[#14201A] sm:px-12"
-      style={{ fontFamily: "'IBM Plex Sans Arabic', 'Cairo', 'Tahoma', sans-serif" }}
+      style={{ fontFamily: "'IBM Plex Sans Arabic', 'Tahoma', sans-serif" }}
     >
       {/* Top Editorial Header + Inline Telemetry (Zero KPI Cards) */}
       <header>
@@ -260,7 +260,7 @@ export const WorkflowTrackerView: React.FC<WorkflowTrackerViewProps> = ({
             type="button"
             onClick={() => void fetchOverview()}
             disabled={loading}
-            className="inline-flex items-center gap-1.5 rounded-md bg-[#1F6F80] px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-[#175866] disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded bg-[#1F6F80] px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-[#1F6F80] disabled:opacity-50"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
             <span>إعادة الفحص الحي</span>
@@ -329,20 +329,20 @@ export const WorkflowTrackerView: React.FC<WorkflowTrackerViewProps> = ({
                 return (
                   <tr key={tr.track} className="hover:bg-[#FAF9F6]">
                     <td className="px-3 py-2.5">
-                      <bdi dir="ltr" className="font-mono font-extrabold text-[#1F6F80]">
+                      <bdi dir="ltr" className="tabular-nums font-extrabold text-[#1F6F80]">
                         {tr.track}
                       </bdi>
                       <span className="mr-2 text-[11px] text-[#5C655F]">
                         {tr.cycleAr}
                       </span>
                     </td>
-                    <td className="px-3 py-2.5 font-mono tabular-nums">
+                    <td className="px-3 py-2.5 tabular-nums tabular-nums">
                       {tr.skillCount}
                       <span className="text-[10.5px] text-[#5C655F]">
                         {' '}({tr.examSkillCount} بنك)
                       </span>
                     </td>
-                    <td className="px-3 py-2.5 font-mono tabular-nums">
+                    <td className="px-3 py-2.5 tabular-nums tabular-nums">
                       <span
                         className={
                           tr.publishedSteps > 0
@@ -354,10 +354,10 @@ export const WorkflowTrackerView: React.FC<WorkflowTrackerViewProps> = ({
                       </span>
                       <span className="text-[#5C655F]"> / {tr.totalSteps}</span>
                     </td>
-                    <td className="px-3 py-2.5 font-mono text-[11px] tabular-nums">
+                    <td className="px-3 py-2.5 tabular-nums text-[11px] tabular-nums">
                       {tr.totalSteps > 0 ? `${sympyPct}%` : '—'}
                     </td>
-                    <td className="px-3 py-2.5 font-mono text-[11px] tabular-nums">
+                    <td className="px-3 py-2.5 tabular-nums text-[11px] tabular-nums">
                       {tr.publishedSteps === 0 ? (
                         <span className="text-[#5C655F]">بذور معرفية</span>
                       ) : tr.charterBlockers === 0 ? (
@@ -374,7 +374,7 @@ export const WorkflowTrackerView: React.FC<WorkflowTrackerViewProps> = ({
                           <button
                             type="button"
                             onClick={() => onOpenStudentDiagnostic(tr.track)}
-                            className="text-[#1F6F80] hover:text-[#175866] hover:underline"
+                            className="text-[#1F6F80] hover:text-[#1F6F80] hover:underline"
                           >
                             تشخيص
                           </button>
@@ -446,7 +446,7 @@ export const WorkflowTrackerView: React.FC<WorkflowTrackerViewProps> = ({
               <button
                 type="button"
                 onClick={() => onNavigateTab('qa')}
-                className="text-xs font-bold text-[#1F6F80] hover:text-[#175866] hover:underline"
+                className="text-xs font-bold text-[#1F6F80] hover:text-[#1F6F80] hover:underline"
               >
                 فتح المراجعة والاعتماد ←
               </button>
@@ -463,10 +463,10 @@ export const WorkflowTrackerView: React.FC<WorkflowTrackerViewProps> = ({
                     className="flex flex-wrap items-baseline justify-between gap-3 px-3 py-2 text-xs hover:bg-[#FAF9F6]"
                   >
                     <div className="min-w-0">
-                      <bdi dir="ltr" className="font-mono text-[11px] font-bold text-[#C8372D]">
+                      <bdi dir="ltr" className="tabular-nums text-[11px] font-bold text-[#C8372D]">
                         {item.code}
                       </bdi>
-                      <span className="mx-2 font-mono text-[11px] text-[#1F6F80]">
+                      <span className="mx-2 tabular-nums text-[11px] text-[#1F6F80]">
                         <bdi dir="ltr">{item.track}</bdi> · <bdi dir="ltr">{item.recordId}</bdi>
                       </span>
                       <span className="text-[11.5px] text-[#5C655F]">
@@ -476,7 +476,7 @@ export const WorkflowTrackerView: React.FC<WorkflowTrackerViewProps> = ({
                     <button
                       type="button"
                       onClick={() => onNavigateTab('qa', { track: item.track })}
-                      className="shrink-0 text-[11px] font-bold text-[#1F6F80] hover:text-[#175866] hover:underline"
+                      className="shrink-0 text-[11px] font-bold text-[#1F6F80] hover:text-[#1F6F80] hover:underline"
                     >
                       معالجة في المراجعة
                     </button>
@@ -509,14 +509,14 @@ export const WorkflowTrackerView: React.FC<WorkflowTrackerViewProps> = ({
                   {data.textbooks.map((tb) => (
                     <tr key={tb.id} className="hover:bg-[#FAF9F6]">
                       <td className="px-3 py-2.5 font-bold text-[#14201A]">{tb.labelAr}</td>
-                      <td className="px-3 py-2.5 font-mono text-[11px] tabular-nums text-[#5C655F]">
+                      <td className="px-3 py-2.5 tabular-nums text-[11px] tabular-nums text-[#5C655F]">
                         {tb.chaptersPresent}/{tb.chaptersExpected} · {tb.pagesLabelAr}
                       </td>
                       <td className="px-3 py-2.5 text-[11px] font-bold">
                         {tb.status === 'published_live' ? (
                           <span className="text-[#228055]">منشور</span>
                         ) : tb.status === 'partial' ? (
-                          <span className="text-[#9A6310]">جزئي</span>
+                          <span className="text-[#8A4B08]">جزئي</span>
                         ) : (
                           <span className="text-[#5C655F]">مخطّط</span>
                         )}
@@ -526,7 +526,7 @@ export const WorkflowTrackerView: React.FC<WorkflowTrackerViewProps> = ({
                           <button
                             type="button"
                             onClick={() => onNavigateTab(tb.tabId!)}
-                            className="text-xs font-bold text-[#1F6F80] hover:text-[#175866] hover:underline"
+                            className="text-xs font-bold text-[#1F6F80] hover:text-[#1F6F80] hover:underline"
                           >
                             فتح الكتاب ←
                           </button>
@@ -549,7 +549,7 @@ export const WorkflowTrackerView: React.FC<WorkflowTrackerViewProps> = ({
               <button
                 type="button"
                 onClick={() => onNavigateTab('textbook-access')}
-                className="text-xs font-bold text-[#1F6F80] hover:text-[#175866] hover:underline"
+                className="text-xs font-bold text-[#1F6F80] hover:text-[#1F6F80] hover:underline"
               >
                 إدارة وتعديل الصلاحيات ←
               </button>
@@ -572,20 +572,20 @@ export const WorkflowTrackerView: React.FC<WorkflowTrackerViewProps> = ({
                     {data.grants.map((g) => (
                       <tr key={g.id} className="hover:bg-[#FAF9F6]">
                         <td className="px-3 py-2.5 font-bold text-[#14201A]">{g.teacherName}</td>
-                        <td className="px-3 py-2.5 font-mono text-[11px] text-[#14201A]">
+                        <td className="px-3 py-2.5 tabular-nums text-[11px] text-[#14201A]">
                           <bdi dir="ltr">{g.code}</bdi>
                         </td>
                         <td className="px-3 py-2.5 text-[11px] text-[#5C655F]">
                           {g.scopes.map((s) => SCOPE_LABELS[s] || s).join(' · ')}
                         </td>
-                        <td className="px-3 py-2.5 font-mono text-[11px] tabular-nums text-[#5C655F]">
+                        <td className="px-3 py-2.5 tabular-nums text-[11px] tabular-nums text-[#5C655F]">
                           {g.accessCount} فتح · {g.boundDevicesCount}/{g.maxDevices ?? '∞'} جهاز
                         </td>
                         <td className="px-3 py-2.5 text-[11px] font-bold">
                           {!g.active ? (
                             <span className="text-[#C8372D]">موقوف</span>
                           ) : g.expired ? (
-                            <span className="text-[#9A6310]">منتهي</span>
+                            <span className="text-[#8A4B08]">منتهي</span>
                           ) : (
                             <span className="text-[#228055]">نشط</span>
                           )}
@@ -628,7 +628,7 @@ export const WorkflowTrackerView: React.FC<WorkflowTrackerViewProps> = ({
                     return (
                       <tr key={r.id} className="hover:bg-[#FAF9F6]">
                         <td className="px-3 py-2.5">
-                          <div className="font-mono text-[11px] font-bold text-[#1F6F80]">
+                          <div className="tabular-nums text-[11px] font-bold text-[#1F6F80]">
                             <bdi dir="ltr">{r.track}</bdi> · <bdi dir="ltr">{r.recordId}</bdi>
                           </div>
                           <div className="mt-0.5 text-[11px] font-bold text-[#14201A]">{r.teacherName}</div>
@@ -641,7 +641,7 @@ export const WorkflowTrackerView: React.FC<WorkflowTrackerViewProps> = ({
                               <span className="text-[#C8372D]">إبلاغ عن خلل</span>
                             )}
                           </div>
-                          <div className="font-mono text-[10.5px] text-[#5C655F]">
+                          <div className="tabular-nums text-[10.5px] text-[#5C655F]">
                             قائمة الفحص: {score}/4
                           </div>
                         </td>
@@ -689,7 +689,7 @@ export const WorkflowTrackerView: React.FC<WorkflowTrackerViewProps> = ({
                                 type="button"
                                 disabled={resolvingAuditId === r.id}
                                 onClick={() => void handleResolveAudit(r.id, 'reject')}
-                                className="rounded border border-[#C8372D] bg-[#FFFFFF] px-2.5 py-1 text-[11px] font-bold text-[#C8372D] hover:bg-[#FDF2F1] disabled:opacity-50"
+                                className="rounded border border-[#C8372D] bg-[#FFFFFF] px-2.5 py-1 text-[11px] font-bold text-[#C8372D] hover:bg-[#FFFFFF] disabled:opacity-50"
                               >
                                 رفض
                               </button>

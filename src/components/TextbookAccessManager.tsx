@@ -413,7 +413,7 @@ export const TextbookAccessManager: React.FC<TextbookAccessManagerProps> = ({ ed
       <form
         onSubmit={handleSubmit}
         className={`min-w-0 border-b border-[#DDD9D0] p-5 sm:p-8 lg:min-h-[calc(100vh-56px)] lg:border-b-0 lg:border-e ${
-          editingGrantId ? 'bg-[#F3F0EA]' : ''
+          editingGrantId ? 'bg-[#EBE5DC]' : ''
         }`}
       >
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
@@ -548,7 +548,7 @@ export const TextbookAccessManager: React.FC<TextbookAccessManagerProps> = ({ ed
                         onChange={() => toggleBookEnabled(meta.scope)}
                         style={{ accentColor: meta.accentHex }}
                       />
-                      <span className={`border px-1.5 py-0.5 font-mono text-[10.5px] font-bold ${meta.badgeCls}`}>
+                      <span className={`border px-1.5 py-0.5 tabular-nums text-[10.5px] font-bold ${meta.badgeCls}`}>
                         <bdi dir="ltr">{meta.shortLabel}</bdi>
                       </span>
                       <span>{meta.fullLabel}</span>
@@ -608,7 +608,7 @@ export const TextbookAccessManager: React.FC<TextbookAccessManagerProps> = ({ ed
         </div>
 
         {error && (
-          <div className="mt-3 border border-[#C8372D] bg-[#FCE8E6] px-3 py-2 text-xs font-bold text-[#C8372D]">
+          <div className="mt-3 border border-[#C8372D] bg-[#FFFFFF] px-3 py-2 text-xs font-bold text-[#C8372D]">
             {error}
           </div>
         )}
@@ -617,7 +617,7 @@ export const TextbookAccessManager: React.FC<TextbookAccessManagerProps> = ({ ed
           <button
             type="submit"
             disabled={saving}
-            className="inline-flex items-center gap-1.5 border border-[#1F6F80] bg-[#1F6F80] px-4 py-2 text-xs font-extrabold text-white hover:bg-[#175866] disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 border border-[#1F6F80] bg-[#1F6F80] px-4 py-2 text-xs font-extrabold text-white hover:bg-[#1F6F80] disabled:opacity-50"
           >
             {saving ? (
               <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -672,7 +672,7 @@ export const TextbookAccessManager: React.FC<TextbookAccessManagerProps> = ({ ed
                 const codeKey = `${g.id}-code`;
                 const action = 'text-[#1F6F80] underline disabled:opacity-50';
                 return (
-                  <div key={g.id} className={`flex flex-wrap items-center justify-between gap-x-5 gap-y-2 border-b border-[#DDD9D0] px-4 py-3 text-xs last:border-b-0 ${editingGrantId === g.id ? 'bg-[#F3F0EA]' : ''}`}>
+                  <div key={g.id} className={`flex flex-wrap items-center justify-between gap-x-5 gap-y-2 border-b border-[#DDD9D0] px-4 py-3 text-xs last:border-b-0 ${editingGrantId === g.id ? 'bg-[#EBE5DC]' : ''}`}>
                     <div className="flex items-center gap-2">
                       <bdi dir="ltr" className="text-sm">{g.code.slice(0, g.code.lastIndexOf('-') + 1)}••••</bdi>
                       <button type="button" onClick={() => copyText(g.code, codeKey)} title="نسخ الرمز" aria-label="نسخ الرمز" className="p-1 text-[#5C655F]">

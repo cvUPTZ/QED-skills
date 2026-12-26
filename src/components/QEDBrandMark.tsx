@@ -93,7 +93,7 @@ export const QEDSymbolSvg: React.FC<QEDSymbolSvgProps> = ({
 }) => {
   const pal = PALETTES[tone];
   const hasTile = asTile || tone === 'accent-tile';
-  const tileFill = pal.tileBg ?? (tone === 'full-dark' ? '#171D2E' : '#FAF8F3');
+  const tileFill = pal.tileBg ?? (tone === 'full-dark' ? '#171D2E' : '#FAF9F6');
   const gridLines = [8, 16, 24, 32, 40, 48, 56];
 
   return (
@@ -114,7 +114,7 @@ export const QEDSymbolSvg: React.FC<QEDSymbolSvgProps> = ({
           height="64"
           rx="4"
           fill={tileFill}
-          stroke={tone === 'full' ? '#D4D1C7' : undefined}
+          stroke={tone === 'full' ? '#DDD9D0' : undefined}
           strokeWidth={tone === 'full' ? '1.5' : undefined}
         />
       )}
@@ -127,7 +127,7 @@ export const QEDSymbolSvg: React.FC<QEDSymbolSvgProps> = ({
           width="48"
           height="48"
           fill="none"
-          stroke="#25788C"
+          stroke="#1F6F80"
           strokeWidth="0.9"
           strokeDasharray="3 2"
           opacity="0.7"
@@ -143,8 +143,8 @@ export const QEDSymbolSvg: React.FC<QEDSymbolSvgProps> = ({
               <line x1="0" y1={n} x2="64" y2={n} />
             </React.Fragment>
           ))}
-          <line x1="16" y1="16" x2="48" y2="48" stroke="#25788C" strokeDasharray="2 2" />
-          <circle cx="32" cy="32" r="16" fill="none" stroke="#C83E2B" strokeDasharray="2 2" />
+          <line x1="16" y1="16" x2="48" y2="48" stroke="#1F6F80" strokeDasharray="2 2" />
+          <circle cx="32" cy="32" r="16" fill="none" stroke="#C8372D" strokeDasharray="2 2" />
         </g>
       )}
 
@@ -224,7 +224,7 @@ export const QEDBrandMark: React.FC<QEDBrandMarkProps> = ({
     return (
       <span
         dir="ltr"
-        className={`font-mono-math inline-flex items-center gap-1.5 font-bold tracking-tight ${className}`}
+        className={`tabular-nums inline-flex items-center gap-1.5 font-bold tracking-tight ${className}`}
         style={{ color: pal.wordmark }}
       >
         <span style={{ fontSize: `${Math.round(size * 0.56)}px`, lineHeight: 1 }}>QED</span>
@@ -252,7 +252,7 @@ export const QEDBrandMark: React.FC<QEDBrandMarkProps> = ({
         />
         <div
           dir="ltr"
-          className="font-mono-math mt-2.5 text-lg font-bold tracking-[0.14em]"
+          className="tabular-nums mt-2.5 text-lg font-bold tracking-[0.14em]"
           style={{ color: pal.wordmark }}
         >
           QED
@@ -307,7 +307,7 @@ export function buildQEDLogoSvgString(
   tone: BrandLogoTone = 'full'
 ): string {
   const pal = PALETTES[tone];
-  const tileBg = pal.tileBg ?? (tone === 'full-dark' ? '#12151C' : '#25788C');
+  const tileBg = pal.tileBg ?? (tone === 'full-dark' ? '#12151C' : '#1F6F80');
 
   if (variant === 'symbol') {
     return `<?xml version="1.0" encoding="UTF-8"?>
@@ -319,8 +319,8 @@ export function buildQEDLogoSvgString(
   }
 
   if (variant === 'app-icon') {
-    const f = tone === 'accent-tile' ? '#FAF8F3' : pal.frame;
-    const h = tone === 'accent-tile' ? '#FAF8F3' : pal.halmos;
+    const f = tone === 'accent-tile' ? '#FAF9F6' : pal.frame;
+    const h = tone === 'accent-tile' ? '#FAF9F6' : pal.halmos;
     return `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="512" height="512" fill="none">
   <title>QED App Icon</title>
@@ -344,9 +344,9 @@ export function buildQEDLogoSvgString(
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="360" height="360" fill="none">
   <title>QED Vertical Lockup</title>
   <g transform="translate(58 18)">
-    <rect width="64" height="64" rx="4" fill="${tone === 'full-dark' ? '#12151C' : '#25788C'}"/>
-    <path d="M16 16H48V38H40V24H24V40H32V48H16Z" fill="#FAF8F3"/>
-    <rect x="36" y="36" width="12" height="12" fill="#FAF8F3"/>
+    <rect width="64" height="64" rx="4" fill="${tone === 'full-dark' ? '#12151C' : '#1F6F80'}"/>
+    <path d="M16 16H48V38H40V24H24V40H32V48H16Z" fill="#FAF9F6"/>
+    <rect x="36" y="36" width="12" height="12" fill="#FAF9F6"/>
   </g>
   <text x="90" y="112" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="22" font-weight="700" letter-spacing="4" fill="${pal.wordmark}">QED</text>
   <line x1="65" y1="124" x2="115" y2="124" stroke="${pal.rule}" stroke-width="1"/>
@@ -361,8 +361,8 @@ export function buildQEDLogoSvgString(
   <title>QED Horizontal Lockup</title>
   <g transform="translate(204 4)">
     <rect width="64" height="64" rx="10" fill="${tileBg}"/>
-    <path d="M16 16H48V38H40V24H24V40H32V48H16Z" fill="#FAF8F3"/>
-    <rect x="36" y="36" width="12" height="12" fill="#FAF8F3"/>
+    <path d="M16 16H48V38H40V24H24V40H32V48H16Z" fill="#FAF9F6"/>
+    <rect x="36" y="36" width="12" height="12" fill="#FAF9F6"/>
   </g>
   <text x="190" y="34" text-anchor="end" font-family="IBM Plex Sans Arabic, sans-serif" font-size="22" font-weight="700" fill="${pal.wordmark}">استوديو QED</text>
   <text x="190" y="54" text-anchor="end" font-family="IBM Plex Sans Arabic, sans-serif" font-size="12" fill="${pal.subtext}">المنهاج الجزائري للرياضيات · 1AP–3AS</text>

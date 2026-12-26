@@ -110,7 +110,7 @@ const FormattedStatement: React.FC<{ html: string }> = ({ html }) => {
           <bdi
             key={idx}
             dir="ltr"
-            className="font-mono-math mx-0.5 inline-block rounded-[3px] bg-[#EBE5DC]/75 px-1.5 py-0.5 text-[0.94em] font-semibold leading-none text-[#14201A] align-baseline"
+            className="tabular-nums mx-0.5 inline-block rounded-[3px] bg-[#EBE5DC]/75 px-1.5 py-0.5 text-[0.94em] font-semibold leading-none text-[#14201A] align-baseline"
           >
             {seg.text}
           </bdi>
@@ -500,13 +500,13 @@ export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
                 </span>
               ) : (
                 <>
-                  <bdi dir="ltr" className="font-mono-math font-bold text-[#1F6F80]">
+                  <bdi dir="ltr" className="tabular-nums font-bold text-[#1F6F80]">
                     {activeEx.id}
                   </bdi>
                   {activeEx.gradeTrack && (
                     <>
                       <span>·</span>
-                      <bdi dir="ltr" className="font-mono-math">
+                      <bdi dir="ltr" className="tabular-nums">
                         {activeEx.gradeTrack}
                       </bdi>
                     </>
@@ -588,7 +588,7 @@ export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
                     writeExerciseStepEvidence(activeEx.id, rawState, verdicts);
                     onTraceOnSkillMap(activeEx.id);
                   }}
-                  className="inline-flex h-8 items-center gap-1.5 rounded-[4px] border border-[#1F6F80] bg-[#1F6F80] px-3 text-xs font-semibold text-white transition-colors hover:bg-[#175866]"
+                  className="inline-flex h-8 items-center gap-1.5 rounded-[4px] border border-[#1F6F80] bg-[#1F6F80] px-3 text-xs font-semibold text-white transition-colors hover:bg-[#1F6F80]"
                 >
                   <Compass className="h-3.5 w-3.5" />
                   تتبّع على خريطة المهارات
@@ -612,7 +612,7 @@ export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
                   <ArrowRight className="h-3.5 w-3.5" />
                   السابق
                 </button>
-                <span className="font-mono-math border-x border-[#DDD9D0] px-2.5 text-[11px] font-semibold text-[#5C655F]">
+                <span className="tabular-nums border-x border-[#DDD9D0] px-2.5 text-[11px] font-semibold text-[#5C655F]">
                   {exIndex + 1} / {library.length}
                 </span>
                 <button
@@ -667,7 +667,7 @@ export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
                   }`}
                 >
                   <span>{tab.label}</span>
-                  <span className="font-mono-math text-[11px] tabular-nums opacity-80">
+                  <span className="tabular-nums text-[11px] tabular-nums opacity-80">
                     {tab.count}
                   </span>
                 </button>
@@ -743,7 +743,7 @@ export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
                       style={{ backgroundColor: active ? 'currentColor' : meta.accent }}
                     />
                     <span>{meta.label}</span>
-                    <span className="font-mono-math text-[11px] opacity-75">
+                    <span className="tabular-nums text-[11px] opacity-75">
                       {familyCounts[fam]}
                     </span>
                   </button>
@@ -765,7 +765,7 @@ export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
               <Database className="h-3.5 w-3.5" />
               <span>إدارة البيانات</span>
               {customCount > 0 && (
-                <span className="font-mono-math text-[10.5px] text-[#1F6F80]">
+                <span className="tabular-nums text-[10.5px] text-[#1F6F80]">
                   (+{customCount})
                 </span>
               )}
@@ -837,7 +837,7 @@ export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
                 </summary>
                 <pre
                   dir="ltr"
-                  className="font-mono-math mt-2 overflow-x-auto rounded-[4px] border border-[#DDD9D0] bg-[#FAF9F6] p-3 text-[11px] text-[#14201A]"
+                  className="tabular-nums mt-2 overflow-x-auto rounded-[4px] border border-[#DDD9D0] bg-[#FAF9F6] p-3 text-[11px] text-[#14201A]"
                 >
                   {JSON_IMPORT_SAMPLE}
                 </pre>
@@ -940,12 +940,12 @@ export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
                 <button
                   type="button"
                   onClick={resetFilters}
-                  className="font-semibold text-[#1F6F80] hover:text-[#175866] hover:underline"
+                  className="font-semibold text-[#1F6F80] hover:text-[#1F6F80] hover:underline"
                 >
                   مسح الفلاتر
                 </button>
               )}
-              <span className="font-mono-math font-semibold tabular-nums text-[#5C655F]">
+              <span className="tabular-nums font-semibold tabular-nums text-[#5C655F]">
                 عرض {filteredRows.length} من {library.length} تمرين
               </span>
             </div>
@@ -968,7 +968,7 @@ export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
                         {/* Unboxed Editorial Meta Row */}
                         <div className="flex items-center justify-between gap-2 text-[11px]">
                           <div className="flex min-w-0 items-center gap-1.5">
-                            <span className="font-mono-math shrink-0 font-bold text-[#1F6F80]">
+                            <span className="tabular-nums shrink-0 font-bold text-[#1F6F80]">
                               <bdi dir="ltr">{ex.gradeTrack || ex.id}</bdi>
                             </span>
                             {ex.term && (
@@ -988,7 +988,7 @@ export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
                               </>
                             )}
                           </div>
-                          <span className="font-mono-math shrink-0 font-bold tabular-nums text-[#14201A]">
+                          <span className="tabular-nums shrink-0 font-bold tabular-nums text-[#14201A]">
                             {ex.points} ن
                           </span>
                         </div>
@@ -1018,7 +1018,7 @@ export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
                                     style={{ backgroundColor: meta.accent }}
                                   />
                                   <span>{meta.label}</span>
-                                  <span className="font-mono-math font-semibold tabular-nums text-[#14201A]">
+                                  <span className="tabular-nums font-semibold tabular-nums text-[#14201A]">
                                     {famBreakdown[fam]}
                                   </span>
                                 </span>
@@ -1120,7 +1120,7 @@ export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
                 <button
                   type="button"
                   onClick={resetFilters}
-                  className="mt-2 font-semibold text-[#1F6F80] hover:text-[#175866] hover:underline"
+                  className="mt-2 font-semibold text-[#1F6F80] hover:text-[#1F6F80] hover:underline"
                 >
                   إعادة ضبط الفلاتر
                 </button>
@@ -1207,7 +1207,7 @@ export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
               <button
                 type="button"
                 onClick={() => setShowInspector((v) => !v)}
-                className="inline-flex h-8 items-center gap-1.5 rounded-[4px] px-2.5 text-[11.5px] font-semibold text-[#1F6F80] underline-offset-4 hover:text-[#175866] hover:underline"
+                className="inline-flex h-8 items-center gap-1.5 rounded-[4px] px-2.5 text-[11.5px] font-semibold text-[#1F6F80] underline-offset-4 hover:text-[#1F6F80] hover:underline"
               >
                 {showInspector ? (
                   <>
@@ -1320,7 +1320,7 @@ export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
                 <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-semibold text-[#5C655F]">
                   <span>
                     الخطوة المختارة ·{' '}
-                    <span className="font-mono-math text-[#14201A]">
+                    <span className="tabular-nums text-[#14201A]">
                       <bdi dir="ltr">{activeStep.num}</bdi>
                     </span>{' '}
                     · {activeStep.verb} · {activeStep.pts}
@@ -1352,7 +1352,7 @@ export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
                       <span className="ml-1.5 font-bold text-[#1F6F80]">
                         المهارة المستهدفة:
                       </span>
-                      <span className="font-mono-math ml-1 font-semibold text-[#14201A]">
+                      <span className="tabular-nums ml-1 font-semibold text-[#14201A]">
                         <bdi dir="ltr">{activeStep.skillId}</bdi>
                       </span>
                       {targetNode ? (
@@ -1400,7 +1400,7 @@ export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
                     <span className="ml-2 text-[11px] font-semibold text-[#5C655F]">
                       النتيجة المستهدفة:
                     </span>
-                    <bdi dir="ltr" className="font-mono-math inline-block">
+                    <bdi dir="ltr" className="tabular-nums inline-block">
                       {activeStep.result}
                     </bdi>
                   </div>
@@ -1614,7 +1614,7 @@ export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
                           isFocused ? '-mx-2 rounded-[4px] bg-[#EBE5DC]/65 px-2' : ''
                         }`}
                       >
-                        <span className="font-mono-math mt-0.5 text-xs font-bold text-[#5C655F]">
+                        <span className="tabular-nums mt-0.5 text-xs font-bold text-[#5C655F]">
                           {String(idx + 1).padStart(2, '0')}
                         </span>
                         <div className="min-w-0 flex-1">

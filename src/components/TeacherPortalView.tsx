@@ -408,7 +408,7 @@ export const TeacherPortalView: React.FC<TeacherPortalViewProps> = ({
       <div
         dir="rtl"
         className="min-h-screen bg-[#FAF9F6] text-[#14201A]"
-        style={{ fontFamily: "'IBM Plex Sans Arabic', 'Cairo', 'Tahoma', sans-serif" }}
+        style={{ fontFamily: "'IBM Plex Sans Arabic', 'Tahoma', sans-serif" }}
       >
         {/* Top Bar */}
         <header className="sticky top-0 z-20 h-14 border-b border-[#DDD9D0] bg-[#FAF9F6]">
@@ -461,7 +461,7 @@ export const TeacherPortalView: React.FC<TeacherPortalViewProps> = ({
                       }}
                       placeholder="QED-TCH-XXXXXX"
                       autoFocus
-                      className="w-full border border-[#DDD9D0] bg-[#FFFFFF] px-3 py-2.5 font-mono text-sm font-bold text-[#14201A] focus:border-[#1F6F80] focus:outline-none"
+                      className="w-full border border-[#DDD9D0] bg-[#FFFFFF] px-3 py-2.5 tabular-nums text-sm font-bold text-[#14201A] focus:border-[#1F6F80] focus:outline-none"
                     />
                   </div>
                   {unlockError && (
@@ -472,7 +472,7 @@ export const TeacherPortalView: React.FC<TeacherPortalViewProps> = ({
                   <button
                     type="submit"
                     disabled={unlockBusy}
-                    className="w-full border border-[#1F6F80] bg-[#1F6F80] py-2.5 text-sm font-extrabold text-white hover:bg-[#175866] disabled:opacity-50"
+                    className="w-full border border-[#1F6F80] bg-[#1F6F80] py-2.5 text-sm font-extrabold text-white hover:bg-[#1F6F80] disabled:opacity-50"
                   >
                     {unlockBusy ? 'جاري التحقق...' : 'دخول إلى ملفي'}
                   </button>
@@ -652,7 +652,7 @@ export const TeacherPortalView: React.FC<TeacherPortalViewProps> = ({
     <div
       dir="rtl"
       className="min-h-screen bg-[#FAF9F6] text-[#14201A]"
-      style={{ fontFamily: "'IBM Plex Sans Arabic', 'Cairo', 'Tahoma', sans-serif" }}
+      style={{ fontFamily: "'IBM Plex Sans Arabic', 'Tahoma', sans-serif" }}
     >
       {/* Unified 56px Teacher Header (design/DESIGN.md & TeacherReview.png) */}
       <header className="sticky top-0 z-20 h-14 border-b border-[#DDD9D0] bg-[#FAF9F6]">
@@ -728,7 +728,7 @@ export const TeacherPortalView: React.FC<TeacherPortalViewProps> = ({
             <button
               type="button"
               onClick={() => void handleLogout()}
-              className="inline-flex items-center gap-1 border border-[#DDD9D0] bg-[#FFFFFF] px-2.5 py-1 text-xs font-bold text-[#C8372D] hover:bg-[#FCE8E6]"
+              className="inline-flex items-center gap-1 border border-[#DDD9D0] bg-[#FFFFFF] px-2.5 py-1 text-xs font-bold text-[#C8372D] hover:bg-[#FFFFFF]"
             >
               <LogOut className="h-3.5 w-3.5" />
               <span>خروج</span>
@@ -759,7 +759,7 @@ export const TeacherPortalView: React.FC<TeacherPortalViewProps> = ({
                       <button
                         type="button"
                         onClick={b.open}
-                        className="border border-[#1F6F80] bg-[#1F6F80] px-4 py-1.5 text-xs font-bold text-white hover:bg-[#175866]"
+                        className="border border-[#1F6F80] bg-[#1F6F80] px-4 py-1.5 text-xs font-bold text-white hover:bg-[#1F6F80]"
                       >
                         فتح الكتاب ←
                       </button>
@@ -784,7 +784,7 @@ export const TeacherPortalView: React.FC<TeacherPortalViewProps> = ({
                       className="flex items-center justify-between gap-2 border border-[#DDD9D0] bg-[#FFFFFF] px-3.5 py-2.5 text-right text-xs font-bold text-[#14201A] hover:border-[#1F6F80] hover:bg-[#EBE5DC]/40"
                     >
                       <span>{tr.label}</span>
-                      <bdi dir="ltr" className="font-mono text-[11px] text-[#1F6F80]">
+                      <bdi dir="ltr" className="tabular-nums text-[11px] text-[#1F6F80]">
                         {tr.id}
                       </bdi>
                     </button>
@@ -870,7 +870,7 @@ export const TeacherPortalView: React.FC<TeacherPortalViewProps> = ({
                         }`}
                       >
                         <div className="flex items-center justify-between gap-2 text-[11px]">
-                          <bdi dir="ltr" className="font-mono font-bold text-[#1F6F80]">
+                          <bdi dir="ltr" className="tabular-nums font-bold text-[#1F6F80]">
                             {it.track} · {it.skillId}
                           </bdi>
                           <span className="text-[10px] font-bold text-[#5C655F]">
@@ -886,7 +886,7 @@ export const TeacherPortalView: React.FC<TeacherPortalViewProps> = ({
                           </div>
                         )}
                         <div className="mt-1 flex flex-wrap items-center gap-2 text-[10.5px] text-[#5C655F]">
-                          <bdi dir="ltr" className="font-mono">{it.recordId}</bdi>
+                          <bdi dir="ltr" className="tabular-nums">{it.recordId}</bdi>
                           {repCount > 0 && (
                             <span className="font-bold text-[#228055]">
                               · {repCount} تقرير
@@ -911,7 +911,7 @@ export const TeacherPortalView: React.FC<TeacherPortalViewProps> = ({
                     <div className="border-b border-[#DDD9D0] pb-5">
                       <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs text-[#5C655F]">
                         <div className="flex flex-wrap items-center gap-1.5">
-                          <bdi dir="ltr" className="font-mono font-bold text-[#1F6F80]">
+                          <bdi dir="ltr" className="tabular-nums font-bold text-[#1F6F80]">
                             {selectedItem.recordId}
                           </bdi>
                           <span>·</span>
@@ -941,7 +941,7 @@ export const TeacherPortalView: React.FC<TeacherPortalViewProps> = ({
                                 <span className="font-bold text-[#14201A]">
                                   {sk.skillNameAr}
                                 </span>
-                                <bdi dir="ltr" className="font-mono text-[10.5px] text-[#5C655F]">
+                                <bdi dir="ltr" className="tabular-nums text-[10.5px] text-[#5C655F]">
                                   {sk.skillId}
                                 </bdi>
                                 {sk.domainAr && (
@@ -953,7 +953,7 @@ export const TeacherPortalView: React.FC<TeacherPortalViewProps> = ({
                             ))}
                           </div>
                         ) : (
-                          <div className="mt-1 font-mono text-[11px] text-[#1F6F80]">
+                          <div className="mt-1 tabular-nums text-[11px] text-[#1F6F80]">
                             <bdi dir="ltr">{selectedItem.skillId}</bdi>
                           </div>
                         )}
@@ -1096,7 +1096,7 @@ export const TeacherPortalView: React.FC<TeacherPortalViewProps> = ({
                                 onClick={() => toggleTag(tag)}
                                 className={`border px-2.5 py-1 text-[11px] font-bold transition-colors ${
                                   on
-                                    ? 'border-[#C8372D] bg-[#FCE8E6] text-[#C8372D]'
+                                    ? 'border-[#C8372D] bg-[#FFFFFF] text-[#C8372D]'
                                     : 'border-[#DDD9D0] bg-[#FFFFFF] text-[#5C655F] hover:border-[#14201A] hover:text-[#14201A]'
                                 }`}
                               >
@@ -1138,8 +1138,8 @@ export const TeacherPortalView: React.FC<TeacherPortalViewProps> = ({
                         <div
                           className={`mt-3 border px-3 py-2 text-xs font-bold ${
                             submitFeedback.ok
-                              ? 'border-[#228055] bg-[#E8F4EE] text-[#228055]'
-                              : 'border-[#C8372D] bg-[#FCE8E6] text-[#C8372D]'
+                              ? 'border-[#228055] bg-[#FFFFFF] text-[#228055]'
+                              : 'border-[#C8372D] bg-[#FFFFFF] text-[#C8372D]'
                           }`}
                         >
                           {submitFeedback.msg}
@@ -1160,7 +1160,7 @@ export const TeacherPortalView: React.FC<TeacherPortalViewProps> = ({
                           type="button"
                           disabled={submitting}
                           onClick={() => void handleSubmitAudit('flag_error')}
-                          className="inline-flex items-center gap-1.5 border border-[#C8372D] bg-[#FFFFFF] px-4 py-2 text-xs font-extrabold text-[#C8372D] hover:bg-[#FCE8E6] disabled:opacity-50"
+                          className="inline-flex items-center gap-1.5 border border-[#C8372D] bg-[#FFFFFF] px-4 py-2 text-xs font-extrabold text-[#C8372D] hover:bg-[#FFFFFF] disabled:opacity-50"
                         >
                           <Send className="h-3.5 w-3.5" />
                           <span>إبلاغ المشرف عن خلل / يحتاج تصحيح</span>
@@ -1195,7 +1195,7 @@ export const TeacherPortalView: React.FC<TeacherPortalViewProps> = ({
                   <tbody className="divide-y divide-[#DDD9D0]">
                     {myReports.map((r) => (
                       <tr key={r.id} className="hover:bg-[#FAF9F6]">
-                        <td className="whitespace-nowrap px-3 py-2.5 font-mono text-[11px] text-[#14201A]">
+                        <td className="whitespace-nowrap px-3 py-2.5 tabular-nums text-[11px] text-[#14201A]">
                           <bdi dir="ltr">{r.track} · {r.recordId}</bdi>
                         </td>
                         <td className="whitespace-nowrap px-3 py-2.5 font-bold">

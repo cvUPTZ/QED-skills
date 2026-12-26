@@ -258,7 +258,7 @@ export const LearningPathView: React.FC<LearningPathViewProps> = ({
             setViewMode('sheet');
             setTimeout(() => window.print(), 80);
           }}
-          className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-[4px] bg-[#1F6F80] px-3 text-[11.5px] font-semibold text-white transition-colors hover:bg-[#175866]"
+          className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-[4px] bg-[#1F6F80] px-3 text-[11.5px] font-semibold text-white transition-colors hover:bg-[#1F6F80]"
         >
           <Printer className="h-3.5 w-3.5" />
           <span>طباعة الخطة</span>
@@ -290,7 +290,7 @@ export const LearningPathView: React.FC<LearningPathViewProps> = ({
               rows={3}
               value={advancedJson}
               onChange={(e) => setAdvancedJson(e.target.value)}
-              className="font-mono-math w-full rounded-[4px] border border-[#DDD9D0] bg-[#FAF9F6] p-2 text-[11px] text-[#14201A] focus:border-[#1F6F80] focus:outline-none"
+              className="tabular-nums w-full rounded-[4px] border border-[#DDD9D0] bg-[#FAF9F6] p-2 text-[11px] text-[#14201A] focus:border-[#1F6F80] focus:outline-none"
             />
             <div className="mt-1.5 flex items-center justify-between gap-2">
               <span className="text-[11px] text-[#5C655F]">
@@ -299,7 +299,7 @@ export const LearningPathView: React.FC<LearningPathViewProps> = ({
               <button
                 type="button"
                 onClick={handleApplyAdvancedJson}
-                className="rounded-[4px] bg-[#1F6F80] px-2.5 py-1 text-[11px] font-semibold text-white transition-colors hover:bg-[#175866]"
+                className="rounded-[4px] bg-[#1F6F80] px-2.5 py-1 text-[11px] font-semibold text-white transition-colors hover:bg-[#1F6F80]"
               >
                 تطبيق التعديلات
               </button>
@@ -333,7 +333,7 @@ export const LearningPathView: React.FC<LearningPathViewProps> = ({
           <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#DDD9D0] pb-3">
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-semibold text-[#1F6F80]">
-                <bdi dir="ltr" className="font-mono-math">
+                <bdi dir="ltr" className="tabular-nums">
                   {plan.target.id}
                 </bdi>
                 <span className="text-[#DDD9D0]">·</span>
@@ -367,19 +367,19 @@ export const LearningPathView: React.FC<LearningPathViewProps> = ({
               </span>
               <span>
                 المحطات:{' '}
-                <strong className="font-mono-math text-[#14201A]">
+                <strong className="tabular-nums text-[#14201A]">
                   {plan.activeCount}/{plan.totalChainCount}
                 </strong>
               </span>
               <span>
                 متقَنة:{' '}
-                <strong className="font-mono-math text-[#228055]">
+                <strong className="tabular-nums text-[#228055]">
                   {plan.skippedCount}
                 </strong>
               </span>
               <span>
                 المدة:{' '}
-                <strong className="font-mono-math text-[#1F6F80]">
+                <strong className="tabular-nums text-[#1F6F80]">
                   {plan.totalMinutes} د
                 </strong>
               </span>
@@ -429,7 +429,7 @@ export const LearningPathView: React.FC<LearningPathViewProps> = ({
                         <span className="border border-[#DDD9D0] bg-[#FAF9F6] px-1.5 py-0.5 font-semibold text-[#14201A]">
                           {PHASE_LABELS_AR[station.phase]}
                         </span>
-                        <bdi dir="ltr" className="font-mono-math font-bold text-[#1F6F80]">
+                        <bdi dir="ltr" className="tabular-nums font-bold text-[#1F6F80]">
                           {station.skill.id}
                         </bdi>
                         <span>·</span>
@@ -445,7 +445,7 @@ export const LearningPathView: React.FC<LearningPathViewProps> = ({
                           {station.skill.g}
                         </bdi>
                         <span>·</span>
-                        <span className="font-mono-math">{station.estimatedMinutes} د</span>
+                        <span className="tabular-nums">{station.estimatedMinutes} د</span>
                         {masteryPct !== null && (
                           <>
                             <span>·</span>

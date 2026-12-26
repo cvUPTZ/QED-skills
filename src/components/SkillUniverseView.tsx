@@ -882,7 +882,7 @@ export const SkillUniverseView: React.FC<SkillUniverseViewProps> = ({
                   </span>
                 )}
                 {stampedSkillIds.size > 0 && (
-                  <span className="font-mono-math text-[11px] font-bold text-[#228055]">
+                  <span className="tabular-nums text-[11px] font-bold text-[#228055]">
                     ∎ {stampedSkillIds.size}/{SKILL_NODES.length}
                   </span>
                 )}
@@ -948,7 +948,7 @@ export const SkillUniverseView: React.FC<SkillUniverseViewProps> = ({
               </span>
             )}
             {atlasViewMode === 'pathway' && pathwayOrder.size > 0 && (
-              <span className="font-mono-math font-bold text-[#1F6F80]">
+              <span className="tabular-nums font-bold text-[#1F6F80]">
                 {pathwayOrder.size} محطات متسلسلة
               </span>
             )}
@@ -993,7 +993,7 @@ export const SkillUniverseView: React.FC<SkillUniverseViewProps> = ({
                       {GRADE_LABELS_AR[item.g] ?? item.g} · {DOMAIN_META[item.d].labelAr}
                     </div>
                   </div>
-                  <bdi dir="ltr" className="font-mono-math shrink-0 text-[11px] font-bold text-[#1F6F80]">
+                  <bdi dir="ltr" className="tabular-nums shrink-0 text-[11px] font-bold text-[#1F6F80]">
                     {item.id}
                   </bdi>
                 </button>
@@ -1114,7 +1114,7 @@ export const SkillUniverseView: React.FC<SkillUniverseViewProps> = ({
               <div className="flex items-start justify-between gap-2 border-b border-[#DDD9D0] px-4 py-3">
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2 text-[11px] text-[#5C655F]">
-                    <bdi dir="ltr" className="font-mono-math font-bold text-[#1F6F80]">
+                    <bdi dir="ltr" className="tabular-nums font-bold text-[#1F6F80]">
                       {selectedNode.id}
                     </bdi>
                     <span>·</span>
@@ -1195,7 +1195,7 @@ export const SkillUniverseView: React.FC<SkillUniverseViewProps> = ({
                       <button
                         type="button"
                         onClick={() => setDiagnosticDrawerOpen(true)}
-                        className="text-[10.5px] font-bold text-[#1F6F80] underline hover:text-[#175866]"
+                        className="text-[10.5px] font-bold text-[#1F6F80] underline hover:text-[#1F6F80]"
                       >
                         فتح الدرج ↗
                       </button>
@@ -1225,7 +1225,7 @@ export const SkillUniverseView: React.FC<SkillUniverseViewProps> = ({
                           onClick={() =>
                             onOpenExerciseInDecortiqueur(linkedDecExercises[0].exercise.id)
                           }
-                          className="text-[10.5px] font-bold text-[#1F6F80] underline hover:text-[#175866]"
+                          className="text-[10.5px] font-bold text-[#1F6F80] underline hover:text-[#1F6F80]"
                         >
                           فتح التفكيك ↗
                         </button>
@@ -1247,7 +1247,7 @@ export const SkillUniverseView: React.FC<SkillUniverseViewProps> = ({
                                 }
                                 className="min-w-0 truncate text-right text-[11.5px] font-bold text-[#14201A] hover:text-[#1F6F80]"
                               >
-                                <bdi dir="ltr" className="font-mono-math ml-1 text-[#C8372D]">
+                                <bdi dir="ltr" className="tabular-nums ml-1 text-[#C8372D]">
                                   {entry.exercise.gradeTrack || entry.exercise.id}
                                 </bdi>
                                 {entry.exercise.title}
@@ -1289,7 +1289,7 @@ export const SkillUniverseView: React.FC<SkillUniverseViewProps> = ({
                                         className="inline-block h-2 w-2 shrink-0 rounded-full"
                                       />
                                     )}
-                                    <bdi dir="ltr" className="font-mono-math font-bold text-[#1F6F80]">
+                                    <bdi dir="ltr" className="tabular-nums font-bold text-[#1F6F80]">
                                       {ms.step.num}
                                     </bdi>
                                     <span className="truncate">{ms.step.title}</span>
@@ -1313,7 +1313,7 @@ export const SkillUniverseView: React.FC<SkillUniverseViewProps> = ({
                     <span className="font-bold text-[#14201A]">
                       إتقان {studentName}
                     </span>
-                    <span className="font-mono-math font-bold text-[#1F6F80]">
+                    <span className="tabular-nums font-bold text-[#1F6F80]">
                       {Math.round((studentMastery[selectedNode.id] ?? 0) * 100)}%
                     </span>
                   </div>
@@ -1353,7 +1353,7 @@ export const SkillUniverseView: React.FC<SkillUniverseViewProps> = ({
                               <span className="truncate font-medium text-[#14201A]">
                                 {pr.name}
                               </span>
-                              <bdi dir="ltr" className="font-mono-math mr-2 shrink-0 text-[10.5px] text-[#5C655F]">
+                              <bdi dir="ltr" className="tabular-nums mr-2 shrink-0 text-[10.5px] text-[#5C655F]">
                                 {pr.id}
                               </bdi>
                             </button>
@@ -1384,7 +1384,7 @@ export const SkillUniverseView: React.FC<SkillUniverseViewProps> = ({
                               <span className="truncate font-medium text-[#14201A]">
                                 {ul.name}
                               </span>
-                              <bdi dir="ltr" className="font-mono-math mr-2 shrink-0 text-[10.5px] text-[#5C655F]">
+                              <bdi dir="ltr" className="tabular-nums mr-2 shrink-0 text-[10.5px] text-[#5C655F]">
                                 {ul.id}
                               </bdi>
                             </button>
@@ -1412,7 +1412,7 @@ export const SkillUniverseView: React.FC<SkillUniverseViewProps> = ({
           >
             <span className="font-bold">
               تتبّع التمرين{' '}
-              <bdi dir="ltr" className="font-mono-math text-[#C8372D]">
+              <bdi dir="ltr" className="tabular-nums text-[#C8372D]">
                 {activeExerciseTrace.exerciseId}
               </bdi>
               : {activeExerciseTrace.exerciseTitle}
@@ -1437,7 +1437,7 @@ export const SkillUniverseView: React.FC<SkillUniverseViewProps> = ({
                         st.stepId
                       )
                     }
-                    className={`font-mono-math rounded-[3px] border px-1.5 py-0.5 text-[11px] font-bold transition-colors hover:border-[#1F6F80] ${pillCls}`}
+                    className={`tabular-nums rounded-[3px] border px-1.5 py-0.5 text-[11px] font-bold transition-colors hover:border-[#1F6F80] ${pillCls}`}
                     title={st.title}
                   >
                     <bdi dir="ltr">
@@ -1479,7 +1479,7 @@ export const SkillUniverseView: React.FC<SkillUniverseViewProps> = ({
             <div className="min-w-0 flex-1">
               <div className="flex items-center justify-between gap-2 text-[10.5px] text-[#1F6F80]">
                 <span className="font-bold">جولة هالموس الإرشادية</span>
-                <span className="font-mono-math">
+                <span className="tabular-nums">
                   {tourStep + 1} / {tourChapters.length}
                 </span>
               </div>
@@ -1504,7 +1504,7 @@ export const SkillUniverseView: React.FC<SkillUniverseViewProps> = ({
               <button
                 type="button"
                 onClick={() => setTourPlaying((p) => !p)}
-                className="inline-flex h-8 w-8 items-center justify-center rounded-[3px] bg-[#1F6F80] text-white hover:bg-[#175866]"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-[3px] bg-[#1F6F80] text-white hover:bg-[#1F6F80]"
                 aria-label={tourPlaying ? 'إيقاف مؤقت' : 'تشغيل'}
               >
                 {tourPlaying ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
@@ -1586,7 +1586,7 @@ export const SkillUniverseView: React.FC<SkillUniverseViewProps> = ({
             >
               <ZoomIn className="h-3.5 w-3.5" />
             </button>
-            <span className="font-mono-math min-w-[38px] text-center text-[10.5px] font-semibold text-[#5C655F]">
+            <span className="tabular-nums min-w-[38px] text-center text-[10.5px] font-semibold text-[#5C655F]">
               {Math.round(camera.scale * 100)}%
             </span>
             <button
@@ -1675,7 +1675,7 @@ export const SkillUniverseView: React.FC<SkillUniverseViewProps> = ({
                 value={importText}
                 onChange={(e) => setImportText(e.target.value)}
                 placeholder='{"student":"أمين","mastery":{"4AM-001":0.85,"4AM-007":0.3}}'
-                className="font-mono-math mt-3 w-full rounded-[4px] border border-[#DDD9D0] bg-[#FAF9F6] p-3 text-xs text-[#14201A] focus:border-[#1F6F80] focus:outline-none"
+                className="tabular-nums mt-3 w-full rounded-[4px] border border-[#DDD9D0] bg-[#FAF9F6] p-3 text-xs text-[#14201A] focus:border-[#1F6F80] focus:outline-none"
               />
               {importError && (
                 <p className="mt-2 text-xs font-semibold text-[#C8372D]">
@@ -1693,7 +1693,7 @@ export const SkillUniverseView: React.FC<SkillUniverseViewProps> = ({
                 <button
                   type="button"
                   onClick={() => applyImportedJson(importText)}
-                  className="h-8 rounded-[4px] bg-[#1F6F80] px-4 text-xs font-bold text-white transition-colors hover:bg-[#175866]"
+                  className="h-8 rounded-[4px] bg-[#1F6F80] px-4 text-xs font-bold text-white transition-colors hover:bg-[#1F6F80]"
                 >
                   تطبيق على الخريطة
                 </button>
@@ -1740,7 +1740,7 @@ export const SkillUniverseView: React.FC<SkillUniverseViewProps> = ({
                 setShowClassHeatmapOnMap(true);
                 onChangeMode('explore');
               }}
-              className="inline-flex h-9 items-center gap-1.5 rounded-[4px] bg-[#1F6F80] px-3.5 text-xs font-bold text-white transition-colors hover:bg-[#175866]"
+              className="inline-flex h-9 items-center gap-1.5 rounded-[4px] bg-[#1F6F80] px-3.5 text-xs font-bold text-white transition-colors hover:bg-[#1F6F80]"
             >
               <Compass className="h-3.5 w-3.5" />
               اعرض القسم على الخريطة الحلقية
@@ -1752,19 +1752,19 @@ export const SkillUniverseView: React.FC<SkillUniverseViewProps> = ({
         <dl className="mt-6 grid grid-cols-1 divide-y divide-[#DDD9D0] border-y border-[#DDD9D0] sm:grid-cols-3 sm:divide-x sm:divide-y-0 sm:divide-x-reverse">
           <div className="py-4 sm:pl-6">
             <dt className="text-xs text-[#5C655F]">معدل إتقان القسم</dt>
-            <dd className="font-mono-math mt-1 text-2xl font-bold text-[#14201A]">
+            <dd className="tabular-nums mt-1 text-2xl font-bold text-[#14201A]">
               {Math.round(classReport.classAverage * 100)}%
             </dd>
           </div>
           <div className="py-4 sm:px-6">
             <dt className="text-xs text-[#5C655F]">مهارات بحاجة لمعالجة جماعية</dt>
-            <dd className="font-mono-math mt-1 text-2xl font-bold text-[#C8372D]">
+            <dd className="tabular-nums mt-1 text-2xl font-bold text-[#C8372D]">
               {classReport.bottlenecks.length}
             </dd>
           </div>
           <div className="py-4 sm:pr-6">
             <dt className="text-xs text-[#5C655F]">تلاميذ بحاجة لمرافقة (&lt; 60%)</dt>
-            <dd className="font-mono-math mt-1 text-2xl font-bold text-[#228055]">
+            <dd className="tabular-nums mt-1 text-2xl font-bold text-[#228055]">
               {classReport.studentsAtRisk.filter((s) => s.average < 0.6).length}
             </dd>
           </div>
@@ -1792,23 +1792,23 @@ export const SkillUniverseView: React.FC<SkillUniverseViewProps> = ({
                   .slice(0, 12)
                   .map((row) => (
                     <tr key={row.skill.id}>
-                      <td className="font-mono-math py-2.5 font-bold text-[#1F6F80]">
+                      <td className="tabular-nums py-2.5 font-bold text-[#1F6F80]">
                         <bdi dir="ltr">{row.skill.id}</bdi>
                       </td>
                       <td className="py-2.5 font-semibold text-[#14201A]">
                         {row.skill.t}
                       </td>
-                      <td className="font-mono-math py-2.5 text-left font-bold text-[#14201A]">
+                      <td className="tabular-nums py-2.5 text-left font-bold text-[#14201A]">
                         {Math.round(row.mean * 100)}%
                       </td>
-                      <td className="font-mono-math py-2.5 text-left text-[#C8372D]">
+                      <td className="tabular-nums py-2.5 text-left text-[#C8372D]">
                         {row.strugglingCount} / {classReport.studentCount}
                       </td>
                       <td className="py-2.5 text-left">
                         <button
                           type="button"
                           onClick={() => onOpenLearningPath(row.skill.id)}
-                          className="font-semibold text-[#1F6F80] hover:text-[#175866] hover:underline"
+                          className="font-semibold text-[#1F6F80] hover:text-[#1F6F80] hover:underline"
                         >
                           خطة المعالجة ←
                         </button>
@@ -1854,7 +1854,7 @@ export const SkillUniverseView: React.FC<SkillUniverseViewProps> = ({
       <dl className="mt-6 grid grid-cols-1 divide-y divide-[#DDD9D0] border-y border-[#DDD9D0] sm:grid-cols-3 sm:divide-x sm:divide-y-0 sm:divide-x-reverse">
         <div className="py-4 sm:pl-6">
           <dt className="text-xs text-[#5C655F]">نسبة التمكّن الكلي</dt>
-          <dd className="font-mono-math mt-1 text-2xl font-bold text-[#228055]">
+          <dd className="tabular-nums mt-1 text-2xl font-bold text-[#228055]">
             {parentReport.totalTracked > 0
               ? Math.round((parentReport.masteredCount / parentReport.totalTracked) * 100)
               : 0}
@@ -1863,13 +1863,13 @@ export const SkillUniverseView: React.FC<SkillUniverseViewProps> = ({
         </div>
         <div className="py-4 sm:px-6">
           <dt className="text-xs text-[#5C655F]">مهارات متقنة</dt>
-          <dd className="font-mono-math mt-1 text-2xl font-bold text-[#14201A]">
+          <dd className="tabular-nums mt-1 text-2xl font-bold text-[#14201A]">
             {parentReport.masteredCount}
           </dd>
         </div>
         <div className="py-4 sm:pr-6">
           <dt className="text-xs text-[#5C655F]">أولويات الدعم المنزلي</dt>
-          <dd className="font-mono-math mt-1 text-2xl font-bold text-[#C8372D]">
+          <dd className="tabular-nums mt-1 text-2xl font-bold text-[#C8372D]">
             {parentReport.focusNext.length}
           </dd>
         </div>
@@ -1889,7 +1889,7 @@ export const SkillUniverseView: React.FC<SkillUniverseViewProps> = ({
                     <span className="font-semibold text-[#14201A]">
                       <bdi dir="ltr">{g.grade}</bdi> — {g.labelAr}
                     </span>
-                    <span className="font-mono-math font-bold text-[#1F6F80]">
+                    <span className="tabular-nums font-bold text-[#1F6F80]">
                       {g.pct}%
                     </span>
                   </div>
@@ -1924,7 +1924,7 @@ export const SkillUniverseView: React.FC<SkillUniverseViewProps> = ({
               <button
                 type="button"
                 onClick={() => onOpenLearningPath(item.skill.id)}
-                className="font-semibold text-[#1F6F80] hover:text-[#175866] hover:underline"
+                className="font-semibold text-[#1F6F80] hover:text-[#1F6F80] hover:underline"
               >
                 فتح المسار ←
               </button>

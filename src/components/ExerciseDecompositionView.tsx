@@ -457,25 +457,25 @@ export const ExerciseDecompositionView: React.FC<ExerciseDecompositionViewProps>
       <div className="mb-4 flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-[#DDD9D0] pb-3 text-xs text-[#5C655F]">
         <span>
           1. الوثائق:{' '}
-          <strong className="font-mono-math text-[#14201A]">{stats.docs}</strong>
+          <strong className="tabular-nums text-[#14201A]">{stats.docs}</strong>
         </span>
         <span>
           2. التمارين:{' '}
-          <strong className="font-mono-math text-[#14201A]">{stats.items}</strong>
+          <strong className="tabular-nums text-[#14201A]">{stats.items}</strong>
         </span>
         <span>
           3. الخطوات المفكّكة:{' '}
-          <strong className="font-mono-math text-[#1F6F80]">{stats.steps}</strong>
+          <strong className="tabular-nums text-[#1F6F80]">{stats.steps}</strong>
         </span>
         <span>
           تمارين متعددة الخطوات:{' '}
-          <strong className="font-mono-math text-[#228055]">
+          <strong className="tabular-nums text-[#228055]">
             {stats.multiStepCount}
           </strong>
         </span>
         <span>
           روابط اعتمادية بين الخطوات:{' '}
-          <strong className="font-mono-math text-[#14201A]">{stats.depCount}</strong>
+          <strong className="tabular-nums text-[#14201A]">{stats.depCount}</strong>
         </span>
       </div>
 
@@ -545,7 +545,7 @@ export const ExerciseDecompositionView: React.FC<ExerciseDecompositionViewProps>
                   {/* Document Group Header (Layer 1) */}
                   <div className="flex items-center justify-between gap-2 bg-[#FAF9F6] px-3.5 py-2 text-[11px]">
                     <div className="min-w-0">
-                      <span className="font-mono-math ml-1.5 font-bold text-[#1F6F80]">
+                      <span className="tabular-nums ml-1.5 font-bold text-[#1F6F80]">
                         <bdi dir="ltr">{doc.grade}</bdi>
                       </span>
                       <span className="font-semibold text-[#14201A]">
@@ -556,7 +556,7 @@ export const ExerciseDecompositionView: React.FC<ExerciseDecompositionViewProps>
                       {doc.qa_flags.length > 0 && (
                         <AlertTriangle className="h-3.5 w-3.5 text-[#C8372D]" />
                       )}
-                      <span className="font-mono-math font-bold text-[#5C655F]">
+                      <span className="tabular-nums font-bold text-[#5C655F]">
                         {doc.audit_score_35}/35
                       </span>
                     </div>
@@ -584,12 +584,12 @@ export const ExerciseDecompositionView: React.FC<ExerciseDecompositionViewProps>
                           }`}
                         >
                           <div className="flex items-center justify-between gap-2 text-[11px]">
-                            <span className="font-mono-math font-bold text-[#14201A]">
+                            <span className="tabular-nums font-bold text-[#14201A]">
                               <bdi dir="ltr">{item.id}</bdi>
                             </span>
                             <div className="flex items-center gap-1.5">
                               {item.points_official != null && (
-                                <span className="font-mono-math text-[10px] text-[#5C655F]">
+                                <span className="tabular-nums text-[10px] text-[#5C655F]">
                                   {item.points_official} ن
                                 </span>
                               )}
@@ -631,19 +631,19 @@ export const ExerciseDecompositionView: React.FC<ExerciseDecompositionViewProps>
               <div className="border-b border-[#DDD9D0] pb-5">
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#5C655F]">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-mono-math font-bold text-[#1F6F80]">
+                    <span className="tabular-nums font-bold text-[#1F6F80]">
                       <bdi dir="ltr">{activeEntry.item.id}</bdi>
                     </span>
                     <span>·</span>
                     <span>{GRADE_LABELS_AR[activeEntry.doc.grade] ?? activeEntry.doc.grade}</span>
                     <span>·</span>
-                    <span className="font-mono-math">
+                    <span className="tabular-nums">
                       <bdi dir="ltr">{activeEntry.doc.doc_id}</bdi>
                     </span>
                   </div>
                   <div className="flex items-center gap-3">
                     {activeEntry.item.points_official != null && (
-                      <span className="font-mono-math font-bold text-[#14201A]">
+                      <span className="tabular-nums font-bold text-[#14201A]">
                         {activeEntry.item.points_official} نقاط رسمية
                       </span>
                     )}
@@ -660,7 +660,7 @@ export const ExerciseDecompositionView: React.FC<ExerciseDecompositionViewProps>
                 {activeAuditMeta && (
                   <p className="mt-1 text-xs text-[#5C655F]">
                     المصدر: {activeAuditMeta.sourceAr} · التقييم المرجعي للوثيقة:{' '}
-                    <strong className="font-mono-math text-[#14201A]">
+                    <strong className="tabular-nums text-[#14201A]">
                       {activeEntry.doc.audit_score_35}/35
                     </strong>
                   </p>
@@ -715,7 +715,7 @@ export const ExerciseDecompositionView: React.FC<ExerciseDecompositionViewProps>
                     <button
                       type="button"
                       onClick={() => setShowAddStep((v) => !v)}
-                      className="inline-flex h-8 items-center gap-1 rounded-[4px] bg-[#1F6F80] px-2.5 text-[11px] font-semibold text-white transition-colors hover:bg-[#175866]"
+                      className="inline-flex h-8 items-center gap-1 rounded-[4px] bg-[#1F6F80] px-2.5 text-[11px] font-semibold text-white transition-colors hover:bg-[#1F6F80]"
                     >
                       <Plus className="h-3.5 w-3.5" />
                       <span>إضافة خطوة فرعية</span>
@@ -800,10 +800,10 @@ export const ExerciseDecompositionView: React.FC<ExerciseDecompositionViewProps>
                               isSel ? 'bg-[#EBE5DC]/65' : 'hover:bg-[#FAF9F6]'
                             }`}
                           >
-                            <td className="font-mono-math py-3 font-bold text-[#1F6F80]">
+                            <td className="tabular-nums py-3 font-bold text-[#1F6F80]">
                               {st.order}
                             </td>
-                            <td className="font-mono-math py-3 text-[11px] text-[#14201A]">
+                            <td className="tabular-nums py-3 text-[11px] text-[#14201A]">
                               <bdi dir="ltr">{st.step_id}</bdi>
                             </td>
                             <td className="py-3">
@@ -817,7 +817,7 @@ export const ExerciseDecompositionView: React.FC<ExerciseDecompositionViewProps>
                                   const resolved = resolvePrimarySkill(sc);
                                   return (
                                     <div key={sc} className="flex flex-wrap items-center gap-1.5">
-                                      <span className="font-mono-math text-[10px] font-semibold text-[#5C655F]">
+                                      <span className="tabular-nums text-[10px] font-semibold text-[#5C655F]">
                                         <bdi dir="ltr">{sc}</bdi>
                                       </span>
                                       <span className="font-medium text-[#14201A]">
@@ -867,7 +867,7 @@ export const ExerciseDecompositionView: React.FC<ExerciseDecompositionViewProps>
                                       const gId = resolvePrimarySkill(st.step_skills[0]).graphSkillId;
                                       onOpenLearningPath(gId);
                                     }}
-                                    className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#1F6F80] hover:text-[#175866] hover:underline"
+                                    className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#1F6F80] hover:text-[#1F6F80] hover:underline"
                                   >
                                     <span>المسار</span>
                                     <ArrowLeft className="h-3 w-3" />
@@ -913,7 +913,7 @@ export const ExerciseDecompositionView: React.FC<ExerciseDecompositionViewProps>
                           onClick={() => onOpenLearningPath(info.graphSkillId)}
                           className="inline-flex items-center gap-2 rounded-[4px] border border-[#DDD9D0] bg-[#FFFFFF] px-3 py-1.5 text-xs text-[#14201A] transition-colors hover:border-[#1F6F80] hover:text-[#1F6F80]"
                         >
-                          <span className="font-mono-math font-bold text-[#1F6F80]">
+                          <span className="tabular-nums font-bold text-[#1F6F80]">
                             <bdi dir="ltr">{code}</bdi>
                           </span>
                           <span>{info.labelAr}</span>
@@ -929,7 +929,7 @@ export const ExerciseDecompositionView: React.FC<ExerciseDecompositionViewProps>
                     {linkedRemediations.map((rem) => (
                       <div key={rem.misconception_id} className="py-3.5">
                         <div className="flex flex-wrap items-center gap-2 text-xs">
-                          <span className="font-mono-math font-bold text-[#C8372D]">
+                          <span className="tabular-nums font-bold text-[#C8372D]">
                             <bdi dir="ltr">{rem.misconception_id}</bdi>
                           </span>
                           <strong className="text-[#14201A]">
