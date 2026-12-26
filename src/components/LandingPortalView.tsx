@@ -103,21 +103,34 @@ function getFallbackAlgiersPeriod(): LandingPeriodCopy {
   }
 }
 
+const LEVEL_ACCENTS: Record<string, { bg: string; text: string; border: string }> = {
+  '4AM': { bg: '#34786F', text: '#FFFFFF', border: '#34786F' },
+  '1AS': { bg: '#47609F', text: '#FFFFFF', border: '#47609F' },
+  '2AS': { bg: '#4A7337', text: '#FFFFFF', border: '#4A7337' },
+  '3AS': { bg: '#C6C8B5', text: '#14201A', border: '#A8AB96' },
+};
+
+function getTrackLevelAccent(track: string): { bg: string; text: string; border: string } | null {
+  const prefix = track.split('-')[0];
+  return LEVEL_ACCENTS[prefix] ?? null;
+}
+
 const CSS = `
 .ql{
-  --bg:var(--qed-desk, #FAF9F5);
-  --band:var(--qed-canvas, #E5E3DC);
-  --surface:var(--qed-surface, #FFFFFF);
-  --ink:var(--qed-ink, #1B1B1A);
-  --muted:var(--qed-ink-muted, #4C4B47);
-  --rule:var(--qed-border, #D4D1C7);
-  --rule-strong:var(--qed-border-strong, #B8B4A8);
-  --brand:var(--qed-accent, #25788C);
-  --brand-hover:var(--qed-accent-strong, #1B5E6F);
-  --brand-tint:var(--qed-accent-soft, #E5F3F6);
-  --ochre:var(--qed-warning, #8A4B08);
-  --carmine:var(--qed-stamp, #C83E2B);
-  --cobalt:var(--qed-accent, #25788C);
+  --bg:#FAF9F6;
+  --band:#EBE5DC;
+  --surface:#FFFFFF;
+  --ink:#14201A;
+  --muted:#5C655F;
+  --rule:#DDD9D0;
+  --rule-strong:#C2BDB2;
+  --brand:#1F6F80;
+  --brand-hover:#175866;
+  --brand-tint:#E9F3F5;
+  --green:#228055;
+  --ochre:#1F6F80;
+  --carmine:#C8372D;
+  --cobalt:#1F6F80;
   /* Shared tokens for embedded MathAnswerInput */
   --paper:var(--bg);
   --sheet:var(--surface);
@@ -133,28 +146,6 @@ const CSS = `
   font-size:16px;
   line-height:1.7;
 }
-.ql[data-theme=dark]{
-  --bg:var(--qed-desk, #12151C);
-  --band:var(--qed-canvas, #14171F);
-  --surface:var(--qed-surface, #11172A);
-  --ink:var(--qed-ink, #F1EFEA);
-  --muted:var(--qed-ink-muted, #9BA5BE);
-  --rule:var(--qed-border, #232732);
-  --rule-strong:var(--qed-border-strong, #334155);
-  --brand:var(--qed-accent, #62C3D8);
-  --brand-hover:var(--qed-accent-strong, #8CC0CE);
-  --brand-tint:var(--qed-accent-soft, rgba(98,195,216,0.14));
-  --ochre:var(--qed-warning, #F5B942);
-  --carmine:var(--qed-stamp, #FCA5A5);
-  --cobalt:var(--qed-accent, #62C3D8);
-  --paper:var(--bg);
-  --sheet:var(--surface);
-  --border:var(--rule);
-  --blue:var(--cobalt);
-  --teal:var(--brand);
-  --teal-ink:#11172A;
-  --red:var(--carmine);
-}
 .ql *{box-sizing:border-box}
 .ql a{color:inherit;text-decoration:none}
 :where(.ql button){font:inherit;color:inherit;cursor:pointer;background:none;border:0}
@@ -165,14 +156,15 @@ const CSS = `
 @media(max-width:640px){.ql-wrap{padding:0 16px}}
 .ql-muted{color:var(--muted)}
 
-/* Top Bar — Strict 3-Zone Clean Header */
+/* Top Bar — Strict 3-Zone Clean Header (56px) */
 .ql-bar{
   position:sticky;top:0;z-index:25;
-  background:color-mix(in srgb, var(--bg) 95%, transparent);
+  background:color-mix(in srgb, var(--bg) 96%, transparent);
   backdrop-filter:blur(8px);
   border-bottom:1px solid var(--rule);
 }
 .ql-bar-in{display:flex;align-items:center;justify-content:space-between;gap:28px;height:56px}
+@media(max-width:640px){.ql-bar-in{gap:10px}}
 .ql-bar-actions{display:inline-flex;align-items:center;gap:8px;flex-shrink:0}
 .ql-icon-btn{
   display:inline-flex;align-items:center;justify-content:center;
@@ -186,15 +178,15 @@ const CSS = `
   font-family:var(--qed-font-ar, 'IBM Plex Sans Arabic', system-ui, sans-serif);font-weight:700;font-size:16px;
   white-space:nowrap;flex-shrink:0;
 }
-.ql-nav{display:none;align-items:center;gap:28px;font-family:var(--qed-font-ar, 'IBM Plex Sans Arabic', system-ui, sans-serif);font-size:14px;font-weight:500;color:var(--muted)}
-.ql-nav a{white-space:nowrap;flex-shrink:0;padding:4px 0;border-bottom:1.5px solid transparent;transition:color 120ms ease,border-color 120ms ease}
+.ql-nav{display:none;align-items:center;gap:24px;font-family:var(--qed-font-ar, 'IBM Plex Sans Arabic', system-ui, sans-serif);font-size:14px;font-weight:500;color:var(--muted)}
+.ql-nav a{white-space:nowrap;flex-shrink:0;padding:4px 0;border-bottom:2px solid transparent;transition:color 120ms ease,border-color 120ms ease}
 .ql-nav a:hover{color:var(--ink);border-bottom-color:var(--brand)}
 @media(min-width:760px){.ql-nav{display:flex}}
 
 /* Simple, High-Contrast Student Buttons */
 .ql-btn{
   display:inline-flex;align-items:center;justify-content:center;gap:9px;
-  min-height:46px;padding:0 22px;border-radius:3px;
+  min-height:44px;padding:0 22px;border-radius:3px;
   background:var(--brand);border:1px solid var(--brand);color:var(--teal-ink);
   font-family:var(--qed-font-ar, 'IBM Plex Sans Arabic', system-ui, sans-serif);font-weight:600;font-size:15px;
   white-space:nowrap;flex-shrink:0;
@@ -202,9 +194,10 @@ const CSS = `
 }
 .ql-btn:hover:not(:disabled){background:var(--brand-hover);border-color:var(--brand-hover)}
 .ql-btn:disabled{opacity:.48;cursor:not-allowed}
-.ql-btn.ghost{background:var(--surface);color:var(--ink);border:1px solid var(--rule-strong)}
+.ql-btn.ghost{background:var(--surface);color:var(--ink);border:1px solid var(--rule)}
 .ql-btn.ghost:hover:not(:disabled){border-color:var(--brand);color:var(--brand);background:var(--brand-tint)}
-.ql-btn.sm{min-height:34px;padding:0 15px;font-size:13px}
+.ql-btn.sm{min-height:34px;padding:0 14px;font-size:13px}
+@media(max-width:640px){.ql-btn.sm{padding:0 11px;font-size:12.5px}}
 .ql-link{
   font-family:var(--qed-font-ar, 'IBM Plex Sans Arabic', system-ui, sans-serif);font-weight:600;font-size:14px;color:var(--brand);
   border-bottom:1.5px solid color-mix(in srgb, var(--brand) 45%, transparent);padding-bottom:2px;
@@ -213,40 +206,41 @@ const CSS = `
 
 /* SECTION 1: DIRECT STUDENT HERO */
 .ql-hero{padding:44px 0 60px}
-@media(max-width:640px){.ql-hero{padding:26px 0 40px}}
+@media(max-width:640px){.ql-hero{padding:24px 0 36px}}
 .ql-hero-grid{display:grid;gap:36px;align-items:center}
 @media(min-width:940px){.ql-hero-grid{grid-template-columns:1.12fr 0.88fr;gap:52px}}
 
 .ql-kicker{font-family:var(--qed-font-ar, 'IBM Plex Sans Arabic', system-ui, sans-serif);font-size:13px;font-weight:600;color:var(--brand);margin-bottom:10px}
 .ql-h1{
-  font-size:clamp(2rem,3.6vw,3rem);
+  font-size:clamp(1.85rem,3.6vw,3rem);
   line-height:1.25;font-weight:700;letter-spacing:-.01em;
   text-wrap:balance;margin-bottom:14px;
 }
-.ql-lead{font-size:17px;color:var(--muted);max-width:34em;margin-bottom:26px}
+.ql-lead{font-size:16.5px;color:var(--muted);max-width:34em;margin-bottom:24px}
 
 /* Clean Unboxed Grade Picker */
 .ql-picker{border-top:1.5px solid var(--ink);padding-top:18px}
 .ql-tabs{display:inline-flex;gap:22px;border-bottom:1px solid var(--rule);margin-bottom:16px}
 .ql-tabs button{
   font-family:var(--qed-font-ar, 'IBM Plex Sans Arabic', system-ui, sans-serif);font-size:15px;font-weight:600;color:var(--muted);
-  padding:4px 0 9px;margin-bottom:-1px;border-bottom:2px solid transparent;
+  padding:4px 0 9px;margin-bottom:-1px;border-bottom:3px solid transparent;
   white-space:nowrap;flex-shrink:0;transition:color 120ms ease,border-color 120ms ease;
 }
 .ql-tabs button:hover{color:var(--ink)}
-.ql-tabs button[aria-selected=true]{color:var(--brand);border-bottom-color:var(--brand)}
+.ql-tabs button[aria-selected=true]{color:var(--ink);font-weight:700;border-bottom-color:var(--brand)}
 
 .ql-grades{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
 .ql-grade-btn{
-  min-height:40px;padding:0 15px;border-radius:3px;
-  border:1px solid var(--rule-strong);background:var(--surface);color:var(--ink);
+  min-height:40px;padding:6px 15px;border-radius:3px;
+  border:1px solid var(--rule);background:var(--surface);color:var(--ink);
   font-family:var(--qed-font-ar, 'IBM Plex Sans Arabic', system-ui, sans-serif);font-size:14px;font-weight:500;
   white-space:nowrap;transition:border-color 120ms ease,background-color 120ms ease,color 120ms ease;
 }
+@media(max-width:640px){.ql-grade-btn{max-width:100%;white-space:normal;text-align:right;line-height:1.35}}
 .ql-grade-btn:hover{border-color:var(--brand);color:var(--brand);background:var(--brand-tint)}
 .ql-grade-btn.on{border-color:var(--brand);background:var(--brand);color:var(--teal-ink);font-weight:600}
 
-.ql-hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
+.ql-hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px}
 .ql-note{margin-top:12px;font-size:14px;color:var(--muted)}
 
 .ql-photo{
@@ -256,10 +250,10 @@ const CSS = `
 .ql-photo img{width:100%;height:100%;object-fit:cover;display:block}
 
 /* SECTION 2: 3 SIMPLE STEPS */
-.ql-sec{padding:56px 0;border-top:1px solid var(--rule)}
-@media(max-width:640px){.ql-sec{padding:38px 0}}
+.ql-sec{padding:52px 0;border-top:1px solid var(--rule)}
+@media(max-width:640px){.ql-sec{padding:36px 0}}
 .ql-sec.band{background:var(--band)}
-.ql-h2{font-size:clamp(1.45rem,2.4vw,2rem);font-weight:700;line-height:1.35;margin-bottom:24px}
+.ql-h2{font-size:clamp(1.4rem,2.4vw,2rem);font-weight:700;line-height:1.35;margin-bottom:24px}
 
 .ql-steps{display:grid;gap:24px;border-top:1.5px solid var(--ink);padding-top:22px}
 @media(min-width:780px){
@@ -271,7 +265,7 @@ const CSS = `
 }
 .ql-step-n{
   display:block;font-family:'STIX Two Text',serif;font-size:22px;font-weight:700;
-  color:var(--ochre);margin-bottom:6px;font-variant-numeric:tabular-nums;
+  color:var(--brand);margin-bottom:6px;font-variant-numeric:tabular-nums;
 }
 .ql-step h3{font-size:17px;font-weight:700;margin-bottom:6px}
 .ql-step p{font-size:15.5px;color:var(--muted);line-height:1.75}
@@ -283,9 +277,9 @@ const CSS = `
 .ql-demo-picks span{font-family:var(--qed-font-ar, 'IBM Plex Sans Arabic', system-ui, sans-serif);font-size:13px;font-weight:600;color:var(--muted)}
 .ql-demo-picks button{
   padding:3px 0;border-bottom:1.5px solid var(--rule-strong);
-  font-size:15.5px;color:var(--cobalt);transition:border-color 120ms ease,color 120ms ease;
+  font-size:15.5px;color:var(--brand);transition:border-color 120ms ease,color 120ms ease;
 }
-.ql-demo-picks button:hover{border-bottom-color:var(--brand);color:var(--brand)}
+.ql-demo-picks button:hover{border-bottom-color:var(--brand-hover);color:var(--brand-hover)}
 
 .ql-qas{border-top:1px solid var(--rule)}
 .ql-qa{padding:14px 0;border-bottom:1px solid var(--rule)}
@@ -308,9 +302,9 @@ const CSS = `
   display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px;
 }
 .ql-edu-bar{
-  background:var(--surface);border-bottom:1px solid var(--rule-strong);
+  background:var(--surface);border-bottom:1px solid var(--rule);
 }
-.ql-edu-drawer label{min-width:220px;font-family:var(--qed-font-ar, 'IBM Plex Sans Arabic', system-ui, sans-serif);font-size:13.5px;font-weight:600;color:var(--ink)}
+.ql-edu-drawer label{flex:1 1 200px;min-width:0;font-family:var(--qed-font-ar, 'IBM Plex Sans Arabic', system-ui, sans-serif);font-size:13.5px;font-weight:600;color:var(--ink)}
 .ql-edu-drawer input{
   display:block;width:100%;height:40px;margin-top:6px;padding:0 12px;border-radius:3px;
   border:1px solid var(--rule-strong);background:var(--surface);color:var(--ink);font-size:15px;
@@ -514,7 +508,7 @@ export const LandingPortalView: React.FC<LandingPortalViewProps> = ({
       <header className="ql-bar">
         <div className="ql-wrap ql-bar-in">
           <a href="#top" className="ql-brand">
-            <QEDMonogramV2 size={17} />
+            <QEDMonogramV2 size={18} />
           </a>
 
           <nav aria-label="أقسام الصفحة" className="ql-nav">
@@ -529,7 +523,7 @@ export const LandingPortalView: React.FC<LandingPortalViewProps> = ({
                   onOpenTextbook4AM();
                 }}
               >
-                كتاب 4AM الرقمي
+                كتاب <bdi dir="ltr">4AM</bdi> الرقمي
               </a>
             )}
             {onOpenTextbook1AS && (
@@ -540,7 +534,7 @@ export const LandingPortalView: React.FC<LandingPortalViewProps> = ({
                   onOpenTextbook1AS();
                 }}
               >
-                كتاب 1AS الرقمي
+                كتاب <bdi dir="ltr">1AS</bdi> الرقمي
               </a>
             )}
             {onOpenTextbook2AS && (
@@ -551,7 +545,7 @@ export const LandingPortalView: React.FC<LandingPortalViewProps> = ({
                   onOpenTextbook2AS();
                 }}
               >
-                كتاب 2AS الرقمي
+                كتاب <bdi dir="ltr">2AS</bdi> الرقمي
               </a>
             )}
           </nav>
@@ -564,15 +558,6 @@ export const LandingPortalView: React.FC<LandingPortalViewProps> = ({
               aria-expanded={educatorOpen}
             >
               بوابة الدخول
-            </button>
-            <button
-              type="button"
-              className="ql-icon-btn"
-              onClick={onToggleDark}
-              title={darkMode ? 'الوضع النهاري' : 'الوضع الليلي'}
-              aria-label={darkMode ? 'الوضع النهاري' : 'الوضع الليلي'}
-            >
-              <Contrast size={15} />
             </button>
             <button
               type="button"
@@ -612,8 +597,8 @@ export const LandingPortalView: React.FC<LandingPortalViewProps> = ({
                         fontSize: 13,
                         fontWeight: 700,
                         border: '1px solid var(--rule-strong)',
-                        background: loginRole === 'teacher' ? 'var(--brand,#25788C)' : 'transparent',
-                        color: loginRole === 'teacher' ? 'var(--teal-ink,#fff)' : 'inherit',
+                        background: loginRole === 'teacher' ? 'var(--brand, #1F6F80)' : 'transparent',
+                        color: loginRole === 'teacher' ? 'var(--teal-ink, #FFFFFF)' : 'inherit',
                         cursor: 'pointer',
                       }}
                     >
@@ -631,8 +616,8 @@ export const LandingPortalView: React.FC<LandingPortalViewProps> = ({
                         fontSize: 13,
                         fontWeight: 700,
                         border: '1px solid var(--rule-strong)',
-                        background: loginRole === 'admin' ? 'var(--brand,#25788C)' : 'transparent',
-                        color: loginRole === 'admin' ? 'var(--teal-ink,#fff)' : 'inherit',
+                        background: loginRole === 'admin' ? 'var(--brand, #1F6F80)' : 'transparent',
+                        color: loginRole === 'admin' ? 'var(--teal-ink, #FFFFFF)' : 'inherit',
                         cursor: 'pointer',
                       }}
                     >
@@ -756,16 +741,29 @@ export const LandingPortalView: React.FC<LandingPortalViewProps> = ({
                   </div>
 
                   <div className="ql-grades" role="group" aria-label="اختر سنتك الدراسية">
-                    {cycleTracks.map((tr) => (
-                      <button
-                        key={tr.track}
-                        type="button"
-                        className={`ql-grade-btn ${selectedTrack === tr.track ? 'on' : ''}`}
-                        onClick={() => setSelectedTrack(tr.track)}
-                      >
-                        {tr.shortLabelAr}
-                      </button>
-                    ))}
+                    {cycleTracks.map((tr) => {
+                      const isOn = selectedTrack === tr.track;
+                      const accent = getTrackLevelAccent(tr.track);
+                      return (
+                        <button
+                          key={tr.track}
+                          type="button"
+                          className={`ql-grade-btn ${isOn ? 'on' : ''}`}
+                          style={
+                            isOn && accent
+                              ? {
+                                  backgroundColor: accent.bg,
+                                  borderColor: accent.border,
+                                  color: accent.text,
+                                }
+                              : undefined
+                          }
+                          onClick={() => setSelectedTrack(tr.track)}
+                        >
+                          {tr.shortLabelAr}
+                        </button>
+                      );
+                    })}
                   </div>
 
                   <div className="ql-hero-actions">
@@ -782,10 +780,13 @@ export const LandingPortalView: React.FC<LandingPortalViewProps> = ({
                       <button
                         type="button"
                         className="ql-btn ghost"
+                        style={{ borderInlineStart: '3px solid #34786F' }}
                         onClick={() => onOpenTextbook4AM()}
                       >
                         <BookOpen size={16} />
-                        <span>كتاب 4AM الرقمي (170 صفحة)</span>
+                        <span>
+                          كتاب <bdi dir="ltr">4AM</bdi> الرقمي (170 صفحة)
+                        </span>
                       </button>
                     )}
 
@@ -793,10 +794,13 @@ export const LandingPortalView: React.FC<LandingPortalViewProps> = ({
                       <button
                         type="button"
                         className="ql-btn ghost"
+                        style={{ borderInlineStart: '3px solid #47609F' }}
                         onClick={() => onOpenTextbook1AS()}
                       >
                         <BookOpen size={16} />
-                        <span>كتاب 1AS الرقمي (279 صفحة)</span>
+                        <span>
+                          كتاب <bdi dir="ltr">1AS</bdi> الرقمي (279 صفحة)
+                        </span>
                       </button>
                     )}
 
@@ -805,10 +809,13 @@ export const LandingPortalView: React.FC<LandingPortalViewProps> = ({
                         <button
                           type="button"
                           className="ql-btn ghost"
+                          style={{ borderInlineStart: '3px solid #4A7337' }}
                           onClick={() => onOpenTextbook2AS()}
                         >
                           <BookOpen size={16} />
-                          <span>كتاب 2AS الرقمي (387 صفحة)</span>
+                          <span>
+                            كتاب <bdi dir="ltr">2AS</bdi> الرقمي (387 صفحة)
+                          </span>
                         </button>
                       )}
 
@@ -963,11 +970,6 @@ export const LandingPortalView: React.FC<LandingPortalViewProps> = ({
               >
                 {copiedLink ? <Check size={14} /> : <Copy size={14} />}
                 <span>{copiedLink ? 'نُسخ الرابط' : 'نسخ رابط الاختبار'}</span>
-              </button>
-
-              <button type="button" className="ql-foot-btn" onClick={onToggleDark}>
-                <Contrast size={14} />
-                <span>{darkMode ? 'الوضع النهاري' : 'الوضع الليلي'}</span>
               </button>
             </div>
           </div>

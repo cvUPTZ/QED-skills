@@ -86,27 +86,17 @@ export default function App() {
     nonce: number;
   } | null>(null);
 
-  const [darkMode, setDarkMode] = useState<boolean>(() => {
-    try {
-      return localStorage.getItem(THEME_STORAGE_KEY) === 'dark';
-    } catch {
-      return false;
-    }
-  });
+  // Unified design system (design/DESIGN.md): Light only (#FAF9F6 paper).
+  const [darkMode] = useState<boolean>(false);
 
   useEffect(() => {
-    const root = document.documentElement;
-    if (darkMode) {
-      root.classList.add('dark');
-    } else {
-      root.classList.remove('dark');
-    }
+    document.documentElement.classList.remove('dark');
     try {
-      localStorage.setItem(THEME_STORAGE_KEY, darkMode ? 'dark' : 'light');
+      localStorage.setItem(THEME_STORAGE_KEY, 'light');
     } catch {
       // ignore storage errors
     }
-  }, [darkMode]);
+  }, []);
 
   useEffect(() => {
     const onHashChange = () => {
@@ -247,7 +237,7 @@ export default function App() {
         onOpenTextbook2AS={(pageId) => navigateToTextbook2AS(pageId, 'landing')}
         onEnterTeacherPortal={navigateToTeacherPortal}
         darkMode={darkMode}
-        onToggleDark={() => setDarkMode((d) => !d)}
+        onToggleDark={() => {}}
       />
     );
   }
@@ -259,7 +249,7 @@ export default function App() {
     return (
       <TeacherPortalView
         darkMode={darkMode}
-        onToggleDark={() => setDarkMode((d) => !d)}
+        onToggleDark={() => {}}
         onBackLanding={() => navigateToLanding(true)}
         onOpenTextbook4AM={() => navigateToTextbook4AM(undefined, 'landing')}
         onOpenTextbook1AS={() => navigateToTextbook1AS(undefined, 'landing')}
@@ -274,7 +264,7 @@ export default function App() {
       <Textbook2ASViewer
         initialPageId={textbookPageId}
         darkMode={darkMode}
-        onToggleDark={() => setDarkMode((d) => !d)}
+        onToggleDark={() => {}}
         onBack={() => {
           if (textbookReturnPortal === 'student') {
             navigateToStudentDiagnostic('2AS-SCI');
@@ -293,7 +283,7 @@ export default function App() {
       <Textbook1ASViewer
         initialPageId={textbookPageId}
         darkMode={darkMode}
-        onToggleDark={() => setDarkMode((d) => !d)}
+        onToggleDark={() => {}}
         onBack={() =>
           textbookReturnPortal === 'student'
             ? navigateToStudentDiagnostic('1AS-ST')
@@ -313,7 +303,7 @@ export default function App() {
       <Textbook4AMViewer
         initialPageId={textbookPageId}
         darkMode={darkMode}
-        onToggleDark={() => setDarkMode((d) => !d)}
+        onToggleDark={() => {}}
         onBack={() =>
           textbookReturnPortal === 'student'
             ? navigateToStudentDiagnostic('4AM')
@@ -334,7 +324,7 @@ export default function App() {
       <StudentDiagnosticPortal
         initialTrack={studentInitialTrack}
         darkMode={darkMode}
-        onToggleDark={() => setDarkMode((d) => !d)}
+        onToggleDark={() => {}}
         onNavigateLanding={() => navigateToLanding(false)}
         onOpenTextbook4AM={(pageId) => navigateToTextbook4AM(pageId, 'student')}
         onOpenTextbook1AS={(pageId) => navigateToTextbook1AS(pageId, 'student')}
@@ -358,7 +348,7 @@ export default function App() {
         onOpenTextbook2AS={(pageId) => navigateToTextbook2AS(pageId, 'landing')}
         onEnterTeacherPortal={navigateToTeacherPortal}
         darkMode={darkMode}
-        onToggleDark={() => setDarkMode((d) => !d)}
+        onToggleDark={() => {}}
       />
     );
   }
@@ -366,7 +356,7 @@ export default function App() {
   return (
     <Suspense
       fallback={
-        <div className="flex min-h-screen items-center justify-center gap-3 bg-[#FAF8F3] text-[#17161B] dark:bg-[#0A0E1A] dark:text-[#F3F4F6]">
+        <div className="flex min-h-screen items-center justify-center gap-3 bg-[#FAF9F6] text-[#14201A]">
           <Loader2 className="h-5 w-5 animate-spin" />
           <span>جاري فتح استوديو الأستاذ…</span>
         </div>
@@ -375,7 +365,7 @@ export default function App() {
       <EducatorStudioShell
         educatorToken={educatorToken}
         darkMode={darkMode}
-        onToggleDark={() => setDarkMode((d) => !d)}
+        onToggleDark={() => {}}
         onExitStudio={() => navigateToLanding(true)}
         onOpenStudentPortal={(trackId) => navigateToStudentDiagnostic(trackId)}
         initialIntent={studioInitialIntent}

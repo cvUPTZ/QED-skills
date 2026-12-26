@@ -11,37 +11,39 @@
    ========================================================================= */
 
 .qv2 {
-  --paper: #E5E3DC;
+  --paper: #FAF9F6;
   --sheet: #FFFFFF;
-  --desk: #FAF9F5;
-  --band: #F4F5F2;
-  --ink: #1B1B1A;
-  --muted: #4C4B47;
-  --border: #D4D1C7;
-  --border-strong: #B8B4A8;
-  --brand: #25788C;
-  --brand-hover: #1B5E6F;
-  --brand-soft: #E5F3F6;
+  --desk: #FAF9F6;
+  --band: #EBE5DC;
+  --ink: #14201A;
+  --muted: #5C655F;
+  --border: #DDD9D0;
+  --border-strong: #C5BFB4;
+  --brand: #1F6F80;
+  --brand-hover: #175866;
+  --brand-soft: #E3F1F4;
   --brand-ink: #FFFFFF;
-  --teal: #2D6A4F;
+  --teal: #228055;
   --teal-ink: #FFFFFF;
-  --teal-soft: #D7EED8;
-  --red: #C83E2B;
+  --teal-soft: #DCF2E7;
+  --red: #C8372D;
   --red-soft: #FCE2DF;
   --amber: #8A4B08;
   --amber-soft: #F7F2D9;
-  --blue: #25788C;
-  --rule: rgba(27, 27, 26, 0.14);
+  --blue: #1F6F80;
+  --rule: rgba(20, 32, 26, 0.14);
 
-  /* Official 4AM Textbook Chapter-Opener Tokens (from public/textbook-4am/css/tokens.css) */
-  --opener-bg: #D4E6EB;
-  --opener-red: #C83E2B;
-  --opener-red-hover: #A93221;
-  --opener-peach-head: #DFA67C;
-  --opener-peach-bg: #F6DFC9;
-  --opener-challenge-bg: #BDD3DC;
-  --opener-bio-border: #B7CED6;
-  --opener-challenge-border: #9EBCC7;
+  /* Official 4AM Level Cover Tokens (design/DESIGN.md & Levels.png: #34786F + #E8E27A) */
+  --level-cover: #34786F;
+  --level-rule: #E8E27A;
+  --opener-bg: #E2ECEA;
+  --opener-red: #34786F;
+  --opener-red-hover: #285F58;
+  --opener-peach-head: #34786F;
+  --opener-peach-bg: #F3F7F6;
+  --opener-challenge-bg: #D5E5E2;
+  --opener-bio-border: #B5CFCB;
+  --opener-challenge-border: #9CC0BA;
 
   /* Unified QED Arabic UI Font Token */
   --font-ar: var(--qed-font-ar, 'IBM Plex Sans Arabic', 'Tahoma', 'Segoe UI', sans-serif);
@@ -91,21 +93,25 @@
   --opener-challenge-border: #3B5466;
 }
 
-/* ==================== COHESIVE PER-TEXTBOOK COVER THEMES ==================== */
-/* 2AS — Official ONPS Emerald Green Cover (public/2as-st/css/tokens.css) */
+/* ==================== COHESIVE PER-TEXTBOOK COVER THEMES (design/DESIGN.md) ==================== */
+/* Buttons stay Action Teal (#1F6F80); level colours apply to covers & book headers. */
+
+/* 2AS — Official Level Green (#4A7337) + Rule Yellow (#E8E27A) */
 .qv2[data-book-theme='2as'] {
-  --brand: #1E7A4C;
-  --brand-hover: #165D39;
-  --brand-soft: #DCECE8;
-  --blue: #1E7A4C;
-  --opener-bg: #DCECE8;
-  --opener-red: #1E7A4C;
-  --opener-red-hover: #165D39;
-  --opener-peach-head: #4A9A78;
-  --opener-peach-bg: #EEF6F4;
-  --opener-challenge-bg: #D0E5DF;
-  --opener-bio-border: #A9CFC2;
-  --opener-challenge-border: #8BBCA9;
+  --level-cover: #4A7337;
+  --level-rule: #E8E27A;
+  --brand: #1F6F80;
+  --brand-hover: #175866;
+  --brand-soft: #E3F1F4;
+  --blue: #1F6F80;
+  --opener-bg: #E5EFE0;
+  --opener-red: #4A7337;
+  --opener-red-hover: #3B5C2B;
+  --opener-peach-head: #4A7337;
+  --opener-peach-bg: #F2F6F0;
+  --opener-challenge-bg: #DAE8D3;
+  --opener-bio-border: #B9D1AE;
+  --opener-challenge-border: #A3C296;
 }
 
 .dark .qv2[data-book-theme='2as'] {
@@ -123,20 +129,22 @@
   --opener-challenge-border: #33634D;
 }
 
-/* 1AS — Official ONPS Sky-Slate, Academic Navy & Magenta (public/1as-st/css/tokens.css) */
+/* 1AS — Official Level Blue (#47609F) + Rule Yellow (#E8E27A) */
 .qv2[data-book-theme='1as'] {
-  --brand: #1B3B6F;
-  --brand-hover: #132C54;
-  --brand-soft: #DCE6F2;
-  --blue: #1B3B6F;
-  --opener-bg: #D8E8EE;
-  --opener-red: #B83B78;
-  --opener-red-hover: #972B60;
-  --opener-peach-head: #6CA6B8;
-  --opener-peach-bg: #EEF5F8;
-  --opener-challenge-bg: #CBE0E8;
-  --opener-bio-border: #A9C7D3;
-  --opener-challenge-border: #8FB6C6;
+  --level-cover: #47609F;
+  --level-rule: #E8E27A;
+  --brand: #1F6F80;
+  --brand-hover: #175866;
+  --brand-soft: #E3F1F4;
+  --blue: #1F6F80;
+  --opener-bg: #E4E9F5;
+  --opener-red: #47609F;
+  --opener-red-hover: #384D80;
+  --opener-peach-head: #47609F;
+  --opener-peach-bg: #F2F4FA;
+  --opener-challenge-bg: #D7E0F1;
+  --opener-bio-border: #B4C2E0;
+  --opener-challenge-border: #9EB0D6;
 }
 
 .dark .qv2[data-book-theme='1as'] {
@@ -154,20 +162,22 @@
   --opener-challenge-border: #38556B;
 }
 
-/* 3AS (BAC) — Deep Academic Navy & Amber Gold */
+/* 3AS (BAC) — Official Level Sage (#C6C8B5) with Dark Ink (#14201A) & Proof Red (#C8372D) */
 .qv2[data-book-theme='3as'] {
-  --brand: #1E3A5F;
-  --brand-hover: #142843;
-  --brand-soft: #DDE5F0;
-  --blue: #1E3A5F;
-  --opener-bg: #DDE5F0;
-  --opener-red: #1E3A5F;
-  --opener-red-hover: #142843;
-  --opener-peach-head: #B88625;
-  --opener-peach-bg: #F6EFE0;
-  --opener-challenge-bg: #CFDCEB;
-  --opener-bio-border: #AEBFDB;
-  --opener-challenge-border: #96AED0;
+  --level-cover: #C6C8B5;
+  --level-rule: #C8372D;
+  --brand: #1F6F80;
+  --brand-hover: #175866;
+  --brand-soft: #E3F1F4;
+  --blue: #1F6F80;
+  --opener-bg: #E8E9DF;
+  --opener-red: #C8372D;
+  --opener-red-hover: #A52C23;
+  --opener-peach-head: #C6C8B5;
+  --opener-peach-bg: #F5F5F0;
+  --opener-challenge-bg: #DEDFD2;
+  --opener-bio-border: #C6C8B5;
+  --opener-challenge-border: #B3B5A0;
 }
 
 .dark .qv2[data-book-theme='3as'] {
@@ -253,14 +263,14 @@
 
 /* ==================== CLEAN SINGLE-ROW ARCHIVAL TOP BAR (44px) ==================== */
 .qv2-topbar {
-  height: 44px;
-  flex: 0 0 44px;
+  height: 56px;
+  flex: 0 0 56px;
   position: sticky;
   top: 0;
   z-index: 40;
   background: var(--desk);
   border-bottom: 1px solid var(--border);
-  padding: 0 16px;
+  padding: 0 20px;
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
@@ -417,6 +427,28 @@
   white-space: nowrap;
 }
 
+.qv2-prog-segments {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: 148px;
+}
+
+.qv2-prog-seg {
+  flex: 1;
+  height: 5px;
+  background: var(--border);
+  transition: background-color 180ms ease;
+}
+
+.qv2-prog-seg.done {
+  background: var(--teal);
+}
+
+.qv2-prog-seg.now {
+  background: #E8E27A;
+}
+
 .qv2-prog-track {
   width: 112px;
   height: 4px;
@@ -427,7 +459,7 @@
 
 .qv2-prog-fill {
   height: 100%;
-  background: var(--brand);
+  background: var(--teal);
   transition: width 220ms ease;
 }
 
@@ -2088,53 +2120,60 @@
   padding: 28px 32px;
 }
 
-/* ==================== 4AM TEXTBOOK CHAPTER-OPENER SETUP PAGE ==================== */
+/* ==================== UNIFIED EDITORIAL SETUP PAGE (design/Main.png) ==================== */
 .qv2-sheet.qv2-opener-sheet {
-  background: var(--opener-bg);
-  border: 1px solid var(--opener-challenge-border);
+  background: var(--paper);
+  border: 1px solid var(--border);
   border-radius: 0;
   box-shadow: none;
-  padding: 24px 28px 28px;
+  padding: 0;
+  overflow: hidden;
 }
 
 .qv2-opener-header {
   display: flex;
-  align-items: stretch;
-  margin-bottom: 18px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 28px;
+  background: var(--level-cover, #34786F);
+  border-bottom: 3px solid var(--level-rule, #E8E27A);
+  margin-bottom: 0;
+}
+
+.qv2[data-book-theme='3as'] .qv2-opener-header {
+  color: #14201A;
 }
 
 .qv2-opener-num {
-  width: 64px;
-  min-height: 58px;
-  flex-shrink: 0;
-  background: var(--opener-red);
-  color: #FFFFFF;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 0;
+  display: none;
 }
 
 .qv2-opener-title-bar {
   flex: 1;
-  background: var(--sheet);
-  color: var(--opener-red);
-  display: flex;
-  align-items: center;
-  padding: 10px 22px;
-  border-top-left-radius: 34px;
-  border-bottom-left-radius: 34px;
-  border-top-right-radius: 0;
-  border-bottom-right-radius: 0;
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
 }
 
 .qv2-opener-h1 {
-  font-family: var(--font-ar);
-  font-size: clamp(1.35rem, 2.3vw, 1.75rem);
-  font-weight: 900;
+  font-family: var(--qed-font-print, 'Amiri', Georgia, serif);
+  font-size: clamp(1.6rem, 2.8vw, 2.15rem);
+  font-weight: 700;
   line-height: 1.3;
-  color: var(--opener-red);
+  color: #FFFFFF;
   margin: 0;
+}
+
+.qv2[data-book-theme='3as'] .qv2-opener-h1 {
+  color: #C8372D;
+}
+
+.qv2-opener-sheet > :not(.qv2-opener-header) {
+  margin-inline: 28px;
+}
+
+.qv2-opener-sheet > :nth-child(2) {
+  margin-top: 22px;
 }
 
 .qv2-opener-year-box {
@@ -2143,111 +2182,188 @@
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding: 12px 16px;
+  padding: 14px 16px;
   background: var(--sheet);
-  border: 1px solid var(--opener-bio-border);
+  border: 1px solid var(--border);
   border-radius: 0;
   box-shadow: none;
 }
 
 .qv2-opener-challenge-box {
   margin-top: 18px;
-  padding: 16px 18px;
-  background: var(--opener-challenge-bg);
-  border: 1px solid var(--opener-challenge-border);
+  padding: 18px 0 0;
+  background: transparent;
+  border: none;
+  border-top: 1px solid var(--border);
   border-radius: 0;
   box-shadow: none;
 }
 
 .qv2-opener-challenge-box .qv2-h2 {
-  color: var(--opener-red);
-  font-weight: 800;
+  color: var(--ink);
+  font-weight: 700;
 }
 
 .qv2-opener-sheet .qv2-text-input {
   background: var(--sheet);
-  border: 1px solid var(--opener-bio-border);
-  border-radius: 0;
+  border: 1px solid var(--border);
+  border-radius: 3px;
   box-shadow: none;
 }
 
 .qv2-opener-sheet .qv2-text-input:focus {
-  border-color: var(--opener-red);
+  border-color: var(--brand);
   box-shadow: none;
 }
 
 .qv2-opener-sheet .qv2-scope-btn {
   background: var(--sheet);
-  border: 1px solid var(--opener-bio-border);
-  border-radius: 0;
+  border: 1px solid var(--border);
+  border-radius: 3px;
   box-shadow: none;
 }
 
 .qv2-opener-sheet .qv2-scope-btn:hover {
-  border-color: var(--opener-peach-head);
+  border-color: var(--brand);
 }
 
 .qv2-opener-sheet .qv2-scope-btn.on {
-  background: var(--opener-peach-bg);
-  border: 1px solid var(--opener-peach-head);
+  background: #EBE5DC;
+  border: 1px solid var(--border-strong);
+  border-inline-start: 3px solid var(--brand);
   box-shadow: none;
 }
 
 .qv2-opener-sheet .qv2-scope-btn.on b {
-  color: var(--opener-red);
+  color: var(--ink);
 }
 
 .qv2-opener-sheet .qv2-btn-pri {
-  background: var(--opener-red);
-  border: 1px solid var(--opener-red);
+  background: var(--brand);
+  border: 1px solid var(--brand);
   color: #FFFFFF;
-  border-radius: 0;
+  border-radius: 3px;
   box-shadow: none;
 }
 
 .qv2-opener-sheet .qv2-btn-pri:hover:not(:disabled) {
-  background: var(--opener-red-hover);
-  border-color: var(--opener-red-hover);
+  background: var(--brand-hover);
+  border-color: var(--brand-hover);
 }
 
 .qv2-opener-sheet .qv2-btn-outline {
-  background: var(--sheet);
-  border: 1px solid var(--opener-challenge-border);
-  color: var(--ink);
+  background: transparent;
+  border: none;
+  color: var(--brand);
+  text-decoration: underline;
+  text-underline-offset: 4px;
   border-radius: 0;
   box-shadow: none;
+  padding-inline: 6px;
 }
 
 .qv2-opener-sheet .qv2-btn-outline:hover:not(:disabled) {
-  border-color: var(--opener-red);
-  color: var(--opener-red);
-  background: var(--sheet);
+  color: var(--brand-hover);
+  background: transparent;
 }
 
 .qv2-opener-sheet .qv2-unit-btn,
 .qv2-opener-sheet .qv2-track-btn {
-  border-radius: 0;
+  border-radius: 3px;
   background: var(--sheet);
-  border: 1px solid var(--opener-bio-border);
+  border: 1px solid var(--border);
   box-shadow: none;
 }
 
 .qv2-opener-sheet .qv2-unit-btn.on,
 .qv2-opener-sheet .qv2-track-btn.on {
-  background: var(--opener-peach-bg);
-  border-color: var(--opener-peach-head);
-  color: var(--opener-red);
+  background: #EBE5DC;
+  border-color: var(--brand);
+  color: var(--ink);
+  font-weight: 700;
 }
 
 .qv2-opener-actions {
-  margin-top: 20px;
+  margin-top: 22px;
+  margin-bottom: 24px;
   padding-top: 16px;
-  border-top: 1px solid var(--opener-challenge-border);
+  border-top: 1px solid var(--border);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: flex-end;
-  gap: 10px;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* ==================== UNIFIED RESULT BANNER (design/Result.png) ==================== */
+.qv2-result-banner {
+  background: #228055;
+  color: #FFFFFF;
+  padding: 22px 26px;
+  border-bottom: 3px solid #E8E27A;
+  margin-bottom: 18px;
+}
+
+.qv2-result-banner h1 {
+  font-family: var(--font-ar);
+  font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+  font-weight: 700;
+  color: #FFFFFF;
+  margin: 0 0 6px;
+}
+
+.qv2-result-banner p {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.9);
+  margin: 0;
+}
+
+.qv2-result-summary-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 14px;
+  font-size: 13.5px;
+  color: var(--ink);
+}
+
+.qv2-skill-sq {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  vertical-align: -1px;
+  margin-inline-end: 6px;
+  flex-shrink: 0;
+}
+
+.qv2-skill-sq.mastered {
+  background: #228055;
+  border: 1.5px solid #228055;
+}
+
+.qv2-skill-sq.assisted {
+  background: linear-gradient(to top, #228055 50%, #FFFFFF 50%);
+  border: 1.5px solid #228055;
+}
+
+.qv2-skill-sq.review {
+  background: #FFFFFF;
+  border: 1.5px solid #C8372D;
+}
+
+@media (max-width: 640px) {
+  .qv2-opener-header {
+    padding: 16px 18px;
+  }
+  .qv2-opener-sheet > :not(.qv2-opener-header) {
+    margin-inline: 16px;
+  }
+  .qv2-result-banner {
+    padding: 16px 18px;
+  }
 }
 
 .qv2-h1 {
@@ -2453,6 +2569,7 @@
     flex: 0 0 auto;
   }
 
+  .qv2-prog-segments,
   .qv2-prog-track,
   .qv2-hide-sm {
     display: none !important;

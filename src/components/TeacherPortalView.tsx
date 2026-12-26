@@ -1,12 +1,11 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { QEDMonogramV2 } from './QEDBrandMark';
 import {
   AlertTriangle,
   ArrowRight,
   BookOpen,
   Check,
   CheckCircle2,
-  ClipboardCheck,
-  Contrast,
   FileText,
   LogOut,
   RefreshCw,
@@ -398,7 +397,7 @@ export const TeacherPortalView: React.FC<TeacherPortalViewProps> = ({
 
   if (loadingStatus) {
     return (
-      <div dir="rtl" className="min-h-screen bg-[#FAF9F5] p-8 text-xs text-[#5C5A54] dark:bg-[#12151C] dark:text-[#9BA5BE]">
+      <div dir="rtl" className="min-h-screen bg-[#FAF9F6] p-8 text-xs text-[#5C655F]">
         جاري التحقق من جلسة الأستاذ...
       </div>
     );
@@ -408,38 +407,24 @@ export const TeacherPortalView: React.FC<TeacherPortalViewProps> = ({
     return (
       <div
         dir="rtl"
-        className="min-h-screen bg-[#FAF9F5] text-[#1B1B1A] dark:bg-[#12151C] dark:text-[#F1EFEA]"
+        className="min-h-screen bg-[#FAF9F6] text-[#14201A]"
         style={{ fontFamily: "'IBM Plex Sans Arabic', 'Cairo', 'Tahoma', sans-serif" }}
       >
         {/* Top Bar */}
-        <header className="sticky top-0 z-20 border-b border-[#D4D1C7] bg-[#FAF9F5]/95 backdrop-blur dark:border-[#232732] dark:bg-[#12151C]/95">
-          <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-3">
+        <header className="sticky top-0 z-20 h-14 border-b border-[#DDD9D0] bg-[#FAF9F6]">
+          <div className="mx-auto flex h-full max-w-6xl items-center justify-between gap-3 px-4 sm:px-5">
             <div className="flex items-center gap-3">
-              <span
-                className="inline-flex items-center gap-1.5 font-mono text-xs font-extrabold tracking-widest"
-                dir="ltr"
-              >
-                <span className="inline-block h-2.5 w-2.5 bg-[#C83E2B]" />
-                QED
-              </span>
-              <span className="text-[#D4D1C7] dark:text-[#232732]">|</span>
-              <span className="text-xs font-extrabold text-[#25788C] dark:text-[#62C3D8]">
-                بوابة الأستاذ
+              <QEDMonogramV2 size={18} />
+              <span className="text-[#DDD9D0]">|</span>
+              <span className="text-[14px] font-bold text-[#14201A]">
+                فضاء الأستاذ
               </span>
             </div>
             <div className="flex items-center gap-3">
               <button
                 type="button"
-                onClick={onToggleDark}
-                className="border border-[#D4D1C7] p-1.5 hover:border-[#25788C] dark:border-[#232732]"
-                title="تبديل المظهر"
-              >
-                <Contrast className="h-3.5 w-3.5" />
-              </button>
-              <button
-                type="button"
                 onClick={onBackLanding}
-                className="inline-flex items-center gap-1 text-xs font-bold text-[#5C5A54] hover:text-[#1B1B1A] dark:text-[#9BA5BE] dark:hover:text-[#F1EFEA]"
+                className="inline-flex items-center gap-1 text-xs font-bold text-[#5C655F] hover:text-[#14201A]"
               >
                 <ArrowRight className="h-3.5 w-3.5" />
                 <span>الرئيسية</span>
@@ -448,20 +433,20 @@ export const TeacherPortalView: React.FC<TeacherPortalViewProps> = ({
           </div>
         </header>
 
-        <main className="mx-auto max-w-6xl px-5 py-8">
+        <main className="mx-auto max-w-6xl px-4 py-8 sm:px-5">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
             {/* Sticky Login Column */}
             <aside className="lg:sticky lg:top-20 lg:col-span-4">
-              <div className="border-t-2 border-[#25788C] pt-5 dark:border-[#62C3D8]">
-                <h1 className="text-xl font-extrabold tracking-tight">دخول فضاء الأستاذ</h1>
-                <p className="mt-1.5 text-sm leading-relaxed text-[#5C5A54] dark:text-[#9BA5BE]">
+              <div className="border-t-2 border-[#1F6F80] pt-5">
+                <h1 className="text-xl font-extrabold tracking-tight text-[#14201A]">دخول فضاء الأستاذ</h1>
+                <p className="mt-1.5 text-sm leading-relaxed text-[#5C655F]">
                   أدخل رمز الدعوة الخاص بك للوصول إلى كتبك الرقمية والتشخيص وأداة تحكيم التمارين.
                 </p>
                 <form onSubmit={(e) => void handleCodeUnlock(e)} className="mt-5 space-y-3">
                   <div>
                     <label
                       htmlFor="teacher-code-input"
-                      className="mb-1.5 block text-xs font-bold text-[#5C5A54] dark:text-[#9BA5BE]"
+                      className="mb-1.5 block text-xs font-bold text-[#5C655F]"
                     >
                       رمز الدعوة
                     </label>
@@ -476,18 +461,18 @@ export const TeacherPortalView: React.FC<TeacherPortalViewProps> = ({
                       }}
                       placeholder="QED-TCH-XXXXXX"
                       autoFocus
-                      className="w-full border border-[#B8B4A8] bg-white px-3 py-2.5 font-mono text-sm font-bold focus:border-[#25788C] focus:outline-none dark:border-[#334155] dark:bg-[#14171F]"
+                      className="w-full border border-[#DDD9D0] bg-[#FFFFFF] px-3 py-2.5 font-mono text-sm font-bold text-[#14201A] focus:border-[#1F6F80] focus:outline-none"
                     />
                   </div>
                   {unlockError && (
-                    <div className="text-xs font-bold text-[#C83E2B] dark:text-[#FCA5A5]">
+                    <div className="text-xs font-bold text-[#C8372D]">
                       {unlockError}
                     </div>
                   )}
                   <button
                     type="submit"
                     disabled={unlockBusy}
-                    className="w-full border border-[#25788C] bg-[#25788C] py-2.5 text-sm font-extrabold text-white hover:bg-[#1D6375] disabled:opacity-50 dark:border-[#62C3D8] dark:bg-[#62C3D8] dark:text-[#0E1117]"
+                    className="w-full border border-[#1F6F80] bg-[#1F6F80] py-2.5 text-sm font-extrabold text-white hover:bg-[#175866] disabled:opacity-50"
                   >
                     {unlockBusy ? 'جاري التحقق...' : 'دخول إلى ملفي'}
                   </button>
@@ -496,22 +481,22 @@ export const TeacherPortalView: React.FC<TeacherPortalViewProps> = ({
             </aside>
 
             {/* Important Teacher Guide Column */}
-            <article className="border-t border-[#D4D1C7] pt-6 dark:border-[#232732] lg:col-span-8 lg:border-r lg:border-t-0 lg:pr-10 lg:pt-0">
-              <div className="border-b-2 border-[#1B1B1A] pb-4 dark:border-[#F1EFEA]">
-                <p className="text-xs font-extrabold tracking-wide text-[#C83E2B] dark:text-[#FCA5A5]">
+            <article className="border-t border-[#DDD9D0] pt-6 lg:col-span-8 lg:border-r lg:border-t-0 lg:pr-10 lg:pt-0">
+              <div className="border-b-2 border-[#14201A] pb-4">
+                <p className="text-xs font-extrabold tracking-wide text-[#C8372D]">
                   توضيح هام قبل الدخول
                 </p>
-                <h2 className="mt-1 text-2xl font-extrabold leading-snug">
+                <h2 className="mt-1 text-2xl font-extrabold leading-snug text-[#14201A]">
                   دليل الأستاذ المبسط: مشروع QED وبيداغوجيا التشخيص
                 </h2>
               </div>
 
               {/* Section 1 */}
-              <section className="border-b border-[#D4D1C7] py-6 dark:border-[#232732]">
-                <h3 className="text-base font-extrabold text-[#25788C] dark:text-[#62C3D8]">
+              <section className="border-b border-[#DDD9D0] py-6">
+                <h3 className="text-base font-extrabold text-[#1F6F80]">
                   1. ما هو مشروع QED باختصار؟
                 </h3>
-                <p className="mt-2.5 text-[15px] leading-8 text-[#1B1B1A] dark:text-[#E5E7EB]">
+                <p className="mt-2.5 text-[15px] leading-8 text-[#14201A]">
                   مشروع QED هو أداة مساعدة لأستاذ الرياضيات في التعليم الثانوي (مثل 1AS-ST)، تهدف
                   إلى تحويل الفروض والتقويمات من «نقطة نهائية فقط» إلى خريطة واضحة للفهم والتعثّر،
                   ثم ربط كل تلميذ بخطوة علاجية مناسبة وتحقّق لاحق من بقاء الأثر.
@@ -519,64 +504,64 @@ export const TeacherPortalView: React.FC<TeacherPortalViewProps> = ({
               </section>
 
               {/* Section 2 */}
-              <section className="border-b border-[#D4D1C7] py-6 dark:border-[#232732]">
-                <h3 className="text-base font-extrabold text-[#25788C] dark:text-[#62C3D8]">
+              <section className="border-b border-[#DDD9D0] py-6">
+                <h3 className="text-base font-extrabold text-[#1F6F80]">
                   2. الفرق العملي بين السؤال العادي والسؤال التشخيصي
                 </h3>
                 <div className="mt-3 overflow-x-auto">
                   <table className="w-full border-collapse text-right text-sm leading-7">
                     <thead>
-                      <tr className="border-b-2 border-[#D4D1C7] text-xs font-extrabold text-[#5C5A54] dark:border-[#232732] dark:text-[#9BA5BE]">
+                      <tr className="border-b-2 border-[#DDD9D0] text-xs font-extrabold text-[#5C655F]">
                         <th className="py-2.5 pl-4 pr-0 font-extrabold">الجانب</th>
                         <th className="py-2.5 px-4 font-extrabold">
                           السؤال العادي / الفرض التقليدي
                         </th>
-                        <th className="py-2.5 pr-4 pl-0 font-extrabold text-[#25788C] dark:text-[#62C3D8]">
+                        <th className="py-2.5 pr-4 pl-0 font-extrabold text-[#1F6F80]">
                           السؤال التشخيصي في QED
                         </th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#D4D1C7] dark:divide-[#232732]">
+                    <tbody className="divide-y divide-[#DDD9D0]">
                       <tr>
-                        <td className="whitespace-nowrap py-3 pl-4 pr-0 font-bold">ماذا يقيس؟</td>
-                        <td className="py-3 px-4 text-[#4C4B47] dark:text-[#CBD5E1]">
+                        <td className="whitespace-nowrap py-3 pl-4 pr-0 font-bold text-[#14201A]">ماذا يقيس؟</td>
+                        <td className="py-3 px-4 text-[#5C655F]">
                           هل وصل التلميذ إلى النتيجة الصحيحة وكم يستحق من علامة
                         </td>
-                        <td className="py-3 pr-4 pl-0 font-medium">
+                        <td className="py-3 pr-4 pl-0 font-medium text-[#14201A]">
                           لماذا أخطأ التلميذ: سهو عابر، أم نقص مكتسب قبلي، أم قاعدة ذهنية خاطئة
                         </td>
                       </tr>
                       <tr>
-                        <td className="whitespace-nowrap py-3 pl-4 pr-0 font-bold">
+                        <td className="whitespace-nowrap py-3 pl-4 pr-0 font-bold text-[#14201A]">
                           الخيارات أو الفخاخ
                         </td>
-                        <td className="py-3 px-4 text-[#4C4B47] dark:text-[#CBD5E1]">
+                        <td className="py-3 px-4 text-[#5C655F]">
                           أرقام قريبة أو عشوائية لاختبار الدقة
                         </td>
-                        <td className="py-3 pr-4 pl-0 font-medium">
+                        <td className="py-3 pr-4 pl-0 font-medium text-[#14201A]">
                           أخطاء مقصودة تعكس مسارات تفكير شائعة (مثلاً: نسيان عكس الاتجاه عند الضرب
                           في سالب)
                         </td>
                       </tr>
                       <tr>
-                        <td className="whitespace-nowrap py-3 pl-4 pr-0 font-bold">
+                        <td className="whitespace-nowrap py-3 pl-4 pr-0 font-bold text-[#14201A]">
                           طريقة التصحيح
                         </td>
-                        <td className="py-3 px-4 text-[#4C4B47] dark:text-[#CBD5E1]">
+                        <td className="py-3 px-4 text-[#5C655F]">
                           غالباً على النتيجة النهائية أو خطوات عامة
                         </td>
-                        <td className="py-3 pr-4 pl-0 font-medium">
+                        <td className="py-3 pr-4 pl-0 font-medium text-[#14201A]">
                           على الخطوات مع قبول الطرق الصحيحة البديلة
                         </td>
                       </tr>
                       <tr>
-                        <td className="whitespace-nowrap py-3 pl-4 pr-0 font-bold">
+                        <td className="whitespace-nowrap py-3 pl-4 pr-0 font-bold text-[#14201A]">
                           النتيجة التربوية
                         </td>
-                        <td className="py-3 px-4 text-[#4C4B47] dark:text-[#CBD5E1]">
+                        <td className="py-3 px-4 text-[#5C655F]">
                           علامة (مثلاً 11/20) أو ترتيب القسم
                         </td>
-                        <td className="py-3 pr-4 pl-0 font-medium">
+                        <td className="py-3 pr-4 pl-0 font-medium text-[#14201A]">
                           قرار عملي: تثبيت، أم سؤال قصير حاسم، أم ترميم مكتسب سابق
                         </td>
                       </tr>
@@ -586,16 +571,16 @@ export const TeacherPortalView: React.FC<TeacherPortalViewProps> = ({
               </section>
 
               {/* Section 3 */}
-              <section className="border-b border-[#D4D1C7] py-6 dark:border-[#232732]">
-                <h3 className="text-base font-extrabold text-[#25788C] dark:text-[#62C3D8]">
+              <section className="border-b border-[#DDD9D0] py-6">
+                <h3 className="text-base font-extrabold text-[#1F6F80]">
                   3. لماذا لا نكتفي بالتمرين العادي في التشخيص؟
                 </h3>
-                <p className="mt-2.5 text-[15px] leading-8 text-[#1B1B1A] dark:text-[#E5E7EB]">
+                <p className="mt-2.5 text-[15px] leading-8 text-[#14201A]">
                   لأن التمرين المركّب قد يجمع بين عدّة مهارات في آنٍ واحد (مثل الحساب، الإشارات،
                   والتمثيل)، فإذا أخطأ التلميذ لا نعرف وحده أيّ حلقة انقطعت. لذلك يعتمد QED على
                   تدرّج خفيف:
                 </p>
-                <ol className="mt-3 list-decimal space-y-2 pr-5 text-[15px] leading-8 text-[#1B1B1A] marker:font-bold marker:text-[#25788C] dark:text-[#E5E7EB] dark:marker:text-[#62C3D8]">
+                <ol className="mt-3 list-decimal space-y-2 pr-5 text-[15px] leading-8 text-[#14201A] marker:font-bold marker:text-[#1F6F80]">
                   <li>سؤال افتتاحي مألوف يمسح المهارات بسرعة.</li>
                   <li>
                     سؤال تمييزي قصير (نحو دقيقة) عند الغموض، للفصل بين «زلة عابرة» و«فجوة حقيقية».
@@ -608,20 +593,20 @@ export const TeacherPortalView: React.FC<TeacherPortalViewProps> = ({
               </section>
 
               {/* Section 4 */}
-              <section className="border-b border-[#D4D1C7] py-6 dark:border-[#232732]">
-                <h3 className="text-base font-extrabold text-[#25788C] dark:text-[#62C3D8]">
+              <section className="border-b border-[#DDD9D0] py-6">
+                <h3 className="text-base font-extrabold text-[#1F6F80]">
                   4. ثلاث قواعد ذهبية للأستاذ أثناء المراجعة
                 </h3>
-                <ul className="mt-3 space-y-3 text-[15px] leading-8">
-                  <li className="border-r-2 border-[#25788C] pr-3.5 dark:border-[#62C3D8]">
+                <ul className="mt-3 space-y-3 text-[15px] leading-8 text-[#14201A]">
+                  <li className="border-r-2 border-[#1F6F80] pr-3.5">
                     <span className="font-extrabold">خطأ واحد لا يعني حكماً نهائياً:</span> نُسجّله
                     كـ احتمال يحتاج تثبيتاً لا كوصمة ثابتة.
                   </li>
-                  <li className="border-r-2 border-[#25788C] pr-3.5 dark:border-[#62C3D8]">
+                  <li className="border-r-2 border-[#1F6F80] pr-3.5">
                     <span className="font-extrabold">المساعدة ليست إتقاناً:</span> إذا حلّ التلميذ
                     بتلميح أو إرشاد فهذا تقدّم جيد، لكن الحُكم بالإتقان يتطلّب محاولة مستقلة لاحقة.
                   </li>
-                  <li className="border-r-2 border-[#25788C] pr-3.5 dark:border-[#62C3D8]">
+                  <li className="border-r-2 border-[#1F6F80] pr-3.5">
                     <span className="font-extrabold">التثبّت المؤجّل مهم:</span> مراجعة سريعة بعد
                     أيام تبيّن هل الفهم ثبت أم كان حفظاً لحظياً.
                   </li>
@@ -630,10 +615,10 @@ export const TeacherPortalView: React.FC<TeacherPortalViewProps> = ({
 
               {/* Section 5 */}
               <section className="pt-6">
-                <h3 className="text-base font-extrabold text-[#25788C] dark:text-[#62C3D8]">
+                <h3 className="text-base font-extrabold text-[#1F6F80]">
                   5. دور الأستاذ في المشروع (بدون إرهاق)
                 </h3>
-                <ul className="mt-3 list-disc space-y-2 pr-5 text-[15px] leading-8 marker:text-[#C83E2B] dark:marker:text-[#FCA5A5]">
+                <ul className="mt-3 list-disc space-y-2 pr-5 text-[15px] leading-8 text-[#14201A] marker:text-[#C8372D]">
                   <li>
                     التحقّق من ملاءمة السؤال للتدرّج الفصلي (هل الدرس قُدّم فعلاً قبل التشخيص؟).
                   </li>
@@ -666,116 +651,115 @@ export const TeacherPortalView: React.FC<TeacherPortalViewProps> = ({
   return (
     <div
       dir="rtl"
-      className="min-h-screen bg-[#FAF9F5] text-[#1B1B1A] dark:bg-[#12151C] dark:text-[#F1EFEA]"
+      className="min-h-screen bg-[#FAF9F6] text-[#14201A]"
       style={{ fontFamily: "'IBM Plex Sans Arabic', 'Cairo', 'Tahoma', sans-serif" }}
     >
-      {/* Top Bar */}
-      <header className="sticky top-0 z-20 border-b border-[#D4D1C7] bg-[#FAF9F5]/95 backdrop-blur dark:border-[#232732] dark:bg-[#12151C]/95">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-3">
-          <div className="flex items-center gap-3">
+      {/* Unified 56px Teacher Header (design/DESIGN.md & TeacherReview.png) */}
+      <header className="sticky top-0 z-20 h-14 border-b border-[#DDD9D0] bg-[#FAF9F6]">
+        <div className="mx-auto flex h-full max-w-6xl items-center justify-between gap-3 px-4 sm:px-5">
+          <div className="flex h-full min-w-0 items-center gap-4 overflow-x-auto sm:gap-5">
+            <div className="flex shrink-0 items-center gap-3">
+              <QEDMonogramV2 size={18} />
+              <span className="text-[14px] font-bold text-[#14201A]">فضاء الأستاذ</span>
+              <span className="hidden text-xs font-medium text-[#5C655F] md:inline">
+                · {status.teacherName}
+              </span>
+            </div>
+
+            <nav className="flex h-full items-center gap-4 text-[13.5px] sm:gap-5" aria-label="أقسام فضاء الأستاذ">
+              <button
+                type="button"
+                onClick={() => setActiveTab('workspace')}
+                className={`relative flex h-full shrink-0 items-center whitespace-nowrap transition-colors ${
+                  activeTab === 'workspace'
+                    ? 'font-bold text-[#14201A]'
+                    : 'font-medium text-[#5C655F] hover:text-[#14201A]'
+                }`}
+              >
+                <span>الكتب والتشخيص ({authorizedBooks.length})</span>
+                {activeTab === 'workspace' && (
+                  <span className="absolute inset-x-0 bottom-0 h-[3px] bg-[#1F6F80]" />
+                )}
+              </button>
+              {canAudit && (
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('audit')}
+                  className={`relative flex h-full shrink-0 items-center gap-1.5 whitespace-nowrap transition-colors ${
+                    activeTab === 'audit'
+                      ? 'font-bold text-[#14201A]'
+                      : 'font-medium text-[#5C655F] hover:text-[#14201A]'
+                  }`}
+                >
+                  <span>التحكيم</span>
+                  {activeTab === 'audit' && (
+                    <span className="absolute inset-x-0 bottom-0 h-[3px] bg-[#1F6F80]" />
+                  )}
+                </button>
+              )}
+              {canAudit && (
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('reports')}
+                  className={`relative flex h-full shrink-0 items-center whitespace-nowrap transition-colors ${
+                    activeTab === 'reports'
+                      ? 'font-bold text-[#14201A]'
+                      : 'font-medium text-[#5C655F] hover:text-[#14201A]'
+                  }`}
+                >
+                  <span>تقاريري ({myReports.length})</span>
+                  {activeTab === 'reports' && (
+                    <span className="absolute inset-x-0 bottom-0 h-[3px] bg-[#1F6F80]" />
+                  )}
+                </button>
+              )}
+            </nav>
+          </div>
+
+          <div className="flex shrink-0 items-center gap-3">
             <button
               type="button"
               onClick={onBackLanding}
-              className="inline-flex items-center gap-1 text-xs font-bold text-[#5C5A54] hover:text-[#1B1B1A] dark:text-[#9BA5BE] dark:hover:text-[#F1EFEA]"
+              className="hidden items-center gap-1 text-xs font-semibold text-[#5C655F] hover:text-[#14201A] sm:inline-flex"
             >
               <ArrowRight className="h-3.5 w-3.5" />
               <span>الرئيسية</span>
             </button>
-            <span className="text-[#D4D1C7] dark:text-[#232732]">|</span>
-            <span className="inline-flex items-center gap-1.5 font-mono text-xs font-extrabold tracking-widest" dir="ltr">
-              <span className="inline-block h-2.5 w-2.5 bg-[#C83E2B]" />
-              QED
-            </span>
-            <span className="text-xs font-extrabold text-[#25788C] dark:text-[#62C3D8]">
-              فضاء الأستاذ · {status.teacherName}
-            </span>
-          </div>
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={onToggleDark}
-              className="border border-[#D4D1C7] p-1.5 hover:border-[#25788C] dark:border-[#232732]"
-              title="تبديل المظهر"
-            >
-              <Contrast className="h-3.5 w-3.5" />
-            </button>
             <button
               type="button"
               onClick={() => void handleLogout()}
-              className="inline-flex items-center gap-1 border border-[#D4D1C7] px-2.5 py-1 text-xs font-bold text-[#9E2D1E] hover:bg-[#FDECE9] dark:border-[#232732] dark:text-[#FCA5A5] dark:hover:bg-[#2E1515]"
+              className="inline-flex items-center gap-1 border border-[#DDD9D0] bg-[#FFFFFF] px-2.5 py-1 text-xs font-bold text-[#C8372D] hover:bg-[#FCE8E6]"
             >
               <LogOut className="h-3.5 w-3.5" />
               <span>خروج</span>
             </button>
           </div>
         </div>
-
-        {/* Underline Tabs */}
-        <div className="mx-auto flex max-w-6xl items-center gap-6 px-5 text-xs font-bold">
-          <button
-            type="button"
-            onClick={() => setActiveTab('workspace')}
-            className={`-mb-px border-b-2 py-2.5 ${
-              activeTab === 'workspace'
-                ? 'border-[#25788C] text-[#1B1B1A] dark:border-[#62C3D8] dark:text-[#F1EFEA]'
-                : 'border-transparent text-[#5C5A54] hover:text-[#1B1B1A] dark:text-[#9BA5BE]'
-            }`}
-          >
-            الكتب والتشخيص ({authorizedBooks.length})
-          </button>
-          {canAudit && (
-            <button
-              type="button"
-              onClick={() => setActiveTab('audit')}
-              className={`-mb-px inline-flex items-center gap-1.5 border-b-2 py-2.5 ${
-                activeTab === 'audit'
-                  ? 'border-[#25788C] text-[#1B1B1A] dark:border-[#62C3D8] dark:text-[#F1EFEA]'
-                  : 'border-transparent text-[#5C5A54] hover:text-[#1B1B1A] dark:text-[#9BA5BE]'
-              }`}
-            >
-              <ClipboardCheck className="h-3.5 w-3.5" />
-              <span>تحكيم ومراجعة التمارين قبل النشر</span>
-            </button>
-          )}
-          {canAudit && (
-            <button
-              type="button"
-              onClick={() => setActiveTab('reports')}
-              className={`-mb-px border-b-2 py-2.5 ${
-                activeTab === 'reports'
-                  ? 'border-[#25788C] text-[#1B1B1A] dark:border-[#62C3D8] dark:text-[#F1EFEA]'
-                  : 'border-transparent text-[#5C5A54] hover:text-[#1B1B1A] dark:text-[#9BA5BE]'
-              }`}
-            >
-              تقاريري المرسلة ({myReports.length})
-            </button>
-          )}
-        </div>
       </header>
 
-      <main className="mx-auto max-w-6xl px-5 py-6">
+      <main className="mx-auto max-w-6xl px-4 py-6 sm:px-5">
         {/* TAB 1: Textbooks & Diagnostic Launcher */}
         {activeTab === 'workspace' && (
           <div className="space-y-8">
             <section>
-              <h2 className="mb-3 flex items-center gap-2 text-xs font-extrabold text-[#5C5A54] dark:text-[#9BA5BE]">
-                <BookOpen className="h-4 w-4 text-[#25788C] dark:text-[#62C3D8]" />
+              <h2 className="mb-3 flex items-center gap-2 text-xs font-extrabold text-[#5C655F]">
+                <BookOpen className="h-4 w-4 text-[#1F6F80]" />
                 <span>الكتب الرقمية المصرّح بها لك</span>
               </h2>
               {authorizedBooks.length === 0 ? (
-                <p className="text-xs text-[#5C5A54]">لا توجد كتب مفعّلة في صلاحيتك الحالية.</p>
+                <p className="text-xs text-[#5C655F]">لا توجد كتب مفعّلة في صلاحيتك الحالية.</p>
               ) : (
-                <div className="divide-y divide-[#D4D1C7] border-y border-[#D4D1C7] dark:divide-[#232732] dark:border-[#232732]">
+                <div className="divide-y divide-[#DDD9D0] border-y border-[#DDD9D0]">
                   {authorizedBooks.map((b) => (
-                    <div key={b.id} className="flex items-center justify-between gap-4 py-3.5">
+                    <div key={b.id} className="flex flex-wrap items-center justify-between gap-3 py-3.5">
                       <div>
-                        <div className="text-sm font-extrabold">{b.label}</div>
-                        <div className="mt-0.5 text-xs text-[#5C5A54] dark:text-[#9BA5BE]">{b.pages}</div>
+                        <div className="text-sm font-extrabold text-[#14201A]">{b.label}</div>
+                        <div className="mt-0.5 text-xs text-[#5C655F]">{b.pages}</div>
                       </div>
                       <button
                         type="button"
                         onClick={b.open}
-                        className="border border-[#25788C] bg-[#25788C] px-4 py-1.5 text-xs font-bold text-white hover:bg-[#1D6375] dark:border-[#62C3D8] dark:bg-[#62C3D8] dark:text-[#0E1117]"
+                        className="border border-[#1F6F80] bg-[#1F6F80] px-4 py-1.5 text-xs font-bold text-white hover:bg-[#175866]"
                       >
                         فتح الكتاب ←
                       </button>
@@ -787,8 +771,8 @@ export const TeacherPortalView: React.FC<TeacherPortalViewProps> = ({
 
             {status.scopes.includes('diagnostic') && (
               <section>
-                <h2 className="mb-3 flex items-center gap-2 text-xs font-extrabold text-[#5C5A54] dark:text-[#9BA5BE]">
-                  <FileText className="h-4 w-4 text-[#2D6A4F] dark:text-[#6EE7B7]" />
+                <h2 className="mb-3 flex items-center gap-2 text-xs font-extrabold text-[#5C655F]">
+                  <FileText className="h-4 w-4 text-[#228055]" />
                   <span>التشخيص التفاعلي والورقة المطبوعة A4 (مع مفتاح التصحيح)</span>
                 </h2>
                 <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
@@ -797,12 +781,12 @@ export const TeacherPortalView: React.FC<TeacherPortalViewProps> = ({
                       key={tr.id}
                       type="button"
                       onClick={() => onOpenDiagnostic(tr.id)}
-                      className="flex items-center justify-between border border-[#D4D1C7] bg-white px-3.5 py-2.5 text-right text-xs font-bold hover:border-[#25788C] dark:border-[#232732] dark:bg-[#14171F] dark:hover:border-[#62C3D8]"
+                      className="flex items-center justify-between gap-2 border border-[#DDD9D0] bg-[#FFFFFF] px-3.5 py-2.5 text-right text-xs font-bold text-[#14201A] hover:border-[#1F6F80] hover:bg-[#EBE5DC]/40"
                     >
                       <span>{tr.label}</span>
-                      <span className="font-mono text-[11px] text-[#25788C] dark:text-[#62C3D8]" dir="ltr">
+                      <bdi dir="ltr" className="font-mono text-[11px] text-[#1F6F80]">
                         {tr.id}
-                      </span>
+                      </bdi>
                     </button>
                   ))}
                 </div>
@@ -815,11 +799,11 @@ export const TeacherPortalView: React.FC<TeacherPortalViewProps> = ({
         {activeTab === 'audit' && canAudit && (
           <div className="space-y-4">
             {/* Compact Filter Bar */}
-            <div className="flex flex-wrap items-center gap-2 border-b border-[#D4D1C7] pb-3 text-xs dark:border-[#232732]">
+            <div className="flex flex-wrap items-center gap-2 border-b border-[#DDD9D0] pb-3 text-xs">
               <select
                 value={trackFilter}
                 onChange={(e) => setTrackFilter(e.target.value)}
-                className="border border-[#B8B4A8] bg-white px-2.5 py-1.5 font-bold dark:border-[#334155] dark:bg-[#14171F]"
+                className="border border-[#DDD9D0] bg-[#FFFFFF] px-2.5 py-1.5 font-bold text-[#14201A] focus:border-[#1F6F80] focus:outline-none"
               >
                 <option value="ALL">كل المستويات</option>
                 {tracksList.map((t) => (
@@ -832,7 +816,7 @@ export const TeacherPortalView: React.FC<TeacherPortalViewProps> = ({
               <select
                 value={gateFilter}
                 onChange={(e) => setGateFilter(e.target.value)}
-                className="border border-[#B8B4A8] bg-white px-2.5 py-1.5 font-bold dark:border-[#334155] dark:bg-[#14171F]"
+                className="border border-[#DDD9D0] bg-[#FFFFFF] px-2.5 py-1.5 font-bold text-[#14201A] focus:border-[#1F6F80] focus:outline-none"
               >
                 <option value="draft">مسودات بانتظار التحكيم</option>
                 <option value="teacher_reviewed">تم تحكيمها</option>
@@ -841,13 +825,13 @@ export const TeacherPortalView: React.FC<TeacherPortalViewProps> = ({
               </select>
 
               <div className="relative min-w-[200px] flex-1">
-                <Search className="pointer-events-none absolute right-2.5 top-2 h-3.5 w-3.5 text-[#75726A]" />
+                <Search className="pointer-events-none absolute right-2.5 top-2 h-3.5 w-3.5 text-[#5C655F]" />
                 <input
                   type="text"
                   value={searchQ}
                   onChange={(e) => setSearchQ(e.target.value)}
                   placeholder="بحث برمز التمرين أو النص..."
-                  className="w-full border border-[#B8B4A8] bg-white py-1.5 pr-8 pl-3 text-xs dark:border-[#334155] dark:bg-[#14171F]"
+                  className="w-full border border-[#DDD9D0] bg-[#FFFFFF] py-1.5 pr-8 pl-3 text-xs text-[#14201A] focus:border-[#1F6F80] focus:outline-none"
                 />
               </div>
 
@@ -855,7 +839,7 @@ export const TeacherPortalView: React.FC<TeacherPortalViewProps> = ({
                 type="button"
                 onClick={() => void loadAuditItems()}
                 disabled={loadingItems}
-                className="inline-flex items-center gap-1 border border-[#B8B4A8] bg-white px-3 py-1.5 font-bold hover:border-[#25788C] dark:border-[#334155] dark:bg-[#14171F]"
+                className="inline-flex items-center gap-1 border border-[#DDD9D0] bg-[#FFFFFF] px-3 py-1.5 font-bold text-[#14201A] hover:border-[#1F6F80] disabled:opacity-50"
               >
                 <RefreshCw className={`h-3.5 w-3.5 ${loadingItems ? 'animate-spin' : ''}`} />
                 <span>تحديث</span>
@@ -865,11 +849,11 @@ export const TeacherPortalView: React.FC<TeacherPortalViewProps> = ({
             {/* Split Workbench: Queue (Right) + Full Exercise Preview & Audit Form (Left) */}
             <div className="grid gap-5 lg:grid-cols-12">
               {/* Queue */}
-              <div className="max-h-[75vh] divide-y divide-[#E8E5DC] overflow-y-auto border border-[#D4D1C7] bg-white lg:col-span-4 dark:divide-[#1F2430] dark:border-[#232732] dark:bg-[#14171F]">
+              <div className="max-h-[50vh] divide-y divide-[#DDD9D0] overflow-y-auto border border-[#DDD9D0] bg-[#FFFFFF] lg:col-span-4 lg:max-h-[75vh]">
                 {loadingItems && items.length === 0 ? (
-                  <div className="p-4 text-xs text-[#5C5A54]">جاري التحميل...</div>
+                  <div className="p-4 text-xs text-[#5C655F]">جاري التحميل...</div>
                 ) : items.length === 0 ? (
-                  <div className="p-4 text-xs text-[#5C5A54]">لا توجد تمارين مطابقة لهذه التصفية.</div>
+                  <div className="p-4 text-xs text-[#5C655F]">لا توجد تمارين مطابقة لهذه التصفية.</div>
                 ) : (
                   items.map((it) => {
                     const active = it.recordId === selectedId;
@@ -881,30 +865,30 @@ export const TeacherPortalView: React.FC<TeacherPortalViewProps> = ({
                         onClick={() => setSelectedId(it.recordId)}
                         className={`block w-full px-3.5 py-2.5 text-right transition-colors ${
                           active
-                            ? 'border-r-2 border-[#25788C] bg-[#E5F3F6]/50 dark:border-[#62C3D8] dark:bg-[#132933]/60'
-                            : 'hover:bg-[#FAF9F5] dark:hover:bg-[#191D27]'
+                            ? 'border-r-2 border-r-[#1F6F80] bg-[#EBE5DC]'
+                            : 'hover:bg-[#FAF9F6]'
                         }`}
                       >
                         <div className="flex items-center justify-between gap-2 text-[11px]">
-                          <span className="font-mono font-bold text-[#25788C] dark:text-[#62C3D8]" dir="ltr">
+                          <bdi dir="ltr" className="font-mono font-bold text-[#1F6F80]">
                             {it.track} · {it.skillId}
-                          </span>
-                          <span className="text-[10px] font-bold text-[#5C5A54] dark:text-[#9BA5BE]">
+                          </bdi>
+                          <span className="text-[10px] font-bold text-[#5C655F]">
                             {it.qaBadgeAr}
                           </span>
                         </div>
-                        <div className="mt-1 line-clamp-2 text-xs font-semibold">
+                        <div className="mt-1 line-clamp-2 text-xs font-semibold text-[#14201A]">
                           {it.titleAr || it.statementAr.slice(0, 80)}
                         </div>
                         {it.skillNameAr && (
-                          <div className="mt-0.5 line-clamp-1 text-[11px] text-[#25788C] dark:text-[#62C3D8]">
+                          <div className="mt-0.5 line-clamp-1 text-[11px] text-[#1F6F80]">
                             المهارة: {it.skillNameAr}
                           </div>
                         )}
-                        <div className="mt-1 flex items-center gap-2 text-[10.5px] text-[#75726A] dark:text-[#868B96]">
-                          <span dir="ltr">{it.recordId}</span>
+                        <div className="mt-1 flex flex-wrap items-center gap-2 text-[10.5px] text-[#5C655F]">
+                          <bdi dir="ltr" className="font-mono">{it.recordId}</bdi>
                           {repCount > 0 && (
-                            <span className="font-bold text-[#2D6A4F] dark:text-[#6EE7B7]">
+                            <span className="font-bold text-[#228055]">
                               · {repCount} تقرير
                             </span>
                           )}
@@ -918,27 +902,27 @@ export const TeacherPortalView: React.FC<TeacherPortalViewProps> = ({
               {/* Active Exercise Preview + Audit Report Form */}
               <div className="space-y-4 lg:col-span-8">
                 {!selectedItem ? (
-                  <div className="border border-[#D4D1C7] bg-white p-8 text-center text-xs text-[#5C5A54] dark:border-[#232732] dark:bg-[#14171F]">
+                  <div className="border border-[#DDD9D0] bg-[#FFFFFF] p-8 text-center text-xs text-[#5C655F]">
                     اختر تمريناً من القائمة لمعاينته كما يراه التلميذ وكتابة تقرير التحكيم للمشرف.
                   </div>
                 ) : (
                   <>
                     {/* Live Student Preview (Flat Hairline Layout — Zero Nested Cards) */}
-                    <div className="border-b border-[#D4D1C7] pb-5 dark:border-[#232732]">
-                      <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs text-[#5C5A54] dark:text-[#9BA5BE]">
-                        <div>
-                          <span className="font-mono font-bold text-[#25788C] dark:text-[#62C3D8]" dir="ltr">
+                    <div className="border-b border-[#DDD9D0] pb-5">
+                      <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs text-[#5C655F]">
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <bdi dir="ltr" className="font-mono font-bold text-[#1F6F80]">
                             {selectedItem.recordId}
-                          </span>
-                          <span className="mx-2">·</span>
-                          <span>{selectedItem.track}</span>
+                          </bdi>
+                          <span>·</span>
+                          <bdi dir="ltr">{selectedItem.track}</bdi>
                         </div>
                         <span>التحقق الرياضي: {selectedItem.sympyVerified ? 'مؤكد' : 'غير مؤكد'}</span>
                       </div>
 
                       {/* Related Skills & Prerequisites Strip */}
-                      <div className="mb-3 border-y border-[#E8E5DC] py-2.5 text-xs dark:border-[#1F2430]">
-                        <div className="text-[11px] font-bold text-[#5C5A54] dark:text-[#9BA5BE]">
+                      <div className="mb-3 border-y border-[#DDD9D0] py-2.5 text-xs">
+                        <div className="text-[11px] font-bold text-[#5C655F]">
                           المهارات المرتبطة بهذا التمرين:
                         </div>
                         {selectedItem.relatedSkills && selectedItem.relatedSkills.length > 0 ? (
@@ -948,20 +932,20 @@ export const TeacherPortalView: React.FC<TeacherPortalViewProps> = ({
                                 <span
                                   className={`text-[10.5px] font-bold ${
                                     sk.role === 'primary'
-                                      ? 'text-[#25788C] dark:text-[#62C3D8]'
-                                      : 'text-[#5C5A54] dark:text-[#9BA5BE]'
+                                      ? 'text-[#1F6F80]'
+                                      : 'text-[#5C655F]'
                                   }`}
                                 >
                                   {sk.role === 'primary' ? 'مهارة رئيسية:' : 'متطلب قبلي:'}
                                 </span>
-                                <span className="font-bold text-[#1B1B1A] dark:text-[#F1EFEA]">
+                                <span className="font-bold text-[#14201A]">
                                   {sk.skillNameAr}
                                 </span>
-                                <span className="font-mono text-[10.5px] text-[#75726A] dark:text-[#868B96]" dir="ltr">
+                                <bdi dir="ltr" className="font-mono text-[10.5px] text-[#5C655F]">
                                   {sk.skillId}
-                                </span>
+                                </bdi>
                                 {sk.domainAr && (
-                                  <span className="text-[10.5px] text-[#75726A] dark:text-[#868B96]">
+                                  <span className="text-[10.5px] text-[#5C655F]">
                                     ({sk.domainAr})
                                   </span>
                                 )}
@@ -969,13 +953,13 @@ export const TeacherPortalView: React.FC<TeacherPortalViewProps> = ({
                             ))}
                           </div>
                         ) : (
-                          <div className="mt-1 font-mono text-[11px] text-[#25788C] dark:text-[#62C3D8]" dir="ltr">
-                            {selectedItem.skillId}
+                          <div className="mt-1 font-mono text-[11px] text-[#1F6F80]">
+                            <bdi dir="ltr">{selectedItem.skillId}</bdi>
                           </div>
                         )}
                       </div>
 
-                      <div className="border-r-2 border-[#25788C] pr-4 text-sm leading-relaxed dark:border-[#62C3D8]">
+                      <div className="border border-[#DDD9D0] border-r-2 border-r-[#1F6F80] bg-[#FFFFFF] px-4 py-3.5 text-sm leading-relaxed text-[#14201A]">
                         <ExamStatementLines text={selectedItem.statementAr} extraMarginLines={0} />
                         {selectedGeo && hasRenderableGeoVisual(selectedGeo) && (
                           <div className="mt-3">
@@ -987,29 +971,29 @@ export const TeacherPortalView: React.FC<TeacherPortalViewProps> = ({
                         )}
                       </div>
 
-                      <div className="mt-4 grid gap-4 border-t border-[#E8E5DC] pt-3 sm:grid-cols-2 dark:border-[#1F2430]">
+                      <div className="mt-4 grid gap-4 border-t border-[#DDD9D0] pt-3 sm:grid-cols-2">
                         <div>
-                          <div className="text-[11px] font-bold text-[#2D6A4F] dark:text-[#6EE7B7]">
+                          <div className="text-[11px] font-bold text-[#14201A]">
                             الإجابة النموذجية
                           </div>
-                          <div className="mt-1 text-xs leading-relaxed">
+                          <div className="mt-1 text-xs leading-relaxed text-[#14201A]">
                             <MathText text={selectedItem.expectedAnswerAr || '—'} />
                           </div>
                         </div>
 
                         <div>
-                          <div className="text-[11px] font-bold text-[#5C5A54] dark:text-[#9BA5BE]">
+                          <div className="text-[11px] font-bold text-[#5C655F]">
                             الفحص الآلي
                           </div>
                           {selectedItem.preflight.blockers.length === 0 ? (
-                            <div className="mt-1 flex items-center gap-1 text-xs font-bold text-[#2D6A4F] dark:text-[#6EE7B7]">
+                            <div className="mt-1 flex items-center gap-1 text-xs font-bold text-[#228055]">
                               <CheckCircle2 className="h-3.5 w-3.5" />
                               <span>سليم</span>
                             </div>
                           ) : (
-                            <ul className="mt-1 space-y-1 text-[11px] text-[#C83E2B] dark:text-[#FCA5A5]">
+                            <ul className="mt-1 space-y-1 border border-[#C8372D] bg-[#FFFFFF] px-3 py-2 text-[11px] text-[#C8372D]">
                               {selectedItem.preflight.blockers.map((b, idx) => (
-                                <li key={idx} className="flex items-start gap-1">
+                                <li key={idx} className="flex items-start gap-1.5">
                                   <AlertTriangle className="mt-0.5 h-3 w-3 shrink-0" />
                                   <span>{b.messageAr}</span>
                                 </li>
@@ -1022,10 +1006,10 @@ export const TeacherPortalView: React.FC<TeacherPortalViewProps> = ({
 
                     {/* Teacher Human Audit Form (Flat — Zero Boxed Card) */}
                     <div className="pt-1">
-                      <h3 className="text-xs font-extrabold">تقرير التحكيم للمشرف</h3>
+                      <h3 className="text-xs font-extrabold text-[#14201A]">تقرير التحكيم للمشرف</h3>
 
                       {/* 4-Point Checklist */}
-                      <div className="mt-3 grid gap-2 sm:grid-cols-2 text-xs">
+                      <div className="mt-3 grid gap-2 text-xs sm:grid-cols-2">
                         {(
                           [
                             ['صحة الرياضيات والنتيجة النهائية', checkMath, setCheckMath],
@@ -1036,13 +1020,13 @@ export const TeacherPortalView: React.FC<TeacherPortalViewProps> = ({
                         ).map(([label, val, setter]) => (
                           <label
                             key={label}
-                            className="flex cursor-pointer items-center gap-2 border border-[#E5E2D9] bg-[#FAF9F5] px-3 py-2 font-semibold dark:border-[#232732] dark:bg-[#10131A]"
+                            className="flex cursor-pointer items-center gap-2 border border-[#DDD9D0] bg-[#FFFFFF] px-3 py-2 font-semibold text-[#14201A] hover:bg-[#FAF9F6]"
                           >
                             <input
                               type="checkbox"
                               checked={val}
                               onChange={(e) => setter(e.target.checked)}
-                              style={{ accentColor: '#2D6A4F' }}
+                              style={{ accentColor: '#228055' }}
                             />
                             <span>{label}</span>
                           </label>
@@ -1050,13 +1034,13 @@ export const TeacherPortalView: React.FC<TeacherPortalViewProps> = ({
                       </div>
 
                       {/* 5th Criterion: Teacher-Discovered Criterion */}
-                      <div className="mt-2.5 border-y border-[#E5E2D9] py-2.5 text-xs dark:border-[#232732]">
-                        <label className="flex cursor-pointer items-center gap-2 font-bold text-[#1B1B1A] dark:text-[#F1EFEA]">
+                      <div className="mt-2.5 border-y border-[#DDD9D0] py-2.5 text-xs">
+                        <label className="flex cursor-pointer items-center gap-2 font-bold text-[#14201A]">
                           <input
                             type="checkbox"
                             checked={hasCustomCriterion}
                             onChange={(e) => setHasCustomCriterion(e.target.checked)}
-                            style={{ accentColor: '#25788C' }}
+                            style={{ accentColor: '#1F6F80' }}
                           />
                           <span>معيار إضافي مكتشف من طرف الأستاذ (غير موجود في القائمة أعلاه)</span>
                         </label>
@@ -1067,16 +1051,16 @@ export const TeacherPortalView: React.FC<TeacherPortalViewProps> = ({
                               value={customCriterionLabel}
                               onChange={(e) => setCustomCriterionLabel(e.target.value)}
                               placeholder="اذكر المعيار الذي اكتشفته (مثال: ملاءمة زمن الحل، وضوح الوحدات، التدرج...)"
-                              className="min-w-[240px] flex-1 border border-[#B8B4A8] bg-[#FAF9F5] px-2.5 py-1.5 text-xs focus:border-[#25788C] focus:outline-none dark:border-[#334155] dark:bg-[#10131A]"
+                              className="min-w-[200px] flex-1 border border-[#DDD9D0] bg-[#FFFFFF] px-2.5 py-1.5 text-xs text-[#14201A] focus:border-[#1F6F80] focus:outline-none"
                             />
-                            <div className="inline-flex border border-[#D4D1C7] text-[11px] font-bold dark:border-[#334155]">
+                            <div className="inline-flex border border-[#DDD9D0] bg-[#FFFFFF] text-[11px] font-bold">
                               <button
                                 type="button"
                                 onClick={() => setCustomCriterionPassed(true)}
                                 className={`px-2.5 py-1.5 ${
                                   customCriterionPassed
-                                    ? 'bg-[#2D6A4F] text-white'
-                                    : 'text-[#5C5A54] dark:text-[#9BA5BE]'
+                                    ? 'bg-[#228055] text-white'
+                                    : 'text-[#5C655F]'
                                 }`}
                               >
                                 مطابق
@@ -1086,8 +1070,8 @@ export const TeacherPortalView: React.FC<TeacherPortalViewProps> = ({
                                 onClick={() => setCustomCriterionPassed(false)}
                                 className={`px-2.5 py-1.5 ${
                                   !customCriterionPassed
-                                    ? 'bg-[#C83E2B] text-white'
-                                    : 'text-[#5C5A54] dark:text-[#9BA5BE]'
+                                    ? 'bg-[#C8372D] text-white'
+                                    : 'text-[#5C655F]'
                                 }`}
                               >
                                 غير مطابق
@@ -1099,7 +1083,7 @@ export const TeacherPortalView: React.FC<TeacherPortalViewProps> = ({
 
                       {/* Issue Tags */}
                       <div className="mt-4">
-                        <div className="mb-1.5 text-[11px] font-bold text-[#5C5A54] dark:text-[#9BA5BE]">
+                        <div className="mb-1.5 text-[11px] font-bold text-[#5C655F]">
                           في حال وجود خلل، حدّد نوعه:
                         </div>
                         <div className="flex flex-wrap gap-1.5">
@@ -1110,10 +1094,10 @@ export const TeacherPortalView: React.FC<TeacherPortalViewProps> = ({
                                 key={tag}
                                 type="button"
                                 onClick={() => toggleTag(tag)}
-                                className={`border px-2.5 py-1 text-[11px] font-bold ${
+                                className={`border px-2.5 py-1 text-[11px] font-bold transition-colors ${
                                   on
-                                    ? 'border-[#C83E2B] bg-[#FDECE9] text-[#9E2D1E] dark:border-[#FCA5A5] dark:bg-[#2E1515] dark:text-[#FCA5A5]'
-                                    : 'border-[#D4D1C7] bg-white text-[#5C5A54] dark:border-[#334155] dark:bg-[#10131A] dark:text-[#9BA5BE]'
+                                    ? 'border-[#C8372D] bg-[#FCE8E6] text-[#C8372D]'
+                                    : 'border-[#DDD9D0] bg-[#FFFFFF] text-[#5C655F] hover:border-[#14201A] hover:text-[#14201A]'
                                 }`}
                               >
                                 {tag}
@@ -1130,7 +1114,7 @@ export const TeacherPortalView: React.FC<TeacherPortalViewProps> = ({
                           value={notes}
                           onChange={(e) => setNotes(e.target.value)}
                           placeholder="ملاحظاتك البيداغوجية أو الرياضية للمشرف..."
-                          className="w-full border border-[#B8B4A8] bg-[#FAF9F5] p-2.5 text-xs focus:border-[#25788C] focus:outline-none dark:border-[#334155] dark:bg-[#10131A]"
+                          className="w-full border border-[#DDD9D0] bg-[#FFFFFF] p-2.5 text-xs text-[#14201A] focus:border-[#1F6F80] focus:outline-none"
                         />
                         <div className="grid gap-2.5 sm:grid-cols-2">
                           <input
@@ -1138,14 +1122,14 @@ export const TeacherPortalView: React.FC<TeacherPortalViewProps> = ({
                             value={suggestedStatement}
                             onChange={(e) => setSuggestedStatement(e.target.value)}
                             placeholder="صياغة بديلة مقترحة للسؤال (اختياري)"
-                            className="w-full border border-[#B8B4A8] bg-[#FAF9F5] px-2.5 py-1.5 text-xs focus:border-[#25788C] focus:outline-none dark:border-[#334155] dark:bg-[#10131A]"
+                            className="w-full border border-[#DDD9D0] bg-[#FFFFFF] px-2.5 py-1.5 text-xs text-[#14201A] focus:border-[#1F6F80] focus:outline-none"
                           />
                           <input
                             type="text"
                             value={suggestedAnswer}
                             onChange={(e) => setSuggestedAnswer(e.target.value)}
                             placeholder="تصحيح مقترح للإجابة النموذجية (اختياري)"
-                            className="w-full border border-[#B8B4A8] bg-[#FAF9F5] px-2.5 py-1.5 text-xs focus:border-[#25788C] focus:outline-none dark:border-[#334155] dark:bg-[#10131A]"
+                            className="w-full border border-[#DDD9D0] bg-[#FFFFFF] px-2.5 py-1.5 text-xs text-[#14201A] focus:border-[#1F6F80] focus:outline-none"
                           />
                         </div>
                       </div>
@@ -1154,8 +1138,8 @@ export const TeacherPortalView: React.FC<TeacherPortalViewProps> = ({
                         <div
                           className={`mt-3 border px-3 py-2 text-xs font-bold ${
                             submitFeedback.ok
-                              ? 'border-[#2D6A4F] bg-[#D7EED8] text-[#1B4332] dark:border-[#6EE7B7] dark:bg-[#143528] dark:text-[#6EE7B7]'
-                              : 'border-[#C83E2B] bg-[#FDECE9] text-[#9E2D1E] dark:border-[#FCA5A5] dark:bg-[#2E1515] dark:text-[#FCA5A5]'
+                              ? 'border-[#228055] bg-[#E8F4EE] text-[#228055]'
+                              : 'border-[#C8372D] bg-[#FCE8E6] text-[#C8372D]'
                           }`}
                         >
                           {submitFeedback.msg}
@@ -1167,7 +1151,7 @@ export const TeacherPortalView: React.FC<TeacherPortalViewProps> = ({
                           type="button"
                           disabled={submitting}
                           onClick={() => void handleSubmitAudit('approve_for_admin')}
-                          className="inline-flex items-center gap-1.5 border border-[#2D6A4F] bg-[#2D6A4F] px-4 py-2 text-xs font-extrabold text-white hover:bg-[#23553E] disabled:opacity-50"
+                          className="inline-flex items-center gap-1.5 border border-[#228055] bg-[#228055] px-4 py-2 text-xs font-extrabold text-white hover:bg-[#1B6644] disabled:opacity-50"
                         >
                           <Check className="h-3.5 w-3.5" />
                           <span>موافقة الأستاذ — إرسال للمشرف للنشر</span>
@@ -1176,7 +1160,7 @@ export const TeacherPortalView: React.FC<TeacherPortalViewProps> = ({
                           type="button"
                           disabled={submitting}
                           onClick={() => void handleSubmitAudit('flag_error')}
-                          className="inline-flex items-center gap-1.5 border border-[#C83E2B] bg-white px-4 py-2 text-xs font-extrabold text-[#9E2D1E] hover:bg-[#FDECE9] disabled:opacity-50 dark:border-[#FCA5A5] dark:bg-[#14171F] dark:text-[#FCA5A5]"
+                          className="inline-flex items-center gap-1.5 border border-[#C8372D] bg-[#FFFFFF] px-4 py-2 text-xs font-extrabold text-[#C8372D] hover:bg-[#FCE8E6] disabled:opacity-50"
                         >
                           <Send className="h-3.5 w-3.5" />
                           <span>إبلاغ المشرف عن خلل / يحتاج تصحيح</span>
@@ -1194,54 +1178,56 @@ export const TeacherPortalView: React.FC<TeacherPortalViewProps> = ({
         {activeTab === 'reports' && (
           <div>
             {loadingReports ? (
-              <p className="text-xs text-[#5C5A54]">جاري التحميل...</p>
+              <p className="text-xs text-[#5C655F]">جاري التحميل...</p>
             ) : myReports.length === 0 ? (
-              <p className="text-xs text-[#5C5A54]">لم ترسل أي تقارير تحكيم بعد.</p>
+              <p className="text-xs text-[#5C655F]">لم ترسل أي تقارير تحكيم بعد.</p>
             ) : (
-              <table className="w-full border-collapse text-right text-xs">
-                <thead>
-                  <tr className="border-b border-[#D4D1C7] text-[11px] text-[#5C5A54] dark:border-[#232732] dark:text-[#9BA5BE]">
-                    <th className="py-2 pl-3 font-bold">التمرين</th>
-                    <th className="px-3 py-2 font-bold">تقييمك</th>
-                    <th className="px-3 py-2 font-bold">الملاحظات</th>
-                    <th className="py-2 pr-3 font-bold">قرار المشرف</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-[#E8E5DC] dark:divide-[#1F2430]">
-                  {myReports.map((r) => (
-                    <tr key={r.id}>
-                      <td className="py-2.5 pl-3 font-mono text-[11px]" dir="ltr">
-                        {r.track} · {r.recordId}
-                      </td>
-                      <td className="px-3 py-2.5 font-bold">
-                        {r.verdict === 'approve_for_admin' ? (
-                          <span className="text-[#2D6A4F] dark:text-[#6EE7B7]">توصية بالنشر</span>
-                        ) : (
-                          <span className="text-[#C83E2B] dark:text-[#FCA5A5]">إبلاغ عن خلل</span>
-                        )}
-                      </td>
-                      <td className="px-3 py-2.5 text-[11.5px] text-[#4C4B47] dark:text-[#9BA5BE]">
-                        {r.customCriterion?.label && (
-                          <div className="font-bold text-[#25788C] dark:text-[#62C3D8]">
-                            معيار إضافي: {r.customCriterion.label} ({r.customCriterion.passed ? 'مطابق' : 'غير مطابق'})
-                          </div>
-                        )}
-                        {r.issueTags.length > 0 && <div className="font-bold">{r.issueTags.join(' · ')}</div>}
-                        <div>{r.notes || '—'}</div>
-                      </td>
-                      <td className="py-2.5 pr-3 text-[11px] font-bold">
-                        {r.adminStatus === 'approved_published' ? (
-                          <span className="text-[#2D6A4F] dark:text-[#6EE7B7]">تم الاعتماد والنشر</span>
-                        ) : r.adminStatus === 'rejected' ? (
-                          <span className="text-[#C83E2B] dark:text-[#FCA5A5]">أُعيد للمسودة</span>
-                        ) : (
-                          <span className="text-[#B87314] dark:text-[#FCD34D]">بانتظار المشرف</span>
-                        )}
-                      </td>
+              <div className="overflow-x-auto border border-[#DDD9D0] bg-[#FFFFFF]">
+                <table className="w-full border-collapse text-right text-xs">
+                  <thead>
+                    <tr className="border-b border-[#DDD9D0] bg-[#FAF9F6] text-[11px] text-[#5C655F]">
+                      <th className="px-3 py-2.5 font-bold">التمرين</th>
+                      <th className="px-3 py-2.5 font-bold">تقييمك</th>
+                      <th className="px-3 py-2.5 font-bold">الملاحظات</th>
+                      <th className="px-3 py-2.5 font-bold">قرار المشرف</th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
+                  </thead>
+                  <tbody className="divide-y divide-[#DDD9D0]">
+                    {myReports.map((r) => (
+                      <tr key={r.id} className="hover:bg-[#FAF9F6]">
+                        <td className="whitespace-nowrap px-3 py-2.5 font-mono text-[11px] text-[#14201A]">
+                          <bdi dir="ltr">{r.track} · {r.recordId}</bdi>
+                        </td>
+                        <td className="whitespace-nowrap px-3 py-2.5 font-bold">
+                          {r.verdict === 'approve_for_admin' ? (
+                            <span className="text-[#228055]">توصية بالنشر</span>
+                          ) : (
+                            <span className="text-[#C8372D]">إبلاغ عن خلل</span>
+                          )}
+                        </td>
+                        <td className="px-3 py-2.5 text-[11.5px] text-[#5C655F]">
+                          {r.customCriterion?.label && (
+                            <div className="font-bold text-[#1F6F80]">
+                              معيار إضافي: {r.customCriterion.label} ({r.customCriterion.passed ? 'مطابق' : 'غير مطابق'})
+                            </div>
+                          )}
+                          {r.issueTags.length > 0 && <div className="font-bold text-[#14201A]">{r.issueTags.join(' · ')}</div>}
+                          <div>{r.notes || '—'}</div>
+                        </td>
+                        <td className="whitespace-nowrap px-3 py-2.5 text-[11px] font-bold">
+                          {r.adminStatus === 'approved_published' ? (
+                            <span className="text-[#228055]">تم الاعتماد والنشر</span>
+                          ) : r.adminStatus === 'rejected' ? (
+                            <span className="text-[#C8372D]">أُعيد للمسودة</span>
+                          ) : (
+                            <span className="text-[#5C655F]">بانتظار المشرف</span>
+                          )}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             )}
           </div>
         )}

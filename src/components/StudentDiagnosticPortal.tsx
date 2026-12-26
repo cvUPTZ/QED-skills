@@ -899,7 +899,7 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
             onClick={() => onNavigateLanding?.()}
             title="العودة إلى الصفحة الرئيسية"
           >
-            <QEDMonogramV2 size={16} />
+            <QEDMonogramV2 size={18} />
           </button>
 
           <span className="qv2-vrule qv2-hide-sm" aria-hidden="true" />
@@ -955,33 +955,37 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
             )}
         </div>
 
-        {/* Center: Clean Slim Progress Bar + Explicit Arabic Question Counter */}
+        {/* Center: Segmented Progress Bar (design/Question.png) + Question Counter */}
         <div className="qv2-top-center">
           {session && session.screen === 'running' && currentItem ? (
             <div className="qv2-progress-center">
               <span className="qv2-q-counter">
                 السؤال {currentItem.questionNumber} من {session.totalQuestions}
               </span>
-              <div className="qv2-prog-track" aria-hidden="true">
-                <div className="qv2-prog-fill" style={{ width: `${pct}%` }} />
-              </div>
+              {session.totalQuestions <= 12 ? (
+                <div className="qv2-prog-segments" aria-hidden="true">
+                  {Array.from({ length: session.totalQuestions }).map((_, idx) => {
+                    const qNum = idx + 1;
+                    const cls =
+                      qNum < currentItem.questionNumber
+                        ? 'done'
+                        : qNum === currentItem.questionNumber
+                          ? 'now'
+                          : '';
+                    return <span key={qNum} className={`qv2-prog-seg ${cls}`} />;
+                  })}
+                </div>
+              ) : (
+                <div className="qv2-prog-track" aria-hidden="true">
+                  <div className="qv2-prog-fill" style={{ width: `${pct}%` }} />
+                </div>
+              )}
             </div>
           ) : null}
         </div>
 
-        {/* Left (End in RTL): Theme Toggle + وضع الأستاذ + إنهاء الاختبار */}
+        {/* Left (End in RTL): وضع الأستاذ + إنهاء الاختبار */}
         <div className="qv2-top-end">
-          {onToggleDark && (
-            <button
-              type="button"
-              className="qv2-icon-btn"
-              onClick={onToggleDark}
-              title={darkMode ? 'الوضع النهاري' : 'الوضع الليلي'}
-              aria-label={darkMode ? 'التبديل إلى الوضع النهاري' : 'التبديل إلى الوضع الليلي'}
-            >
-              <Contrast size={15} />
-            </button>
-          )}
 
           <button
             type="button"
@@ -1430,23 +1434,26 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
               <span>المدة: {rep.durationMinutes} دقيقة</span>
             </div>
 
-            <h1 className="qv2-h1">انتهيت{greetingName} — هذه نتيجتك</h1>
+            <div className="qv2-result-banner">
+              <h1>هذه خطوتك التالية{greetingName}</h1>
+              <p>
+                أجبت عن {rep.summary.tested} من أصل {rep.summary.total} مهارة — ابدأ بالمراجعة المرتّبة أدناه.
+              </p>
+            </div>
 
-            <div className="qv2-kpi-grid">
-              <div className="qv2-kpi">
-                <div className="v qv2-c-brand">{rep.summary.demonstrated}</div>
-                <div className="l">دروس متقنة بمفردك</div>
-              </div>
-              <div className="qv2-kpi">
-                <div className="v qv2-c-amber">{rep.summary.assisted}</div>
-                <div className="l">أُنجزت بمساعدة</div>
-              </div>
-              <div className="qv2-kpi">
-                <div className="v qv2-c-red">
-                  {needsWorkCount + (rep.summary.insufficientEvidence ?? 0)}
-                </div>
-                <div className="l">دروس تحتاج مراجعة</div>
-              </div>
+            <div className="qv2-result-summary-strip">
+              <span>
+                <span className="qv2-skill-sq mastered" aria-hidden="true" />
+                <strong>{rep.summary.demonstrated}</strong> متقنة بمفردك
+              </span>
+              <span>
+                <span className="qv2-skill-sq assisted" aria-hidden="true" />
+                <strong>{rep.summary.assisted}</strong> بمساعدة
+              </span>
+              <span>
+                <span className="qv2-skill-sq review" aria-hidden="true" />
+                <strong>{needsWorkCount + (rep.summary.insufficientEvidence ?? 0)}</strong> تحتاج مراجعة
+              </span>
             </div>
 
             {impulsiveSlipCount > 0 && (

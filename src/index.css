@@ -10,40 +10,50 @@
 @layer base {
   :root {
     color-scheme: light;
-    --paper: #E5E3DC;
+    --paper: #FAF9F6;
     --surface: #FFFFFF;
-    --surface-muted: #FAF9F5;
-    --ink: #1B1B1A;
-    --txt: #1B1B1A;
-    --mut: #4C4B47;
-    --mute: #4C4B47;
-    --bd: #D4D1C7;
-    --hl: #EAE6DC;
-    --hl2: #B8B4A8;
-    --accent: #25788C;
-    --red: #C83E2B;
-    --qed-ok: #2D6A4F;
-    --gold: #8A4B08;
+    --surface-muted: #FAF9F6;
+    --ink: #14201A;
+    --txt: #14201A;
+    --mut: #5C655F;
+    --mute: #5C655F;
+    --bd: #DDD9D0;
+    --hl: #EBE5DC;
+    --hl2: #C8C2B6;
+    --accent: #1F6F80;
+    --red: #C8372D;
+    --qed-ok: #228055;
+    --gold: #E8E27A;
 
-    /* Single Source-of-Truth QED Archival Editorial Design System */
-    --qed-canvas: #E5E3DC;
-    --qed-desk: #FAF9F5;
+    /* Unified QED Design Tokens (design/DESIGN.md — Light Only) */
+    --qed-canvas: #FAF9F6;
+    --qed-desk: #FAF9F6;
     --qed-surface: #FFFFFF;
-    --qed-surface-muted: #F4F5F2;
-    --qed-ink: #1B1B1A;
-    --qed-ink-muted: #4C4B47;
-    --qed-border: #D4D1C7;
-    --qed-border-strong: #B8B4A8;
-    --qed-accent: #25788C;
-    --qed-accent-strong: #1B5E6F;
-    --qed-accent-soft: #E5F3F6;
-    --qed-stamp: #C83E2B;
-    --qed-verb-calc: #25788C;
+    --qed-surface-muted: #F3F0EA;
+    --qed-selected: #EBE5DC;
+    --qed-ink: #14201A;
+    --qed-ink-muted: #5C655F;
+    --qed-border: #DDD9D0;
+    --qed-border-strong: #C5BFB4;
+    --qed-accent: #1F6F80;
+    --qed-accent-strong: #175866;
+    --qed-accent-soft: #E3F1F4;
+    --qed-stamp: #C8372D;
+    --qed-rule-yellow: #E8E27A;
+    --qed-verb-calc: #1F6F80;
     --qed-verb-write: #8A4B08;
-    --qed-success: #2D6A4F;
+    --qed-success: #228055;
     --qed-warning: #8A4B08;
-    --qed-danger: #C83E2B;
-    --qed-info: #25788C;
+    --qed-danger: #C8372D;
+    --qed-info: #1F6F80;
+
+    /* Official Level Cover Colours (design/DESIGN.md & Levels.png) */
+    --qed-level-4am: #34786F;
+    --qed-level-1as: #47609F;
+    --qed-level-2as: #4A7337;
+    --qed-level-3as: #C6C8B5;
+    --qed-level-3as-ink: #14201A;
+
     --qed-font-ar: 'IBM Plex Sans Arabic', 'Tahoma', 'Segoe UI', system-ui, sans-serif;
     --qed-font-print: 'Amiri', 'STIX Two Text', Georgia, serif;
     --qed-font-mono: 'JetBrains Mono', 'IBM Plex Mono', ui-monospace, monospace;
@@ -120,28 +130,24 @@
 }
 
 .qv2-brand-monogram {
-  font-family: 'JetBrains Mono', 'IBM Plex Mono', monospace;
+  font-family: var(--qed-font-ar, 'IBM Plex Sans Arabic', system-ui, sans-serif);
   font-weight: 700;
   line-height: 1;
 }
 
 .qv2-brand-letters {
-  letter-spacing: 0.22em;
-  color: var(--qed-ink, #1B1B1A);
+  letter-spacing: 4px;
+  color: var(--qed-ink, #14201A);
   transition: color 120ms ease;
 }
 
 .qv2-brand-stamp {
   display: inline-block;
-  width: 0.72em;
-  height: 0.72em;
-  border-radius: 1px;
-  background: var(--qed-stamp, #C83E2B);
+  width: 11px;
+  height: 11px;
+  border-radius: 0;
+  background: var(--qed-stamp, #C8372D);
   flex-shrink: 0;
-}
-
-.dark .qv2-brand-stamp {
-  background: var(--qed-stamp, #FCA5A5);
 }
 
 .font-calligraphy {

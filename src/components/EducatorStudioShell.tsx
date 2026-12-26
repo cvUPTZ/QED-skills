@@ -21,6 +21,7 @@ import { Textbook1ASViewer } from './Textbook1ASViewer';
 import { Textbook2ASViewer } from './Textbook2ASViewer';
 import { WorkflowTrackerView } from './WorkflowTrackerView';
 import { TextbookAccessManager } from './TextbookAccessManager';
+import { QEDMonogramV2 } from './QEDBrandMark';
 import { buildDefaultDemoMastery } from '../lib/curriculum';
 import { normalizeTextbookPageId } from '../lib/textbook4amMap';
 
@@ -189,7 +190,7 @@ const EducatorStudioShell: React.FC<EducatorStudioShellProps> = ({
     (activeTab === 'universe' && (universeMode === 'explore' || universeMode === 'tour'));
 
   return (
-    <div className="min-h-screen bg-[#FAF8F3] text-[#17161B] transition-colors lg:flex dark:bg-[#0A0E1A] dark:text-[#F3F4F6]">
+    <div className="min-h-screen bg-[#FAF9F6] text-[#14201A] transition-colors lg:flex">
       <AppSidebar
         activeTab={activeTab}
         onSelectTab={setActiveTab}
@@ -210,7 +211,52 @@ const EducatorStudioShell: React.FC<EducatorStudioShellProps> = ({
         onOpenStudentPortal={() => onOpenStudentPortal()}
       />
 
-      <main className={`min-w-0 flex-1 ${isFullBleedCanvas ? '' : 'pb-10'}`}>
+      <div className="flex min-w-0 flex-1 flex-col">
+        {/* Unified 56px Teacher Header (design/DESIGN.md & Quality.png) */}
+        <header
+          dir="rtl"
+          className="no-print sticky top-0 z-30 flex h-14 shrink-0 items-center justify-between gap-4 border-b border-[#DDD9D0] bg-[#FAF9F6] px-4 sm:px-6"
+        >
+          <div className="flex h-full min-w-0 items-center gap-5 overflow-x-auto">
+            <div className="flex shrink-0 items-center gap-3">
+              <QEDMonogramV2 size={18} />
+              <span className="text-[14px] font-bold text-[#14201A]">فضاء الأستاذ</span>
+            </div>
+
+            <nav className="flex h-full items-center gap-5" aria-label="تبويبات فضاء الأستاذ">
+              {(
+                [
+                  { id: 'universe', label: 'خريطة المهارات' },
+                  { id: 'workflow', label: 'متابعة الجودة' },
+                  { id: 'qa', label: 'المراجعة والاعتماد' },
+                  { id: 'decomposition', label: 'تفكيك التمارين' },
+                  { id: 'textbook-access', label: 'صلاحيات الأساتذة' },
+                ] as const
+              ).map((tab) => {
+                const isActive = activeTab === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => setActiveTab(tab.id)}
+                    className={`relative flex h-full shrink-0 items-center whitespace-nowrap text-[13.5px] transition-colors ${
+                      isActive
+                        ? 'font-bold text-[#14201A]'
+                        : 'font-medium text-[#5C655F] hover:text-[#14201A]'
+                    }`}
+                  >
+                    <span>{tab.label}</span>
+                    {isActive && (
+                      <span className="absolute inset-x-0 bottom-0 h-[3px] bg-[#1F6F80]" />
+                    )}
+                  </button>
+                );
+              })}
+            </nav>
+          </div>
+        </header>
+
+        <main className={`min-w-0 flex-1 ${isFullBleedCanvas ? '' : 'pb-10'}`}>
         {activeTab === 'workflow' && (
           <WorkflowTrackerView
             educatorToken={educatorToken}
@@ -274,7 +320,7 @@ const EducatorStudioShell: React.FC<EducatorStudioShellProps> = ({
         {activeTab === 'textbook-2as' && (
           <Textbook2ASViewer
             darkMode={darkMode}
-            onStartDiagnostic={(track) => onOpenStudentPortal(track || '2AS-SE')}
+            onStartDiagnostic={(track) => onOpenStudentPortal(track || '2AS-SCI')}
             embeddedInStudio
           />
         )}
@@ -343,7 +389,8 @@ const EducatorStudioShell: React.FC<EducatorStudioShellProps> = ({
         )}
 
         {activeTab === 'brand' && <BrandSystemView subTab={brandSubTab} />}
-      </main>
+        </main>
+      </div>
     </div>
   );
 };

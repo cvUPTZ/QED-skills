@@ -34,3 +34,9 @@ For every task:
 2. **No coded wording or version noise**: never display internal file paths (`server/data/...`), `.json`, `(QA Gate)`, `(Steps)`, `(Pre-flight)`, `(Draft)`, `(Published)`, `(JSON)`, `Upstash Redis`, or dataset version strings (`KB-Master-v5.1`) in user-facing UI. Write clean, direct Arabic.
 3. **No marketing or preachy filler prose**: no AI essay subtitles, disclaimers (`حياد علمي...`), or explanatory paragraphs where a 3-word label suffices.
 4. **Restrained controls**: at most one quiet primary action per view; use plain text links or subtle hairline buttons for secondary actions; never exaggerate button count or size.
+
+# Unified Design Reference (`design/`)
+- UI changes follow `design/DESIGN.md`. Read `design/HANDOFF.md` first before designing or modifying any screen.
+- Files in `design/project/` (`.dc.html` and exported PNGs) are **visual references only** — never copy mockup code or sample data into the app.
+- Keep all existing business logic, canonical data, routes, and authentication intact. Keep Arabic RTL (`dir="rtl"`), light-only surfaces (`#FAF9F6`), and test responsive layouts on phone viewports.
+- **Compliance guardrail**: Do NOT release or expose the student class-joining screen (`Join`) for minors until guardian consent (Algerian Law 18-07 / 25-11) is legally resolved. Exercise texts and hints remain subject to math teacher review.

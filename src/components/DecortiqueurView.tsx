@@ -107,13 +107,13 @@ const FormattedStatement: React.FC<{ html: string }> = ({ html }) => {
     <>
       {segments.map((seg, idx) =>
         seg.isMath ? (
-          <span
+          <bdi
             key={idx}
             dir="ltr"
-            className="font-mono-math mx-0.5 inline-block rounded-[3px] bg-[#EFEAE0]/70 px-1.5 py-0.5 text-[0.94em] font-semibold leading-none text-[#17161B] align-baseline dark:bg-[#1A2133] dark:text-[#F3F4F6]"
+            className="font-mono-math mx-0.5 inline-block rounded-[3px] bg-[#EBE5DC]/75 px-1.5 py-0.5 text-[0.94em] font-semibold leading-none text-[#14201A] align-baseline"
           >
             {seg.text}
-          </span>
+          </bdi>
         ) : (
           <MathText key={idx} text={seg.text} />
         )
@@ -489,30 +489,57 @@ export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
   return (
     <div className="mx-auto max-w-[1320px] px-4 py-6 sm:px-6">
       {/* Compact Editorial Masthead */}
-      <header className="border-b-2 border-[#17161B] pb-4 dark:border-[#334155]">
+      <header className="border-b border-[#DDD9D0] pb-4">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="min-w-0">
-            <div className="text-[11px] font-semibold text-[#64606E] dark:text-[#94A3B8]">
-              {screen === 'library'
-                ? `المنهاج الجزائري 1AP–3AS · ${library.length} تمريناً مفكّكاً · ${totalStepsCount} خطوة ذرية · ${coveredSkillsCount} مهارة مرتبطة`
-                : [
-                    activeEx.id,
-                    activeEx.gradeTrack,
+            <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11px] font-semibold text-[#5C655F]">
+              {screen === 'library' ? (
+                <span>
+                  المنهاج الجزائري <bdi dir="ltr">1AP–3AS</bdi> · {library.length} تمريناً مفكّكاً ·{' '}
+                  {totalStepsCount} خطوة ذرية · {coveredSkillsCount} مهارة مرتبطة
+                </span>
+              ) : (
+                <>
+                  <bdi dir="ltr" className="font-mono-math font-bold text-[#1F6F80]">
+                    {activeEx.id}
+                  </bdi>
+                  {activeEx.gradeTrack && (
+                    <>
+                      <span>·</span>
+                      <bdi dir="ltr" className="font-mono-math">
+                        {activeEx.gradeTrack}
+                      </bdi>
+                    </>
+                  )}
+                  {[
                     activeEx.term,
                     activeEx.docType,
                     activeEx.level,
                     `${activeEx.points} ن`,
                     activeEx.estimatedMinutes ? `${activeEx.estimatedMinutes} د` : '',
-                    activeEx.sympyVerified ? 'محقّق SymPy' : '',
+                    activeEx.sympyVerified ? 'محقّق رمزياً' : '',
                   ]
                     .filter(Boolean)
-                    .join(' · ')}
+                    .map((part, idx) => (
+                      <React.Fragment key={idx}>
+                        <span>·</span>
+                        <span>{part}</span>
+                      </React.Fragment>
+                    ))}
+                </>
+              )}
             </div>
-            <h1 className="mt-1 text-xl font-bold tracking-tight text-[#17161B] sm:text-2xl dark:text-[#F3F4F6]">
-              {screen === 'library' ? 'مكتبة تفكيك التمارين (1AP – 3AS)' : activeEx.title}
+            <h1 className="mt-1 text-xl font-bold tracking-tight text-[#14201A] sm:text-2xl">
+              {screen === 'library' ? (
+                <>
+                  مكتبة تفكيك التمارين (<bdi dir="ltr">1AP–3AS</bdi>)
+                </>
+              ) : (
+                activeEx.title
+              )}
             </h1>
             {screen === 'library' && (
-              <p className="mt-1 max-w-3xl text-xs leading-relaxed text-[#64606E] dark:text-[#94A3B8]">
+              <p className="mt-1 max-w-3xl text-xs leading-relaxed text-[#5C655F]">
                 فروض واختبارات جزائرية وبكالوريا 2026 مفكّكة إلى خطوات ذرية محقّقة رمزياً ومربوطة
                 بمهارات الخريطة الوطنية، مع عزل تتالي الأخطاء والمسار العلاجي.
               </p>
@@ -534,20 +561,22 @@ export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
                       <button
                         type="button"
                         onClick={() => onOpenTextbook4AM(tbRef.methodsPageId)}
-                        className="inline-flex h-8 items-center gap-1.5 rounded-md border border-[#1E6B52] bg-[#1E6B52] px-3 text-xs font-semibold text-white hover:bg-[#16533F]"
+                        className="inline-flex h-8 items-center gap-1.5 rounded-[4px] border border-[#228055] bg-[#228055] px-3 text-xs font-semibold text-white transition-colors hover:bg-[#1A6644]"
                         title={`فتح ${tbRef.shortLabelAr} في كتاب 4AM الرقمي`}
                       >
                         <BookOpen className="h-3.5 w-3.5" />
-                        كتاب 4AM: طرائق (ص {tbRef.methodsPageNumber})
+                        <span>
+                          كتاب <bdi dir="ltr">4AM</bdi>: طرائق (ص {tbRef.methodsPageNumber})
+                        </span>
                       </button>
                       <button
                         type="button"
                         onClick={() => onOpenTextbook4AM(tbRef.exercisesPageId)}
-                        className="inline-flex h-8 items-center gap-1.5 rounded-md border border-[#1E6B52]/50 bg-[#ECFDF5] px-2.5 text-xs font-semibold text-[#065F46] hover:border-[#1E6B52] dark:border-[#34D399]/40 dark:bg-[#064E3B]/30 dark:text-[#A7F3D0]"
+                        className="inline-flex h-8 items-center gap-1.5 rounded-[4px] border border-[#228055]/40 bg-[#228055]/8 px-2.5 text-xs font-semibold text-[#228055] transition-colors hover:border-[#228055]"
                         title={`فتح تمارين أوظّف تعلّماتي للباب ${tbRef.chapterNumber}`}
                       >
                         <BookOpen className="h-3.5 w-3.5" />
-                        أوظّف (ص {tbRef.exercisesPageNumber})
+                        <span>أوظّف (ص {tbRef.exercisesPageNumber})</span>
                       </button>
                     </>
                   );
@@ -559,7 +588,7 @@ export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
                     writeExerciseStepEvidence(activeEx.id, rawState, verdicts);
                     onTraceOnSkillMap(activeEx.id);
                   }}
-                  className="inline-flex h-8 items-center gap-1.5 rounded-md border border-[#25788C] bg-[#25788C] px-3 text-xs font-semibold text-white hover:bg-[#5B1C8E] dark:border-[#62C3D8] dark:bg-[#62C3D8] dark:text-[#0A0E1A]"
+                  className="inline-flex h-8 items-center gap-1.5 rounded-[4px] border border-[#1F6F80] bg-[#1F6F80] px-3 text-xs font-semibold text-white transition-colors hover:bg-[#175866]"
                 >
                   <Compass className="h-3.5 w-3.5" />
                   تتبّع على خريطة المهارات
@@ -568,29 +597,29 @@ export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
               <button
                 type="button"
                 onClick={() => setScreen('library')}
-                className="inline-flex h-8 items-center gap-1.5 rounded-md border border-[#E2DDD2] bg-[#FFFFFF] px-3 text-xs font-semibold text-[#17161B] hover:border-[#25788C] hover:text-[#25788C] dark:border-[#242C40] dark:bg-[#111624] dark:text-[#F3F4F6] dark:hover:border-[#62C3D8]"
+                className="inline-flex h-8 items-center gap-1.5 rounded-[4px] border border-[#DDD9D0] bg-[#FFFFFF] px-3 text-xs font-semibold text-[#14201A] transition-colors hover:border-[#1F6F80] hover:text-[#1F6F80]"
               >
                 <BookOpen className="h-3.5 w-3.5" />
                 المكتبة ({library.length})
               </button>
-              <div className="inline-flex items-center rounded-md border border-[#E2DDD2] bg-[#FFFFFF] dark:border-[#242C40] dark:bg-[#111624]">
+              <div className="inline-flex items-center rounded-[4px] border border-[#DDD9D0] bg-[#FFFFFF]">
                 <button
                   type="button"
                   disabled={exIndex <= 0}
                   onClick={() => loadExercise(exIndex - 1, preset ?? 'cascade')}
-                  className="inline-flex h-8 items-center gap-1 px-2.5 text-xs font-semibold text-[#17161B] hover:text-[#25788C] disabled:opacity-35 dark:text-[#F3F4F6]"
+                  className="inline-flex h-8 items-center gap-1 px-2.5 text-xs font-semibold text-[#14201A] hover:text-[#1F6F80] disabled:opacity-35"
                 >
                   <ArrowRight className="h-3.5 w-3.5" />
                   السابق
                 </button>
-                <span className="font-mono-math border-x border-[#E2DDD2] px-2.5 text-[11px] font-semibold text-[#64606E] dark:border-[#242C40] dark:text-[#94A3B8]">
+                <span className="font-mono-math border-x border-[#DDD9D0] px-2.5 text-[11px] font-semibold text-[#5C655F]">
                   {exIndex + 1} / {library.length}
                 </span>
                 <button
                   type="button"
                   disabled={exIndex >= library.length - 1}
                   onClick={() => loadExercise(exIndex + 1, preset ?? 'cascade')}
-                  className="inline-flex h-8 items-center gap-1 px-2.5 text-xs font-semibold text-[#17161B] hover:text-[#25788C] disabled:opacity-35 dark:text-[#F3F4F6]"
+                  className="inline-flex h-8 items-center gap-1 px-2.5 text-xs font-semibold text-[#14201A] hover:text-[#1F6F80] disabled:opacity-35"
                 >
                   التالي
                   <ArrowLeft className="h-3.5 w-3.5" />
@@ -608,7 +637,7 @@ export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
           <div
             role="tablist"
             aria-label="تصفية حسب الطور التعليمي"
-            className="flex flex-wrap items-center gap-1.5 border-b border-[#E2DDD2] pb-3 dark:border-[#242C40]"
+            className="flex flex-wrap items-center gap-1.5 border-b border-[#DDD9D0] pb-3"
           >
             {(
               [
@@ -631,10 +660,10 @@ export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
                     setTrackFilter(null);
                     setVisibleCount(24);
                   }}
-                  className={`inline-flex h-9 shrink-0 items-center gap-1.5 rounded-md border px-3 text-xs font-semibold whitespace-nowrap transition-colors ${
+                  className={`inline-flex h-9 shrink-0 items-center gap-1.5 rounded-[4px] border px-3 text-xs whitespace-nowrap transition-colors ${
                     active
-                      ? 'border-[#17161B] bg-[#17161B] text-white dark:border-[#62C3D8] dark:bg-[#62C3D8] dark:text-[#0A0E1A]'
-                      : 'border-[#E2DDD2] bg-[#FFFFFF] text-[#64606E] hover:border-[#25788C] hover:text-[#17161B] dark:border-[#242C40] dark:bg-[#111624] dark:text-[#94A3B8] dark:hover:text-[#F3F4F6]'
+                      ? 'border-[#14201A] bg-[#EBE5DC] font-bold text-[#14201A]'
+                      : 'border-[#DDD9D0] bg-[#FFFFFF] font-semibold text-[#5C655F] hover:border-[#1F6F80] hover:text-[#14201A]'
                   }`}
                 >
                   <span>{tab.label}</span>
@@ -649,7 +678,7 @@ export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
           {/* Tier 1: Primary Discovery (Search + Action Family + Collapsible Management Toggle) */}
           <div className="flex flex-wrap items-center gap-2.5">
             <div className="relative min-w-[260px] flex-1">
-              <Search className="pointer-events-none absolute top-1/2 right-3.5 h-4 w-4 -translate-y-1/2 text-[#64606E]" />
+              <Search className="pointer-events-none absolute top-1/2 right-3.5 h-4 w-4 -translate-y-1/2 text-[#5C655F]" />
               <input
                 type="search"
                 value={query}
@@ -658,14 +687,14 @@ export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
                   setVisibleCount(24);
                 }}
                 placeholder="ابحث بالعنوان، نص التمرين، خطوة، أو مهارة قبلية…"
-                className="h-11 w-full rounded-md border border-[#E2DDD2] bg-[#FFFFFF] pr-10 pl-9 text-sm text-[#17161B] placeholder:text-[#64606E] focus:border-[#25788C] focus:outline-none dark:border-[#242C40] dark:bg-[#111624] dark:text-[#F3F4F6]"
+                className="h-10 w-full rounded-[4px] border border-[#DDD9D0] bg-[#FFFFFF] pr-10 pl-9 text-sm text-[#14201A] placeholder:text-[#5C655F] focus:border-[#1F6F80] focus:outline-none"
               />
               {query && (
                 <button
                   type="button"
                   onClick={() => setQuery('')}
                   aria-label="مسح البحث"
-                  className="absolute top-1/2 left-2.5 -translate-y-1/2 rounded p-1 text-[#64606E] hover:text-[#17161B] dark:text-[#94A3B8] dark:hover:text-[#F3F4F6]"
+                  className="absolute top-1/2 left-2.5 -translate-y-1/2 rounded p-1 text-[#5C655F] hover:text-[#14201A]"
                 >
                   <X className="h-3.5 w-3.5" />
                 </button>
@@ -676,7 +705,7 @@ export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
             <div
               role="group"
               aria-label="تصفية حسب نوع الفعل الرياضي"
-              className="inline-flex h-11 items-center rounded-md border border-[#E2DDD2] bg-[#FFFFFF] p-1 text-xs dark:border-[#242C40] dark:bg-[#111624]"
+              className="inline-flex h-10 items-center rounded-[4px] border border-[#DDD9D0] bg-[#FFFFFF] p-1 text-xs"
             >
               <button
                 type="button"
@@ -684,10 +713,10 @@ export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
                   setFamilyFilter(null);
                   setVisibleCount(24);
                 }}
-                className={`h-full rounded px-3 font-semibold transition-colors ${
+                className={`h-full rounded-[3px] px-3 font-semibold transition-colors ${
                   familyFilter === null
-                    ? 'bg-[#17161B] text-white dark:bg-[#F3F4F6] dark:text-[#0A0E1A]'
-                    : 'text-[#64606E] hover:text-[#17161B] dark:text-[#94A3B8] dark:hover:text-[#F3F4F6]'
+                    ? 'bg-[#EBE5DC] text-[#14201A]'
+                    : 'text-[#5C655F] hover:text-[#14201A]'
                 }`}
               >
                 الكل
@@ -703,10 +732,10 @@ export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
                       setFamilyFilter(active ? null : fam);
                       setVisibleCount(24);
                     }}
-                    className={`inline-flex h-full items-center gap-1.5 rounded px-3 font-semibold transition-colors ${
+                    className={`inline-flex h-full items-center gap-1.5 rounded-[3px] px-3 font-semibold transition-colors ${
                       active
-                        ? 'bg-[#25788C] text-white dark:bg-[#62C3D8] dark:text-[#0A0E1A]'
-                        : 'text-[#64606E] hover:text-[#17161B] dark:text-[#94A3B8] dark:hover:text-[#F3F4F6]'
+                        ? 'bg-[#1F6F80] text-white'
+                        : 'text-[#5C655F] hover:text-[#14201A]'
                     }`}
                   >
                     <span
@@ -722,21 +751,21 @@ export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
               })}
             </div>
 
-            {/* Tier 3 Trigger: Collapsible Data / JSON Management */}
+            {/* Tier 3 Trigger: Collapsible Data Management */}
             <button
               type="button"
               onClick={() => setShowDataTools((v) => !v)}
               aria-expanded={showDataTools}
-              className={`inline-flex h-11 items-center gap-1.5 rounded-md border px-3 text-xs font-semibold transition-colors ${
+              className={`inline-flex h-10 items-center gap-1.5 rounded-[4px] border px-3 text-xs font-semibold transition-colors ${
                 showDataTools
-                  ? 'border-[#25788C] bg-[#25788C]/8 text-[#25788C] dark:border-[#62C3D8] dark:bg-[#62C3D8]/12 dark:text-[#62C3D8]'
-                  : 'border-[#E2DDD2] bg-[#FFFFFF] text-[#64606E] hover:border-[#25788C] hover:text-[#17161B] dark:border-[#242C40] dark:bg-[#111624] dark:text-[#94A3B8] dark:hover:text-[#F3F4F6]'
+                  ? 'border-[#1F6F80] bg-[#EBE5DC] text-[#14201A]'
+                  : 'border-[#DDD9D0] bg-[#FFFFFF] text-[#5C655F] hover:border-[#1F6F80] hover:text-[#14201A]'
               }`}
             >
               <Database className="h-3.5 w-3.5" />
-              <span>إدارة JSON</span>
+              <span>إدارة البيانات</span>
               {customCount > 0 && (
-                <span className="font-mono-math text-[10.5px] text-[#25788C] dark:text-[#62C3D8]">
+                <span className="font-mono-math text-[10.5px] text-[#1F6F80]">
                   (+{customCount})
                 </span>
               )}
@@ -760,15 +789,15 @@ export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
             />
           </div>
 
-          {/* Tier 3: Collapsible JSON Import / Export / Schema Drawer */}
+          {/* Tier 3: Collapsible Import / Export / Schema Drawer */}
           {showDataTools && (
-            <div className="rounded-lg border border-[#E2DDD2] bg-[#FFFFFF] p-4 text-xs dark:border-[#242C40] dark:bg-[#111624]">
+            <div className="rounded-[4px] border border-[#DDD9D0] bg-[#FFFFFF] p-4 text-xs">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <div className="font-bold text-[#17161B] dark:text-[#F3F4F6]">
-                    إدارة مجموعة التمارين (JSON)
+                  <div className="font-bold text-[#14201A]">
+                    إدارة مجموعة التمارين
                   </div>
-                  <p className="mt-0.5 text-[#64606E] dark:text-[#94A3B8]">
+                  <p className="mt-0.5 text-[#5C655F]">
                     يُدمج الاستيراد حسب المعرّف مع فحص تلقائي لمنع التبعيات الدائرية بين الخطوات.
                   </p>
                 </div>
@@ -776,24 +805,24 @@ export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
                   <button
                     type="button"
                     onClick={() => fileInputRef.current?.click()}
-                    className="inline-flex h-9 items-center gap-1.5 rounded-md border border-[#E2DDD2] bg-[#FAF8F3] px-3 font-semibold text-[#17161B] hover:border-[#25788C] hover:text-[#25788C] dark:border-[#242C40] dark:bg-[#0D1322] dark:text-[#F3F4F6]"
+                    className="inline-flex h-9 items-center gap-1.5 rounded-[4px] border border-[#DDD9D0] bg-[#FAF9F6] px-3 font-semibold text-[#14201A] transition-colors hover:border-[#1F6F80] hover:text-[#1F6F80]"
                   >
                     <Upload className="h-3.5 w-3.5" />
-                    استيراد JSON
+                    استيراد ملف
                   </button>
                   <button
                     type="button"
                     onClick={handleExportJson}
-                    className="inline-flex h-9 items-center gap-1.5 rounded-md border border-[#E2DDD2] bg-[#FAF8F3] px-3 font-semibold text-[#17161B] hover:border-[#25788C] hover:text-[#25788C] dark:border-[#242C40] dark:bg-[#0D1322] dark:text-[#F3F4F6]"
+                    className="inline-flex h-9 items-center gap-1.5 rounded-[4px] border border-[#DDD9D0] bg-[#FAF9F6] px-3 font-semibold text-[#14201A] transition-colors hover:border-[#1F6F80] hover:text-[#1F6F80]"
                   >
                     <Download className="h-3.5 w-3.5" />
-                    تصدير JSON
+                    تصدير ملف
                   </button>
                   {customCount > 0 && (
                     <button
                       type="button"
                       onClick={handleResetCustomLibrary}
-                      className="inline-flex h-9 items-center gap-1.5 rounded-md border border-[#B42318]/30 bg-[#B42318]/5 px-3 font-semibold text-[#B42318] hover:bg-[#B42318]/10 dark:text-[#F87171]"
+                      className="inline-flex h-9 items-center gap-1.5 rounded-[4px] border border-[#C8372D]/35 bg-[#C8372D]/5 px-3 font-semibold text-[#C8372D] hover:bg-[#C8372D]/10"
                     >
                       <RotateCcw className="h-3.5 w-3.5" />
                       استعادة الأصلية
@@ -802,13 +831,13 @@ export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
                 </div>
               </div>
 
-              <details className="mt-3 border-t border-[#EFEAE0] pt-2.5 dark:border-[#1E2436]">
-                <summary className="cursor-pointer font-semibold text-[#64606E] hover:text-[#17161B] dark:text-[#94A3B8] dark:hover:text-[#F3F4F6]">
+              <details className="mt-3 border-t border-[#DDD9D0] pt-2.5">
+                <summary className="cursor-pointer font-semibold text-[#5C655F] hover:text-[#14201A]">
                   عرض صيغة الملف القياسية
                 </summary>
                 <pre
                   dir="ltr"
-                  className="font-mono-math mt-2 overflow-x-auto rounded border border-[#E2DDD2] bg-[#FAF8F3] p-3 text-[11px] text-[#17161B] dark:border-[#242C40] dark:bg-[#0A0E1A] dark:text-[#E6E9F0]"
+                  className="font-mono-math mt-2 overflow-x-auto rounded-[4px] border border-[#DDD9D0] bg-[#FAF9F6] p-3 text-[11px] text-[#14201A]"
                 >
                   {JSON_IMPORT_SAMPLE}
                 </pre>
@@ -817,12 +846,12 @@ export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
           )}
 
           {importNotice && (
-            <div className="flex items-center justify-between gap-3 rounded-md border border-[#25788C]/30 bg-[#25788C]/5 px-3.5 py-2.5 text-xs text-[#17161B] dark:border-[#62C3D8]/30 dark:bg-[#62C3D8]/10 dark:text-[#F3F4F6]">
+            <div className="flex items-center justify-between gap-3 rounded-[4px] border border-[#1F6F80]/30 bg-[#EBE5DC]/60 px-3.5 py-2.5 text-xs text-[#14201A]">
               <span>{importNotice}</span>
               <button
                 type="button"
                 onClick={() => setImportNotice('')}
-                className="text-[#64606E] hover:text-[#17161B] dark:text-[#94A3B8]"
+                className="text-[#5C655F] hover:text-[#14201A]"
                 aria-label="إغلاق الإشعار"
               >
                 <X className="h-3.5 w-3.5" />
@@ -831,17 +860,17 @@ export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
           )}
 
           {/* Tier 2: Secondary Refinement Bar (Track + Term + DocType + Sort + Result Count) */}
-          <div className="flex flex-wrap items-center justify-between gap-3 border-y border-[#E2DDD2] py-2.5 text-xs dark:border-[#242C40]">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-y border-[#DDD9D0] py-2.5 text-xs">
             <div className="flex flex-wrap items-center gap-3">
               <label className="inline-flex items-center gap-1.5">
-                <span className="font-semibold text-[#64606E] dark:text-[#94A3B8]">المستوى:</span>
+                <span className="font-semibold text-[#5C655F]">المستوى:</span>
                 <select
                   value={trackFilter ?? ''}
                   onChange={(e) => {
                     setTrackFilter(e.target.value || null);
                     setVisibleCount(24);
                   }}
-                  className="h-8 rounded-md border border-[#E2DDD2] bg-[#FFFFFF] px-2.5 text-xs font-semibold text-[#17161B] focus:border-[#25788C] focus:outline-none dark:border-[#242C40] dark:bg-[#111624] dark:text-[#F3F4F6]"
+                  className="h-8 rounded-[4px] border border-[#DDD9D0] bg-[#FFFFFF] px-2.5 text-xs font-semibold text-[#14201A] focus:border-[#1F6F80] focus:outline-none"
                 >
                   <option value="">الكل ({availableTracks.length})</option>
                   {availableTracks.map((tr) => (
@@ -853,14 +882,14 @@ export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
               </label>
 
               <label className="inline-flex items-center gap-1.5">
-                <span className="font-semibold text-[#64606E] dark:text-[#94A3B8]">الفصل:</span>
+                <span className="font-semibold text-[#5C655F]">الفصل:</span>
                 <select
                   value={termFilter ?? ''}
                   onChange={(e) => {
                     setTermFilter(e.target.value || null);
                     setVisibleCount(24);
                   }}
-                  className="h-8 rounded-md border border-[#E2DDD2] bg-[#FFFFFF] px-2.5 text-xs font-semibold text-[#17161B] focus:border-[#25788C] focus:outline-none dark:border-[#242C40] dark:bg-[#111624] dark:text-[#F3F4F6]"
+                  className="h-8 rounded-[4px] border border-[#DDD9D0] bg-[#FFFFFF] px-2.5 text-xs font-semibold text-[#14201A] focus:border-[#1F6F80] focus:outline-none"
                 >
                   <option value="">جميع الفصول</option>
                   {availableTerms.map((tm) => (
@@ -872,14 +901,14 @@ export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
               </label>
 
               <label className="inline-flex items-center gap-1.5">
-                <span className="font-semibold text-[#64606E] dark:text-[#94A3B8]">الوثيقة:</span>
+                <span className="font-semibold text-[#5C655F]">الوثيقة:</span>
                 <select
                   value={docTypeFilter ?? ''}
                   onChange={(e) => {
                     setDocTypeFilter(e.target.value || null);
                     setVisibleCount(24);
                   }}
-                  className="h-8 rounded-md border border-[#E2DDD2] bg-[#FFFFFF] px-2.5 text-xs font-semibold text-[#17161B] focus:border-[#25788C] focus:outline-none dark:border-[#242C40] dark:bg-[#111624] dark:text-[#F3F4F6]"
+                  className="h-8 rounded-[4px] border border-[#DDD9D0] bg-[#FFFFFF] px-2.5 text-xs font-semibold text-[#14201A] focus:border-[#1F6F80] focus:outline-none"
                 >
                   <option value="">جميع الأنواع</option>
                   {availableDocTypes.map((dt) => (
@@ -891,11 +920,11 @@ export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
               </label>
 
               <label className="inline-flex items-center gap-1.5">
-                <span className="font-semibold text-[#64606E] dark:text-[#94A3B8]">الفرز:</span>
+                <span className="font-semibold text-[#5C655F]">الفرز:</span>
                 <select
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value as SortKey)}
-                  className="h-8 rounded-md border border-[#E2DDD2] bg-[#FFFFFF] px-2.5 text-xs font-semibold text-[#17161B] focus:border-[#25788C] focus:outline-none dark:border-[#242C40] dark:bg-[#111624] dark:text-[#F3F4F6]"
+                  className="h-8 rounded-[4px] border border-[#DDD9D0] bg-[#FFFFFF] px-2.5 text-xs font-semibold text-[#14201A] focus:border-[#1F6F80] focus:outline-none"
                 >
                   {SORT_OPTIONS.map((opt) => (
                     <option key={opt.key} value={opt.key}>
@@ -911,12 +940,12 @@ export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
                 <button
                   type="button"
                   onClick={resetFilters}
-                  className="font-semibold text-[#25788C] hover:underline dark:text-[#62C3D8]"
+                  className="font-semibold text-[#1F6F80] hover:text-[#175866] hover:underline"
                 >
                   مسح الفلاتر
                 </button>
               )}
-              <span className="font-mono-math font-semibold tabular-nums text-[#64606E] dark:text-[#94A3B8]">
+              <span className="font-mono-math font-semibold tabular-nums text-[#5C655F]">
                 عرض {filteredRows.length} من {library.length} تمرين
               </span>
             </div>
@@ -933,51 +962,51 @@ export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
                       key={ex.id}
                       type="button"
                       onClick={() => openExerciseFromLibrary(idx)}
-                      className="group flex flex-col justify-between rounded-lg border border-[#E2DDD2] bg-[#FFFFFF] p-5 text-right transition-colors hover:border-[#25788C] dark:border-[#242C40] dark:bg-[#111624] dark:hover:border-[#62C3D8]"
+                      className="group flex flex-col justify-between rounded-[4px] border border-[#DDD9D0] bg-[#FFFFFF] p-5 text-right transition-colors hover:border-[#1F6F80]"
                     >
                       <div className="w-full">
                         {/* Unboxed Editorial Meta Row */}
                         <div className="flex items-center justify-between gap-2 text-[11px]">
                           <div className="flex min-w-0 items-center gap-1.5">
-                            <span className="font-mono-math shrink-0 font-bold text-[#25788C] dark:text-[#62C3D8]">
-                              {ex.gradeTrack || ex.id}
+                            <span className="font-mono-math shrink-0 font-bold text-[#1F6F80]">
+                              <bdi dir="ltr">{ex.gradeTrack || ex.id}</bdi>
                             </span>
                             {ex.term && (
                               <>
-                                <span className="text-[#CFC9BC] dark:text-[#334155]">·</span>
-                                <span className="shrink-0 font-medium text-[#64606E] dark:text-[#94A3B8]">
+                                <span className="text-[#DDD9D0]">·</span>
+                                <span className="shrink-0 font-medium text-[#5C655F]">
                                   {ex.term}
                                 </span>
                               </>
                             )}
                             {ex.docType && (
                               <>
-                                <span className="text-[#CFC9BC] dark:text-[#334155]">·</span>
-                                <span className="truncate font-medium text-[#64606E] dark:text-[#94A3B8]">
+                                <span className="text-[#DDD9D0]">·</span>
+                                <span className="truncate font-medium text-[#5C655F]">
                                   {ex.docType}
                                 </span>
                               </>
                             )}
                           </div>
-                          <span className="font-mono-math shrink-0 font-bold tabular-nums text-[#17161B] dark:text-[#E6E9F0]">
+                          <span className="font-mono-math shrink-0 font-bold tabular-nums text-[#14201A]">
                             {ex.points} ن
                           </span>
                         </div>
 
                         {/* Readable Arabic Title */}
-                        <h2 className="mt-2 text-[15px] font-bold leading-snug text-[#17161B] group-hover:text-[#25788C] dark:text-[#F3F4F6] dark:group-hover:text-[#62C3D8]">
+                        <h2 className="mt-2 text-[15px] font-bold leading-snug text-[#14201A] group-hover:text-[#1F6F80]">
                           <MathText text={ex.title} />
                         </h2>
 
                         {/* Clean Statement Excerpt with Isolated Math */}
                         {excerpt && (
-                          <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[#64606E] dark:text-[#94A3B8]">
+                          <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[#5C655F]">
                             <MathText text={excerpt} />
                           </p>
                         )}
 
                         {/* Explicit Named Action Family Summary */}
-                        <div className="mt-3.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-medium text-[#64606E] dark:text-[#94A3B8]">
+                        <div className="mt-3.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-medium text-[#5C655F]">
                           {(['calc', 'prove', 'write'] as ActionFamily[])
                             .filter((fam) => famBreakdown[fam] > 0)
                             .map((fam) => {
@@ -989,15 +1018,15 @@ export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
                                     style={{ backgroundColor: meta.accent }}
                                   />
                                   <span>{meta.label}</span>
-                                  <span className="font-mono-math font-semibold tabular-nums text-[#17161B] dark:text-[#E6E9F0]">
+                                  <span className="font-mono-math font-semibold tabular-nums text-[#14201A]">
                                     {famBreakdown[fam]}
                                   </span>
                                 </span>
                               );
                             })}
                           {ex.sympyVerified && (
-                            <span className="mr-auto text-[10.5px] font-semibold text-[#2D6A4F] dark:text-[#6EE7B7]">
-                              SymPy ✓
+                            <span className="mr-auto text-[10.5px] font-semibold text-[#228055]">
+                              محقّق ✓
                             </span>
                           )}
                         </div>
@@ -1028,12 +1057,12 @@ export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
                                       onOpenTextbook4AM(tbRef.methodsPageId);
                                     }
                                   }}
-                                  className="inline-flex items-center gap-1 rounded border border-[#1E6B52]/30 bg-[#ECFDF5] px-2 py-0.5 font-semibold text-[#065F46] hover:border-[#1E6B52] dark:border-[#34D399]/30 dark:bg-[#064E3B]/30 dark:text-[#A7F3D0]"
+                                  className="inline-flex items-center gap-1 rounded-[3px] border border-[#228055]/35 bg-[#228055]/8 px-2 py-0.5 font-semibold text-[#228055] hover:border-[#228055]"
                                 >
                                   <BookOpen className="h-3 w-3" />
                                   <span>
-                                    كتاب 4AM · الباب {tbRef.chapterNumber} (ص {tbRef.methodsPageNumber}–
-                                    {tbRef.exercisesPageNumber})
+                                    كتاب <bdi dir="ltr">4AM</bdi> · الباب {tbRef.chapterNumber} (ص{' '}
+                                    {tbRef.methodsPageNumber}–{tbRef.exercisesPageNumber})
                                   </span>
                                 </span>
                               </div>
@@ -1042,9 +1071,9 @@ export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
                       </div>
 
                       {/* Card Footer with Structural Metrics & Explicit Inspection CTA */}
-                      <div className="mt-4 flex w-full items-center justify-between gap-2 border-t border-[#EFEAE0] pt-3 text-[11px] dark:border-[#1E2436]">
-                        <div className="flex min-w-0 items-center gap-2 text-[#64606E] dark:text-[#94A3B8]">
-                          <span className="shrink-0 font-semibold tabular-nums text-[#17161B] dark:text-[#E6E9F0]">
+                      <div className="mt-4 flex w-full items-center justify-between gap-2 border-t border-[#DDD9D0] pt-3 text-[11px]">
+                        <div className="flex min-w-0 items-center gap-2 text-[#5C655F]">
+                          <span className="shrink-0 font-semibold tabular-nums text-[#14201A]">
                             {stats.n} {stats.n === 1 ? 'خطوة' : 'خطوات'}
                           </span>
                           <span>·</span>
@@ -1062,7 +1091,7 @@ export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
                             </>
                           )}
                         </div>
-                        <span className="inline-flex shrink-0 items-center gap-1 font-bold text-[#25788C] transition-transform group-hover:-translate-x-0.5 dark:text-[#62C3D8]">
+                        <span className="inline-flex shrink-0 items-center gap-1 font-bold text-[#1F6F80] transition-transform group-hover:-translate-x-0.5">
                           <span>تحليل</span>
                           <ArrowLeft className="h-3 w-3" />
                         </span>
@@ -1077,7 +1106,7 @@ export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
                   <button
                     type="button"
                     onClick={() => setVisibleCount((n) => n + 24)}
-                    className="rounded-md border border-[#E2DDD2] bg-[#FFFFFF] px-5 py-2.5 text-xs font-semibold text-[#17161B] hover:border-[#25788C] hover:text-[#25788C] dark:border-[#242C40] dark:bg-[#111624] dark:text-[#F3F4F6]"
+                    className="rounded-[4px] border border-[#DDD9D0] bg-[#FFFFFF] px-5 py-2.5 text-xs font-semibold text-[#14201A] transition-colors hover:border-[#1F6F80] hover:text-[#1F6F80]"
                   >
                     عرض المزيد ({filteredRows.length - visibleCount} تمريناً إضافياً)
                   </button>
@@ -1085,13 +1114,13 @@ export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
               )}
             </>
           ) : (
-            <div className="rounded-lg border border-dashed border-[#E2DDD2] py-12 text-center text-xs text-[#64606E] dark:border-[#242C40] dark:text-[#94A3B8]">
+            <div className="rounded-[4px] border border-dashed border-[#DDD9D0] py-12 text-center text-xs text-[#5C655F]">
               <p>لا توجد تمارين مطابقة لمعايير البحث والتصفية الحالية.</p>
               {hasActiveFilters && (
                 <button
                   type="button"
                   onClick={resetFilters}
-                  className="mt-2 font-semibold text-[#25788C] hover:underline dark:text-[#62C3D8]"
+                  className="mt-2 font-semibold text-[#1F6F80] hover:text-[#175866] hover:underline"
                 >
                   إعادة ضبط الفلاتر
                 </button>
@@ -1103,26 +1132,26 @@ export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
         /* SCREEN C: 4-REGION EXERCISE DECOMPOSITION WORKSPACE */
         <section className="mt-5 space-y-4">
           {/* Region A: Original Exercise Statement Plate */}
-          <div className="rounded-lg border border-[#E2DDD2] bg-[#FFFFFF] px-5 py-4 dark:border-[#242C40] dark:bg-[#111624]">
+          <div className="rounded-[4px] border border-[#DDD9D0] bg-[#FFFFFF] px-5 py-4">
             <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
-              <span className="font-bold text-[#25788C] dark:text-[#62C3D8]">
+              <span className="font-bold text-[#1F6F80]">
                 نص التمرين الأصلي
                 {activeEx.itemType ? ` · ${activeEx.itemType}` : ''}
               </span>
               {activeEx.source && (
-                <span className="text-[#64606E] dark:text-[#94A3B8]">
+                <span className="text-[#5C655F]">
                   المصدر: {activeEx.source}
                 </span>
               )}
             </div>
-            <p className="mt-1.5 text-[15px] leading-8 text-[#17161B] dark:text-[#E6E9F0]">
+            <p className="mt-1.5 text-[15px] leading-8 text-[#14201A]">
               <FormattedStatement html={activeEx.statement} />
             </p>
             {activeEx.sourceNotesAr &&
               activeEx.sourceNotesAr.trim() !== 'محلول ومحقّق بـ SymPy.' && (
-                <div className="mt-3 rounded-md border border-[#E2DDD2] bg-[#FAF8F3] px-3.5 py-2 text-xs leading-relaxed text-[#64606E] dark:border-[#242C40] dark:bg-[#0D1322] dark:text-[#94A3B8]">
-                  <span className="ml-1.5 font-bold text-[#2D6A4F] dark:text-[#6EE7B7]">
-                    ملاحظة التدقيق الرمزي (SymPy):
+                <div className="mt-3 rounded-[4px] border border-[#DDD9D0] bg-[#FAF9F6] px-3.5 py-2 text-xs leading-relaxed text-[#5C655F]">
+                  <span className="ml-1.5 font-bold text-[#228055]">
+                    ملاحظة التدقيق الرمزي:
                   </span>
                   <MathText text={activeEx.sourceNotesAr} />
                 </div>
@@ -1130,7 +1159,7 @@ export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
           </div>
 
           {/* Region B: Compact Unified Analysis Controls */}
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#E2DDD2] bg-[#FFFFFF] px-3.5 py-2.5 dark:border-[#242C40] dark:bg-[#111624]">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-[4px] border border-[#DDD9D0] bg-[#FFFFFF] px-3.5 py-2.5">
             {/* Visualization Mode Switcher */}
             <div
               role="tablist"
@@ -1144,10 +1173,10 @@ export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
                   role="tab"
                   aria-selected={vizTab === t.key}
                   onClick={() => setVizTab(t.key)}
-                  className={`rounded-md px-3 py-1.5 text-xs font-bold transition-colors ${
+                  className={`rounded-[4px] px-3 py-1.5 text-xs font-bold transition-colors ${
                     vizTab === t.key
-                      ? 'bg-[#25788C] text-white dark:bg-[#62C3D8] dark:text-[#0A0E1A]'
-                      : 'text-[#64606E] hover:bg-[#FAF8F3] hover:text-[#17161B] dark:text-[#94A3B8] dark:hover:bg-[#1A2133] dark:hover:text-[#F3F4F6]'
+                      ? 'bg-[#1F6F80] text-white'
+                      : 'text-[#5C655F] hover:bg-[#FAF9F6] hover:text-[#14201A]'
                   }`}
                 >
                   {t.label}
@@ -1157,17 +1186,17 @@ export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
 
             {/* Student Scenario Presets + Collapsible Inspector Toggle */}
             <div className="flex flex-wrap items-center gap-2 text-xs">
-              <span className="font-semibold text-[#64606E] dark:text-[#94A3B8]">محاكاة:</span>
-              <div className="inline-flex items-center rounded-md border border-[#E2DDD2] bg-[#FAF8F3] p-0.5 dark:border-[#242C40] dark:bg-[#0D1322]">
+              <span className="font-semibold text-[#5C655F]">محاكاة:</span>
+              <div className="inline-flex items-center gap-1.5">
                 {SCENARIO_PRESETS.map((sc) => (
                   <button
                     key={sc.key}
                     type="button"
                     onClick={() => loadExercise(exIndex, sc.key, { persist: true })}
-                    className={`rounded px-2.5 py-1 text-[11.5px] font-semibold transition-colors ${
+                    className={`rounded-[4px] border px-2.5 py-1 text-[11.5px] font-semibold transition-colors ${
                       preset === sc.key
-                        ? 'bg-[#17161B] text-white dark:bg-[#F3F4F6] dark:text-[#0A0E1A]'
-                        : 'text-[#64606E] hover:text-[#17161B] dark:text-[#94A3B8] dark:hover:text-[#F3F4F6]'
+                        ? 'border-[#14201A]/40 bg-[#EBE5DC] text-[#14201A]'
+                        : 'border-[#1F6F80]/60 bg-[#FFFFFF] text-[#14201A] hover:border-[#1F6F80] hover:text-[#1F6F80]'
                     }`}
                   >
                     {sc.label}
@@ -1178,7 +1207,7 @@ export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
               <button
                 type="button"
                 onClick={() => setShowInspector((v) => !v)}
-                className="inline-flex h-8 items-center gap-1.5 rounded-md border border-[#E2DDD2] bg-[#FFFFFF] px-2.5 text-[11.5px] font-semibold text-[#17161B] hover:border-[#25788C] hover:text-[#25788C] dark:border-[#242C40] dark:bg-[#111624] dark:text-[#E6E9F0]"
+                className="inline-flex h-8 items-center gap-1.5 rounded-[4px] px-2.5 text-[11.5px] font-semibold text-[#1F6F80] underline-offset-4 hover:text-[#175866] hover:underline"
               >
                 {showInspector ? (
                   <>
@@ -1188,7 +1217,9 @@ export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
                 ) : (
                   <>
                     <PanelBottomOpen className="h-3.5 w-3.5" />
-                    <span>فاحص الخطوة ({activeStep.num})</span>
+                    <span>
+                      فحص الخطوات (<bdi dir="ltr">{activeStep.num}</bdi>)
+                    </span>
                   </>
                 )}
               </button>
@@ -1196,7 +1227,7 @@ export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
           </div>
 
           {/* Region C: Primary Spacious Decomposition Diagram */}
-          <div className="overflow-hidden rounded-lg border border-[#E2DDD2] bg-[#FFFFFF] dark:border-[#242C40] dark:bg-[#111624]">
+          <div className="overflow-hidden rounded-[4px] border border-[#DDD9D0] bg-[#FFFFFF]">
             {vizTab === 'swim' && (
               <SwimlaneDagCanvas
                 ex={activeEx}
@@ -1235,46 +1266,46 @@ export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
             )}
 
             {/* Concise Semantic Key Bar */}
-            <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-1.5 border-t border-[#E2DDD2] bg-[#FFFFFF] px-4 py-2.5 text-[11px] text-[#64606E] dark:border-[#242C40] dark:bg-[#111624] dark:text-[#94A3B8]">
+            <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-1.5 border-t border-[#DDD9D0] bg-[#FFFFFF] px-4 py-2.5 text-[11px] text-[#5C655F]">
               <div className="flex flex-wrap items-center gap-3.5">
                 <span className="inline-flex items-center gap-1.5">
-                  <span className="h-2 w-2 rounded-[2px] bg-[#4F46E5]" />
+                  <span className="h-2 w-2 rounded-[2px] bg-[#47609F]" />
                   حساب
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <span className="h-2 w-2 rounded-[2px] bg-[#25788C]" />
+                  <span className="h-2 w-2 rounded-[2px] bg-[#1F6F80]" />
                   برهان
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <span className="h-2 w-2 rounded-[2px] bg-[#B8860B]" />
+                  <span className="h-2 w-2 rounded-[2px] bg-[#8A6100]" />
                   كتابة
                 </span>
-                <span className="text-[#CFC9BC] dark:text-[#334155]">|</span>
+                <span className="text-[#DDD9D0]">|</span>
                 <span className="inline-flex items-center gap-1.5">
-                  <span className="h-2 w-2 rounded-[2px] bg-[#2D6A4F]" />
+                  <span className="h-2 w-2 rounded-[2px] bg-[#228055]" />
                   متقن
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <span className="h-2 w-2 rounded-[2px] border border-dashed border-[#A16207] bg-[#FFF9EB]" />
+                  <span className="h-2 w-2 rounded-[2px] border border-dashed border-[#8A6100] bg-[#E8E27A]/40" />
                   بمساعدة
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <span className="h-2 w-2 rounded-[2px] bg-[#B42318]" />
+                  <span className="h-2 w-2 rounded-[2px] bg-[#C8372D]" />
                   تعثّر
                 </span>
               </div>
 
               <div className="flex flex-wrap items-center gap-3">
                 <span className="inline-flex items-center gap-1">
-                  <span className="inline-block h-0.5 w-3.5 bg-[#25788C]" />
+                  <span className="inline-block h-0.5 w-3.5 bg-[#1F6F80]" />
                   متطلب مباشر
                 </span>
                 <span className="inline-flex items-center gap-1">
-                  <span className="inline-block h-0.5 w-3.5 border-t-2 border-dashed border-[#2D6A4F]" />
+                  <span className="inline-block h-0.5 w-3.5 border-t-2 border-dashed border-[#228055]" />
                   خطوة تابعة
                 </span>
                 <span className="inline-flex items-center gap-1">
-                  <span className="inline-block h-0.5 w-3.5 border-t-2 border-dashed border-[#B42318]" />
+                  <span className="inline-block h-0.5 w-3.5 border-t-2 border-dashed border-[#C8372D]" />
                   تتالي خطأ
                 </span>
               </div>
@@ -1285,24 +1316,24 @@ export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
           {showInspector && (
             <div className="grid gap-6 pt-1 lg:grid-cols-2">
               {/* RIGHT COLUMN: Step Inspector */}
-              <article className="border-t-2 border-[#17161B] pt-4 dark:border-[#334155]">
-                <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-semibold text-[#64606E] dark:text-[#94A3B8]">
+              <article className="border-t-2 border-[#14201A] pt-4">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-semibold text-[#5C655F]">
                   <span>
                     الخطوة المختارة ·{' '}
-                    <span className="font-mono-math text-[#17161B] dark:text-[#F3F4F6]">
-                      {activeStep.num}
+                    <span className="font-mono-math text-[#14201A]">
+                      <bdi dir="ltr">{activeStep.num}</bdi>
                     </span>{' '}
                     · {activeStep.verb} · {activeStep.pts}
                   </span>
                   <span
                     className={`font-bold ${
                       activeComputedStatus === 'failed' || activeComputedStatus === 'blocked'
-                        ? 'text-[#B42318] dark:text-[#F87171]'
+                        ? 'text-[#C8372D]'
                         : activeComputedStatus === 'mastered'
-                          ? 'text-[#2D6A4F] dark:text-[#6EE7B7]'
+                          ? 'text-[#228055]'
                           : activeComputedStatus === 'assisted'
-                            ? 'text-[#A16207] dark:text-[#FBBF24]'
-                            : 'text-[#64606E] dark:text-[#94A3B8]'
+                            ? 'text-[#8A6100]'
+                            : 'text-[#5C655F]'
                     }`}
                   >
                     {STATUS_LABELS[activeComputedStatus]}
@@ -1310,19 +1341,19 @@ export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
                 </div>
 
                 {/* Clear Operation vs. Associated Skill Distinction */}
-                <h2 className="mt-1.5 text-lg font-bold text-[#17161B] dark:text-[#F3F4F6]">
+                <h2 className="mt-1.5 text-lg font-bold text-[#14201A]">
                   <MathText text={activeStep.title} />
                 </h2>
 
                 {activeStep.skillId && (() => {
                   const targetNode = NODE_BY_ID.get(activeStep.skillId);
                   return (
-                    <p className="mt-1 text-xs text-[#64606E] dark:text-[#94A3B8]">
-                      <span className="ml-1.5 font-bold text-[#25788C] dark:text-[#62C3D8]">
+                    <p className="mt-1 text-xs text-[#5C655F]">
+                      <span className="ml-1.5 font-bold text-[#1F6F80]">
                         المهارة المستهدفة:
                       </span>
-                      <span className="font-mono-math ml-1 font-semibold text-[#17161B] dark:text-[#F3F4F6]">
-                        {activeStep.skillId}
+                      <span className="font-mono-math ml-1 font-semibold text-[#14201A]">
+                        <bdi dir="ltr">{activeStep.skillId}</bdi>
                       </span>
                       {targetNode ? (
                         <>
@@ -1335,8 +1366,8 @@ export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
                 })()}
 
                 {activeStep.prereq && (
-                  <p className="mt-1 text-xs text-[#64606E] dark:text-[#94A3B8]">
-                    <span className="ml-1.5 font-bold text-[#17161B] dark:text-[#E6E9F0]">
+                  <p className="mt-1 text-xs text-[#5C655F]">
+                    <span className="ml-1.5 font-bold text-[#14201A]">
                       المتطلب القبلي:
                     </span>
                     <MathText text={activeStep.prereq} />
@@ -1344,7 +1375,7 @@ export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
                 )}
 
                 {(activeStep.cognitiveDemand || activeStep.errorCategory) && (
-                  <p className="mt-1 text-[11px] text-[#64606E] dark:text-[#94A3B8]">
+                  <p className="mt-1 text-[11px] text-[#5C655F]">
                     {[
                       activeStep.cognitiveDemand
                         ? `المستوى المعرفي: ${
@@ -1365,13 +1396,13 @@ export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
 
                 {/* Target Result Banner */}
                 {activeStep.result && (
-                  <div className="mt-3 rounded-md border border-[#E2DDD2] bg-[#FFFFFF] px-3.5 py-2.5 text-sm font-bold text-[#17161B] dark:border-[#242C40] dark:bg-[#111624] dark:text-[#F3F4F6]">
-                    <span className="ml-2 text-[11px] font-semibold text-[#64606E] dark:text-[#94A3B8]">
+                  <div className="mt-3 rounded-[4px] border border-[#DDD9D0] bg-[#FFFFFF] px-3.5 py-2.5 text-sm font-bold text-[#14201A]">
+                    <span className="ml-2 text-[11px] font-semibold text-[#5C655F]">
                       النتيجة المستهدفة:
                     </span>
-                    <span dir="ltr" className="font-mono-math inline-block">
+                    <bdi dir="ltr" className="font-mono-math inline-block">
                       {activeStep.result}
-                    </span>
+                    </bdi>
                   </div>
                 )}
 
@@ -1381,21 +1412,21 @@ export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
                     const isCurrent = (rawState[activeStep.id] ?? 'neutral') === k;
                     const activeCls =
                       k === 'mastered'
-                        ? 'border-[#2D6A4F] bg-[#2D6A4F] text-white'
+                        ? 'border-[#228055] bg-[#228055] text-white'
                         : k === 'failed'
-                          ? 'border-[#B42318] bg-[#B42318] text-white'
+                          ? 'border-[#C8372D] bg-[#C8372D] text-white'
                           : k === 'assisted'
-                            ? 'border-[#A16207] bg-[#A16207] text-white'
-                            : 'border-[#17161B] bg-[#17161B] text-white dark:border-[#F3F4F6] dark:bg-[#F3F4F6] dark:text-[#0A0E1A]';
+                            ? 'border-[#8A6100] bg-[#8A6100] text-white'
+                            : 'border-[#14201A] bg-[#EBE5DC] text-[#14201A]';
                     return (
                       <button
                         key={k}
                         type="button"
                         onClick={() => handleSetStepStatus(activeStep.id, k)}
-                        className={`rounded-md border px-3 py-1.5 text-xs font-bold transition-colors ${
+                        className={`rounded-[4px] border px-3 py-1.5 text-xs font-bold transition-colors ${
                           isCurrent
                             ? activeCls
-                            : 'border-[#E2DDD2] bg-[#FFFFFF] text-[#17161B] hover:border-[#25788C] dark:border-[#242C40] dark:bg-[#111624] dark:text-[#E6E9F0]'
+                            : 'border-[#DDD9D0] bg-[#FFFFFF] text-[#14201A] hover:border-[#1F6F80] hover:text-[#1F6F80]'
                         }`}
                       >
                         {STATUS_SHORT_LABELS[k]}
@@ -1406,15 +1437,15 @@ export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
 
                 {/* Diagnostic Probe Verdict (only when step is marked failed) */}
                 {rawState[activeStep.id] === 'failed' && (
-                  <div className="mt-3 flex flex-wrap items-center gap-2 rounded-md border border-[#B42318]/25 bg-[#B42318]/5 px-3 py-2 text-xs dark:border-[#F87171]/30 dark:bg-[#B42318]/15">
-                    <span className="font-bold text-[#B42318] dark:text-[#F87171]">حكم المسبار:</span>
+                  <div className="mt-3 flex flex-wrap items-center gap-2 rounded-[4px] border border-[#C8372D]/30 bg-[#C8372D]/5 px-3 py-2 text-xs">
+                    <span className="font-bold text-[#C8372D]">حكم المسبار:</span>
                     <button
                       type="button"
                       onClick={() => handleSetVerdict(activeStep.id, 'slip')}
-                      className={`rounded border px-2.5 py-1 font-semibold ${
+                      className={`rounded-[3px] border px-2.5 py-1 font-semibold transition-colors ${
                         verdicts[activeStep.id] === 'slip'
-                          ? 'border-[#17161B] bg-[#17161B] text-white dark:border-[#F3F4F6] dark:bg-[#F3F4F6] dark:text-[#0A0E1A]'
-                          : 'border-[#E2DDD2] bg-[#FFFFFF] text-[#17161B] dark:border-[#242C40] dark:bg-[#111624] dark:text-[#E6E9F0]'
+                          ? 'border-[#14201A] bg-[#EBE5DC] text-[#14201A]'
+                          : 'border-[#DDD9D0] bg-[#FFFFFF] text-[#14201A] hover:border-[#1F6F80]'
                       }`}
                     >
                       زلّة عابرة
@@ -1422,10 +1453,10 @@ export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
                     <button
                       type="button"
                       onClick={() => handleSetVerdict(activeStep.id, 'gap')}
-                      className={`rounded border px-2.5 py-1 font-semibold ${
+                      className={`rounded-[3px] border px-2.5 py-1 font-semibold transition-colors ${
                         verdicts[activeStep.id] === 'gap'
-                          ? 'border-[#B42318] bg-[#B42318] text-white'
-                          : 'border-[#E2DDD2] bg-[#FFFFFF] text-[#17161B] dark:border-[#242C40] dark:bg-[#111624] dark:text-[#E6E9F0]'
+                          ? 'border-[#C8372D] bg-[#C8372D] text-white'
+                          : 'border-[#DDD9D0] bg-[#FFFFFF] text-[#14201A] hover:border-[#C8372D]'
                       }`}
                     >
                       فجوة قبلية مؤكدة
@@ -1434,51 +1465,51 @@ export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
                 )}
 
                 {/* Diagnostic Field Table (Hairline Editorial Rows) */}
-                <dl className="mt-4 divide-y divide-[#E2DDD2] border-t border-[#E2DDD2] text-xs dark:divide-[#242C40] dark:border-[#242C40]">
+                <dl className="mt-4 divide-y divide-[#DDD9D0] border-t border-[#DDD9D0] text-xs">
                   {activeStep.clue && (
                     <div className="grid grid-cols-[120px_1fr] gap-3 py-2.5">
-                      <dt className="font-bold text-[#64606E] dark:text-[#94A3B8]">
+                      <dt className="font-bold text-[#5C655F]">
                         القرينة المُفعِّلة
                       </dt>
-                      <dd className="leading-relaxed text-[#17161B] dark:text-[#F3F4F6]">
+                      <dd className="leading-relaxed text-[#14201A]">
                         <MathText text={activeStep.clue} />
                       </dd>
                     </div>
                   )}
                   {activeStep.alternatives && (
                     <div className="grid grid-cols-[120px_1fr] gap-3 py-2.5">
-                      <dt className="font-bold text-[#64606E] dark:text-[#94A3B8]">
+                      <dt className="font-bold text-[#5C655F]">
                         البدائل المقبولة
                       </dt>
-                      <dd className="leading-relaxed text-[#17161B] dark:text-[#F3F4F6]">
+                      <dd className="leading-relaxed text-[#14201A]">
                         <MathText text={activeStep.alternatives} />
                       </dd>
                     </div>
                   )}
                   {activeStep.trap && (
                     <div className="grid grid-cols-[120px_1fr] gap-3 py-2.5">
-                      <dt className="font-bold text-[#B42318] dark:text-[#F87171]">الفخ الشائع</dt>
-                      <dd className="leading-relaxed text-[#B42318] dark:text-[#FCA5A5]">
+                      <dt className="font-bold text-[#C8372D]">الفخ الشائع</dt>
+                      <dd className="leading-relaxed text-[#C8372D]">
                         <MathText text={activeStep.trap} />
                       </dd>
                     </div>
                   )}
                   {activeStep.probe && (
                     <div className="grid grid-cols-[120px_1fr] gap-3 py-2.5">
-                      <dt className="font-bold text-[#25788C] dark:text-[#62C3D8]">
+                      <dt className="font-bold text-[#1F6F80]">
                         المسبار الفارق
                       </dt>
-                      <dd className="leading-relaxed text-[#17161B] dark:text-[#F3F4F6]">
+                      <dd className="leading-relaxed text-[#14201A]">
                         <MathText text={activeStep.probe} />
                       </dd>
                     </div>
                   )}
                   {activeStep.iso && (
                     <div className="grid grid-cols-[120px_1fr] gap-3 py-2.5">
-                      <dt className="font-bold text-[#25788C] dark:text-[#62C3D8]">
+                      <dt className="font-bold text-[#1F6F80]">
                         الدخول المعزول
                       </dt>
-                      <dd className="leading-relaxed text-[#17161B] dark:text-[#F3F4F6]">
+                      <dd className="leading-relaxed text-[#14201A]">
                         <MathText text={activeStep.iso} />
                       </dd>
                     </div>
@@ -1487,10 +1518,10 @@ export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
 
                 {/* Progressive 4-Step Hint Ladder */}
                 {activeStep.hints.length > 0 && (
-                  <div className="mt-4 border-t border-[#E2DDD2] pt-4 dark:border-[#242C40]">
+                  <div className="mt-4 border-t border-[#DDD9D0] pt-4">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#17161B] dark:text-[#F3F4F6]">
-                        <Lightbulb className="h-3.5 w-3.5 text-[#A16207]" />
+                      <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#14201A]">
+                        <Lightbulb className="h-3.5 w-3.5 text-[#8A6100]" />
                         سلّم التلميحات المتدرّج ({activeHintsCount} / {activeStep.hints.length})
                       </span>
                       <div className="flex items-center gap-1.5">
@@ -1498,7 +1529,7 @@ export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
                           <button
                             type="button"
                             onClick={() => handleSetHintCount(activeStep.id, activeHintsCount + 1)}
-                            className="rounded-md border border-[#A16207]/40 bg-[#FFF7E0] px-2.5 py-1 text-xs font-bold text-[#A16207] hover:bg-[#FEF0C7] dark:border-[#FBBF24]/30 dark:bg-[#A16207]/20 dark:text-[#FBBF24]"
+                            className="rounded-[4px] border border-[#8A6100]/40 bg-[#E8E27A]/30 px-2.5 py-1 text-xs font-bold text-[#14201A] transition-colors hover:bg-[#E8E27A]/55"
                           >
                             اكشف التلميح {activeHintsCount + 1} / {activeStep.hints.length}
                           </button>
@@ -1507,7 +1538,7 @@ export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
                           <button
                             type="button"
                             onClick={() => handleSetHintCount(activeStep.id, 0)}
-                            className="rounded-md border border-[#E2DDD2] bg-[#FFFFFF] px-2.5 py-1 text-xs font-semibold text-[#64606E] hover:text-[#17161B] dark:border-[#242C40] dark:bg-[#111624] dark:text-[#94A3B8]"
+                            className="rounded-[4px] border border-[#DDD9D0] bg-[#FFFFFF] px-2.5 py-1 text-xs font-semibold text-[#5C655F] hover:text-[#14201A]"
                           >
                             أخفِ التلميحات
                           </button>
@@ -1520,9 +1551,9 @@ export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
                         {activeStep.hints.slice(0, activeHintsCount).map((hintText, idx) => (
                           <div
                             key={idx}
-                            className="rounded-md border border-[#A16207]/30 bg-[#FAF8F3] px-3 py-2 text-xs leading-relaxed text-[#17161B] dark:border-[#FBBF24]/30 dark:bg-[#A16207]/12 dark:text-[#F3F4F6]"
+                            className="rounded-[4px] border border-[#DDD9D0] border-r-2 border-r-[#E8E27A] bg-[#FFFFFF] px-3 py-2 text-xs leading-relaxed text-[#14201A]"
                           >
-                            <span className="ml-1.5 font-bold text-[#A16207] dark:text-[#FBBF24]">
+                            <span className="ml-1.5 font-bold text-[#8A6100]">
                               {idx + 1}. {HINT_STAGE_NAMES[idx] ?? `تلميح ${idx + 1}`}:
                             </span>
                             <MathText text={hintText} />
@@ -1535,18 +1566,18 @@ export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
               </article>
 
               {/* LEFT COLUMN: Dynamic Adaptive Learning Path */}
-              <article className="border-t-2 border-[#25788C] pt-4 dark:border-[#62C3D8]">
-                <div className="text-[11px] font-semibold text-[#25788C] dark:text-[#62C3D8]">
+              <article className="border-t-2 border-[#1F6F80] pt-4">
+                <div className="text-[11px] font-semibold text-[#1F6F80]">
                   ترتيب التدخّل التكيّفي الفوري
                 </div>
-                <h2 className="mt-1 text-lg font-bold text-[#17161B] dark:text-[#F3F4F6]">
+                <h2 className="mt-1 text-lg font-bold text-[#14201A]">
                   المسار التعلّمي المخصَّص الناتج
                 </h2>
 
                 {/* Skipped Mastered Banner */}
                 {masteredSteps.length > 0 && (
-                  <div className="mt-3 rounded-md border border-[#2D6A4F]/30 bg-[#2D6A4F]/8 px-3.5 py-2.5 text-xs dark:border-[#6EE7B7]/30 dark:bg-[#2D6A4F]/20">
-                    <div className="font-bold text-[#2D6A4F] dark:text-[#6EE7B7]">
+                  <div className="mt-3 rounded-[4px] border border-[#228055]/30 bg-[#228055]/8 px-3.5 py-2.5 text-xs">
+                    <div className="font-bold text-[#228055]">
                       مستثناة — إتقان مستقل مثبت ({masteredSteps.length}):
                     </div>
                     <div className="mt-1.5 flex flex-wrap gap-1.5">
@@ -1555,9 +1586,9 @@ export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
                           key={ms.id}
                           type="button"
                           onClick={() => setSelectedStepId(ms.id)}
-                          className="rounded bg-[#FFFFFF] px-2 py-0.5 text-[11px] font-semibold text-[#2D6A4F] hover:underline dark:bg-[#0A0E1A] dark:text-[#6EE7B7]"
+                          className="rounded-[3px] border border-[#228055]/25 bg-[#FFFFFF] px-2 py-0.5 text-[11px] font-semibold text-[#228055] hover:underline"
                         >
-                          {ms.num} · {ms.title} ✓
+                          <bdi dir="ltr">{ms.num}</bdi> · {ms.title} ✓
                         </button>
                       ))}
                     </div>
@@ -1565,33 +1596,33 @@ export const DecortiqueurView: React.FC<DecortiqueurViewProps> = ({
                 )}
 
                 {/* Ordered Adaptive Intervention List */}
-                <ol className="mt-4 divide-y divide-[#E2DDD2] border-t border-[#E2DDD2] dark:divide-[#242C40] dark:border-[#242C40]">
+                <ol className="mt-4 divide-y divide-[#DDD9D0] border-t border-[#DDD9D0]">
                   {itinerary.map((item, idx) => {
                     const isFocused = item.id === activeStep.id && idx < itinerary.length - 1;
                     const toneClass =
                       item.tone === 'crimson'
-                        ? 'text-[#B42318] dark:text-[#F87171]'
+                        ? 'text-[#C8372D]'
                         : item.tone === 'violet'
-                          ? 'text-[#25788C] dark:text-[#62C3D8]'
-                          : 'text-[#64606E] dark:text-[#94A3B8]';
+                          ? 'text-[#1F6F80]'
+                          : 'text-[#5C655F]';
 
                     return (
                       <li
                         key={`${item.id}-${idx}`}
                         onClick={() => setSelectedStepId(item.id)}
-                        className={`flex cursor-pointer gap-3 py-3 transition-colors hover:bg-[#FFFFFF]/80 dark:hover:bg-[#111624] ${
-                          isFocused ? 'bg-[#25788C]/5 px-2 -mx-2 rounded dark:bg-[#62C3D8]/10' : ''
+                        className={`flex cursor-pointer gap-3 py-3 transition-colors hover:bg-[#FFFFFF] ${
+                          isFocused ? '-mx-2 rounded-[4px] bg-[#EBE5DC]/65 px-2' : ''
                         }`}
                       >
-                        <span className="font-mono-math mt-0.5 text-xs font-bold text-[#64606E] dark:text-[#94A3B8]">
+                        <span className="font-mono-math mt-0.5 text-xs font-bold text-[#5C655F]">
                           {String(idx + 1).padStart(2, '0')}
                         </span>
                         <div className="min-w-0 flex-1">
                           <div className={`text-[11px] font-bold ${toneClass}`}>{item.kind}</div>
-                          <div className="mt-0.5 text-xs font-bold text-[#17161B] dark:text-[#F3F4F6]">
+                          <div className="mt-0.5 text-xs font-bold text-[#14201A]">
                             <MathText text={item.title} />
                           </div>
-                          <div className="mt-1 text-xs leading-relaxed text-[#64606E] dark:text-[#94A3B8]">
+                          <div className="mt-1 text-xs leading-relaxed text-[#5C655F]">
                             <MathText text={item.detail} />
                           </div>
                         </div>

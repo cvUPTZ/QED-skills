@@ -117,10 +117,10 @@ const REJECT_REASON_PRESETS = [
 
 function stateDotColor(state: string): string {
   const s = state.toLowerCase();
-  if (s === 'published' || s === 'approved') return '#2D6A4F';
-  if (s === 'rejected' || s === 'retired') return '#B42318';
-  if (s === 'draft') return '#A16207';
-  return '#25788C';
+  if (s === 'published' || s === 'approved') return '#228055';
+  if (s === 'rejected' || s === 'retired') return '#C8372D';
+  if (s === 'draft') return '#9A6310';
+  return '#1F6F80';
 }
 
 export const QAReviewView: React.FC<QAReviewViewProps> = ({
@@ -324,7 +324,7 @@ export const QAReviewView: React.FC<QAReviewViewProps> = ({
       URL.revokeObjectURL(url);
       setFeedback({
         type: 'ok',
-        text: 'تم تصدير ملف Excel العلائقي (5 أوراق: Exercises · Steps · QMatrix · Distractor_Routing · Teacher_QA_Signoff).',
+        text: 'تم تصدير ملف Excel بنجاح.',
       });
     } catch (err) {
       setFeedback({
@@ -455,28 +455,36 @@ export const QAReviewView: React.FC<QAReviewViewProps> = ({
     },
   ];
 
-  const allChecked =
-    checklist.math_ok && checklist.mapping_ok && checklist.rubric_ok && checklist.language_ok;
+  const checkedCount =
+    (checklist.math_ok ? 1 : 0) +
+    (checklist.mapping_ok ? 1 : 0) +
+    (checklist.rubric_ok ? 1 : 0) +
+    (checklist.language_ok ? 1 : 0);
+  const allChecked = checkedCount === 4;
 
   return (
-    <section className="mx-auto max-w-[1440px] px-4 py-5 sm:px-6">
+    <section
+      dir="rtl"
+      className="mx-auto max-w-[1440px] px-4 py-5 text-[#14201A] sm:px-6"
+      style={{ fontFamily: "'IBM Plex Sans Arabic', 'Cairo', 'Tahoma', sans-serif" }}
+    >
       {/* Header */}
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-4 border-b border-[#D4D1C7] pb-3 dark:border-[#232732]">
-        <h1 className="text-lg font-extrabold tracking-tight text-[#1B1B1A] dark:text-[#F1EFEA]">
-          مراجعة التمارين والاعتماد
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-4 border-b border-[#DDD9D0] pb-3">
+        <h1 className="text-xl font-extrabold tracking-tight text-[#14201A]">
+          المراجعة والاعتماد
         </h1>
 
         <div className="flex flex-wrap items-center gap-3 text-xs">
           {educatorToken && (
             <>
-              <div className="inline-flex border border-[#D4D1C7] text-xs dark:border-[#232732]">
+              <div className="inline-flex overflow-hidden rounded-md border border-[#DDD9D0] bg-[#FFFFFF] text-xs">
                 <button
                   type="button"
                   onClick={() => setSourceMode('server')}
-                  className={`px-3 py-1 font-bold transition-colors ${
+                  className={`px-3 py-1.5 font-bold transition-colors ${
                     sourceMode === 'server'
-                      ? 'bg-[#25788C] text-white'
-                      : 'text-[#5C5A54] hover:text-[#1B1B1A] dark:text-[#9BA5BE]'
+                      ? 'bg-[#1F6F80] text-white'
+                      : 'text-[#5C655F] hover:text-[#14201A]'
                   }`}
                 >
                   البنك الرسمي
@@ -484,10 +492,10 @@ export const QAReviewView: React.FC<QAReviewViewProps> = ({
                 <button
                   type="button"
                   onClick={() => setSourceMode('local')}
-                  className={`px-3 py-1 font-bold transition-colors ${
+                  className={`px-3 py-1.5 font-bold transition-colors ${
                     sourceMode === 'local'
-                      ? 'bg-[#25788C] text-white'
-                      : 'text-[#5C5A54] hover:text-[#1B1B1A] dark:text-[#9BA5BE]'
+                      ? 'bg-[#1F6F80] text-white'
+                      : 'text-[#5C655F] hover:text-[#14201A]'
                   }`}
                 >
                   المسودات المحلية
@@ -498,7 +506,7 @@ export const QAReviewView: React.FC<QAReviewViewProps> = ({
                 type="button"
                 disabled={exportingXlsx}
                 onClick={() => void handleExportRelationalXlsx()}
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#25788C] hover:underline disabled:opacity-50 dark:text-[#62C3D8]"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1F6F80] hover:text-[#175866] hover:underline disabled:opacity-50"
               >
                 {exportingXlsx ? (
                   <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -514,7 +522,7 @@ export const QAReviewView: React.FC<QAReviewViewProps> = ({
             <button
               type="button"
               onClick={handleResetLocalOverrides}
-              className="inline-flex items-center gap-1 text-xs font-bold text-[#9E2D1E] hover:underline dark:text-[#FCA5A5]"
+              className="inline-flex items-center gap-1 text-xs font-bold text-[#C8372D] hover:underline"
             >
               <RotateCcw className="h-3.5 w-3.5" />
               <span>إعادة الضبط</span>
@@ -526,31 +534,31 @@ export const QAReviewView: React.FC<QAReviewViewProps> = ({
       {/* ==================== MODE 1: UNIFIED SERVER BANK ==================== */}
       {sourceMode === 'server' && educatorToken ? (
         <div>
-          {/* Summary Strip & Pre-Flight Status */}
+          {/* Summary Strip */}
           {serverData && (
-            <div className="mb-5 flex flex-wrap items-center justify-between gap-4 border-b border-[#E2DDD2] pb-3 text-xs dark:border-[#242C40]">
+            <div className="mb-5 flex flex-wrap items-center justify-between gap-4 border-b border-[#DDD9D0] pb-3 text-xs text-[#5C655F]">
               <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
                 <span>
                   المجموع:{' '}
-                  <strong className="font-mono-math text-sm text-[#17161B] dark:text-[#F3F4F6]">
+                  <strong className="font-mono-math text-sm text-[#14201A]">
                     {serverData.counts.total}
                   </strong>
                 </span>
                 <span>
-                  منشور / معتمد:{' '}
-                  <strong className="font-mono-math text-sm text-[#2D6A4F] dark:text-[#6EE7B7]">
+                  منشور ومعتمد:{' '}
+                  <strong className="font-mono-math text-sm text-[#228055]">
                     {serverData.counts.published + serverData.counts.approved}
                   </strong>
                 </span>
                 <span>
-                  مسودة (محجوب):{' '}
-                  <strong className="font-mono-math text-sm text-[#A16207]">
+                  مسودة:{' '}
+                  <strong className="font-mono-math text-sm text-[#9A6310]">
                     {serverData.counts.draft}
                   </strong>
                 </span>
                 <span>
-                  مرفوض / مؤرشف (محجوب):{' '}
-                  <strong className="font-mono-math text-sm text-[#B42318]">
+                  مرفوض ومؤرشف:{' '}
+                  <strong className="font-mono-math text-sm text-[#C8372D]">
                     {serverData.counts.rejected + serverData.counts.retired}
                   </strong>
                 </span>
@@ -559,8 +567,8 @@ export const QAReviewView: React.FC<QAReviewViewProps> = ({
                   <strong
                     className={`font-mono-math text-sm ${
                       serverData.preflightSummary.blockerCount === 0
-                        ? 'text-[#25788C] dark:text-[#62C3D8]'
-                        : 'text-[#B42318]'
+                        ? 'text-[#228055]'
+                        : 'text-[#C8372D]'
                     }`}
                   >
                     {serverData.preflightSummary.blockerCount === 0
@@ -574,7 +582,7 @@ export const QAReviewView: React.FC<QAReviewViewProps> = ({
                 type="button"
                 onClick={() => void fetchServerQA()}
                 disabled={serverLoading}
-                className="inline-flex h-7 items-center gap-1 rounded-md border border-[#E2DDD2] px-2.5 text-[11px] font-medium text-[#64606E] hover:border-[#25788C] hover:text-[#25788C] dark:border-[#242C40] dark:text-[#94A3B8]"
+                className="inline-flex h-7 items-center gap-1 rounded-md border border-[#DDD9D0] bg-[#FFFFFF] px-2.5 text-[11px] font-bold text-[#5C655F] hover:border-[#1F6F80] hover:text-[#1F6F80]"
               >
                 <RefreshCw className={`h-3 w-3 ${serverLoading ? 'animate-spin' : ''}`} />
                 <span>تحديث</span>
@@ -583,19 +591,19 @@ export const QAReviewView: React.FC<QAReviewViewProps> = ({
           )}
 
           {serverError && (
-            <div className="mb-4 rounded-md border border-[#B42318]/40 bg-[#FEF3F2] px-3 py-2 text-xs text-[#B42318]">
+            <div className="mb-4 rounded-md border border-[#C8372D]/40 bg-[#FDF2F1] px-3 py-2 text-xs text-[#C8372D]">
               {serverError}
             </div>
           )}
 
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-            {/* Left List */}
+            {/* Queue Column */}
             <div className="lg:col-span-5">
               <div className="mb-3 flex flex-wrap items-center gap-2">
                 <select
                   value={serverRecordType}
                   onChange={(e) => setServerRecordType(e.target.value as 'step' | 'skill')}
-                  className="h-8 border border-[#D4D1C7] bg-white px-2.5 text-xs font-bold text-[#1B1B1A] focus:border-[#25788C] focus:outline-none dark:border-[#232732] dark:bg-[#14171F] dark:text-[#F1EFEA]"
+                  className="h-8 rounded-md border border-[#DDD9D0] bg-[#FFFFFF] px-2.5 text-xs font-bold text-[#14201A] focus:border-[#1F6F80] focus:outline-none"
                 >
                   <option value="step">التمارين</option>
                   <option value="skill">المهارات</option>
@@ -604,7 +612,7 @@ export const QAReviewView: React.FC<QAReviewViewProps> = ({
                 <select
                   value={serverTrack}
                   onChange={(e) => setServerTrack(e.target.value)}
-                  className="h-8 border border-[#D4D1C7] bg-white px-2.5 text-xs font-medium text-[#1B1B1A] focus:border-[#25788C] focus:outline-none dark:border-[#232732] dark:bg-[#14171F] dark:text-[#F1EFEA]"
+                  className="h-8 rounded-md border border-[#DDD9D0] bg-[#FFFFFF] px-2.5 text-xs font-medium text-[#14201A] focus:border-[#1F6F80] focus:outline-none"
                 >
                   <option value="ALL">كل المستويات</option>
                   {(serverData?.tracks ?? []).map((t) => (
@@ -617,7 +625,7 @@ export const QAReviewView: React.FC<QAReviewViewProps> = ({
                 <select
                   value={serverGateFilter}
                   onChange={(e) => setServerGateFilter(e.target.value)}
-                  className="h-8 border border-[#D4D1C7] bg-white px-2.5 text-xs font-medium text-[#1B1B1A] focus:border-[#25788C] focus:outline-none dark:border-[#232732] dark:bg-[#14171F] dark:text-[#F1EFEA]"
+                  className="h-8 rounded-md border border-[#DDD9D0] bg-[#FFFFFF] px-2.5 text-xs font-medium text-[#14201A] focus:border-[#1F6F80] focus:outline-none"
                 >
                   <option value="all">كل الحالات</option>
                   <option value="published">منشور</option>
@@ -628,30 +636,31 @@ export const QAReviewView: React.FC<QAReviewViewProps> = ({
                 </select>
 
                 <div className="relative min-w-[160px] flex-1">
-                  <Search className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#64606E]" />
+                  <Search className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#5C655F]" />
                   <input
                     type="text"
                     value={serverQuery}
                     onChange={(e) => setServerQuery(e.target.value)}
                     placeholder="بحث..."
-                    className="h-8 w-full border border-[#D4D1C7] bg-white pr-8 pl-2.5 text-xs text-[#1B1B1A] focus:border-[#25788C] focus:outline-none dark:border-[#232732] dark:bg-[#14171F] dark:text-[#F1EFEA]"
+                    className="h-8 w-full rounded-md border border-[#DDD9D0] bg-[#FFFFFF] pr-8 pl-2.5 text-xs text-[#14201A] placeholder:text-[#5C655F] focus:border-[#1F6F80] focus:outline-none"
                   />
                 </div>
               </div>
 
-              <div className="max-h-[650px] divide-y divide-[#E8E5DC] overflow-y-auto border-y border-[#D4D1C7] dark:divide-[#1F2430] dark:border-[#232732]">
+              <div className="max-h-[650px] divide-y divide-[#DDD9D0] overflow-y-auto border-y border-[#DDD9D0] bg-[#FFFFFF]">
                 {serverLoading && !serverData ? (
-                  <div className="py-6 text-center text-xs text-[#5C5A54]">
+                  <div className="py-6 text-center text-xs text-[#5C655F]">
                     جاري التحميل...
                   </div>
                 ) : (serverData?.items ?? []).length === 0 ? (
-                  <div className="py-6 text-center text-xs text-[#5C5A54]">
+                  <div className="py-6 text-center text-xs text-[#5C655F]">
                     لا توجد بنود في هذا النطاق.
                   </div>
                 ) : (
                   (serverData?.items ?? []).map((item) => {
                     const key = `${item.recordType}:${item.recordId}`;
                     const isActive = key === currentServerKey;
+                    const dotColor = stateDotColor(item.qaGate);
                     return (
                       <button
                         key={key}
@@ -659,38 +668,37 @@ export const QAReviewView: React.FC<QAReviewViewProps> = ({
                         onClick={() => setSelectedServerKey(key)}
                         className={`flex w-full items-start justify-between gap-3 px-3.5 py-3 text-right transition-colors ${
                           isActive
-                            ? 'bg-[#25788C]/8 dark:bg-[#62C3D8]/12'
-                            : 'hover:bg-[#FAF8F3] dark:hover:bg-[#182035]'
+                            ? 'bg-[#EBE5DC]'
+                            : 'hover:bg-[#FAF9F6]'
                         }`}
                       >
                         <div className="min-w-0 flex-1">
                           <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
-                            <span
-                              className="inline-block h-2 w-2 rounded-full"
-                              style={{ backgroundColor: stateDotColor(item.qaGate) }}
-                            />
-                            <span className="font-mono-math font-bold text-[#25788C] dark:text-[#62C3D8]">
+                            <bdi dir="ltr" className="font-mono-math font-bold text-[#1F6F80]">
                               {item.recordId}
-                            </span>
-                            <span className="text-[#64606E]">·</span>
-                            <span className="font-semibold text-[#64606E] dark:text-[#94A3B8]">
-                              {item.track} · م{item.unit}
+                            </bdi>
+                            <span className="text-[#5C655F]">·</span>
+                            <span className="font-semibold text-[#5C655F]">
+                              <bdi dir="ltr">{item.track}</bdi> · م{item.unit}
                             </span>
                             {!item.preflight.ok && (
-                              <span className="inline-flex items-center gap-0.5 text-[10px] font-bold text-[#B42318]">
+                              <span className="inline-flex items-center gap-0.5 text-[10px] font-bold text-[#C8372D]">
                                 <AlertTriangle className="h-3 w-3" />
-                                عائق Pre-flight
+                                عائق فحص
                               </span>
                             )}
                           </div>
-                          <p className="mt-1 line-clamp-1 text-xs font-semibold text-[#17161B] dark:text-[#F3F4F6]">
+                          <p className="mt-1 line-clamp-1 text-xs font-bold text-[#14201A]">
                             {item.titleAr}
                           </p>
-                          <p className="mt-0.5 line-clamp-1 text-[11px] text-[#64606E] dark:text-[#94A3B8]">
+                          <p className="mt-0.5 line-clamp-1 text-[11px] text-[#5C655F]">
                             {item.statementAr}
                           </p>
                         </div>
-                        <span className="shrink-0 text-[11px] font-semibold text-[#64606E] dark:text-[#94A3B8]">
+                        <span
+                          className="shrink-0 text-[11px] font-bold"
+                          style={{ color: dotColor }}
+                        >
                           {item.qaBadgeAr}
                         </span>
                       </button>
@@ -700,33 +708,36 @@ export const QAReviewView: React.FC<QAReviewViewProps> = ({
               </div>
             </div>
 
-            {/* Right Review Workbench */}
+            {/* Review Workbench (Flat on Paper #FAF9F6, zero nested cards) */}
             <div className="lg:col-span-7">
               {!activeServerItem ? (
-                <div className="rounded-lg border border-[#E2DDD2] bg-[#FFFFFF] p-8 text-center text-sm text-[#64606E] dark:border-[#242C40] dark:bg-[#111624]">
-                  اختر بنداً من القائمة للمعاينة واتخاذ قرار بوابة النشر.
+                <div className="border-y border-[#DDD9D0] py-10 text-center text-sm text-[#5C655F]">
+                  اختر بنداً من القائمة للمعاينة واتخاذ القرار.
                 </div>
               ) : (
-                <div className="space-y-4 rounded-lg border border-[#E2DDD2] bg-[#FFFFFF] p-5 dark:border-[#242C40] dark:bg-[#111624]">
-                  <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#EFEAE0] pb-3 dark:border-[#1E2436]">
+                <div className="space-y-4">
+                  <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#DDD9D0] pb-3">
                     <div>
-                      <div className="flex flex-wrap items-center gap-2 text-xs">
-                        <span className="font-mono-math font-bold text-[#25788C] dark:text-[#62C3D8]">
-                          {activeServerItem.recordId}
-                        </span>
-                        {activeServerItem.exerciseId && (
-                          <span className="font-mono-math text-[11px] text-[#64606E]">
-                            ({activeServerItem.exerciseId})
-                          </span>
-                        )}
-                        <span className="text-[#64606E]">·</span>
-                        <span className="text-[#64606E] dark:text-[#94A3B8]">
-                          {activeServerItem.track} · المهارة {activeServerItem.skillId}
-                        </span>
-                      </div>
-                      <h2 className="mt-1 text-base font-bold text-[#17161B] dark:text-[#F3F4F6]">
+                      <h2 className="text-lg font-extrabold text-[#14201A]">
                         {activeServerItem.titleAr}
                       </h2>
+                      <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-[#5C655F]">
+                        <bdi dir="ltr" className="font-mono-math font-bold text-[#1F6F80]">
+                          {activeServerItem.recordId}
+                        </bdi>
+                        {activeServerItem.exerciseId && (
+                          <bdi dir="ltr" className="font-mono-math text-[11px] text-[#5C655F]">
+                            ({activeServerItem.exerciseId})
+                          </bdi>
+                        )}
+                        <span>·</span>
+                        <span>
+                          <bdi dir="ltr">{activeServerItem.track}</bdi> · المهارة{' '}
+                          <bdi dir="ltr" className="font-mono-math font-semibold text-[#14201A]">
+                            {activeServerItem.skillId}
+                          </bdi>
+                        </span>
+                      </div>
                     </div>
 
                     <div className="flex items-center gap-2">
@@ -741,74 +752,57 @@ export const QAReviewView: React.FC<QAReviewViewProps> = ({
                           className="h-2 w-2 rounded-full"
                           style={{ backgroundColor: stateDotColor(activeServerItem.qaGate) }}
                         />
-                        {activeServerItem.qaBadgeAr} ({activeServerItem.qaGate})
+                        {activeServerItem.qaBadgeAr}
                       </span>
                     </div>
                   </div>
 
-                  {/* Pre-Flight QA Status */}
-                  <div
-                    className={`rounded-md border px-3 py-2 text-xs ${
-                      activeServerItem.preflight.ok
-                        ? 'border-[#25788C]/25 bg-[#25788C]/5 text-[#3D1963] dark:text-[#E5D4F7]'
-                        : 'border-[#B42318]/40 bg-[#FEF3F2] text-[#B42318]'
-                    }`}
-                  >
-                    {activeServerItem.preflight.ok ? (
-                      <div className="flex items-center gap-1.5 font-semibold">
-                        <ShieldCheck className="h-4 w-4 shrink-0" />
-                        <span>
-                          اجتاز الفحص الآلي بنجاح.
-                        </span>
+                  {/* Automated Check Status */}
+                  {!activeServerItem.preflight.ok ? (
+                    <div className="rounded-md border border-[#C8372D]/40 bg-[#FDF2F1] px-3.5 py-2.5 text-xs text-[#C8372D]">
+                      <div className="flex items-center gap-1.5 font-bold">
+                        <AlertTriangle className="h-4 w-4 shrink-0" />
+                        <span>عوائق الفحص الآلي (تمنع النشر تلقائياً):</span>
                       </div>
-                    ) : (
-                      <div>
-                        <div className="flex items-center gap-1.5 font-bold">
-                          <AlertTriangle className="h-4 w-4 shrink-0" />
-                          <span>عوائق فحص ما قبل النشر (تمنع النشر تلقائياً):</span>
-                        </div>
-                        <ul className="mt-1 list-disc pr-5 space-y-0.5">
-                          {activeServerItem.preflight.blockers.map((b, bi) => (
-                            <li key={bi}>
-                              {b.messageAr}
-                              {b.evidence ? ` (${b.evidence})` : ''}
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    )}
-                  </div>
-
-                  {/* Statement & Model Answer (Read-Only from JSON) */}
-                  <div className="space-y-3 rounded-md border border-[#EFEAE0] bg-[#FAF8F3] p-3.5 text-sm leading-7 dark:border-[#1E2436] dark:bg-[#0A0E1A]">
-                    <div>
-                      <div className="mb-1 text-[11px] font-bold text-[#64606E] dark:text-[#94A3B8]">
-                        نص التمرين (للمراجعة فقط — مصدر الحقيقة JSON)
-                      </div>
-                      <div className="text-[#17161B] dark:text-[#F3F4F6]">
-                        <MathText text={activeServerItem.statementAr} />
-                      </div>
+                      <ul className="mt-1 list-disc space-y-0.5 pr-5">
+                        {activeServerItem.preflight.blockers.map((b, bi) => (
+                          <li key={bi}>
+                            {b.messageAr}
+                            {b.evidence ? ` (${b.evidence})` : ''}
+                          </li>
+                        ))}
+                      </ul>
                     </div>
-                    <div className="border-t border-[#E2DDD2] pt-2.5 dark:border-[#242C40]">
-                      <div className="mb-1 text-[11px] font-bold text-[#64606E] dark:text-[#94A3B8]">
-                        الإجابة النموذجية
-                      </div>
-                      <div className="text-xs text-[#17161B] dark:text-[#E6E9F0]">
+                  ) : (
+                    <div className="flex items-center gap-1.5 text-xs font-semibold text-[#228055]">
+                      <ShieldCheck className="h-4 w-4 shrink-0" />
+                      <span>اجتاز الفحص الآلي بنجاح.</span>
+                    </div>
+                  )}
+
+                  {/* Statement & Model Answer Surface */}
+                  <div className="rounded-md border border-[#DDD9D0] bg-[#FFFFFF] p-4 text-sm leading-7">
+                    <div className="text-[#14201A]">
+                      <MathText text={activeServerItem.statementAr} />
+                    </div>
+                    <div className="mt-3 border-t border-[#DDD9D0] pt-3 text-xs">
+                      <span className="font-bold text-[#5C655F]">الإجابة النموذجية: </span>
+                      <span className="text-[#14201A]">
                         <MathText text={activeServerItem.expectedAnswerAr} />
-                      </div>
+                      </span>
                     </div>
                   </div>
 
                   {/* 4 Sign-off Checkboxes */}
                   <div>
-                    <h3 className="mb-2 text-xs font-bold text-[#17161B] dark:text-[#F3F4F6]">
-                      شبكة اعتماد الأستاذ (4 معايير إلزامية)
+                    <h3 className="mb-2 text-xs font-extrabold text-[#14201A]">
+                      شبكة اعتماد الأستاذ: {checkedCount} من 4
                     </h3>
                     <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                       {checklistRows.map((row) => (
                         <label
                           key={row.key}
-                          className="flex cursor-pointer items-start gap-2.5 rounded-md border border-[#E2DDD2] p-2.5 text-xs hover:border-[#25788C] dark:border-[#242C40]"
+                          className="flex cursor-pointer items-start gap-2.5 rounded-md border border-[#DDD9D0] bg-[#FFFFFF] p-2.5 text-xs transition-colors hover:border-[#1F6F80]"
                         >
                           <input
                             type="checkbox"
@@ -819,13 +813,13 @@ export const QAReviewView: React.FC<QAReviewViewProps> = ({
                                 [row.key]: e.target.checked,
                               }))
                             }
-                            className="mt-0.5 h-4 w-4 accent-[#25788C]"
+                            className="mt-0.5 h-4 w-4 accent-[#1F6F80]"
                           />
                           <div>
-                            <div className="font-semibold text-[#17161B] dark:text-[#F3F4F6]">
+                            <div className="font-bold text-[#14201A]">
                               {row.label}
                             </div>
-                            <div className="mt-0.5 text-[11px] text-[#64606E] dark:text-[#94A3B8]">
+                            <div className="mt-0.5 text-[11px] text-[#5C655F]">
                               {row.desc}
                             </div>
                           </div>
@@ -837,96 +831,92 @@ export const QAReviewView: React.FC<QAReviewViewProps> = ({
                   {/* Reviewer & Notes */}
                   <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                     <div>
-                      <label className="mb-1 block text-xs font-semibold text-[#64606E] dark:text-[#94A3B8]">
-                        اسم الأستاذ / المراجع
+                      <label className="mb-1 block text-xs font-semibold text-[#5C655F]">
+                        اسم الأستاذ المراجع
                       </label>
                       <input
                         type="text"
                         value={reviewer}
                         onChange={(e) => setReviewer(e.target.value)}
-                        className="h-9 w-full rounded-md border border-[#E2DDD2] bg-[#FAF8F3] px-3 text-xs text-[#17161B] focus:border-[#25788C] focus:outline-none dark:border-[#242C40] dark:bg-[#0A0E1A] dark:text-[#F3F4F6]"
+                        className="h-9 w-full rounded-md border border-[#DDD9D0] bg-[#FFFFFF] px-3 text-xs text-[#14201A] focus:border-[#1F6F80] focus:outline-none"
                       />
                     </div>
                     <div>
-                      <label className="mb-1 block text-xs font-semibold text-[#64606E] dark:text-[#94A3B8]">
-                        ملاحظات المراجع (reviewer_notes)
+                      <label className="mb-1 block text-xs font-semibold text-[#5C655F]">
+                        ملاحظات المراجع أو سبب الرفض
                       </label>
                       <input
                         type="text"
                         value={notes}
                         onChange={(e) => setNotes(e.target.value)}
-                        placeholder="توضيح التعديل أو سبب الرفض..."
-                        className="h-9 w-full rounded-md border border-[#E2DDD2] bg-[#FAF8F3] px-3 text-xs text-[#17161B] focus:border-[#25788C] focus:outline-none dark:border-[#242C40] dark:bg-[#0A0E1A] dark:text-[#F3F4F6]"
+                        placeholder="ملاحظات المراجع أو سبب الرفض"
+                        className="h-9 w-full rounded-md border border-[#DDD9D0] bg-[#FFFFFF] px-3 text-xs text-[#14201A] placeholder:text-[#5C655F] focus:border-[#1F6F80] focus:outline-none"
                       />
                     </div>
                   </div>
 
-                  {/* Fast Reject Presets */}
-                  <div className="rounded-md border border-[#B42318]/25 bg-[#FEF3F2]/60 p-3 dark:bg-[#2A1215]/40">
-                    <div className="mb-2 text-[11px] font-bold text-[#B42318] dark:text-[#FCA5A5]">
-                      رفض سريع مع تصنيف الخلل (يحجب البند فوراً عن واجهة وورقة التلميذ):
-                    </div>
-                    <div className="flex flex-wrap items-center gap-2">
-                      {REJECT_REASON_PRESETS.map((reason) => (
-                        <button
-                          key={reason}
-                          type="button"
-                          disabled={savingServer}
-                          onClick={() => {
-                            setRejectReason(reason);
-                            void submitServerQADecision('rejected', reason);
-                          }}
-                          className="inline-flex h-8 items-center gap-1 rounded-md border border-[#B42318]/40 bg-white px-2.5 text-xs font-semibold text-[#B42318] hover:bg-[#B42318] hover:text-white disabled:opacity-50 dark:bg-[#111624] dark:text-[#F87171]"
-                        >
-                          <X className="h-3.5 w-3.5" />
-                          <span>{reason}</span>
-                        </button>
-                      ))}
-                    </div>
+                  {/* Fast Reject Presets (Flat Inline Row) */}
+                  <div className="flex flex-wrap items-center gap-2 pt-1">
+                    <span className="text-xs font-bold text-[#5C655F]">رفض سريع:</span>
+                    {REJECT_REASON_PRESETS.map((reason) => (
+                      <button
+                        key={reason}
+                        type="button"
+                        disabled={savingServer}
+                        onClick={() => {
+                          setRejectReason(reason);
+                          void submitServerQADecision('rejected', reason);
+                        }}
+                        className="inline-flex h-8 items-center gap-1 rounded-md border border-[#C8372D]/45 bg-[#FFFFFF] px-3 text-xs font-semibold text-[#C8372D] transition-colors hover:bg-[#C8372D] hover:text-white disabled:opacity-50"
+                      >
+                        <X className="h-3.5 w-3.5" />
+                        <span>{reason}</span>
+                      </button>
+                    ))}
                   </div>
 
                   {feedback && (
                     <p
                       className={`text-xs font-semibold ${
                         feedback.type === 'ok'
-                          ? 'text-[#25788C] dark:text-[#6EE7B7]'
-                          : 'text-[#B42318] dark:text-[#F87171]'
+                          ? 'text-[#228055]'
+                          : 'text-[#C8372D]'
                       }`}
                     >
                       {feedback.text}
                     </p>
                   )}
 
-                  {/* Primary Publication Gate Actions */}
-                  <div className="flex flex-wrap items-center gap-2 border-t border-[#E2DDD2] pt-3 dark:border-[#242C40]">
+                  {/* Primary Publication Actions */}
+                  <div className="flex flex-wrap items-center gap-2.5 border-t border-[#DDD9D0] pt-3">
                     <button
                       type="button"
                       disabled={savingServer || !activeServerItem.preflight.ok}
                       onClick={() => void submitServerQADecision('published')}
-                      className="inline-flex h-9 items-center gap-1.5 rounded-md bg-[#2D6A4F] px-4 text-xs font-semibold text-white hover:bg-[#25788C] disabled:opacity-50"
+                      className="inline-flex h-9 items-center gap-1.5 rounded-md bg-[#1F6F80] px-4 text-xs font-bold text-white transition-colors hover:bg-[#175866] disabled:bg-[#5C655F]/60 disabled:opacity-70"
                     >
                       {savingServer ? (
                         <Loader2 className="h-4 w-4 animate-spin" />
                       ) : (
                         <ShieldCheck className="h-4 w-4" />
                       )}
-                      <span>اعتماد ونشر للتلاميذ (published)</span>
+                      <span>اعتماد ونشر للتلاميذ</span>
                     </button>
                     <button
                       type="button"
                       disabled={savingServer}
                       onClick={() => void submitServerQADecision('draft')}
-                      className="inline-flex h-9 items-center gap-1.5 rounded-md border border-[#A16207]/50 px-3.5 text-xs font-semibold text-[#A16207] hover:bg-[#A16207]/10 disabled:opacity-50"
+                      className="inline-flex h-9 items-center gap-1.5 rounded-md border border-[#9A6310]/60 bg-[#FFFFFF] px-3.5 text-xs font-semibold text-[#9A6310] transition-colors hover:bg-[#FAF9F6] disabled:opacity-50"
                     >
-                      <span>تحويل إلى مسودة (حجب)</span>
+                      <span>تحويل إلى مسودة</span>
                     </button>
                     <button
                       type="button"
                       disabled={savingServer}
                       onClick={() => void submitServerQADecision('retired')}
-                      className="mr-auto inline-flex h-9 items-center gap-1 rounded-md border border-[#E2DDD2] px-3 text-xs font-medium text-[#64606E] hover:border-[#B42318] hover:text-[#B42318] dark:border-[#242C40]"
+                      className="mr-auto inline-flex h-9 items-center gap-1 rounded-md border border-[#DDD9D0] bg-[#FFFFFF] px-3 text-xs font-medium text-[#5C655F] transition-colors hover:border-[#C8372D] hover:text-[#C8372D]"
                     >
-                      <span>أرشفة (retired)</span>
+                      <span>أرشفة</span>
                     </button>
                   </div>
                 </div>
@@ -937,28 +927,28 @@ export const QAReviewView: React.FC<QAReviewViewProps> = ({
       ) : (
         /* ==================== MODE 2: LEGACY LOCAL qaStore VIEW ==================== */
         <div>
-          <div className="mb-5 flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-[#E2DDD2] pb-3 text-xs dark:border-[#242C40]">
+          <div className="mb-5 flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-[#DDD9D0] pb-3 text-xs text-[#5C655F]">
             <span>
               المجموع:{' '}
-              <strong className="font-mono-math text-sm text-[#17161B] dark:text-[#F3F4F6]">
+              <strong className="font-mono-math text-sm text-[#14201A]">
                 {localCounts.total}
               </strong>
             </span>
             <span>
               منشور للتلاميذ:{' '}
-              <strong className="font-mono-math text-sm text-[#2D6A4F] dark:text-[#6EE7B7]">
+              <strong className="font-mono-math text-sm text-[#228055]">
                 {localCounts.published}
               </strong>
             </span>
             <span>
               بانتظار الاعتماد:{' '}
-              <strong className="font-mono-math text-sm text-[#A16207]">
+              <strong className="font-mono-math text-sm text-[#9A6310]">
                 {localCounts.draft + localCounts.inReview}
               </strong>
             </span>
             <span>
               مرفوض:{' '}
-              <strong className="font-mono-math text-sm text-[#B42318]">
+              <strong className="font-mono-math text-sm text-[#C8372D]">
                 {localCounts.rejected}
               </strong>
             </span>
@@ -970,7 +960,7 @@ export const QAReviewView: React.FC<QAReviewViewProps> = ({
                 <select
                   value={gradeFilter}
                   onChange={(e) => setGradeFilter(e.target.value)}
-                  className="h-9 rounded-md border border-[#E2DDD2] bg-[#FFFFFF] px-2.5 text-xs font-medium text-[#17161B] focus:border-[#25788C] focus:outline-none dark:border-[#242C40] dark:bg-[#111624] dark:text-[#F3F4F6]"
+                  className="h-9 rounded-md border border-[#DDD9D0] bg-[#FFFFFF] px-2.5 text-xs font-medium text-[#14201A] focus:border-[#1F6F80] focus:outline-none"
                 >
                   <option value="ALL">كل المستويات</option>
                   {GRADE_ORDER.map((g) => (
@@ -982,28 +972,29 @@ export const QAReviewView: React.FC<QAReviewViewProps> = ({
                 <select
                   value={stateFilter}
                   onChange={(e) => setStateFilter(e.target.value)}
-                  className="h-9 rounded-md border border-[#E2DDD2] bg-[#FFFFFF] px-2.5 text-xs font-medium text-[#17161B] focus:border-[#25788C] focus:outline-none dark:border-[#242C40] dark:bg-[#111624] dark:text-[#F3F4F6]"
+                  className="h-9 rounded-md border border-[#DDD9D0] bg-[#FFFFFF] px-2.5 text-xs font-medium text-[#14201A] focus:border-[#1F6F80] focus:outline-none"
                 >
                   <option value="ALL">كل الحالات</option>
                   <option value="pending">بانتظار الاعتماد</option>
                   <option value="published">منشور</option>
                   <option value="rejected">مرفوض</option>
                 </select>
-                <div className="relative flex-1 min-w-[140px]">
-                  <Search className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#64606E]" />
+                <div className="relative min-w-[140px] flex-1">
+                  <Search className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#5C655F]" />
                   <input
                     type="text"
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
                     placeholder="بحث..."
-                    className="h-9 w-full rounded-md border border-[#E2DDD2] bg-[#FFFFFF] pr-8 pl-2.5 text-xs text-[#17161B] focus:border-[#25788C] focus:outline-none dark:border-[#242C40] dark:bg-[#111624] dark:text-[#F3F4F6]"
+                    className="h-9 w-full rounded-md border border-[#DDD9D0] bg-[#FFFFFF] pr-8 pl-2.5 text-xs text-[#14201A] placeholder:text-[#5C655F] focus:border-[#1F6F80] focus:outline-none"
                   />
                 </div>
               </div>
 
-              <div className="max-h-[620px] divide-y divide-[#EFEAE0] overflow-y-auto rounded-lg border border-[#E2DDD2] bg-[#FFFFFF] dark:divide-[#1E2436] dark:border-[#242C40] dark:bg-[#111624]">
+              <div className="max-h-[620px] divide-y divide-[#DDD9D0] overflow-y-auto border-y border-[#DDD9D0] bg-[#FFFFFF]">
                 {filteredLocalItems.map((item) => {
                   const isActive = activeLocalItem?.id === item.id;
+                  const dotColor = stateDotColor(item.gate);
                   return (
                     <button
                       key={item.id}
@@ -1011,26 +1002,22 @@ export const QAReviewView: React.FC<QAReviewViewProps> = ({
                       onClick={() => setSelectedId(item.id)}
                       className={`flex w-full items-start justify-between gap-3 px-3.5 py-3 text-right transition-colors ${
                         isActive
-                          ? 'bg-[#25788C]/8 dark:bg-[#62C3D8]/12'
-                          : 'hover:bg-[#FAF8F3] dark:hover:bg-[#182035]'
+                          ? 'bg-[#EBE5DC]'
+                          : 'hover:bg-[#FAF9F6]'
                       }`}
                     >
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-2 text-[11px]">
-                          <span
-                            className="inline-block h-2 w-2 rounded-full"
-                            style={{ backgroundColor: stateDotColor(item.gate) }}
-                          />
-                          <span className="font-mono-math font-bold text-[#25788C] dark:text-[#62C3D8]">
+                          <bdi dir="ltr" className="font-mono-math font-bold text-[#1F6F80]">
                             {item.id}
-                          </span>
-                          <span className="text-[#64606E]">{item.grade}</span>
+                          </bdi>
+                          <bdi dir="ltr" className="text-[#5C655F]">{item.grade}</bdi>
                         </div>
-                        <p className="mt-1 line-clamp-1 text-xs font-semibold text-[#17161B] dark:text-[#F3F4F6]">
+                        <p className="mt-1 line-clamp-1 text-xs font-bold text-[#14201A]">
                           {humanItemTitle(item)}
                         </p>
                       </div>
-                      <span className="shrink-0 text-[11px] font-semibold text-[#64606E]">
+                      <span className="shrink-0 text-[11px] font-bold" style={{ color: dotColor }}>
                         {QA_STATE_LABELS_AR[item.gate]}
                       </span>
                     </button>
@@ -1041,14 +1028,17 @@ export const QAReviewView: React.FC<QAReviewViewProps> = ({
 
             <div className="lg:col-span-7">
               {activeLocalItem && (
-                <div className="space-y-4 rounded-lg border border-[#E2DDD2] bg-[#FFFFFF] p-5 dark:border-[#242C40] dark:bg-[#111624]">
-                  <div>
-                    <div className="flex flex-wrap items-center gap-2 text-xs">
-                      <span className="font-mono-math font-bold text-[#25788C] dark:text-[#62C3D8]">
+                <div className="space-y-4">
+                  <div className="border-b border-[#DDD9D0] pb-3">
+                    <h2 className="text-lg font-extrabold text-[#14201A]">
+                      {humanItemTitle(activeLocalItem)}
+                    </h2>
+                    <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-[#5C655F]">
+                      <bdi dir="ltr" className="font-mono-math font-bold text-[#1F6F80]">
                         {activeLocalItem.id}
-                      </span>
-                      <span className="text-[#64606E]">·</span>
-                      <span className="text-[#64606E]">
+                      </bdi>
+                      <span>·</span>
+                      <span>
                         {GRADE_LABELS_AR[activeLocalItem.grade] ?? activeLocalItem.grade}
                       </span>
                       {(() => {
@@ -1057,85 +1047,87 @@ export const QAReviewView: React.FC<QAReviewViewProps> = ({
                         const node = primarySkill ? NODE_BY_ID.get(primarySkill.graphSkillId) : null;
                         const label = node?.name || primarySkill?.labelAr;
                         return label ? (
-                          <span className="text-[#64606E]">· {label}</span>
+                          <span>· {label}</span>
                         ) : null;
                       })()}
                     </div>
-                    <h2 className="mt-1 text-base font-bold text-[#17161B] dark:text-[#F3F4F6]">
-                      {humanItemTitle(activeLocalItem)}
-                    </h2>
                   </div>
 
-                  <div className="rounded-md border border-[#EFEAE0] bg-[#FAF8F3] p-3.5 text-sm leading-7 dark:border-[#1E2436] dark:bg-[#0A0E1A]">
+                  <div className="rounded-md border border-[#DDD9D0] bg-[#FFFFFF] p-4 text-sm leading-7 text-[#14201A]">
                     <MathText text={activeLocalItem.prompt} />
                   </div>
 
-                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                    {checklistRows.map((row) => (
-                      <label
-                        key={row.key}
-                        className="flex cursor-pointer items-start gap-2.5 rounded-md border border-[#E2DDD2] p-2.5 text-xs hover:border-[#25788C] dark:border-[#242C40]"
-                      >
-                        <input
-                          type="checkbox"
-                          checked={checklist[row.key]}
-                          onChange={(e) =>
-                            setChecklist((prev) => ({
-                              ...prev,
-                              [row.key]: e.target.checked,
-                            }))
-                          }
-                          className="mt-0.5 h-4 w-4 accent-[#25788C]"
-                        />
-                        <div>
-                          <div className="font-semibold text-[#17161B] dark:text-[#F3F4F6]">
-                            {row.label}
+                  <div>
+                    <h3 className="mb-2 text-xs font-extrabold text-[#14201A]">
+                      شبكة اعتماد الأستاذ: {checkedCount} من 4
+                    </h3>
+                    <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                      {checklistRows.map((row) => (
+                        <label
+                          key={row.key}
+                          className="flex cursor-pointer items-start gap-2.5 rounded-md border border-[#DDD9D0] bg-[#FFFFFF] p-2.5 text-xs transition-colors hover:border-[#1F6F80]"
+                        >
+                          <input
+                            type="checkbox"
+                            checked={checklist[row.key]}
+                            onChange={(e) =>
+                              setChecklist((prev) => ({
+                                ...prev,
+                                [row.key]: e.target.checked,
+                              }))
+                            }
+                            className="mt-0.5 h-4 w-4 accent-[#1F6F80]"
+                          />
+                          <div>
+                            <div className="font-bold text-[#14201A]">
+                              {row.label}
+                            </div>
+                            <div className="mt-0.5 text-[11px] text-[#5C655F]">
+                              {row.desc}
+                            </div>
                           </div>
-                          <div className="mt-0.5 text-[11px] text-[#64606E] dark:text-[#94A3B8]">
-                            {row.desc}
-                          </div>
-                        </div>
-                      </label>
-                    ))}
+                        </label>
+                      ))}
+                    </div>
                   </div>
 
                   <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                     <div>
-                      <label className="mb-1 block text-xs font-semibold text-[#64606E]">
-                        اسم الأستاذ / المراجع
+                      <label className="mb-1 block text-xs font-semibold text-[#5C655F]">
+                        اسم الأستاذ المراجع
                       </label>
                       <input
                         type="text"
                         value={reviewer}
                         onChange={(e) => setReviewer(e.target.value)}
-                        className="h-9 w-full rounded-md border border-[#E2DDD2] bg-[#FAF8F3] px-3 text-xs text-[#17161B] focus:border-[#25788C] focus:outline-none dark:border-[#242C40] dark:bg-[#0A0E1A] dark:text-[#F3F4F6]"
+                        className="h-9 w-full rounded-md border border-[#DDD9D0] bg-[#FFFFFF] px-3 text-xs text-[#14201A] focus:border-[#1F6F80] focus:outline-none"
                       />
                     </div>
                     <div>
-                      <label className="mb-1 block text-xs font-semibold text-[#64606E]">
-                        ملاحظات القرار (إلزامية عند الرفض)
+                      <label className="mb-1 block text-xs font-semibold text-[#5C655F]">
+                        ملاحظات المراجع أو سبب الرفض
                       </label>
                       <input
                         type="text"
                         value={notes}
                         onChange={(e) => setNotes(e.target.value)}
-                        placeholder="توضيح التعديل أو سبب الرفض..."
-                        className="h-9 w-full rounded-md border border-[#E2DDD2] bg-[#FAF8F3] px-3 text-xs text-[#17161B] focus:border-[#25788C] focus:outline-none dark:border-[#242C40] dark:bg-[#0A0E1A] dark:text-[#F3F4F6]"
+                        placeholder="ملاحظات المراجع أو سبب الرفض"
+                        className="h-9 w-full rounded-md border border-[#DDD9D0] bg-[#FFFFFF] px-3 text-xs text-[#14201A] placeholder:text-[#5C655F] focus:border-[#1F6F80] focus:outline-none"
                       />
                     </div>
                   </div>
 
-                  {/* Fast Reject Presets for local store too */}
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-[11px] font-bold text-[#B42318]">رفض سريع:</span>
+                  {/* Fast Reject Presets */}
+                  <div className="flex flex-wrap items-center gap-2 pt-1">
+                    <span className="text-xs font-bold text-[#5C655F]">رفض سريع:</span>
                     {REJECT_REASON_PRESETS.map((reason) => (
                       <button
                         key={reason}
                         type="button"
                         onClick={() => handleLocalTransition('rejected', reason)}
-                        className="inline-flex h-7 items-center gap-1 rounded border border-[#B42318]/40 px-2 text-[11px] font-semibold text-[#B42318] hover:bg-[#B42318] hover:text-white"
+                        className="inline-flex h-8 items-center gap-1 rounded-md border border-[#C8372D]/45 bg-[#FFFFFF] px-3 text-xs font-semibold text-[#C8372D] transition-colors hover:bg-[#C8372D] hover:text-white"
                       >
-                        <X className="h-3 w-3" />
+                        <X className="h-3.5 w-3.5" />
                         <span>{reason}</span>
                       </button>
                     ))}
@@ -1145,20 +1137,20 @@ export const QAReviewView: React.FC<QAReviewViewProps> = ({
                     <p
                       className={`text-xs font-semibold ${
                         feedback.type === 'ok'
-                          ? 'text-[#2D6A4F] dark:text-[#6EE7B7]'
-                          : 'text-[#B42318] dark:text-[#F87171]'
+                          ? 'text-[#228055]'
+                          : 'text-[#C8372D]'
                       }`}
                     >
                       {feedback.text}
                     </p>
                   )}
 
-                  <div className="flex flex-wrap items-center gap-2 border-t border-[#E2DDD2] pt-4 dark:border-[#242C40]">
+                  <div className="flex flex-wrap items-center gap-2.5 border-t border-[#DDD9D0] pt-4">
                     <button
                       type="button"
                       disabled={!allChecked}
                       onClick={() => handleLocalTransition('published')}
-                      className="inline-flex h-9 items-center gap-1.5 rounded-md bg-[#2D6A4F] px-4 text-xs font-semibold text-white hover:bg-[#25788C] disabled:opacity-50"
+                      className="inline-flex h-9 items-center gap-1.5 rounded-md bg-[#1F6F80] px-4 text-xs font-bold text-white transition-colors hover:bg-[#175866] disabled:bg-[#5C655F]/60 disabled:opacity-70"
                     >
                       <ShieldCheck className="h-4 w-4" />
                       <span>اعتماد ونشر للتلاميذ</span>
@@ -1166,7 +1158,7 @@ export const QAReviewView: React.FC<QAReviewViewProps> = ({
                     <button
                       type="button"
                       onClick={() => handleLocalTransition('teacher-reviewed')}
-                      className="inline-flex h-9 items-center gap-1.5 rounded-md border border-[#25788C] px-3.5 text-xs font-semibold text-[#25788C] hover:bg-[#25788C]/8 dark:border-[#62C3D8] dark:text-[#62C3D8]"
+                      className="inline-flex h-9 items-center gap-1.5 rounded-md border border-[#1F6F80] bg-[#FFFFFF] px-3.5 text-xs font-semibold text-[#1F6F80] transition-colors hover:bg-[#FAF9F6]"
                     >
                       <Check className="h-3.5 w-3.5" />
                       <span>مُراجَع من الأستاذ</span>
@@ -1174,42 +1166,42 @@ export const QAReviewView: React.FC<QAReviewViewProps> = ({
                     <button
                       type="button"
                       onClick={() => handleLocalTransition('rejected')}
-                      className="mr-auto inline-flex h-9 items-center gap-1 rounded-md border border-[#B42318]/40 px-3 text-xs font-semibold text-[#B42318] hover:bg-[#B42318]/8 dark:border-[#F87171]/40 dark:text-[#F87171]"
+                      className="mr-auto inline-flex h-9 items-center gap-1 rounded-md border border-[#C8372D]/45 bg-[#FFFFFF] px-3 text-xs font-semibold text-[#C8372D] transition-colors hover:bg-[#FDF2F1]"
                     >
                       <X className="h-3.5 w-3.5" />
                       <span>رفض البند</span>
                     </button>
                   </div>
 
-                  <details className="border-t border-[#EFEAE0] pt-4 text-xs dark:border-[#1E2436]">
-                    <summary className="inline-flex cursor-pointer items-center gap-1.5 font-semibold text-[#64606E] hover:text-[#17161B] dark:text-[#94A3B8]">
+                  <details className="border-t border-[#DDD9D0] pt-4 text-xs">
+                    <summary className="inline-flex cursor-pointer items-center gap-1.5 font-semibold text-[#5C655F] hover:text-[#14201A]">
                       <ChevronDown className="h-3.5 w-3.5" />
                       <span>سجل قرارات التحكيم ({auditLog.length})</span>
                     </summary>
                     {auditLog.length === 0 ? (
-                      <p className="mt-2 text-[11px] text-[#64606E]">
+                      <p className="mt-2 text-[11px] text-[#5C655F]">
                         لا توجد قرارات مسجّلة في هذه الجلسة بعد.
                       </p>
                     ) : (
-                      <div className="mt-2 max-h-48 divide-y divide-[#EFEAE0] overflow-y-auto dark:divide-[#1E2436]">
+                      <div className="mt-2 max-h-48 divide-y divide-[#DDD9D0] overflow-y-auto border-y border-[#DDD9D0] bg-[#FFFFFF]">
                         {auditLog.slice(0, 20).map((entry, idx) => (
-                          <div key={idx} className="flex flex-wrap items-center justify-between gap-2 py-2 text-[11px]">
+                          <div key={idx} className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 text-[11px]">
                             <div>
-                              <span className="font-mono-math font-bold text-[#25788C] dark:text-[#62C3D8]">
+                              <bdi dir="ltr" className="font-mono-math font-bold text-[#1F6F80]">
                                 {entry.item_id}
-                              </span>
-                              <span className="mx-1.5 text-[#64606E]">
+                              </bdi>
+                              <span className="mx-1.5 text-[#5C655F]">
                                 {QA_STATE_LABELS_AR[entry.from_state]} ←{' '}
-                                <strong className="text-[#17161B] dark:text-[#F3F4F6]">
+                                <strong className="text-[#14201A]">
                                   {QA_STATE_LABELS_AR[entry.to_state]}
                                 </strong>
                               </span>
                               {entry.notes && (
-                                <span className="text-[#64606E]">({entry.notes})</span>
+                                <span className="text-[#5C655F]">({entry.notes})</span>
                               )}
                             </div>
-                            <span className="text-[#64606E]">
-                              {entry.reviewer} · {entry.timestamp.slice(0, 16).replace('T', ' ')}
+                            <span className="text-[#5C655F]">
+                              {entry.reviewer} · <bdi dir="ltr">{entry.timestamp.slice(0, 16).replace('T', ' ')}</bdi>
                             </span>
                           </div>
                         ))}

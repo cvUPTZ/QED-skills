@@ -21,35 +21,35 @@ interface TonePalette {
 const PALETTES: Record<BrandLogoTone, TonePalette> = {
   full: {
     tileBg: null,
-    frame: '#1B1B1A',
-    halmos: '#C83E2B',
-    wordmark: '#1B1B1A',
-    subtext: '#4C4B47',
-    rule: '#D4D1C7',
+    frame: '#14201A',
+    halmos: '#C8372D',
+    wordmark: '#14201A',
+    subtext: '#5C655F',
+    rule: '#DDD9D0',
   },
   'full-dark': {
     tileBg: null,
-    frame: '#F1EFEA',
-    halmos: '#FCA5A5',
-    wordmark: '#F1EFEA',
-    subtext: '#9BA5BE',
-    rule: '#232732',
+    frame: '#FAF9F6',
+    halmos: '#C8372D',
+    wordmark: '#FAF9F6',
+    subtext: '#DDD9D0',
+    rule: '#5C655F',
   },
   'accent-tile': {
-    tileBg: '#25788C',
-    frame: '#FAF9F5',
-    halmos: '#C83E2B',
-    wordmark: '#1B1B1A',
-    subtext: '#4C4B47',
-    rule: '#D4D1C7',
+    tileBg: '#1F6F80',
+    frame: '#FAF9F6',
+    halmos: '#C8372D',
+    wordmark: '#14201A',
+    subtext: '#5C655F',
+    rule: '#DDD9D0',
   },
   'mono-ink': {
     tileBg: null,
-    frame: '#1B1B1A',
-    halmos: '#1B1B1A',
-    wordmark: '#1B1B1A',
-    subtext: '#1B1B1A',
-    rule: '#1B1B1A',
+    frame: '#14201A',
+    halmos: '#14201A',
+    wordmark: '#14201A',
+    subtext: '#14201A',
+    rule: '#14201A',
   },
   'mono-white': {
     tileBg: null,
@@ -158,11 +158,11 @@ export const QEDSymbolSvg: React.FC<QEDSymbolSvgProps> = ({
 };
 
 /**
- * QED Design System v2.0 Brand Mark:
- * Spaced bold monospace `QED` + crimson rounded square tombstone `∎` (#C83E2B / Dark #FCA5A5).
+ * QED Unified Brand Mark (design/DESIGN.md):
+ * "QED" then an 11px red square (#C8372D), LTR, 18px bold, 4px tracking.
  */
 export const QEDMonogramV2: React.FC<{ size?: number; className?: string }> = ({
-  size = 16,
+  size = 18,
   className = '',
 }) => (
   <span

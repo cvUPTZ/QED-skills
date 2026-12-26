@@ -128,12 +128,12 @@ export const TextbookTrackProbesPanel: React.FC<TextbookTrackProbesPanelProps> =
   return (
     <div
       dir="rtl"
-      className="h-full overflow-y-auto bg-[#E5E3DC] px-2 py-3 text-[#1B1B1A] sm:px-4 sm:py-6 dark:bg-[#14171F] dark:text-[#F1EFEA]"
+      className="h-full overflow-y-auto bg-[#EBE5DC] px-2 py-3 text-[#14201A] sm:px-4 sm:py-6 dark:bg-[#14171F] dark:text-[#F1EFEA]"
     >
       {/* Official Printed A4 Textbook Assessment Sheet (أؤكّد تعلّماتي) — Identical to 4AM */}
       <section
         aria-label="أؤكّد تعلّماتي"
-        className="mx-auto max-w-[210mm] border border-[#D4D1C7] bg-white px-3.5 py-4 shadow-xs sm:px-8 sm:py-7 dark:border-[#2A3150] dark:bg-[#11172A]"
+        className="mx-auto max-w-[210mm] border border-[#DDD9D0] bg-white px-3.5 py-4 shadow-xs sm:px-8 sm:py-7 dark:border-[#2A3150] dark:bg-[#11172A]"
       >
         {/* Official Section Tab + Inline Tally */}
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
@@ -141,18 +141,18 @@ export const TextbookTrackProbesPanel: React.FC<TextbookTrackProbesPanelProps> =
             أؤكّد تعلّماتي
           </div>
 
-          <div className="flex items-center gap-2.5 text-xs tabular-nums text-[#4C4B47] dark:text-[#9BA5BE]">
+          <div className="flex items-center gap-2.5 text-xs tabular-nums text-[#5C655F] dark:text-[#9BA5BE]">
             <span>
               المُجاب {stats.answered}/{stats.total}
             </span>
             <span aria-hidden="true">·</span>
-            <span className="font-bold text-[#2D6A4F] dark:text-[#6EE7B7]">
+            <span className="font-bold text-[#228055] dark:text-[#6EE7B7]">
               صحيح {stats.correct}
             </span>
             {stats.wrong > 0 && (
               <>
                 <span aria-hidden="true">·</span>
-                <span className="font-bold text-[#C83E2B] dark:text-[#FCA5A5]">
+                <span className="font-bold text-[#C8372D] dark:text-[#FCA5A5]">
                   للمراجعة {stats.wrong}
                 </span>
               </>
@@ -163,7 +163,7 @@ export const TextbookTrackProbesPanel: React.FC<TextbookTrackProbesPanelProps> =
                 <button
                   type="button"
                   onClick={handleResetActive}
-                  className="inline-flex items-center gap-1 font-semibold text-[#4C4B47] hover:text-[#1B1B1A] dark:text-[#9BA5BE] dark:hover:text-white"
+                  className="inline-flex items-center gap-1 font-semibold text-[#5C655F] hover:text-[#14201A] dark:text-[#9BA5BE] dark:hover:text-white"
                 >
                   <RotateCcw className="h-3 w-3" />
                   <span>إعادة</span>
@@ -174,15 +174,15 @@ export const TextbookTrackProbesPanel: React.FC<TextbookTrackProbesPanelProps> =
         </div>
 
         {/* Quiet Inline Mode & Chapter Controls inside the sheet */}
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-y border-[#E5E2D9] py-2.5 text-xs dark:border-[#232732]">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-y border-[#DDD9D0] py-2.5 text-xs dark:border-[#232732]">
           <div className="flex flex-wrap items-center gap-3">
             <button
               type="button"
               onClick={() => setMode('chapter')}
               className={`whitespace-nowrap transition-colors ${
                 mode === 'chapter'
-                  ? 'font-bold text-[#1B1B1A] underline decoration-[#25788C] decoration-2 underline-offset-6 dark:text-[#F1EFEA]'
-                  : 'font-medium text-[#6B6860] hover:text-[#1B1B1A] dark:text-[#9BA5BE]'
+                  ? 'font-bold text-[#14201A] underline decoration-[#1F6F80] decoration-2 underline-offset-6 dark:text-[#F1EFEA]'
+                  : 'font-medium text-[#5C655F] hover:text-[#14201A] dark:text-[#9BA5BE]'
               }`}
             >
               حسب الباب
@@ -195,8 +195,8 @@ export const TextbookTrackProbesPanel: React.FC<TextbookTrackProbesPanelProps> =
               onClick={handleNewSprint}
               className={`inline-flex items-center gap-1 whitespace-nowrap transition-colors ${
                 mode === 'sprint'
-                  ? 'font-bold text-[#1B1B1A] underline decoration-[#25788C] decoration-2 underline-offset-6 dark:text-[#F1EFEA]'
-                  : 'font-medium text-[#6B6860] hover:text-[#1B1B1A] dark:text-[#9BA5BE]'
+                  ? 'font-bold text-[#14201A] underline decoration-[#1F6F80] decoration-2 underline-offset-6 dark:text-[#F1EFEA]'
+                  : 'font-medium text-[#5C655F] hover:text-[#14201A] dark:text-[#9BA5BE]'
               }`}
             >
               <Shuffle className="h-3 w-3" />
@@ -208,7 +208,7 @@ export const TextbookTrackProbesPanel: React.FC<TextbookTrackProbesPanelProps> =
                 aria-label="اختيار الباب"
                 value={selectedChapter}
                 onChange={(e) => setSelectedChapter(Number(e.target.value))}
-                className="mr-1 border-b border-[#4E788A]/60 bg-transparent py-0.5 pr-1 pl-4 text-xs font-bold text-[#1B1B1A] focus:border-[#25788C] focus:outline-none dark:border-[#475569] dark:bg-[#11172A] dark:text-[#F1EFEA]"
+                className="mr-1 border-b border-[#4E788A]/60 bg-transparent py-0.5 pr-1 pl-4 text-xs font-bold text-[#14201A] focus:border-[#1F6F80] focus:outline-none dark:border-[#475569] dark:bg-[#11172A] dark:text-[#F1EFEA]"
               >
                 {chapters.map((ch) => {
                   const count = allProbes.filter(
@@ -228,24 +228,24 @@ export const TextbookTrackProbesPanel: React.FC<TextbookTrackProbesPanelProps> =
             <button
               type="button"
               onClick={() => onJumpToPage(activeBookPageId)}
-              className="inline-flex items-center gap-1 font-semibold text-[#25788C] hover:underline dark:text-[#62C3D8]"
+              className="inline-flex items-center gap-1 font-semibold text-[#1F6F80] hover:underline dark:text-[#62C3D8]"
             >
               <BookOpen className="h-3.5 w-3.5" />
               <span>صفحة الكتاب (ص {activeBookPageNum})</span>
             </button>
           ) : (
-            <span className="text-[11.5px] text-[#6B6860] dark:text-[#9BA5BE]">
+            <span className="text-[11.5px] text-[#5C655F] dark:text-[#9BA5BE]">
               7 أسئلة عشوائية من أبواب مختلفة
             </span>
           )}
         </div>
 
-        <p className="mb-4 text-[13.5px] font-bold text-[#1B1B1A] dark:text-[#F1EFEA]">
+        <p className="mb-4 text-[13.5px] font-bold text-[#14201A] dark:text-[#F1EFEA]">
           في كل حالة مما يلي انقر على الإجابة أو الإجابات الصحيحة، وبرّر اختيارك.
         </p>
 
         {/* Clean Flat Editorial Question Stream — Official Textbook Tokens */}
-        <ol className="divide-y divide-[#D4D1C7] border-t border-[#D4D1C7] dark:divide-[#2A3150] dark:border-[#2A3150]">
+        <ol className="divide-y divide-[#DDD9D0] border-t border-[#DDD9D0] dark:divide-[#2A3150] dark:border-[#2A3150]">
           {activeProbes.map((probe) => {
             const chosen = answers[probe.id];
             const isAnswered = chosen !== undefined;
@@ -260,7 +260,7 @@ export const TextbookTrackProbesPanel: React.FC<TextbookTrackProbesPanelProps> =
             return (
               <li key={probe.id} className="py-5">
                 {/* Flat Metadata & Return-to-Page Line */}
-                <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-xs text-[#4C4B47] dark:text-[#9BA5BE]">
+                <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-xs text-[#5C655F] dark:text-[#9BA5BE]">
                   <div className="flex flex-wrap items-center gap-2 tabular-nums">
                     <span className="font-extrabold text-[#B44B38] dark:text-[#FCA5A5]">
                       س {probe.questionNumber}
@@ -268,7 +268,7 @@ export const TextbookTrackProbesPanel: React.FC<TextbookTrackProbesPanelProps> =
                     <span aria-hidden="true">·</span>
                     <span>الباب {probe.chapterNumber}</span>
                     <span aria-hidden="true">·</span>
-                    <span className="font-mono text-[11px]">{probe.skillId}</span>
+                    <span className="font-mono text-[11px]"><bdi dir="ltr">{probe.skillId}</bdi></span>
                     {probe.correctIndices.length > 1 && (
                       <>
                         <span aria-hidden="true">·</span>
@@ -280,7 +280,7 @@ export const TextbookTrackProbesPanel: React.FC<TextbookTrackProbesPanelProps> =
                   <button
                     type="button"
                     onClick={() => onJumpToPage(probe.primaryReturnPageId)}
-                    className="bg-[#B9C0DA]/60 px-2 py-0.5 text-[11.5px] font-bold text-[#1B1B1A] transition-colors hover:bg-[#B9C0DA] dark:bg-[#2A3352] dark:text-[#E2E8F0] dark:hover:bg-[#364166]"
+                    className="bg-[#B9C0DA]/60 px-2 py-0.5 text-[11.5px] font-bold text-[#14201A] transition-colors hover:bg-[#B9C0DA] dark:bg-[#2A3352] dark:text-[#E2E8F0] dark:hover:bg-[#364166]"
                     title={`العودة إلى صفحة ${probe.primaryReturnPage} في الكتاب`}
                   >
                     المرجع: ص {probe.returnPages.join(' و ')}
@@ -288,7 +288,7 @@ export const TextbookTrackProbesPanel: React.FC<TextbookTrackProbesPanelProps> =
                 </div>
 
                 {/* Question Stem */}
-                <div className="mb-3.5 text-[15px] font-bold leading-relaxed text-[#1B1B1A] dark:text-[#F1EFEA]">
+                <div className="mb-3.5 text-[15px] font-bold leading-relaxed text-[#14201A] dark:text-[#F1EFEA]">
                   <MathText text={probe.questionHtml} inlineOnly />
                 </div>
 
@@ -302,13 +302,13 @@ export const TextbookTrackProbesPanel: React.FC<TextbookTrackProbesPanelProps> =
                     if (isAnswered) {
                       if (isSelected && isOptionCorrect) {
                         optionStyle =
-                          'border-[#2D6A4F] bg-[#D7EED8] text-[#1B4332] ring-1 ring-inset ring-[#2D6A4F] dark:border-[#34D399] dark:bg-[#143528] dark:text-[#D1FAE5] dark:ring-[#34D399]';
+                          'border-[#228055] bg-[#D7EED8] text-[#1B4332] ring-1 ring-inset ring-[#228055] dark:border-[#34D399] dark:bg-[#143528] dark:text-[#D1FAE5] dark:ring-[#34D399]';
                       } else if (isSelected && !isOptionCorrect) {
                         optionStyle =
-                          'border-[#C83E2B] bg-[#FCE2DF] text-[#7F1D1D] ring-1 ring-inset ring-[#C83E2B] dark:border-[#F87171] dark:bg-[#3B1518] dark:text-[#FECACA] dark:ring-[#F87171]';
+                          'border-[#C8372D] bg-[#FCE2DF] text-[#7F1D1D] ring-1 ring-inset ring-[#C8372D] dark:border-[#F87171] dark:bg-[#3B1518] dark:text-[#FECACA] dark:ring-[#F87171]';
                       } else if (isOptionCorrect) {
                         optionStyle =
-                          'border-dashed border-[#2D6A4F] bg-[#EBF7EC] text-[#1B1B1A] dark:border-[#34D399] dark:bg-[#143528]/50 dark:text-[#F1EFEA]';
+                          'border-dashed border-[#228055] bg-[#EBF7EC] text-[#14201A] dark:border-[#34D399] dark:bg-[#143528]/50 dark:text-[#F1EFEA]';
                       } else {
                         optionStyle = `${colBaseStyle[idx] || colBaseStyle[0]} opacity-50`;
                       }
@@ -319,9 +319,9 @@ export const TextbookTrackProbesPanel: React.FC<TextbookTrackProbesPanelProps> =
                         key={idx}
                         type="button"
                         onClick={() => handleSelectOption(probe.id, idx)}
-                        className={`flex items-start gap-2 border px-2.5 py-2.5 text-right text-[13.5px] text-[#1B1B1A] transition-colors dark:text-[#F1EFEA] ${optionStyle}`}
+                        className={`flex items-start gap-2 border px-2.5 py-2.5 text-right text-[13.5px] text-[#14201A] transition-colors dark:text-[#F1EFEA] ${optionStyle}`}
                       >
-                        <span className="mt-0.5 shrink-0 font-mono text-xs font-extrabold tabular-nums text-[#4C4B47] dark:text-[#9BA5BE]">
+                        <span className="mt-0.5 shrink-0 font-mono text-xs font-extrabold tabular-nums text-[#5C655F] dark:text-[#9BA5BE]">
                           ({idx + 1})
                         </span>
                         <div className="min-w-0 flex-1 overflow-x-auto leading-snug [text-wrap:pretty]">
@@ -343,19 +343,19 @@ export const TextbookTrackProbesPanel: React.FC<TextbookTrackProbesPanelProps> =
 
                 {/* Flat Inline Justification Strip (Official #F7F2D9 Paper Tint) */}
                 {isAnswered && (
-                  <div className="mt-3 flex flex-wrap items-baseline justify-between gap-2 border-r-2 border-[#4E788A] bg-[#F7F2D9] px-3 py-2 text-xs leading-relaxed text-[#1B1B1A] dark:bg-[#1E2538] dark:text-[#E2E8F0]">
+                  <div className="mt-3 flex flex-wrap items-baseline justify-between gap-2 border-r-2 border-[#4E788A] bg-[#F7F2D9] px-3 py-2 text-xs leading-relaxed text-[#14201A] dark:bg-[#1E2538] dark:text-[#E2E8F0]">
                     <div className="flex items-start gap-1.5">
                       {isCorrect ? (
-                        <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#2D6A4F] dark:text-[#6EE7B7]" />
+                        <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#228055] dark:text-[#6EE7B7]" />
                       ) : (
-                        <X className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#C83E2B] dark:text-[#FCA5A5]" />
+                        <X className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#C8372D] dark:text-[#FCA5A5]" />
                       )}
                       <div>
                         <span
                           className={`ml-1.5 font-extrabold ${
                             isCorrect
-                              ? 'text-[#2D6A4F] dark:text-[#6EE7B7]'
-                              : 'text-[#C83E2B] dark:text-[#FCA5A5]'
+                              ? 'text-[#228055] dark:text-[#6EE7B7]'
+                              : 'text-[#C8372D] dark:text-[#FCA5A5]'
                           }`}
                         >
                           {isCorrect
@@ -371,7 +371,7 @@ export const TextbookTrackProbesPanel: React.FC<TextbookTrackProbesPanelProps> =
                         <button
                           type="button"
                           onClick={() => onJumpToPage(probe.primaryReturnPageId)}
-                          className="text-[#25788C] underline underline-offset-4 hover:text-[#1B3B6F] dark:text-[#62C3D8]"
+                          className="text-[#1F6F80] underline underline-offset-4 hover:text-[#1B3B6F] dark:text-[#62C3D8]"
                         >
                           أعود إلى ص {probe.primaryReturnPage} ←
                         </button>
@@ -379,7 +379,7 @@ export const TextbookTrackProbesPanel: React.FC<TextbookTrackProbesPanelProps> =
                           <button
                             type="button"
                             onClick={() => onStartDiagnostic(track)}
-                            className="text-[#4C4B47] hover:text-[#1B1B1A] hover:underline dark:text-[#9BA5BE]"
+                            className="text-[#5C655F] hover:text-[#14201A] hover:underline dark:text-[#9BA5BE]"
                           >
                             تشخيص {shortTrackLabel}
                           </button>
@@ -395,7 +395,7 @@ export const TextbookTrackProbesPanel: React.FC<TextbookTrackProbesPanelProps> =
 
         {/* Flat Review Strip inside the sheet when mistakes exist */}
         {stats.reviewPages.length > 0 && (
-          <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-[#D4D1C7] pt-3 text-xs dark:border-[#2A3150]">
+          <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-[#DDD9D0] pt-3 text-xs dark:border-[#2A3150]">
             <span className="font-extrabold text-[#B44B38] dark:text-[#FCA5A5]">
               عند الحاجة أعود إلى الصفحات:
             </span>
@@ -409,7 +409,7 @@ export const TextbookTrackProbesPanel: React.FC<TextbookTrackProbesPanelProps> =
                 <button
                   type="button"
                   onClick={() => onJumpToPage(rp.pageId)}
-                  className="font-bold text-[#25788C] underline underline-offset-4 hover:text-[#1B3B6F] dark:text-[#62C3D8]"
+                  className="font-bold text-[#1F6F80] underline underline-offset-4 hover:text-[#1B3B6F] dark:text-[#62C3D8]"
                 >
                   ص {rp.page} (الباب {rp.chapter})
                 </button>

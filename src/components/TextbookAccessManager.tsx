@@ -61,11 +61,9 @@ const BOOK_CATALOG: BookMeta[] = [
     fullLabel: 'كتاب 4AM (الرابعة متوسط)',
     routeSlug: 'textbook-4am',
     unitLabel: 'باباً',
-    accentHex: '#25788C',
-    badgeCls:
-      'border-[#25788C] bg-[#E5F3F6] text-[#1B5E6F] dark:border-[#62C3D8] dark:bg-[#132933] dark:text-[#62C3D8]',
-    linkCls:
-      'border-[#25788C] bg-[#E5F3F6] text-[#1B5E6F] hover:bg-[#25788C] hover:text-white dark:border-[#62C3D8] dark:bg-[#132933] dark:text-[#62C3D8]',
+    accentHex: '#34786F',
+    badgeCls: 'border-[#34786F] bg-[#E8F3F1] text-[#34786F]',
+    linkCls: 'border-[#34786F] bg-[#E8F3F1] text-[#34786F] hover:bg-[#34786F] hover:text-white',
     chapters: TEXTBOOK_4AM_CHAPTERS,
   },
   {
@@ -74,11 +72,9 @@ const BOOK_CATALOG: BookMeta[] = [
     fullLabel: 'كتاب 1AS (ج.م علوم وتكنولوجيا)',
     routeSlug: 'textbook-1as',
     unitLabel: 'أبواب',
-    accentHex: '#2D6A4F',
-    badgeCls:
-      'border-[#2D6A4F] bg-[#D7EED8] text-[#1B4332] dark:border-[#6EE7B7] dark:bg-[#143528] dark:text-[#6EE7B7]',
-    linkCls:
-      'border-[#2D6A4F] bg-[#D7EED8] text-[#1B4332] hover:bg-[#2D6A4F] hover:text-white dark:border-[#6EE7B7] dark:bg-[#143528] dark:text-[#6EE7B7]',
+    accentHex: '#47609F',
+    badgeCls: 'border-[#47609F] bg-[#EDF0F7] text-[#47609F]',
+    linkCls: 'border-[#47609F] bg-[#EDF0F7] text-[#47609F] hover:bg-[#47609F] hover:text-white',
     chapters: TEXTBOOK_1AS_CHAPTERS,
   },
   {
@@ -87,11 +83,9 @@ const BOOK_CATALOG: BookMeta[] = [
     fullLabel: 'كتاب 2AS (ع.ت · ر · ت.ر)',
     routeSlug: 'textbook-2as',
     unitLabel: 'محوراً',
-    accentHex: '#1E7A4C',
-    badgeCls:
-      'border-[#1E7A4C] bg-[#DCECE8] text-[#155736] dark:border-[#6EE7B7] dark:bg-[#143528] dark:text-[#6EE7B7]',
-    linkCls:
-      'border-[#1E7A4C] bg-[#DCECE8] text-[#155736] hover:bg-[#1E7A4C] hover:text-white dark:border-[#6EE7B7] dark:bg-[#143528] dark:text-[#6EE7B7]',
+    accentHex: '#4A7337',
+    badgeCls: 'border-[#4A7337] bg-[#EDF3EA] text-[#4A7337]',
+    linkCls: 'border-[#4A7337] bg-[#EDF3EA] text-[#4A7337] hover:bg-[#4A7337] hover:text-white',
     chapters: TEXTBOOK_2AS_CHAPTERS,
   },
 ];
@@ -409,14 +403,14 @@ export const TextbookAccessManager: React.FC<TextbookAccessManagerProps> = ({ ed
   return (
     <div
       dir="rtl"
-      className="mx-auto max-w-5xl space-y-6 px-5 py-6 text-[#1B1B1A] dark:text-[#F1EFEA]"
+      className="mx-auto max-w-5xl space-y-6 bg-[#FAF9F6] px-4 py-6 text-[#14201A] sm:px-5"
       style={{ fontFamily: "'IBM Plex Sans Arabic', 'Cairo', 'Tahoma', sans-serif" }}
     >
       {/* Header */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#D4D1C7] pb-3 dark:border-[#232732]">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#DDD9D0] pb-3">
         <div className="flex items-center gap-2">
-          <KeyRound className="h-4 w-4 text-[#25788C] dark:text-[#62C3D8]" />
-          <h1 className="text-lg font-extrabold tracking-tight">
+          <KeyRound className="h-4 w-4 text-[#1F6F80]" />
+          <h1 className="text-lg font-extrabold tracking-tight text-[#14201A]">
             صلاحيات الأساتذة
           </h1>
         </div>
@@ -424,7 +418,7 @@ export const TextbookAccessManager: React.FC<TextbookAccessManagerProps> = ({ ed
           type="button"
           onClick={() => void fetchGrants()}
           disabled={loading}
-          className="inline-flex items-center gap-1.5 text-xs font-bold text-[#5C5A54] hover:text-[#1B1B1A] disabled:opacity-50 dark:text-[#9BA5BE]"
+          className="inline-flex items-center gap-1.5 text-xs font-bold text-[#5C655F] hover:text-[#14201A] disabled:opacity-50"
         >
           <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
           <span>تحديث</span>
@@ -434,18 +428,18 @@ export const TextbookAccessManager: React.FC<TextbookAccessManagerProps> = ({ ed
       {/* Create / Edit Teacher Form (Flat — Zero Boxed Card) */}
       <form
         onSubmit={handleSubmit}
-        className={`border-b border-[#D4D1C7] pb-6 dark:border-[#232732] ${
-          editingGrantId ? 'border-r-2 border-r-[#25788C] pr-4 dark:border-r-[#62C3D8]' : ''
+        className={`border-b border-[#DDD9D0] pb-6 ${
+          editingGrantId ? 'border-r-2 border-r-[#1F6F80] pr-4' : ''
         }`}
       >
-        <div className="mb-4 flex items-center justify-between gap-2">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             {editingGrantId ? (
-              <Pencil className="h-4 w-4 text-[#25788C] dark:text-[#62C3D8]" />
+              <Pencil className="h-4 w-4 text-[#1F6F80]" />
             ) : (
-              <UserPlus className="h-4 w-4 text-[#25788C] dark:text-[#62C3D8]" />
+              <UserPlus className="h-4 w-4 text-[#1F6F80]" />
             )}
-            <h2 className="text-sm font-extrabold">
+            <h2 className="text-sm font-extrabold text-[#14201A]">
               {editingGrantId
                 ? `تعديل صلاحيات الأستاذ: ${teacherName} (بنفس الرمز الحالي)`
                 : 'منح صلاحية جديدة لأستاذ'}
@@ -455,7 +449,7 @@ export const TextbookAccessManager: React.FC<TextbookAccessManagerProps> = ({ ed
             <button
               type="button"
               onClick={resetForm}
-              className="inline-flex items-center gap-1 border border-[#B8B4A8] bg-white px-2.5 py-1 text-xs font-bold hover:bg-[#F1EEE6] dark:border-[#334155] dark:bg-[#151A2C]"
+              className="inline-flex items-center gap-1 border border-[#DDD9D0] bg-[#FFFFFF] px-2.5 py-1 text-xs font-bold text-[#14201A] hover:bg-[#EBE5DC]"
             >
               <X className="h-3.5 w-3.5" />
               <span>إلغاء التعديل</span>
@@ -464,9 +458,9 @@ export const TextbookAccessManager: React.FC<TextbookAccessManagerProps> = ({ ed
         </div>
 
         {/* Row 1: Identity + Expiry + Devices */}
-        <div className="grid gap-3 md:grid-cols-4">
+        <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-4">
           <div>
-            <label className="mb-1 block text-xs font-bold text-[#4C4B47] dark:text-[#9BA5BE]">
+            <label className="mb-1 block text-xs font-bold text-[#5C655F]">
               اسم الأستاذ *
             </label>
             <input
@@ -474,12 +468,12 @@ export const TextbookAccessManager: React.FC<TextbookAccessManagerProps> = ({ ed
               value={teacherName}
               onChange={(e) => setTeacherName(e.target.value)}
               placeholder="مثال: الأستاذ كريم بن علي"
-              className="w-full border border-[#B8B4A8] bg-[#FAF9F5] px-3 py-2 text-xs font-semibold focus:border-[#25788C] focus:outline-none dark:border-[#334155] dark:bg-[#10131A]"
+              className="w-full border border-[#DDD9D0] bg-[#FFFFFF] px-3 py-2 text-xs font-semibold text-[#14201A] focus:border-[#1F6F80] focus:outline-none"
             />
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-bold text-[#4C4B47] dark:text-[#9BA5BE]">
+            <label className="mb-1 block text-xs font-bold text-[#5C655F]">
               المؤسسة / ملاحظة (اختياري)
             </label>
             <input
@@ -487,18 +481,18 @@ export const TextbookAccessManager: React.FC<TextbookAccessManagerProps> = ({ ed
               value={note}
               onChange={(e) => setNote(e.target.value)}
               placeholder="مثال: ثانوية الأمير عبد القادر"
-              className="w-full border border-[#B8B4A8] bg-[#FAF9F5] px-3 py-2 text-xs focus:border-[#25788C] focus:outline-none dark:border-[#334155] dark:bg-[#10131A]"
+              className="w-full border border-[#DDD9D0] bg-[#FFFFFF] px-3 py-2 text-xs text-[#14201A] focus:border-[#1F6F80] focus:outline-none"
             />
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-bold text-[#4C4B47] dark:text-[#9BA5BE]">
+            <label className="mb-1 block text-xs font-bold text-[#5C655F]">
               مدة الصلاحية
             </label>
             <select
               value={expiryPreset}
               onChange={(e) => setExpiryPreset(e.target.value as 'keep' | '7' | '30' | '90' | 'never')}
-              className="w-full border border-[#B8B4A8] bg-[#FAF9F5] px-3 py-2 text-xs font-semibold focus:border-[#25788C] focus:outline-none dark:border-[#334155] dark:bg-[#10131A]"
+              className="w-full border border-[#DDD9D0] bg-[#FFFFFF] px-3 py-2 text-xs font-semibold text-[#14201A] focus:border-[#1F6F80] focus:outline-none"
             >
               {editingGrantId && <option value="keep">الإبقاء على التاريخ الحالي</option>}
               <option value="7">7 أيام</option>
@@ -509,13 +503,13 @@ export const TextbookAccessManager: React.FC<TextbookAccessManagerProps> = ({ ed
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-bold text-[#4C4B47] dark:text-[#9BA5BE]">
+            <label className="mb-1 block text-xs font-bold text-[#5C655F]">
               الحد الأقصى للأجهزة
             </label>
             <select
               value={maxDevicesPreset}
               onChange={(e) => setMaxDevicesPreset(e.target.value as '1' | '2' | '3' | 'unlimited')}
-              className="w-full border border-[#B8B4A8] bg-[#FAF9F5] px-3 py-2 text-xs font-semibold focus:border-[#25788C] focus:outline-none dark:border-[#334155] dark:bg-[#10131A]"
+              className="w-full border border-[#DDD9D0] bg-[#FFFFFF] px-3 py-2 text-xs font-semibold text-[#14201A] focus:border-[#1F6F80] focus:outline-none"
             >
               <option value="1">جهاز واحد (1)</option>
               <option value="2">جهازان — هاتف وحاسوب (2)</option>
@@ -526,35 +520,35 @@ export const TextbookAccessManager: React.FC<TextbookAccessManagerProps> = ({ ed
         </div>
 
         {/* Row 2: Per-Book Permissions (Multi-Textbook!) */}
-        <div className="mt-4 border-t border-[#E5E2D9] pt-4 dark:border-[#232732]">
+        <div className="mt-4 border-t border-[#DDD9D0] pt-4">
           <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
-            <span className="flex items-center gap-1.5 text-xs font-extrabold text-[#1B1B1A] dark:text-[#F1EFEA]">
-              <BookOpen className="h-3.5 w-3.5 text-[#25788C] dark:text-[#62C3D8]" />
+            <span className="flex items-center gap-1.5 text-xs font-extrabold text-[#14201A]">
+              <BookOpen className="h-3.5 w-3.5 text-[#1F6F80]" />
               <span>الكتب المسموحة للأستاذ (يمكن اختيار أكثر من كتاب وتحديد أبواب كل كتاب بشكل مستقل):</span>
             </span>
             <div className="flex flex-wrap items-center gap-2">
-              <label className="inline-flex cursor-pointer items-center gap-1.5 border border-[#D4D1C7] bg-[#FAF9F5] px-2.5 py-1 text-xs font-bold dark:border-[#334155] dark:bg-[#10131A]">
+              <label className="inline-flex cursor-pointer items-center gap-1.5 border border-[#DDD9D0] bg-[#FFFFFF] px-2.5 py-1 text-xs font-bold text-[#14201A]">
                 <input
                   type="checkbox"
                   checked={allowDiagnostic}
                   onChange={(e) => setAllowDiagnostic(e.target.checked)}
-                  style={{ accentColor: '#25788C' }}
+                  style={{ accentColor: '#1F6F80' }}
                 />
                 <span>التشخيص والورقة A4 + التصحيح</span>
               </label>
-              <label className="inline-flex cursor-pointer items-center gap-1.5 border border-[#D4D1C7] bg-[#FAF9F5] px-2.5 py-1 text-xs font-bold dark:border-[#334155] dark:bg-[#10131A]">
+              <label className="inline-flex cursor-pointer items-center gap-1.5 border border-[#DDD9D0] bg-[#FFFFFF] px-2.5 py-1 text-xs font-bold text-[#14201A]">
                 <input
                   type="checkbox"
                   checked={allowQaReview}
                   onChange={(e) => setAllowQaReview(e.target.checked)}
-                  style={{ accentColor: '#2D6A4F' }}
+                  style={{ accentColor: '#228055' }}
                 />
                 <span>تحكيم ومراجعة التمارين قبل النشر</span>
               </label>
             </div>
           </div>
 
-          <div className="divide-y divide-[#E8E5DC] border-y border-[#E8E5DC] dark:divide-[#1F2430] dark:border-[#1F2430]">
+          <div className="divide-y divide-[#DDD9D0] border-y border-[#DDD9D0]">
             {BOOK_CATALOG.map((meta) => {
               const st = booksState[meta.scope];
               return (
@@ -563,7 +557,7 @@ export const TextbookAccessManager: React.FC<TextbookAccessManagerProps> = ({ ed
                   className={`py-2.5 ${st.enabled ? '' : 'opacity-70'}`}
                 >
                   <div className="flex flex-wrap items-center justify-between gap-3">
-                    <label className="inline-flex cursor-pointer items-center gap-2 text-xs font-extrabold">
+                    <label className="inline-flex cursor-pointer items-center gap-2 text-xs font-extrabold text-[#14201A]">
                       <input
                         type="checkbox"
                         checked={st.enabled}
@@ -571,13 +565,13 @@ export const TextbookAccessManager: React.FC<TextbookAccessManagerProps> = ({ ed
                         style={{ accentColor: meta.accentHex }}
                       />
                       <span className={`border px-1.5 py-0.5 font-mono text-[10.5px] font-bold ${meta.badgeCls}`}>
-                        {meta.shortLabel}
+                        <bdi dir="ltr">{meta.shortLabel}</bdi>
                       </span>
                       <span>{meta.fullLabel}</span>
                     </label>
 
                     {st.enabled && (
-                      <div className="flex items-center gap-3 text-xs">
+                      <div className="flex flex-wrap items-center gap-3 text-xs text-[#14201A]">
                         <label className="inline-flex cursor-pointer items-center gap-1.5 font-semibold">
                           <input
                             type="radio"
@@ -603,7 +597,7 @@ export const TextbookAccessManager: React.FC<TextbookAccessManagerProps> = ({ ed
                   </div>
 
                   {st.enabled && !st.allChapters && (
-                    <div className="mt-2.5 flex flex-wrap gap-1.5 border-t border-[#E5E2D9] pt-2.5 dark:border-[#232732]">
+                    <div className="mt-2.5 flex flex-wrap gap-1.5 border-t border-[#DDD9D0] pt-2.5">
                       {meta.chapters.map((ch) => {
                         const checked = st.selectedChapters.includes(ch.chapterNumber);
                         return (
@@ -613,8 +607,8 @@ export const TextbookAccessManager: React.FC<TextbookAccessManagerProps> = ({ ed
                             onClick={() => toggleBookChapter(meta.scope, ch.chapterNumber)}
                             className={`border px-2 py-1 text-[11px] font-bold transition-colors ${
                               checked
-                                ? 'border-[#25788C] bg-[#E5F3F6] text-[#1B5E6F] dark:border-[#62C3D8] dark:bg-[#132933] dark:text-[#62C3D8]'
-                                : 'border-[#D4D1C7] bg-white text-[#5C5A54] hover:border-[#25788C] dark:border-[#2A3142] dark:bg-[#14171F] dark:text-[#9BA5BE]'
+                                ? 'border-[#1F6F80] bg-[#EBE5DC] text-[#14201A]'
+                                : 'border-[#DDD9D0] bg-[#FFFFFF] text-[#5C655F] hover:border-[#1F6F80]'
                             }`}
                           >
                             {String(ch.chapterNumber).padStart(2, '0')} · {ch.titleAr}
@@ -630,7 +624,7 @@ export const TextbookAccessManager: React.FC<TextbookAccessManagerProps> = ({ ed
         </div>
 
         {error && (
-          <div className="mt-3 border border-[#C83E2B] bg-[#FDECE9] px-3 py-2 text-xs font-bold text-[#9E2D1E] dark:border-[#FCA5A5] dark:bg-[#2E1515] dark:text-[#FCA5A5]">
+          <div className="mt-3 border border-[#C8372D] bg-[#FCE8E6] px-3 py-2 text-xs font-bold text-[#C8372D]">
             {error}
           </div>
         )}
@@ -639,7 +633,7 @@ export const TextbookAccessManager: React.FC<TextbookAccessManagerProps> = ({ ed
           <button
             type="submit"
             disabled={saving}
-            className="inline-flex items-center gap-1.5 border border-[#25788C] bg-[#25788C] px-4 py-2 text-xs font-extrabold text-white hover:bg-[#1D6375] disabled:opacity-50 dark:border-[#62C3D8] dark:bg-[#62C3D8] dark:text-[#0E1117]"
+            className="inline-flex items-center gap-1.5 border border-[#1F6F80] bg-[#1F6F80] px-4 py-2 text-xs font-extrabold text-white hover:bg-[#175866] disabled:opacity-50"
           >
             {saving ? (
               <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -657,21 +651,21 @@ export const TextbookAccessManager: React.FC<TextbookAccessManagerProps> = ({ ed
 
       {/* Grants Table (Flat — Zero Outer Card Box) */}
       <div>
-        <div className="mb-2 text-xs font-extrabold text-[#5C5A54] dark:text-[#9BA5BE]">
+        <div className="mb-2 text-xs font-extrabold text-[#5C655F]">
           الأساتذة المصرّح لهم ({grants.length})
         </div>
 
         {loading && grants.length === 0 ? (
-          <div className="p-6 text-center text-xs text-[#5C5A54]">جاري التحميل...</div>
+          <div className="p-6 text-center text-xs text-[#5C655F]">جاري التحميل...</div>
         ) : grants.length === 0 ? (
-          <div className="p-6 text-center text-xs text-[#5C5A54]">
+          <div className="p-6 text-center text-xs text-[#5C655F]">
             لا يوجد أساتذة مضافون بعد. أنشئ أول رمز دعوة من النموذج أعلاه.
           </div>
         ) : (
-          <div className="overflow-x-auto">
+          <div className="overflow-x-auto border border-[#DDD9D0] bg-[#FFFFFF]">
             <table className="w-full border-collapse text-right text-xs">
               <thead>
-                <tr className="border-b border-[#D4D1C7] bg-[#FAF9F5] text-[11px] text-[#5C5A54] dark:border-[#232732] dark:bg-[#10131A] dark:text-[#9BA5BE]">
+                <tr className="border-b border-[#DDD9D0] bg-[#FAF9F6] text-[11px] text-[#5C655F]">
                   <th className="px-3.5 py-2.5 font-bold">الأستاذ</th>
                   <th className="px-3.5 py-2.5 font-bold">الرمز ورابط الدعوة</th>
                   <th className="px-3.5 py-2.5 font-bold">الكتب والأبواب</th>
@@ -680,30 +674,30 @@ export const TextbookAccessManager: React.FC<TextbookAccessManagerProps> = ({ ed
                   <th className="px-3.5 py-2.5 font-bold">التحكم</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E8E5DC] dark:divide-[#1F2430]">
+              <tbody className="divide-y divide-[#DDD9D0]">
                 {grants.map((g) => {
                   const scopes = g.scopes && g.scopes.length > 0 ? g.scopes : (['textbook_4am'] as TeacherAccessScope[]);
                   const activeBooks = BOOK_CATALOG.filter((b) => scopes.includes(b.scope));
                   const statusLabel = !g.active ? 'موقوف' : g.expired ? 'منتهي' : 'نشط';
                   const statusCls = !g.active
-                    ? 'border-[#C83E2B] bg-[#FDECE9] text-[#9E2D1E] dark:border-[#FCA5A5] dark:bg-[#2E1515] dark:text-[#FCA5A5]'
+                    ? 'border-[#C8372D] bg-[#FCE8E6] text-[#C8372D]'
                     : g.expired
-                      ? 'border-[#B87314] bg-[#FDF5E6] text-[#8A540E] dark:border-[#FCD34D] dark:bg-[#2B2210] dark:text-[#FCD34D]'
-                      : 'border-[#2D6A4F] bg-[#D7EED8] text-[#1B4332] dark:border-[#6EE7B7] dark:bg-[#143528] dark:text-[#6EE7B7]';
+                      ? 'border-[#DDD9D0] bg-[#EBE5DC] text-[#5C655F]'
+                      : 'border-[#228055] bg-[#E8F4EE] text-[#228055]';
 
                   return (
                     <tr
                       key={g.id}
                       className={
                         editingGrantId === g.id
-                          ? 'bg-[#E5F3F6]/45 dark:bg-[#132933]/50'
-                          : 'hover:bg-[#FAF9F5] dark:hover:bg-[#191D27]'
+                          ? 'bg-[#EBE5DC]'
+                          : 'hover:bg-[#FAF9F6]'
                       }
                     >
                       <td className="px-3.5 py-3">
-                        <div className="font-extrabold">{g.teacherName}</div>
+                        <div className="font-extrabold text-[#14201A]">{g.teacherName}</div>
                         {g.note && (
-                          <div className="mt-0.5 text-[11px] text-[#5C5A54] dark:text-[#9BA5BE]">
+                          <div className="mt-0.5 text-[11px] text-[#5C655F]">
                             {g.note}
                           </div>
                         )}
@@ -711,16 +705,13 @@ export const TextbookAccessManager: React.FC<TextbookAccessManagerProps> = ({ ed
 
                       <td className="px-3.5 py-3">
                         <div className="flex flex-wrap items-center gap-1.5">
-                          <code
-                            dir="ltr"
-                            className="border border-[#D4D1C7] bg-[#FAF9F5] px-2 py-0.5 font-mono text-[11.5px] font-bold dark:border-[#334155] dark:bg-[#10131A]"
-                          >
-                            {g.code}
+                          <code className="border border-[#DDD9D0] bg-[#FAF9F6] px-2 py-0.5 font-mono text-[11.5px] font-bold text-[#14201A]">
+                            <bdi dir="ltr">{g.code}</bdi>
                           </code>
                           <button
                             type="button"
                             onClick={() => copyText(g.code, `${g.id}-code`)}
-                            className="inline-flex items-center gap-1 border border-[#D4D1C7] bg-white px-2 py-0.5 text-[11px] font-bold hover:bg-[#F1EEE6] dark:border-[#334155] dark:bg-[#151A2C]"
+                            className="inline-flex items-center gap-1 border border-[#DDD9D0] bg-[#FFFFFF] px-2 py-0.5 text-[11px] font-bold text-[#14201A] hover:bg-[#EBE5DC]"
                           >
                             {copiedId === `${g.id}-code` ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
                             <span>{copiedId === `${g.id}-code` ? 'تم' : 'الرمز'}</span>
@@ -730,7 +721,7 @@ export const TextbookAccessManager: React.FC<TextbookAccessManagerProps> = ({ ed
                           <button
                             type="button"
                             onClick={() => copyText(buildTeacherPortalUrl(), `${g.id}-portal-link`)}
-                            className="inline-flex items-center gap-1 border border-[#25788C] bg-[#E5F3F6] px-2 py-0.5 text-[11px] font-bold text-[#1B5E6F] hover:bg-[#25788C] hover:text-white dark:border-[#62C3D8] dark:bg-[#132933] dark:text-[#62C3D8]"
+                            className="inline-flex items-center gap-1 text-[11px] font-bold text-[#1F6F80] underline-offset-2 hover:text-[#175866] hover:underline"
                             title="نسخ رابط فضاء الأستاذ الموحّد"
                           >
                             {copiedId === `${g.id}-portal-link` ? (
@@ -739,7 +730,7 @@ export const TextbookAccessManager: React.FC<TextbookAccessManagerProps> = ({ ed
                               <Link2 className="h-3 w-3" />
                             )}
                             <span>
-                              {copiedId === `${g.id}-portal-link` ? 'تم النسخ' : 'رابط فضاء الأستاذ'}
+                              {copiedId === `${g.id}-portal-link` ? 'تم النسخ' : 'نسخ رابط فضاء الأستاذ'}
                             </span>
                           </button>
                         </div>
@@ -750,20 +741,20 @@ export const TextbookAccessManager: React.FC<TextbookAccessManagerProps> = ({ ed
                           {activeBooks.map((meta) => (
                             <div key={meta.scope} className="flex items-center gap-1.5">
                               <span className={`inline-block border px-1.5 py-0.5 font-mono text-[10px] font-bold ${meta.badgeCls}`}>
-                                {meta.shortLabel}
+                                <bdi dir="ltr">{meta.shortLabel}</bdi>
                               </span>
-                              <span className="text-[#4C4B47] dark:text-[#9BA5BE]">
+                              <span className="text-[#5C655F]">
                                 {getBookChapterSummary(g, meta).replace(`${meta.shortLabel}: `, '')}
                               </span>
                             </div>
                           ))}
                           {scopes.includes('diagnostic') && (
-                            <span className="inline-block border border-[#25788C] bg-[#E5F3F6] px-1.5 py-0.5 text-[10px] font-bold text-[#1B5E6F] dark:border-[#62C3D8] dark:bg-[#132933] dark:text-[#62C3D8]">
+                            <span className="inline-block border border-[#1F6F80] bg-[#E7F2F4] px-1.5 py-0.5 text-[10px] font-bold text-[#1F6F80]">
                               + التشخيص والورقة A4
                             </span>
                           )}
                           {scopes.includes('qa_review') && (
-                            <span className="inline-block border border-[#2D6A4F] bg-[#D7EED8] px-1.5 py-0.5 text-[10px] font-bold text-[#1B4332] dark:border-[#6EE7B7] dark:bg-[#143528] dark:text-[#6EE7B7]">
+                            <span className="inline-block border border-[#228055] bg-[#E8F4EE] px-1.5 py-0.5 text-[10px] font-bold text-[#228055]">
                               + تحكيم التمارين
                             </span>
                           )}
@@ -774,14 +765,14 @@ export const TextbookAccessManager: React.FC<TextbookAccessManagerProps> = ({ ed
                         <span className={`inline-block border px-2 py-0.5 text-[11px] font-bold ${statusCls}`}>
                           {statusLabel}
                         </span>
-                        <div className="mt-1 text-[10.5px] text-[#75726A] dark:text-[#868B96]">
+                        <div className="mt-1 text-[10.5px] text-[#5C655F]">
                           {g.expiresAt
                             ? `ينتهي: ${new Date(g.expiresAt).toLocaleDateString('ar-DZ')}`
                             : 'دائم'}
                         </div>
                       </td>
 
-                      <td className="px-3.5 py-3 text-[11px] text-[#5C5A54] dark:text-[#9BA5BE]">
+                      <td className="px-3.5 py-3 text-[11px] text-[#5C655F]">
                         <div>الفتح: {g.accessCount || 0} مرة</div>
                         <div>
                           الأجهزة: {g.boundDevices?.length || 0} / {g.maxDevices ?? '∞'}
@@ -800,18 +791,18 @@ export const TextbookAccessManager: React.FC<TextbookAccessManagerProps> = ({ ed
                             type="button"
                             disabled={busyId === g.id}
                             onClick={() => startEditGrant(g)}
-                            className="inline-flex items-center gap-1 border border-[#25788C] bg-[#E5F3F6] px-2 py-1 text-[11px] font-bold text-[#1B5E6F] hover:bg-[#25788C] hover:text-white dark:border-[#62C3D8] dark:bg-[#132933] dark:text-[#62C3D8]"
+                            className="inline-flex items-center gap-1 border border-[#1F6F80] bg-[#FFFFFF] px-2 py-1 text-[11px] font-bold text-[#1F6F80] hover:bg-[#1F6F80] hover:text-white disabled:opacity-50"
                             title="تعديل الكتب والأبواب لهذا الأستاذ دون تغيير رمزه"
                           >
                             <Pencil className="h-3 w-3" />
-                            <span>تعديل الكتب</span>
+                            <span>تعديل</span>
                           </button>
                           {(g.boundDevices?.length || 0) > 0 && (
                             <button
                               type="button"
                               disabled={busyId === g.id}
                               onClick={() => void handleResetDevices(g)}
-                              className="border border-[#25788C] bg-white px-2 py-1 text-[11px] font-bold text-[#1B5E6F] hover:bg-[#E5F3F6] dark:border-[#62C3D8] dark:bg-[#151A2C] dark:text-[#62C3D8]"
+                              className="border border-[#DDD9D0] bg-[#FFFFFF] px-2 py-1 text-[11px] font-bold text-[#1F6F80] hover:border-[#1F6F80] disabled:opacity-50"
                             >
                               تصفير الأجهزة
                             </button>
@@ -820,10 +811,10 @@ export const TextbookAccessManager: React.FC<TextbookAccessManagerProps> = ({ ed
                             type="button"
                             disabled={busyId === g.id}
                             onClick={() => void handleToggleActive(g)}
-                            className={`inline-flex items-center gap-1 border px-2 py-1 text-[11px] font-bold ${
+                            className={`inline-flex items-center gap-1 border px-2 py-1 text-[11px] font-bold disabled:opacity-50 ${
                               g.active
-                                ? 'border-[#C83E2B] bg-white text-[#9E2D1E] hover:bg-[#FDECE9] dark:border-[#FCA5A5] dark:bg-[#151A2C] dark:text-[#FCA5A5]'
-                                : 'border-[#2D6A4F] bg-white text-[#1B4332] hover:bg-[#D7EED8] dark:border-[#6EE7B7] dark:bg-[#151A2C] dark:text-[#6EE7B7]'
+                                ? 'border-[#C8372D] bg-[#FFFFFF] text-[#C8372D] hover:bg-[#FCE8E6]'
+                                : 'border-[#228055] bg-[#FFFFFF] text-[#228055] hover:bg-[#E8F4EE]'
                             }`}
                           >
                             <Power className="h-3 w-3" />
@@ -833,7 +824,7 @@ export const TextbookAccessManager: React.FC<TextbookAccessManagerProps> = ({ ed
                             type="button"
                             disabled={busyId === g.id}
                             onClick={() => void handleDelete(g)}
-                            className="border border-[#D4D1C7] bg-white p-1 text-[#75726A] hover:border-[#C83E2B] hover:text-[#C83E2B] dark:border-[#334155] dark:bg-[#151A2C]"
+                            className="border border-[#DDD9D0] bg-[#FFFFFF] p-1 text-[#5C655F] hover:border-[#C8372D] hover:text-[#C8372D] disabled:opacity-50"
                             title="حذف"
                           >
                             <Trash2 className="h-3.5 w-3.5" />
