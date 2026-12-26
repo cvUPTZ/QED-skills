@@ -156,7 +156,7 @@ export const WorkflowTrackerView: React.FC<WorkflowTrackerViewProps> = ({
   const [data, setData] = useState<WorkflowOverview | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
-  const [activeSubTab, setActiveSubTab] = useState<ViewTab>('tracks');
+  const [activeSubTab, setActiveSubTab] = useState<ViewTab>('gates');
   const [teacherAudits, setTeacherAudits] = useState<AdminTeacherAuditReport[]>([]);
   const [pendingAuditCount, setPendingAuditCount] = useState<number>(0);
   const [resolvingAuditId, setResolvingAuditId] = useState<string | null>(null);
@@ -245,14 +245,14 @@ export const WorkflowTrackerView: React.FC<WorkflowTrackerViewProps> = ({
   return (
     <div
       dir="rtl"
-      className="mx-auto max-w-6xl px-4 py-6 text-[#14201A] sm:px-6"
+      className="w-full px-4 py-5 text-[#14201A] sm:px-12"
       style={{ fontFamily: "'IBM Plex Sans Arabic', 'Cairo', 'Tahoma', sans-serif" }}
     >
       {/* Top Editorial Header + Inline Telemetry (Zero KPI Cards) */}
-      <header className="border-b border-[#DDD9D0] pb-4">
+      <header>
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h1 className="text-xl font-extrabold tracking-tight text-[#14201A]">
+            <h1 className="text-2xl font-bold text-[#14201A]">
               متابعة المسار والجودة
             </h1>
           </div>
@@ -260,73 +260,31 @@ export const WorkflowTrackerView: React.FC<WorkflowTrackerViewProps> = ({
             type="button"
             onClick={() => void fetchOverview()}
             disabled={loading}
-            className="inline-flex items-center gap-1.5 rounded-md bg-[#1F6F80] px-3.5 py-2 text-xs font-bold text-white transition-colors hover:bg-[#175866] disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-md bg-[#1F6F80] px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-[#175866] disabled:opacity-50"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
             <span>إعادة الفحص الحي</span>
           </button>
         </div>
 
-        {/* Single Inline Telemetry Strip */}
-        <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-[#14201A]">
-          <div>
-            <span className="text-[#5C655F]">المنشور للتلاميذ: </span>
-            <span className="font-mono font-extrabold tabular-nums text-[#228055]">
-              {data.lifecycleCounts.published}/{data.datasetMeta.totalSteps}
-            </span>
-            <span className="mr-1 font-mono text-[11px] text-[#5C655F]">
-              ({pubPct}%)
-            </span>
-          </div>
-          <div>
-            <span className="text-[#5C655F]">مسودات محجوبة: </span>
-            <span className="font-mono font-bold tabular-nums">{data.lifecycleCounts.draft}</span>
-          </div>
-          <div>
-            <span className="text-[#5C655F]">عوائق الميثاق: </span>
-            <span
-              className={`font-mono font-extrabold tabular-nums ${
-                data.charterTotals.totalBlockers === 0
-                  ? 'text-[#228055]'
-                  : 'text-[#C8372D]'
-              }`}
-            >
-              {data.charterTotals.totalBlockers}
-            </span>
-          </div>
-          <div>
-            <span className="text-[#5C655F]">الكتب المنشورة: </span>
-            <span className="font-mono font-bold tabular-nums">{liveBooks}/5</span>
-          </div>
-          <div>
-            <span className="text-[#5C655F]">الأساتذة النشطون: </span>
-            <span className="font-mono font-bold tabular-nums">
-              {data.accessSummary.activeGrants}/{data.accessSummary.totalGrants}
-            </span>
-            <span className="mr-1 text-[11px] text-[#5C655F]">
-              ({data.accessSummary.totalHits} دخول)
-            </span>
-          </div>
-        </div>
-
-        {/* Minimal 4px Publication Progress Bar */}
-        <div className="mt-3 h-1 w-full bg-[#DDD9D0]">
-          <div
-            className="h-full bg-[#228055]"
-            style={{ width: `${pubPct}%` }}
-          />
-        </div>
+        <p className="mt-5 text-base leading-8">
+          منشور للتلاميذ <b>{data.lifecycleCounts.published} من {data.datasetMeta.totalSteps}</b> ({pubPct}%)، والمسودات المحجوبة <b>{data.lifecycleCounts.draft}</b>.{' '}
+          <b className={data.gates.some((g) => g.status === 'fail') ? 'text-[#C8372D]' : 'text-[#228055]'}>
+            {data.gates.filter((g) => g.status === 'fail').length} من {data.gates.length} بوابات فيها خلل
+          </b>
+          ، وعوائق الميثاق {data.charterTotals.totalBlockers}. الكتب المنشورة {liveBooks} من 5، ورموز الأساتذة النشطة {data.accessSummary.activeGrants} من {data.accessSummary.totalGrants} ({data.accessSummary.totalHits} دخول).
+        </p>
       </header>
 
       {/* Clean Underline Navigation */}
-      <nav className="flex items-center gap-6 overflow-x-auto whitespace-nowrap border-b border-[#DDD9D0] text-xs font-bold">
+      <nav className="mt-4 flex flex-wrap items-center gap-2 text-sm">
         {(
           [
-            ['tracks', `المسارات التشخيصية (${data.tracks.length})`],
             [
               'gates',
               `البوابات والفحص الحي${data.charterTotals.totalBlockers > 0 ? ` (${data.charterTotals.totalBlockers})` : ''}`,
             ],
+            ['tracks', `المسارات التشخيصية (${data.tracks.length})`],
             ['books_access', `الكتب والأساتذة (${data.accessSummary.totalGrants})`],
             [
               'teacher_audits',
@@ -338,10 +296,11 @@ export const WorkflowTrackerView: React.FC<WorkflowTrackerViewProps> = ({
             key={id}
             type="button"
             onClick={() => setActiveSubTab(id)}
-            className={`-mb-px shrink-0 border-b-[3px] py-2.5 transition-colors ${
+            aria-pressed={activeSubTab === id}
+            className={`shrink-0 rounded border border-[#1F6F80] px-5 py-2.5 ${
               activeSubTab === id
-                ? 'border-[#1F6F80] text-[#14201A]'
-                : 'border-transparent text-[#5C655F] hover:text-[#14201A]'
+                ? 'bg-[#EBE5DC] font-bold text-[#14201A]'
+                : 'bg-[#FFFFFF] text-[#14201A] hover:text-[#14201A]'
             }`}
           >
             {label}
@@ -452,43 +411,27 @@ export const WorkflowTrackerView: React.FC<WorkflowTrackerViewProps> = ({
       {activeSubTab === 'gates' && (
         <div className="mt-3 space-y-6">
           <div className="overflow-x-auto border-y border-[#DDD9D0] bg-[#FFFFFF]">
-            <table className="w-full min-w-[600px] border-collapse text-right text-xs">
+            <table className="w-full min-w-[600px] border-collapse text-right text-sm">
               <thead>
                 <tr className="border-b border-[#DDD9D0] bg-[#FAF9F6] text-[11px] text-[#5C655F]">
                   <th className="px-3 py-2.5 font-bold">البوابة</th>
-                  <th className="px-3 py-2.5 font-bold">الطبقة</th>
                   <th className="px-3 py-2.5 font-bold">الحالة</th>
-                  <th className="px-3 py-2.5 font-bold">الزمن</th>
                   <th className="px-3 py-2.5 font-bold">التفاصيل</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#DDD9D0]">
                 {data.gates.map((g) => (
                   <tr key={g.id} className="hover:bg-[#FAF9F6]">
-                    <td className="px-3 py-2.5 font-bold text-[#14201A]">{g.labelAr}</td>
-                    <td className="px-3 py-2.5 text-[11px] text-[#5C655F]">
-                      {LAYER_LABEL[g.realityLayer]}
+                    <td className="px-4 py-2.5 font-bold text-[#14201A]">
+                      {g.labelAr}
+                      <div className="text-[11px] font-normal text-[#5C655F]">
+                        {LAYER_LABEL[g.realityLayer]} · <bdi dir="ltr">{g.durationMs !== null ? `${g.durationMs}ms` : 'آلي'}</bdi>
+                      </div>
                     </td>
-                    <td className="px-3 py-2.5 text-[11px] font-bold">
-                      {g.status === 'pass' ? (
-                        <span className="text-[#228055]">سليم</span>
-                      ) : g.status === 'fail' ? (
-                        <span className="text-[#C8372D]">خلل</span>
-                      ) : (
-                        <span className="text-[#9A6310]">قيد الميدان</span>
-                      )}
+                    <td className={`px-4 py-2.5 font-bold ${g.status === 'pass' ? 'text-[#228055]' : g.status === 'fail' ? 'text-[#C8372D]' : 'text-[#8A4B08]'}`}>
+                      {g.status === 'pass' ? 'سليم' : g.status === 'fail' ? 'خلل' : 'قيد الميدان'}
                     </td>
-                    <td className="px-3 py-2.5 font-mono text-[11px] tabular-nums text-[#5C655F]">
-                      <bdi dir="ltr">{g.durationMs !== null ? `${g.durationMs}ms` : 'آلي'}</bdi>
-                    </td>
-                    <td className="px-3 py-2.5 text-[11.5px] text-[#5C655F]">
-                      <div className="text-[#14201A]">{g.detailAr}</div>
-                      {g.command && (
-                        <code className="font-mono text-[10.5px] text-[#1F6F80]">
-                          <bdi dir="ltr">{g.command}</bdi>
-                        </code>
-                      )}
-                    </td>
+                    <td className="px-4 py-2.5" title={g.command || undefined}>{g.detailAr}</td>
                   </tr>
                 ))}
               </tbody>

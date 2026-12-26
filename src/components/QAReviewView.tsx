@@ -465,12 +465,12 @@ export const QAReviewView: React.FC<QAReviewViewProps> = ({
   return (
     <section
       dir="rtl"
-      className="mx-auto max-w-[1440px] px-4 py-5 text-[#14201A] sm:px-6"
+      className="w-full text-[#14201A]"
       style={{ fontFamily: "'IBM Plex Sans Arabic', 'Cairo', 'Tahoma', sans-serif" }}
     >
       {/* Header */}
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-4 border-b border-[#DDD9D0] pb-3">
-        <h1 className="text-xl font-extrabold tracking-tight text-[#14201A]">
+      <div className="flex flex-wrap items-center justify-end gap-4 border-b border-[#DDD9D0] px-4 py-2">
+        <h1 className="sr-only">
           المراجعة والاعتماد
         </h1>
 
@@ -536,7 +536,7 @@ export const QAReviewView: React.FC<QAReviewViewProps> = ({
         <div>
           {/* Summary Strip */}
           {serverData && (
-            <div className="mb-5 flex flex-wrap items-center justify-between gap-4 border-b border-[#DDD9D0] pb-3 text-xs text-[#5C655F]">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#DDD9D0] px-4 py-2 text-xs text-[#5C655F]">
               <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
                 <span>
                   المجموع:{' '}
@@ -596,9 +596,9 @@ export const QAReviewView: React.FC<QAReviewViewProps> = ({
             </div>
           )}
 
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+          <div className="grid grid-cols-1 lg:grid-cols-[400px_minmax(0,1fr)] lg:items-start">
             {/* Queue Column */}
-            <div className="lg:col-span-5">
+            <div className="min-w-0 border-[#DDD9D0] p-3 lg:min-h-[calc(100vh-140px)] lg:border-e">
               <div className="mb-3 flex flex-wrap items-center gap-2">
                 <select
                   value={serverRecordType}
@@ -635,7 +635,7 @@ export const QAReviewView: React.FC<QAReviewViewProps> = ({
                   <option value="retired">مؤرشف</option>
                 </select>
 
-                <div className="relative min-w-[160px] flex-1">
+                <div className="relative order-first basis-full">
                   <Search className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#5C655F]" />
                   <input
                     type="text"
@@ -647,7 +647,7 @@ export const QAReviewView: React.FC<QAReviewViewProps> = ({
                 </div>
               </div>
 
-              <div className="max-h-[650px] divide-y divide-[#DDD9D0] overflow-y-auto border-y border-[#DDD9D0] bg-[#FFFFFF]">
+              <div className="max-h-[650px] lg:max-h-[calc(100vh-240px)] divide-y divide-[#DDD9D0] overflow-y-auto border-y border-[#DDD9D0] bg-[#FFFFFF]">
                 {serverLoading && !serverData ? (
                   <div className="py-6 text-center text-xs text-[#5C655F]">
                     جاري التحميل...
@@ -709,7 +709,7 @@ export const QAReviewView: React.FC<QAReviewViewProps> = ({
             </div>
 
             {/* Review Workbench (Flat on Paper #FAF9F6, zero nested cards) */}
-            <div className="lg:col-span-7">
+            <div className="min-w-0 p-4 lg:px-8 lg:py-5">
               {!activeServerItem ? (
                 <div className="border-y border-[#DDD9D0] py-10 text-center text-sm text-[#5C655F]">
                   اختر بنداً من القائمة للمعاينة واتخاذ القرار.
@@ -718,7 +718,7 @@ export const QAReviewView: React.FC<QAReviewViewProps> = ({
                 <div className="space-y-4">
                   <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#DDD9D0] pb-3">
                     <div>
-                      <h2 className="text-lg font-extrabold text-[#14201A]">
+                      <h2 className="text-xl font-bold text-[#14201A]">
                         {activeServerItem.titleAr}
                       </h2>
                       <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-[#5C655F]">
@@ -781,7 +781,7 @@ export const QAReviewView: React.FC<QAReviewViewProps> = ({
                   )}
 
                   {/* Statement & Model Answer Surface */}
-                  <div className="rounded-md border border-[#DDD9D0] bg-[#FFFFFF] p-4 text-sm leading-7">
+                  <div className="rounded-md border border-[#DDD9D0] bg-[#FFFFFF] px-5 py-3 text-sm leading-7">
                     <div className="text-[#14201A]">
                       <MathText text={activeServerItem.statementAr} />
                     </div>
@@ -802,6 +802,7 @@ export const QAReviewView: React.FC<QAReviewViewProps> = ({
                       {checklistRows.map((row) => (
                         <label
                           key={row.key}
+                          title={row.desc}
                           className="flex cursor-pointer items-start gap-2.5 rounded-md border border-[#DDD9D0] bg-[#FFFFFF] p-2.5 text-xs transition-colors hover:border-[#1F6F80]"
                         >
                           <input
@@ -819,7 +820,7 @@ export const QAReviewView: React.FC<QAReviewViewProps> = ({
                             <div className="font-bold text-[#14201A]">
                               {row.label}
                             </div>
-                            <div className="mt-0.5 text-[11px] text-[#5C655F]">
+                            <div className="mt-0.5 text-[11px] text-[#5C655F] lg:hidden">
                               {row.desc}
                             </div>
                           </div>
@@ -927,7 +928,7 @@ export const QAReviewView: React.FC<QAReviewViewProps> = ({
       ) : (
         /* ==================== MODE 2: LEGACY LOCAL qaStore VIEW ==================== */
         <div>
-          <div className="mb-5 flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-[#DDD9D0] pb-3 text-xs text-[#5C655F]">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-[#DDD9D0] px-4 py-2 text-xs text-[#5C655F]">
             <span>
               المجموع:{' '}
               <strong className="font-mono-math text-sm text-[#14201A]">
@@ -954,8 +955,8 @@ export const QAReviewView: React.FC<QAReviewViewProps> = ({
             </span>
           </div>
 
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-            <div className="lg:col-span-5">
+          <div className="grid grid-cols-1 lg:grid-cols-[400px_minmax(0,1fr)] lg:items-start">
+            <div className="min-w-0 border-[#DDD9D0] p-3 lg:min-h-[calc(100vh-140px)] lg:border-e">
               <div className="mb-3 flex flex-wrap items-center gap-2">
                 <select
                   value={gradeFilter}
@@ -979,7 +980,7 @@ export const QAReviewView: React.FC<QAReviewViewProps> = ({
                   <option value="published">منشور</option>
                   <option value="rejected">مرفوض</option>
                 </select>
-                <div className="relative min-w-[140px] flex-1">
+                <div className="relative order-first basis-full">
                   <Search className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#5C655F]" />
                   <input
                     type="text"
@@ -991,7 +992,7 @@ export const QAReviewView: React.FC<QAReviewViewProps> = ({
                 </div>
               </div>
 
-              <div className="max-h-[620px] divide-y divide-[#DDD9D0] overflow-y-auto border-y border-[#DDD9D0] bg-[#FFFFFF]">
+              <div className="max-h-[620px] lg:max-h-[calc(100vh-240px)] divide-y divide-[#DDD9D0] overflow-y-auto border-y border-[#DDD9D0] bg-[#FFFFFF]">
                 {filteredLocalItems.map((item) => {
                   const isActive = activeLocalItem?.id === item.id;
                   const dotColor = stateDotColor(item.gate);
@@ -1026,11 +1027,11 @@ export const QAReviewView: React.FC<QAReviewViewProps> = ({
               </div>
             </div>
 
-            <div className="lg:col-span-7">
+            <div className="min-w-0 p-4 lg:px-8 lg:py-5">
               {activeLocalItem && (
                 <div className="space-y-4">
                   <div className="border-b border-[#DDD9D0] pb-3">
-                    <h2 className="text-lg font-extrabold text-[#14201A]">
+                    <h2 className="text-xl font-bold text-[#14201A]">
                       {humanItemTitle(activeLocalItem)}
                     </h2>
                     <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-[#5C655F]">
@@ -1053,7 +1054,7 @@ export const QAReviewView: React.FC<QAReviewViewProps> = ({
                     </div>
                   </div>
 
-                  <div className="rounded-md border border-[#DDD9D0] bg-[#FFFFFF] p-4 text-sm leading-7 text-[#14201A]">
+                  <div className="rounded-md border border-[#DDD9D0] bg-[#FFFFFF] px-5 py-3 text-sm leading-7 text-[#14201A]">
                     <MathText text={activeLocalItem.prompt} />
                   </div>
 
@@ -1065,6 +1066,7 @@ export const QAReviewView: React.FC<QAReviewViewProps> = ({
                       {checklistRows.map((row) => (
                         <label
                           key={row.key}
+                          title={row.desc}
                           className="flex cursor-pointer items-start gap-2.5 rounded-md border border-[#DDD9D0] bg-[#FFFFFF] p-2.5 text-xs transition-colors hover:border-[#1F6F80]"
                         >
                           <input
@@ -1082,7 +1084,7 @@ export const QAReviewView: React.FC<QAReviewViewProps> = ({
                             <div className="font-bold text-[#14201A]">
                               {row.label}
                             </div>
-                            <div className="mt-0.5 text-[11px] text-[#5C655F]">
+                            <div className="mt-0.5 text-[11px] text-[#5C655F] lg:hidden">
                               {row.desc}
                             </div>
                           </div>

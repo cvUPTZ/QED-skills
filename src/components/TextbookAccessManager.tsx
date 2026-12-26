@@ -3,8 +3,6 @@ import {
   BookOpen,
   Check,
   Copy,
-  KeyRound,
-  Link2,
   Loader2,
   Pencil,
   Power,
@@ -400,36 +398,22 @@ export const TextbookAccessManager: React.FC<TextbookAccessManagerProps> = ({ ed
     return `${meta.shortLabel}: كل الكتاب`;
   };
 
+  const [statusFilter, setStatusFilter] = useState<'all' | 'active' | 'stopped'>('all');
+  const shownGrants = grants.filter((g) =>
+    statusFilter === 'all' ? true : statusFilter === 'active' ? g.active && !g.expired : !g.active || g.expired
+  );
+
   return (
     <div
       dir="rtl"
-      className="mx-auto max-w-5xl space-y-6 bg-[#FAF9F6] px-4 py-6 text-[#14201A] sm:px-5"
-      style={{ fontFamily: "'IBM Plex Sans Arabic', 'Cairo', 'Tahoma', sans-serif" }}
+      className="w-full bg-[#FAF9F6] lg:grid lg:grid-cols-[minmax(340px,460px)_minmax(0,1fr)] lg:items-start"
+      style={{ fontFamily: "'IBM Plex Sans Arabic', 'Tahoma', sans-serif" }}
     >
-      {/* Header */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#DDD9D0] pb-3">
-        <div className="flex items-center gap-2">
-          <KeyRound className="h-4 w-4 text-[#1F6F80]" />
-          <h1 className="text-lg font-extrabold tracking-tight text-[#14201A]">
-            صلاحيات الأساتذة
-          </h1>
-        </div>
-        <button
-          type="button"
-          onClick={() => void fetchGrants()}
-          disabled={loading}
-          className="inline-flex items-center gap-1.5 text-xs font-bold text-[#5C655F] hover:text-[#14201A] disabled:opacity-50"
-        >
-          <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
-          <span>تحديث</span>
-        </button>
-      </div>
-
       {/* Create / Edit Teacher Form (Flat — Zero Boxed Card) */}
       <form
         onSubmit={handleSubmit}
-        className={`border-b border-[#DDD9D0] pb-6 ${
-          editingGrantId ? 'border-r-2 border-r-[#1F6F80] pr-4' : ''
+        className={`min-w-0 border-b border-[#DDD9D0] p-5 sm:p-8 lg:min-h-[calc(100vh-56px)] lg:border-b-0 lg:border-e ${
+          editingGrantId ? 'bg-[#F3F0EA]' : ''
         }`}
       >
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
@@ -439,10 +423,10 @@ export const TextbookAccessManager: React.FC<TextbookAccessManagerProps> = ({ ed
             ) : (
               <UserPlus className="h-4 w-4 text-[#1F6F80]" />
             )}
-            <h2 className="text-sm font-extrabold text-[#14201A]">
+            <h2 className="text-xl font-bold text-[#14201A]">
               {editingGrantId
                 ? `تعديل صلاحيات الأستاذ: ${teacherName} (بنفس الرمز الحالي)`
-                : 'منح صلاحية جديدة لأستاذ'}
+                : 'دعوة أستاذ'}
             </h2>
           </div>
           {editingGrantId && (
@@ -458,7 +442,7 @@ export const TextbookAccessManager: React.FC<TextbookAccessManagerProps> = ({ ed
         </div>
 
         {/* Row 1: Identity + Expiry + Devices */}
-        <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 [&>*:nth-child(-n+2)]:col-span-2">
           <div>
             <label className="mb-1 block text-xs font-bold text-[#5C655F]">
               اسم الأستاذ *
@@ -524,7 +508,7 @@ export const TextbookAccessManager: React.FC<TextbookAccessManagerProps> = ({ ed
           <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
             <span className="flex items-center gap-1.5 text-xs font-extrabold text-[#14201A]">
               <BookOpen className="h-3.5 w-3.5 text-[#1F6F80]" />
-              <span>الكتب المسموحة للأستاذ (يمكن اختيار أكثر من كتاب وتحديد أبواب كل كتاب بشكل مستقل):</span>
+              <span>الكتب المسموحة</span>
             </span>
             <div className="flex flex-wrap items-center gap-2">
               <label className="inline-flex cursor-pointer items-center gap-1.5 border border-[#DDD9D0] bg-[#FFFFFF] px-2.5 py-1 text-xs font-bold text-[#14201A]">
@@ -629,7 +613,7 @@ export const TextbookAccessManager: React.FC<TextbookAccessManagerProps> = ({ ed
           </div>
         )}
 
-        <div className="mt-4 flex items-center gap-2">
+        <div className="mt-4 flex items-center gap-2 [&>button]:w-full [&>button]:justify-center [&>button]:py-3 [&>button]:text-sm">
           <button
             type="submit"
             disabled={saving}
@@ -649,196 +633,84 @@ export const TextbookAccessManager: React.FC<TextbookAccessManagerProps> = ({ ed
         </div>
       </form>
 
-      {/* Grants Table (Flat — Zero Outer Card Box) */}
-      <div>
-        <div className="mb-2 text-xs font-extrabold text-[#5C655F]">
-          الأساتذة المصرّح لهم ({grants.length})
+      {/* Teacher codes, grouped by teacher */}
+      <section className="min-w-0 p-5 sm:p-7">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <h2 className="text-xl font-bold text-[#14201A]">رموز الأساتذة</h2>
+            <button type="button" onClick={() => void fetchGrants()} disabled={loading} title="تحديث" aria-label="تحديث" className="p-1 text-[#5C655F] hover:text-[#1F6F80]">
+              <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} />
+            </button>
+          </div>
+          <div className="flex gap-1.5">
+            {([
+              ['all', 'الكل', grants.length],
+              ['active', 'نشط', grants.filter((g) => g.active && !g.expired).length],
+              ['stopped', 'موقوف', grants.filter((g) => !g.active || g.expired).length],
+            ] as const).map(([key, label, count]) => (
+              <button key={key} type="button" aria-pressed={statusFilter === key} onClick={() => setStatusFilter(key)}
+                className={`border border-[#DDD9D0] px-4 py-2 text-xs ${statusFilter === key ? 'bg-[#EBE5DC] font-bold' : 'bg-[#FFFFFF]'}`}>
+                {label} ({count})
+              </button>
+            ))}
+          </div>
         </div>
 
         {loading && grants.length === 0 ? (
           <div className="p-6 text-center text-xs text-[#5C655F]">جاري التحميل...</div>
         ) : grants.length === 0 ? (
-          <div className="p-6 text-center text-xs text-[#5C655F]">
-            لا يوجد أساتذة مضافون بعد. أنشئ أول رمز دعوة من النموذج أعلاه.
-          </div>
+          <div className="p-6 text-center text-xs text-[#5C655F]">لا يوجد أساتذة مضافون بعد. أنشئ أول رمز دعوة من النموذج.</div>
         ) : (
-          <div className="overflow-x-auto border border-[#DDD9D0] bg-[#FFFFFF]">
-            <table className="w-full border-collapse text-right text-xs">
-              <thead>
-                <tr className="border-b border-[#DDD9D0] bg-[#FAF9F6] text-[11px] text-[#5C655F]">
-                  <th className="px-3.5 py-2.5 font-bold">الأستاذ</th>
-                  <th className="px-3.5 py-2.5 font-bold">الرمز ورابط الدعوة</th>
-                  <th className="px-3.5 py-2.5 font-bold">الكتب والأبواب</th>
-                  <th className="px-3.5 py-2.5 font-bold">الحالة والصلاحية</th>
-                  <th className="px-3.5 py-2.5 font-bold">سجل الدخول</th>
-                  <th className="px-3.5 py-2.5 font-bold">التحكم</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#DDD9D0]">
-                {grants.map((g) => {
-                  const scopes = g.scopes && g.scopes.length > 0 ? g.scopes : (['textbook_4am'] as TeacherAccessScope[]);
-                  const activeBooks = BOOK_CATALOG.filter((b) => scopes.includes(b.scope));
-                  const statusLabel = !g.active ? 'موقوف' : g.expired ? 'منتهي' : 'نشط';
-                  const statusCls = !g.active
-                    ? 'border-[#C8372D] bg-[#FCE8E6] text-[#C8372D]'
-                    : g.expired
-                      ? 'border-[#DDD9D0] bg-[#EBE5DC] text-[#5C655F]'
-                      : 'border-[#228055] bg-[#E8F4EE] text-[#228055]';
-
-                  return (
-                    <tr
-                      key={g.id}
-                      className={
-                        editingGrantId === g.id
-                          ? 'bg-[#EBE5DC]'
-                          : 'hover:bg-[#FAF9F6]'
-                      }
-                    >
-                      <td className="px-3.5 py-3">
-                        <div className="font-extrabold text-[#14201A]">{g.teacherName}</div>
-                        {g.note && (
-                          <div className="mt-0.5 text-[11px] text-[#5C655F]">
-                            {g.note}
-                          </div>
-                        )}
-                      </td>
-
-                      <td className="px-3.5 py-3">
-                        <div className="flex flex-wrap items-center gap-1.5">
-                          <code className="border border-[#DDD9D0] bg-[#FAF9F6] px-2 py-0.5 font-mono text-[11.5px] font-bold text-[#14201A]">
-                            <bdi dir="ltr">{g.code}</bdi>
-                          </code>
-                          <button
-                            type="button"
-                            onClick={() => copyText(g.code, `${g.id}-code`)}
-                            className="inline-flex items-center gap-1 border border-[#DDD9D0] bg-[#FFFFFF] px-2 py-0.5 text-[11px] font-bold text-[#14201A] hover:bg-[#EBE5DC]"
-                          >
-                            {copiedId === `${g.id}-code` ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
-                            <span>{copiedId === `${g.id}-code` ? 'تم' : 'الرمز'}</span>
-                          </button>
-                        </div>
-                        <div className="mt-1.5 flex flex-wrap gap-1">
-                          <button
-                            type="button"
-                            onClick={() => copyText(buildTeacherPortalUrl(), `${g.id}-portal-link`)}
-                            className="inline-flex items-center gap-1 text-[11px] font-bold text-[#1F6F80] underline-offset-2 hover:text-[#175866] hover:underline"
-                            title="نسخ رابط فضاء الأستاذ الموحّد"
-                          >
-                            {copiedId === `${g.id}-portal-link` ? (
-                              <Check className="h-3 w-3" />
-                            ) : (
-                              <Link2 className="h-3 w-3" />
-                            )}
-                            <span>
-                              {copiedId === `${g.id}-portal-link` ? 'تم النسخ' : 'نسخ رابط فضاء الأستاذ'}
-                            </span>
-                          </button>
-                        </div>
-                      </td>
-
-                      <td className="px-3.5 py-3 text-[11px]">
-                        <div className="space-y-1">
-                          {activeBooks.map((meta) => (
-                            <div key={meta.scope} className="flex items-center gap-1.5">
-                              <span className={`inline-block border px-1.5 py-0.5 font-mono text-[10px] font-bold ${meta.badgeCls}`}>
-                                <bdi dir="ltr">{meta.shortLabel}</bdi>
-                              </span>
-                              <span className="text-[#5C655F]">
-                                {getBookChapterSummary(g, meta).replace(`${meta.shortLabel}: `, '')}
-                              </span>
-                            </div>
-                          ))}
-                          {scopes.includes('diagnostic') && (
-                            <span className="inline-block border border-[#1F6F80] bg-[#E7F2F4] px-1.5 py-0.5 text-[10px] font-bold text-[#1F6F80]">
-                              + التشخيص والورقة A4
-                            </span>
-                          )}
-                          {scopes.includes('qa_review') && (
-                            <span className="inline-block border border-[#228055] bg-[#E8F4EE] px-1.5 py-0.5 text-[10px] font-bold text-[#228055]">
-                              + تحكيم التمارين
-                            </span>
-                          )}
-                        </div>
-                      </td>
-
-                      <td className="px-3.5 py-3">
-                        <span className={`inline-block border px-2 py-0.5 text-[11px] font-bold ${statusCls}`}>
-                          {statusLabel}
-                        </span>
-                        <div className="mt-1 text-[10.5px] text-[#5C655F]">
-                          {g.expiresAt
-                            ? `ينتهي: ${new Date(g.expiresAt).toLocaleDateString('ar-DZ')}`
-                            : 'دائم'}
-                        </div>
-                      </td>
-
-                      <td className="px-3.5 py-3 text-[11px] text-[#5C655F]">
-                        <div>الفتح: {g.accessCount || 0} مرة</div>
-                        <div>
-                          الأجهزة: {g.boundDevices?.length || 0} / {g.maxDevices ?? '∞'}
-                        </div>
-                        {g.lastAccessAt && (
-                          <div className="mt-0.5 text-[10px]">
-                            آخر دخول: {new Date(g.lastAccessAt).toLocaleDateString('ar-DZ')}
-                            {g.lastChapter ? ` (الباب ${g.lastChapter})` : ''}
-                          </div>
-                        )}
-                      </td>
-
-                      <td className="px-3.5 py-3">
-                        <div className="flex flex-wrap items-center gap-1.5">
-                          <button
-                            type="button"
-                            disabled={busyId === g.id}
-                            onClick={() => startEditGrant(g)}
-                            className="inline-flex items-center gap-1 border border-[#1F6F80] bg-[#FFFFFF] px-2 py-1 text-[11px] font-bold text-[#1F6F80] hover:bg-[#1F6F80] hover:text-white disabled:opacity-50"
-                            title="تعديل الكتب والأبواب لهذا الأستاذ دون تغيير رمزه"
-                          >
-                            <Pencil className="h-3 w-3" />
-                            <span>تعديل</span>
-                          </button>
-                          {(g.boundDevices?.length || 0) > 0 && (
-                            <button
-                              type="button"
-                              disabled={busyId === g.id}
-                              onClick={() => void handleResetDevices(g)}
-                              className="border border-[#DDD9D0] bg-[#FFFFFF] px-2 py-1 text-[11px] font-bold text-[#1F6F80] hover:border-[#1F6F80] disabled:opacity-50"
-                            >
-                              تصفير الأجهزة
-                            </button>
-                          )}
-                          <button
-                            type="button"
-                            disabled={busyId === g.id}
-                            onClick={() => void handleToggleActive(g)}
-                            className={`inline-flex items-center gap-1 border px-2 py-1 text-[11px] font-bold disabled:opacity-50 ${
-                              g.active
-                                ? 'border-[#C8372D] bg-[#FFFFFF] text-[#C8372D] hover:bg-[#FCE8E6]'
-                                : 'border-[#228055] bg-[#FFFFFF] text-[#228055] hover:bg-[#E8F4EE]'
-                            }`}
-                          >
-                            <Power className="h-3 w-3" />
-                            <span>{g.active ? 'إيقاف' : 'تفعيل'}</span>
-                          </button>
-                          <button
-                            type="button"
-                            disabled={busyId === g.id}
-                            onClick={() => void handleDelete(g)}
-                            className="border border-[#DDD9D0] bg-[#FFFFFF] p-1 text-[#5C655F] hover:border-[#C8372D] hover:text-[#C8372D] disabled:opacity-50"
-                            title="حذف"
-                          >
-                            <Trash2 className="h-3.5 w-3.5" />
-                          </button>
-                        </div>
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
+          Array.from(new Set<string>(shownGrants.map((g) => g.teacherName))).map((name) => (
+            <div key={name} className="mb-3 border border-[#DDD9D0]">
+              <div className="border-b border-[#DDD9D0] bg-[#EBE5DC] px-4 py-2.5 text-sm font-bold">{name}</div>
+              {shownGrants.filter((g) => g.teacherName === name).map((g) => {
+                const scopes = g.scopes && g.scopes.length > 0 ? g.scopes : (['textbook_4am'] as TeacherAccessScope[]);
+                const books = BOOK_CATALOG.filter((b) => scopes.includes(b.scope));
+                const status = !g.active ? 'موقوف' : g.expired ? 'منتهي' : 'نشط';
+                const linkKey = `${g.id}-portal-link`;
+                const codeKey = `${g.id}-code`;
+                const action = 'text-[#1F6F80] underline disabled:opacity-50';
+                return (
+                  <div key={g.id} className={`flex flex-wrap items-center justify-between gap-x-5 gap-y-2 border-b border-[#DDD9D0] px-4 py-3 text-xs last:border-b-0 ${editingGrantId === g.id ? 'bg-[#F3F0EA]' : ''}`}>
+                    <div className="flex items-center gap-2">
+                      <bdi dir="ltr" className="text-sm">{g.code.slice(0, g.code.lastIndexOf('-') + 1)}••••</bdi>
+                      <button type="button" onClick={() => copyText(g.code, codeKey)} title="نسخ الرمز" aria-label="نسخ الرمز" className="p-1 text-[#5C655F]">
+                        {copiedId === codeKey ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+                      </button>
+                    </div>
+                    <div className="min-w-0">
+                      {books.map((b) => (
+                        <div key={b.scope}><bdi dir="ltr" className="font-bold">{b.shortLabel}</bdi> <span className="text-[#5C655F]">{getBookChapterSummary(g, b).replace(`${b.shortLabel}: `, '')}</span></div>
+                      ))}
+                      {scopes.includes('diagnostic') && <div className="text-[#5C655F]">+ التشخيص والورقة A4</div>}
+                      {scopes.includes('qa_review') && <div className="text-[#5C655F]">+ تحكيم التمارين</div>}
+                      {g.note && <div className="text-[#5C655F]">{g.note}</div>}
+                    </div>
+                    <span className={`text-sm font-bold ${status === 'نشط' ? 'text-[#228055]' : 'text-[#C8372D]'}`}>{status}</span>
+                    <div className="text-[11px] text-[#5C655F]">
+                      <div>{g.accessCount || 0} مرة، الأجهزة {g.boundDevices?.length || 0} من {g.maxDevices ?? '∞'}</div>
+                      <div>{g.expiresAt ? `ينتهي: ${new Date(g.expiresAt).toLocaleDateString('ar-DZ')}` : 'دائم'}</div>
+                      {g.lastAccessAt && <div>آخر دخول: {new Date(g.lastAccessAt).toLocaleDateString('ar-DZ')}{g.lastChapter ? ` (الباب ${g.lastChapter})` : ''}</div>}
+                    </div>
+                    <div className="flex flex-wrap items-center gap-3">
+                      <button type="button" className={action} onClick={() => copyText(buildTeacherPortalUrl(), linkKey)}>{copiedId === linkKey ? 'تم النسخ' : 'نسخ الرابط'}</button>
+                      <button type="button" className={action} disabled={busyId === g.id} onClick={() => startEditGrant(g)}>تعديل</button>
+                      <button type="button" className={action} disabled={busyId === g.id} onClick={() => void handleToggleActive(g)}>{g.active ? 'إيقاف' : 'تفعيل'}</button>
+                      {(g.boundDevices?.length || 0) > 0 && (
+                        <button type="button" className={action} disabled={busyId === g.id} onClick={() => void handleResetDevices(g)}>تصفير الأجهزة</button>
+                      )}
+                      <button type="button" title="حذف" aria-label="حذف" disabled={busyId === g.id} onClick={() => void handleDelete(g)} className="p-1 text-[#5C655F] hover:text-[#C8372D]">
+                        <Trash2 className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          ))
         )}
-      </div>
+      </section>
     </div>
   );
 };
