@@ -2,6 +2,8 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowRight, RotateCcw } from 'lucide-react';
 import { MathText } from './MathText';
 import { Adaptive4amRemediationSheet } from './Adaptive4amRemediationSheet';
+import { PhonePadDesktopBridge } from './PhonePadDesktopBridge';
+import type { SavedPhonePadDrawing } from '../lib/phonePadProtocol';
 import {
   ADAPTIVE_4AM_ACTIVE_SESSION_KEY,
   ADAPTIVE_ENGINE_VERSION,
@@ -61,6 +63,9 @@ export const Adaptive4amStudentFlow: React.FC<Adaptive4amStudentFlowProps> = ({
   const itemShownAtRef = useRef<number>(Date.now());
   // Follow-up transfer & retention inputs keyed by itemId
   const [followUpDrafts, setFollowUpDrafts] = useState<Record<string, string>>({});
+  const [followUpPhoneDrawings, setFollowUpPhoneDrawings] = useState<
+    Record<string, SavedPhonePadDrawing>
+  >({});
 
   // Check for an existing in-progress session in localStorage on mount
   useEffect(() => {
@@ -242,21 +247,37 @@ export const Adaptive4amStudentFlow: React.FC<Adaptive4amStudentFlowProps> = ({
   const handleSubmitFollowUp = (item: Item) => {
     if (!session) return;
     const raw = (followUpDrafts[item.id] || '').trim();
-    if (!raw) return;
+    const phoneDrw = followUpPhoneDrawings[item.id];
+    const effectiveAnswer =
+      raw || (phoneDrw ? `إجابة مكتوبة بالهاتف (لوح ${phoneDrw.roomId.slice(0, 8)})` : '');
+    if (!effectiveAnswer) return;
     const now = Date.now();
     // Open answers remain provisional (correct: null) until teacher confirmation;
     // numeric retention answers are checked immediately (failed retention returns skill to confirmed).
     const correct: boolean | null =
-      item.format === 'numeric' ? isNumericAnswerCorrect(raw, item.answer) : null;
+      item.format === 'numeric' ? isNumericAnswerCorrect(effectiveAnswer, item.answer) : null;
     const response: Response = {
       itemId: item.id,
-      choiceId: raw,
+      choiceId:
+        raw && phoneDrw
+          ? `${raw} [مرفق: كتابة بالهاتف]`
+          : effectiveAnswer,
       correct,
       ms: 30_000,
       at: new Date(now).toISOString(),
     };
     const updated = appendSessionResponse(session, response, now);
     storage.save(updated);
+    if (phoneDrw) {
+      try {
+        window.localStorage.setItem(
+          `qed_adaptive4am_phone_drawing:${session.sessionId}:${item.id}`,
+          JSON.stringify(phoneDrw)
+        );
+      } catch {
+        // ignore quota errors
+      }
+    }
     syncServerBestEffort('append', updated, response);
     setSession(updated);
     setNowMs(now);
@@ -630,9 +651,28 @@ export const Adaptive4amStudentFlow: React.FC<Adaptive4amStudentFlowProps> = ({
                             placeholder="اكتب حلك المستقل هنا ليراجعه الأستاذ..."
                             className="w-full rounded-lg border border-[#DDD9D0] bg-[#FAF9F6] p-3 text-[14px] text-[#14201A] focus:border-[#1F6F80] focus:outline-none"
                           />
+                          <PhonePadDesktopBridge
+                            key={`transfer-pad-${fu.transferItem.id}`}
+                            questionLabel={`التحويل · ${fu.skillNameAr}`}
+                            compact
+                            value={followUpPhoneDrawings[fu.transferItem.id] ?? null}
+                            onChange={(nextDrw) =>
+                              setFollowUpPhoneDrawings((prev) => {
+                                if (!nextDrw) {
+                                  const copy = { ...prev };
+                                  delete copy[fu.transferItem!.id];
+                                  return copy;
+                                }
+                                return { ...prev, [fu.transferItem!.id]: nextDrw };
+                              })
+                            }
+                          />
                           <button
                             type="button"
-                            disabled={!(followUpDrafts[fu.transferItem.id] || '').trim()}
+                            disabled={
+                              !(followUpDrafts[fu.transferItem.id] || '').trim() &&
+                              !followUpPhoneDrawings[fu.transferItem.id]?.strokes.length
+                            }
                             onClick={() => handleSubmitFollowUp(fu.transferItem!)}
                             className="min-h-[44px] rounded-lg bg-[#1F6F80] px-4 py-2 text-[14px] font-semibold text-white hover:bg-[#195a68] disabled:bg-[#DDD9D0] disabled:text-[#5C655F]"
                           >
