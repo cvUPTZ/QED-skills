@@ -5,9 +5,9 @@ import {
   deriveAllStatuses,
   nextStep,
   type StopReason,
-} from './engine';
-import { appendSessionResponse, type AdaptiveSessionRecord } from './storage';
-import type { Adaptive4amBank, Item, Response, Role } from './types';
+} from './engine.js';
+import { appendSessionResponse, type AdaptiveSessionRecord } from './storage.js';
+import type { Adaptive4amBank, Item, Response, Role } from './types.js';
 
 export interface PendingOpenAnswer {
   sessionId: string;

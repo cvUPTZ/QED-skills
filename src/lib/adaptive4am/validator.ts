@@ -8,7 +8,7 @@ import type {
   ValidationError,
   ValidationResult,
   WorkedExample,
-} from './types';
+} from './types.js';
 
 export const REQUIRED_COUNTS_BY_ROLE: Readonly<Record<Role, number>> = {
   screening: 2,

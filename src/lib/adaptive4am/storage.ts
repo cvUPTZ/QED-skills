@@ -1,6 +1,6 @@
-import { ADAPTIVE_ENGINE_VERSION, deriveAllStatuses, nextStep } from './engine';
-import type { EngineConfig, NextStepResult } from './engine';
-import type { Confidence, Item, PrerequisiteGraph, Response, SkillStatus } from './types';
+import { ADAPTIVE_ENGINE_VERSION, deriveAllStatuses, nextStep } from './engine.js';
+import type { EngineConfig, NextStepResult } from './engine.js';
+import type { Confidence, Item, PrerequisiteGraph, Response, SkillStatus } from './types.js';
 
 export const ADAPTIVE_4AM_STORAGE_PREFIX = 'qed_adaptive4am_session_v1:';
 export const ADAPTIVE_4AM_ACTIVE_SESSION_KEY = 'qed_adaptive4am_active_session_id_v1';

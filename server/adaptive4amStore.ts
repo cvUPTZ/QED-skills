@@ -8,7 +8,7 @@ import {
   type AdaptiveSessionRecord,
   type CreateSessionParams,
   type Response,
-} from '../src/lib/adaptive4am/index.ts';
+} from '../src/lib/adaptive4am/index.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);

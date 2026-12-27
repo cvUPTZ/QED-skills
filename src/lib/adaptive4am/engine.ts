@@ -4,8 +4,8 @@ import type {
   Response,
   SkillNode,
   SkillStatus,
-} from './types';
-import { filterStudentReadyItems } from './validator';
+} from './types.js';
+import { filterStudentReadyItems } from './validator.js';
 
 export const ADAPTIVE_ENGINE_VERSION = '1.0.0';
 

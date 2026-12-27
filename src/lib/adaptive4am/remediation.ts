@@ -1,4 +1,4 @@
-import { deriveAllStatuses, type AdaptiveReport } from './engine';
+import { deriveAllStatuses, type AdaptiveReport } from './engine.js';
 import type {
   Adaptive4amBank,
   Item,
@@ -6,8 +6,8 @@ import type {
   PrerequisiteGraph,
   Response,
   SkillStatus,
-} from './types';
-import { detectPlaceholderText, filterStudentReadyItems } from './validator';
+} from './types.js';
+import { detectPlaceholderText, filterStudentReadyItems } from './validator.js';
 
 export const MAX_REMEDIATION_GAPS = 3;
 export const DAY_MS = 24 * 60 * 60 * 1000;

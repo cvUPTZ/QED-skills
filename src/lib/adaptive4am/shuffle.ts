@@ -1,4 +1,4 @@
-import type { Choice, Item } from './types';
+import type { Choice, Item } from './types.js';
 
 function hashString(input: string): number {
   let h = 2166136261 >>> 0;

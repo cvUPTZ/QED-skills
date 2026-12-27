@@ -1,4 +1,4 @@
-import type { Adaptive4amBank } from './types';
+import type { Adaptive4amBank } from './types.js';
 
 /**
  * Flag-gated 4AM pilot item bank (6 connected core skills across T1 & T2, 30 verified items = 6 x 5).
