@@ -1302,6 +1302,17 @@ export const PaperDiagnosticSheet: React.FC<PaperDiagnosticSheetProps> = ({
           <span className="qp-mobile-bar-title">{activeTabTitleAr}</span>
 
           <div className="qp-mobile-bar-group">
+            {onToggleDark && (
+              <button
+                type="button"
+                className="qp-side-collapse-btn"
+                onClick={onToggleDark}
+                aria-label={darkMode ? 'الوضع النهاري' : 'الوضع الداكن'}
+                title={darkMode ? 'الوضع النهاري' : 'الوضع الداكن'}
+              >
+                <Contrast size={15} />
+              </button>
+            )}
             <button
               type="button"
               className="qp-print-btn qp-mobile-pdf-btn"
@@ -1561,6 +1572,18 @@ export const PaperDiagnosticSheet: React.FC<PaperDiagnosticSheetProps> = ({
             )}
             {sidebarExpanded && <span>{exportingPdf ? 'جاري إنشاء PDF…' : 'تحميل PDF'}</span>}
           </button>
+
+          {onToggleDark && (
+            <button
+              type="button"
+              className="qp-side-ghost"
+              onClick={onToggleDark}
+              title={darkMode ? 'التبديل إلى الوضع النهاري' : 'التبديل إلى الوضع الداكن'}
+            >
+              <Contrast size={14} />
+              {sidebarExpanded && <span>{darkMode ? 'الوضع النهاري' : 'الوضع الداكن'}</span>}
+            </button>
+          )}
 
           <button
             type="button"
