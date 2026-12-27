@@ -6,6 +6,9 @@ import { Textbook4AMActionPayload, Textbook4AMViewer } from './components/Textbo
 import { Textbook1ASViewer } from './components/Textbook1ASViewer';
 import { Textbook2ASViewer } from './components/Textbook2ASViewer';
 import { TeacherPortalView } from './components/TeacherPortalView';
+import { Adaptive4amStudentFlow } from './components/Adaptive4amStudentFlow';
+import { Adaptive4amTeacherView } from './components/Adaptive4amTeacherView';
+import { isAdaptive4amEnabled } from './lib/adaptive4am';
 import { normalizeTextbookPageId } from './lib/textbook4amMap';
 import { normalizeTextbook1ASPageId } from './lib/textbook1asMap';
 import { normalizeTextbook2ASPageId } from './lib/textbook2asMap';
@@ -16,7 +19,16 @@ const EducatorStudioShell = lazy(() => import('./components/EducatorStudioShell'
 
 const THEME_STORAGE_KEY = 'qed_studio_theme_v1';
 
-type PortalMode = 'landing' | 'student' | 'studio' | 'teacher' | 'textbook-4am' | 'textbook-1as' | 'textbook-2as';
+type PortalMode =
+  | 'landing'
+  | 'student'
+  | 'adaptive-4am'
+  | 'adaptive-4am-teacher'
+  | 'studio'
+  | 'teacher'
+  | 'textbook-4am'
+  | 'textbook-1as'
+  | 'textbook-2as';
 
 function parsePortalFromHash(hasEducatorSession: boolean): {
   mode: PortalMode;
@@ -29,11 +41,20 @@ function parsePortalFromHash(hasEducatorSession: boolean): {
 
   const routePart = raw.split('?')[0].trim();
   const lower = routePart.toLowerCase();
+  if (lower === 'adaptive-4am' && isAdaptive4amEnabled()) {
+    return { mode: 'adaptive-4am', track: '4AM' };
+  }
+  if (lower === 'adaptive-4am-teacher' && isAdaptive4amEnabled()) {
+    return { mode: 'adaptive-4am-teacher', track: '4AM' };
+  }
   if (lower === 'diagnostic' || lower === 'student') {
     return { mode: 'student' };
   }
   if (lower.startsWith('diagnostic/') || lower.startsWith('student/')) {
     const track = routePart.split('/')[1]?.trim();
+    if (track?.toUpperCase() === '4AM' && isAdaptive4amEnabled()) {
+      return { mode: 'adaptive-4am', track: '4AM' };
+    }
     return { mode: 'student', track: track || undefined };
   }
   if (lower === 'textbook-4am' || lower.startsWith('textbook-4am/')) {
@@ -132,6 +153,14 @@ export default function App() {
   const navigateToStudentDiagnostic = (trackId?: string) => {
     if (trackId) {
       setStudentInitialTrack(trackId);
+    }
+    if (trackId?.toUpperCase() === '4AM' && isAdaptive4amEnabled()) {
+      setPortalMode('adaptive-4am');
+      if (window.location.hash !== '#adaptive-4am') {
+        window.history.pushState(null, '', '#adaptive-4am');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
     }
     setPortalMode('student');
     const targetHash = trackId ? `#diagnostic/${encodeURIComponent(trackId)}` : '#diagnostic';
@@ -312,6 +341,28 @@ export default function App() {
         backLabel={textbookReturnPortal === 'student' ? 'العودة إلى التشخيص' : 'الصفحة الرئيسية'}
         onStartDiagnostic={(track) => navigateToStudentDiagnostic(track || '4AM')}
         onTextbookAction={handleTextbookAction}
+      />
+    );
+  }
+
+  // ============================================================================
+  // PORTAL MODE 3B: ADAPTIVE 4AM PILOT STUDENT FLOW (OFF BY DEFAULT)
+  // ============================================================================
+  if (portalMode === 'adaptive-4am' && isAdaptive4amEnabled()) {
+    return (
+      <Adaptive4amStudentFlow
+        onExit={() => navigateToLanding(false)}
+        onOpenTextbook4AM={(pageId) => navigateToTextbook4AM(pageId, 'student')}
+      />
+    );
+  }
+
+  if (portalMode === 'adaptive-4am-teacher' && isAdaptive4amEnabled()) {
+    return (
+      <Adaptive4amTeacherView
+        educatorToken={educatorToken}
+        onEducatorAuthenticated={(token) => setEducatorToken(token)}
+        onExit={() => navigateToLanding(false)}
       />
     );
   }

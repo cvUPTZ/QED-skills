@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-26T19:57:20.381Z",
+  "generatedAt": "2026-12-27T06:47:46.410Z",
   "pages": {
     "1AP:published-bank": {
       "track": "1AP",
@@ -4281,129 +4281,113 @@
     "3AS-GE:published-bank": {
       "track": "3AS-GE",
       "pageKey": "3AS-GE:published-bank",
-      "itemCount": 10,
+      "itemCount": 12,
       "svgCount": 0,
-      "digest": "7e6835f632645f5b",
+      "digest": "6efd9686e94a3199",
       "items": [
         {
-          "itemId": "DZ-3AS-GE-BAC2026-S1-E01-S1",
-          "digest": "9a292ca4e34db785",
+          "itemId": "DZ-3AS-GE-ATOMIC-001-S1",
+          "digest": "ac6f46e372378776",
           "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot",
+            "structured_proof"
+          ],
+          "hasSvg": false,
+          "hasSolutionSvg": false
+        },
+        {
+          "itemId": "DZ-3AS-GE-ATOMIC-002-S1",
+          "digest": "9265f1e466167687",
+          "primitives": [
             "math_slot"
           ],
           "hasSvg": false,
           "hasSolutionSvg": false
         },
         {
-          "itemId": "DZ-3AS-GE-BAC2026-S1-E02-S1",
-          "digest": "0d9e52b67501b0ca",
+          "itemId": "DZ-3AS-GE-ATOMIC-003-S1",
+          "digest": "97d411350cce28d6",
           "primitives": [
-            "math_slot",
-            "math_slot",
-            "operations_list"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-3AS-GE-BAC2026-S1-E03-S1",
-          "digest": "f464dbb1e6fa0fbb",
-          "primitives": [
-            "math_slot",
-            "math_slot",
             "math_slot"
           ],
           "hasSvg": false,
           "hasSolutionSvg": false
         },
         {
-          "itemId": "DZ-3AS-GE-BAC2026-S1-E04-S1",
-          "digest": "a3c8b9b1ae024ecd",
+          "itemId": "DZ-3AS-GE-ATOMIC-004-S1",
+          "digest": "ea5494f89530811d",
           "primitives": [
-            "math_slot",
-            "structured_proof",
-            "grid_table",
-            "direct_svg",
-            "math_slot",
             "math_slot"
           ],
           "hasSvg": false,
           "hasSolutionSvg": false
         },
         {
-          "itemId": "DZ-3AS-GE-BAC2026-S1-E04-S2",
-          "digest": "6b392289b67e3dd4",
+          "itemId": "DZ-3AS-GE-ATOMIC-005-S1",
+          "digest": "aaf0fd6a0d9647a3",
           "primitives": [
-            "math_slot",
-            "structured_proof",
-            "grid_table",
-            "direct_svg",
-            "math_slot",
             "math_slot"
           ],
           "hasSvg": false,
           "hasSolutionSvg": false
         },
         {
-          "itemId": "DZ-3AS-GE-BAC2026-S2-E01-S1",
-          "digest": "61a6bb71d4c8afcb",
+          "itemId": "DZ-3AS-GE-ATOMIC-006-S1",
+          "digest": "16b3e7efd9130e40",
           "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot",
             "math_slot"
           ],
           "hasSvg": false,
           "hasSolutionSvg": false
         },
         {
-          "itemId": "DZ-3AS-GE-BAC2026-S2-E02-S1",
-          "digest": "c9cad14d114aea57",
+          "itemId": "DZ-3AS-GE-ATOMIC-007-S1",
+          "digest": "c66da4614c2d9dab",
           "primitives": [
-            "math_slot",
-            "math_slot",
-            "operations_list"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-3AS-GE-BAC2026-S2-E03-S1",
-          "digest": "7b5f47808d6e5ff8",
-          "primitives": [
-            "math_slot",
-            "structured_proof",
             "math_slot"
           ],
           "hasSvg": false,
           "hasSolutionSvg": false
         },
         {
-          "itemId": "DZ-3AS-GE-BAC2026-S2-E04-S1",
-          "digest": "e2444b15da047189",
+          "itemId": "DZ-3AS-GE-ATOMIC-008-S1",
+          "digest": "ee74e4741b6ca64d",
           "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot",
-            "math_slot",
-            "direct_svg",
             "math_slot"
           ],
           "hasSvg": false,
           "hasSolutionSvg": false
         },
         {
-          "itemId": "DZ-3AS-GE-BAC2026-S2-E04-S2",
-          "digest": "e13765e1433d614b",
+          "itemId": "DZ-3AS-GE-ATOMIC-009-S1",
+          "digest": "3661ec98e51978b0",
           "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot",
-            "math_slot",
-            "direct_svg",
+            "math_slot"
+          ],
+          "hasSvg": false,
+          "hasSolutionSvg": false
+        },
+        {
+          "itemId": "DZ-3AS-GE-ATOMIC-010-S1",
+          "digest": "a33954eaabdfac09",
+          "primitives": [
+            "math_slot"
+          ],
+          "hasSvg": false,
+          "hasSolutionSvg": false
+        },
+        {
+          "itemId": "DZ-3AS-GE-ATOMIC-011-S1",
+          "digest": "49060e9e12bb2711",
+          "primitives": [
+            "math_slot"
+          ],
+          "hasSvg": false,
+          "hasSolutionSvg": false
+        },
+        {
+          "itemId": "DZ-3AS-GE-ATOMIC-012-S1",
+          "digest": "01e1af4a5461f154",
+          "primitives": [
             "math_slot"
           ],
           "hasSvg": false,
@@ -4414,146 +4398,77 @@
     "3AS-LP:published-bank": {
       "track": "3AS-LP",
       "pageKey": "3AS-LP:published-bank",
-      "itemCount": 12,
+      "itemCount": 8,
       "svgCount": 0,
-      "digest": "7f9740b3dae26a8d",
+      "digest": "f500d9778b2c2065",
       "items": [
         {
-          "itemId": "DZ-3AS-LP-BAC2026-S1-E01-S1",
-          "digest": "15eff5bec28bfec8",
+          "itemId": "DZ-3AS-LP-ATOMIC-001-S1",
+          "digest": "73830b4800ac7b4d",
           "primitives": [
-            "math_slot",
-            "math_slot",
             "math_slot"
           ],
           "hasSvg": false,
           "hasSolutionSvg": false
         },
         {
-          "itemId": "DZ-3AS-LP-BAC2026-S1-E01-S2",
-          "digest": "c09bcfbbf2b28fb9",
+          "itemId": "DZ-3AS-LP-ATOMIC-002-S1",
+          "digest": "2dc354bb79695024",
           "primitives": [
-            "math_slot",
-            "math_slot",
             "math_slot"
           ],
           "hasSvg": false,
           "hasSolutionSvg": false
         },
         {
-          "itemId": "DZ-3AS-LP-BAC2026-S1-E02-S1",
-          "digest": "65ca5984fb13dd9e",
+          "itemId": "DZ-3AS-LP-ATOMIC-003-S1",
+          "digest": "610fc34342329c6e",
           "primitives": [
-            "math_slot",
-            "math_slot",
-            "operations_list"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-3AS-LP-BAC2026-S1-E02-S2",
-          "digest": "b5ea9d02a8338f53",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "operations_list"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-3AS-LP-BAC2026-S1-E03-S1",
-          "digest": "2db9e8e6cc61164f",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot",
-            "direct_svg"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-3AS-LP-BAC2026-S1-E03-S2",
-          "digest": "749e30fa55d2fde7",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot",
-            "direct_svg"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-3AS-LP-BAC2026-S2-E01-S1",
-          "digest": "b480496624181393",
-          "primitives": [
-            "math_slot",
-            "math_slot",
             "math_slot"
           ],
           "hasSvg": false,
           "hasSolutionSvg": false
         },
         {
-          "itemId": "DZ-3AS-LP-BAC2026-S2-E02-S1",
-          "digest": "1ef8101de113004e",
+          "itemId": "DZ-3AS-LP-ATOMIC-004-S1",
+          "digest": "a9ecf164c187fdbc",
           "primitives": [
-            "math_slot",
-            "structured_proof",
-            "operations_list"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-3AS-LP-T1-M02-E01-S1",
-          "digest": "442660a9132dab59",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot",
-            "math_slot",
             "math_slot"
           ],
           "hasSvg": false,
           "hasSolutionSvg": false
         },
         {
-          "itemId": "DZ-3AS-LP-T1-M02-E02-S1",
-          "digest": "0e210dd1d9cf92a3",
+          "itemId": "DZ-3AS-LP-ATOMIC-005-S1",
+          "digest": "44454a054f1bba8b",
           "primitives": [
-            "math_slot",
-            "structured_proof",
-            "math_slot",
-            "math_slot",
-            "operations_list"
+            "math_slot"
           ],
           "hasSvg": false,
           "hasSolutionSvg": false
         },
         {
-          "itemId": "DZ-3AS-LP-T1-M02-E02-S2",
-          "digest": "c255702a8b37b4bd",
+          "itemId": "DZ-3AS-LP-ATOMIC-006-S1",
+          "digest": "5ad41a6ba9f4a596",
           "primitives": [
-            "math_slot",
-            "structured_proof",
-            "math_slot",
-            "math_slot",
-            "operations_list"
+            "math_slot"
           ],
           "hasSvg": false,
           "hasSolutionSvg": false
         },
         {
-          "itemId": "DZ-3AS-LP-T1-M02-E03-S1",
-          "digest": "a803ca552da3f0d9",
+          "itemId": "DZ-3AS-LP-ATOMIC-007-S1",
+          "digest": "966b60c46cc41958",
           "primitives": [
-            "math_slot",
-            "math_slot",
-            "operations_list",
+            "math_slot"
+          ],
+          "hasSvg": false,
+          "hasSolutionSvg": false
+        },
+        {
+          "itemId": "DZ-3AS-LP-ATOMIC-008-S1",
+          "digest": "d4ac3d6a170d0b4d",
+          "primitives": [
             "math_slot"
           ],
           "hasSvg": false,
@@ -4564,156 +4479,149 @@
     "3AS-M:published-bank": {
       "track": "3AS-M",
       "pageKey": "3AS-M:published-bank",
-      "itemCount": 13,
+      "itemCount": 16,
       "svgCount": 0,
-      "digest": "d67298910e79aa62",
+      "digest": "311b8652080707c4",
       "items": [
         {
-          "itemId": "DZ-3AS-M-BAC2026-S1-E01-S1",
-          "digest": "c9a6393fb4595262",
+          "itemId": "DZ-3AS-M-ATOMIC-001-S1",
+          "digest": "15137af90a4ca3c3",
           "primitives": [
-            "direct_svg",
-            "math_slot",
-            "math_slot",
             "math_slot"
           ],
           "hasSvg": false,
           "hasSolutionSvg": false
         },
         {
-          "itemId": "DZ-3AS-M-BAC2026-S1-E01-S2",
-          "digest": "75110a5b8e96a0b6",
+          "itemId": "DZ-3AS-M-ATOMIC-002-S1",
+          "digest": "5192de97e9886c56",
           "primitives": [
-            "direct_svg",
-            "math_slot",
-            "math_slot",
             "math_slot"
           ],
           "hasSvg": false,
           "hasSolutionSvg": false
         },
         {
-          "itemId": "DZ-3AS-M-BAC2026-S1-E02-S1",
-          "digest": "53edc965ae8cdfdb",
+          "itemId": "DZ-3AS-M-ATOMIC-003-S1",
+          "digest": "d372692ea0a84cfb",
           "primitives": [
-            "math_slot",
-            "math_slot",
+            "math_slot"
+          ],
+          "hasSvg": false,
+          "hasSolutionSvg": false
+        },
+        {
+          "itemId": "DZ-3AS-M-ATOMIC-004-S1",
+          "digest": "5929b0578e6a8fba",
+          "primitives": [
+            "math_slot"
+          ],
+          "hasSvg": false,
+          "hasSolutionSvg": false
+        },
+        {
+          "itemId": "DZ-3AS-M-ATOMIC-005-S1",
+          "digest": "60827be86c2ed02b",
+          "primitives": [
+            "math_slot"
+          ],
+          "hasSvg": false,
+          "hasSolutionSvg": false
+        },
+        {
+          "itemId": "DZ-3AS-M-ATOMIC-006-S1",
+          "digest": "cc7dcbe9d0a3842c",
+          "primitives": [
             "structured_proof"
           ],
           "hasSvg": false,
           "hasSolutionSvg": false
         },
         {
-          "itemId": "DZ-3AS-M-BAC2026-S1-E02-S2",
-          "digest": "030dab58625a8fe8",
+          "itemId": "DZ-3AS-M-ATOMIC-007-S1",
+          "digest": "46b4d9bdfb6f80d5",
           "primitives": [
-            "math_slot",
-            "math_slot",
+            "math_slot"
+          ],
+          "hasSvg": false,
+          "hasSolutionSvg": false
+        },
+        {
+          "itemId": "DZ-3AS-M-ATOMIC-008-S1",
+          "digest": "398d4586a9447bc8",
+          "primitives": [
+            "math_slot"
+          ],
+          "hasSvg": false,
+          "hasSolutionSvg": false
+        },
+        {
+          "itemId": "DZ-3AS-M-ATOMIC-009-S1",
+          "digest": "e6c27b4cc66a2b6f",
+          "primitives": [
+            "math_slot"
+          ],
+          "hasSvg": false,
+          "hasSolutionSvg": false
+        },
+        {
+          "itemId": "DZ-3AS-M-ATOMIC-010-S1",
+          "digest": "c3fcc18b6096eb7f",
+          "primitives": [
+            "math_slot"
+          ],
+          "hasSvg": false,
+          "hasSolutionSvg": false
+        },
+        {
+          "itemId": "DZ-3AS-M-ATOMIC-011-S1",
+          "digest": "a232fe6aaf707f20",
+          "primitives": [
+            "math_slot"
+          ],
+          "hasSvg": false,
+          "hasSolutionSvg": false
+        },
+        {
+          "itemId": "DZ-3AS-M-ATOMIC-012-S1",
+          "digest": "b1e263861a664a1e",
+          "primitives": [
+            "math_slot"
+          ],
+          "hasSvg": false,
+          "hasSolutionSvg": false
+        },
+        {
+          "itemId": "DZ-3AS-M-ATOMIC-013-S1",
+          "digest": "b5fe4d9811a78033",
+          "primitives": [
             "structured_proof"
           ],
           "hasSvg": false,
           "hasSolutionSvg": false
         },
         {
-          "itemId": "DZ-3AS-M-BAC2026-S1-E03-S1",
-          "digest": "c1fb9648c2ba6c81",
+          "itemId": "DZ-3AS-M-ATOMIC-014-S1",
+          "digest": "41439c0d547283f4",
           "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot",
+            "structured_proof"
+          ],
+          "hasSvg": false,
+          "hasSolutionSvg": false
+        },
+        {
+          "itemId": "DZ-3AS-M-ATOMIC-015-S1",
+          "digest": "b70c664788ada47f",
+          "primitives": [
             "math_slot"
           ],
           "hasSvg": false,
           "hasSolutionSvg": false
         },
         {
-          "itemId": "DZ-3AS-M-BAC2026-S1-E03-S2",
-          "digest": "541dfdc1701fbb6e",
+          "itemId": "DZ-3AS-M-ATOMIC-016-S1",
+          "digest": "9df8f4c004edfc88",
           "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-3AS-M-BAC2026-S1-E04-S1",
-          "digest": "16ff3d128c1eefc0",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "structured_proof",
-            "structured_proof",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-3AS-M-BAC2026-S1-E04-S2",
-          "digest": "04a9d37596e7d4c9",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "structured_proof",
-            "structured_proof",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-3AS-M-BAC2026-S2-E01-S1",
-          "digest": "2083c9612d6034a1",
-          "primitives": [
-            "structured_proof",
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-3AS-M-BAC2026-S2-E02-S1",
-          "digest": "b3c5dec3a0b0e1d6",
-          "primitives": [
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-3AS-M-BAC2026-S2-E03-S1",
-          "digest": "2cb5147e429bed40",
-          "primitives": [
-            "math_slot",
-            "structured_proof",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-3AS-M-BAC2026-S2-E04-S1",
-          "digest": "0d4e49b5d58950e0",
-          "primitives": [
-            "math_slot",
-            "structured_proof",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-3AS-M-BAC2026-S2-E04-S2",
-          "digest": "8328fb7456b54fa4",
-          "primitives": [
-            "math_slot",
-            "structured_proof",
             "math_slot"
           ],
           "hasSvg": false,
@@ -4724,247 +4632,132 @@
     "3AS-SE:published-bank": {
       "track": "3AS-SE",
       "pageKey": "3AS-SE:published-bank",
-      "itemCount": 21,
+      "itemCount": 14,
       "svgCount": 0,
-      "digest": "e43f92a637950b89",
+      "digest": "9edc88f9c8a09628",
       "items": [
         {
-          "itemId": "DZ-3AS-SE-BAC2026-S1-E01-S1",
-          "digest": "473169a83fdab70f",
+          "itemId": "DZ-3AS-SE-ATOMIC-001-S1",
+          "digest": "f77bf14ce3758c7d",
           "primitives": [
-            "math_slot",
+            "structured_proof"
+          ],
+          "hasSvg": false,
+          "hasSolutionSvg": false
+        },
+        {
+          "itemId": "DZ-3AS-SE-ATOMIC-002-S1",
+          "digest": "876340ce8ae995f0",
+          "primitives": [
             "math_slot"
           ],
           "hasSvg": false,
           "hasSolutionSvg": false
         },
         {
-          "itemId": "DZ-3AS-SE-BAC2026-S1-E01-S2",
-          "digest": "fc93dca83f479af9",
+          "itemId": "DZ-3AS-SE-ATOMIC-003-S1",
+          "digest": "b37656daca3d3e24",
           "primitives": [
-            "math_slot",
             "math_slot"
           ],
           "hasSvg": false,
           "hasSolutionSvg": false
         },
         {
-          "itemId": "DZ-3AS-SE-BAC2026-S1-E02-S1",
-          "digest": "670c705885eaea5a",
+          "itemId": "DZ-3AS-SE-ATOMIC-004-S1",
+          "digest": "806fc2c2a9ed3be7",
           "primitives": [
-            "structured_proof",
-            "structured_proof",
             "math_slot"
           ],
           "hasSvg": false,
           "hasSolutionSvg": false
         },
         {
-          "itemId": "DZ-3AS-SE-BAC2026-S1-E02-S2",
-          "digest": "fc0508a5e4b160ca",
+          "itemId": "DZ-3AS-SE-ATOMIC-005-S1",
+          "digest": "7098ae192c3f710e",
           "primitives": [
-            "structured_proof",
-            "structured_proof",
+            "structured_proof"
+          ],
+          "hasSvg": false,
+          "hasSolutionSvg": false
+        },
+        {
+          "itemId": "DZ-3AS-SE-ATOMIC-006-S1",
+          "digest": "b236a2374988e1a1",
+          "primitives": [
             "math_slot"
           ],
           "hasSvg": false,
           "hasSolutionSvg": false
         },
         {
-          "itemId": "DZ-3AS-SE-BAC2026-S1-E03-S1",
-          "digest": "e3fc42842e015d1e",
+          "itemId": "DZ-3AS-SE-ATOMIC-007-S1",
+          "digest": "c1a971217d840de6",
           "primitives": [
-            "structured_proof",
-            "math_slot",
-            "operations_list"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-3AS-SE-BAC2026-S1-E03-S2",
-          "digest": "57b09799118bd1be",
-          "primitives": [
-            "structured_proof",
-            "math_slot",
-            "operations_list"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-3AS-SE-BAC2026-S1-E04-S1",
-          "digest": "61d82286fca6a9d0",
-          "primitives": [
-            "math_slot",
-            "grid_table",
-            "structured_proof",
             "math_slot"
           ],
           "hasSvg": false,
           "hasSolutionSvg": false
         },
         {
-          "itemId": "DZ-3AS-SE-BAC2026-S1-E04-S2",
-          "digest": "8fa01e875fdcb245",
+          "itemId": "DZ-3AS-SE-ATOMIC-008-S1",
+          "digest": "0f3eed581be2baa6",
           "primitives": [
-            "math_slot",
-            "grid_table",
-            "structured_proof",
             "math_slot"
           ],
           "hasSvg": false,
           "hasSolutionSvg": false
         },
         {
-          "itemId": "DZ-3AS-SE-BAC2026-S2-E01-S1",
-          "digest": "f51c36a81469f08b",
+          "itemId": "DZ-3AS-SE-ATOMIC-009-S1",
+          "digest": "a4ed548fa28f7a66",
           "primitives": [
-            "math_slot",
-            "math_slot",
             "math_slot"
           ],
           "hasSvg": false,
           "hasSolutionSvg": false
         },
         {
-          "itemId": "DZ-3AS-SE-BAC2026-S2-E02-S1",
-          "digest": "5f63334985dc9522",
+          "itemId": "DZ-3AS-SE-ATOMIC-010-S1",
+          "digest": "4f93765066243315",
           "primitives": [
-            "math_slot",
             "math_slot"
           ],
           "hasSvg": false,
           "hasSolutionSvg": false
         },
         {
-          "itemId": "DZ-3AS-SE-BAC2026-S2-E03-S1",
-          "digest": "fc7c4137b69298f6",
+          "itemId": "DZ-3AS-SE-ATOMIC-011-S1",
+          "digest": "7e8f6e388be0233e",
           "primitives": [
-            "math_slot",
-            "structured_proof",
-            "math_slot",
-            "operations_list"
+            "structured_proof"
           ],
           "hasSvg": false,
           "hasSolutionSvg": false
         },
         {
-          "itemId": "DZ-3AS-SE-BAC2026-S2-E03-S2",
-          "digest": "00d97e8086734fa7",
+          "itemId": "DZ-3AS-SE-ATOMIC-012-S1",
+          "digest": "4a0f3901e7d1abc5",
           "primitives": [
-            "math_slot",
-            "structured_proof",
-            "math_slot",
-            "operations_list"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-3AS-SE-BAC2026-S2-E04-S1",
-          "digest": "b29022d5dce5f4e7",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot",
-            "math_slot",
             "math_slot"
           ],
           "hasSvg": false,
           "hasSolutionSvg": false
         },
         {
-          "itemId": "DZ-3AS-SE-BAC2026-S2-E04-S2",
-          "digest": "81de1f88c5b2e7e0",
+          "itemId": "DZ-3AS-SE-ATOMIC-013-S1",
+          "digest": "e0ea1ca91b39f9c5",
           "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot",
-            "math_slot",
             "math_slot"
           ],
           "hasSvg": false,
           "hasSolutionSvg": false
         },
         {
-          "itemId": "DZ-3AS-SE-T2-M01-E01-S1",
-          "digest": "12aac3321bd270a0",
+          "itemId": "DZ-3AS-SE-ATOMIC-014-S1",
+          "digest": "ecfd89f3bcbdf707",
           "primitives": [
-            "structured_proof",
-            "math_slot",
-            "structured_proof",
-            "operations_list"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-3AS-SE-T2-M01-E01-S2",
-          "digest": "8ad23e23e4fccac8",
-          "primitives": [
-            "structured_proof",
-            "math_slot",
-            "structured_proof",
-            "operations_list"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-3AS-SE-T2-M01-E02-S1",
-          "digest": "7ea5fa2379c266fa",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot",
-            "direct_svg"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-3AS-SE-T2-M01-E02-S2",
-          "digest": "4e25cc9ded8e165f",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot",
-            "direct_svg"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-3AS-SE-T2-M01-E03-S1",
-          "digest": "495761c95a495439",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot",
             "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-3AS-SE-T2-M01-E04-S1",
-          "digest": "f6416588ecbc67df",
-          "primitives": [
-            "math_slot",
-            "structured_proof",
-            "operations_list"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-3AS-SE-T2-M01-E04-S2",
-          "digest": "b5f64ec63761abdc",
-          "primitives": [
-            "math_slot",
-            "structured_proof",
-            "operations_list"
           ],
           "hasSvg": false,
           "hasSolutionSvg": false
@@ -4974,147 +4767,131 @@
     "3AS-TM:published-bank": {
       "track": "3AS-TM",
       "pageKey": "3AS-TM:published-bank",
-      "itemCount": 12,
+      "itemCount": 14,
       "svgCount": 0,
-      "digest": "239564f2846a394f",
+      "digest": "3b50fc2dd32825c7",
       "items": [
         {
-          "itemId": "DZ-3AS-TM-BAC2026-S1-E01-S1",
-          "digest": "1e0ba212aa7b02fe",
+          "itemId": "DZ-3AS-TM-ATOMIC-001-S1",
+          "digest": "9cbe0c0ceb15d27d",
           "primitives": [
-            "structured_proof",
-            "math_slot",
-            "operations_list"
+            "structured_proof"
           ],
           "hasSvg": false,
           "hasSolutionSvg": false
         },
         {
-          "itemId": "DZ-3AS-TM-BAC2026-S1-E01-S2",
-          "digest": "cfde4b06743bcaf1",
+          "itemId": "DZ-3AS-TM-ATOMIC-002-S1",
+          "digest": "987a79a2315be5ec",
           "primitives": [
-            "structured_proof",
-            "math_slot",
-            "operations_list"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-3AS-TM-BAC2026-S1-E02-S1",
-          "digest": "5b84b9dba8739dc2",
-          "primitives": [
-            "math_slot",
             "math_slot"
           ],
           "hasSvg": false,
           "hasSolutionSvg": false
         },
         {
-          "itemId": "DZ-3AS-TM-BAC2026-S1-E03-S1",
-          "digest": "c16b9dd89e06b947",
+          "itemId": "DZ-3AS-TM-ATOMIC-003-S1",
+          "digest": "00189664d8a89746",
           "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot",
             "math_slot"
           ],
           "hasSvg": false,
           "hasSolutionSvg": false
         },
         {
-          "itemId": "DZ-3AS-TM-BAC2026-S1-E03-S2",
-          "digest": "30b37959aa48a1fd",
+          "itemId": "DZ-3AS-TM-ATOMIC-004-S1",
+          "digest": "2ab42ff321ea6322",
           "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot",
             "math_slot"
           ],
           "hasSvg": false,
           "hasSolutionSvg": false
         },
         {
-          "itemId": "DZ-3AS-TM-BAC2026-S1-E04-S1",
-          "digest": "0581d6c3f60936c7",
+          "itemId": "DZ-3AS-TM-ATOMIC-005-S1",
+          "digest": "8291301ea63c799d",
           "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot",
-            "direct_svg",
+            "structured_proof"
+          ],
+          "hasSvg": false,
+          "hasSolutionSvg": false
+        },
+        {
+          "itemId": "DZ-3AS-TM-ATOMIC-006-S1",
+          "digest": "33a827a93cd90575",
+          "primitives": [
             "math_slot"
           ],
           "hasSvg": false,
           "hasSolutionSvg": false
         },
         {
-          "itemId": "DZ-3AS-TM-BAC2026-S1-E04-S2",
-          "digest": "6999e423f45239fc",
+          "itemId": "DZ-3AS-TM-ATOMIC-007-S1",
+          "digest": "18df1b4297bc6bbc",
           "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot",
-            "direct_svg",
             "math_slot"
           ],
           "hasSvg": false,
           "hasSolutionSvg": false
         },
         {
-          "itemId": "DZ-3AS-TM-BAC2026-S2-E01-S1",
-          "digest": "e1df1309056bff2b",
+          "itemId": "DZ-3AS-TM-ATOMIC-008-S1",
+          "digest": "033f2faed0833672",
           "primitives": [
-            "math_slot",
-            "structured_proof",
-            "operations_list"
+            "direct_svg"
           ],
           "hasSvg": false,
           "hasSolutionSvg": false
         },
         {
-          "itemId": "DZ-3AS-TM-BAC2026-S2-E02-S1",
-          "digest": "5e3788a789e8bdac",
+          "itemId": "DZ-3AS-TM-ATOMIC-009-S1",
+          "digest": "70b1e86e4c8fe4ab",
           "primitives": [
-            "math_slot",
             "math_slot"
           ],
           "hasSvg": false,
           "hasSolutionSvg": false
         },
         {
-          "itemId": "DZ-3AS-TM-BAC2026-S2-E03-S1",
-          "digest": "ea75aaad80efeae6",
+          "itemId": "DZ-3AS-TM-ATOMIC-010-S1",
+          "digest": "e006141fec942782",
           "primitives": [
-            "math_slot",
-            "math_slot",
             "math_slot"
           ],
           "hasSvg": false,
           "hasSolutionSvg": false
         },
         {
-          "itemId": "DZ-3AS-TM-BAC2026-S2-E04-S1",
-          "digest": "3debe8d66b87f06e",
+          "itemId": "DZ-3AS-TM-ATOMIC-011-S1",
+          "digest": "0dee2c1db2f6654a",
           "primitives": [
-            "math_slot",
-            "structured_proof",
-            "math_slot",
-            "structured_proof",
-            "structured_proof",
             "math_slot"
           ],
           "hasSvg": false,
           "hasSolutionSvg": false
         },
         {
-          "itemId": "DZ-3AS-TM-BAC2026-S2-E04-S2",
-          "digest": "c6a4bb469e7ff0ac",
+          "itemId": "DZ-3AS-TM-ATOMIC-012-S1",
+          "digest": "7d8bebce4560dc5c",
           "primitives": [
-            "math_slot",
-            "structured_proof",
-            "math_slot",
-            "structured_proof",
-            "structured_proof",
+            "math_slot"
+          ],
+          "hasSvg": false,
+          "hasSolutionSvg": false
+        },
+        {
+          "itemId": "DZ-3AS-TM-ATOMIC-013-S1",
+          "digest": "7bf5f81b793fe0d5",
+          "primitives": [
+            "math_slot"
+          ],
+          "hasSvg": false,
+          "hasSolutionSvg": false
+        },
+        {
+          "itemId": "DZ-3AS-TM-ATOMIC-014-S1",
+          "digest": "a74ba2756e343b89",
+          "primitives": [
             "math_slot"
           ],
           "hasSvg": false,

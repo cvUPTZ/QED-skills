@@ -46,6 +46,20 @@ import {
   type AdminResolutionStatus,
   type TeacherAuditVerdict,
 } from './teacherAuditStore.js';
+import { defaultAdaptive4amStore } from './adaptive4amStore.js';
+import {
+  ADAPTIVE_ENGINE_VERSION,
+  PILOT_BANK_4AM,
+  buildClassTeacherOverview,
+  buildPilotLogsCsv,
+  isAdaptive4amEnabled,
+  isValidPseudonymousStudentId,
+  isValidSessionId,
+  markOpenAnswerAppendOnly,
+  normalizeClassId,
+  validateResponsePayload,
+  type Response as Adaptive4amResponse,
+} from '../src/lib/adaptive4am/index.js';
 import {
   bindOrVerifyGrantDevice,
   createTextbookGrant,
@@ -913,6 +927,285 @@ export function createApiApp(): Express {
   // Path-param endpoints (backward-compatible)
   app.get('/api/diag/sessions/:token', diagActionLimiter, handleGetSession);
   app.post('/api/diag/sessions/:token/action', diagActionLimiter, handleSessionAction);
+
+  // --------------------------------------------------------------------------
+  // Adaptive 4AM Append-Only Session Storage (Flag-Gated: off by default)
+  // --------------------------------------------------------------------------
+  const requireAdaptive4amFlag = (req: Request, res: Response, next: NextFunction) => {
+    const queryFlag = typeof req.query.adaptive4am === 'string' ? req.query.adaptive4am : '';
+    const headerFlag = typeof req.headers['x-qed-adaptive4am'] === 'string'
+      ? req.headers['x-qed-adaptive4am']
+      : '';
+    const enabled = isAdaptive4amEnabled({
+      search: queryFlag ? `?adaptive4am=${encodeURIComponent(queryFlag)}` : '',
+      envValue: headerFlag || process.env.ADAPTIVE_4AM,
+      storage: null,
+    });
+    if (!enabled) {
+      res.status(404).json({ error: 'Adaptive 4AM flow is disabled.' });
+      return;
+    }
+    next();
+  };
+
+  app.post(
+    '/api/adaptive4am/sessions',
+    diagSessionLimiter,
+    requireAdaptive4amFlag,
+    async (req: Request, res: Response) => {
+      try {
+        const body = (req.body && typeof req.body === 'object' ? req.body : {}) as Record<string, unknown>;
+        const itemBankVersion =
+          typeof body.itemBankVersion === 'string' ? body.itemBankVersion.trim() : '';
+        if (!itemBankVersion) {
+          res.status(400).json({ error: 'itemBankVersion is required.' });
+          return;
+        }
+        const studentPseudoId =
+          typeof body.studentPseudoId === 'string' && body.studentPseudoId.trim()
+            ? body.studentPseudoId.trim()
+            : undefined;
+        if (studentPseudoId && !isValidPseudonymousStudentId(studentPseudoId)) {
+          res.status(400).json({ error: 'Invalid pseudonymous student ID format.' });
+          return;
+        }
+        const sessionId =
+          typeof body.sessionId === 'string' && body.sessionId.trim()
+            ? body.sessionId.trim()
+            : undefined;
+        if (sessionId && !isValidSessionId(sessionId)) {
+          res.status(400).json({ error: 'Invalid sessionId format.' });
+          return;
+        }
+        const classId =
+          typeof body.classId === 'string' && body.classId.trim()
+            ? body.classId.trim().slice(0, 64)
+            : undefined;
+        const engineVersion =
+          typeof body.engineVersion === 'string' && body.engineVersion.trim()
+            ? body.engineVersion.trim().slice(0, 32)
+            : ADAPTIVE_ENGINE_VERSION;
+
+        const record = await defaultAdaptive4amStore.createSession({
+          track: '4AM',
+          sessionId,
+          itemBankVersion: itemBankVersion.slice(0, 64),
+          engineVersion,
+          studentPseudoId,
+          classId,
+        });
+        res.status(201).json(record);
+      } catch (err) {
+        res.status(400).json({
+          error: err instanceof Error ? err.message : 'Unable to create adaptive session.',
+        });
+      }
+    }
+  );
+
+  app.get(
+    '/api/adaptive4am/sessions/:sessionId',
+    diagActionLimiter,
+    requireAdaptive4amFlag,
+    async (req: Request, res: Response) => {
+      const sessionId = String(req.params.sessionId || '').trim();
+      if (!isValidSessionId(sessionId)) {
+        res.status(400).json({ error: 'Invalid sessionId format.' });
+        return;
+      }
+      const record = await defaultAdaptive4amStore.getSession(sessionId);
+      if (!record) {
+        res.status(404).json({ error: 'Adaptive session not found.' });
+        return;
+      }
+      res.json(record);
+    }
+  );
+
+  app.post(
+    '/api/adaptive4am/sessions/:sessionId/responses',
+    diagActionLimiter,
+    requireAdaptive4amFlag,
+    async (req: Request, res: Response) => {
+      const sessionId = String(req.params.sessionId || '').trim();
+      if (!isValidSessionId(sessionId)) {
+        res.status(400).json({ error: 'Invalid sessionId format.' });
+        return;
+      }
+      const payload = req.body as Adaptive4amResponse;
+      const validationError = validateResponsePayload(payload);
+      if (validationError) {
+        res.status(400).json({ error: validationError });
+        return;
+      }
+      try {
+        const updated = await defaultAdaptive4amStore.appendResponse(sessionId, payload);
+        res.json(updated);
+      } catch (err) {
+        const msg = err instanceof Error ? err.message : 'Unable to append response.';
+        const status = msg.includes('not found') ? 404 : 400;
+        res.status(status).json({ error: msg });
+      }
+    }
+  );
+
+  // Adaptive 4AM Teacher View & Pilot Logs (Flag-Gated + Server-Verified Teacher Auth + Class Scoped)
+  const requireAdaptiveTeacherAuth = async (
+    req: Request,
+    res: Response,
+    next: NextFunction
+  ): Promise<void> => {
+    const access = await verifyTextbookRequestAccess(req);
+    const allowed =
+      access.authorized &&
+      (access.role === 'admin' ||
+        access.scopes.includes('diagnostic') ||
+        access.scopes.includes('qa_review'));
+    if (!allowed) {
+      res.status(403).json({
+        error: 'عرض نتائج القسم وتصحيح الإجابات المفتوحة مخصّص للأساتذة المصرّح لهم فقط.',
+      });
+      return;
+    }
+    next();
+  };
+
+  app.get(
+    '/api/adaptive4am/teacher/classes',
+    diagActionLimiter,
+    requireAdaptive4amFlag,
+    requireAdaptiveTeacherAuth,
+    async (_req: Request, res: Response) => {
+      try {
+        const sessions = await defaultAdaptive4amStore.listSessions({ track: '4AM' });
+        const counts = new Map<string, number>();
+        for (const s of sessions) {
+          const cid = normalizeClassId(s.classId);
+          if (!cid) continue;
+          counts.set(cid, (counts.get(cid) ?? 0) + 1);
+        }
+        const classes = Array.from(counts.entries())
+          .map(([classId, sessionCount]) => ({ classId, sessionCount }))
+          .sort((a, b) => a.classId.localeCompare(b.classId));
+        res.json({ classes });
+      } catch {
+        res.status(500).json({ error: 'تعذّر تحميل قائمة الأقسام.' });
+      }
+    }
+  );
+
+  app.get(
+    '/api/adaptive4am/teacher/overview',
+    diagActionLimiter,
+    requireAdaptive4amFlag,
+    requireAdaptiveTeacherAuth,
+    async (req: Request, res: Response) => {
+      const classId = normalizeClassId(
+        typeof req.query.classId === 'string' ? req.query.classId : ''
+      );
+      if (!classId) {
+        res.status(400).json({ error: 'رمز القسم (classId) مطلوب لحصر النتائج في قسم واحد.' });
+        return;
+      }
+      try {
+        const sessions = await defaultAdaptive4amStore.listSessions({ track: '4AM', classId });
+        const overview = buildClassTeacherOverview(sessions, PILOT_BANK_4AM, classId);
+        res.json(overview);
+      } catch {
+        res.status(500).json({ error: 'تعذّر تحميل إحصاءات القسم.' });
+      }
+    }
+  );
+
+  app.post(
+    '/api/adaptive4am/teacher/mark',
+    diagActionLimiter,
+    requireAdaptive4amFlag,
+    requireAdaptiveTeacherAuth,
+    async (req: Request, res: Response) => {
+      const body = (req.body && typeof req.body === 'object' ? req.body : {}) as Record<
+        string,
+        unknown
+      >;
+      const classId = normalizeClassId(typeof body.classId === 'string' ? body.classId : '');
+      const sessionId = typeof body.sessionId === 'string' ? body.sessionId.trim() : '';
+      const itemId = typeof body.itemId === 'string' ? body.itemId.trim() : '';
+      const correct = body.correct;
+
+      if (!classId) {
+        res.status(400).json({ error: 'رمز القسم (classId) مطلوب.' });
+        return;
+      }
+      if (!isValidSessionId(sessionId)) {
+        res.status(400).json({ error: 'معرّف الجلسة غير صالح.' });
+        return;
+      }
+      if (!itemId || itemId.length > 64) {
+        res.status(400).json({ error: 'معرّف السؤال غير صالح.' });
+        return;
+      }
+      if (typeof correct !== 'boolean') {
+        res.status(400).json({ error: 'حكم الأستاذ يجب أن يكون صحيحاً أو خاطئاً (boolean).' });
+        return;
+      }
+
+      const existing = await defaultAdaptive4amStore.getSession(sessionId);
+      if (!existing) {
+        res.status(404).json({ error: 'الجلسة غير موجودة.' });
+        return;
+      }
+      if (normalizeClassId(existing.classId) !== classId) {
+        res.status(403).json({ error: 'لا يمكن تصحيح جلسة خارج نطاق القسم المحدّد.' });
+        return;
+      }
+
+      try {
+        const nextRecord = markOpenAnswerAppendOnly(existing, PILOT_BANK_4AM, {
+          itemId,
+          correct,
+          expectedClassId: classId,
+        });
+        const appended = nextRecord.responses[nextRecord.responses.length - 1];
+        const saved = await defaultAdaptive4amStore.appendResponse(sessionId, appended);
+        res.json({ ok: true, session: saved });
+      } catch (err) {
+        res.status(400).json({
+          error: err instanceof Error ? err.message : 'تعذّر تسجيل تصحيح الأستاذ.',
+        });
+      }
+    }
+  );
+
+  app.get(
+    '/api/adaptive4am/teacher/pilot-logs.csv',
+    diagActionLimiter,
+    requireAdaptive4amFlag,
+    requireAdaptiveTeacherAuth,
+    async (req: Request, res: Response) => {
+      const classId = normalizeClassId(
+        typeof req.query.classId === 'string' ? req.query.classId : ''
+      );
+      if (!classId) {
+        res.status(400).json({ error: 'رمز القسم (classId) مطلوب لتصدير سجل التجربة.' });
+        return;
+      }
+      try {
+        const sessions = await defaultAdaptive4amStore.listSessions({ track: '4AM', classId });
+        const csv = buildPilotLogsCsv(sessions, PILOT_BANK_4AM, classId);
+        const safeSlug = classId.replace(/[^A-Za-z0-9_-]/g, '_') || 'class';
+        res.setHeader('Content-Type', 'text/csv; charset=utf-8');
+        res.setHeader(
+          'Content-Disposition',
+          `attachment; filename="qed-4am-pilot-${safeSlug}.csv"`
+        );
+        res.setHeader('Cache-Control', 'no-store');
+        res.setHeader('X-Content-Type-Options', 'nosniff');
+        res.send(`\uFEFF${csv}`);
+      } catch {
+        res.status(500).json({ error: 'تعذّر تصدير ملف CSV.' });
+      }
+    }
+  );
 
   // --------------------------------------------------------------------------
   // Educator Studio Authentication & Protected Routes
