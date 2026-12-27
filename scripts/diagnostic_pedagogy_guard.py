@@ -17,7 +17,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 BANK_PATH = ROOT / "server" / "data" / "diagnostic_runner.json"
 
-PARTS_RE = re.compile(r"ج\s*1\s*:.*ج\s*2\s*:", re.S)
+PARTS_RE = re.compile(
+    r"ج\s*1\s*:.*ج\s*2\s*:|الجزء\s*(?:الأول|1)\s*:.*الجزء\s*(?:الثاني|2)\s*:",
+    re.S,
+)
+LATEX_SPAN_RE = re.compile(r"\$\$[\s\S]+?\$\$|\$[^$\n]+?\$")
 NUMBERED_SUBQ_RE = re.compile(r"(?:^|[\s،.\n])([1-9])\s*[\)\.]")
 FIG_MENTION_RE = re.compile(
     r"التمثيل البياني|\(C_?f\)|الشكل المقابل|الشكل المرفق|المنحنى البياني|البيان المقابل"
@@ -44,7 +48,9 @@ def audit_step(st: dict) -> list[tuple[str, str]]:
         issues.append(("COMPOUND_MULTI_PART", "يدمج جزأين (ج1 و ج2) في بند تشخيصي واحد"))
 
     # 2. Chained numbered exam questions (3+ numbered parts in one diagnostic item)
-    nums = set(NUMBERED_SUBQ_RE.findall(stmt))
+    # Strip LaTeX math spans so algebraic factors like (x - 1)(x - 3)/(x - 2)^2 don't falsely match "1)", "2)", "3)"
+    stmt_prose = LATEX_SPAN_RE.sub(" ", stmt)
+    nums = set(NUMBERED_SUBQ_RE.findall(stmt_prose))
     if len(nums) >= 3:
         issues.append(
             (

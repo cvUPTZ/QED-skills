@@ -1,17 +1,35 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-25T16:03:04.350Z",
+  "generatedAt": "2026-12-26T19:57:20.381Z",
   "pages": {
     "1AP:published-bank": {
       "track": "1AP",
       "pageKey": "1AP:published-bank",
       "itemCount": 27,
-      "svgCount": 1,
-      "digest": "162e5c6f2a221b08",
+      "svgCount": 0,
+      "digest": "ac71992bf71a8aa5",
       "items": [
         {
+          "itemId": "DZ-1AP-ATOMIC-1AP-034-S1",
+          "digest": "ae557e1e351724c3",
+          "primitives": [
+            "math_slot"
+          ],
+          "hasSvg": false,
+          "hasSolutionSvg": false
+        },
+        {
+          "itemId": "DZ-1AP-ATOMIC-1AP-041-S1",
+          "digest": "ba40a5efe223b470",
+          "primitives": [
+            "math_slot"
+          ],
+          "hasSvg": false,
+          "hasSolutionSvg": false
+        },
+        {
           "itemId": "DZ-1AP-T1-M10-E01-S1",
-          "digest": "2f4a8a0464166f8e",
+          "digest": "54d325b15a8c8f53",
           "primitives": [
             "operations_list",
             "math_slot"
@@ -21,7 +39,7 @@
         },
         {
           "itemId": "DZ-1AP-T1-M10-E02-S1",
-          "digest": "1a2133007996d543",
+          "digest": "f8be0efb5087079f",
           "primitives": [
             "math_slot"
           ],
@@ -30,7 +48,7 @@
         },
         {
           "itemId": "DZ-1AP-T1-M10-E03-S1",
-          "digest": "c49b2f26b2065488",
+          "digest": "a465a98eadbf4c79",
           "primitives": [
             "select_order",
             "math_slot"
@@ -40,7 +58,7 @@
         },
         {
           "itemId": "DZ-1AP-T1-M10-E04-S1",
-          "digest": "10ae466fc727edef",
+          "digest": "e3dfbc973ea6b8b9",
           "primitives": [
             "math_slot",
             "math_slot"
@@ -49,17 +67,8 @@
           "hasSolutionSvg": false
         },
         {
-          "itemId": "DZ-1AP-T2-A01-S1",
-          "digest": "b43d2ee3d75eb889",
-          "primitives": [
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
           "itemId": "DZ-1AP-T2-M01-E01-S1",
-          "digest": "0f7ff70f6d6b7304",
+          "digest": "c1b8f50d1ab47ff6",
           "primitives": [
             "math_slot"
           ],
@@ -68,16 +77,16 @@
         },
         {
           "itemId": "DZ-1AP-T2-M01-E02-S1",
-          "digest": "8d05eac5984f26e6",
+          "digest": "4445626e1e630c1b",
           "primitives": [
             "grid_table"
           ],
-          "hasSvg": true,
-          "hasSolutionSvg": true
+          "hasSvg": false,
+          "hasSolutionSvg": false
         },
         {
           "itemId": "DZ-1AP-T2-M01-E03-S1",
-          "digest": "f74dbd1d6b18d496",
+          "digest": "ed0f992ebef60f27",
           "primitives": [
             "math_slot"
           ],
@@ -86,7 +95,7 @@
         },
         {
           "itemId": "DZ-1AP-T2-M01-E04-S1",
-          "digest": "eedc9abdba782de3",
+          "digest": "48b6b41e8b16aa00",
           "primitives": [
             "math_slot"
           ],
@@ -95,7 +104,7 @@
         },
         {
           "itemId": "DZ-1AP-T2-M01-E06-S1",
-          "digest": "c5774b7d4ff35572",
+          "digest": "71848f915d5c2db4",
           "primitives": [
             "math_slot"
           ],
@@ -104,7 +113,7 @@
         },
         {
           "itemId": "DZ-1AP-T2-M02A-E01-S1",
-          "digest": "83dcd5d92cf05640",
+          "digest": "eab978eb14f3c651",
           "primitives": [
             "math_slot"
           ],
@@ -113,7 +122,7 @@
         },
         {
           "itemId": "DZ-1AP-T2-M02A-E02-S1",
-          "digest": "835c43e5fb394428",
+          "digest": "38ca740bcc40b251",
           "primitives": [
             "grid_table"
           ],
@@ -122,7 +131,7 @@
         },
         {
           "itemId": "DZ-1AP-T2-M02A-E03-S1",
-          "digest": "a46d83be23a7540a",
+          "digest": "efdd50a47a5794c5",
           "primitives": [
             "math_slot"
           ],
@@ -131,7 +140,7 @@
         },
         {
           "itemId": "DZ-1AP-T2-M02A-E04-S1",
-          "digest": "4167cae5718af2da",
+          "digest": "58ef0a544fc61cc6",
           "primitives": [
             "math_slot"
           ],
@@ -140,7 +149,7 @@
         },
         {
           "itemId": "DZ-1AP-T2-M02B-E01-S1",
-          "digest": "987f77dc60b5b33f",
+          "digest": "ddff6bb5131df4a1",
           "primitives": [
             "grid_table"
           ],
@@ -149,7 +158,7 @@
         },
         {
           "itemId": "DZ-1AP-T2-M02B-E02-S1",
-          "digest": "d6e8734c3457e7e0",
+          "digest": "8bda2fad03818537",
           "primitives": [
             "math_slot"
           ],
@@ -158,7 +167,7 @@
         },
         {
           "itemId": "DZ-1AP-T2-M02B-E03-S1",
-          "digest": "ed017b4643aeb66f",
+          "digest": "b7a30cc2adae2dee",
           "primitives": [
             "math_slot"
           ],
@@ -167,7 +176,7 @@
         },
         {
           "itemId": "DZ-1AP-T2-M02B-E04-S1",
-          "digest": "1fac98993a123ac4",
+          "digest": "8291954401a7dd96",
           "primitives": [
             "math_slot"
           ],
@@ -176,7 +185,7 @@
         },
         {
           "itemId": "DZ-1AP-T2-M02C-E01-S1",
-          "digest": "0bca23add6eb8cff",
+          "digest": "ef7c45186579c791",
           "primitives": [
             "operations_list"
           ],
@@ -185,7 +194,7 @@
         },
         {
           "itemId": "DZ-1AP-T2-M02C-E02-S1",
-          "digest": "b447da093fb877ec",
+          "digest": "73fa4e4a26ac2e86",
           "primitives": [
             "operations_list"
           ],
@@ -194,7 +203,7 @@
         },
         {
           "itemId": "DZ-1AP-T2-M02C-E03-S1",
-          "digest": "3bb78fd79e6f77de",
+          "digest": "d855c9243ed47d25",
           "primitives": [
             "math_slot"
           ],
@@ -203,16 +212,7 @@
         },
         {
           "itemId": "DZ-1AP-T2-M02C-E04-S1",
-          "digest": "90fc2a64be597778",
-          "primitives": [
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-1AP-T3-A01-S1",
-          "digest": "be02101f56b26619",
+          "digest": "e478b06a7c0fe485",
           "primitives": [
             "math_slot"
           ],
@@ -221,7 +221,7 @@
         },
         {
           "itemId": "DZ-1AP-T3-D01-E01-S1",
-          "digest": "27ec8b58b0ec3c4e",
+          "digest": "9b29eff50dd9ed73",
           "primitives": [
             "math_slot",
             "math_slot"
@@ -231,7 +231,7 @@
         },
         {
           "itemId": "DZ-1AP-T3-D01-E02-S1",
-          "digest": "b22efb99e97c4e92",
+          "digest": "feb0794c8be4237d",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -242,7 +242,7 @@
         },
         {
           "itemId": "DZ-1AP-T3-D01-E03-S1",
-          "digest": "2692f48e74252172",
+          "digest": "b495a245f265c4f5",
           "primitives": [
             "select_order",
             "select_order",
@@ -253,7 +253,7 @@
         },
         {
           "itemId": "DZ-1AP-T3-D01-E04-S1",
-          "digest": "9ff5683829efa8a5",
+          "digest": "7ab67e6331363586",
           "primitives": [
             "math_slot",
             "math_slot"
@@ -268,11 +268,11 @@
       "pageKey": "2AP:published-bank",
       "itemCount": 21,
       "svgCount": 0,
-      "digest": "0137c22c599dea9a",
+      "digest": "d0fad352daed7473",
       "items": [
         {
-          "itemId": "DZ-2AP-T1-A01-S1",
-          "digest": "2a68fbc65b726d8c",
+          "itemId": "DZ-2AP-ATOMIC-2AP-003-S1",
+          "digest": "9b0dc30a9e54ad24",
           "primitives": [
             "math_slot"
           ],
@@ -281,7 +281,7 @@
         },
         {
           "itemId": "DZ-2AP-T1-M01-E01-S1",
-          "digest": "866eb799cae16eef",
+          "digest": "f5508aa8fff9d821",
           "primitives": [
             "math_slot",
             "math_slot"
@@ -291,7 +291,7 @@
         },
         {
           "itemId": "DZ-2AP-T1-M01-E02-S1",
-          "digest": "9f0cde3751ccf374",
+          "digest": "73cb4fdd45b6d5fb",
           "primitives": [
             "math_slot",
             "math_slot"
@@ -301,7 +301,7 @@
         },
         {
           "itemId": "DZ-2AP-T1-M01-E03-S1",
-          "digest": "476ecf7cefcee62f",
+          "digest": "7c6b560ec0817da1",
           "primitives": [
             "math_slot"
           ],
@@ -310,7 +310,7 @@
         },
         {
           "itemId": "DZ-2AP-T1-M01-E04-S1",
-          "digest": "a7e4e335384b17b7",
+          "digest": "5c0548ac5156574d",
           "primitives": [
             "direct_svg"
           ],
@@ -319,7 +319,7 @@
         },
         {
           "itemId": "DZ-2AP-T1-M04-E01-S1",
-          "digest": "a703f0d5818f97ee",
+          "digest": "097833adf1715eed",
           "primitives": [
             "math_slot",
             "math_slot"
@@ -329,7 +329,7 @@
         },
         {
           "itemId": "DZ-2AP-T1-M04-E02-S1",
-          "digest": "032aaecf26321ce9",
+          "digest": "9f003349a8a014bf",
           "primitives": [
             "math_slot",
             "math_slot"
@@ -339,7 +339,7 @@
         },
         {
           "itemId": "DZ-2AP-T1-M04-E03-S1",
-          "digest": "4fae374eee764dd1",
+          "digest": "52dc9bfe3a75a308",
           "primitives": [
             "math_slot"
           ],
@@ -348,7 +348,7 @@
         },
         {
           "itemId": "DZ-2AP-T1-M04-E04-S1",
-          "digest": "48561524fbcd50fe",
+          "digest": "5b0eda15ceb13acb",
           "primitives": [
             "math_slot"
           ],
@@ -357,7 +357,7 @@
         },
         {
           "itemId": "DZ-2AP-T1-M06-E01-S1",
-          "digest": "bf883a1a9f9fef94",
+          "digest": "3e1379b2401c74f1",
           "primitives": [
             "math_slot",
             "math_slot"
@@ -367,7 +367,7 @@
         },
         {
           "itemId": "DZ-2AP-T1-M06-E02-S1",
-          "digest": "b1cea861d696afc5",
+          "digest": "47ef9e7c803a6750",
           "primitives": [
             "math_slot",
             "select_order"
@@ -377,7 +377,7 @@
         },
         {
           "itemId": "DZ-2AP-T1-M06-E03-S1",
-          "digest": "561b422e0ae71936",
+          "digest": "4028de9b3ba83ca8",
           "primitives": [
             "math_slot"
           ],
@@ -386,7 +386,7 @@
         },
         {
           "itemId": "DZ-2AP-T1-M06-E04-S1",
-          "digest": "6de27052c6c91046",
+          "digest": "16827bab2f0cfbd8",
           "primitives": [
             "direct_svg"
           ],
@@ -395,7 +395,7 @@
         },
         {
           "itemId": "DZ-2AP-T3-D01-E01-S1",
-          "digest": "7c48c2c0d150f8c4",
+          "digest": "f3561ea65819752f",
           "primitives": [
             "math_slot"
           ],
@@ -404,7 +404,7 @@
         },
         {
           "itemId": "DZ-2AP-T3-D01-E02-S1",
-          "digest": "3cb405aac78cce73",
+          "digest": "5affa16963a8feca",
           "primitives": [
             "operations_list"
           ],
@@ -413,7 +413,7 @@
         },
         {
           "itemId": "DZ-2AP-T3-D01-E03-S1",
-          "digest": "c1be288ef91c41e1",
+          "digest": "d848d6e835de0c74",
           "primitives": [
             "math_slot"
           ],
@@ -422,7 +422,7 @@
         },
         {
           "itemId": "DZ-2AP-T3-D01-E04-S1",
-          "digest": "e3b126bde6782b30",
+          "digest": "f647f7994132595b",
           "primitives": [
             "select_order",
             "select_order"
@@ -432,7 +432,7 @@
         },
         {
           "itemId": "DZ-2AP-T3-M01-E01-S1",
-          "digest": "76ffdbd4956485fc",
+          "digest": "a16e43ffb3608657",
           "primitives": [
             "math_slot",
             "math_slot"
@@ -442,7 +442,7 @@
         },
         {
           "itemId": "DZ-2AP-T3-M01-E02-S1",
-          "digest": "cb48695b4774320b",
+          "digest": "5c5f412fa1b4fd1d",
           "primitives": [
             "math_slot"
           ],
@@ -451,7 +451,7 @@
         },
         {
           "itemId": "DZ-2AP-T3-M01-E03-S1",
-          "digest": "9ed88605081303c3",
+          "digest": "e363869e623c3fc3",
           "primitives": [
             "math_slot"
           ],
@@ -460,7 +460,7 @@
         },
         {
           "itemId": "DZ-2AP-T3-M01-E04-S1",
-          "digest": "24db1dcdff7af8fc",
+          "digest": "2f781411672fbd9d",
           "primitives": [
             "grid_table",
             "math_slot",
@@ -477,13 +477,30 @@
       "pageKey": "3AP:published-bank",
       "itemCount": 19,
       "svgCount": 0,
-      "digest": "d769b9f7b49e7ad6",
+      "digest": "9dfd890b73682e6a",
       "items": [
         {
-          "itemId": "DZ-3AP-T1-A01-S1",
-          "digest": "f625275f15c4c4a8",
+          "itemId": "DZ-3AP-ATOMIC-3AP-003-S1",
+          "digest": "6221dedb0c164934",
           "primitives": [
-            "math_slot",
+            "math_slot"
+          ],
+          "hasSvg": false,
+          "hasSolutionSvg": false
+        },
+        {
+          "itemId": "DZ-3AP-ATOMIC-3AP-012-S1",
+          "digest": "1803a09960dbe8f6",
+          "primitives": [
+            "math_slot"
+          ],
+          "hasSvg": false,
+          "hasSolutionSvg": false
+        },
+        {
+          "itemId": "DZ-3AP-ATOMIC-3AP-013-S1",
+          "digest": "ca682c414adb5d88",
+          "primitives": [
             "math_slot"
           ],
           "hasSvg": false,
@@ -491,7 +508,7 @@
         },
         {
           "itemId": "DZ-3AP-T1-M03-E01-S1",
-          "digest": "a8769c6ec3179b51",
+          "digest": "1161f6911fe960ee",
           "primitives": [
             "math_slot"
           ],
@@ -500,7 +517,7 @@
         },
         {
           "itemId": "DZ-3AP-T1-M03-E02-S1",
-          "digest": "142312782b50e467",
+          "digest": "35999b885d2c9c18",
           "primitives": [
             "operations_list"
           ],
@@ -509,7 +526,7 @@
         },
         {
           "itemId": "DZ-3AP-T1-M03-E03-S1",
-          "digest": "a4a2ae8c0af6f8d6",
+          "digest": "dfbce733fa521ac6",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -520,7 +537,7 @@
         },
         {
           "itemId": "DZ-3AP-T1-M03-E04-S1",
-          "digest": "e5514519f4444e05",
+          "digest": "429d914c70091f14",
           "primitives": [
             "direct_svg"
           ],
@@ -528,17 +545,8 @@
           "hasSolutionSvg": false
         },
         {
-          "itemId": "DZ-3AP-T2-A01-S1",
-          "digest": "8d65f584f9a858db",
-          "primitives": [
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
           "itemId": "DZ-3AP-T2-D01-E01-S1",
-          "digest": "8ab27ce8863d3632",
+          "digest": "1e677a4dc3230f33",
           "primitives": [
             "math_slot"
           ],
@@ -547,7 +555,7 @@
         },
         {
           "itemId": "DZ-3AP-T2-D01-E02-S1",
-          "digest": "d2c1929ce9967805",
+          "digest": "7b71f84c36c55aab",
           "primitives": [
             "math_slot"
           ],
@@ -556,7 +564,7 @@
         },
         {
           "itemId": "DZ-3AP-T2-D01-E03-S1",
-          "digest": "7769ded072feeb37",
+          "digest": "a0a9032af21fd8a4",
           "primitives": [
             "math_slot"
           ],
@@ -565,7 +573,7 @@
         },
         {
           "itemId": "DZ-3AP-T2-D01-E04-S1",
-          "digest": "ebb79bac2afa0578",
+          "digest": "266edc2beee2600e",
           "primitives": [
             "select_order"
           ],
@@ -574,7 +582,7 @@
         },
         {
           "itemId": "DZ-3AP-T2-M02-E01-S1",
-          "digest": "bcf0ac897f9a77d7",
+          "digest": "8856bc06315e57c4",
           "primitives": [
             "math_slot"
           ],
@@ -583,7 +591,7 @@
         },
         {
           "itemId": "DZ-3AP-T2-M02-E02-S1",
-          "digest": "78261722b241e56d",
+          "digest": "ac7ae2ddb0c5ddee",
           "primitives": [
             "direct_svg"
           ],
@@ -592,7 +600,7 @@
         },
         {
           "itemId": "DZ-3AP-T2-M02-E03-S1",
-          "digest": "2971be816ac27c32",
+          "digest": "df8cd04f32b8d5c0",
           "primitives": [
             "operations_list"
           ],
@@ -601,7 +609,7 @@
         },
         {
           "itemId": "DZ-3AP-T2-M02-E04-S1",
-          "digest": "f9019347204b9a49",
+          "digest": "4d68e28e3c384b7e",
           "primitives": [
             "grid_table"
           ],
@@ -609,19 +617,8 @@
           "hasSolutionSvg": false
         },
         {
-          "itemId": "DZ-3AP-T3-A01-S1",
-          "digest": "3510d1aac0c058b0",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
           "itemId": "DZ-3AP-T3-M01-E01-S1",
-          "digest": "2423da3e1841b058",
+          "digest": "0ee748f0e30007e2",
           "primitives": [
             "math_slot",
             "math_slot"
@@ -631,7 +628,7 @@
         },
         {
           "itemId": "DZ-3AP-T3-M01-E02-S1",
-          "digest": "54c8d2d11451deee",
+          "digest": "f2ab454deb87fe11",
           "primitives": [
             "math_slot"
           ],
@@ -640,7 +637,7 @@
         },
         {
           "itemId": "DZ-3AP-T3-M01-E03-S1",
-          "digest": "abffe46a75f52b72",
+          "digest": "98676e7c6077ce46",
           "primitives": [
             "operations_list"
           ],
@@ -649,7 +646,7 @@
         },
         {
           "itemId": "DZ-3AP-T3-M01-E04-S1",
-          "digest": "cf20393901c158ca",
+          "digest": "49c945792a85d41d",
           "primitives": [
             "math_slot"
           ],
@@ -663,13 +660,21 @@
       "pageKey": "4AP:published-bank",
       "itemCount": 18,
       "svgCount": 0,
-      "digest": "eeb978a67aa9a38a",
+      "digest": "756187c84f3b57ec",
       "items": [
         {
-          "itemId": "DZ-4AP-T1-A01-S1",
-          "digest": "1162ba0a947d1aca",
+          "itemId": "DZ-4AP-ATOMIC-4AP-002-S1",
+          "digest": "a4150c2a56219845",
           "primitives": [
-            "math_slot",
+            "math_slot"
+          ],
+          "hasSvg": false,
+          "hasSolutionSvg": false
+        },
+        {
+          "itemId": "DZ-4AP-ATOMIC-4AP-020-S1",
+          "digest": "04cd73ca73e0831b",
+          "primitives": [
             "math_slot"
           ],
           "hasSvg": false,
@@ -677,7 +682,7 @@
         },
         {
           "itemId": "DZ-4AP-T1-M08-E01-S1",
-          "digest": "a199d6f0663bcf69",
+          "digest": "03a682245e0a4671",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -689,7 +694,7 @@
         },
         {
           "itemId": "DZ-4AP-T1-M08-E02-S1",
-          "digest": "4c7b898c43e6ae61",
+          "digest": "b67c5f231ab8f333",
           "primitives": [
             "math_slot",
             "math_slot"
@@ -699,7 +704,7 @@
         },
         {
           "itemId": "DZ-4AP-T1-M08-E03-S1",
-          "digest": "11af1a8ebf48320c",
+          "digest": "d05378ed77d23b1f",
           "primitives": [
             "math_slot",
             "math_slot"
@@ -709,7 +714,7 @@
         },
         {
           "itemId": "DZ-4AP-T1-M08-E04-S1",
-          "digest": "dbc63c00c0cc4455",
+          "digest": "a39e885ef4f495e0",
           "primitives": [
             "math_slot"
           ],
@@ -718,7 +723,7 @@
         },
         {
           "itemId": "DZ-4AP-T2-M02-E01-S1",
-          "digest": "5ab07d4ad75c6c3a",
+          "digest": "2be3c6a72e6fd720",
           "primitives": [
             "math_slot"
           ],
@@ -727,7 +732,7 @@
         },
         {
           "itemId": "DZ-4AP-T2-M02-E02-S1",
-          "digest": "09e2bcd9caae9456",
+          "digest": "657c71eea1d7b242",
           "primitives": [
             "math_slot"
           ],
@@ -736,7 +741,7 @@
         },
         {
           "itemId": "DZ-4AP-T2-M02-E03-S1",
-          "digest": "5b2fb6122f9789ca",
+          "digest": "5143305579b62b29",
           "primitives": [
             "direct_svg"
           ],
@@ -745,18 +750,8 @@
         },
         {
           "itemId": "DZ-4AP-T2-M02-E04-S1",
-          "digest": "98de93fb5996a387",
+          "digest": "3285fdb1d99a7025",
           "primitives": [
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AP-T3-A01-S1",
-          "digest": "5bcfe3ba2ca89451",
-          "primitives": [
-            "math_slot",
             "math_slot"
           ],
           "hasSvg": false,
@@ -764,7 +759,7 @@
         },
         {
           "itemId": "DZ-4AP-T3-D01-E01-S1",
-          "digest": "2666e93c77cd3351",
+          "digest": "cc3b568251303731",
           "primitives": [
             "direct_svg"
           ],
@@ -773,7 +768,7 @@
         },
         {
           "itemId": "DZ-4AP-T3-D01-E02-S1",
-          "digest": "50b910d11035393e",
+          "digest": "63cb35d3d01153f8",
           "primitives": [
             "math_slot"
           ],
@@ -782,7 +777,7 @@
         },
         {
           "itemId": "DZ-4AP-T3-D01-E03-S1",
-          "digest": "8f016c6beb0d654f",
+          "digest": "af2f89fb2e8081fd",
           "primitives": [
             "grid_table"
           ],
@@ -791,7 +786,7 @@
         },
         {
           "itemId": "DZ-4AP-T3-D01-E04-S1",
-          "digest": "2f5bdddf185aafc2",
+          "digest": "64107382bd28b344",
           "primitives": [
             "math_slot",
             "math_slot"
@@ -801,7 +796,7 @@
         },
         {
           "itemId": "DZ-4AP-T3-M02-E01-S1",
-          "digest": "e31a1cfe1797b36f",
+          "digest": "515b8e305048adf3",
           "primitives": [
             "operations_list"
           ],
@@ -810,7 +805,7 @@
         },
         {
           "itemId": "DZ-4AP-T3-M02-E02-S1",
-          "digest": "2845caae59f11a1f",
+          "digest": "f4b4c69348835c72",
           "primitives": [
             "math_slot"
           ],
@@ -819,7 +814,7 @@
         },
         {
           "itemId": "DZ-4AP-T3-M02-E03-S1",
-          "digest": "28b107bd6bb228a2",
+          "digest": "29834edfa6182a34",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -830,7 +825,7 @@
         },
         {
           "itemId": "DZ-4AP-T3-M02-E04-S1",
-          "digest": "26a77a20ccd6bc0f",
+          "digest": "a7d9a8e411a65760",
           "primitives": [
             "direct_svg"
           ],
@@ -844,11 +839,20 @@
       "pageKey": "5AP:published-bank",
       "itemCount": 27,
       "svgCount": 0,
-      "digest": "bb62a2737a4b004f",
+      "digest": "a6887628706f05a4",
       "items": [
         {
+          "itemId": "DZ-5AP-ATOMIC-5AP-006-S1",
+          "digest": "30bed8b63467d577",
+          "primitives": [
+            "math_slot"
+          ],
+          "hasSvg": false,
+          "hasSolutionSvg": false
+        },
+        {
           "itemId": "DZ-5AP-T1-M09-E01-S1",
-          "digest": "b412b09e0c215074",
+          "digest": "30c5cbe117b0ca5b",
           "primitives": [
             "math_slot"
           ],
@@ -857,7 +861,7 @@
         },
         {
           "itemId": "DZ-5AP-T1-M09-E02-S1",
-          "digest": "fee6e2274031798b",
+          "digest": "616374ef5aa90347",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -868,7 +872,7 @@
         },
         {
           "itemId": "DZ-5AP-T1-M09-E03-S1",
-          "digest": "ffe772e4c9a10094",
+          "digest": "9cb54e35af24a5d2",
           "primitives": [
             "operations_list"
           ],
@@ -877,7 +881,7 @@
         },
         {
           "itemId": "DZ-5AP-T1-M09-E04-S1",
-          "digest": "1ae785eb6a933be0",
+          "digest": "945ff9abe3c4556a",
           "primitives": [
             "math_slot",
             "math_slot"
@@ -887,7 +891,7 @@
         },
         {
           "itemId": "DZ-5AP-T1-M10-E01-S1",
-          "digest": "e8c3b62ddafc857f",
+          "digest": "ce02b5de7d14d244",
           "primitives": [
             "math_slot"
           ],
@@ -896,7 +900,7 @@
         },
         {
           "itemId": "DZ-5AP-T1-M10-E02-S1",
-          "digest": "ed40044cc8beb64e",
+          "digest": "63a1bc5d3f003b90",
           "primitives": [
             "math_slot",
             "math_slot"
@@ -906,7 +910,7 @@
         },
         {
           "itemId": "DZ-5AP-T1-M10-E03-S1",
-          "digest": "6e14a648197d0bd0",
+          "digest": "dd7d848287c5eb20",
           "primitives": [
             "math_slot",
             "math_slot"
@@ -916,7 +920,7 @@
         },
         {
           "itemId": "DZ-5AP-T1-M10-E04-S1",
-          "digest": "8596f20520fda55f",
+          "digest": "947b5ece4ad04293",
           "primitives": [
             "direct_svg"
           ],
@@ -925,20 +929,11 @@
         },
         {
           "itemId": "DZ-5AP-T1-M10-E05-S1",
-          "digest": "f55c366f4f6501ba",
+          "digest": "d2af3dc359c4cae3",
           "primitives": [
             "math_slot",
             "math_slot",
             "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-5AP-T2-A01-S1",
-          "digest": "46ce2591463fc1d9",
-          "primitives": [
             "math_slot"
           ],
           "hasSvg": false,
@@ -946,7 +941,7 @@
         },
         {
           "itemId": "DZ-5AP-T2-D01-E01-S1",
-          "digest": "56b9bf1bfc452fac",
+          "digest": "b762801ef3afe8d6",
           "primitives": [
             "math_slot"
           ],
@@ -955,7 +950,7 @@
         },
         {
           "itemId": "DZ-5AP-T2-D01-E02-S1",
-          "digest": "5e80612cb804fe7a",
+          "digest": "d2119f9caa36bd79",
           "primitives": [
             "math_slot"
           ],
@@ -964,7 +959,7 @@
         },
         {
           "itemId": "DZ-5AP-T2-D01-E03-S1",
-          "digest": "687a4f52baddac50",
+          "digest": "a9271e835788b83c",
           "primitives": [
             "math_slot",
             "math_slot"
@@ -974,7 +969,7 @@
         },
         {
           "itemId": "DZ-5AP-T2-D01-E04-S1",
-          "digest": "18127f810e07dcb3",
+          "digest": "d8de0bf8a48dfc9a",
           "primitives": [
             "direct_svg"
           ],
@@ -983,7 +978,7 @@
         },
         {
           "itemId": "DZ-5AP-T3-D01-E01-S1",
-          "digest": "58ce29a5d767d08b",
+          "digest": "c9053eb3d113717f",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -994,7 +989,7 @@
         },
         {
           "itemId": "DZ-5AP-T3-D01-E02-S1",
-          "digest": "e3ca83d3ec7692a7",
+          "digest": "eef5a8dd5180f06f",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -1005,7 +1000,7 @@
         },
         {
           "itemId": "DZ-5AP-T3-D01-E03-S1",
-          "digest": "5a9c53d72b33923e",
+          "digest": "925d095041ae399a",
           "primitives": [
             "math_slot"
           ],
@@ -1014,7 +1009,7 @@
         },
         {
           "itemId": "DZ-5AP-T3-D01-E04-S1",
-          "digest": "a29bcae027b03934",
+          "digest": "911932f183ef58c8",
           "primitives": [
             "math_slot",
             "math_slot"
@@ -1024,7 +1019,7 @@
         },
         {
           "itemId": "DZ-5AP-T3-D01-E06-S1",
-          "digest": "117280ba39ea5642",
+          "digest": "bc403b53661f2d73",
           "primitives": [
             "math_slot"
           ],
@@ -1033,7 +1028,7 @@
         },
         {
           "itemId": "DZ-5AP-T3-M01-E01-S1",
-          "digest": "8ae443c60c3869ef",
+          "digest": "0d7bb3984860629c",
           "primitives": [
             "math_slot",
             "math_slot"
@@ -1043,7 +1038,7 @@
         },
         {
           "itemId": "DZ-5AP-T3-M01-E02-S1",
-          "digest": "3a093ba4db7d26bd",
+          "digest": "faa29eff2de86a4e",
           "primitives": [
             "math_slot"
           ],
@@ -1052,7 +1047,7 @@
         },
         {
           "itemId": "DZ-5AP-T3-M01-E03-S1",
-          "digest": "42dcf54b0c26bb4c",
+          "digest": "bbd3618ddebdfbb6",
           "primitives": [
             "math_slot",
             "math_slot"
@@ -1062,7 +1057,7 @@
         },
         {
           "itemId": "DZ-5AP-T3-M01-E04-S1",
-          "digest": "04d47c7520af9d2e",
+          "digest": "128ba877fdaf844d",
           "primitives": [
             "direct_svg"
           ],
@@ -1071,7 +1066,7 @@
         },
         {
           "itemId": "DZ-5AP-T3-M02-E01-S1",
-          "digest": "b5f2914e7c59c311",
+          "digest": "69356b13cf530c50",
           "primitives": [
             "operations_list"
           ],
@@ -1080,7 +1075,7 @@
         },
         {
           "itemId": "DZ-5AP-T3-M02-E02-S1",
-          "digest": "b8d721b928aa9e8f",
+          "digest": "8ad07945bc02f9fa",
           "primitives": [
             "math_slot"
           ],
@@ -1089,7 +1084,7 @@
         },
         {
           "itemId": "DZ-5AP-T3-M02-E03-S1",
-          "digest": "3d29638f42931594",
+          "digest": "23e7b543da0fc33d",
           "primitives": [
             "math_slot"
           ],
@@ -1098,7 +1093,7 @@
         },
         {
           "itemId": "DZ-5AP-T3-M02-E04-S1",
-          "digest": "a4e7bd14ac319ddd",
+          "digest": "8f2fa6375c425811",
           "primitives": [
             "math_slot"
           ],
@@ -1112,11 +1107,11 @@
       "pageKey": "1AM:published-bank",
       "itemCount": 100,
       "svgCount": 0,
-      "digest": "42c890c33ae1d0aa",
+      "digest": "6adcae06e65e1761",
       "items": [
         {
           "itemId": "DZ-1AM-T1-M07-E01-S1",
-          "digest": "cca79b6b309c1e9e",
+          "digest": "8f3e38931b327726",
           "primitives": [
             "math_slot",
             "math_slot"
@@ -1126,7 +1121,7 @@
         },
         {
           "itemId": "DZ-1AM-T1-M07-E01-S2",
-          "digest": "91a784a269ff5d4e",
+          "digest": "61b8de1931991980",
           "primitives": [
             "math_slot",
             "math_slot"
@@ -1136,7 +1131,7 @@
         },
         {
           "itemId": "DZ-1AM-T1-M07-E01-S3",
-          "digest": "352cbdf983c9c764",
+          "digest": "c504f369f525084a",
           "primitives": [
             "math_slot",
             "math_slot"
@@ -1146,7 +1141,7 @@
         },
         {
           "itemId": "DZ-1AM-T1-M07-E02-S1",
-          "digest": "cd6785fcf1120e75",
+          "digest": "8f99f28169e7c84a",
           "primitives": [
             "math_slot"
           ],
@@ -1155,7 +1150,7 @@
         },
         {
           "itemId": "DZ-1AM-T1-M07-E02-S2",
-          "digest": "d9becc8e918a20a9",
+          "digest": "917a123cc6bc9fd1",
           "primitives": [
             "math_slot"
           ],
@@ -1164,7 +1159,7 @@
         },
         {
           "itemId": "DZ-1AM-T1-M07-E02-S3",
-          "digest": "0c9f85dcc8166b2d",
+          "digest": "fb8cd28ec523dee7",
           "primitives": [
             "math_slot"
           ],
@@ -1173,7 +1168,7 @@
         },
         {
           "itemId": "DZ-1AM-T1-M07-E03-S1",
-          "digest": "09d0c1d8bd63d656",
+          "digest": "4f98ee2d25d1cdd9",
           "primitives": [
             "operations_list",
             "math_slot"
@@ -1183,7 +1178,7 @@
         },
         {
           "itemId": "DZ-1AM-T1-M07-E03-S2",
-          "digest": "28836a73796cba83",
+          "digest": "a8647edf2fa005fc",
           "primitives": [
             "operations_list",
             "math_slot"
@@ -1193,7 +1188,7 @@
         },
         {
           "itemId": "DZ-1AM-T1-M07-E04-S1",
-          "digest": "cef705ccfedffa6c",
+          "digest": "d83b0a0377e671ee",
           "primitives": [
             "direct_svg",
             "direct_svg",
@@ -1205,7 +1200,7 @@
         },
         {
           "itemId": "DZ-1AM-T1-M07-E04-S2",
-          "digest": "b6ab0022685b5e91",
+          "digest": "ed8c3d1f05a7f899",
           "primitives": [
             "direct_svg",
             "direct_svg",
@@ -1217,7 +1212,7 @@
         },
         {
           "itemId": "DZ-1AM-T1-M07-E04-S3",
-          "digest": "52ba1b33e10495de",
+          "digest": "fa47520e32fb4b7a",
           "primitives": [
             "direct_svg",
             "direct_svg",
@@ -1229,7 +1224,7 @@
         },
         {
           "itemId": "DZ-1AM-T1-M20-E01-S1",
-          "digest": "dcd870b6d706b598",
+          "digest": "fd831d7c87d1ff4e",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -1240,7 +1235,7 @@
         },
         {
           "itemId": "DZ-1AM-T1-M20-E01-S2",
-          "digest": "057f7af09c2f060d",
+          "digest": "cd7e90d4150b484c",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -1251,7 +1246,7 @@
         },
         {
           "itemId": "DZ-1AM-T1-M20-E01-S3",
-          "digest": "74d55c73c3958aa8",
+          "digest": "053a7d725c239118",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -1262,7 +1257,7 @@
         },
         {
           "itemId": "DZ-1AM-T1-M20-E02-S1",
-          "digest": "5305e1f6146fe800",
+          "digest": "da1a9c078c9bee0a",
           "primitives": [
             "math_slot",
             "math_slot"
@@ -1272,7 +1267,7 @@
         },
         {
           "itemId": "DZ-1AM-T1-M20-E02-S2",
-          "digest": "8326fdc80167c7e9",
+          "digest": "e61302404014b89f",
           "primitives": [
             "math_slot",
             "math_slot"
@@ -1282,7 +1277,7 @@
         },
         {
           "itemId": "DZ-1AM-T1-M20-E03-S1",
-          "digest": "76119204a1a14b9d",
+          "digest": "583a0100eda6b0b3",
           "primitives": [
             "math_slot",
             "structured_proof",
@@ -1293,7 +1288,7 @@
         },
         {
           "itemId": "DZ-1AM-T1-M20-E03-S2",
-          "digest": "2f27396ec5053f84",
+          "digest": "8277f16fab183091",
           "primitives": [
             "math_slot",
             "structured_proof",
@@ -1304,7 +1299,7 @@
         },
         {
           "itemId": "DZ-1AM-T1-M20-E03-S3",
-          "digest": "3ba5a0a2c40407a2",
+          "digest": "27126967768a3817",
           "primitives": [
             "math_slot",
             "structured_proof",
@@ -1315,7 +1310,7 @@
         },
         {
           "itemId": "DZ-1AM-T1-M20-E04-S1",
-          "digest": "966481ddbe48ee6a",
+          "digest": "2cc96176d222c9ae",
           "primitives": [
             "math_slot",
             "structured_proof",
@@ -1327,7 +1322,7 @@
         },
         {
           "itemId": "DZ-1AM-T1-M20-E04-S2",
-          "digest": "0454b2140a927aec",
+          "digest": "a28c1b882d392b32",
           "primitives": [
             "math_slot",
             "structured_proof",
@@ -1339,7 +1334,7 @@
         },
         {
           "itemId": "DZ-1AM-T1-M20-E04-S3",
-          "digest": "cea76cadb46d3fc3",
+          "digest": "f4f4699a2791de68",
           "primitives": [
             "math_slot",
             "structured_proof",
@@ -1351,7 +1346,7 @@
         },
         {
           "itemId": "DZ-1AM-T1-M20-E04-S4",
-          "digest": "9737edee1ce60a0c",
+          "digest": "358ee6fa548e262e",
           "primitives": [
             "math_slot",
             "structured_proof",
@@ -1363,7 +1358,7 @@
         },
         {
           "itemId": "DZ-1AM-T1-M43-E01-S1",
-          "digest": "0525ee89193a4770",
+          "digest": "13b8cb1b702850ff",
           "primitives": [
             "math_slot",
             "math_slot"
@@ -1373,7 +1368,7 @@
         },
         {
           "itemId": "DZ-1AM-T1-M43-E01-S2",
-          "digest": "2c5417620495563e",
+          "digest": "5b53ee046469d848",
           "primitives": [
             "math_slot",
             "math_slot"
@@ -1383,7 +1378,7 @@
         },
         {
           "itemId": "DZ-1AM-T1-M43-E01-S3",
-          "digest": "17a4f7d9ea3d218d",
+          "digest": "350378aa6d178b62",
           "primitives": [
             "math_slot",
             "math_slot"
@@ -1393,7 +1388,7 @@
         },
         {
           "itemId": "DZ-1AM-T1-M43-E02-S1",
-          "digest": "640f60e3d66e3c6b",
+          "digest": "7ea5f7ab0f6a6f35",
           "primitives": [
             "math_slot",
             "math_slot"
@@ -1403,7 +1398,7 @@
         },
         {
           "itemId": "DZ-1AM-T1-M43-E02-S2",
-          "digest": "46a25b8e17fbc02e",
+          "digest": "51caf0c73b016854",
           "primitives": [
             "math_slot",
             "math_slot"
@@ -1413,7 +1408,7 @@
         },
         {
           "itemId": "DZ-1AM-T1-M43-E03-S1",
-          "digest": "b27983ba1f104759",
+          "digest": "592a50b1d7b72c1e",
           "primitives": [
             "direct_svg",
             "direct_svg",
@@ -1425,7 +1420,7 @@
         },
         {
           "itemId": "DZ-1AM-T1-M43-E03-S2",
-          "digest": "a59de57e5cfa6b1e",
+          "digest": "835b13bd954e2e9f",
           "primitives": [
             "direct_svg",
             "direct_svg",
@@ -1437,7 +1432,7 @@
         },
         {
           "itemId": "DZ-1AM-T1-M43-E04-S1",
-          "digest": "2cc51591992ccd82",
+          "digest": "05036ef5438464ad",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -1449,7 +1444,7 @@
         },
         {
           "itemId": "DZ-1AM-T1-M43-E04-S2",
-          "digest": "68e3007493cd6f22",
+          "digest": "4d150dc5917864c3",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -1461,7 +1456,7 @@
         },
         {
           "itemId": "DZ-1AM-T1-M43-E04-S3",
-          "digest": "dba42a0d7c189dcf",
+          "digest": "5a6a96347235adcf",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -1473,7 +1468,7 @@
         },
         {
           "itemId": "DZ-1AM-T1-M43-E04-S4",
-          "digest": "6b15fdbf57da52e3",
+          "digest": "ab8d392c62f5b0ad",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -1485,7 +1480,7 @@
         },
         {
           "itemId": "DZ-1AM-T1-M59-E01-S1",
-          "digest": "0d138cf9300dc80b",
+          "digest": "29367e34f0852084",
           "primitives": [
             "grid_table",
             "math_slot"
@@ -1495,7 +1490,7 @@
         },
         {
           "itemId": "DZ-1AM-T1-M59-E01-S2",
-          "digest": "119709bb3dd14368",
+          "digest": "f0e42cd5ebcdefb0",
           "primitives": [
             "grid_table",
             "math_slot"
@@ -1505,7 +1500,7 @@
         },
         {
           "itemId": "DZ-1AM-T1-M59-E02-S1",
-          "digest": "1bd722bfd92a357b",
+          "digest": "b50ec88c6a1ac776",
           "primitives": [
             "operations_list"
           ],
@@ -1514,7 +1509,7 @@
         },
         {
           "itemId": "DZ-1AM-T1-M59-E02-S2",
-          "digest": "f82037f473858834",
+          "digest": "21dffe5623db57fc",
           "primitives": [
             "operations_list"
           ],
@@ -1523,7 +1518,7 @@
         },
         {
           "itemId": "DZ-1AM-T1-M59-E03-S1",
-          "digest": "e1253f1008ff9a24",
+          "digest": "023c5c6d113d6aeb",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -1534,7 +1529,7 @@
         },
         {
           "itemId": "DZ-1AM-T1-M59-E03-S2",
-          "digest": "07a1846b88f30353",
+          "digest": "33c7e45594a63e5b",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -1545,7 +1540,7 @@
         },
         {
           "itemId": "DZ-1AM-T1-M59-E03-S3",
-          "digest": "cf449c3a25f2226f",
+          "digest": "293f60eed43800c4",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -1556,7 +1551,7 @@
         },
         {
           "itemId": "DZ-1AM-T1-M59-E04-S1",
-          "digest": "25fe91cf463949ba",
+          "digest": "b0e9a57129aba342",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -1567,7 +1562,7 @@
         },
         {
           "itemId": "DZ-1AM-T1-M59-E04-S2",
-          "digest": "613c77747b78c58c",
+          "digest": "1ae0086864663952",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -1578,7 +1573,7 @@
         },
         {
           "itemId": "DZ-1AM-T1-M59-E04-S3",
-          "digest": "91eff74885f640bf",
+          "digest": "3fd47dabad866250",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -1589,7 +1584,7 @@
         },
         {
           "itemId": "DZ-1AM-T1-M59-E04-S4",
-          "digest": "3742ff89fe978697",
+          "digest": "ccbb7bed52dbeb8d",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -1600,7 +1595,7 @@
         },
         {
           "itemId": "DZ-1AM-T1-M59-E04-S5",
-          "digest": "9ef4f9046ca0f849",
+          "digest": "f9958fa2bee913fc",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -1611,7 +1606,7 @@
         },
         {
           "itemId": "DZ-1AM-T2-D01-E01-S1",
-          "digest": "a209339afdcb4061",
+          "digest": "4dc95c65ec8f4733",
           "primitives": [
             "math_slot",
             "grid_table",
@@ -1622,7 +1617,7 @@
         },
         {
           "itemId": "DZ-1AM-T2-D01-E01-S2",
-          "digest": "858a20f2843f3f93",
+          "digest": "eab70509ef9bfafd",
           "primitives": [
             "math_slot",
             "grid_table",
@@ -1633,7 +1628,7 @@
         },
         {
           "itemId": "DZ-1AM-T2-D01-E01-S3",
-          "digest": "d561ccd32dc4f8ec",
+          "digest": "082d7f3830ab647f",
           "primitives": [
             "math_slot",
             "grid_table",
@@ -1644,7 +1639,7 @@
         },
         {
           "itemId": "DZ-1AM-T2-D01-E01-S4",
-          "digest": "34078d3f6dcef418",
+          "digest": "517822e199ba3b05",
           "primitives": [
             "math_slot",
             "grid_table",
@@ -1655,7 +1650,7 @@
         },
         {
           "itemId": "DZ-1AM-T2-D01-E02-S1",
-          "digest": "6010bc6cdbdbad48",
+          "digest": "3f1dba8f9ff071d0",
           "primitives": [
             "operations_list",
             "math_slot"
@@ -1665,7 +1660,7 @@
         },
         {
           "itemId": "DZ-1AM-T2-D01-E02-S2",
-          "digest": "654198f6853ba7d2",
+          "digest": "0f2ca6fe0e2419e3",
           "primitives": [
             "operations_list",
             "math_slot"
@@ -1675,7 +1670,7 @@
         },
         {
           "itemId": "DZ-1AM-T2-D01-E03-S1",
-          "digest": "5827316d51efa324",
+          "digest": "b2f235bc9f699543",
           "primitives": [
             "math_slot",
             "direct_svg",
@@ -1687,7 +1682,7 @@
         },
         {
           "itemId": "DZ-1AM-T2-D01-E03-S2",
-          "digest": "a0f09c3ec9addf64",
+          "digest": "59f804b7f1cbf4f1",
           "primitives": [
             "math_slot",
             "direct_svg",
@@ -1699,7 +1694,7 @@
         },
         {
           "itemId": "DZ-1AM-T2-D01-E03-S3",
-          "digest": "1cefb5e424728922",
+          "digest": "653aefda99d04751",
           "primitives": [
             "math_slot",
             "direct_svg",
@@ -1711,7 +1706,7 @@
         },
         {
           "itemId": "DZ-1AM-T2-D01-E03-S4",
-          "digest": "d73b364dd0b270de",
+          "digest": "652ca6bda46e87ea",
           "primitives": [
             "math_slot",
             "direct_svg",
@@ -1723,7 +1718,7 @@
         },
         {
           "itemId": "DZ-1AM-T2-D01-E03-S5",
-          "digest": "8234d9c4144c04e3",
+          "digest": "3eab7f43ebfae52a",
           "primitives": [
             "math_slot",
             "direct_svg",
@@ -1735,7 +1730,7 @@
         },
         {
           "itemId": "DZ-1AM-T2-D02-E01-S1",
-          "digest": "b366f4d47e05a559",
+          "digest": "e578965d639fe09c",
           "primitives": [
             "operations_list",
             "grid_table"
@@ -1745,7 +1740,7 @@
         },
         {
           "itemId": "DZ-1AM-T2-D02-E01-S2",
-          "digest": "be6388b2bf95444f",
+          "digest": "72ac8c937b84c27b",
           "primitives": [
             "operations_list",
             "grid_table"
@@ -1755,7 +1750,7 @@
         },
         {
           "itemId": "DZ-1AM-T2-D02-E02-S1",
-          "digest": "0f35f05c0636a83b",
+          "digest": "3e92c06ffbe00e96",
           "primitives": [
             "math_slot",
             "grid_table"
@@ -1765,7 +1760,7 @@
         },
         {
           "itemId": "DZ-1AM-T2-D02-E02-S2",
-          "digest": "b3fec9c4a4227ae0",
+          "digest": "eaea45eb509f8215",
           "primitives": [
             "math_slot",
             "grid_table"
@@ -1775,7 +1770,7 @@
         },
         {
           "itemId": "DZ-1AM-T2-D02-E03-S1",
-          "digest": "20ffacbd138d0dfd",
+          "digest": "4cde07d73b36ce0c",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -1786,7 +1781,7 @@
         },
         {
           "itemId": "DZ-1AM-T2-D02-E03-S2",
-          "digest": "6fa1adaf78337ab3",
+          "digest": "6cee03ea8aa7cef5",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -1797,7 +1792,7 @@
         },
         {
           "itemId": "DZ-1AM-T2-D02-E03-S3",
-          "digest": "e6d7431e3d31f51f",
+          "digest": "1ce4bc91d80bf9eb",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -1808,7 +1803,7 @@
         },
         {
           "itemId": "DZ-1AM-T2-M01-E01-S1",
-          "digest": "f88ca9dfe8b98cda",
+          "digest": "ea704a20bf790cfa",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -1819,7 +1814,7 @@
         },
         {
           "itemId": "DZ-1AM-T2-M01-E01-S2",
-          "digest": "85261cff1a198785",
+          "digest": "954facf61d23e3c3",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -1830,7 +1825,7 @@
         },
         {
           "itemId": "DZ-1AM-T2-M01-E02-S1",
-          "digest": "b26cdaacd88580db",
+          "digest": "911f33a2e0247168",
           "primitives": [
             "grid_table"
           ],
@@ -1839,7 +1834,7 @@
         },
         {
           "itemId": "DZ-1AM-T2-M01-E03-S1",
-          "digest": "aa1a8a7ad7e3a4b0",
+          "digest": "93d90d74540a697d",
           "primitives": [
             "grid_table"
           ],
@@ -1848,7 +1843,7 @@
         },
         {
           "itemId": "DZ-1AM-T2-M01-E04-S1",
-          "digest": "fcc563a77f565c2b",
+          "digest": "f4b4b8d427bd8365",
           "primitives": [
             "direct_svg",
             "direct_svg",
@@ -1859,7 +1854,7 @@
         },
         {
           "itemId": "DZ-1AM-T2-M02-E01-S1",
-          "digest": "51e86d4c8e887fbf",
+          "digest": "c879ac49e6ac600b",
           "primitives": [
             "math_slot",
             "math_slot"
@@ -1869,7 +1864,7 @@
         },
         {
           "itemId": "DZ-1AM-T2-M02-E01-S2",
-          "digest": "df4a6c8284cb71c9",
+          "digest": "d3eb85a348262e4c",
           "primitives": [
             "math_slot",
             "math_slot"
@@ -1879,7 +1874,7 @@
         },
         {
           "itemId": "DZ-1AM-T2-M02-E02-S1",
-          "digest": "cc4cf5d6fae8d3dc",
+          "digest": "53950bf23b971f4c",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -1890,7 +1885,7 @@
         },
         {
           "itemId": "DZ-1AM-T2-M02-E02-S2",
-          "digest": "f98446fa81c4995b",
+          "digest": "77a300cf996d22af",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -1901,7 +1896,7 @@
         },
         {
           "itemId": "DZ-1AM-T2-M02-E03-S1",
-          "digest": "f11871e294e3b105",
+          "digest": "b0bac91811b04f89",
           "primitives": [
             "math_slot"
           ],
@@ -1910,7 +1905,7 @@
         },
         {
           "itemId": "DZ-1AM-T2-M02-E04-S1",
-          "digest": "924d7eea0023c10c",
+          "digest": "1f7eeb74a9838ebe",
           "primitives": [
             "direct_svg",
             "math_slot",
@@ -1921,7 +1916,7 @@
         },
         {
           "itemId": "DZ-1AM-T2-M02-E04-S2",
-          "digest": "8c7c5a2f2b37e30f",
+          "digest": "7404a0c4f7009421",
           "primitives": [
             "direct_svg",
             "math_slot",
@@ -1932,7 +1927,7 @@
         },
         {
           "itemId": "DZ-1AM-T3-D01-E01-S1",
-          "digest": "ef13be498079d324",
+          "digest": "05b6cc5b0ad5e7fd",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -1943,7 +1938,7 @@
         },
         {
           "itemId": "DZ-1AM-T3-D01-E01-S2",
-          "digest": "d5525f77f7a87772",
+          "digest": "f2b0e4d2f2514e46",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -1954,7 +1949,7 @@
         },
         {
           "itemId": "DZ-1AM-T3-D01-E02-S1",
-          "digest": "12c6c59865d21c89",
+          "digest": "d29c7c0e1517d54a",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -1965,7 +1960,7 @@
         },
         {
           "itemId": "DZ-1AM-T3-D01-E02-S2",
-          "digest": "bfc4e2314a8bbd6c",
+          "digest": "b1391c56253c8a41",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -1976,7 +1971,7 @@
         },
         {
           "itemId": "DZ-1AM-T3-D01-E02-S3",
-          "digest": "e17b30089446f38b",
+          "digest": "d29ebd4a024af2f1",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -1987,7 +1982,7 @@
         },
         {
           "itemId": "DZ-1AM-T3-D01-E03-S1",
-          "digest": "7a6859cb01e7eec3",
+          "digest": "381f179e104dd44f",
           "primitives": [
             "grid_table",
             "math_slot"
@@ -1997,7 +1992,7 @@
         },
         {
           "itemId": "DZ-1AM-T3-D01-E03-S2",
-          "digest": "261fa74a602ceb53",
+          "digest": "139704337bbd95e0",
           "primitives": [
             "grid_table",
             "math_slot"
@@ -2007,7 +2002,7 @@
         },
         {
           "itemId": "DZ-1AM-T3-M01-E01-S1",
-          "digest": "413cd908a63e9a25",
+          "digest": "499cdc329b24e72e",
           "primitives": [
             "math_slot",
             "math_slot"
@@ -2017,7 +2012,7 @@
         },
         {
           "itemId": "DZ-1AM-T3-M01-E01-S2",
-          "digest": "ee3fb40d9c6bf707",
+          "digest": "a7301175ead0e72b",
           "primitives": [
             "math_slot",
             "math_slot"
@@ -2027,7 +2022,7 @@
         },
         {
           "itemId": "DZ-1AM-T3-M01-E02-S1",
-          "digest": "2b3d674caf9affd1",
+          "digest": "0eb4feb0535c2d9e",
           "primitives": [
             "math_slot",
             "direct_svg",
@@ -2038,7 +2033,7 @@
         },
         {
           "itemId": "DZ-1AM-T3-M01-E02-S2",
-          "digest": "2d920b1b151db3b5",
+          "digest": "b6766e2a03cc1dca",
           "primitives": [
             "math_slot",
             "direct_svg",
@@ -2049,7 +2044,7 @@
         },
         {
           "itemId": "DZ-1AM-T3-M01-E03-S1",
-          "digest": "378872ddd80982d2",
+          "digest": "b0c931b8ac8f1b0d",
           "primitives": [
             "math_slot",
             "math_slot"
@@ -2059,7 +2054,7 @@
         },
         {
           "itemId": "DZ-1AM-T3-M01-E03-S2",
-          "digest": "3f1eed97587601a2",
+          "digest": "62a363095383e27b",
           "primitives": [
             "math_slot",
             "math_slot"
@@ -2069,7 +2064,7 @@
         },
         {
           "itemId": "DZ-1AM-T3-M01-E04-S1",
-          "digest": "d9441c9386a1945a",
+          "digest": "bd7249300abb68be",
           "primitives": [
             "direct_svg",
             "math_slot",
@@ -2080,7 +2075,7 @@
         },
         {
           "itemId": "DZ-1AM-T3-M01-E04-S2",
-          "digest": "945b8a4d06a6fb01",
+          "digest": "ba705c165b6c3a62",
           "primitives": [
             "direct_svg",
             "math_slot",
@@ -2091,7 +2086,7 @@
         },
         {
           "itemId": "DZ-1AM-T3-M02-E01-S1",
-          "digest": "eac01521695ebd5f",
+          "digest": "c0c84cbb0a1fa0ca",
           "primitives": [
             "math_slot",
             "math_slot"
@@ -2101,7 +2096,7 @@
         },
         {
           "itemId": "DZ-1AM-T3-M02-E01-S2",
-          "digest": "86ef766e91d92389",
+          "digest": "424c76bb0696b6dc",
           "primitives": [
             "math_slot",
             "math_slot"
@@ -2111,7 +2106,7 @@
         },
         {
           "itemId": "DZ-1AM-T3-M02-E02-S1",
-          "digest": "e216f529c7ca3669",
+          "digest": "1277070c4204e80f",
           "primitives": [
             "math_slot",
             "math_slot"
@@ -2121,7 +2116,7 @@
         },
         {
           "itemId": "DZ-1AM-T3-M02-E02-S2",
-          "digest": "c94e1968b7a51b50",
+          "digest": "a78a3ecaf24bb884",
           "primitives": [
             "math_slot",
             "math_slot"
@@ -2131,7 +2126,7 @@
         },
         {
           "itemId": "DZ-1AM-T3-M02-E03-S1",
-          "digest": "78ae599f26dbfbdb",
+          "digest": "e0d62b5642282552",
           "primitives": [
             "direct_svg",
             "math_slot",
@@ -2143,7 +2138,7 @@
         },
         {
           "itemId": "DZ-1AM-T3-M02-E03-S2",
-          "digest": "c09d040e3ff076e5",
+          "digest": "88769d5685e86c3d",
           "primitives": [
             "direct_svg",
             "math_slot",
@@ -2155,7 +2150,7 @@
         },
         {
           "itemId": "DZ-1AM-T3-M02-E03-S3",
-          "digest": "104549b4cae6d060",
+          "digest": "41fc8ef6a40c19ed",
           "primitives": [
             "direct_svg",
             "math_slot",
@@ -2167,7 +2162,7 @@
         },
         {
           "itemId": "DZ-1AM-T3-M02-E04-S1",
-          "digest": "62ab725692f2908e",
+          "digest": "a050bbf96cb3c387",
           "primitives": [
             "math_slot",
             "math_slot"
@@ -2177,7 +2172,7 @@
         },
         {
           "itemId": "DZ-1AM-T3-M02-E04-S2",
-          "digest": "e608a449b6a4ee68",
+          "digest": "f1a2e7aa55245bc5",
           "primitives": [
             "math_slot",
             "math_slot"
@@ -2192,11 +2187,11 @@
       "pageKey": "2AM:published-bank",
       "itemCount": 49,
       "svgCount": 0,
-      "digest": "a73b905bff71a52e",
+      "digest": "3ebf2c0d5e4efa0c",
       "items": [
         {
           "itemId": "DZ-2AM-T1-D02-E01-S1",
-          "digest": "85170ea52e500fd1",
+          "digest": "78edaf32b9ae8fb3",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -2208,7 +2203,7 @@
         },
         {
           "itemId": "DZ-2AM-T1-D02-E01-S2",
-          "digest": "2ce389744b78108a",
+          "digest": "2b83abc07bfc5308",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -2220,7 +2215,7 @@
         },
         {
           "itemId": "DZ-2AM-T1-D02-E01-S3",
-          "digest": "e5e92936166acc44",
+          "digest": "b5eba27485eb9d87",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -2232,7 +2227,7 @@
         },
         {
           "itemId": "DZ-2AM-T1-D02-E02-S1",
-          "digest": "23ac38e08776989c",
+          "digest": "9371a079a5b900b1",
           "primitives": [
             "math_slot",
             "grid_table",
@@ -2243,7 +2238,7 @@
         },
         {
           "itemId": "DZ-2AM-T1-D02-E02-S2",
-          "digest": "cbf3bed01f599eb7",
+          "digest": "bf84442a73c51ada",
           "primitives": [
             "math_slot",
             "grid_table",
@@ -2254,7 +2249,7 @@
         },
         {
           "itemId": "DZ-2AM-T1-D02-E03-S1",
-          "digest": "76995b1057bb62e7",
+          "digest": "5812da80828e2dd1",
           "primitives": [
             "math_slot",
             "math_slot"
@@ -2264,7 +2259,7 @@
         },
         {
           "itemId": "DZ-2AM-T1-D02-E03-S2",
-          "digest": "ddf24900b43b72b8",
+          "digest": "b0dcdb8df5065df2",
           "primitives": [
             "math_slot",
             "math_slot"
@@ -2274,7 +2269,7 @@
         },
         {
           "itemId": "DZ-2AM-T1-M32-E01-S1",
-          "digest": "3cd4a32bd5132a5e",
+          "digest": "183c6e01776f3884",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -2285,7 +2280,7 @@
         },
         {
           "itemId": "DZ-2AM-T1-M32-E02-S1",
-          "digest": "15ed296eb0d72387",
+          "digest": "a9b611d12a38c2da",
           "primitives": [
             "grid_table",
             "math_slot"
@@ -2295,7 +2290,7 @@
         },
         {
           "itemId": "DZ-2AM-T1-M32-E02-S2",
-          "digest": "e24c26f7ad41d6d9",
+          "digest": "8f1e6760b62d45fd",
           "primitives": [
             "grid_table",
             "math_slot"
@@ -2305,7 +2300,7 @@
         },
         {
           "itemId": "DZ-2AM-T1-M32-E03-S1",
-          "digest": "ad69ae5438c03de1",
+          "digest": "b1b41b6b728b486c",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -2316,7 +2311,7 @@
         },
         {
           "itemId": "DZ-2AM-T1-M32-E04-S1",
-          "digest": "1b7a29cfd8444a44",
+          "digest": "14a8a8c7ab8b3d38",
           "primitives": [
             "direct_svg",
             "math_slot",
@@ -2327,7 +2322,7 @@
         },
         {
           "itemId": "DZ-2AM-T1-M32-E04-S2",
-          "digest": "4239feffe5cd1bc2",
+          "digest": "4f57a878a4b3e786",
           "primitives": [
             "direct_svg",
             "math_slot",
@@ -2338,7 +2333,7 @@
         },
         {
           "itemId": "DZ-2AM-T1-M45-E01-S1",
-          "digest": "4b66ceaf5db4fc59",
+          "digest": "33110b571a073ce4",
           "primitives": [
             "math_slot"
           ],
@@ -2347,7 +2342,7 @@
         },
         {
           "itemId": "DZ-2AM-T1-M45-E02-S1",
-          "digest": "3467f52f15a0c3b0",
+          "digest": "c1fec6c18888d117",
           "primitives": [
             "math_slot",
             "math_slot"
@@ -2357,7 +2352,7 @@
         },
         {
           "itemId": "DZ-2AM-T1-M45-E02-S2",
-          "digest": "1a0dfa1b8f1c6370",
+          "digest": "174cf5252a174337",
           "primitives": [
             "math_slot",
             "math_slot"
@@ -2367,7 +2362,7 @@
         },
         {
           "itemId": "DZ-2AM-T1-M45-E03-S1",
-          "digest": "610db97a32e0034a",
+          "digest": "7480dbe652755333",
           "primitives": [
             "math_slot",
             "math_slot"
@@ -2377,7 +2372,7 @@
         },
         {
           "itemId": "DZ-2AM-T1-M45-E04-S1",
-          "digest": "1a41d896681fcf37",
+          "digest": "c79f60cbb09e1578",
           "primitives": [
             "direct_svg",
             "direct_svg",
@@ -2388,7 +2383,7 @@
         },
         {
           "itemId": "DZ-2AM-T1-M46-E01-S1",
-          "digest": "4189a9670831ba83",
+          "digest": "fecf73b270741c79",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -2399,7 +2394,7 @@
         },
         {
           "itemId": "DZ-2AM-T1-M46-E02-S1",
-          "digest": "84cb59952b92e0d9",
+          "digest": "7bbd995527baae7f",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -2410,7 +2405,7 @@
         },
         {
           "itemId": "DZ-2AM-T1-M46-E03-S1",
-          "digest": "cda5a363dcade4f7",
+          "digest": "13b748b4c179275b",
           "primitives": [
             "direct_svg",
             "direct_svg",
@@ -2422,7 +2417,7 @@
         },
         {
           "itemId": "DZ-2AM-T1-M46-E04-S1",
-          "digest": "b66785b643c7682c",
+          "digest": "fafa6ba7a313e26a",
           "primitives": [
             "math_slot",
             "direct_svg"
@@ -2432,7 +2427,7 @@
         },
         {
           "itemId": "DZ-2AM-T2-D02-E01-S1",
-          "digest": "96ea26d3d6e8d3f2",
+          "digest": "45eb3b17dd702e8f",
           "primitives": [
             "math_slot",
             "math_slot"
@@ -2442,7 +2437,7 @@
         },
         {
           "itemId": "DZ-2AM-T2-D02-E01-S2",
-          "digest": "c50f00521c7e0e53",
+          "digest": "fefde0fd48e63f2b",
           "primitives": [
             "math_slot",
             "math_slot"
@@ -2452,7 +2447,7 @@
         },
         {
           "itemId": "DZ-2AM-T2-D02-E02-S1",
-          "digest": "9fd72e27e1ac734c",
+          "digest": "f35e415b57371698",
           "primitives": [
             "math_slot",
             "direct_svg",
@@ -2463,7 +2458,7 @@
         },
         {
           "itemId": "DZ-2AM-T2-D02-E02-S2",
-          "digest": "95316998955408d4",
+          "digest": "992949e56192cbea",
           "primitives": [
             "math_slot",
             "direct_svg",
@@ -2474,7 +2469,7 @@
         },
         {
           "itemId": "DZ-2AM-T2-D02-E02-S3",
-          "digest": "e0647289a867aaa9",
+          "digest": "580ead04d296a9a1",
           "primitives": [
             "math_slot",
             "direct_svg",
@@ -2485,7 +2480,7 @@
         },
         {
           "itemId": "DZ-2AM-T2-M02-E01-S1",
-          "digest": "41fc4c9f3ed3cb41",
+          "digest": "c6a7437878fa8fc1",
           "primitives": [
             "math_slot",
             "math_slot"
@@ -2495,7 +2490,7 @@
         },
         {
           "itemId": "DZ-2AM-T2-M02-E01-S2",
-          "digest": "c6f0047d9927a08a",
+          "digest": "58abcb204c40cd51",
           "primitives": [
             "math_slot",
             "math_slot"
@@ -2505,7 +2500,7 @@
         },
         {
           "itemId": "DZ-2AM-T2-M02-E02-S1",
-          "digest": "90f2987575d0e24e",
+          "digest": "a1f79d66d3d48ca0",
           "primitives": [
             "math_slot",
             "math_slot"
@@ -2515,7 +2510,7 @@
         },
         {
           "itemId": "DZ-2AM-T2-M02-E02-S2",
-          "digest": "351e6f682cbfeae0",
+          "digest": "edd83fd2fc6545b8",
           "primitives": [
             "math_slot",
             "math_slot"
@@ -2525,7 +2520,7 @@
         },
         {
           "itemId": "DZ-2AM-T2-M02-E03-S1",
-          "digest": "9c9e17195c9a2965",
+          "digest": "c6cd3355d549554c",
           "primitives": [
             "math_slot"
           ],
@@ -2534,7 +2529,7 @@
         },
         {
           "itemId": "DZ-2AM-T2-M02-E04-S1",
-          "digest": "b036bd5824a97366",
+          "digest": "db404d0ded0d4fa2",
           "primitives": [
             "math_slot",
             "direct_svg",
@@ -2545,7 +2540,7 @@
         },
         {
           "itemId": "DZ-2AM-T2-M02-E04-S2",
-          "digest": "3fa3c02b593a1e25",
+          "digest": "f4d64cc4266a26d2",
           "primitives": [
             "math_slot",
             "direct_svg",
@@ -2556,7 +2551,7 @@
         },
         {
           "itemId": "DZ-2AM-T3-D01-E01-S1",
-          "digest": "e09a0eb6aed9470f",
+          "digest": "c056698228c9d7e7",
           "primitives": [
             "math_slot",
             "grid_table"
@@ -2566,7 +2561,7 @@
         },
         {
           "itemId": "DZ-2AM-T3-D01-E01-S2",
-          "digest": "413330a5a0b46c2d",
+          "digest": "727e2bdc36ba3785",
           "primitives": [
             "math_slot",
             "grid_table"
@@ -2576,7 +2571,7 @@
         },
         {
           "itemId": "DZ-2AM-T3-D01-E02-S1",
-          "digest": "1ab65249c0abbb26",
+          "digest": "07bb6217d63085ae",
           "primitives": [
             "direct_svg",
             "math_slot",
@@ -2588,7 +2583,7 @@
         },
         {
           "itemId": "DZ-2AM-T3-D01-E02-S2",
-          "digest": "b1124db5e452f447",
+          "digest": "c64482f9bb10fba7",
           "primitives": [
             "direct_svg",
             "math_slot",
@@ -2600,7 +2595,7 @@
         },
         {
           "itemId": "DZ-2AM-T3-D01-E02-S3",
-          "digest": "6fc665b50563efb1",
+          "digest": "a7ac01fad1256e98",
           "primitives": [
             "direct_svg",
             "math_slot",
@@ -2612,7 +2607,7 @@
         },
         {
           "itemId": "DZ-2AM-T3-D01-E03-S1",
-          "digest": "66a6cbc81450b0bd",
+          "digest": "8913f0726a4e9485",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -2623,7 +2618,7 @@
         },
         {
           "itemId": "DZ-2AM-T3-D01-E03-S2",
-          "digest": "46de87d52fe13f7d",
+          "digest": "0ed3ff413beff499",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -2634,7 +2629,7 @@
         },
         {
           "itemId": "DZ-2AM-T3-M01-E01-S1",
-          "digest": "d8e6fe14fb5c2cac",
+          "digest": "afa03969259ee71d",
           "primitives": [
             "math_slot",
             "grid_table"
@@ -2644,7 +2639,7 @@
         },
         {
           "itemId": "DZ-2AM-T3-M01-E01-S2",
-          "digest": "1b292f49d2bfe569",
+          "digest": "0e9994c182b17feb",
           "primitives": [
             "math_slot",
             "grid_table"
@@ -2654,7 +2649,7 @@
         },
         {
           "itemId": "DZ-2AM-T3-M01-E02-S1",
-          "digest": "24e3bee66017eb10",
+          "digest": "6c9715558fc89347",
           "primitives": [
             "direct_svg",
             "structured_proof",
@@ -2665,7 +2660,7 @@
         },
         {
           "itemId": "DZ-2AM-T3-M01-E02-S2",
-          "digest": "fdb83a92097f3c79",
+          "digest": "0b457b51559ea0fa",
           "primitives": [
             "direct_svg",
             "structured_proof",
@@ -2676,7 +2671,7 @@
         },
         {
           "itemId": "DZ-2AM-T3-M01-E03-S1",
-          "digest": "1b379b2f59e549bd",
+          "digest": "e5f8545453272578",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -2687,7 +2682,7 @@
         },
         {
           "itemId": "DZ-2AM-T3-M01-E03-S2",
-          "digest": "b113944e76f1a8cf",
+          "digest": "66f07633108cb0c2",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -2698,7 +2693,7 @@
         },
         {
           "itemId": "DZ-2AM-T3-M01-E04-S1",
-          "digest": "1cbbca05abadc6a8",
+          "digest": "1d30e503448d306a",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -2709,7 +2704,7 @@
         },
         {
           "itemId": "DZ-2AM-T3-M01-E04-S2",
-          "digest": "07f4daa4b867c3be",
+          "digest": "4b21733e13b8f33b",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -2725,11 +2720,20 @@
       "pageKey": "3AM:published-bank",
       "itemCount": 87,
       "svgCount": 0,
-      "digest": "e8a3d7bfab9e4f47",
+      "digest": "e082744cfa35c82b",
       "items": [
         {
+          "itemId": "DZ-3AM-ATOMIC-3AM-016-S1",
+          "digest": "1297d6f7d5c21189",
+          "primitives": [
+            "math_slot"
+          ],
+          "hasSvg": false,
+          "hasSolutionSvg": false
+        },
+        {
           "itemId": "DZ-3AM-T1-D07-E01-S1",
-          "digest": "90ee462bcdd28826",
+          "digest": "ee7cb66690470dd0",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -2740,7 +2744,7 @@
         },
         {
           "itemId": "DZ-3AM-T1-D07-E01-S2",
-          "digest": "464306b444ae4bb4",
+          "digest": "8581ccdb1d7161b2",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -2751,7 +2755,7 @@
         },
         {
           "itemId": "DZ-3AM-T1-D07-E02-S1",
-          "digest": "867efa2e03b76f4d",
+          "digest": "e49715a3a7a36839",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -2762,7 +2766,7 @@
         },
         {
           "itemId": "DZ-3AM-T1-D07-E02-S2",
-          "digest": "78b2faece97b15bc",
+          "digest": "afbfc8d74220cb7f",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -2773,7 +2777,7 @@
         },
         {
           "itemId": "DZ-3AM-T1-D07-E03-S1",
-          "digest": "6bddb1599ac3d750",
+          "digest": "edefa47d0bdf4df0",
           "primitives": [
             "math_slot",
             "structured_proof",
@@ -2784,7 +2788,7 @@
         },
         {
           "itemId": "DZ-3AM-T1-D07-E03-S2",
-          "digest": "979672e30e699b19",
+          "digest": "09175cbb8aebe7d7",
           "primitives": [
             "math_slot",
             "structured_proof",
@@ -2795,7 +2799,7 @@
         },
         {
           "itemId": "DZ-3AM-T1-D70-E01-S1",
-          "digest": "344075ebd5ad2da5",
+          "digest": "7e6b09bdc71b4a2d",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -2806,7 +2810,7 @@
         },
         {
           "itemId": "DZ-3AM-T1-D70-E02-S1",
-          "digest": "ef681a5dfa557ecd",
+          "digest": "b1d5957889c6ad41",
           "primitives": [
             "math_slot",
             "math_slot"
@@ -2816,7 +2820,7 @@
         },
         {
           "itemId": "DZ-3AM-T1-D70-E02-S2",
-          "digest": "5a17ce8d49f9e613",
+          "digest": "9f5a9cbfe9bea523",
           "primitives": [
             "math_slot",
             "math_slot"
@@ -2826,7 +2830,7 @@
         },
         {
           "itemId": "DZ-3AM-T1-D70-E03-S1",
-          "digest": "86774c8cd13df3e9",
+          "digest": "0169e1119b80824e",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -2837,7 +2841,7 @@
         },
         {
           "itemId": "DZ-3AM-T1-D70-E03-S2",
-          "digest": "961af2f4959e5050",
+          "digest": "390cade416182ed3",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -2848,7 +2852,7 @@
         },
         {
           "itemId": "DZ-3AM-T1-M22-E01-S1",
-          "digest": "a53da934e93dc52a",
+          "digest": "949ad7b8c4744f59",
           "primitives": [
             "math_slot",
             "math_slot"
@@ -2858,7 +2862,7 @@
         },
         {
           "itemId": "DZ-3AM-T1-M22-E02-S1",
-          "digest": "142da58187db4325",
+          "digest": "5cc056058dd97013",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -2869,7 +2873,7 @@
         },
         {
           "itemId": "DZ-3AM-T1-M22-E03-S1",
-          "digest": "7a46c3815d639cb2",
+          "digest": "f62c15798a345119",
           "primitives": [
             "structured_proof",
             "math_slot",
@@ -2880,7 +2884,7 @@
         },
         {
           "itemId": "DZ-3AM-T1-M22-E03-S2",
-          "digest": "09c426d5f4230b2e",
+          "digest": "1e4f7fd13f1e5cd3",
           "primitives": [
             "structured_proof",
             "math_slot",
@@ -2891,7 +2895,7 @@
         },
         {
           "itemId": "DZ-3AM-T1-M22-E04-S1",
-          "digest": "9860bf9d3265face",
+          "digest": "6d53683039cd1cc4",
           "primitives": [
             "direct_svg",
             "direct_svg"
@@ -2901,7 +2905,7 @@
         },
         {
           "itemId": "DZ-3AM-T1-M40-E01-S1",
-          "digest": "bbfdaa46163b60a5",
+          "digest": "72637934f5d67a20",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -2912,7 +2916,7 @@
         },
         {
           "itemId": "DZ-3AM-T1-M40-E02-S1",
-          "digest": "e084f5b0b5782e7f",
+          "digest": "d49f59b1b3cf89b8",
           "primitives": [
             "math_slot"
           ],
@@ -2921,7 +2925,7 @@
         },
         {
           "itemId": "DZ-3AM-T1-M40-E03-S1",
-          "digest": "11d358aa5b6ee6ca",
+          "digest": "8e61bded5022b6df",
           "primitives": [
             "direct_svg",
             "structured_proof",
@@ -2932,7 +2936,7 @@
         },
         {
           "itemId": "DZ-3AM-T1-M40-E03-S2",
-          "digest": "c7317e4840cb32b5",
+          "digest": "4df48db135b0f79f",
           "primitives": [
             "direct_svg",
             "structured_proof",
@@ -2943,7 +2947,7 @@
         },
         {
           "itemId": "DZ-3AM-T1-M40-E04-S1",
-          "digest": "9c792822103b8259",
+          "digest": "686cd77a909291bd",
           "primitives": [
             "math_slot",
             "math_slot"
@@ -2953,7 +2957,7 @@
         },
         {
           "itemId": "DZ-3AM-T2-D01-E01-S1",
-          "digest": "038429c49c33dc62",
+          "digest": "73f1d68510ba9732",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -2964,7 +2968,7 @@
         },
         {
           "itemId": "DZ-3AM-T2-D01-E01-S2",
-          "digest": "6bf6da0897e1b41a",
+          "digest": "558a69838c2b40e1",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -2975,7 +2979,7 @@
         },
         {
           "itemId": "DZ-3AM-T2-D01-E02-S1",
-          "digest": "7af288b9f3fdd8a0",
+          "digest": "836c4eb62a8d8422",
           "primitives": [
             "math_slot",
             "math_slot"
@@ -2985,7 +2989,7 @@
         },
         {
           "itemId": "DZ-3AM-T2-D01-E02-S2",
-          "digest": "9e957935b272a9a4",
+          "digest": "cb662c2cb6f5a556",
           "primitives": [
             "math_slot",
             "math_slot"
@@ -2995,7 +2999,7 @@
         },
         {
           "itemId": "DZ-3AM-T2-D01-E03-S1",
-          "digest": "9b5d10f1e08623b2",
+          "digest": "b0dd9415001506d5",
           "primitives": [
             "direct_svg",
             "direct_svg",
@@ -3007,7 +3011,7 @@
         },
         {
           "itemId": "DZ-3AM-T2-D01-E03-S2",
-          "digest": "0cdebf8921b302dd",
+          "digest": "3387e2480751d10e",
           "primitives": [
             "direct_svg",
             "direct_svg",
@@ -3019,7 +3023,7 @@
         },
         {
           "itemId": "DZ-3AM-T2-D01-E03-S3",
-          "digest": "fbfd01cb055a250e",
+          "digest": "aa8f04cffd1482b6",
           "primitives": [
             "direct_svg",
             "direct_svg",
@@ -3031,7 +3035,7 @@
         },
         {
           "itemId": "DZ-3AM-T2-M14-E01-S1",
-          "digest": "ceba20c69858fbb4",
+          "digest": "7dec7b6226f2535f",
           "primitives": [
             "math_slot",
             "math_slot"
@@ -3041,7 +3045,7 @@
         },
         {
           "itemId": "DZ-3AM-T2-M14-E01-S2",
-          "digest": "01637185700f181c",
+          "digest": "f772f13373fab962",
           "primitives": [
             "math_slot",
             "math_slot"
@@ -3051,7 +3055,7 @@
         },
         {
           "itemId": "DZ-3AM-T2-M14-E02-S1",
-          "digest": "32a3761041391153",
+          "digest": "d4b0279ac0e59e4e",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -3062,7 +3066,7 @@
         },
         {
           "itemId": "DZ-3AM-T2-M14-E03-S1",
-          "digest": "c2ffcd1bce4ff40f",
+          "digest": "c750c6f18c07d834",
           "primitives": [
             "math_slot",
             "direct_svg",
@@ -3074,7 +3078,7 @@
         },
         {
           "itemId": "DZ-3AM-T2-M14-E03-S2",
-          "digest": "d43ad0d04d1543be",
+          "digest": "9e3e63ab25aed1ff",
           "primitives": [
             "math_slot",
             "direct_svg",
@@ -3086,7 +3090,7 @@
         },
         {
           "itemId": "DZ-3AM-T2-M14-E04-S1",
-          "digest": "9f317d3a0095718b",
+          "digest": "f0272f5796360f45",
           "primitives": [
             "direct_svg",
             "direct_svg"
@@ -3095,18 +3099,8 @@
           "hasSolutionSvg": false
         },
         {
-          "itemId": "DZ-3AM-T3-A01-S1",
-          "digest": "1ba8695217d2f78f",
-          "primitives": [
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
           "itemId": "DZ-3AM-T3-D06-E01-S1",
-          "digest": "5c84ae908ac2aea1",
+          "digest": "c9550fddb4f3e424",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -3117,7 +3111,7 @@
         },
         {
           "itemId": "DZ-3AM-T3-D06-E02-S1",
-          "digest": "b033147349084385",
+          "digest": "ca36f4b265087a8a",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -3128,7 +3122,7 @@
         },
         {
           "itemId": "DZ-3AM-T3-D06-E02-S2",
-          "digest": "52ae0ca0ed828278",
+          "digest": "fbc5fb93d628299d",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -3139,7 +3133,7 @@
         },
         {
           "itemId": "DZ-3AM-T3-D06-E03-S1",
-          "digest": "cadb0f0d770cebb4",
+          "digest": "cb51a9aa3421d316",
           "primitives": [
             "structured_proof",
             "direct_svg",
@@ -3150,7 +3144,7 @@
         },
         {
           "itemId": "DZ-3AM-T3-D06-E03-S2",
-          "digest": "e01949f3ab35316a",
+          "digest": "da3b3f516e4d5dda",
           "primitives": [
             "structured_proof",
             "direct_svg",
@@ -3161,7 +3155,7 @@
         },
         {
           "itemId": "DZ-3AM-T3-M04-E01-S1",
-          "digest": "e21cc5a05b8f80a2",
+          "digest": "25c560c96a3ac081",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -3172,7 +3166,7 @@
         },
         {
           "itemId": "DZ-3AM-T3-M04-E02-S1",
-          "digest": "79da18982f3a9443",
+          "digest": "3bca5073f1868032",
           "primitives": [
             "math_slot",
             "math_slot"
@@ -3182,7 +3176,7 @@
         },
         {
           "itemId": "DZ-3AM-T3-M04-E02-S2",
-          "digest": "12e08be3e20acb19",
+          "digest": "8b488e1b79e0b3ec",
           "primitives": [
             "math_slot",
             "math_slot"
@@ -3192,7 +3186,7 @@
         },
         {
           "itemId": "DZ-3AM-T3-M04-E03-S1",
-          "digest": "6c6a43f165d746f5",
+          "digest": "9f32d2e27c8714a9",
           "primitives": [
             "math_slot",
             "math_slot"
@@ -3202,7 +3196,7 @@
         },
         {
           "itemId": "DZ-3AM-T3-M04-E04-S1",
-          "digest": "60221f1a5087bf9a",
+          "digest": "91bf3a8fccfa904b",
           "primitives": [
             "math_slot",
             "math_slot"
@@ -3212,7 +3206,7 @@
         },
         {
           "itemId": "DZ-3AM-T3-M04-E04-S2",
-          "digest": "7053f481b28e5bbb",
+          "digest": "195e3a064903fccf",
           "primitives": [
             "math_slot",
             "math_slot"
@@ -3222,7 +3216,7 @@
         },
         {
           "itemId": "DZ-3AM-T3-M05-E01-S1",
-          "digest": "d1192334e4dff142",
+          "digest": "c0da77b1d4c3cf22",
           "primitives": [
             "math_slot",
             "math_slot"
@@ -3232,7 +3226,7 @@
         },
         {
           "itemId": "DZ-3AM-T3-M05-E02-S1",
-          "digest": "ba151cdba4d40436",
+          "digest": "c7dcdaeba3fec0e2",
           "primitives": [
             "math_slot",
             "math_slot"
@@ -3242,7 +3236,7 @@
         },
         {
           "itemId": "DZ-3AM-T3-M05-E03-S1",
-          "digest": "2cc4c518edb3475e",
+          "digest": "3b4aca557ec95cc6",
           "primitives": [
             "direct_svg",
             "math_slot",
@@ -3253,7 +3247,7 @@
         },
         {
           "itemId": "DZ-3AM-T3-M05-E04-S1",
-          "digest": "bee88cb15db1086e",
+          "digest": "f0d48b4ba01edb97",
           "primitives": [
             "direct_svg",
             "math_slot",
@@ -3265,7 +3259,7 @@
         },
         {
           "itemId": "DZ-3AM-T3-M05-E04-S2",
-          "digest": "ee1fd5ff18fde7e6",
+          "digest": "57d981115136f5c9",
           "primitives": [
             "direct_svg",
             "math_slot",
@@ -3277,7 +3271,7 @@
         },
         {
           "itemId": "DZ-4AM-T1-D03-E01-S4",
-          "digest": "ac5d77c895051041",
+          "digest": "962bff688cc3bbec",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -3289,7 +3283,7 @@
         },
         {
           "itemId": "DZ-4AM-T1-M01-E01-S3",
-          "digest": "cacb7607cd047b23",
+          "digest": "27f3fa22b4aa69b9",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -3300,7 +3294,7 @@
         },
         {
           "itemId": "DZ-4AM-T1-M01-E01-S4",
-          "digest": "b72823d55392380a",
+          "digest": "c103c72c65fde251",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -3311,7 +3305,7 @@
         },
         {
           "itemId": "DZ-4AM-T1-M01-E03-S3",
-          "digest": "96c501912c4f3dc1",
+          "digest": "879a6803208857fd",
           "primitives": [
             "structured_proof",
             "structured_proof"
@@ -3321,7 +3315,7 @@
         },
         {
           "itemId": "DZ-4AM-T1-M02-E01-S1",
-          "digest": "fb7bd1d23a52f9d2",
+          "digest": "3fee408a1c9626ba",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -3332,7 +3326,7 @@
         },
         {
           "itemId": "DZ-4AM-T1-M02-E01-S2",
-          "digest": "b94da283adba2c4b",
+          "digest": "9476c548a6120acd",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -3343,7 +3337,7 @@
         },
         {
           "itemId": "DZ-4AM-T1-M02-E01-S3",
-          "digest": "b84fdc96a4bc5d85",
+          "digest": "42e8a06e39076f22",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -3354,7 +3348,7 @@
         },
         {
           "itemId": "DZ-4AM-T1-M02-E03-S1",
-          "digest": "491a50a086c2d471",
+          "digest": "23b4f729c401f48e",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -3365,7 +3359,7 @@
         },
         {
           "itemId": "DZ-4AM-T1-M02-E03-S2",
-          "digest": "4d2a7cb7abc4ff35",
+          "digest": "6807c68ecd4c5e5b",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -3376,7 +3370,7 @@
         },
         {
           "itemId": "DZ-4AM-T1-M03-E01-S2",
-          "digest": "e6cfe6431ec250d2",
+          "digest": "1b9171220d724263",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -3387,7 +3381,7 @@
         },
         {
           "itemId": "DZ-4AM-T1-M03-E01-S3",
-          "digest": "7bdcb3a11fe9aa39",
+          "digest": "17175914a86610ff",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -3398,7 +3392,7 @@
         },
         {
           "itemId": "DZ-4AM-T1-M03-E04-S1",
-          "digest": "3f583c3567f76918",
+          "digest": "805a7554c5631e0e",
           "primitives": [
             "structured_proof",
             "math_slot",
@@ -3409,7 +3403,7 @@
         },
         {
           "itemId": "DZ-4AM-T1-M04-E01-S2",
-          "digest": "9b8b599747bdc12d",
+          "digest": "e85a4c3222cfd697",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -3420,7 +3414,7 @@
         },
         {
           "itemId": "DZ-4AM-T1-M04-E01-S3",
-          "digest": "553cd37c9cb80010",
+          "digest": "6d45fce6f4b748d9",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -3431,7 +3425,7 @@
         },
         {
           "itemId": "DZ-4AM-T1-M04-E04-S1",
-          "digest": "5724870df6d620f9",
+          "digest": "2df20430cb1a5d4e",
           "primitives": [
             "direct_svg",
             "math_slot",
@@ -3442,7 +3436,7 @@
         },
         {
           "itemId": "DZ-4AM-T1-M05-E01-S3",
-          "digest": "7d244c33a2b0987f",
+          "digest": "253b6cff14e251ee",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -3453,7 +3447,7 @@
         },
         {
           "itemId": "DZ-4AM-T1-M05-E04-S3",
-          "digest": "a0f1fb9cc0aeb3e5",
+          "digest": "dcd0a00d69f66442",
           "primitives": [
             "direct_svg",
             "math_slot",
@@ -3465,7 +3459,7 @@
         },
         {
           "itemId": "DZ-4AM-T1-M08-E01-S1",
-          "digest": "4f07509a39ffb0d1",
+          "digest": "03878f1694a03c0a",
           "primitives": [
             "math_slot",
             "math_slot"
@@ -3475,7 +3469,7 @@
         },
         {
           "itemId": "DZ-4AM-T1-M08-E04-S1",
-          "digest": "32960e04bf75b5c0",
+          "digest": "a71f7f2ceb00dd19",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -3487,7 +3481,7 @@
         },
         {
           "itemId": "DZ-4AM-T1-M08-E04-S2",
-          "digest": "4dd069a3c77a5dee",
+          "digest": "70f0779a154862fd",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -3499,7 +3493,7 @@
         },
         {
           "itemId": "DZ-4AM-T1-M12-E04-S1",
-          "digest": "4b46f21d60ccbb30",
+          "digest": "ab28b35038d64562",
           "primitives": [
             "structured_proof",
             "math_slot"
@@ -3509,7 +3503,7 @@
         },
         {
           "itemId": "DZ-4AM-T1-M12-E04-S3",
-          "digest": "1b87bb9f68a4b241",
+          "digest": "65e891ba72977b26",
           "primitives": [
             "structured_proof",
             "math_slot"
@@ -3519,7 +3513,7 @@
         },
         {
           "itemId": "DZ-4AM-T1-M14-E02-S2",
-          "digest": "433c61ddcf4d3177",
+          "digest": "eedc498f05a4b501",
           "primitives": [
             "math_slot",
             "math_slot"
@@ -3529,7 +3523,7 @@
         },
         {
           "itemId": "DZ-4AM-T1-M14-E03-S1",
-          "digest": "6e152ffbbb02298d",
+          "digest": "3fee85c73b1c134d",
           "primitives": [
             "structured_proof",
             "direct_svg",
@@ -3540,7 +3534,7 @@
         },
         {
           "itemId": "DZ-4AM-T1-M17-E01-S3",
-          "digest": "8132739c7d20df92",
+          "digest": "baf7a8a4030484f0",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -3551,7 +3545,7 @@
         },
         {
           "itemId": "DZ-4AM-T1-M19-E04-S1",
-          "digest": "3a82ca2dc3678574",
+          "digest": "586968f7277fdb1e",
           "primitives": [
             "direct_svg",
             "math_slot",
@@ -3562,7 +3556,7 @@
         },
         {
           "itemId": "DZ-4AM-T1-M20-E01-S2",
-          "digest": "598c64a47ba49818",
+          "digest": "baa3f8b99f2ce023",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -3573,7 +3567,7 @@
         },
         {
           "itemId": "DZ-4AM-T1-M20-E04-S1",
-          "digest": "f51d3fef0f30e532",
+          "digest": "24f1af40cad23eb1",
           "primitives": [
             "math_slot",
             "math_slot"
@@ -3583,7 +3577,7 @@
         },
         {
           "itemId": "DZ-4AM-T1-M20-E04-S3",
-          "digest": "e22f8b0d7b3e9bc2",
+          "digest": "e9b7c142ead74cb9",
           "primitives": [
             "math_slot",
             "math_slot"
@@ -3593,7 +3587,7 @@
         },
         {
           "itemId": "DZ-4AM-T1-M21-E03-S1",
-          "digest": "6f74e8ce482a3802",
+          "digest": "b3dd71e2082c8fe7",
           "primitives": [
             "structured_proof",
             "structured_proof",
@@ -3604,7 +3598,7 @@
         },
         {
           "itemId": "DZ-4AM-T1-M22-E01-S3",
-          "digest": "0c7faf957b954f5d",
+          "digest": "f6a55be48294bc4b",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -3615,7 +3609,7 @@
         },
         {
           "itemId": "DZ-4AM-T1-M22-E03-S1",
-          "digest": "19d661fb9ba09512",
+          "digest": "10cfef8c68b94ddc",
           "primitives": [
             "structured_proof",
             "math_slot"
@@ -3625,7 +3619,7 @@
         },
         {
           "itemId": "DZ-4AM-T3-M01-E03-S2",
-          "digest": "6499e8452310e99c",
+          "digest": "09c8d01a6a9c8e2d",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -3637,7 +3631,7 @@
         },
         {
           "itemId": "DZ-4AM-T3-M02-E01-S3",
-          "digest": "54d6d495685c1398",
+          "digest": "febe6ef70b9a43fd",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -3648,7 +3642,7 @@
         },
         {
           "itemId": "DZ-4AM-T3-M02-E03-S2",
-          "digest": "235dbba13b470f66",
+          "digest": "88320e1b50a84911",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -3659,7 +3653,7 @@
         },
         {
           "itemId": "DZ-4AM-T3-M02-E04-S2",
-          "digest": "b42ee21c859f9d0b",
+          "digest": "739a9a92e1d7f241",
           "primitives": [
             "direct_svg",
             "math_slot",
@@ -3674,2021 +3668,175 @@
     "4AM:published-bank": {
       "track": "4AM",
       "pageKey": "4AM:published-bank",
-      "itemCount": 192,
-      "svgCount": 7,
-      "digest": "def3efcbae32ac2e",
+      "itemCount": 34,
+      "svgCount": 0,
+      "digest": "715891cd49941708",
       "items": [
         {
-          "itemId": "DZ-4AM-T1-D03-E01-S1",
-          "digest": "967a652c4e207359",
+          "itemId": "DZ-4AM-ATOMIC-001-A",
+          "digest": "b0da59f83bea863c",
           "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot",
             "math_slot"
           ],
           "hasSvg": false,
           "hasSolutionSvg": false
         },
         {
-          "itemId": "DZ-4AM-T1-D03-E01-S2",
-          "digest": "edf7275a885d7c7b",
+          "itemId": "DZ-4AM-ATOMIC-001-B",
+          "digest": "0c7df554aeb359da",
           "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot",
             "math_slot"
           ],
           "hasSvg": false,
           "hasSolutionSvg": false
         },
         {
-          "itemId": "DZ-4AM-T1-D03-E01-S3",
-          "digest": "4b02aaa227b2e29c",
+          "itemId": "DZ-4AM-ATOMIC-002-A",
+          "digest": "324393be2b38ca05",
           "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot",
             "math_slot"
           ],
           "hasSvg": false,
           "hasSolutionSvg": false
         },
         {
-          "itemId": "DZ-4AM-T1-D03-E02-S1",
-          "digest": "93bdd1e0ceed6fb3",
+          "itemId": "DZ-4AM-ATOMIC-002-B",
+          "digest": "53aa9e4603c6292e",
           "primitives": [
-            "math_slot",
-            "math_slot",
             "math_slot"
           ],
           "hasSvg": false,
           "hasSolutionSvg": false
         },
         {
-          "itemId": "DZ-4AM-T1-D03-E02-S2",
-          "digest": "4688a52522be44b0",
+          "itemId": "DZ-4AM-ATOMIC-003-A",
+          "digest": "c087b3c0d971bba6",
           "primitives": [
-            "math_slot",
-            "math_slot",
             "math_slot"
           ],
           "hasSvg": false,
           "hasSolutionSvg": false
         },
         {
-          "itemId": "DZ-4AM-T1-D03-E02-S3",
-          "digest": "27c7d9e994469e8d",
+          "itemId": "DZ-4AM-ATOMIC-003-B",
+          "digest": "0d657523207c1d50",
           "primitives": [
-            "math_slot",
-            "math_slot",
             "math_slot"
           ],
           "hasSvg": false,
           "hasSolutionSvg": false
         },
         {
-          "itemId": "DZ-4AM-T1-D03-E03-S1",
-          "digest": "89c4df9a251205af",
+          "itemId": "DZ-4AM-ATOMIC-004-A",
+          "digest": "cdb872148fc2c0b2",
           "primitives": [
-            "math_slot",
+            "math_slot"
+          ],
+          "hasSvg": false,
+          "hasSolutionSvg": false
+        },
+        {
+          "itemId": "DZ-4AM-ATOMIC-004-B",
+          "digest": "f276d16db7dadd2e",
+          "primitives": [
             "structured_proof"
           ],
           "hasSvg": false,
           "hasSolutionSvg": false
         },
         {
-          "itemId": "DZ-4AM-T1-D03-E03-S2",
-          "digest": "3699563fd0d4531b",
+          "itemId": "DZ-4AM-ATOMIC-005-A",
+          "digest": "dd8ca09f3dd1fdc5",
           "primitives": [
-            "math_slot",
+            "math_slot"
+          ],
+          "hasSvg": false,
+          "hasSolutionSvg": false
+        },
+        {
+          "itemId": "DZ-4AM-ATOMIC-005-B",
+          "digest": "6372c6a471785178",
+          "primitives": [
+            "math_slot"
+          ],
+          "hasSvg": false,
+          "hasSolutionSvg": false
+        },
+        {
+          "itemId": "DZ-4AM-ATOMIC-006-A",
+          "digest": "91f511c1cd59e7f1",
+          "primitives": [
+            "math_slot"
+          ],
+          "hasSvg": false,
+          "hasSolutionSvg": false
+        },
+        {
+          "itemId": "DZ-4AM-ATOMIC-006-B",
+          "digest": "79272a44a66ea3a9",
+          "primitives": [
+            "math_slot"
+          ],
+          "hasSvg": false,
+          "hasSolutionSvg": false
+        },
+        {
+          "itemId": "DZ-4AM-ATOMIC-007-A",
+          "digest": "45a1d6b0f98c7b6a",
+          "primitives": [
+            "math_slot"
+          ],
+          "hasSvg": false,
+          "hasSolutionSvg": false
+        },
+        {
+          "itemId": "DZ-4AM-ATOMIC-007-B",
+          "digest": "684f300cdcef4166",
+          "primitives": [
+            "math_slot"
+          ],
+          "hasSvg": false,
+          "hasSolutionSvg": false
+        },
+        {
+          "itemId": "DZ-4AM-ATOMIC-008-A",
+          "digest": "50c6d72fe81c6dee",
+          "primitives": [
+            "math_slot"
+          ],
+          "hasSvg": false,
+          "hasSolutionSvg": false
+        },
+        {
+          "itemId": "DZ-4AM-ATOMIC-008-B",
+          "digest": "547abc06d9c72f96",
+          "primitives": [
             "structured_proof"
           ],
           "hasSvg": false,
           "hasSolutionSvg": false
         },
         {
-          "itemId": "DZ-4AM-T1-M01-E01-S1",
-          "digest": "d5cd1a47737fefc1",
+          "itemId": "DZ-4AM-ATOMIC-009-A",
+          "digest": "2ad87fae4fdc9d10",
           "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M01-E01-S2",
-          "digest": "d23fe9732eff820c",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M01-E02-S1",
-          "digest": "8553a3f8fd2f4a6e",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M01-E02-S2",
-          "digest": "d71015dc13d53f46",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M01-E02-S3",
-          "digest": "187580e222ac2088",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M01-E02-S4",
-          "digest": "e37bcdf317bc2906",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M01-E02-S5",
-          "digest": "ddd370c76b1a77b4",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M01-E03-S1",
-          "digest": "7ba960b5275de0ca",
-          "primitives": [
-            "structured_proof",
-            "structured_proof"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M01-E03-S2",
-          "digest": "65617f2b6645b418",
-          "primitives": [
-            "structured_proof",
-            "structured_proof"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M01-E04-S1",
-          "digest": "df35b773b070df19",
-          "primitives": [
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M01-E04-S2",
-          "digest": "e6ee704fd6688563",
-          "primitives": [
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M01-E04-S3",
-          "digest": "da5128873df320ab",
-          "primitives": [
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M01-E04-S4",
-          "digest": "6d3a050d72e38d74",
-          "primitives": [
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M01-E05-S5",
-          "digest": "e3868ccd70b4d7d4",
-          "primitives": [
-            "structured_proof",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M01-E05-S6",
-          "digest": "bcc081dfe2582058",
-          "primitives": [
-            "structured_proof",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M02-E01-S4",
-          "digest": "762325f6eca34032",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M02-E02-S1",
-          "digest": "7c32135ad81cef27",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M02-E02-S2",
-          "digest": "e4f426c55e70f861",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M02-E02-S3",
-          "digest": "8922e2b80f097e35",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M02-E03-S3",
-          "digest": "d9ec64c29ae2f480",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M02-E03-S4",
-          "digest": "9db15fafc11d65b9",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M02-E04-S1",
-          "digest": "35db818e6eec4eaa",
-          "primitives": [
-            "math_slot",
-            "direct_svg",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M02-E04-S2",
-          "digest": "1ab51daef34010c3",
-          "primitives": [
-            "math_slot",
-            "direct_svg",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M02-E04-S3",
-          "digest": "cadd6a980852fb93",
-          "primitives": [
-            "math_slot",
-            "direct_svg",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M02-E04-S4",
-          "digest": "632664015dc97fe2",
-          "primitives": [
-            "math_slot",
-            "direct_svg",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M02-E05-S2",
-          "digest": "934dac79b18d3857",
-          "primitives": [
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M02-E05-S6",
-          "digest": "37f30f3d4756cb60",
-          "primitives": [
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M03-E01-S1",
-          "digest": "bc4a438318991617",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M03-E02-S1",
-          "digest": "96c9e2a40e8e9ea4",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M03-E02-S2",
-          "digest": "539ecc76750da688",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M03-E02-S3",
-          "digest": "3cc3ed6f2bb4d3ae",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M03-E03-S1",
-          "digest": "dbe00707b6e67ddc",
-          "primitives": [
-            "structured_proof",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M03-E03-S2",
-          "digest": "d65ab207860bd301",
-          "primitives": [
-            "structured_proof",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M03-E03-S3",
-          "digest": "7853ddbb4111ca7c",
-          "primitives": [
-            "structured_proof",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M03-E04-S2",
-          "digest": "30147fa0eb4661aa",
-          "primitives": [
-            "structured_proof",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M03-E04-S3",
-          "digest": "bb8d76185343465c",
-          "primitives": [
-            "structured_proof",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M03-E05-S4",
-          "digest": "8e6932392acc3c5c",
-          "primitives": [
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M04-E01-S1",
-          "digest": "e48b29bef4fee7a6",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M04-E02-S1",
-          "digest": "850576f07e3cfa08",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M04-E02-S2",
-          "digest": "28925c1e72791062",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M04-E02-S3",
-          "digest": "51fd956879f2c7d9",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M04-E03-S1",
-          "digest": "d4232f82e77667d3",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M04-E03-S2",
-          "digest": "e0508b673114f958",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M04-E03-S3",
-          "digest": "285bb6aabd0eef7e",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M04-E04-S2",
-          "digest": "ff05815db9e21335",
-          "primitives": [
-            "direct_svg",
-            "math_slot",
-            "structured_proof"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M04-E04-S3",
-          "digest": "07e5fab8a150d04d",
-          "primitives": [
-            "direct_svg",
-            "math_slot",
-            "structured_proof"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M05-E01-S1",
-          "digest": "bcb1f87490a1e40b",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M05-E01-S2",
-          "digest": "9eaa088f0e58c312",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M05-E02-S1",
-          "digest": "5caba5ebf96f5a5b",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M05-E02-S2",
-          "digest": "08c8004725a81bec",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M05-E02-S3",
-          "digest": "94bc6f22ef6f5e1e",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M05-E02-S4",
-          "digest": "eff4172abb1444ad",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M05-E03-S1",
-          "digest": "5c7986eda091770e",
-          "primitives": [
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M05-E03-S2",
-          "digest": "ea15c634fb6aff10",
-          "primitives": [
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M05-E03-S3",
-          "digest": "fd0a7f2af1ecf6e8",
-          "primitives": [
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M05-E04-S1",
-          "digest": "0c57bfdf68c42274",
-          "primitives": [
-            "direct_svg",
-            "math_slot",
-            "direct_svg",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M05-E04-S2",
-          "digest": "301b6a4be2c24131",
-          "primitives": [
-            "direct_svg",
-            "math_slot",
-            "direct_svg",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M05-E04-S4",
-          "digest": "ec5720f86982e697",
-          "primitives": [
-            "direct_svg",
-            "math_slot",
-            "direct_svg",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M08-E01-S2",
-          "digest": "37b2d58681a0e49c",
-          "primitives": [
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M08-E02-S1",
-          "digest": "c931a9adef0be0d6",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M08-E02-S2",
-          "digest": "5087aef77722496c",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M08-E02-S3",
-          "digest": "9c16f55971c6e561",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M08-E02-S4",
-          "digest": "c865b5d2e9d06a08",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M08-E03-S1",
-          "digest": "1b7f46d0c97e06a7",
-          "primitives": [
-            "math_slot",
-            "structured_proof"
-          ],
-          "hasSvg": true,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M08-E03-S2",
-          "digest": "d207b78109b3b437",
-          "primitives": [
-            "math_slot",
-            "structured_proof"
-          ],
-          "hasSvg": true,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M08-E03-S3",
-          "digest": "b938042a6e43d329",
-          "primitives": [
-            "math_slot",
-            "structured_proof"
-          ],
-          "hasSvg": true,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M08-E04-S3",
-          "digest": "ab8617d932d7203f",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M08-E04-S4",
-          "digest": "a4378a194dfc34cc",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M08-E05-S3",
-          "digest": "863298eacba17589",
-          "primitives": [
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M08-E05-S4",
-          "digest": "37cc8c39e8083710",
-          "primitives": [
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M12-E01-S1",
-          "digest": "576e84ad94498929",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M12-E01-S2",
-          "digest": "5dc72914b5710150",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M12-E01-S3",
-          "digest": "3ae5a0e389f54159",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M12-E01-S4",
-          "digest": "86fbd463e7e91e67",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M12-E02-S1",
-          "digest": "87d8d6ca4dcd37a9",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M12-E02-S2",
-          "digest": "3be5678dcfd09dde",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M12-E02-S3",
-          "digest": "1be37c5998a749e1",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M12-E02-S4",
-          "digest": "60bad3cdf8fafc5d",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M12-E03-S1",
-          "digest": "81ca2dbeeb4e38ea",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M12-E03-S2",
-          "digest": "328be026ab3da276",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M12-E03-S3",
-          "digest": "5408fe3c217d4be3",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M12-E03-S4",
-          "digest": "73fa5c6663e84d38",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M12-E04-S2",
-          "digest": "b16f068e60700de2",
-          "primitives": [
-            "structured_proof",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M12-E05-S2",
-          "digest": "54334dafb9286f94",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot",
-            "structured_proof",
-            "math_slot"
-          ],
-          "hasSvg": true,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M14-E01-S1",
-          "digest": "8a48fbd3aa4f57d3",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M14-E01-S2",
-          "digest": "fc8f9fe27c5e7fd8",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M14-E01-S3",
-          "digest": "530c744c3b2fbb20",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M14-E02-S1",
-          "digest": "ca350e5110f7e010",
-          "primitives": [
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M14-E03-S2",
-          "digest": "3bbc2d2c3954d83d",
-          "primitives": [
-            "structured_proof",
-            "direct_svg",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M14-E04-S1",
-          "digest": "ee5482fc876ee5c0",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "structured_proof"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M14-E04-S2",
-          "digest": "f086cc44a1a5549f",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "structured_proof"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M14-E04-S3",
-          "digest": "87e69cb2af82957b",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "structured_proof"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M14-E05-S2",
-          "digest": "cc49a10b2cab53e5",
-          "primitives": [
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M17-E01-S1",
-          "digest": "d317c883d45afee8",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M17-E01-S2",
-          "digest": "d33fc4046087c657",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M17-E02-S1",
-          "digest": "55e75a8acc299c49",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M17-E02-S2",
-          "digest": "7e20d0849b61b5cf",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M17-E02-S3",
-          "digest": "16d936ffd8f18104",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M17-E03-S1",
-          "digest": "cc7d136465b4e3cf",
-          "primitives": [
-            "direct_svg",
-            "structured_proof",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M17-E03-S2",
-          "digest": "f2166e1afa63f987",
-          "primitives": [
-            "direct_svg",
-            "structured_proof",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M17-E04-S1",
-          "digest": "d5c14395eebb7e23",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M17-E04-S2",
-          "digest": "fe0979fc39906b79",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M17-E04-S3",
-          "digest": "3d113b2bf309a820",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M17-E04-S4",
-          "digest": "810793edbf5abfb9",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M17-E05-S3",
-          "digest": "b3ef69017a86c1cf",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M17-E05-S4",
-          "digest": "6c5fd96799262c2a",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M19-E01-S1",
-          "digest": "b7d49f90d2829153",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M19-E01-S2",
-          "digest": "06eb8f25e5463783",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M19-E01-S3",
-          "digest": "93b5de203f5283f2",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M19-E02-S1",
-          "digest": "810f7224ed1d737f",
-          "primitives": [
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M19-E02-S2",
-          "digest": "46533b35a28b86bd",
-          "primitives": [
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M19-E03-S1",
-          "digest": "32e3940f3fb78a30",
-          "primitives": [
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M19-E03-S2",
-          "digest": "02ea709014db2ec0",
-          "primitives": [
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M19-E03-S3",
-          "digest": "728ae721051158cf",
-          "primitives": [
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M19-E04-S2",
-          "digest": "0fbc6548b091e34e",
-          "primitives": [
-            "direct_svg",
-            "math_slot",
-            "structured_proof"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M19-E04-S3",
-          "digest": "6943f65b2f9bc008",
-          "primitives": [
-            "direct_svg",
-            "math_slot",
-            "structured_proof"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M19-E05-S4",
-          "digest": "520817cdc3cbd330",
-          "primitives": [
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M20-E01-S1",
-          "digest": "4329ef2a7da749ee",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M20-E01-S3",
-          "digest": "9b43f38ecd6b2c07",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M20-E02-S1",
-          "digest": "ec45e248f4c451cf",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M20-E02-S2",
-          "digest": "07e678219df584e7",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M20-E02-S3",
-          "digest": "2e7e5cfbc5bfb768",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M20-E03-S1",
-          "digest": "f9e73b73089f93d1",
-          "primitives": [
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": true,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M20-E03-S2",
-          "digest": "2140a13a6990aab5",
-          "primitives": [
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": true,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M20-E04-S2",
-          "digest": "82d342768064a91f",
-          "primitives": [
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M21-E01-S1",
-          "digest": "2e0b9a951bab39be",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M21-E01-S2",
-          "digest": "3a6245ab5d6cda37",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M21-E01-S3",
-          "digest": "0105aaa49aad5ed6",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M21-E02-S1",
-          "digest": "d732c45787abf08a",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M21-E02-S2",
-          "digest": "de72c73b85a11b90",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M21-E02-S3",
-          "digest": "cf2ea1bff87a4c53",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M21-E03-S2",
-          "digest": "306f781aa2eeedbc",
-          "primitives": [
-            "structured_proof",
-            "structured_proof",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M21-E03-S3",
-          "digest": "e2721c56fe2ade02",
-          "primitives": [
-            "structured_proof",
-            "structured_proof",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M21-E04-S1",
-          "digest": "de27ae24a5182e97",
-          "primitives": [
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M21-E04-S2",
-          "digest": "ed8cec4caec265fa",
-          "primitives": [
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M22-E01-S1",
-          "digest": "75b44e4c5a04071b",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M22-E01-S2",
-          "digest": "4f397f93c961ec04",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M22-E02-S1",
-          "digest": "412886c6e92f9bf2",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M22-E02-S2",
-          "digest": "bd4975509cb6cc8d",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M22-E02-S3",
-          "digest": "04995c785447b0cc",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M22-E03-S2",
-          "digest": "5fe7e0254a9577c5",
-          "primitives": [
-            "structured_proof",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M22-E04-S1",
-          "digest": "c4351dc5251a09c8",
-          "primitives": [
-            "math_slot",
-            "grid_table"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M22-E04-S2",
-          "digest": "c838b0d6332ec021",
-          "primitives": [
-            "math_slot",
-            "grid_table"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T1-M22-E05-S5",
-          "digest": "18af0018fb1a9e07",
-          "primitives": [
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": true,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T2-A01-S1",
-          "digest": "2a55242219a05e12",
-          "primitives": [
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T2-D01-E01-S1",
-          "digest": "e00bded7de719bfa",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T2-D01-E01-S2",
-          "digest": "e4808fb8669959be",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T2-D01-E01-S3",
-          "digest": "7b45b41f5942deb3",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T2-D01-E02-S1",
-          "digest": "84e778bbb9bebffc",
-          "primitives": [
-            "direct_svg",
-            "direct_svg",
-            "direct_svg",
-            "operations_list"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T2-D01-E02-S2",
-          "digest": "e73189a8b40e0bc3",
-          "primitives": [
-            "direct_svg",
-            "direct_svg",
-            "direct_svg",
-            "operations_list"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T2-D01-E03-S1",
-          "digest": "863b7f8996f26ebf",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T2-D01-E03-S2",
-          "digest": "27c41dc431dd5871",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T2-D01-E03-S3",
-          "digest": "df5904f0870d9774",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T3-A01-S1",
-          "digest": "f22635bf8a66b770",
-          "primitives": [
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T3-M01-E01-S1",
-          "digest": "70c5978b3469abd0",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T3-M01-E01-S2",
-          "digest": "4e6a5d7b68ab3f5b",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T3-M01-E01-S3",
-          "digest": "6f88b5711c77bb7f",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T3-M01-E02-S1",
-          "digest": "2c5b3e266dd33c39",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T3-M01-E02-S2",
-          "digest": "14905b8827623bfc",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T3-M01-E02-S3",
-          "digest": "178db5fbc0f53de5",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T3-M01-E03-S1",
-          "digest": "7f37e5872f75adad",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T3-M01-E03-S3",
-          "digest": "ae325014942cfb57",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T3-M01-E03-S4",
-          "digest": "ec49dfb600d1a756",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T3-M01-E04-S1",
-          "digest": "20b46b1e10aae081",
-          "primitives": [
-            "direct_svg",
-            "structured_proof"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T3-M01-E04-S2",
-          "digest": "bef67a1b4c446de3",
-          "primitives": [
-            "direct_svg",
-            "structured_proof"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T3-M02-E01-S1",
-          "digest": "f0bdd22153a8ae56",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T3-M02-E01-S2",
-          "digest": "4ee237654254503a",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T3-M02-E02-S1",
-          "digest": "ea47b1adf2b53f2d",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T3-M02-E02-S2",
-          "digest": "de1cd0249e34b39f",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T3-M02-E02-S3",
-          "digest": "c529d8b601b2790b",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T3-M02-E03-S1",
-          "digest": "4c5c9763d6ca9a80",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T3-M02-E03-S3",
-          "digest": "1f4272b23a307031",
-          "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T3-M02-E04-S1",
-          "digest": "d23a715b953213a4",
-          "primitives": [
-            "direct_svg",
-            "math_slot",
-            "math_slot",
             "direct_svg"
           ],
           "hasSvg": false,
           "hasSolutionSvg": false
         },
         {
-          "itemId": "DZ-4AM-T3-M02-E04-S3",
-          "digest": "36022a1a30202ad7",
+          "itemId": "DZ-4AM-ATOMIC-009-B",
+          "digest": "32d3d0ef65042428",
           "primitives": [
-            "direct_svg",
-            "math_slot",
-            "math_slot",
             "direct_svg"
           ],
           "hasSvg": false,
           "hasSolutionSvg": false
         },
         {
-          "itemId": "DZ-4AM-T3-M02-E04-S4",
-          "digest": "6df3c0c86df29d25",
-          "primitives": [
-            "direct_svg",
-            "math_slot",
-            "math_slot",
-            "direct_svg"
-          ],
-          "hasSvg": false,
-          "hasSolutionSvg": false
-        },
-        {
-          "itemId": "DZ-4AM-T3-M02-E05-S3",
-          "digest": "fe648b4c1acd76bb",
+          "itemId": "DZ-4AM-ATOMIC-010-A",
+          "digest": "b1b360264ee0b07e",
           "primitives": [
             "math_slot"
           ],
@@ -5696,19 +3844,17 @@
           "hasSolutionSvg": false
         },
         {
-          "itemId": "DZ-4AM-TB-CH06-E01-S1",
-          "digest": "8c165ef17c8db0b7",
+          "itemId": "DZ-4AM-ATOMIC-010-B",
+          "digest": "4555cf38c0d044c0",
           "primitives": [
-            "math_slot",
-            "math_slot",
             "math_slot"
           ],
           "hasSvg": false,
           "hasSolutionSvg": false
         },
         {
-          "itemId": "DZ-4AM-TB-CH06-E02-S1",
-          "digest": "f770976160b318e5",
+          "itemId": "DZ-4AM-ATOMIC-011-A",
+          "digest": "92b580c699f34916",
           "primitives": [
             "math_slot",
             "math_slot"
@@ -5717,60 +3863,117 @@
           "hasSolutionSvg": false
         },
         {
-          "itemId": "DZ-4AM-TB-CH08-E01-S1",
-          "digest": "d81ba0e889a9ee14",
+          "itemId": "DZ-4AM-ATOMIC-011-B",
+          "digest": "b3ac8f207f5db4ea",
           "primitives": [
-            "math_slot",
             "math_slot"
           ],
           "hasSvg": false,
           "hasSolutionSvg": false
         },
         {
-          "itemId": "DZ-4AM-TB-CH08-E02-S1",
-          "digest": "b5798f21dce83651",
+          "itemId": "DZ-4AM-ATOMIC-012-A",
+          "digest": "cfc560bf1e574fd9",
           "primitives": [
-            "math_slot",
             "math_slot"
           ],
           "hasSvg": false,
           "hasSolutionSvg": false
         },
         {
-          "itemId": "DZ-4AM-TB-CH08-E03-S1",
-          "digest": "00594f772d325473",
+          "itemId": "DZ-4AM-ATOMIC-012-B",
+          "digest": "54b912b93370930b",
           "primitives": [
-            "math_slot",
             "math_slot"
           ],
           "hasSvg": false,
           "hasSolutionSvg": false
         },
         {
-          "itemId": "DZ-4AM-TB-CH08-E04-S1",
-          "digest": "10fc4f9bd460a591",
+          "itemId": "DZ-4AM-ATOMIC-013-A",
+          "digest": "ac425a1c335581c9",
           "primitives": [
-            "math_slot",
             "math_slot"
           ],
           "hasSvg": false,
           "hasSolutionSvg": false
         },
         {
-          "itemId": "DZ-4AM-TB-CH14-E01-S1",
-          "digest": "991739f66e0fb397",
+          "itemId": "DZ-4AM-ATOMIC-013-B",
+          "digest": "4f53be08af6cf755",
           "primitives": [
-            "grid_table",
-            "grid_table"
+            "math_slot"
           ],
           "hasSvg": false,
           "hasSolutionSvg": false
         },
         {
-          "itemId": "DZ-4AM-TB-CH14-E02-S1",
-          "digest": "bbb6c9231c81c8cf",
+          "itemId": "DZ-4AM-ATOMIC-014-A",
+          "digest": "f435122b089ddda4",
           "primitives": [
-            "math_slot",
+            "math_slot"
+          ],
+          "hasSvg": false,
+          "hasSolutionSvg": false
+        },
+        {
+          "itemId": "DZ-4AM-ATOMIC-014-B",
+          "digest": "be70b5aa525d3387",
+          "primitives": [
+            "math_slot"
+          ],
+          "hasSvg": false,
+          "hasSolutionSvg": false
+        },
+        {
+          "itemId": "DZ-4AM-ATOMIC-015-A",
+          "digest": "071636d9c8559773",
+          "primitives": [
+            "math_slot"
+          ],
+          "hasSvg": false,
+          "hasSolutionSvg": false
+        },
+        {
+          "itemId": "DZ-4AM-ATOMIC-015-B",
+          "digest": "99f7daabe999916a",
+          "primitives": [
+            "math_slot"
+          ],
+          "hasSvg": false,
+          "hasSolutionSvg": false
+        },
+        {
+          "itemId": "DZ-4AM-ATOMIC-016-A",
+          "digest": "a1b30faf0bbf0300",
+          "primitives": [
+            "math_slot"
+          ],
+          "hasSvg": false,
+          "hasSolutionSvg": false
+        },
+        {
+          "itemId": "DZ-4AM-ATOMIC-016-B",
+          "digest": "c2cf45b98c29e186",
+          "primitives": [
+            "select_order"
+          ],
+          "hasSvg": false,
+          "hasSolutionSvg": false
+        },
+        {
+          "itemId": "DZ-4AM-ATOMIC-017-A",
+          "digest": "49aa1a69233a26c7",
+          "primitives": [
+            "math_slot"
+          ],
+          "hasSvg": false,
+          "hasSolutionSvg": false
+        },
+        {
+          "itemId": "DZ-4AM-ATOMIC-017-B",
+          "digest": "fe18e7ffdc325766",
+          "primitives": [
             "math_slot"
           ],
           "hasSvg": false,
@@ -5791,11 +3994,11 @@
       "pageKey": "1AS-ST:published-bank",
       "itemCount": 20,
       "svgCount": 0,
-      "digest": "a5e978b4586cd154",
+      "digest": "2abadbde0b50b1a4",
       "items": [
         {
           "itemId": "DZ-1AS-T2-D02-E01-S2",
-          "digest": "33c3b7c0edf04718",
+          "digest": "9b92125876a5af8c",
           "primitives": [
             "math_slot"
           ],
@@ -5804,39 +4007,35 @@
         },
         {
           "itemId": "DZ-1AS-T2-D02-E02-S1",
-          "digest": "0649f048682d6939",
+          "digest": "30dca52127a36395",
           "primitives": [
-            "math_slot",
-            "math_slot"
+            "direct_svg"
           ],
           "hasSvg": false,
           "hasSolutionSvg": false
         },
         {
           "itemId": "DZ-1AS-T2-D02-E02-S2",
-          "digest": "ec159a73e7d39c36",
+          "digest": "709fe75518d04e6a",
           "primitives": [
-            "math_slot",
-            "math_slot"
+            "direct_svg"
           ],
           "hasSvg": false,
           "hasSolutionSvg": false
         },
         {
           "itemId": "DZ-1AS-T2-D02-E02-S3",
-          "digest": "e0cafcac65bcd182",
+          "digest": "2da01a4b41ce198a",
           "primitives": [
-            "math_slot",
-            "structured_proof"
+            "direct_svg"
           ],
           "hasSvg": false,
           "hasSolutionSvg": false
         },
         {
           "itemId": "DZ-1AS-T3-D01-E01-S1",
-          "digest": "d13670709a6f1621",
+          "digest": "352a92b09a0c6d93",
           "primitives": [
-            "math_slot",
             "math_slot",
             "math_slot"
           ],
@@ -5845,7 +4044,7 @@
         },
         {
           "itemId": "DZ-1AS-T3-D01-E01-S2",
-          "digest": "578ec0b4260f8285",
+          "digest": "c24265f5eceb4df0",
           "primitives": [
             "grid_table"
           ],
@@ -5854,9 +4053,8 @@
         },
         {
           "itemId": "DZ-1AS-T3-M02-E01-S1",
-          "digest": "d9de23fae0724de0",
+          "digest": "28c49e126e8ba305",
           "primitives": [
-            "math_slot",
             "structured_proof"
           ],
           "hasSvg": false,
@@ -5864,7 +4062,7 @@
         },
         {
           "itemId": "DZ-1AS-T3-M02-E01-S2",
-          "digest": "48ce38ea84cd6a42",
+          "digest": "6c3e03e79550d651",
           "primitives": [
             "structured_proof"
           ],
@@ -5873,10 +4071,8 @@
         },
         {
           "itemId": "DZ-1AS-T3-M02-E02-S1",
-          "digest": "e4c0fe5bed10faca",
+          "digest": "db4273cbd99c4a8b",
           "primitives": [
-            "structured_proof",
-            "math_slot",
             "math_slot"
           ],
           "hasSvg": false,
@@ -5884,7 +4080,7 @@
         },
         {
           "itemId": "DZ-1AS-T3-M02-E02-S2",
-          "digest": "af6fc90fc2c646a7",
+          "digest": "ab4ec9c6a35320ca",
           "primitives": [
             "math_slot"
           ],
@@ -5893,9 +4089,8 @@
         },
         {
           "itemId": "DZ-1AS-TB-U01-E01-S1",
-          "digest": "a14279c0d03f5142",
+          "digest": "e6cd215f86c8bd5f",
           "primitives": [
-            "math_slot",
             "math_slot"
           ],
           "hasSvg": false,
@@ -5903,10 +4098,8 @@
         },
         {
           "itemId": "DZ-1AS-TB-U01-E02-S1",
-          "digest": "8dd17224f6443d68",
+          "digest": "60d7617cdc4c0fb8",
           "primitives": [
-            "math_slot",
-            "math_slot",
             "math_slot"
           ],
           "hasSvg": false,
@@ -5914,9 +4107,8 @@
         },
         {
           "itemId": "DZ-1AS-TB-U01-E03-S1",
-          "digest": "d081735f3924f034",
+          "digest": "797cdca3f99bfdd3",
           "primitives": [
-            "math_slot",
             "math_slot"
           ],
           "hasSvg": false,
@@ -5924,9 +4116,8 @@
         },
         {
           "itemId": "DZ-1AS-TB-U02-E01-S1",
-          "digest": "a7a69b2a51a044d1",
+          "digest": "a3e3a60eba90b29c",
           "primitives": [
-            "math_slot",
             "math_slot"
           ],
           "hasSvg": false,
@@ -5934,9 +4125,8 @@
         },
         {
           "itemId": "DZ-1AS-TB-U02-E02-S1",
-          "digest": "3fe45f19ebd6d6c5",
+          "digest": "c525a9c53ff731aa",
           "primitives": [
-            "math_slot",
             "math_slot"
           ],
           "hasSvg": false,
@@ -5944,9 +4134,8 @@
         },
         {
           "itemId": "DZ-1AS-TB-U03-E01-S1",
-          "digest": "db5ae13eb7355791",
+          "digest": "207ecb0378579770",
           "primitives": [
-            "math_slot",
             "math_slot"
           ],
           "hasSvg": false,
@@ -5954,9 +4143,8 @@
         },
         {
           "itemId": "DZ-1AS-TB-U03-E02-S1",
-          "digest": "df30562f438f380f",
+          "digest": "101c814bd01e1ffe",
           "primitives": [
-            "math_slot",
             "math_slot"
           ],
           "hasSvg": false,
@@ -5964,9 +4152,8 @@
         },
         {
           "itemId": "DZ-1AS-TB-U05-E01-S1",
-          "digest": "ec623a83cd2e2f3b",
+          "digest": "c8a588ae3ee09084",
           "primitives": [
-            "math_slot",
             "math_slot",
             "math_slot"
           ],
@@ -5975,9 +4162,8 @@
         },
         {
           "itemId": "DZ-1AS-TB-U07-E01-S1",
-          "digest": "9b80b172d9c48112",
+          "digest": "a7ca1a671c07a04d",
           "primitives": [
-            "math_slot",
             "math_slot"
           ],
           "hasSvg": false,
@@ -5985,7 +4171,7 @@
         },
         {
           "itemId": "DZ-1AS-TB-U07-E02-S1",
-          "digest": "7b1156de0fe0925a",
+          "digest": "de3e419eb255c617",
           "primitives": [
             "math_slot",
             "math_slot"
@@ -6024,15 +4210,12 @@
       "pageKey": "2AS-SCI:published-bank",
       "itemCount": 7,
       "svgCount": 0,
-      "digest": "fd725b732572e485",
+      "digest": "57a0199209aeff44",
       "items": [
         {
           "itemId": "DZ-2AS-T2-M01-E01-S1",
-          "digest": "284e92ac143bdb5f",
+          "digest": "205f680d6e1a701f",
           "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot",
             "math_slot"
           ],
           "hasSvg": false,
@@ -6040,11 +4223,8 @@
         },
         {
           "itemId": "DZ-2AS-T2-M01-E01-S2",
-          "digest": "78d02745e8e50bc7",
+          "digest": "9ccb2fca0a29f16a",
           "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot",
             "math_slot"
           ],
           "hasSvg": false,
@@ -6052,9 +4232,8 @@
         },
         {
           "itemId": "DZ-2AS-T2-M01-E02-S1",
-          "digest": "fbc63eba9ed250d0",
+          "digest": "0033f7b778c7b609",
           "primitives": [
-            "math_slot",
             "math_slot"
           ],
           "hasSvg": false,
@@ -6062,9 +4241,8 @@
         },
         {
           "itemId": "DZ-2AS-T2-M01-E02-S2",
-          "digest": "74b8787b45e2ca43",
+          "digest": "0bcd09687d5a75df",
           "primitives": [
-            "math_slot",
             "math_slot"
           ],
           "hasSvg": false,
@@ -6072,12 +4250,8 @@
         },
         {
           "itemId": "DZ-2AS-T2-M01-E03-S1",
-          "digest": "4ba20fb8a3ecd548",
+          "digest": "66f1a4fbc98330e5",
           "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot",
-            "structured_proof",
             "math_slot"
           ],
           "hasSvg": false,
@@ -6085,11 +4259,8 @@
         },
         {
           "itemId": "DZ-2AS-T2-M01-E03-S2",
-          "digest": "15c6fb02cd9ea318",
+          "digest": "31094a4b9ad6f46c",
           "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot",
             "structured_proof",
             "math_slot"
           ],
@@ -6098,12 +4269,8 @@
         },
         {
           "itemId": "DZ-2AS-T2-M01-E03-S3",
-          "digest": "efc20d57aded2d59",
+          "digest": "603ecb374f0ec181",
           "primitives": [
-            "math_slot",
-            "math_slot",
-            "math_slot",
-            "structured_proof",
             "math_slot"
           ],
           "hasSvg": false,
@@ -6116,11 +4283,11 @@
       "pageKey": "3AS-GE:published-bank",
       "itemCount": 10,
       "svgCount": 0,
-      "digest": "96c0f7985fbf5df4",
+      "digest": "7e6835f632645f5b",
       "items": [
         {
           "itemId": "DZ-3AS-GE-BAC2026-S1-E01-S1",
-          "digest": "4bab46e4f11f38e8",
+          "digest": "9a292ca4e34db785",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -6132,7 +4299,7 @@
         },
         {
           "itemId": "DZ-3AS-GE-BAC2026-S1-E02-S1",
-          "digest": "a2a2aa5cbe80a565",
+          "digest": "0d9e52b67501b0ca",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -6143,7 +4310,7 @@
         },
         {
           "itemId": "DZ-3AS-GE-BAC2026-S1-E03-S1",
-          "digest": "5abd1ae8e9da8499",
+          "digest": "f464dbb1e6fa0fbb",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -6154,7 +4321,7 @@
         },
         {
           "itemId": "DZ-3AS-GE-BAC2026-S1-E04-S1",
-          "digest": "0ca402cfed3e85a7",
+          "digest": "a3c8b9b1ae024ecd",
           "primitives": [
             "math_slot",
             "structured_proof",
@@ -6168,7 +4335,7 @@
         },
         {
           "itemId": "DZ-3AS-GE-BAC2026-S1-E04-S2",
-          "digest": "e2402c0a2cbe4e08",
+          "digest": "6b392289b67e3dd4",
           "primitives": [
             "math_slot",
             "structured_proof",
@@ -6182,7 +4349,7 @@
         },
         {
           "itemId": "DZ-3AS-GE-BAC2026-S2-E01-S1",
-          "digest": "0eaea1726b8a1a35",
+          "digest": "61a6bb71d4c8afcb",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -6194,7 +4361,7 @@
         },
         {
           "itemId": "DZ-3AS-GE-BAC2026-S2-E02-S1",
-          "digest": "4e5751feb76eeec0",
+          "digest": "c9cad14d114aea57",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -6205,7 +4372,7 @@
         },
         {
           "itemId": "DZ-3AS-GE-BAC2026-S2-E03-S1",
-          "digest": "aa5a06ce02d70155",
+          "digest": "7b5f47808d6e5ff8",
           "primitives": [
             "math_slot",
             "structured_proof",
@@ -6216,7 +4383,7 @@
         },
         {
           "itemId": "DZ-3AS-GE-BAC2026-S2-E04-S1",
-          "digest": "aa909995570e6b3f",
+          "digest": "e2444b15da047189",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -6230,7 +4397,7 @@
         },
         {
           "itemId": "DZ-3AS-GE-BAC2026-S2-E04-S2",
-          "digest": "9a2aea89d9e39b81",
+          "digest": "e13765e1433d614b",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -6249,11 +4416,11 @@
       "pageKey": "3AS-LP:published-bank",
       "itemCount": 12,
       "svgCount": 0,
-      "digest": "428eee247df5c20d",
+      "digest": "7f9740b3dae26a8d",
       "items": [
         {
           "itemId": "DZ-3AS-LP-BAC2026-S1-E01-S1",
-          "digest": "926c6f885e7bdbf4",
+          "digest": "15eff5bec28bfec8",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -6264,7 +4431,7 @@
         },
         {
           "itemId": "DZ-3AS-LP-BAC2026-S1-E01-S2",
-          "digest": "fc2600141b638aa8",
+          "digest": "c09bcfbbf2b28fb9",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -6275,7 +4442,7 @@
         },
         {
           "itemId": "DZ-3AS-LP-BAC2026-S1-E02-S1",
-          "digest": "1090e212f4043429",
+          "digest": "65ca5984fb13dd9e",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -6286,7 +4453,7 @@
         },
         {
           "itemId": "DZ-3AS-LP-BAC2026-S1-E02-S2",
-          "digest": "89cf63b83969d4d8",
+          "digest": "b5ea9d02a8338f53",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -6297,7 +4464,7 @@
         },
         {
           "itemId": "DZ-3AS-LP-BAC2026-S1-E03-S1",
-          "digest": "8285b3a67395270a",
+          "digest": "2db9e8e6cc61164f",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -6309,7 +4476,7 @@
         },
         {
           "itemId": "DZ-3AS-LP-BAC2026-S1-E03-S2",
-          "digest": "63be872f84f9ae6d",
+          "digest": "749e30fa55d2fde7",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -6321,7 +4488,7 @@
         },
         {
           "itemId": "DZ-3AS-LP-BAC2026-S2-E01-S1",
-          "digest": "e720dc6807c6aa9c",
+          "digest": "b480496624181393",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -6332,7 +4499,7 @@
         },
         {
           "itemId": "DZ-3AS-LP-BAC2026-S2-E02-S1",
-          "digest": "b956f19ea58f6e6e",
+          "digest": "1ef8101de113004e",
           "primitives": [
             "math_slot",
             "structured_proof",
@@ -6343,7 +4510,7 @@
         },
         {
           "itemId": "DZ-3AS-LP-T1-M02-E01-S1",
-          "digest": "19b5afc3486e4dac",
+          "digest": "442660a9132dab59",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -6356,7 +4523,7 @@
         },
         {
           "itemId": "DZ-3AS-LP-T1-M02-E02-S1",
-          "digest": "efb41af48e02b8cb",
+          "digest": "0e210dd1d9cf92a3",
           "primitives": [
             "math_slot",
             "structured_proof",
@@ -6369,7 +4536,7 @@
         },
         {
           "itemId": "DZ-3AS-LP-T1-M02-E02-S2",
-          "digest": "0cab77712f1b9aab",
+          "digest": "c255702a8b37b4bd",
           "primitives": [
             "math_slot",
             "structured_proof",
@@ -6382,7 +4549,7 @@
         },
         {
           "itemId": "DZ-3AS-LP-T1-M02-E03-S1",
-          "digest": "a9c9017e45cb5f2e",
+          "digest": "a803ca552da3f0d9",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -6399,11 +4566,11 @@
       "pageKey": "3AS-M:published-bank",
       "itemCount": 13,
       "svgCount": 0,
-      "digest": "07d3b66e5b81e41d",
+      "digest": "d67298910e79aa62",
       "items": [
         {
           "itemId": "DZ-3AS-M-BAC2026-S1-E01-S1",
-          "digest": "d591114246c2af68",
+          "digest": "c9a6393fb4595262",
           "primitives": [
             "direct_svg",
             "math_slot",
@@ -6415,7 +4582,7 @@
         },
         {
           "itemId": "DZ-3AS-M-BAC2026-S1-E01-S2",
-          "digest": "41030877453261f4",
+          "digest": "75110a5b8e96a0b6",
           "primitives": [
             "direct_svg",
             "math_slot",
@@ -6427,7 +4594,7 @@
         },
         {
           "itemId": "DZ-3AS-M-BAC2026-S1-E02-S1",
-          "digest": "f8e34558d74a6961",
+          "digest": "53edc965ae8cdfdb",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -6438,7 +4605,7 @@
         },
         {
           "itemId": "DZ-3AS-M-BAC2026-S1-E02-S2",
-          "digest": "d53b681d8ac326d1",
+          "digest": "030dab58625a8fe8",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -6449,7 +4616,7 @@
         },
         {
           "itemId": "DZ-3AS-M-BAC2026-S1-E03-S1",
-          "digest": "215bc0891ae367f4",
+          "digest": "c1fb9648c2ba6c81",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -6461,7 +4628,7 @@
         },
         {
           "itemId": "DZ-3AS-M-BAC2026-S1-E03-S2",
-          "digest": "56946b523ea5cea2",
+          "digest": "541dfdc1701fbb6e",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -6473,7 +4640,7 @@
         },
         {
           "itemId": "DZ-3AS-M-BAC2026-S1-E04-S1",
-          "digest": "b64ec057c98e69c0",
+          "digest": "16ff3d128c1eefc0",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -6486,7 +4653,7 @@
         },
         {
           "itemId": "DZ-3AS-M-BAC2026-S1-E04-S2",
-          "digest": "fa7b73d78dd07871",
+          "digest": "04a9d37596e7d4c9",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -6499,7 +4666,7 @@
         },
         {
           "itemId": "DZ-3AS-M-BAC2026-S2-E01-S1",
-          "digest": "2ca186b6ca392634",
+          "digest": "2083c9612d6034a1",
           "primitives": [
             "structured_proof",
             "math_slot",
@@ -6511,7 +4678,7 @@
         },
         {
           "itemId": "DZ-3AS-M-BAC2026-S2-E02-S1",
-          "digest": "7d89de4f83e181ec",
+          "digest": "b3c5dec3a0b0e1d6",
           "primitives": [
             "math_slot",
             "math_slot"
@@ -6521,7 +4688,7 @@
         },
         {
           "itemId": "DZ-3AS-M-BAC2026-S2-E03-S1",
-          "digest": "991dc875955255b8",
+          "digest": "2cb5147e429bed40",
           "primitives": [
             "math_slot",
             "structured_proof",
@@ -6532,7 +4699,7 @@
         },
         {
           "itemId": "DZ-3AS-M-BAC2026-S2-E04-S1",
-          "digest": "34c2a9bdc873a07e",
+          "digest": "0d4e49b5d58950e0",
           "primitives": [
             "math_slot",
             "structured_proof",
@@ -6543,7 +4710,7 @@
         },
         {
           "itemId": "DZ-3AS-M-BAC2026-S2-E04-S2",
-          "digest": "9bcc46f8f69e42f5",
+          "digest": "8328fb7456b54fa4",
           "primitives": [
             "math_slot",
             "structured_proof",
@@ -6559,11 +4726,11 @@
       "pageKey": "3AS-SE:published-bank",
       "itemCount": 21,
       "svgCount": 0,
-      "digest": "feb9ab7b663cc6b1",
+      "digest": "e43f92a637950b89",
       "items": [
         {
           "itemId": "DZ-3AS-SE-BAC2026-S1-E01-S1",
-          "digest": "5294a047844563da",
+          "digest": "473169a83fdab70f",
           "primitives": [
             "math_slot",
             "math_slot"
@@ -6573,7 +4740,7 @@
         },
         {
           "itemId": "DZ-3AS-SE-BAC2026-S1-E01-S2",
-          "digest": "118e5067cfa1e102",
+          "digest": "fc93dca83f479af9",
           "primitives": [
             "math_slot",
             "math_slot"
@@ -6583,7 +4750,7 @@
         },
         {
           "itemId": "DZ-3AS-SE-BAC2026-S1-E02-S1",
-          "digest": "4d0c01e5e7a398b7",
+          "digest": "670c705885eaea5a",
           "primitives": [
             "structured_proof",
             "structured_proof",
@@ -6594,7 +4761,7 @@
         },
         {
           "itemId": "DZ-3AS-SE-BAC2026-S1-E02-S2",
-          "digest": "fca454ec5f8e2a84",
+          "digest": "fc0508a5e4b160ca",
           "primitives": [
             "structured_proof",
             "structured_proof",
@@ -6605,7 +4772,7 @@
         },
         {
           "itemId": "DZ-3AS-SE-BAC2026-S1-E03-S1",
-          "digest": "be4164f4d7085271",
+          "digest": "e3fc42842e015d1e",
           "primitives": [
             "structured_proof",
             "math_slot",
@@ -6616,7 +4783,7 @@
         },
         {
           "itemId": "DZ-3AS-SE-BAC2026-S1-E03-S2",
-          "digest": "e07111e7b779d89f",
+          "digest": "57b09799118bd1be",
           "primitives": [
             "structured_proof",
             "math_slot",
@@ -6627,7 +4794,7 @@
         },
         {
           "itemId": "DZ-3AS-SE-BAC2026-S1-E04-S1",
-          "digest": "370f57290baca811",
+          "digest": "61d82286fca6a9d0",
           "primitives": [
             "math_slot",
             "grid_table",
@@ -6639,7 +4806,7 @@
         },
         {
           "itemId": "DZ-3AS-SE-BAC2026-S1-E04-S2",
-          "digest": "d3121a184dba7f50",
+          "digest": "8fa01e875fdcb245",
           "primitives": [
             "math_slot",
             "grid_table",
@@ -6651,7 +4818,7 @@
         },
         {
           "itemId": "DZ-3AS-SE-BAC2026-S2-E01-S1",
-          "digest": "c7eb69bea7b2e342",
+          "digest": "f51c36a81469f08b",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -6662,7 +4829,7 @@
         },
         {
           "itemId": "DZ-3AS-SE-BAC2026-S2-E02-S1",
-          "digest": "c4e57a5b58fdbf85",
+          "digest": "5f63334985dc9522",
           "primitives": [
             "math_slot",
             "math_slot"
@@ -6672,7 +4839,7 @@
         },
         {
           "itemId": "DZ-3AS-SE-BAC2026-S2-E03-S1",
-          "digest": "bf5fa280f8add622",
+          "digest": "fc7c4137b69298f6",
           "primitives": [
             "math_slot",
             "structured_proof",
@@ -6684,7 +4851,7 @@
         },
         {
           "itemId": "DZ-3AS-SE-BAC2026-S2-E03-S2",
-          "digest": "c20fb6cbbb37b753",
+          "digest": "00d97e8086734fa7",
           "primitives": [
             "math_slot",
             "structured_proof",
@@ -6696,7 +4863,7 @@
         },
         {
           "itemId": "DZ-3AS-SE-BAC2026-S2-E04-S1",
-          "digest": "2e8e90bb30ccc622",
+          "digest": "b29022d5dce5f4e7",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -6709,7 +4876,7 @@
         },
         {
           "itemId": "DZ-3AS-SE-BAC2026-S2-E04-S2",
-          "digest": "e62c34ee7515e5ec",
+          "digest": "81de1f88c5b2e7e0",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -6722,7 +4889,7 @@
         },
         {
           "itemId": "DZ-3AS-SE-T2-M01-E01-S1",
-          "digest": "cda2aac92dddaa98",
+          "digest": "12aac3321bd270a0",
           "primitives": [
             "structured_proof",
             "math_slot",
@@ -6734,7 +4901,7 @@
         },
         {
           "itemId": "DZ-3AS-SE-T2-M01-E01-S2",
-          "digest": "71a935a0e833b2d4",
+          "digest": "8ad23e23e4fccac8",
           "primitives": [
             "structured_proof",
             "math_slot",
@@ -6746,7 +4913,7 @@
         },
         {
           "itemId": "DZ-3AS-SE-T2-M01-E02-S1",
-          "digest": "a688e491700289b4",
+          "digest": "7ea5fa2379c266fa",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -6758,7 +4925,7 @@
         },
         {
           "itemId": "DZ-3AS-SE-T2-M01-E02-S2",
-          "digest": "cdd4c2bd4c83c8c3",
+          "digest": "4e25cc9ded8e165f",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -6770,7 +4937,7 @@
         },
         {
           "itemId": "DZ-3AS-SE-T2-M01-E03-S1",
-          "digest": "a4de661eb3d9ccd4",
+          "digest": "495761c95a495439",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -6782,7 +4949,7 @@
         },
         {
           "itemId": "DZ-3AS-SE-T2-M01-E04-S1",
-          "digest": "d198b9603d0be78d",
+          "digest": "f6416588ecbc67df",
           "primitives": [
             "math_slot",
             "structured_proof",
@@ -6793,7 +4960,7 @@
         },
         {
           "itemId": "DZ-3AS-SE-T2-M01-E04-S2",
-          "digest": "75fcb8c6c7dc775b",
+          "digest": "b5f64ec63761abdc",
           "primitives": [
             "math_slot",
             "structured_proof",
@@ -6809,11 +4976,11 @@
       "pageKey": "3AS-TM:published-bank",
       "itemCount": 12,
       "svgCount": 0,
-      "digest": "eba1993f1419c22e",
+      "digest": "239564f2846a394f",
       "items": [
         {
           "itemId": "DZ-3AS-TM-BAC2026-S1-E01-S1",
-          "digest": "cd00c859f8ceee61",
+          "digest": "1e0ba212aa7b02fe",
           "primitives": [
             "structured_proof",
             "math_slot",
@@ -6824,7 +4991,7 @@
         },
         {
           "itemId": "DZ-3AS-TM-BAC2026-S1-E01-S2",
-          "digest": "73e658381452ec14",
+          "digest": "cfde4b06743bcaf1",
           "primitives": [
             "structured_proof",
             "math_slot",
@@ -6835,7 +5002,7 @@
         },
         {
           "itemId": "DZ-3AS-TM-BAC2026-S1-E02-S1",
-          "digest": "1a3274435050da6e",
+          "digest": "5b84b9dba8739dc2",
           "primitives": [
             "math_slot",
             "math_slot"
@@ -6845,7 +5012,7 @@
         },
         {
           "itemId": "DZ-3AS-TM-BAC2026-S1-E03-S1",
-          "digest": "b587269dd19df9a8",
+          "digest": "c16b9dd89e06b947",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -6857,7 +5024,7 @@
         },
         {
           "itemId": "DZ-3AS-TM-BAC2026-S1-E03-S2",
-          "digest": "f599a245ccebafb7",
+          "digest": "30b37959aa48a1fd",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -6869,7 +5036,7 @@
         },
         {
           "itemId": "DZ-3AS-TM-BAC2026-S1-E04-S1",
-          "digest": "4ea19f638e54a685",
+          "digest": "0581d6c3f60936c7",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -6882,7 +5049,7 @@
         },
         {
           "itemId": "DZ-3AS-TM-BAC2026-S1-E04-S2",
-          "digest": "2cfa1a41dd0eaf0d",
+          "digest": "6999e423f45239fc",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -6895,7 +5062,7 @@
         },
         {
           "itemId": "DZ-3AS-TM-BAC2026-S2-E01-S1",
-          "digest": "c44929de13c4be1e",
+          "digest": "e1df1309056bff2b",
           "primitives": [
             "math_slot",
             "structured_proof",
@@ -6906,7 +5073,7 @@
         },
         {
           "itemId": "DZ-3AS-TM-BAC2026-S2-E02-S1",
-          "digest": "961b02ead3950884",
+          "digest": "5e3788a789e8bdac",
           "primitives": [
             "math_slot",
             "math_slot"
@@ -6916,7 +5083,7 @@
         },
         {
           "itemId": "DZ-3AS-TM-BAC2026-S2-E03-S1",
-          "digest": "1eb49c21c3e03aa0",
+          "digest": "ea75aaad80efeae6",
           "primitives": [
             "math_slot",
             "math_slot",
@@ -6927,7 +5094,7 @@
         },
         {
           "itemId": "DZ-3AS-TM-BAC2026-S2-E04-S1",
-          "digest": "adf83087cb76e51e",
+          "digest": "3debe8d66b87f06e",
           "primitives": [
             "math_slot",
             "structured_proof",
@@ -6941,7 +5108,7 @@
         },
         {
           "itemId": "DZ-3AS-TM-BAC2026-S2-E04-S2",
-          "digest": "9d14cb1bb154565b",
+          "digest": "c6a4bb469e7ff0ac",
           "primitives": [
             "math_slot",
             "structured_proof",
