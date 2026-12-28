@@ -1,0 +1,747 @@
+{
+  "registry_version": "1.0.0",
+  "architectural_note_ar": "ترتيب الأولويات هو نقطة انطلاق للتطوير التدريجي وليس حكماً على الأهمية البيداغوجية. كل مكون يلتزم بعقد تقني مستقل يحدد المدخلات والمخرجات والتخزين والحالات غير الصالحة والاسترجاع وإتاحة الوصول وقابلية القراءة لمحرك التقييم.",
+  "total_components": 14,
+  "priority_order": {
+    "priority_1": ["numeric_input", "choice_input", "math_editor"],
+    "priority_2": ["step_editor", "table_editor", "text_reasoning"],
+    "priority_3": ["number_line", "geometry_editor", "coordinate_editor", "graph_editor"],
+    "priority_4": ["measurement_editor", "visual_manipulation", "probability_editor"],
+    "later": ["integrated_workspace"]
+  },
+  "components": [
+    {
+      "component_id": "numeric_input",
+      "display_name_en": "Numeric Input",
+      "display_name_ar": "مدخل عددي",
+      "priority": "priority_1",
+      "implementation_status": "implemented",
+      "summary_ar": "إدخال قيمة عددية (صحيحة، عشرية بالفاصلة أو النقطة، أو كسرية) مع دعم اختياري للوحدة وزر لا أعرف.",
+      "input_props": [
+        { "name": "field_id", "type": "string", "required": true, "description_ar": "المعرّف الفريد للحقل داخل عقد السؤال" },
+        { "name": "allow_negative", "type": "boolean", "required": false, "description_ar": "السماح بالأعداد السالبة" },
+        { "name": "allow_decimal", "type": "boolean", "required": false, "description_ar": "السماح بالفاصلة العشرية (, أو .)" },
+        { "name": "allow_fraction", "type": "boolean", "required": false, "description_ar": "السماح بكتابة كسر a/b" },
+        { "name": "expected_unit", "type": "string", "required": false, "description_ar": "الوحدة المتوقعة مثل cm أو DA" },
+        { "name": "require_unit", "type": "boolean", "required": false, "description_ar": "إلزام التلميذ بإدخال أو تأكيد الوحدة" }
+      ],
+      "output_schema": {
+        "schema_id": "numeric_value",
+        "fields": [
+          { "name": "kind", "type": "'numeric_value'", "required": true, "description_ar": "مميّز النوع" },
+          { "name": "raw_text", "type": "string", "required": true, "description_ar": "النص الذي أدخله التلميذ قبل التحويل" },
+          { "name": "parsed_number", "type": "number | null", "required": true, "description_ar": "القيمة العددية المحللة أو null عند الخطأ" },
+          { "name": "unit", "type": "string", "required": false, "description_ar": "الوحدة المرفقة إن وجدت" },
+          { "name": "dont_know", "type": "boolean", "required": false, "description_ar": "هل اختار التلميذ لا أعرف" }
+        ]
+      },
+      "persistence_contract": {
+        "storage_format": "json_v1",
+        "version": "1.0",
+        "max_payload_bytes": 512,
+        "serializable_deterministic": true,
+        "notes_ar": "يحفظ النص الخام والقيمة المحللة والوحدة بصيغة JSON مستقلة عن العرض."
+      },
+      "invalid_states": [
+        { "code": "NUMERIC_EMPTY", "condition_ar": "الحقل مطلوب وترك فارغاً دون اختيار لا أعرف", "blocks_submission": true },
+        { "code": "NUMERIC_UNPARSEABLE", "condition_ar": "نص غير عددي أو قسمة على صفر (مثل 5/0)", "blocks_submission": true },
+        { "code": "NUMERIC_NEGATIVE_DISALLOWED", "condition_ar": "إدخال عدد سالب في حقل لا يسمح بالسالب (مثل طول)", "blocks_submission": true },
+        { "code": "NUMERIC_UNIT_MISSING", "condition_ar": "الوحدة مطلوبة في العقد ولم تُذكر", "blocks_submission": true }
+      ],
+      "restore_and_edit_contract": {
+        "idempotent_restore": true,
+        "preserves_user_display_and_canonical": true,
+        "allows_partial_draft_resume": true,
+        "notes_ar": "يسترجع raw_text كما كتبه التلميذ (بفاصلة عربية أو نقطة) ويعيد تحليل parsed_number تلقائياً."
+      },
+      "accessibility_and_input": {
+        "supports_touch": true,
+        "supports_mobile_viewport": true,
+        "supports_keyboard_only": true,
+        "min_touch_target_px": 48,
+        "rtl_with_ltr_math": true,
+        "aria_pattern": "textbox (inputMode=decimal, dir=ltr) + aria-describedby for error & unit"
+      },
+      "evaluation_readability": {
+        "machine_readable": true,
+        "canonical_output_type": "number + normalized_unit",
+        "supported_evaluation_modes": ["exact_numeric", "tolerance_numeric", "fraction_decimal_equivalence"],
+        "never_raw_visual_only": true,
+        "notes_ar": "يمرر قيمة عددية مضبوطة لمحرك التقييم تدعم مقارنة 2,5 و 2.5 و 5/2 كقيم متكافئة."
+      }
+    },
+    {
+      "component_id": "choice_input",
+      "display_name_en": "Choice Input",
+      "display_name_ar": "مدخل اختيار (QCM)",
+      "priority": "priority_1",
+      "implementation_status": "implemented",
+      "summary_ar": "اختيار من متعدد للفرز والتمييز بين التصورات الخاطئة، مع خيار إجباري «لا أعرف» وتسجيل مستوى الثقة.",
+      "input_props": [
+        { "name": "choices", "type": "ChoiceOptionContract[]", "required": true, "description_ar": "قائمة الاختيارات مع ربط كل مُمَوِّه بمعرف تصور خاطئ" },
+        { "name": "allow_dont_know", "type": "boolean", "required": true, "description_ar": "إظهار خيار لا أعرف الصريح لمنع التخمين الأعمى" },
+        { "name": "record_confidence", "type": "boolean", "required": true, "description_ar": "تسجيل ثقة التلميذ (متأكد / غير متأكد / تخمين)" }
+      ],
+      "output_schema": {
+        "schema_id": "choice_selection",
+        "fields": [
+          { "name": "kind", "type": "'choice_selection'", "required": true, "description_ar": "مميّز النوع" },
+          { "name": "selected_choice_id", "type": "string | null", "required": true, "description_ar": "معرّف الاختيار المحدد" },
+          { "name": "dont_know", "type": "boolean", "required": true, "description_ar": "هل اختار التلميذ لا أعرف" },
+          { "name": "confidence", "type": "'sure' | 'unsure' | 'guess' | null", "required": true, "description_ar": "درجة الثقة المصاحبة للإجابة" }
+        ]
+      },
+      "persistence_contract": {
+        "storage_format": "json_v1",
+        "version": "1.0",
+        "max_payload_bytes": 512,
+        "serializable_deterministic": true,
+        "notes_ar": "يحفظ معرف الاختيار المستقل عن ترتيب العرض حتى لا يتأثر بخلط الاختيارات."
+      },
+      "invalid_states": [
+        { "code": "CHOICE_UNSELECTED", "condition_ar": "لم يتم تحديد أي خيار ولا خيار لا أعرف", "blocks_submission": true },
+        { "code": "CHOICE_CONFIDENCE_MISSING", "condition_ar": "تم اختيار إجابة دون تحديد درجة الثقة عندما يطلبها العقد", "blocks_submission": true },
+        { "code": "CHOICE_UNKNOWN_ID", "condition_ar": "معرّف اختيار غير موجود في عقد السؤال", "blocks_submission": true }
+      ],
+      "restore_and_edit_contract": {
+        "idempotent_restore": true,
+        "preserves_user_display_and_canonical": true,
+        "allows_partial_draft_resume": true,
+        "notes_ar": "يستعيد الاختيار ومستوى الثقة بدقة ويدعم التعديل قبل التسليم."
+      },
+      "accessibility_and_input": {
+        "supports_touch": true,
+        "supports_mobile_viewport": true,
+        "supports_keyboard_only": true,
+        "min_touch_target_px": 48,
+        "rtl_with_ltr_math": true,
+        "aria_pattern": "radiogroup with aria-checked, arrow-key navigation, and separate confidence radiogroup"
+      },
+      "evaluation_readability": {
+        "machine_readable": true,
+        "canonical_output_type": "choice_id + confidence + dont_know",
+        "supported_evaluation_modes": ["choice_match", "misconception_distractor_map", "confidence_weighted_diagnosis"],
+        "never_raw_visual_only": true,
+        "notes_ar": "يقرأ محرك التشخيص معرف الاختيار ومستوى الثقة لتمييز التخمين المحظوظ والتصور الخاطئ الموثق."
+      }
+    },
+    {
+      "component_id": "math_editor",
+      "display_name_en": "Math Editor",
+      "display_name_ar": "محرر التعابير الرياضية",
+      "priority": "priority_1",
+      "implementation_status": "implemented",
+      "summary_ar": "محرر رياضي يجمع بين الكتابة المباشرة ولوحة رموز لمسية، وينتج تمثيلاً رياضياً منظماً (AST + صيغة قانونية + LaTeX) وليس مجرد نص مرئي.",
+      "input_props": [
+        { "name": "allowed_variables", "type": "string[]", "required": false, "description_ar": "المتغيرات المسموح بها في التعبير (مثل x, y)" },
+        { "name": "expected_form_hint_ar", "type": "string", "required": false, "description_ar": "إرشاد حول شكل الكتابة المطلوب (مثل a√5 أو جداء عاملين)" }
+      ],
+      "output_schema": {
+        "schema_id": "structured_math_expression",
+        "fields": [
+          { "name": "kind", "type": "'structured_math_expression'", "required": true, "description_ar": "مميّز النوع" },
+          { "name": "raw_input", "type": "string", "required": true, "description_ar": "الإدخال الخام للتلميذ" },
+          { "name": "display_latex", "type": "string", "required": true, "description_ar": "تمثيل LaTeX للعرض الرياضي السليم" },
+          { "name": "canonical_expr", "type": "string", "required": true, "description_ar": "الصيغة الجبرية القانونية القابلة للتحليل والتقييم" },
+          { "name": "ast", "type": "MathAstNode | null", "required": true, "description_ar": "شجرة التعبير الرياضي المنظمة (AST)" },
+          { "name": "variables_used", "type": "string[]", "required": true, "description_ar": "قائمة المتغيرات المستخدمة فعلياً" },
+          { "name": "parse_error", "type": "string | null", "required": true, "description_ar": "رسالة خطأ نحوي إن لم يكتمل بناء التعبير" }
+        ]
+      },
+      "persistence_contract": {
+        "storage_format": "json_v1",
+        "version": "1.0",
+        "max_payload_bytes": 4096,
+        "serializable_deterministic": true,
+        "notes_ar": "يحفظ الإدخال الخام والصيغة القانونية والـ AST معاً لضمان إعادة التحرير وإعادة التقييم بدقة."
+      },
+      "invalid_states": [
+        { "code": "MATH_EMPTY", "condition_ar": "الحقل فارغ رغم أنه مطلوب", "blocks_submission": true },
+        { "code": "MATH_SYNTAX_ERROR", "condition_ar": "أقواس غير متوازنة أو معامل ناقص أو تعبير غير مكتمل نحوياً", "blocks_submission": true },
+        { "code": "MATH_DISALLOWED_VARIABLE", "condition_ar": "استخدام متغير غير مسموح به في عقد السؤال", "blocks_submission": false }
+      ],
+      "restore_and_edit_contract": {
+        "idempotent_restore": true,
+        "preserves_user_display_and_canonical": true,
+        "allows_partial_draft_resume": true,
+        "notes_ar": "يعيد ملء المحرر من raw_input ويعيد توليد AST ومعاينة KaTeX فوراً دون فقدان تنسيق التلميذ."
+      },
+      "accessibility_and_input": {
+        "supports_touch": true,
+        "supports_mobile_viewport": true,
+        "supports_keyboard_only": true,
+        "min_touch_target_px": 44,
+        "rtl_with_ltr_math": true,
+        "aria_pattern": "LTR math textbox + accessible math symbol toolbar (√, ^2, /, (, ), ≤, ≥) + live KaTeX preview"
+      },
+      "evaluation_readability": {
+        "machine_readable": true,
+        "canonical_output_type": "MathAstNode + canonical_expr + display_latex",
+        "supported_evaluation_modes": ["algebraic_equivalence", "numeric_equivalence", "form_verification"],
+        "never_raw_visual_only": true,
+        "notes_ar": "ينتج تمثيلاً رياضياً منظماً يمكّن محرك التقييم من إثبات التكافؤ الرياضي مثل (3x+2)(3x-6) ≡ (3x-6)(3x+2) و 10+3x^2-12x ≡ 3x^2-12x+10."
+      }
+    },
+    {
+      "component_id": "step_editor",
+      "display_name_en": "Step Editor",
+      "display_name_ar": "محرر خطوات الحل",
+      "priority": "priority_2",
+      "implementation_status": "implemented",
+      "summary_ar": "بناء مراحل الحل المرتبة (تعبير رياضي + تبرير لكل خطوة) لمنح النقاط الجزئية وفصل فهم المفهوم عن خطأ الحساب النهائي.",
+      "input_props": [
+        { "name": "min_steps", "type": "number", "required": false, "description_ar": "الحد الأدنى لعدد الخطوات المطلوبة" },
+        { "name": "max_steps", "type": "number", "required": false, "description_ar": "الحد الأقصى للخطوات" },
+        { "name": "step_prompts_ar", "type": "string[]", "required": false, "description_ar": "توجيهات اختيارية لكل خطوة في البناء" }
+      ],
+      "output_schema": {
+        "schema_id": "ordered_solution_steps",
+        "fields": [
+          { "name": "kind", "type": "'ordered_solution_steps'", "required": true, "description_ar": "مميّز النوع" },
+          { "name": "steps", "type": "SolutionStepEntry[]", "required": true, "description_ar": "مصفوفة خطوات مرتبة تحتوي expression_raw و canonical_expr و justification_ar" }
+        ]
+      },
+      "persistence_contract": {
+        "storage_format": "json_v1",
+        "version": "1.0",
+        "max_payload_bytes": 16384,
+        "serializable_deterministic": true,
+        "notes_ar": "يحفظ كل خطوة بمعرفها وترتيبها وتعبيرها القانوني وتبريرها النصي."
+      },
+      "invalid_states": [
+        { "code": "STEPS_TOO_FEW", "condition_ar": "عدد الخطوات غير الفارغة أقل من الحد الأدنى المطلوب في العقد", "blocks_submission": true },
+        { "code": "STEPS_ALL_BLANK", "condition_ar": "جميع الخطوات فارغة دون تعبير أو تبرير", "blocks_submission": true }
+      ],
+      "restore_and_edit_contract": {
+        "idempotent_restore": true,
+        "preserves_user_display_and_canonical": true,
+        "allows_partial_draft_resume": true,
+        "notes_ar": "يسترجع الخطوات بنفس الترتيب مع إمكانية إضافة خطوة أو حذفها أو تعديلها."
+      },
+      "accessibility_and_input": {
+        "supports_touch": true,
+        "supports_mobile_viewport": true,
+        "supports_keyboard_only": true,
+        "min_touch_target_px": 44,
+        "rtl_with_ltr_math": true,
+        "aria_pattern": "ordered list of step cards with LTR expression input + RTL justification input + accessible add/remove controls"
+      },
+      "evaluation_readability": {
+        "machine_readable": true,
+        "canonical_output_type": "SolutionStepEntry[]",
+        "supported_evaluation_modes": ["step_rubric", "partial_credit", "concept_vs_arithmetic_split"],
+        "never_raw_visual_only": true,
+        "notes_ar": "يقرأ كل خطوة مستقلة لتقييم المعايير المفاهيمية (مثل كتابة نسب طالس الصحيحة) حتى لو أخطأ التلميذ في الحساب الأخير."
+      }
+    },
+    {
+      "component_id": "table_editor",
+      "display_name_en": "Table Editor",
+      "display_name_ar": "محرر الجداول الرياضية",
+      "priority": "priority_2",
+      "implementation_status": "implemented",
+      "summary_ar": "جدول منظم للبيانات الإحصائية وجداول التناسبية وجداول القيم والتكرار المجمع مع تمييز الخلايا الثابتة والقابلة للتحرير.",
+      "input_props": [
+        { "name": "table_columns", "type": "TableColumnSpec[]", "required": true, "description_ar": "تعريف الأعمدة وعناوينها وهل هي قابلة للتحرير" },
+        { "name": "table_initial_rows", "type": "TableRowSpec[]", "required": true, "description_ar": "صفوف المعطيات الأولية والخلايا الفارغة المطلوب ملؤها" }
+      ],
+      "output_schema": {
+        "schema_id": "structured_table_grid",
+        "fields": [
+          { "name": "kind", "type": "'structured_table_grid'", "required": true, "description_ar": "مميّز النوع" },
+          { "name": "cells", "type": "Record<row_id, Record<col_key, string>>", "required": true, "description_ar": "مصفوفة الخلايا مفهرسة بمعرف الصف والعمود" }
+        ]
+      },
+      "persistence_contract": {
+        "storage_format": "json_v1",
+        "version": "1.0",
+        "max_payload_bytes": 16384,
+        "serializable_deterministic": true,
+        "notes_ar": "يحفظ قيم الخلايا القابلة للتحرير مفهرسة بمفاتيح ثابتة (row_id/col_key)."
+      },
+      "invalid_states": [
+        { "code": "TABLE_INCOMPLETE_CELLS", "condition_ar": "وجود خلية مطلوبة قابلة للتحرير فارغة", "blocks_submission": true },
+        { "code": "TABLE_INVALID_NUMERIC_CELL", "condition_ar": "قيمة غير عددية في عمود معرف من نوع number", "blocks_submission": true }
+      ],
+      "restore_and_edit_contract": {
+        "idempotent_restore": true,
+        "preserves_user_display_and_canonical": true,
+        "allows_partial_draft_resume": true,
+        "notes_ar": "يعيد تعبئة كل خلية حسب row_id و col_key مع حماية الخلايا المعطاة للقراءة فقط."
+      },
+      "accessibility_and_input": {
+        "supports_touch": true,
+        "supports_mobile_viewport": true,
+        "supports_keyboard_only": true,
+        "min_touch_target_px": 44,
+        "rtl_with_ltr_math": true,
+        "aria_pattern": "semantic HTML table with horizontal scroll wrapper, tabular-nums inputs, and per-cell aria-label"
+      },
+      "evaluation_readability": {
+        "machine_readable": true,
+        "canonical_output_type": "Record<row_id, Record<col_key, number | string>>",
+        "supported_evaluation_modes": ["table_cell_equivalence", "partial_credit_per_cell", "cell_misconception_detection"],
+        "never_raw_visual_only": true,
+        "notes_ar": "يمكّن محرك التقييم من تصحيح كل خلية على حدة وكشف أخطاء مثل الخلط بين التكرار المجمع الصاعد والنازل."
+      }
+    },
+    {
+      "component_id": "text_reasoning",
+      "display_name_en": "Text Reasoning",
+      "display_name_ar": "محرر التعليل والبرهان النصي",
+      "priority": "priority_2",
+      "implementation_status": "implemented",
+      "summary_ar": "صياغة التعليل الرياضي والاستنتاج النهائي في البرهان الهندسي وتفسير النتائج مع أطر لغوية اختيارية مساعدة.",
+      "input_props": [
+        { "name": "min_words", "type": "number", "required": false, "description_ar": "الحد الأدنى لعدد الكلمات لقبول التعليل" },
+        { "name": "sentence_frames_ar", "type": "string[]", "required": false, "description_ar": "بدايات صياغية اختيارية غير كاشفة للحل (مثل: بما أن... فإن...)" },
+        { "name": "placeholder_ar", "type": "string", "required": false, "description_ar": "نص إرشادي داخل مربع التعليل" }
+      ],
+      "output_schema": {
+        "schema_id": "structured_text_reasoning",
+        "fields": [
+          { "name": "kind", "type": "'structured_text_reasoning'", "required": true, "description_ar": "مميّز النوع" },
+          { "name": "text_ar", "type": "string", "required": true, "description_ar": "نص التعليل الذي كتبه التلميذ" },
+          { "name": "word_count", "type": "number", "required": true, "description_ar": "عدد الكلمات المحسوب تلقائياً" }
+        ]
+      },
+      "persistence_contract": {
+        "storage_format": "json_v1",
+        "version": "1.0",
+        "max_payload_bytes": 16384,
+        "serializable_deterministic": true,
+        "notes_ar": "يحفظ النص العربي بترميز UTF-8 مع عدد الكلمات دون تعديل صياغة التلميذ."
+      },
+      "invalid_states": [
+        { "code": "REASONING_EMPTY", "condition_ar": "ترك التعليل فارغاً في حقل مطلوب", "blocks_submission": true },
+        { "code": "REASONING_TOO_SHORT", "condition_ar": "عدد الكلمات أقل من الحد الأدنى المحدد في العقد", "blocks_submission": true }
+      ],
+      "restore_and_edit_contract": {
+        "idempotent_restore": true,
+        "preserves_user_display_and_canonical": true,
+        "allows_partial_draft_resume": true,
+        "notes_ar": "يستعيد النص الكامل مع إمكانية التعديل المستمر وحساب الكلمات الفوري."
+      },
+      "accessibility_and_input": {
+        "supports_touch": true,
+        "supports_mobile_viewport": true,
+        "supports_keyboard_only": true,
+        "min_touch_target_px": 44,
+        "rtl_with_ltr_math": true,
+        "aria_pattern": "RTL textarea with aria-describedby word counter and optional keyboard-accessible phrase insert buttons"
+      },
+      "evaluation_readability": {
+        "machine_readable": true,
+        "canonical_output_type": "normalized_arabic_text + rubric_elements",
+        "supported_evaluation_modes": ["reasoning_rubric", "teacher_review_assisted"],
+        "never_raw_visual_only": true,
+        "notes_ar": "يفحص محرك التقييم تحقق عناصر البرهان الأساسية (مثل ذكر شرط الاستقامية والترتيب في عكس طالس) مع إبقاء المراجعة البشرية ممكنة."
+      }
+    },
+    {
+      "component_id": "number_line",
+      "display_name_en": "Number Line",
+      "display_name_ar": "محرر المستقيم المدرج والمجالات",
+      "priority": "priority_3",
+      "implementation_status": "planned_contract",
+      "summary_ar": "تعليم أعداد وتمثيل حلول المتراجحات والمجالات (أقواس مغلقة/مفتوحة واتجاه التشطيب) على مستقيم عددي.",
+      "input_props": [
+        { "name": "min_value", "type": "number", "required": true, "description_ar": "بداية المستقيم المدرج" },
+        { "name": "max_value", "type": "number", "required": true, "description_ar": "نهاية المستقيم المدرج" },
+        { "name": "step", "type": "number", "required": true, "description_ar": "وحدة التدريج" },
+        { "name": "mode", "type": "'points' | 'interval' | 'inequality'", "required": true, "description_ar": "نمط التمثيل المطلوب" }
+      ],
+      "output_schema": {
+        "schema_id": "number_line_representation",
+        "fields": [
+          { "name": "points", "type": "number[]", "required": false, "description_ar": "النقاط المعلّمة" },
+          { "name": "intervals", "type": "Array<{ start: number | '-inf', end: number | '+inf', start_inclusive: boolean, end_inclusive: boolean }>", "required": false, "description_ar": "المجالات الممثلة وحدودها" }
+        ]
+      },
+      "persistence_contract": {
+        "storage_format": "json_v1",
+        "version": "1.0",
+        "max_payload_bytes": 4096,
+        "serializable_deterministic": true,
+        "notes_ar": "يحفظ الإحداثيات وخصائص شمولية الحدود بصيغة JSON مستقلة عن عرض البكسل."
+      },
+      "invalid_states": [
+        { "code": "NUMBER_LINE_EMPTY", "condition_ar": "لم يتم تعليم أي نقطة أو مجال", "blocks_submission": true },
+        { "code": "NUMBER_LINE_INVERTED_BOUNDS", "condition_ar": "بداية المجال أكبر من نهايته", "blocks_submission": true }
+      ],
+      "restore_and_edit_contract": {
+        "idempotent_restore": true,
+        "preserves_user_display_and_canonical": true,
+        "allows_partial_draft_resume": true,
+        "notes_ar": "يعيد رسم النقاط والمجالات بدقة عند الاسترجاع على أي عرض شاشة."
+      },
+      "accessibility_and_input": {
+        "supports_touch": true,
+        "supports_mobile_viewport": true,
+        "supports_keyboard_only": true,
+        "min_touch_target_px": 44,
+        "rtl_with_ltr_math": true,
+        "aria_pattern": "LTR numeric slider/tick grid with keyboard nudge arrows and bracket toggle buttons"
+      },
+      "evaluation_readability": {
+        "machine_readable": true,
+        "canonical_output_type": "IntervalSet",
+        "supported_evaluation_modes": ["interval_equivalence", "boundary_inclusion_check"],
+        "never_raw_visual_only": true,
+        "notes_ar": "يفرق بين خطأ اتجاه المتباينة وخطأ شمولية القيمة الحدية (قوس مغلق مقابل مفتوح)."
+      }
+    },
+    {
+      "component_id": "geometry_editor",
+      "display_name_en": "Geometry Editor",
+      "display_name_ar": "محرر الإنشاء الهندسي",
+      "priority": "priority_3",
+      "implementation_status": "planned_contract",
+      "summary_ar": "إنشاء نقط ومستقيمات وقطع ودوائر وزوايا قائمة ومتوازيات بإحداثيات وعلاقات هندسية مهيكلة.",
+      "input_props": [
+        { "name": "initial_scene", "type": "GeometrySceneSpec", "required": true, "description_ar": "العناصر المعطاة في الشكل الهندسي" },
+        { "name": "allowed_tools", "type": "string[]", "required": true, "description_ar": "الأدوات المتاحة (نقطة، قطعة، مستقيم، دائرة، عمودي، موازٍ)" }
+      ],
+      "output_schema": {
+        "schema_id": "geometry_construction",
+        "fields": [
+          { "name": "elements", "type": "GeometryElement[]", "required": true, "description_ar": "قائمة الكائنات المنشأة بمعرفاتها وإحداثياتها" },
+          { "name": "relations", "type": "GeometryRelation[]", "required": true, "description_ar": "العلاقات الهندسية (تقاطع، توازي، تعامد، انتماء)" }
+        ]
+      },
+      "persistence_contract": {
+        "storage_format": "json_v1",
+        "version": "1.0",
+        "max_payload_bytes": 65536,
+        "serializable_deterministic": true,
+        "notes_ar": "يحفظ بنية المشهد الهندسي ككائنات متجهية مهيكلة وليس كصورة نقطية فقط."
+      },
+      "invalid_states": [
+        { "code": "GEOMETRY_NO_CONSTRUCTION", "condition_ar": "لم يضف التلميذ أي عنصر هندسي إلى المعطيات", "blocks_submission": true }
+      ],
+      "restore_and_edit_contract": {
+        "idempotent_restore": true,
+        "preserves_user_display_and_canonical": true,
+        "allows_partial_draft_resume": true,
+        "notes_ar": "يسترجع الكائنات مع دعم التراجع والتعديل وإعادة التسمية."
+      },
+      "accessibility_and_input": {
+        "supports_touch": true,
+        "supports_mobile_viewport": true,
+        "supports_keyboard_only": true,
+        "min_touch_target_px": 44,
+        "rtl_with_ltr_math": true,
+        "aria_pattern": "interactive SVG stage with 44px tool buttons and keyboard coordinate placement fallback"
+      },
+      "evaluation_readability": {
+        "machine_readable": true,
+        "canonical_output_type": "GeometryConstructionGraph",
+        "supported_evaluation_modes": ["geometric_invariant_check", "tolerance_coordinate_check"],
+        "never_raw_visual_only": true,
+        "notes_ar": "يتحقق من الخواص الهندسية (التعامد، المنتصف، التوازي) ضمن هامش هندسي محدد."
+      }
+    },
+    {
+      "component_id": "coordinate_editor",
+      "display_name_en": "Coordinate Editor",
+      "display_name_ar": "محرر المعلم والإحداثيات والأشعة",
+      "priority": "priority_3",
+      "implementation_status": "planned_contract",
+      "summary_ar": "تعليم نقط وأشعة وحساب مركباتها ومنتصفاتها في معلم متعامد ومتجانس.",
+      "input_props": [
+        { "name": "x_range", "type": "[number, number]", "required": true, "description_ar": "مجال محور الفواصل" },
+        { "name": "y_range", "type": "[number, number]", "required": true, "description_ar": "مجال محور التراتيب" },
+        { "name": "snap_step", "type": "number", "required": true, "description_ar": "خطوة الالتقاط على الشبكة" }
+      ],
+      "output_schema": {
+        "schema_id": "coordinate_plane_objects",
+        "fields": [
+          { "name": "points", "type": "Array<{ label: string, x: number, y: number }>", "required": true, "description_ar": "النقاط المعلّمة وإحداثياتها" },
+          { "name": "vectors", "type": "Array<{ from: [number, number], to: [number, number] }>", "required": false, "description_ar": "الأشعة المرسومة إن وجدت" }
+        ]
+      },
+      "persistence_contract": {
+        "storage_format": "json_v1",
+        "version": "1.0",
+        "max_payload_bytes": 16384,
+        "serializable_deterministic": true,
+        "notes_ar": "يحفظ الإحداثيات الرياضية الفعلية المستقلة عن أبعاد الشاشة."
+      },
+      "invalid_states": [
+        { "code": "COORD_OUT_OF_BOUNDS", "condition_ar": "إحداثيات خارج نطاق المعلم المحدد", "blocks_submission": true },
+        { "code": "COORD_MISSING_REQUIRED_POINTS", "condition_ar": "عدد النقاط أقل من المطلوب في السؤال", "blocks_submission": true }
+      ],
+      "restore_and_edit_contract": {
+        "idempotent_restore": true,
+        "preserves_user_display_and_canonical": true,
+        "allows_partial_draft_resume": true,
+        "notes_ar": "يعيد وضع النقاط والأشعة بدقة على الشبكة مع قابلية السحب أو التعديل العددي."
+      },
+      "accessibility_and_input": {
+        "supports_touch": true,
+        "supports_mobile_viewport": true,
+        "supports_keyboard_only": true,
+        "min_touch_target_px": 44,
+        "rtl_with_ltr_math": true,
+        "aria_pattern": "interactive coordinate grid paired with numeric (x; y) fallback inputs"
+      },
+      "evaluation_readability": {
+        "machine_readable": true,
+        "canonical_output_type": "Point[] + Vector[]",
+        "supported_evaluation_modes": ["coordinate_match", "swapped_axis_misconception_check"],
+        "never_raw_visual_only": true,
+        "notes_ar": "يكشف آلياً عكس الفاصلة والترتيبة (y; x) بدل (x; y)."
+      }
+    },
+    {
+      "component_id": "graph_editor",
+      "display_name_en": "Graph Editor",
+      "display_name_ar": "محرر التمثيل البياني للدوال",
+      "priority": "priority_3",
+      "implementation_status": "planned_contract",
+      "summary_ar": "رسم مستقيمات الدوال الخطية والتآلفية ومنحنيات الدوال وقراءة نقط التقاطع والصور والسوابق.",
+      "input_props": [
+        { "name": "domain", "type": "[number, number]", "required": true, "description_ar": "مجال الرسم على محور الفواصل" },
+        { "name": "codomain", "type": "[number, number]", "required": true, "description_ar": "مجال محور التراتيب" },
+        { "name": "curve_kind", "type": "'linear' | 'piecewise' | 'polynomial' | 'points'", "required": true, "description_ar": "نوع المنحنى المطلوب" }
+      ],
+      "output_schema": {
+        "schema_id": "function_graph_representation",
+        "fields": [
+          { "name": "anchor_points", "type": "Array<{ x: number, y: number }>", "required": true, "description_ar": "النقاط المرجعية المحددة للتمثيل" },
+          { "name": "inferred_equation", "type": "string | null", "required": false, "description_ar": "المعادلة المستنتجة للمستقيم أو المنحنى" }
+        ]
+      },
+      "persistence_contract": {
+        "storage_format": "json_v1",
+        "version": "1.0",
+        "max_payload_bytes": 16384,
+        "serializable_deterministic": true,
+        "notes_ar": "يحفظ النقاط المرجعية والمعادلة المستنتجة."
+      },
+      "invalid_states": [
+        { "code": "GRAPH_INSUFFICIENT_ANCHORS", "condition_ar": "عدد النقاط غير كافٍ لتحديد المستقيم أو المنحنى", "blocks_submission": true }
+      ],
+      "restore_and_edit_contract": {
+        "idempotent_restore": true,
+        "preserves_user_display_and_canonical": true,
+        "allows_partial_draft_resume": true,
+        "notes_ar": "يسترجع المنحنى والنقاط المرجعية قابلة للتعديل."
+      },
+      "accessibility_and_input": {
+        "supports_touch": true,
+        "supports_mobile_viewport": true,
+        "supports_keyboard_only": true,
+        "min_touch_target_px": 44,
+        "rtl_with_ltr_math": true,
+        "aria_pattern": "SVG graph stage + accessible anchor point table editor"
+      },
+      "evaluation_readability": {
+        "machine_readable": true,
+        "canonical_output_type": "SampledCurve + SlopeIntercept",
+        "supported_evaluation_modes": ["slope_intercept_equivalence", "point_on_curve_check"],
+        "never_raw_visual_only": true,
+        "notes_ar": "يقارن الميل والترتيب عند المبدأ أو نقاط الاختبار دون اشتراط اختيار نفس النقطتين."
+      }
+    },
+    {
+      "component_id": "measurement_editor",
+      "display_name_en": "Measurement Editor",
+      "display_name_ar": "محرر المقادير والوحدات والتحويلات",
+      "priority": "priority_4",
+      "implementation_status": "planned_contract",
+      "summary_ar": "إدخال مقدار مع وحدة وتحويله بين وحدات الطول والمساحة والحجم والزمن والكتلة.",
+      "input_props": [
+        { "name": "dimension", "type": "'length' | 'area' | 'volume' | 'mass' | 'time'", "required": true, "description_ar": "البعد الفيزيائي للمقدار" },
+        { "name": "allowed_units", "type": "string[]", "required": true, "description_ar": "الوحدات المتاحة في القائمة" }
+      ],
+      "output_schema": {
+        "schema_id": "quantity_with_unit",
+        "fields": [
+          { "name": "value", "type": "number", "required": true, "description_ar": "القيمة العددية" },
+          { "name": "unit", "type": "string", "required": true, "description_ar": "الوحدة المختارة" },
+          { "name": "si_canonical_value", "type": "number", "required": true, "description_ar": "القيمة المحوّلة إلى الوحدة المرجعية" }
+        ]
+      },
+      "persistence_contract": {
+        "storage_format": "json_v1",
+        "version": "1.0",
+        "max_payload_bytes": 1024,
+        "serializable_deterministic": true,
+        "notes_ar": "يحفظ القيمة والوحدة المختارة والقيمة المعيارية معاً."
+      },
+      "invalid_states": [
+        { "code": "MEASUREMENT_UNIT_MISMATCH", "condition_ar": "وحدة غير متوافقة مع البعد المطلوب (مثل cm بدل cm²)", "blocks_submission": true }
+      ],
+      "restore_and_edit_contract": {
+        "idempotent_restore": true,
+        "preserves_user_display_and_canonical": true,
+        "allows_partial_draft_resume": true,
+        "notes_ar": "يعيد القيمة والوحدة كما اختارهما التلميذ."
+      },
+      "accessibility_and_input": {
+        "supports_touch": true,
+        "supports_mobile_viewport": true,
+        "supports_keyboard_only": true,
+        "min_touch_target_px": 44,
+        "rtl_with_ltr_math": true,
+        "aria_pattern": "numeric input paired with labeled unit select"
+      },
+      "evaluation_readability": {
+        "machine_readable": true,
+        "canonical_output_type": "Quantity(value, unit, si_canonical_value)",
+        "supported_evaluation_modes": ["unit_equivalent_value", "dimension_mismatch_diagnostic"],
+        "never_raw_visual_only": true,
+        "notes_ar": "يميّز بين صحة الحساب مع خطأ الوحدة (مثلاً k² بدل k³) وبين خطأ القيمة."
+      }
+    },
+    {
+      "component_id": "visual_manipulation",
+      "display_name_en": "Visual Manipulation",
+      "display_name_ar": "محرر التمثيل البصري والتجزئة",
+      "priority": "priority_4",
+      "implementation_status": "planned_contract",
+      "summary_ar": "تلوين كسور، تجميع عشرات ومئات، وتجزئة أشكال للمرحلة الابتدائية.",
+      "input_props": [
+        { "name": "manipulation_kind", "type": "'fraction_bar' | 'base10_blocks' | 'grid_shade'", "required": true, "description_ar": "نوع النموذج البصري" },
+        { "name": "total_parts", "type": "number", "required": true, "description_ar": "العدد الكلي للأجزاء أو الوحدات" }
+      ],
+      "output_schema": {
+        "schema_id": "visual_state_model",
+        "fields": [
+          { "name": "selected_indices", "type": "number[]", "required": true, "description_ar": "فهارس الأجزاء المفعّلة" },
+          { "name": "represented_value", "type": "number", "required": true, "description_ar": "القيمة الرياضية المكافئة للتمثيل" }
+        ]
+      },
+      "persistence_contract": {
+        "storage_format": "json_v1",
+        "version": "1.0",
+        "max_payload_bytes": 4096,
+        "serializable_deterministic": true,
+        "notes_ar": "يحفظ فهارس الأجزاء المظللة والقيمة الرياضية المستنتجة."
+      },
+      "invalid_states": [
+        { "code": "VISUAL_EMPTY_SELECTION", "condition_ar": "لم يتم تفعيل أي جزء عند طلب تمثيل قيمة موجبة", "blocks_submission": true }
+      ],
+      "restore_and_edit_contract": {
+        "idempotent_restore": true,
+        "preserves_user_display_and_canonical": true,
+        "allows_partial_draft_resume": true,
+        "notes_ar": "يعيد تلوين نفس الأجزاء المحددة."
+      },
+      "accessibility_and_input": {
+        "supports_touch": true,
+        "supports_mobile_viewport": true,
+        "supports_keyboard_only": true,
+        "min_touch_target_px": 48,
+        "rtl_with_ltr_math": true,
+        "aria_pattern": "grid of toggle buttons with aria-pressed and live count readout"
+      },
+      "evaluation_readability": {
+        "machine_readable": true,
+        "canonical_output_type": "FractionOrCount",
+        "supported_evaluation_modes": ["equivalent_fraction_ratio", "exact_count"],
+        "never_raw_visual_only": true,
+        "notes_ar": "يقرأ النسبة المكافئة بغض النظر عن أي أجزاء محددة تم تلوينها."
+      }
+    },
+    {
+      "component_id": "probability_editor",
+      "display_name_en": "Probability Editor",
+      "display_name_ar": "محرر شجرة الاحتمالات والمخارج",
+      "priority": "priority_4",
+      "implementation_status": "planned_contract",
+      "summary_ar": "تعبئة أوزان فروع شجرة احتمالات (كسر أو عدد عشري) والتحقق من أن مجموع الفروع المنطلقة من كل عقدة يساوي 1.",
+      "input_props": [
+        { "name": "tree_topology", "type": "ProbTreeSpec", "required": true, "description_ar": "بنية العقد والفروع المرسومة" },
+        { "name": "allow_fraction_weights", "type": "boolean", "required": true, "description_ar": "قبول الكسور في أوزان الفروع" }
+      ],
+      "output_schema": {
+        "schema_id": "probability_tree_weights",
+        "fields": [
+          { "name": "branch_weights", "type": "Record<branch_id, { raw: string, value: number | null }>", "required": true, "description_ar": "أوزان الفروع المسجلة" }
+        ]
+      },
+      "persistence_contract": {
+        "storage_format": "json_v1",
+        "version": "1.0",
+        "max_payload_bytes": 8192,
+        "serializable_deterministic": true,
+        "notes_ar": "يحفظ أوزان كل فرع معرفاً بـ branch_id ثابت."
+      },
+      "invalid_states": [
+        { "code": "PROB_OUT_OF_RANGE", "condition_ar": "احتمال سالب أو أكبر من 1", "blocks_submission": true },
+        { "code": "PROB_BRANCH_SUM_NOT_ONE", "condition_ar": "مجموع أوزان الفروع من نفس العقدة لا يساوي 1", "blocks_submission": false }
+      ],
+      "restore_and_edit_contract": {
+        "idempotent_restore": true,
+        "preserves_user_display_and_canonical": true,
+        "allows_partial_draft_resume": true,
+        "notes_ar": "يعيد تعبئة أوزان الشجرة ويُظهر مجموع الفروع لكل عقدة."
+      },
+      "accessibility_and_input": {
+        "supports_touch": true,
+        "supports_mobile_viewport": true,
+        "supports_keyboard_only": true,
+        "min_touch_target_px": 44,
+        "rtl_with_ltr_math": true,
+        "aria_pattern": "accessible branch input list synchronized with SVG tree diagram"
+      },
+      "evaluation_readability": {
+        "machine_readable": true,
+        "canonical_output_type": "BranchProbabilityMap",
+        "supported_evaluation_modes": ["branch_equivalence", "path_product_check", "node_sum_diagnostic"],
+        "never_raw_visual_only": true,
+        "notes_ar": "يفصل بين خطأ ترجيح فرع منفرد وخطأ حساب احتمال مسار بالجمع بدل الضرب."
+      }
+    },
+    {
+      "component_id": "integrated_workspace",
+      "display_name_en": "Integrated Workspace",
+      "display_name_ar": "مساحة العمل المدمجة للوضعيات الإدماجية",
+      "priority": "later",
+      "implementation_status": "planned_contract",
+      "summary_ar": "حاوية مركّبة للوضعيات الإدماجية الشاملة (BEM / BAC) تربط عدة مكونات أولية بعقد واحد متعدد الأجزاء.",
+      "input_props": [
+        { "name": "sections", "type": "Array<{ section_id: string, title_ar: string, fields: ResponseContractField[] }>", "required": true, "description_ar": "أقسام الوضعية الإدماجية وعقود حقولها" }
+      ],
+      "output_schema": {
+        "schema_id": "composite_submission_map",
+        "fields": [
+          { "name": "sections", "type": "Record<section_id, Record<field_id, FieldResponseValue>>", "required": true, "description_ar": "مخرجات كل قسم وفق عقد مكوناته الفرعية" }
+        ]
+      },
+      "persistence_contract": {
+        "storage_format": "json_v1",
+        "version": "1.0",
+        "max_payload_bytes": 65536,
+        "serializable_deterministic": true,
+        "notes_ar": "يحفظ مسودات الأقسام تدريجياً مع دعم الاسترجاع الجزئي."
+      },
+      "invalid_states": [
+        { "code": "WORKSPACE_SECTION_INVALID", "condition_ar": "أحد الحقول المطلوبة داخل قسم غير مكتمل أو غير صالح", "blocks_submission": true }
+      ],
+      "restore_and_edit_contract": {
+        "idempotent_restore": true,
+        "preserves_user_display_and_canonical": true,
+        "allows_partial_draft_resume": true,
+        "notes_ar": "يسترجع جميع الأقسام ويحافظ على التنقل الحر بينها دون فقدان أي مسودة."
+      },
+      "accessibility_and_input": {
+        "supports_touch": true,
+        "supports_mobile_viewport": true,
+        "supports_keyboard_only": true,
+        "min_touch_target_px": 44,
+        "rtl_with_ltr_math": true,
+        "aria_pattern": "tabbed/accordion multi-section workspace delegating each field to its atomic component contract"
+      },
+      "evaluation_readability": {
+        "machine_readable": true,
+        "canonical_output_type": "CompositeEvaluationTree",
+        "supported_evaluation_modes": ["multi_skill_weighted_rubric", "cascade_error_isolation"],
+        "never_raw_visual_only": true,
+        "notes_ar": "يعزل خطأ المتابعة (cascade error) بين أجزاء الوضعية الإدماجية لمنح نقاط الطريقة الصحيحة في الأجزاء اللاحقة."
+      }
+    }
+  ]
+}

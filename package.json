@@ -16,14 +16,13 @@
     "verify:diff": "tsx scripts/verify_paper_diff.ts",
     "verify:diff:update": "tsx scripts/verify_paper_diff.ts --update",
     "test:adaptive4am": "node --import tsx --test scripts/test_adaptive4am_validation.ts scripts/test_adaptive4am_engine.ts scripts/test_adaptive4am_storage.ts scripts/test_adaptive4am_student_flow.ts scripts/test_adaptive4am_remediation.ts scripts/test_adaptive4am_teacher.ts",
+    "test:response-system": "node --import tsx --test scripts/test_response_system.ts",
     "verify:all": "python3 scripts/validate_diagnostics.py --strict && tsx scripts/verify_charter_gate.ts --strict && npm run verify:paper && npm run verify:diff && npm run lint"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",
     "@tailwindcss/vite": "^4.3.3",
     "@types/katex": "^0.16.8",
-    "@types/qrcode": "^1.5.6",
-    "@types/ws": "^8.18.2",
     "@vitejs/plugin-react": "^6.1.1",
     "dotenv": "^17.2.3",
     "exceljs": "^4.4.0",
@@ -33,11 +32,9 @@
     "jspdf": "^4.2.1",
     "katex": "^0.19.1",
     "lucide-react": "^0.546.0",
-    "qrcode": "^1.5.4",
     "react": "^19.0.1",
     "react-dom": "^19.0.1",
-    "vite": "^8.3.0",
-    "ws": "^8.23.4"
+    "vite": "^8.3.0"
   },
   "devDependencies": {
     "@types/node": "^22.14.0",

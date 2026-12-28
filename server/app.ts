@@ -47,7 +47,6 @@ import {
   type TeacherAuditVerdict,
 } from './teacherAuditStore.js';
 import { defaultAdaptive4amStore } from './adaptive4amStore.js';
-import { defaultPhonePadHub } from './phonePadHub.js';
 import {
   ADAPTIVE_ENGINE_VERSION,
   PILOT_BANK_4AM,
@@ -928,86 +927,6 @@ export function createApiApp(): Express {
   // Path-param endpoints (backward-compatible)
   app.get('/api/diag/sessions/:token', diagActionLimiter, handleGetSession);
   app.post('/api/diag/sessions/:token/action', diagActionLimiter, handleSessionAction);
-
-  // --------------------------------------------------------------------------
-  // Phone as a Writing Pad (QR Connection) — Real-Time Ephemeral Sync API
-  // --------------------------------------------------------------------------
-  const padRoomCreateLimiter = createRateLimiter(15 * 60 * 1000, 60);
-  const padEventLimiter = createRateLimiter(60 * 1000, 900);
-
-  const extractPadSecret = (req: Request): string => {
-    const hdr = req.headers['x-pad-key'];
-    if (typeof hdr === 'string' && hdr.trim()) return hdr.trim();
-    if (typeof req.query.k === 'string' && req.query.k.trim()) return req.query.k.trim();
-    return '';
-  };
-
-  app.post('/api/pad/rooms', padRoomCreateLimiter, (req: Request, res: Response) => {
-    const body = (req.body && typeof req.body === 'object' ? req.body : {}) as Record<
-      string,
-      unknown
-    >;
-    const questionLabel =
-      typeof body.questionLabel === 'string' ? body.questionLabel.trim().slice(0, 140) : undefined;
-    const paperStyle =
-      body.paperStyle === 'grid' || body.paperStyle === 'blank' ? body.paperStyle : 'ruled';
-    const created = defaultPhonePadHub.createRoom({ questionLabel, paperStyle });
-    res.status(201).json(created);
-  });
-
-  app.get('/api/pad/rooms/:roomId', padEventLimiter, (req: Request, res: Response) => {
-    const roomId = String(req.params.roomId || '').trim();
-    const secret = extractPadSecret(req);
-    const role = req.query.role === 'phone' ? 'phone' : 'desktop';
-    const sinceSeqRaw = typeof req.query.sinceSeq === 'string' ? Number(req.query.sinceSeq) : NaN;
-    const sinceSeq = Number.isFinite(sinceSeqRaw) ? sinceSeqRaw : undefined;
-
-    const result = defaultPhonePadHub.getRoomSnapshot(roomId, secret, { role, sinceSeq });
-    if (!result) {
-      res.status(404).json({ error: 'غرفة الكتابة غير موجودة أو انتهت صلاحيتها.' });
-      return;
-    }
-    res.json(result);
-  });
-
-  app.get('/api/pad/rooms/:roomId/stream', padRoomCreateLimiter, (req: Request, res: Response) => {
-    const roomId = String(req.params.roomId || '').trim();
-    const secret = extractPadSecret(req);
-    const ok = defaultPhonePadHub.subscribeSse(roomId, secret, res);
-    if (!ok) {
-      res.status(404).json({ error: 'غرفة الكتابة غير موجودة أو انتهت صلاحيتها.' });
-    }
-  });
-
-  app.post('/api/pad/rooms/:roomId/events', padEventLimiter, (req: Request, res: Response) => {
-    const roomId = String(req.params.roomId || '').trim();
-    const secret = extractPadSecret(req);
-    const body = (req.body && typeof req.body === 'object' ? req.body : {}) as Record<
-      string,
-      unknown
-    >;
-    const role = body.role === 'desktop' ? 'desktop' : 'phone';
-
-    const batch = Array.isArray(body.events)
-      ? body.events.slice(0, 20)
-      : body.event
-        ? [body.event]
-        : [body];
-
-    let lastSeq = 0;
-    let lastState = null;
-    for (const ev of batch) {
-      const applied = defaultPhonePadHub.applyEvent(roomId, secret, ev, { role });
-      if (!applied.ok) {
-        res.status(applied.status).json({ error: applied.error });
-        return;
-      }
-      lastSeq = applied.seq;
-      lastState = applied.state;
-    }
-
-    res.json({ ok: true, seq: lastSeq, state: lastState });
-  });
 
   // --------------------------------------------------------------------------
   // Adaptive 4AM Append-Only Session Storage (Flag-Gated: off by default)

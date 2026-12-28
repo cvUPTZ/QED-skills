@@ -1,0 +1,1385 @@
+{
+  "catalog_version": "1.0.0",
+  "generated_from": "server/data/diagnostic_runner.json",
+  "architectural_principle_ar": "المهارة لا تختار واجهة الإجابة مباشرة؛ السؤال هو الذي يحدد عقد الإجابة (response_contract) ويفصل بين المكون (component) ومخطط البيانات (response_schema) وقاعدة التقييم (evaluation_rule). انظر سؤالي طالس Q-GEO-01 و Q-GEO-02 اللذين يقيسان نفس المهارة 4AM-004 بعقدين مختلفين.",
+  "total_questions": 12,
+  "family_counts": {
+    "arithmetic": 3,
+    "algebra": 3,
+    "geometry": 3,
+    "graphs_statistics": 3
+  },
+  "questions": [
+    {
+      "question_id": "Q-ARI-01",
+      "source_step_id": "DZ-4AM-ATOMIC-001-A",
+      "source_track": "4AM",
+      "family": "arithmetic",
+      "action_verb_ar": "احسب",
+      "title_ar": "حساب القاسم المشترك الأكبر بخوارزمية إقليدس",
+      "statement_ar": "نعتبر العددين الطبيعيين $1078$ و $322$. احسب $\\mathrm{PGCD}(1078 ; 322)$ باستعمال خوارزمية إقليدس مع كتابة مراحل القسمات الإقليدية.",
+      "model_solution_ar": "$1078 = 322 \\times 3 + 112$ ؛ $322 = 112 \\times 2 + 98$ ؛ $112 = 98 \\times 1 + 14$ ؛ $98 = 14 \\times 7 + 0$. آخر باقٍ غير معدوم هو $14$، إذن $\\mathrm{PGCD}(1078 ; 322) = 14$.",
+      "measures": [
+        {
+          "skill_id": "4AM-001",
+          "role": "primary",
+          "weight": 1,
+          "note_ar": "تطبيق خوارزمية إقليدس واستخراج آخر باقٍ غير معدوم"
+        }
+      ],
+      "response_contract": {
+        "contract_version": "1.0",
+        "layout": "steps_then_final",
+        "fields": [
+          {
+            "field_id": "euclid_steps",
+            "label_ar": "مراحل القسمات الإقليدية المتتالية",
+            "helper_ar": "اكتب كل قسمة على الشكل a = b * q + r (مثال: 1078 = 322 * 3 + 112)",
+            "component": "step_editor",
+            "required": true,
+            "field_role": "setup_steps",
+            "response_schema": {
+              "schema_kind": "ordered_solution_steps",
+              "min_steps": 2,
+              "max_steps": 6,
+              "step_prompts_ar": [
+                "القسمة الأولى: 1078 على 322",
+                "القسمة الثانية: 322 على الباقي الأول",
+                "القسمة الثالثة ثم القسمة المنتهية بباقٍ معدوم"
+              ]
+            }
+          },
+          {
+            "field_id": "pgcd_result",
+            "label_ar": "القيمة النهائية لـ PGCD(1078 ; 322)",
+            "component": "numeric_input",
+            "required": true,
+            "field_role": "final_answer",
+            "response_schema": {
+              "schema_kind": "numeric_value",
+              "allow_negative": false,
+              "allow_decimal": false,
+              "allow_fraction": false,
+              "placeholder_ar": "أدخل عدداً طبيعياً"
+            }
+          }
+        ]
+      },
+      "evaluation_rules": {
+        "total_points": 4,
+        "partial_credit_enabled": true,
+        "arithmetic_slip_detection": {
+          "setup_field_id": "euclid_steps",
+          "final_field_id": "pgcd_result",
+          "min_setup_ratio": 0.6
+        },
+        "field_rules": [
+          {
+            "field_id": "euclid_steps",
+            "rule_type": "step_rubric",
+            "max_points": 2.5,
+            "step_criteria": [
+              {
+                "criterion_id": "euclid_step_1",
+                "label_ar": "القسمة الأولى 1078 = 322×3 + 112",
+                "weight": 0.8,
+                "accepted_expressions": ["1078=322*3+112", "112"],
+                "required_keywords_any": ["112"],
+                "is_conceptual_anchor": true
+              },
+              {
+                "criterion_id": "euclid_step_2",
+                "label_ar": "القسمة الثانية 322 = 112×2 + 98",
+                "weight": 0.8,
+                "accepted_expressions": ["322=112*2+98", "98"],
+                "required_keywords_any": ["98"],
+                "is_conceptual_anchor": true
+              },
+              {
+                "criterion_id": "euclid_step_3",
+                "label_ar": "الباقي غير المعدوم الأخير 14 ثم 98 = 14×7 + 0",
+                "weight": 0.9,
+                "accepted_expressions": ["112=98*1+14", "98=14*7+0"],
+                "required_keywords_any": ["14"],
+                "is_conceptual_anchor": true
+              }
+            ]
+          },
+          {
+            "field_id": "pgcd_result",
+            "rule_type": "numeric_equivalence",
+            "max_points": 1.5,
+            "expected_numeric": 14,
+            "tolerance": 0
+          }
+        ]
+      },
+      "diagnostic_rules": {
+        "min_fields_for_sufficient_evidence": 2,
+        "documented_misconceptions": [
+          {
+            "rule_id": "M-ARI-01-QUOTIENT",
+            "misconception_id": "DZ-4AM-MISC-001",
+            "skill_id": "4AM-001",
+            "label_ar": "الخلط بين آخر حاصل قسمة وآخر باقٍ غير معدوم",
+            "description_ar": "اختار التلميذ 7 (آخر حاصل قسمة في 98 = 14×7 + 0) بدلاً من آخر باقٍ غير معدوم (14).",
+            "remediation_hint_ar": "ذكّره أن خوارزمية إقليدس تقرأ القاسم المشترك الأكبر من عمود البواقي (آخر باقٍ غير معدوم) لا من الحواصل.",
+            "trigger": {
+              "field_id": "pgcd_result",
+              "kind": "numeric_equals",
+              "value": 7,
+              "tolerance": 0
+            }
+          },
+          {
+            "rule_id": "M-ARI-01-ZERO",
+            "misconception_id": "DZ-4AM-MISC-001",
+            "skill_id": "4AM-001",
+            "label_ar": "أخذ الباقي الأخير المعدوم (0) كـ PGCD",
+            "description_ar": "كتب التلميذ 0 كقاسم مشترك أكبر بدل آخر باقٍ غير معدوم.",
+            "remediation_hint_ar": "الباقي 0 يعلن توقف الخوارزمية فقط، والـ PGCD هو الباقي الذي سبقه مباشرة.",
+            "trigger": {
+              "field_id": "pgcd_result",
+              "kind": "numeric_equals",
+              "value": 0,
+              "tolerance": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "Q-ARI-02",
+      "source_step_id": "DZ-4AM-ATOMIC-001-B",
+      "source_track": "4AM",
+      "family": "arithmetic",
+      "action_verb_ar": "اختزل",
+      "title_ar": "اختزال كسر باستعمال PGCD وتبرير الأولية فيما بينهما",
+      "statement_ar": "نعتبر الكسر $\\dfrac{396}{378}$ ونقبل أن $\\mathrm{PGCD}(396 ; 378) = 18$. اكتب الكسر $\\dfrac{396}{378}$ على الشكل غير القابل للاختزال، ثم بيّن لماذا العددان الناتجان أوليان فيما بينهما.",
+      "model_solution_ar": "$\\dfrac{396}{378} = \\dfrac{396 \\div 18}{378 \\div 18} = \\dfrac{22}{21}$. العددان $22$ و $21$ أوليان فيما بينهما لأن $\\mathrm{PGCD}(22 ; 21) = 1$ (عددان طبيعيان متتاليان).",
+      "measures": [
+        {
+          "skill_id": "4AM-001",
+          "role": "primary",
+          "weight": 1,
+          "note_ar": "توظيف PGCD في الاختزال الكامل وتبرير كون العددين أوليين فيما بينهما"
+        }
+      ],
+      "response_contract": {
+        "contract_version": "1.0",
+        "layout": "single_column",
+        "fields": [
+          {
+            "field_id": "reduced_fraction",
+            "label_ar": "الكسر غير القابل للاختزال",
+            "helper_ar": "اكتب الكسر بصيغة a/b (مثلاً 22/21)",
+            "component": "math_editor",
+            "required": true,
+            "field_role": "final_answer",
+            "response_schema": {
+              "schema_kind": "structured_math_expression",
+              "allowed_variables": [],
+              "expected_form_hint_ar": "كسر غير قابل للاختزال a/b"
+            }
+          },
+          {
+            "field_id": "coprime_justification",
+            "label_ar": "التبرير: لماذا البسط والمقام أوليان فيما بينهما؟",
+            "component": "text_reasoning",
+            "required": true,
+            "field_role": "justification",
+            "response_schema": {
+              "schema_kind": "structured_text_reasoning",
+              "min_words": 4,
+              "sentence_frames_ar": [
+                "العددان أوليان فيما بينهما لأن PGCD(22; 21) = 1",
+                "لأنهما عددان طبيعيان متتاليان وقاسمهما المشترك الأكبر هو 1"
+              ],
+              "placeholder_ar": "اذكر سبب كون العددين أوليين فيما بينهما..."
+            }
+          }
+        ]
+      },
+      "evaluation_rules": {
+        "total_points": 3,
+        "partial_credit_enabled": true,
+        "field_rules": [
+          {
+            "field_id": "reduced_fraction",
+            "rule_type": "algebraic_equivalence",
+            "max_points": 2,
+            "expected_expression": "22/21",
+            "required_form": "irreducible_fraction"
+          },
+          {
+            "field_id": "coprime_justification",
+            "rule_type": "reasoning_rubric",
+            "max_points": 1,
+            "reasoning_elements": [
+              {
+                "element_id": "pgcd_one_or_consecutive",
+                "label_ar": "ذكر أن PGCD=1 أو أنهما متتاليان أو قسمنا على PGCD",
+                "weight": 1,
+                "keywords_any": ["1", "واحد", "متتالي", "قاسم", "pgcd", "أوليان"]
+              }
+            ]
+          }
+        ]
+      },
+      "diagnostic_rules": {
+        "min_fields_for_sufficient_evidence": 2,
+        "documented_misconceptions": [
+          {
+            "rule_id": "M-ARI-02-PARTIAL-REDUCE",
+            "misconception_id": "DZ-4AM-MISC-001",
+            "skill_id": "4AM-001",
+            "label_ar": "التوقف عند اختزال جزئي دون القسمة على PGCD",
+            "description_ar": "اختزل التلميذ بالقسمة على 2 أو 9 فقط (مثل 44/42 أو 198/189) دون الوصول إلى الشكل غير القابل للاختزال.",
+            "remediation_hint_ar": "للوصول مباشرة إلى كسر غير قابل للاختزال اقسم البسط والمقام على PGCD(396 ; 378) = 18.",
+            "trigger": {
+              "field_id": "reduced_fraction",
+              "kind": "expression_equivalent_to",
+              "value": "44/42"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "Q-ARI-03",
+      "source_step_id": "DZ-4AM-ATOMIC-003-A",
+      "source_track": "4AM",
+      "family": "arithmetic",
+      "action_verb_ar": "بسّط",
+      "title_ar": "تبسيط عبارة بالجذور التربيعية إلى الشكل a√5",
+      "statement_ar": "نعتبر العدد $A = 3\\sqrt{20} - \\sqrt{45} + 2\\sqrt{5}$. اكتب العدد $A$ على الشكل $a\\sqrt{5}$ حيث $a$ عدد صحيح.",
+      "model_solution_ar": "$A = 3\\sqrt{4 \\times 5} - \\sqrt{9 \\times 5} + 2\\sqrt{5} = 6\\sqrt{5} - 3\\sqrt{5} + 2\\sqrt{5} = 5\\sqrt{5}$.",
+      "measures": [
+        {
+          "skill_id": "4AM-003",
+          "role": "primary",
+          "weight": 1,
+          "note_ar": "استخراج المربع التام وتبسيط مجموع جذور متشابهة"
+        }
+      ],
+      "response_contract": {
+        "contract_version": "1.0",
+        "layout": "steps_then_final",
+        "fields": [
+          {
+            "field_id": "radical_steps",
+            "label_ar": "خطوات التفكيك والتبسيط",
+            "helper_ar": "فكّك 20 و 45 بإظهار مربع تام مضروب في 5 ثم اجمع المعاملات",
+            "component": "step_editor",
+            "required": true,
+            "field_role": "setup_steps",
+            "response_schema": {
+              "schema_kind": "ordered_solution_steps",
+              "min_steps": 1,
+              "max_steps": 5,
+              "step_prompts_ar": [
+                "التفكيك: 3*sqrt(4*5) - sqrt(9*5) + 2*sqrt(5)",
+                "إخراج المربعات: 6*sqrt(5) - 3*sqrt(5) + 2*sqrt(5)"
+              ]
+            }
+          },
+          {
+            "field_id": "simplified_a",
+            "label_ar": "العبارة المبسّطة على الشكل a√5",
+            "component": "math_editor",
+            "required": true,
+            "field_role": "final_answer",
+            "response_schema": {
+              "schema_kind": "structured_math_expression",
+              "allowed_variables": [],
+              "expected_form_hint_ar": "الشكل a*sqrt(5) مثل 5*sqrt(5)"
+            }
+          }
+        ]
+      },
+      "evaluation_rules": {
+        "total_points": 4,
+        "partial_credit_enabled": true,
+        "arithmetic_slip_detection": {
+          "setup_field_id": "radical_steps",
+          "final_field_id": "simplified_a",
+          "min_setup_ratio": 0.6
+        },
+        "field_rules": [
+          {
+            "field_id": "radical_steps",
+            "rule_type": "step_rubric",
+            "max_points": 2.5,
+            "step_criteria": [
+              {
+                "criterion_id": "extract_sqrt20",
+                "label_ar": "تحويل 3√20 إلى 6√5",
+                "weight": 1.25,
+                "accepted_expressions": ["6*sqrt(5)", "3*2*sqrt(5)", "3*sqrt(4*5)"],
+                "required_keywords_any": ["6", "4*5"],
+                "is_conceptual_anchor": true
+              },
+              {
+                "criterion_id": "extract_sqrt45",
+                "label_ar": "تحويل √45 إلى 3√5",
+                "weight": 1.25,
+                "accepted_expressions": ["3*sqrt(5)", "sqrt(9*5)"],
+                "required_keywords_any": ["3", "9*5"],
+                "is_conceptual_anchor": true
+              }
+            ]
+          },
+          {
+            "field_id": "simplified_a",
+            "rule_type": "algebraic_equivalence",
+            "max_points": 1.5,
+            "expected_expression": "5*sqrt(5)",
+            "required_form": "a_sqrt_b"
+          }
+        ]
+      },
+      "diagnostic_rules": {
+        "min_fields_for_sufficient_evidence": 2,
+        "documented_misconceptions": [
+          {
+            "rule_id": "M-ARI-03-ADD-COEFF",
+            "misconception_id": "DZ-4AM-MISC-003",
+            "skill_id": "4AM-003",
+            "label_ar": "جمع العدد المخرج من الجذر مع المعامل بدل ضربه",
+            "description_ar": "كتب التلميذ 3+2=5 بدل 3×2=6 عند تبسيط 3√20، فنتج 4√5.",
+            "remediation_hint_ar": "العلاقة بين 3 و √20 هي ضرب، لذا 3√(4×5) = 3×2√5 = 6√5.",
+            "trigger": {
+              "field_id": "simplified_a",
+              "kind": "expression_equivalent_to",
+              "value": "4*sqrt(5)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "Q-ALG-01",
+      "source_step_id": "DZ-4AM-ATOMIC-006-A",
+      "source_track": "4AM",
+      "family": "algebra",
+      "action_verb_ar": "انشر",
+      "title_ar": "النشر والتبسيط بالمتطابقات الشهيرة",
+      "statement_ar": "نعتبر العبارة الجبرية $E = (2x - 3)^2 - (x + 1)(x - 1)$. انشر وبسّط العبارة $E$.",
+      "model_solution_ar": "$E = (4x^2 - 12x + 9) - (x^2 - 1) = 4x^2 - 12x + 9 - x^2 + 1 = 3x^2 - 12x + 10$.",
+      "measures": [
+        {
+          "skill_id": "4AM-006",
+          "role": "primary",
+          "weight": 1,
+          "note_ar": "نشر المتطابقتين (a-b)² و (a+b)(a-b) وإزالة القوس المسبوق بإشارة سالبة"
+        }
+      ],
+      "response_contract": {
+        "contract_version": "1.0",
+        "layout": "steps_then_final",
+        "fields": [
+          {
+            "field_id": "expand_steps",
+            "label_ar": "خطوات النشر وحذف الأقواس",
+            "component": "step_editor",
+            "required": true,
+            "field_role": "setup_steps",
+            "response_schema": {
+              "schema_kind": "ordered_solution_steps",
+              "min_steps": 1,
+              "max_steps": 4,
+              "step_prompts_ar": [
+                "نشر المتطابقتين داخل قوسين: (4x^2 - 12x + 9) - (x^2 - 1)",
+                "حذف الأقواس وتجميع الحدود المتشابهة"
+              ]
+            }
+          },
+          {
+            "field_id": "expanded_e",
+            "label_ar": "العبارة المنشورة والمبسّطة E",
+            "component": "math_editor",
+            "required": true,
+            "field_role": "final_answer",
+            "response_schema": {
+              "schema_kind": "structured_math_expression",
+              "allowed_variables": ["x"],
+              "expected_form_hint_ar": "عبارة منشورة ومرتبة بدلالة x مثل 3x^2 - 12x + 10"
+            }
+          }
+        ]
+      },
+      "evaluation_rules": {
+        "total_points": 4,
+        "partial_credit_enabled": true,
+        "arithmetic_slip_detection": {
+          "setup_field_id": "expand_steps",
+          "final_field_id": "expanded_e",
+          "min_setup_ratio": 0.6
+        },
+        "field_rules": [
+          {
+            "field_id": "expand_steps",
+            "rule_type": "step_rubric",
+            "max_points": 2,
+            "step_criteria": [
+              {
+                "criterion_id": "square_diff_identity",
+                "label_ar": "نشر (2x-3)² = 4x² - 12x + 9",
+                "weight": 1,
+                "accepted_expressions": ["4*x^2-12*x+9"],
+                "required_keywords_any": ["12x", "4x^2"],
+                "is_conceptual_anchor": true
+              },
+              {
+                "criterion_id": "diff_of_squares_identity",
+                "label_ar": "نشر (x+1)(x-1) = x² - 1 مع حفظ الأقواس",
+                "weight": 1,
+                "accepted_expressions": ["x^2-1", "(4*x^2-12*x+9)-(x^2-1)"],
+                "required_keywords_any": ["x^2-1", "x^2 - 1"],
+                "is_conceptual_anchor": true
+              }
+            ]
+          },
+          {
+            "field_id": "expanded_e",
+            "rule_type": "algebraic_equivalence",
+            "max_points": 2,
+            "expected_expression": "3*x^2 - 12*x + 10",
+            "variables": ["x"],
+            "required_form": "any_equivalent"
+          }
+        ]
+      },
+      "diagnostic_rules": {
+        "min_fields_for_sufficient_evidence": 2,
+        "documented_misconceptions": [
+          {
+            "rule_id": "M-ALG-01-FRESHMAN-DREAM",
+            "misconception_id": "DZ-4AM-MISC-006",
+            "skill_id": "4AM-006",
+            "label_ar": "إسقاط الحد الأوسط (-2ab) في المتطابقة الشهيرة",
+            "description_ar": "كتب التلميذ (2x-3)² = 4x² + 9 فحصل على 3x² + 10 دون الحد -12x.",
+            "remediation_hint_ar": "تذكر دائماً الحد الأوسط في (a - b)² = a² - 2ab + b².",
+            "trigger": {
+              "field_id": "expanded_e",
+              "kind": "expression_equivalent_to",
+              "value": "3*x^2 + 10"
+            }
+          },
+          {
+            "rule_id": "M-ALG-01-MINUS-PAREN",
+            "misconception_id": "DZ-4AM-MISC-006",
+            "skill_id": "4AM-006",
+            "label_ar": "نسيان عكس الإشارة عند حذف قوس مسبوق بسالب",
+            "description_ar": "لم يعكس إشارة -1 في -(x² - 1) فكتب +8 بدل +10.",
+            "remediation_hint_ar": "عند حذف قوس مسبوق بإشارة (-) نعكس إشارات كل الحدود داخل القوس: -(x² - 1) = -x² + 1.",
+            "trigger": {
+              "field_id": "expanded_e",
+              "kind": "expression_equivalent_to",
+              "value": "3*x^2 - 12*x + 8"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "Q-ALG-02",
+      "source_step_id": "DZ-4AM-ATOMIC-006-B",
+      "source_track": "4AM",
+      "family": "algebra",
+      "action_verb_ar": "حلّل",
+      "title_ar": "تحليل عبارة جبرية بفرق مربعين a² - b²",
+      "statement_ar": "نعتبر العبارة الجبرية $F = (3x - 2)^2 - 16$. حلّل العبارة $F$ إلى جداء عاملين من الدرجة الأولى.",
+      "model_solution_ar": "$F = (3x - 2)^2 - 4^2 = [(3x - 2) - 4][(3x - 2) + 4] = (3x - 6)(3x + 2)$.",
+      "measures": [
+        {
+          "skill_id": "4AM-006",
+          "role": "primary",
+          "weight": 1,
+          "note_ar": "التعرف على 16 = 4² وتطبيق التحليل بفرق مربعين"
+        }
+      ],
+      "response_contract": {
+        "contract_version": "1.0",
+        "layout": "single_column",
+        "fields": [
+          {
+            "field_id": "factored_f",
+            "label_ar": "العبارة المحلّلة F (جداء عاملين)",
+            "helper_ar": "اكتب جداء عاملين مثل (3x - 6)(3x + 2) — يقبل أي ترتيب متكافئ للعوامل",
+            "component": "math_editor",
+            "required": true,
+            "field_role": "final_answer",
+            "response_schema": {
+              "schema_kind": "structured_math_expression",
+              "allowed_variables": ["x"],
+              "expected_form_hint_ar": "جداء عاملين (a-b)(a+b)"
+            }
+          }
+        ]
+      },
+      "evaluation_rules": {
+        "total_points": 3,
+        "partial_credit_enabled": false,
+        "field_rules": [
+          {
+            "field_id": "factored_f",
+            "rule_type": "algebraic_equivalence",
+            "max_points": 3,
+            "expected_expression": "(3*x - 6)*(3*x + 2)",
+            "variables": ["x"],
+            "required_form": "factored_product"
+          }
+        ]
+      },
+      "diagnostic_rules": {
+        "min_fields_for_sufficient_evidence": 1,
+        "documented_misconceptions": [
+          {
+            "rule_id": "M-ALG-02-UNSQUARED-B",
+            "misconception_id": "DZ-4AM-MISC-006",
+            "skill_id": "4AM-006",
+            "label_ar": "أخذ b = 16 بدل b = 4 في فرق مربعين",
+            "description_ar": "طبّق التلميذ a² - b² بـ b = 16 فكتب (3x - 18)(3x + 14) بدل (3x - 6)(3x + 2).",
+            "remediation_hint_ar": "اكتب العدد 16 أولاً على شكل مربع: 16 = 4² ثم طبّق (a - b)(a + b).",
+            "trigger": {
+              "field_id": "factored_f",
+              "kind": "expression_equivalent_to",
+              "value": "(3*x - 18)*(3*x + 14)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "Q-ALG-03",
+      "source_step_id": "DZ-4AM-ATOMIC-007-B",
+      "source_track": "4AM",
+      "family": "algebra",
+      "action_verb_ar": "حلّ",
+      "title_ar": "حل متراجحة من الدرجة الأولى مع القسمة على عدد سالب",
+      "statement_ar": "نعتبر في $\\mathbb{R}$ المتراجحة $-3x + 5 \\le 14$. حلّ هذه المتراجحة في $\\mathbb{R}$، وحدّد هل القيمة الحدية تنتمي إلى مجموعة الحلول.",
+      "model_solution_ar": "$-3x \\le 14 - 5 \\iff -3x \\le 9$. بقسمة الطرفين على $-3 < 0$ نعكس اتجاه المتباينة: $x \\ge -3$. القيمة الحدية $-3$ تنتمي إلى الحلول.",
+      "measures": [
+        {
+          "skill_id": "4AM-007",
+          "role": "primary",
+          "weight": 1,
+          "note_ar": "عكس اتجاه المتباينة عند القسمة على معامل سالب وتحديد شمولية الحد"
+        }
+      ],
+      "response_contract": {
+        "contract_version": "1.0",
+        "layout": "single_column",
+        "fields": [
+          {
+            "field_id": "inequality_solution",
+            "label_ar": "المتراجحة المبسّطة للحل",
+            "helper_ar": "اكتب الحل بصيغة متباينة مثل x >= -3 (أو -3 <= x)",
+            "component": "math_editor",
+            "required": true,
+            "field_role": "final_answer",
+            "response_schema": {
+              "schema_kind": "structured_math_expression",
+              "allowed_variables": ["x"],
+              "expected_form_hint_ar": "متباينة بدلالة x مثل x >= -3"
+            }
+          },
+          {
+            "field_id": "boundary_check",
+            "label_ar": "هل القيمة الحدية (-3) تنتمي إلى مجموعة الحلول؟",
+            "component": "choice_input",
+            "required": true,
+            "field_role": "concept_check",
+            "response_schema": {
+              "schema_kind": "choice_selection",
+              "allow_dont_know": true,
+              "record_confidence": true,
+              "choices": [
+                {
+                  "id": "belongs_yes",
+                  "label_ar": "نعم، تنتمي لأن المتباينة غير صارمة (≤ / ≥)"
+                },
+                {
+                  "id": "belongs_no_strict",
+                  "label_ar": "لا تنتمي لأننا قسمنا على عدد سالب",
+                  "misconception_id": "DZ-4AM-MISC-007"
+                },
+                {
+                  "id": "belongs_no_negative",
+                  "label_ar": "لا تنتمي لأن العدد (-3) سالب",
+                  "misconception_id": "DZ-4AM-MISC-007"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "evaluation_rules": {
+        "total_points": 3,
+        "partial_credit_enabled": true,
+        "field_rules": [
+          {
+            "field_id": "inequality_solution",
+            "rule_type": "algebraic_equivalence",
+            "max_points": 2,
+            "expected_expression": "x >= -3",
+            "variables": ["x"]
+          },
+          {
+            "field_id": "boundary_check",
+            "rule_type": "choice_match",
+            "max_points": 1,
+            "correct_choice_id": "belongs_yes"
+          }
+        ]
+      },
+      "diagnostic_rules": {
+        "min_fields_for_sufficient_evidence": 2,
+        "documented_misconceptions": [
+          {
+            "rule_id": "M-ALG-03-FORGOT-FLIP",
+            "misconception_id": "DZ-4AM-MISC-007",
+            "skill_id": "4AM-007",
+            "label_ar": "نسيان عكس اتجاه المتباينة عند القسمة على عدد سالب",
+            "description_ar": "كتب التلميذ x ≤ -3 دون عكس رمز المتباينة بعد القسمة على -3.",
+            "remediation_hint_ar": "عند ضرب أو قسمة طرفي متباينة على عدد سالب تماماً يجب عكس اتجاه المتباينة فوراً.",
+            "trigger": {
+              "field_id": "inequality_solution",
+              "kind": "expression_equivalent_to",
+              "value": "x <= -3"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "Q-GEO-01",
+      "source_step_id": "DZ-4AM-ATOMIC-004-A",
+      "source_track": "4AM",
+      "family": "geometry",
+      "action_verb_ar": "احسب",
+      "title_ar": "حساب طول بمبرهنة طالس (وضعية الفراشة)",
+      "statement_ar": "مستقيمان $(MB)$ و $(NC)$ متقاطعان في النقطة $A$ حيث $A \\in [MB]$ و $A \\in [NC]$ و $(MN) \\parallel (BC)$، علماً أن $AM = 3\\text{ cm}$ و $AB = 9\\text{ cm}$ و $MN = 4\\text{ cm}$. احسب الطول $BC$ مع ذكر شروط وتناسب مبرهنة طالس.",
+      "model_solution_ar": "بما أن $(MB)$ و $(NC)$ متقاطعان في $A$ و $(MN) \\parallel (BC)$، فحسب مبرهنة طالس: $\\dfrac{AM}{AB} = \\dfrac{MN}{BC} \\implies \\dfrac{3}{9} = \\dfrac{4}{BC} \\implies BC = \\dfrac{9 \\times 4}{3} = 12\\text{ cm}$.",
+      "measures": [
+        {
+          "skill_id": "4AM-004",
+          "role": "primary",
+          "weight": 1,
+          "note_ar": "كتابة تناسب طالس الصحيح وحساب الطول المجهول (عقد حسابي مختلف عن عقد البرهان في Q-GEO-02)"
+        }
+      ],
+      "response_contract": {
+        "contract_version": "1.0",
+        "layout": "steps_then_final",
+        "fields": [
+          {
+            "field_id": "thales_setup_steps",
+            "label_ar": "شرط التطبيق وتناسب مبرهنة طالس",
+            "helper_ar": "اذكر شرط التوازي ثم اكتب التناسب (مثل AM/AB = MN/BC ثم 3/9 = 4/BC)",
+            "component": "step_editor",
+            "required": true,
+            "field_role": "setup_steps",
+            "response_schema": {
+              "schema_kind": "ordered_solution_steps",
+              "min_steps": 1,
+              "max_steps": 4,
+              "step_prompts_ar": [
+                "التناسب: AM/AB = MN/BC (لأن (MN) // (BC) والمستقيمان متقاطعان في A)",
+                "التعويض العددي: 3/9 = 4/BC ومنه BC = (9*4)/3"
+              ]
+            }
+          },
+          {
+            "field_id": "bc_length",
+            "label_ar": "الطول النهائي BC",
+            "component": "numeric_input",
+            "required": true,
+            "field_role": "final_answer",
+            "response_schema": {
+              "schema_kind": "numeric_value",
+              "allow_negative": false,
+              "allow_decimal": true,
+              "allow_fraction": true,
+              "expected_unit": "cm",
+              "require_unit": false,
+              "placeholder_ar": "أدخل الطول بوحدة cm"
+            }
+          }
+        ]
+      },
+      "evaluation_rules": {
+        "total_points": 4,
+        "partial_credit_enabled": true,
+        "arithmetic_slip_detection": {
+          "setup_field_id": "thales_setup_steps",
+          "final_field_id": "bc_length",
+          "min_setup_ratio": 0.6
+        },
+        "field_rules": [
+          {
+            "field_id": "thales_setup_steps",
+            "rule_type": "step_rubric",
+            "max_points": 2.5,
+            "step_criteria": [
+              {
+                "criterion_id": "thales_parallel_condition",
+                "label_ar": "ذكر شرط التوازي وتقاطع المستقيمين في A",
+                "weight": 1.0,
+                "required_keywords_any": ["توازي", "يوازي", "متوازي", "//", "طالس"],
+                "is_conceptual_anchor": true
+              },
+              {
+                "criterion_id": "thales_ratio_equality",
+                "label_ar": "كتابة التناسب الصحيح 3/9 = 4/BC أو AM/AB = MN/BC",
+                "weight": 1.5,
+                "accepted_expressions": ["3/9=4/BC", "9*4/3", "AM/AB=MN/BC"],
+                "required_keywords_any": ["3/9", "AM/AB", "9*4/3", "(9*4)/3"],
+                "is_conceptual_anchor": true
+              }
+            ]
+          },
+          {
+            "field_id": "bc_length",
+            "rule_type": "numeric_equivalence",
+            "max_points": 1.5,
+            "expected_numeric": 12,
+            "tolerance": 0.01,
+            "accepted_units": ["cm", "سم"]
+          }
+        ]
+      },
+      "diagnostic_rules": {
+        "min_fields_for_sufficient_evidence": 2,
+        "documented_misconceptions": [
+          {
+            "rule_id": "M-GEO-01-INVERTED-RATIO",
+            "misconception_id": "DZ-4AM-MISC-004",
+            "skill_id": "4AM-004",
+            "label_ar": "قلب إحدى نسبتي طالس",
+            "description_ar": "كتب التلميذ 3/9 = BC/4 فحصل على BC = 4/3 ≈ 1.33 cm بدل 12 cm.",
+            "remediation_hint_ar": "حافظ على نفس ترتيب المثلثين في البسط والمقام: أضلاع المثلث AMN في البسط وأضلاع ABC في المقام.",
+            "trigger": {
+              "field_id": "bc_length",
+              "kind": "numeric_equals",
+              "value": 1.333333,
+              "tolerance": 0.05
+            }
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "Q-GEO-02",
+      "source_step_id": "DZ-4AM-ATOMIC-004-B",
+      "source_track": "4AM",
+      "family": "geometry",
+      "action_verb_ar": "برهن",
+      "title_ar": "إثبات التوازي بالخاصية العكسية لطالس (نفس المهارة 4AM-004 بعقد برهان مختلف)",
+      "statement_ar": "في المثلث $ABC$، النقطة $M \\in [AB]$ والنقطة $N \\in [AC]$ (النقط $A, M, B$ و $A, N, C$ على استقامية وبنفس الترتيب)، حيث $AM = 4\\text{ cm}$ و $AB = 10\\text{ cm}$ و $AN = 6\\text{ cm}$ و $AC = 15\\text{ cm}$. بيّن أن المستقيمين $(MN)$ و $(BC)$ متوازيان.",
+      "model_solution_ar": "نحسب النسبتين منفصلتين: $\\dfrac{AM}{AB} = \\dfrac{4}{10} = 0{,}4$ و $\\dfrac{AN}{AC} = \\dfrac{6}{15} = 0{,}4$، إذن $\\dfrac{AM}{AB} = \\dfrac{AN}{AC}$. وبما أن النقط $A,M,B$ و $A,N,C$ في استقامية وبنفس الترتيب، فحسب الخاصية العكسية لمبرهنة طالس فإن $(MN) \\parallel (BC)$.",
+      "measures": [
+        {
+          "skill_id": "4AM-004",
+          "role": "primary",
+          "weight": 1,
+          "note_ar": "نفس المهارة 4AM-004 لكنها مُقاسة هنا بعقد برهان (خطوات نسب منفصلة + شرط استقامية + تعليل) لا بعقد حساب طول"
+        }
+      ],
+      "response_contract": {
+        "contract_version": "1.0",
+        "layout": "proof_structured",
+        "fields": [
+          {
+            "field_id": "separate_ratios",
+            "label_ar": "1. حساب النسبتين كلّاً على حدة",
+            "helper_ar": "احسب AM/AB ثم AN/AC بشكل منفصل قبل كتابة المساواة",
+            "component": "step_editor",
+            "required": true,
+            "field_role": "setup_steps",
+            "response_schema": {
+              "schema_kind": "ordered_solution_steps",
+              "min_steps": 2,
+              "max_steps": 4,
+              "step_prompts_ar": [
+                "النسبة الأولى: AM/AB = 4/10 = 0.4",
+                "النسبة الثانية: AN/AC = 6/15 = 0.4"
+              ]
+            }
+          },
+          {
+            "field_id": "converse_condition",
+            "label_ar": "2. الشرط الهندسي الإضافي اللازم لتطبيق عكس مبرهنة طالس",
+            "component": "choice_input",
+            "required": true,
+            "field_role": "concept_check",
+            "response_schema": {
+              "schema_kind": "choice_selection",
+              "allow_dont_know": true,
+              "record_confidence": true,
+              "choices": [
+                {
+                  "id": "collinear_same_order",
+                  "label_ar": "استقامية النقط (A, M, B) و (A, N, C) وبنفس الترتيب"
+                },
+                {
+                  "id": "ratios_alone_enough",
+                  "label_ar": "تساوي النسبتين وحده يكفي دون شرط الترتيب",
+                  "misconception_id": "DZ-4AM-MISC-004"
+                },
+                {
+                  "id": "right_angle_needed",
+                  "label_ar": "يجب أن يكون المثلث ABC قائماً في A",
+                  "misconception_id": "DZ-4AM-MISC-004"
+                }
+              ]
+            }
+          },
+          {
+            "field_id": "parallel_conclusion",
+            "label_ar": "3. صياغة الاستنتاج البرهاني النهائي",
+            "component": "text_reasoning",
+            "required": true,
+            "field_role": "justification",
+            "response_schema": {
+              "schema_kind": "structured_text_reasoning",
+              "min_words": 5,
+              "sentence_frames_ar": [
+                "بما أن النسبتين متساويتان والنقط في استقامية وبنفس الترتيب، فحسب الخاصية العكسية لطالس فإن (MN) // (BC)."
+              ],
+              "placeholder_ar": "صُغ الاستنتاج النهائي مع ذكر الخاصية المستعملة..."
+            }
+          }
+        ]
+      },
+      "evaluation_rules": {
+        "total_points": 4,
+        "partial_credit_enabled": true,
+        "field_rules": [
+          {
+            "field_id": "separate_ratios",
+            "rule_type": "step_rubric",
+            "max_points": 2,
+            "step_criteria": [
+              {
+                "criterion_id": "ratio_am_ab",
+                "label_ar": "حساب AM/AB = 4/10 = 0.4",
+                "weight": 1,
+                "accepted_expressions": ["4/10=0.4", "2/5"],
+                "required_keywords_any": ["4/10", "0.4", "0,4", "2/5"],
+                "is_conceptual_anchor": true
+              },
+              {
+                "criterion_id": "ratio_an_ac",
+                "label_ar": "حساب AN/AC = 6/15 = 0.4",
+                "weight": 1,
+                "accepted_expressions": ["6/15=0.4", "2/5"],
+                "required_keywords_any": ["6/15", "0.4", "0,4", "2/5"],
+                "is_conceptual_anchor": true
+              }
+            ]
+          },
+          {
+            "field_id": "converse_condition",
+            "rule_type": "choice_match",
+            "max_points": 1,
+            "correct_choice_id": "collinear_same_order"
+          },
+          {
+            "field_id": "parallel_conclusion",
+            "rule_type": "reasoning_rubric",
+            "max_points": 1,
+            "reasoning_elements": [
+              {
+                "element_id": "cites_converse_thales",
+                "label_ar": "ذكر الخاصية العكسية لطالس واستنتاج التوازي",
+                "weight": 1,
+                "keywords_any": ["عكسية", "عكس", "متوازي", "يوازي", "//"]
+              }
+            ]
+          }
+        ]
+      },
+      "diagnostic_rules": {
+        "min_fields_for_sufficient_evidence": 3,
+        "documented_misconceptions": [
+          {
+            "rule_id": "M-GEO-02-OMIT-ORDER",
+            "misconception_id": "DZ-4AM-MISC-004",
+            "skill_id": "4AM-004",
+            "label_ar": "إغفال شرط استقامية النقط وبنفس الترتيب في عكس طالس",
+            "description_ar": "اعتقد التلميذ أن تساوي النسبتين وحده يكفي لإثبات التوازي دون التحقق من ترتيب النقط.",
+            "remediation_hint_ar": "في الخاصية العكسية لطالس لا بد من شرطين معاً: تساوي النسبتين + استقامية النقط بنفس الترتيب.",
+            "trigger": {
+              "field_id": "converse_condition",
+              "kind": "choice_equals",
+              "value": "ratios_alone_enough"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "Q-GEO-03",
+      "source_step_id": "DZ-4AM-ATOMIC-005-B",
+      "source_track": "4AM",
+      "family": "geometry",
+      "action_verb_ar": "احسب",
+      "title_ar": "حساب طول الوتر باستعمال جيب التمام (cos)",
+      "statement_ar": "ليكن $ABC$ مثلثاً قائماً في $C$ بحيث $BC = 6\\text{ cm}$ وقيس الزاوية $\\widehat{ABC} = 60^\\circ$ (علماً أن $\\cos 60^\\circ = 0{,}5$). احسب طول الوتر $AB$.",
+      "model_solution_ar": "في المثلث $ABC$ القائم في $C$: $\\cos \\widehat{ABC} = \\dfrac{BC}{AB}$ ومنه $0{,}5 = \\dfrac{6}{AB} \\implies AB = \\dfrac{6}{0{,}5} = 12\\text{ cm}$.",
+      "measures": [
+        {
+          "skill_id": "4AM-005",
+          "role": "primary",
+          "weight": 1,
+          "note_ar": "تحديد النسبة المثلثية الصحيحة وعزل المقام لحساب الوتر"
+        }
+      ],
+      "response_contract": {
+        "contract_version": "1.0",
+        "layout": "single_column",
+        "fields": [
+          {
+            "field_id": "trig_ratio_choice",
+            "label_ar": "اختر العلاقة المثلثية الصحيحة للزاوية B في المثلث القائم في C",
+            "component": "choice_input",
+            "required": true,
+            "field_role": "concept_check",
+            "response_schema": {
+              "schema_kind": "choice_selection",
+              "allow_dont_know": true,
+              "record_confidence": true,
+              "choices": [
+                {
+                  "id": "cos_bc_over_ab",
+                  "label_ar": "المجاور على الوتر",
+                  "math_latex": "\\cos\\widehat{ABC} = \\dfrac{BC}{AB}"
+                },
+                {
+                  "id": "cos_ab_over_bc",
+                  "label_ar": "الوتر على المجاور",
+                  "math_latex": "\\cos\\widehat{ABC} = \\dfrac{AB}{BC}",
+                  "misconception_id": "DZ-4AM-MISC-005"
+                },
+                {
+                  "id": "cos_ac_over_ab",
+                  "label_ar": "المقابل على الوتر",
+                  "math_latex": "\\cos\\widehat{ABC} = \\dfrac{AC}{AB}",
+                  "misconception_id": "DZ-4AM-MISC-005"
+                }
+              ]
+            }
+          },
+          {
+            "field_id": "ab_hypotenuse",
+            "label_ar": "طول الوتر AB",
+            "component": "numeric_input",
+            "required": true,
+            "field_role": "final_answer",
+            "response_schema": {
+              "schema_kind": "numeric_value",
+              "allow_negative": false,
+              "allow_decimal": true,
+              "allow_fraction": true,
+              "expected_unit": "cm",
+              "require_unit": false,
+              "placeholder_ar": "أدخل الطول بوحدة cm"
+            }
+          }
+        ]
+      },
+      "evaluation_rules": {
+        "total_points": 3,
+        "partial_credit_enabled": true,
+        "arithmetic_slip_detection": {
+          "setup_field_id": "trig_ratio_choice",
+          "final_field_id": "ab_hypotenuse",
+          "min_setup_ratio": 1.0
+        },
+        "field_rules": [
+          {
+            "field_id": "trig_ratio_choice",
+            "rule_type": "choice_match",
+            "max_points": 1.5,
+            "correct_choice_id": "cos_bc_over_ab"
+          },
+          {
+            "field_id": "ab_hypotenuse",
+            "rule_type": "numeric_equivalence",
+            "max_points": 1.5,
+            "expected_numeric": 12,
+            "tolerance": 0.01,
+            "accepted_units": ["cm", "سم"]
+          }
+        ]
+      },
+      "diagnostic_rules": {
+        "min_fields_for_sufficient_evidence": 2,
+        "documented_misconceptions": [
+          {
+            "rule_id": "M-GEO-03-MULTIPLY-INSTEAD-DIVIDE",
+            "misconception_id": "DZ-4AM-MISC-005",
+            "skill_id": "4AM-005",
+            "label_ar": "الضرب بدل القسمة عند وجود المجهول في المقام",
+            "description_ar": "حسب التلميذ AB = 6 × 0.5 = 3 cm رغم أن الوتر يجب أن يكون أطول من الضلع القائم 6 cm.",
+            "remediation_hint_ar": "تحقق منطقياً: الوتر هو أطول ضلع في المثلث القائم، وعندما يكون المجهول في المقام نقسم: AB = 6 / 0.5 = 12.",
+            "trigger": {
+              "field_id": "ab_hypotenuse",
+              "kind": "numeric_equals",
+              "value": 3,
+              "tolerance": 0.01
+            }
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "Q-STA-01",
+      "source_step_id": "DZ-4AM-ATOMIC-012-A",
+      "source_track": "4AM",
+      "family": "graphs_statistics",
+      "action_verb_ar": "عيّن",
+      "title_ar": "تعيين عبارة دالة تآلفية انطلاقاً من نقطتين",
+      "statement_ar": "لتكن $g$ دالة تآلفية من الشكل $g(x) = ax + b$ بحيث $g(2) = 5$ و $g(5) = 14$. عيّن المعاملين $a$ و $b$ ثم اكتب العبارة الجبرية لـ $g(x)$.",
+      "model_solution_ar": "$a = \\dfrac{g(5) - g(2)}{5 - 2} = \\dfrac{14 - 5}{3} = 3$. وبالتعويض في $g(2) = 5$: $3(2) + b = 5 \\implies b = -1$. إذن $g(x) = 3x - 1$.",
+      "measures": [
+        {
+          "skill_id": "4AM-012",
+          "role": "primary",
+          "weight": 1,
+          "note_ar": "حساب معامل التوجيه a والترتيب عند المبدأ b وكتابة عبارة الدالة التآلفية"
+        }
+      ],
+      "response_contract": {
+        "contract_version": "1.0",
+        "layout": "steps_then_final",
+        "fields": [
+          {
+            "field_id": "affine_steps",
+            "label_ar": "خطوات حساب المعاملين a و b",
+            "component": "step_editor",
+            "required": true,
+            "field_role": "setup_steps",
+            "response_schema": {
+              "schema_kind": "ordered_solution_steps",
+              "min_steps": 1,
+              "max_steps": 4,
+              "step_prompts_ar": [
+                "حساب a = (14 - 5) / (5 - 2) = 3",
+                "حساب b من g(2) = 5: 3*2 + b = 5 ومنه b = -1"
+              ]
+            }
+          },
+          {
+            "field_id": "affine_formula",
+            "label_ar": "العبارة الجبرية لـ g(x) (اكتب الطرف بدلالة x)",
+            "helper_ar": "مثال: 3x - 1",
+            "component": "math_editor",
+            "required": true,
+            "field_role": "final_answer",
+            "response_schema": {
+              "schema_kind": "structured_math_expression",
+              "allowed_variables": ["x"],
+              "expected_form_hint_ar": "عبارة تآلفية ax + b بدلالة x"
+            }
+          }
+        ]
+      },
+      "evaluation_rules": {
+        "total_points": 4,
+        "partial_credit_enabled": true,
+        "arithmetic_slip_detection": {
+          "setup_field_id": "affine_steps",
+          "final_field_id": "affine_formula",
+          "min_setup_ratio": 0.5
+        },
+        "field_rules": [
+          {
+            "field_id": "affine_steps",
+            "rule_type": "step_rubric",
+            "max_points": 2,
+            "step_criteria": [
+              {
+                "criterion_id": "slope_a_calc",
+                "label_ar": "حساب معامل التوجيه a = 3",
+                "weight": 1,
+                "accepted_expressions": ["(14-5)/(5-2)=3", "a=3"],
+                "required_keywords_any": ["14-5", "9/3", "a=3", "a = 3"],
+                "is_conceptual_anchor": true
+              },
+              {
+                "criterion_id": "intercept_b_calc",
+                "label_ar": "حساب b = -1 بالتعويض في إحدى النقطتين",
+                "weight": 1,
+                "accepted_expressions": ["3*2+b=5", "b=-1"],
+                "required_keywords_any": ["-1", "b=-1", "b = -1"],
+                "is_conceptual_anchor": true
+              }
+            ]
+          },
+          {
+            "field_id": "affine_formula",
+            "rule_type": "algebraic_equivalence",
+            "max_points": 2,
+            "expected_expression": "3*x - 1",
+            "variables": ["x"]
+          }
+        ]
+      },
+      "diagnostic_rules": {
+        "min_fields_for_sufficient_evidence": 2,
+        "documented_misconceptions": [
+          {
+            "rule_id": "M-STA-01-ORDER-SIGN-FLIP",
+            "misconception_id": "DZ-4AM-MISC-012",
+            "skill_id": "4AM-012",
+            "label_ar": "عدم احترام نفس ترتيب النقطتين في قانون معامل التوجيه",
+            "description_ar": "حسب التلميذ a = (14 - 5)/(2 - 5) = -3 بدل +3 فنتجت عبارة خاطئة.",
+            "remediation_hint_ar": "ابدأ دائماً بنفس النقطة في البسط والمقام: (g(5) - g(2)) / (5 - 2).",
+            "trigger": {
+              "field_id": "affine_formula",
+              "kind": "expression_equivalent_to",
+              "value": "-3*x + 11"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "Q-STA-02",
+      "source_step_id": "DZ-3AM-ATOMIC-3AM-016-S1",
+      "source_track": "3AM",
+      "family": "graphs_statistics",
+      "action_verb_ar": "احسب",
+      "title_ar": "إتمام جدول التكرارات وحساب المتوسط المتوازن",
+      "statement_ar": "سلسلة علامات تلميذ هي: العلامة $10$ بتكرار $2$، العلامة $14$ بتكرار $3$، العلامة $16$ بتكرار $5$. أتمم جدول الجداءات ثم احسب المتوسط المتوازن لهذه السلسلة.",
+      "model_solution_ar": "الجداءات: $10\\times 2 = 20$، $14\\times 3 = 42$، $16\\times 5 = 80$. مجموع التكرارات $N = 2 + 3 + 5 = 10$ ومجموع الجداءات $142$. المتوسط المتوازن: $M = \\dfrac{142}{10} = 14{,}2$.",
+      "measures": [
+        {
+          "skill_id": "3AM-016",
+          "role": "primary",
+          "weight": 1,
+          "note_ar": "حساب المتوسط المتوازن باستعمال التكرارات وتنظيم جدول الجداءات"
+        }
+      ],
+      "response_contract": {
+        "contract_version": "1.0",
+        "layout": "table_then_final",
+        "fields": [
+          {
+            "field_id": "weighted_table",
+            "label_ar": "جدول الجداءات والمجاميع",
+            "helper_ar": "املأ عمود الجداء (العلامة × التكرار) وصفّ المجموع",
+            "component": "table_editor",
+            "required": true,
+            "field_role": "intermediate_table",
+            "response_schema": {
+              "schema_kind": "structured_table_grid",
+              "table_columns": [
+                { "key": "grade", "header_ar": "العلامة (xᵢ)", "editable": false, "value_type": "label" },
+                { "key": "freq", "header_ar": "التكرار (nᵢ)", "editable": false, "value_type": "label" },
+                { "key": "prod", "header_ar": "الجداء (xᵢ × nᵢ)", "editable": true, "value_type": "number" }
+              ],
+              "table_initial_rows": [
+                { "row_id": "r1", "cells": { "grade": "10", "freq": "2", "prod": "" } },
+                { "row_id": "r2", "cells": { "grade": "14", "freq": "3", "prod": "" } },
+                { "row_id": "r3", "cells": { "grade": "16", "freq": "5", "prod": "" } },
+                { "row_id": "total", "cells": { "grade": "المجموع", "freq": "10", "prod": "" } }
+              ]
+            }
+          },
+          {
+            "field_id": "weighted_mean",
+            "label_ar": "المتوسط المتوازن M",
+            "component": "numeric_input",
+            "required": true,
+            "field_role": "final_answer",
+            "response_schema": {
+              "schema_kind": "numeric_value",
+              "allow_negative": false,
+              "allow_decimal": true,
+              "allow_fraction": true,
+              "placeholder_ar": "مثال: 14,2"
+            }
+          }
+        ]
+      },
+      "evaluation_rules": {
+        "total_points": 4,
+        "partial_credit_enabled": true,
+        "arithmetic_slip_detection": {
+          "setup_field_id": "weighted_table",
+          "final_field_id": "weighted_mean",
+          "min_setup_ratio": 0.75
+        },
+        "field_rules": [
+          {
+            "field_id": "weighted_table",
+            "rule_type": "table_cell_equivalence",
+            "max_points": 2.5,
+            "table_tolerance": 0.01,
+            "expected_table_cells": {
+              "r1": { "prod": 20 },
+              "r2": { "prod": 42 },
+              "r3": { "prod": 80 },
+              "total": { "prod": 142 }
+            }
+          },
+          {
+            "field_id": "weighted_mean",
+            "rule_type": "numeric_equivalence",
+            "max_points": 1.5,
+            "expected_numeric": 14.2,
+            "tolerance": 0.01
+          }
+        ]
+      },
+      "diagnostic_rules": {
+        "min_fields_for_sufficient_evidence": 2,
+        "documented_misconceptions": [
+          {
+            "rule_id": "M-STA-02-DIVIDE-BY-3",
+            "misconception_id": "DZ-3AM-MISC-016",
+            "skill_id": "3AM-016",
+            "label_ar": "القسمة على عدد القيم (3) بدل التكرار الكلي (10)",
+            "description_ar": "قسم التلميذ مجموع العلامات أو الجداءات على 3 بدل مجموع التكرارات 10.",
+            "remediation_hint_ar": "في المتوسط المتوازن نقسم مجموع الجداءات (142) على التكرار الكلي N = 2 + 3 + 5 = 10 وليس على عدد الصفوف.",
+            "trigger": {
+              "field_id": "weighted_mean",
+              "kind": "numeric_equals",
+              "value": 13.33,
+              "tolerance": 0.1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "Q-STA-03",
+      "source_step_id": "DZ-4AM-ATOMIC-016-A",
+      "source_track": "4AM",
+      "family": "graphs_statistics",
+      "action_verb_ar": "عيّن",
+      "title_ar": "تعيين الوسيط والمدى لسلسلة إحصائية غير مرتّبة",
+      "statement_ar": "إليك سلسلة نقط تلميذ في $7$ فروض (غير مرتّبة): $14 ; 9 ; 16 ; 11 ; 14 ; 8 ; 12$. عيّن وسيط هذه السلسلة ثم احسب مداها.",
+      "model_solution_ar": "بعد الترتيب التصاعدي: $8 ; 9 ; 11 ; 12 ; 14 ; 14 ; 16$. بما أن $N = 7$ فردي فالوسيط هو القيمة ذات الرتبة $4$ أي $\\mathrm{Med} = 12$، والمدى هو $16 - 8 = 8$.",
+      "measures": [
+        {
+          "skill_id": "4AM-016",
+          "role": "primary",
+          "weight": 1,
+          "note_ar": "ترتيب السلسلة مع الاحتفاظ بالتكرار وتعيين الوسيط وحساب المدى"
+        }
+      ],
+      "response_contract": {
+        "contract_version": "1.0",
+        "layout": "single_column",
+        "fields": [
+          {
+            "field_id": "median_method_check",
+            "label_ar": "ما أول خطوة واجبة قبل تعيين الوسيط؟",
+            "component": "choice_input",
+            "required": true,
+            "field_role": "concept_check",
+            "response_schema": {
+              "schema_kind": "choice_selection",
+              "allow_dont_know": true,
+              "record_confidence": true,
+              "choices": [
+                {
+                  "id": "sort_keep_duplicates",
+                  "label_ar": "ترتيب القيم تصاعدياً مع الاحتفاظ بتكرار العدد 14 مرتين"
+                },
+                {
+                  "id": "take_middle_directly",
+                  "label_ar": "أخذ القيمة الرابعة مباشرةً من السلسلة كما وردت (11)",
+                  "misconception_id": "DZ-4AM-MISC-015"
+                },
+                {
+                  "id": "sort_drop_duplicates",
+                  "label_ar": "ترتيب القيم تصاعدياً مع حذف التكرار 14",
+                  "misconception_id": "DZ-4AM-MISC-015"
+                }
+              ]
+            }
+          },
+          {
+            "field_id": "median_value",
+            "label_ar": "وسيط السلسلة (Med)",
+            "component": "numeric_input",
+            "required": true,
+            "field_role": "final_answer",
+            "response_schema": {
+              "schema_kind": "numeric_value",
+              "allow_negative": false,
+              "allow_decimal": true,
+              "allow_fraction": false,
+              "placeholder_ar": "أدخل قيمة الوسيط"
+            }
+          },
+          {
+            "field_id": "range_value",
+            "label_ar": "مدى السلسلة",
+            "component": "numeric_input",
+            "required": true,
+            "field_role": "final_answer",
+            "response_schema": {
+              "schema_kind": "numeric_value",
+              "allow_negative": false,
+              "allow_decimal": true,
+              "allow_fraction": false,
+              "placeholder_ar": "أكبر قيمة − أصغر قيمة"
+            }
+          }
+        ]
+      },
+      "evaluation_rules": {
+        "total_points": 3,
+        "partial_credit_enabled": true,
+        "field_rules": [
+          {
+            "field_id": "median_method_check",
+            "rule_type": "choice_match",
+            "max_points": 1,
+            "correct_choice_id": "sort_keep_duplicates"
+          },
+          {
+            "field_id": "median_value",
+            "rule_type": "numeric_equivalence",
+            "max_points": 1,
+            "expected_numeric": 12,
+            "tolerance": 0
+          },
+          {
+            "field_id": "range_value",
+            "rule_type": "numeric_equivalence",
+            "max_points": 1,
+            "expected_numeric": 8,
+            "tolerance": 0
+          }
+        ]
+      },
+      "diagnostic_rules": {
+        "min_fields_for_sufficient_evidence": 3,
+        "documented_misconceptions": [
+          {
+            "rule_id": "M-STA-03-UNSORTED-MEDIAN",
+            "misconception_id": "DZ-4AM-MISC-015",
+            "skill_id": "4AM-016",
+            "label_ar": "تعيين الوسيط دون ترتيب السلسلة أولاً",
+            "description_ar": "أخذ التلميذ القيمة الرابعة في السلسلة غير المرتبة (11) بدلاً من ترتيبها وإيجاد 12.",
+            "remediation_hint_ar": "الوسيط لا يُقرأ أبداً قبل ترتيب السلسلة تصاعدياً أو تنازلياً مع إبقاء كل القيم المكررة.",
+            "trigger": {
+              "field_id": "median_value",
+              "kind": "numeric_equals",
+              "value": 11,
+              "tolerance": 0
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

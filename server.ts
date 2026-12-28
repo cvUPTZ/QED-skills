@@ -1,8 +1,6 @@
 import express, { NextFunction, Request, Response } from 'express';
-import http from 'node:http';
 import path from 'node:path';
 import { createApiApp } from './server/app.js';
-import { defaultPhonePadHub } from './server/phonePadHub.js';
 
 // Run from the project root. This holds whether the server is run from source or bundled.
 const ROOT = process.cwd();
@@ -61,12 +59,8 @@ async function startServer() {
     });
   }
 
-  const httpServer = http.createServer(app);
-  defaultPhonePadHub.attachWebSocketServer(httpServer);
-
-  httpServer
-    .listen(PORT, '0.0.0.0')
-    .on('listening', () => {
+  app
+    .listen(PORT, '0.0.0.0', () => {
       console.log(`QED Studio server running on http://0.0.0.0:${PORT}`);
     })
     .on('error', (err: Error) => {

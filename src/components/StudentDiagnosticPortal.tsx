@@ -27,8 +27,6 @@ import { QEDMonogramV2 } from './QEDBrandMark';
 import { StudentRemediationLoopPanel } from './StudentRemediationLoopPanel';
 import { MathText, SolutionStepLines } from './MathText';
 import { EMPTY_GEO_DRAWING, GeoDrawingSnapshot, GeoGraphPad, hasGeoDrawingContent } from './GeoGraphPad';
-import { PhonePadDesktopBridge } from './PhonePadDesktopBridge';
-import type { SavedPhonePadDrawing } from '../lib/phonePadProtocol';
 import { extractExerciseStructure } from '../lib/examLineFormatter';
 import { AnswerPrimitiveKind, classifySubQuestion } from '../lib/subQuestionClassifier';
 import {
@@ -428,15 +426,10 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
   const [activeSubIdx, setActiveSubIdx] = useState<number>(0);
   const [subAnswers, setSubAnswers] = useState<Record<string, string>>({});
   const [subDrawings, setSubDrawings] = useState<Record<string, GeoDrawingSnapshot>>({});
-  const [subPhoneDrawings, setSubPhoneDrawings] = useState<Record<string, SavedPhonePadDrawing>>({});
-  const [savedPhoneDrawingsBySkill, setSavedPhoneDrawingsBySkill] = useState<
-    Record<string, SavedPhonePadDrawing[]>
-  >({});
   const [subDrafts, setSubDrafts] = useState<Record<string, SilentDraftState>>({});
 
   // Secondary phase inputs
   const [probeInput, setProbeInput] = useState<string>('');
-  const [probePhoneDrawing, setProbePhoneDrawing] = useState<SavedPhonePadDrawing | null>(null);
   const [backtrackInput, setBacktrackInput] = useState<string>('');
   const [transferInput, setTransferInput] = useState<string>('');
 
@@ -485,10 +478,8 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
     setActiveSubIdx(0);
     setSubAnswers({});
     setSubDrawings({});
-    setSubPhoneDrawings({});
     setSubDrafts({});
     setProbeInput('');
-    setProbePhoneDrawing(null);
     setBacktrackInput('');
     setTransferInput('');
     setManualOverride('auto');
@@ -822,12 +813,11 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
     (subId: string): boolean => {
       const ans = (subAnswers[subId] || '').trim();
       const drw = hasGeoDrawingContent(subDrawings[subId]);
-      const phoneDrw = Boolean(subPhoneDrawings[subId]?.strokes.length);
       const dft = subDrafts[subId];
       const paper = Boolean(dft?.paperDone || dft?.paperImageDataUrl);
-      return Boolean(ans || drw || phoneDrw || paper);
+      return Boolean(ans || drw || paper);
     },
-    [subAnswers, subDrawings, subPhoneDrawings, subDrafts]
+    [subAnswers, subDrawings, subDrafts]
   );
 
   const completedSubCount = useMemo(
@@ -842,8 +832,7 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
       const dft = subDrafts[sq.id];
       const steps = dft?.stepsText.trim() || '';
       const paperNote = dft?.paperDone ? 'أنجز على الدفتر' : '';
-      const phoneNote = subPhoneDrawings[sq.id]?.strokes.length ? 'إجابة مكتوبة بالهاتف' : '';
-      const body = [ans, steps ? `الخطوات: ${steps}` : '', paperNote, phoneNote]
+      const body = [ans, steps ? `الخطوات: ${steps}` : '', paperNote]
         .filter(Boolean)
         .join(' · ');
       if (body) {
@@ -851,13 +840,11 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
       }
     }
     return parts.join('\n');
-  }, [subQuestions, subAnswers, subDrafts, subPhoneDrawings]);
+  }, [subQuestions, subAnswers, subDrafts]);
 
   const anyDrawingPresent = useMemo(
-    () =>
-      Object.values(subDrawings).some((d) => hasGeoDrawingContent(d)) ||
-      Object.values(subPhoneDrawings).some((d) => Boolean(d?.strokes.length)),
-    [subDrawings, subPhoneDrawings]
+    () => Object.values(subDrawings).some((d) => hasGeoDrawingContent(d)),
+    [subDrawings]
   );
 
   const probeClassification = useMemo(() => {
@@ -1831,7 +1818,6 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
   const activeAnswerVal = subAnswers[activeSubId] ?? '';
   const activeDraftVal = subDrafts[activeSubId] ?? EMPTY_SILENT_DRAFT;
   const activeDrawingVal = subDrawings[activeSubId] ?? EMPTY_GEO_DRAWING;
-  const activePhoneDrawingVal = subPhoneDrawings[activeSubId] ?? null;
 
   const handlePrimaryCta = () => {
     if (!isPhase1) return;
@@ -1839,25 +1825,6 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
       setActiveSubIdx(safeSubIdx + 1);
       setMobileFocused(false);
       return;
-    }
-    // Persist any phone handwriting snapshots alongside this question's answer
-    const phoneSnaps = Object.values(subPhoneDrawings).filter((d): d is SavedPhonePadDrawing =>
-      Boolean(d?.strokes.length)
-    );
-    const itemKey = currentItem.skillId || `q-${currentItem.questionNumber}`;
-    if (phoneSnaps.length > 0) {
-      setSavedPhoneDrawingsBySkill((prev) => {
-        const next = { ...prev, [itemKey]: phoneSnaps };
-        try {
-          window.localStorage.setItem(
-            `qed_phone_drawings_v1:${session.sessionToken.slice(0, 32)}`,
-            JSON.stringify(next)
-          );
-        } catch {
-          // ignore quota errors
-        }
-        return next;
-      });
     }
     void dispatchAction({
       action: 'submit_phase1',
@@ -1870,11 +1837,6 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
   const handleResetActiveSub = () => {
     setSubAnswers((prev) => ({ ...prev, [activeSubId]: '' }));
     setSubDrawings((prev) => {
-      const copy = { ...prev };
-      delete copy[activeSubId];
-      return copy;
-    });
-    setSubPhoneDrawings((prev) => {
       const copy = { ...prev };
       delete copy[activeSubId];
       return copy;
@@ -2178,25 +2140,6 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
                   placeholder="مثال: إحداثيات النقطة أو اسم الشكل المنشأ…"
                 />
               </label>
-
-              <PhonePadDesktopBridge
-                key={`svg-pad-${currentItem.skillId}-${activeSubId}`}
-                questionLabel={`${currentItem.lessonTitleAr}${
-                  subQuestions.length > 1 ? ` · السؤال ${activeMarkerClean}` : ''
-                }`}
-                initialPaperStyle="grid"
-                value={activePhoneDrawingVal}
-                onChange={(nextPhoneDrw) =>
-                  setSubPhoneDrawings((prev) => {
-                    if (!nextPhoneDrw) {
-                      const copy = { ...prev };
-                      delete copy[activeSubId];
-                      return copy;
-                    }
-                    return { ...prev, [activeSubId]: nextPhoneDrw };
-                  })
-                }
-              />
             </div>
           ) : (
             <>
@@ -2384,30 +2327,6 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
                       />
                     )}
 
-                    {/* Phone as a Writing Pad (QR Connection) — available on every Phase 1 question */}
-                    <div style={{ marginTop: 12 }}>
-                      <PhonePadDesktopBridge
-                        key={`p1-pad-${currentItem.skillId}-${activeSubId}`}
-                        questionLabel={`${currentItem.lessonTitleAr}${
-                          subQuestions.length > 1 ? ` · السؤال ${activeMarkerClean}` : ''
-                        }`}
-                        initialPaperStyle={
-                          /هندسة|أشكال|معلم|دالة/.test(currentItem.domainAr) ? 'grid' : 'ruled'
-                        }
-                        value={activePhoneDrawingVal}
-                        onChange={(nextPhoneDrw) =>
-                          setSubPhoneDrawings((prev) => {
-                            if (!nextPhoneDrw) {
-                              const copy = { ...prev };
-                              delete copy[activeSubId];
-                              return copy;
-                            }
-                            return { ...prev, [activeSubId]: nextPhoneDrw };
-                          })
-                        }
-                      />
-                    </div>
-
                     {/* Collapsible Silent Draft BELOW the Answer (Middle / Primary; hidden by default for 1AP–2AP) */}
                     {!draftAboveAnswer && effectivePrimitive !== 'structured_proof' && (
                       <SilentDraftPanel
@@ -2429,38 +2348,6 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
                     <div className="qv2-desk-head">
                       <h2>الحل النموذجي — قارن إجابتك</h2>
                     </div>
-
-                    {/* Show saved phone handwriting right beside the model solution for accurate self-check */}
-                    {(() => {
-                      const itemKey = currentItem.skillId || `q-${currentItem.questionNumber}`;
-                      const savedSnaps: SavedPhonePadDrawing[] =
-                        savedPhoneDrawingsBySkill[itemKey] ??
-                        Object.values(subPhoneDrawings).filter((d): d is SavedPhonePadDrawing =>
-                          Boolean(d?.pngDataUrl)
-                        );
-                      if (savedSnaps.length === 0) return null;
-                      return (
-                        <div className="rounded-lg border border-[#DDD9D0] bg-white p-3.5 space-y-2.5">
-                          <p className="text-[13px] font-bold text-[#1F6F80]">
-                            إجابتك المحفوظة من الهاتف ({savedSnaps.length})
-                          </p>
-                          <div className="grid gap-3 sm:grid-cols-2">
-                            {savedSnaps.map((snap, i) => (
-                              <div
-                                key={`${snap.roomId}-${i}`}
-                                className="overflow-hidden rounded border border-[#DDD9D0] bg-[#FAF9F6]"
-                              >
-                                <img
-                                  src={snap.pngDataUrl}
-                                  alt={`كتابة التلميذ المحفوظة من الهاتف ${i + 1}`}
-                                  className="block w-full h-auto max-h-[260px] object-contain bg-white"
-                                />
-                              </div>
-                            ))}
-                          </div>
-                        </div>
-                      );
-                    })()}
 
                     <div className="qv2-sol-card">
                       <SolutionStepLines
@@ -2525,22 +2412,11 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
                       onSubmit={() =>
                         void dispatchAction({
                           action: 'submit_probe',
-                          answer:
-                            probeInput.trim() ||
-                            (probePhoneDrawing ? 'إجابة مكتوبة بالهاتف' : ''),
+                          answer: probeInput.trim(),
                           elapsedMs: getElapsedMs(),
                         })
                       }
                     />
-                    <div style={{ marginTop: 10 }}>
-                      <PhonePadDesktopBridge
-                        key={`probe-pad-${currentItem.skillId}`}
-                        questionLabel={`سؤال التحقق · ${currentItem.lessonTitleAr}`}
-                        compact
-                        value={probePhoneDrawing}
-                        onChange={setProbePhoneDrawing}
-                      />
-                    </div>
                     <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
                       <button
                         type="button"
@@ -2549,9 +2425,7 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
                         onClick={() =>
                           void dispatchAction({
                             action: 'submit_probe',
-                            answer:
-                              probeInput.trim() ||
-                              (probePhoneDrawing ? 'إجابة مكتوبة بالهاتف' : ''),
+                            answer: probeInput.trim(),
                             elapsedMs: getElapsedMs(),
                           })
                         }
@@ -2569,18 +2443,6 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
                     <div className="qv2-desk-head">
                       <h2>الحل المختصر للسؤال القصير</h2>
                     </div>
-                    {probePhoneDrawing?.pngDataUrl && (
-                      <div className="rounded-lg border border-[#DDD9D0] bg-white p-3 space-y-2">
-                        <p className="text-[12.5px] font-bold text-[#1F6F80]">
-                          إجابتك المحفوظة من الهاتف
-                        </p>
-                        <img
-                          src={probePhoneDrawing.pngDataUrl}
-                          alt="كتابة التلميذ لسؤال التحقق"
-                          className="block w-full h-auto max-h-[240px] object-contain rounded border border-[#DDD9D0] bg-white"
-                        />
-                      </div>
-                    )}
                     <div className="qv2-sol-card">
                       <MathText text={currentItem.probe.expectedAnswerAr || ''} />
                     </div>

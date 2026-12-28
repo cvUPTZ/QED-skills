@@ -8,7 +8,7 @@ import { Textbook2ASViewer } from './components/Textbook2ASViewer';
 import { TeacherPortalView } from './components/TeacherPortalView';
 import { Adaptive4amStudentFlow } from './components/Adaptive4amStudentFlow';
 import { Adaptive4amTeacherView } from './components/Adaptive4amTeacherView';
-import { PhoneWritingPadPage } from './components/PhoneWritingPadPage';
+import { ContractResponseWorkbench } from './components/responseSystem/ContractResponseWorkbench';
 import { isAdaptive4amEnabled } from './lib/adaptive4am';
 import { normalizeTextbookPageId } from './lib/textbook4amMap';
 import { normalizeTextbook1ASPageId } from './lib/textbook1asMap';
@@ -25,7 +25,7 @@ type PortalMode =
   | 'student'
   | 'adaptive-4am'
   | 'adaptive-4am-teacher'
-  | 'pad'
+  | 'response-system'
   | 'studio'
   | 'teacher'
   | 'textbook-4am'
@@ -36,8 +36,6 @@ function parsePortalFromHash(hasEducatorSession: boolean): {
   mode: PortalMode;
   track?: string;
   textbookPageId?: string;
-  padRoomId?: string;
-  padSecret?: string;
 } {
   if (typeof window === 'undefined') return { mode: 'landing' };
   const raw = window.location.hash.replace(/^#\/?/, '').trim();
@@ -45,16 +43,9 @@ function parsePortalFromHash(hasEducatorSession: boolean): {
 
   const qIdx = raw.indexOf('?');
   const routePart = (qIdx >= 0 ? raw.slice(0, qIdx) : raw).trim();
-  const hashQuery = qIdx >= 0 ? new URLSearchParams(raw.slice(qIdx + 1)) : new URLSearchParams();
   const lower = routePart.toLowerCase();
-  if (lower.startsWith('pad/')) {
-    const padRoomId = decodeURIComponent(routePart.slice(4).trim());
-    const padSecret = (
-      hashQuery.get('k') ||
-      new URLSearchParams(window.location.search).get('k') ||
-      ''
-    ).trim();
-    return { mode: 'pad', padRoomId, padSecret };
+  if (lower === 'response-system' || lower === 'response-lab') {
+    return { mode: 'response-system' };
   }
   if (lower === 'adaptive-4am' && isAdaptive4amEnabled()) {
     return { mode: 'adaptive-4am', track: '4AM' };
@@ -113,11 +104,6 @@ export default function App() {
   const [textbookPageId, setTextbookPageId] = useState<string>(
     initialRoute.textbookPageId ?? 'page-cover'
   );
-  const [padCredentials, setPadCredentials] = useState<{ roomId: string; secret: string } | null>(
-    initialRoute.mode === 'pad' && initialRoute.padRoomId && initialRoute.padSecret
-      ? { roomId: initialRoute.padRoomId, secret: initialRoute.padSecret }
-      : null
-  );
   const [textbookReturnPortal, setTextbookReturnPortal] = useState<'landing' | 'student'>(
     'landing'
   );
@@ -148,9 +134,6 @@ export default function App() {
       }
       if (next.textbookPageId) {
         setTextbookPageId(next.textbookPageId);
-      }
-      if (next.mode === 'pad' && next.padRoomId && next.padSecret) {
-        setPadCredentials({ roomId: next.padRoomId, secret: next.padSecret });
       }
     };
     window.addEventListener('hashchange', onHashChange);
@@ -246,6 +229,14 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const navigateToResponseSystem = () => {
+    setPortalMode('response-system');
+    if (window.location.hash !== '#response-system') {
+      window.history.pushState(null, '', '#response-system');
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const navigateToStudio = (token: string) => {
     setEducatorToken(token);
     setPortalMode('studio');
@@ -277,15 +268,10 @@ export default function App() {
   };
 
   // ============================================================================
-  // PORTAL MODE 0: INSTANT ZERO-LOGIN PHONE WRITING PAD (#pad/<roomId>?k=...)
+  // PORTAL MODE 0: CONTRACT-DRIVEN RESPONSE SYSTEM WORKBENCH (#response-system)
   // ============================================================================
-  if (portalMode === 'pad') {
-    return (
-      <PhoneWritingPadPage
-        roomId={padCredentials?.roomId ?? ''}
-        writeSecret={padCredentials?.secret ?? ''}
-      />
-    );
+  if (portalMode === 'response-system') {
+    return <ContractResponseWorkbench onBack={() => navigateToLanding(false)} />;
   }
 
   // ============================================================================
@@ -300,6 +286,7 @@ export default function App() {
         onOpenTextbook1AS={(pageId) => navigateToTextbook1AS(pageId, 'landing')}
         onOpenTextbook2AS={(pageId) => navigateToTextbook2AS(pageId, 'landing')}
         onEnterTeacherPortal={navigateToTeacherPortal}
+        onOpenResponseSystem={navigateToResponseSystem}
         darkMode={darkMode}
         onToggleDark={() => {}}
       />
@@ -433,6 +420,7 @@ export default function App() {
         onOpenTextbook1AS={(pageId) => navigateToTextbook1AS(pageId, 'landing')}
         onOpenTextbook2AS={(pageId) => navigateToTextbook2AS(pageId, 'landing')}
         onEnterTeacherPortal={navigateToTeacherPortal}
+        onOpenResponseSystem={navigateToResponseSystem}
         darkMode={darkMode}
         onToggleDark={() => {}}
       />
