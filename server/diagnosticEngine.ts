@@ -27,6 +27,13 @@ import {
   type CharterAuditReport,
   type CharterViolation,
 } from './charterGate.js';
+import {
+  diagnoseQuestionAttempt,
+  evaluateQuestionSubmission,
+  findResponseContractByStepId,
+  toClientSafeResponseContract,
+  type FieldResponseValue,
+} from '../src/lib/responseSystem/index.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -442,6 +449,16 @@ interface InternalOutcome {
   updatedAt: number;
 }
 
+export interface ContractEvaluationSummary {
+  questionId: string;
+  earnedPoints: number;
+  maxPoints: number;
+  overallStatus: 'correct' | 'partial_credit' | 'incorrect' | 'invalid_incomplete' | 'dont_know';
+  arithmeticSlipDetected: boolean;
+  diagnosticSummaryAr: string;
+  misconceptionLabelsAr: string[];
+}
+
 interface ActiveItemRuntime {
   phase: ActiveItemPhase;
   altStepOffset: number;
@@ -453,6 +470,7 @@ interface ActiveItemRuntime {
   backtrackAnswer: string;
   transferAnswer: string;
   feedback: { tone: 'good' | 'warn' | 'info'; message: string; timingSignal?: TimingSignal; timingNoteAr?: string | null } | null;
+  contractSummary?: ContractEvaluationSummary | null;
 }
 
 interface ServerDiagnosticSession {
@@ -1851,6 +1869,7 @@ function defaultRuntime(initialAltStepOffset = 0): ActiveItemRuntime {
     backtrackAnswer: '',
     transferAnswer: '',
     feedback: null,
+    contractSummary: null,
   };
 }
 
@@ -2357,6 +2376,13 @@ export function serializeStudentSessionView(session: ServerDiagnosticSession) {
       altIndex: linkedSteps.length > 0 ? (rt.altStepOffset % linkedSteps.length) + 1 : 1,
       feedback: rt.feedback,
 
+      // Client-safe Response Contract (zero answer keys / zero misconception IDs)
+      responseContract: (() => {
+        const matched = findResponseContractByStepId(prompt.stepId);
+        return matched ? toClientSafeResponseContract(matched) : null;
+      })(),
+      contractSummary: rt.contractSummary ?? null,
+
       // ONLY sent after Phase 1 submission (or when resolved)
       modelSolution: showPhase1Solution
         ? {
@@ -2476,6 +2502,15 @@ function sealSessionState(session: ServerDiagnosticSession): string {
       probeAnswer: session.runtime.probeAnswer.slice(0, 80),
       backtrackAnswer: session.runtime.backtrackAnswer.slice(0, 80),
       transferAnswer: session.runtime.transferAnswer.slice(0, 80),
+      contractSummary: session.runtime.contractSummary
+        ? {
+            ...session.runtime.contractSummary,
+            diagnosticSummaryAr: session.runtime.contractSummary.diagnosticSummaryAr.slice(0, 220),
+            misconceptionLabelsAr: session.runtime.contractSummary.misconceptionLabelsAr
+              .slice(0, 3)
+              .map((s) => s.slice(0, 80)),
+          }
+        : null,
     },
     outcomes: compactOutcomes,
     startedAt: session.startedAt,
@@ -2657,7 +2692,13 @@ export function getDiagnosticSessionView(token: string) {
 export type DiagnosticActionPayload =
   | { action: 'switch_alt' }
   | { action: 'toggle_isolated' }
-  | { action: 'submit_phase1'; answer?: string; hasDrawing?: boolean; elapsedMs?: number }
+  | {
+      action: 'submit_phase1';
+      answer?: string;
+      hasDrawing?: boolean;
+      elapsedMs?: number;
+      contractFields?: Record<string, FieldResponseValue>;
+    }
   | { action: 'rubric_phase1'; passed: boolean }
   | { action: 'submit_probe'; answer?: string; elapsedMs?: number }
   | { action: 'rubric_probe'; passed: boolean }
@@ -2707,6 +2748,7 @@ export function applyDiagnosticSessionAction(token: string, payload: DiagnosticA
         rt.useIsolatedGivens = false;
         rt.phase1Answer = '';
         rt.feedback = null;
+        rt.contractSummary = null;
       }
       break;
     }
@@ -2729,6 +2771,103 @@ export function applyDiagnosticSessionAction(token: string, payload: DiagnosticA
       rt.phase1Answer = answer;
       rt.phase1ElapsedMs = elapsedMs;
 
+      // Authoritative Contract-Driven Evaluation & Diagnosis when the active step has a registered Response Contract
+      const matchedContract = findResponseContractByStepId(prompt.stepId);
+      if (
+        matchedContract &&
+        payload.contractFields &&
+        typeof payload.contractFields === 'object' &&
+        !Array.isArray(payload.contractFields)
+      ) {
+        const evalRes = evaluateQuestionSubmission(matchedContract, payload.contractFields);
+        if (!evalRes.valid_submission) {
+          rt.contractSummary = null;
+          rt.feedback = {
+            tone: 'warn',
+            message:
+              evalRes.validation_issues[0]?.message_ar ||
+              'يرجى إكمال جميع الحقول المطلوبة قبل تأكيد الإجابة.',
+          };
+          break;
+        }
+
+        const diagRes = diagnoseQuestionAttempt(matchedContract, payload.contractFields, evalRes);
+        const primaryAssessment = diagRes.skill_assessments[0];
+        const isMastered =
+          evalRes.overall_status === 'correct' &&
+          (!primaryAssessment || primaryAssessment.status === 'likely_mastered');
+
+        rt.contractSummary = {
+          questionId: matchedContract.question_id,
+          earnedPoints: evalRes.earned_points,
+          maxPoints: evalRes.max_points,
+          overallStatus: evalRes.overall_status,
+          arithmeticSlipDetected: evalRes.arithmetic_slip_detected,
+          diagnosticSummaryAr: diagRes.summary_ar.slice(0, 240),
+          misconceptionLabelsAr: diagRes.observed_misconceptions
+            .slice(0, 3)
+            .map((m) => m.label_ar.slice(0, 80)),
+        };
+
+        const timing = classifyResponseTiming({
+          elapsedMs,
+          isCorrect: isMastered,
+          hintsUsed: 0,
+          track: session.track,
+        });
+
+        if (isMastered) {
+          recordOutcome(session, skill.skillId, prompt.stepId, {
+            state: 'demonstrated',
+            hintsUsed: 0,
+            phase1Answer: answer,
+            elapsedMs,
+            timingSignal: timing.signal,
+            timingNoteAr: timing.noteAr,
+          });
+          rt.feedback = {
+            tone: 'good',
+            message: `أحسنت! إجابتك صحيحة ومكافئة رياضياً (${evalRes.earned_points} / ${evalRes.max_points}) وبمفردك دون أي تلميح.`,
+            timingSignal: timing.signal,
+            timingNoteAr: timing.noteAr,
+          };
+          rt.phase = 'resolved';
+        } else {
+          recordOutcome(session, skill.skillId, prompt.stepId, {
+            state: 'insufficient_evidence',
+            hintsUsed: 0,
+            phase1Answer: answer,
+            elapsedMs,
+            timingSignal: timing.signal,
+            timingNoteAr: timing.noteAr,
+          });
+
+          let diagMsg: string;
+          if (evalRes.arithmetic_slip_detected && diagRes.observed_misconceptions.length === 0) {
+            diagMsg = `خطواتك المفاهيمية سليمة وحصلت على ${evalRes.earned_points} / ${evalRes.max_points}، لكن توجد زلّة حسابية في النتيجة النهائية — جرّب السؤال القصير أدناه للتثبّت من الإتقان.`;
+          } else if (diagRes.observed_misconceptions.length > 0) {
+            diagMsg = `تم رصد مؤشّر خطأ (${diagRes.observed_misconceptions[0].label_ar}) بدرجة ${evalRes.earned_points} / ${evalRes.max_points} — خطأ واحد لا يكفي للحكم، أجب عن السؤال القصير أدناه للتأكد.`;
+          } else if (
+            evalRes.overall_status === 'correct' &&
+            primaryAssessment?.status === 'insufficient_evidence'
+          ) {
+            diagMsg = `النتيجة النهائية صحيحة (${evalRes.earned_points} / ${evalRes.max_points}) لكن نحتاج التحقّق من التبرير — أجب عن السؤال القصير أدناه للتأكد.`;
+          } else {
+            diagMsg = `حصلت على ${evalRes.earned_points} / ${evalRes.max_points} — خطأ واحد لا يكفي للحكم، جرّب السؤال القصير أدناه لنتأكد إن كانت زلّة عابرة أم قاعدة تحتاج مراجعة.`;
+          }
+
+          rt.feedback = {
+            tone: 'warn',
+            message: diagMsg,
+            timingSignal: timing.signal,
+            timingNoteAr: timing.noteAr,
+          };
+          rt.phase = 'phase2_probe';
+        }
+        break;
+      }
+
+      rt.contractSummary = null;
       const check = checkStudentResponseServer(answer, prompt.expectedAnswerAr, prompt.acceptedAlternativesAr);
       if (check.verdict === 'exact_match' && !hasDrawing) {
         const timing = classifyResponseTiming({

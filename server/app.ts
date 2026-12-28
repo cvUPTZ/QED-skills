@@ -24,6 +24,7 @@ import {
   updateDiagnosticItemQA,
   VALID_QA_GATE_STATUSES,
 } from './diagnosticEngine.js';
+import type { FieldResponseValue } from '../src/lib/responseSystem/index.js';
 import { exportTeacherQaWorkbookToBuffer } from './teacherQaXlsx.js';
 import {
   getTextbook4amChapterPayload,
@@ -609,12 +610,33 @@ function parseDiagnosticAction(body: unknown): DiagnosticActionPayload | null {
     case 'next_item':
     case 'finish_early':
       return { action };
-    case 'submit_phase1':
+    case 'submit_phase1': {
+      const elapsedMs =
+        typeof b.elapsedMs === 'number' && Number.isFinite(b.elapsedMs) && b.elapsedMs >= 0
+          ? Math.round(b.elapsedMs)
+          : undefined;
+      let contractFields: Record<string, FieldResponseValue> | undefined;
+      if (b.contractFields && typeof b.contractFields === 'object' && !Array.isArray(b.contractFields)) {
+        const keys = Object.keys(b.contractFields as Record<string, unknown>);
+        if (keys.length > 0 && keys.length <= 12) {
+          try {
+            const rawLen = JSON.stringify(b.contractFields).length;
+            if (rawLen <= 24000) {
+              contractFields = b.contractFields as Record<string, FieldResponseValue>;
+            }
+          } catch {
+            // Ignore non-serializable payload
+          }
+        }
+      }
       return {
         action,
         answer: typeof b.answer === 'string' ? b.answer.slice(0, 4000) : '',
         hasDrawing: Boolean(b.hasDrawing),
+        elapsedMs,
+        contractFields,
       };
+    }
     case 'rubric_phase1':
     case 'rubric_probe':
     case 'rubric_backtrack':
@@ -625,6 +647,10 @@ function parseDiagnosticAction(body: unknown): DiagnosticActionPayload | null {
       return {
         action,
         answer: typeof b.answer === 'string' ? b.answer.slice(0, 2000) : '',
+        elapsedMs:
+          typeof b.elapsedMs === 'number' && Number.isFinite(b.elapsedMs) && b.elapsedMs >= 0
+            ? Math.round(b.elapsedMs)
+            : undefined,
       };
     case 'resolve_transfer':
       if (typeof b.passed !== 'boolean') return null;

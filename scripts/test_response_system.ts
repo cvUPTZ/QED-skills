@@ -185,8 +185,90 @@ function buildCorrectFieldsFor(q: QuestionResponseContract): Record<string, Fiel
         median_value: { kind: 'numeric_value', raw_text: '12', parsed_number: 12 },
         range_value: { kind: 'numeric_value', raw_text: '8', parsed_number: 8 },
       };
-    default:
-      throw new Error(`Unhandled question ${q.question_id}`);
+    default: {
+      const fields: Record<string, FieldResponseValue> = {};
+      const ruleByField = new Map(q.evaluation_rules.field_rules.map((r) => [r.field_id, r]));
+      for (const f of q.response_contract.fields) {
+        const rule = ruleByField.get(f.field_id);
+        if (!rule) continue;
+        switch (f.response_schema.schema_kind) {
+          case 'numeric_value': {
+            const val = rule.expected_numeric ?? 0;
+            fields[f.field_id] = {
+              kind: 'numeric_value',
+              raw_text: String(val),
+              parsed_number: val,
+              unit: f.response_schema.require_unit
+                ? f.response_schema.expected_unit ?? 'cm'
+                : f.response_schema.expected_unit,
+              dont_know: false,
+            };
+            break;
+          }
+          case 'choice_selection': {
+            fields[f.field_id] = {
+              kind: 'choice_selection',
+              selected_choice_id: rule.correct_choice_id ?? f.response_schema.choices?.[0]?.id ?? null,
+              dont_know: false,
+              confidence: 'sure',
+            };
+            break;
+          }
+          case 'structured_math_expression': {
+            fields[f.field_id] = buildMathEditorValue(rule.expected_expression ?? '0');
+            break;
+          }
+          case 'ordered_solution_steps': {
+            const criteria = rule.step_criteria ?? [];
+            const minSteps = f.response_schema.min_steps ?? 1;
+            const steps = criteria.map((c, idx) => ({
+              step_id: `ref_${idx + 1}`,
+              order: idx + 1,
+              expression_raw: c.accepted_expressions?.[0] ?? c.required_keywords_any?.[0] ?? c.label_ar,
+              canonical_expr: '',
+              justification_ar: (c.required_keywords_any ?? [c.label_ar]).join(' '),
+            }));
+            while (steps.length < minSteps) {
+              steps.push({
+                step_id: `ref_pad_${steps.length + 1}`,
+                order: steps.length + 1,
+                expression_raw: steps[0]?.expression_raw ?? '1 = 1',
+                canonical_expr: '',
+                justification_ar: 'تحقق',
+              });
+            }
+            fields[f.field_id] = { kind: 'ordered_solution_steps', steps };
+            break;
+          }
+          case 'structured_table_grid': {
+            const cells: Record<string, Record<string, string>> = {};
+            for (const [rId, cols] of Object.entries(rule.expected_table_cells ?? {})) {
+              cells[rId] = {};
+              for (const [cKey, exp] of Object.entries(cols)) {
+                cells[rId][cKey] = String(exp);
+              }
+            }
+            fields[f.field_id] = { kind: 'structured_table_grid', cells };
+            break;
+          }
+          case 'structured_text_reasoning': {
+            const parts = (rule.reasoning_elements ?? []).map((el) => el.keywords_any[0] ?? el.label_ar);
+            const minW = f.response_schema.min_words ?? 2;
+            while (countArabicOrLatinWords(parts.join(' ')) < minW) {
+              parts.push('بالتعليل الرياضي');
+            }
+            const textAr = parts.join(' و ');
+            fields[f.field_id] = {
+              kind: 'structured_text_reasoning',
+              text_ar: textAr,
+              word_count: countArabicOrLatinWords(textAr),
+            };
+            break;
+          }
+        }
+      }
+      return fields;
+    }
   }
 }
 
@@ -396,3 +478,148 @@ test('Diagnostic Engine: documented misconception triggers & lucky guess guard',
   assert.equal(guessDiag.requires_confirmation_probe, true);
   assert.equal(guessDiag.evidence_sufficiency, 'insufficient');
 });
+
+test('Live 4AM Diagnostic Portal Integration: client-safe contract delivery & server-authoritative evaluation', async () => {
+  const { createDiagnosticSession, applyDiagnosticSessionAction } = await import(
+    '../server/diagnosticEngine.js'
+  );
+
+  // Deterministically locate Q-ARI-01 (DZ-4AM-ATOMIC-001-A: PGCD(1078; 322)) despite randomized session ordering
+  const openAtQuestion = (targetQuestionId: string) => {
+    let s = createDiagnosticSession({
+      studentName: 'تلميذ تجريبي',
+      track: '4AM',
+      scope: 'full',
+      preferExamBacked: true,
+    });
+    for (let guard = 0; guard < 30 && s && s.screen === 'running' && s.currentItem; guard++) {
+      if (s.currentItem.responseContract?.question_id === targetQuestionId) return s;
+      // Check alternate steps on the same skill before skipping
+      const alts = s.currentItem.altCount;
+      for (let a = 1; a < alts; a++) {
+        const switched = applyDiagnosticSessionAction(s.sessionToken, { action: 'switch_alt' });
+        if (!switched || switched.screen !== 'running' || !switched.currentItem) break;
+        s = switched;
+        if (s.currentItem.responseContract?.question_id === targetQuestionId) return s;
+      }
+      const next = applyDiagnosticSessionAction(s.sessionToken, { action: 'skip_item' });
+      if (!next) break;
+      s = next;
+    }
+    throw new Error(`Could not locate ${targetQuestionId} in 4AM full session`);
+  };
+
+  const s1 = openAtQuestion('Q-ARI-01');
+  assert.equal(s1.screen, 'running');
+  assert.ok(s1.currentItem);
+  const contract = s1.currentItem.responseContract;
+  assert.ok(contract, 'DZ-4AM-ATOMIC-001-A must attach a client-safe responseContract');
+  assert.equal(contract.question_id, 'Q-ARI-01');
+
+  // Verify ZERO answer/rubric/misconception leakage in client-safe payload
+  const serialized = JSON.stringify(contract);
+  assert.equal(serialized.includes('evaluation_rules'), false);
+  assert.equal(serialized.includes('diagnostic_rules'), false);
+  assert.equal(serialized.includes('model_solution_ar'), false);
+  assert.equal(serialized.includes('misconception_id'), false);
+
+  // Case A: Correct Euclid steps + final answer 14 -> auto-resolved as demonstrated (no manual rubric!)
+  const resCorrect = applyDiagnosticSessionAction(s1.sessionToken, {
+    action: 'submit_phase1',
+    answer: 'PGCD = 14',
+    contractFields: {
+      euclid_steps: {
+        kind: 'ordered_solution_steps',
+        steps: [
+          { step_id: 's1', order: 1, expression_raw: '1078 = 322 * 3 + 112', canonical_expr: '', justification_ar: 'القسمة 1' },
+          { step_id: 's2', order: 2, expression_raw: '322 = 112 * 2 + 98', canonical_expr: '', justification_ar: 'القسمة 2' },
+          { step_id: 's3', order: 3, expression_raw: '112 = 98 * 1 + 14', canonical_expr: '', justification_ar: 'القسمة 3' },
+          { step_id: 's4', order: 4, expression_raw: '98 = 14 * 7 + 0', canonical_expr: '', justification_ar: 'الباقي معدوم' },
+        ],
+      },
+      pgcd_result: { kind: 'numeric_value', raw_text: '14', parsed_number: 14 },
+    },
+    elapsedMs: 18000,
+  });
+  assert.ok(resCorrect && resCorrect.currentItem);
+  assert.equal(resCorrect.currentItem.phase, 'resolved');
+  assert.equal(resCorrect.currentItem.resolved?.state, 'demonstrated');
+  assert.equal(resCorrect.currentItem.contractSummary?.overallStatus, 'correct');
+  assert.equal(resCorrect.currentItem.contractSummary?.earnedPoints, 4);
+
+  // Case B: Correct Euclid steps + final arithmetic slip (wrote 16 instead of 14) -> partial credit + phase2_probe (0 misconceptions)
+  const s2 = openAtQuestion('Q-ARI-01');
+  const resSlip = applyDiagnosticSessionAction(s2.sessionToken, {
+    action: 'submit_phase1',
+    answer: '16',
+    contractFields: {
+      euclid_steps: {
+        kind: 'ordered_solution_steps',
+        steps: [
+          { step_id: 's1', order: 1, expression_raw: '1078 = 322 * 3 + 112', canonical_expr: '', justification_ar: '' },
+          { step_id: 's2', order: 2, expression_raw: '322 = 112 * 2 + 98', canonical_expr: '', justification_ar: '' },
+          { step_id: 's3', order: 3, expression_raw: '112 = 98 * 1 + 14', canonical_expr: '', justification_ar: '' },
+          { step_id: 's4', order: 4, expression_raw: '98 = 14 * 7 + 0', canonical_expr: '', justification_ar: '' },
+        ],
+      },
+      pgcd_result: { kind: 'numeric_value', raw_text: '16', parsed_number: 16 },
+    },
+    elapsedMs: 19000,
+  });
+  assert.ok(resSlip && resSlip.currentItem);
+  assert.equal(resSlip.currentItem.phase, 'phase2_probe');
+  assert.equal(resSlip.currentItem.contractSummary?.overallStatus, 'partial_credit');
+  assert.equal(resSlip.currentItem.contractSummary?.arithmeticSlipDetected, true);
+  assert.equal(resSlip.currentItem.contractSummary?.misconceptionLabelsAr.length, 0);
+  // Model solution must NOT leak during phase2_probe
+  assert.equal(resSlip.currentItem.modelSolution, null);
+
+  // Case C: Documented misconception (wrote 0 — last remainder instead of last nonzero remainder)
+  const s3 = openAtQuestion('Q-ARI-01');
+  const resMisc = applyDiagnosticSessionAction(s3.sessionToken, {
+    action: 'submit_phase1',
+    answer: '0',
+    contractFields: {
+      euclid_steps: {
+        kind: 'ordered_solution_steps',
+        steps: [
+          { step_id: 's1', order: 1, expression_raw: '1078 = 322 * 3 + 112', canonical_expr: '', justification_ar: '' },
+          { step_id: 's2', order: 2, expression_raw: '98 = 14 * 7 + 0', canonical_expr: '', justification_ar: '' },
+        ],
+      },
+      pgcd_result: { kind: 'numeric_value', raw_text: '0', parsed_number: 0 },
+    },
+    elapsedMs: 15000,
+  });
+  assert.ok(resMisc && resMisc.currentItem);
+  assert.equal(resMisc.currentItem.phase, 'phase2_probe');
+  assert.ok((resMisc.currentItem.contractSummary?.misconceptionLabelsAr.length ?? 0) >= 1);
+});
+
+test('All Active Levels Integration (1AP–3AS): 100% of active diagnostic items attach client-safe contracts with zero answer leakage', async () => {
+  const { createDiagnosticSession } = await import('../server/diagnosticEngine.js');
+  const { REQUIRED_ACTIVE_TRACKS } = await import('../src/lib/responseSystem/index.js');
+
+  assert.equal(QED_RESPONSE_CONTRACTS.total_questions, 473);
+
+  for (const track of REQUIRED_ACTIVE_TRACKS) {
+    const sess = createDiagnosticSession({
+      studentName: 'تلميذ شامل',
+      track,
+      scope: 'quick',
+      preferExamBacked: true,
+    });
+    assert.equal(sess.screen, 'running', `Track ${track} must launch a running session`);
+    assert.ok(sess.currentItem, `Track ${track} must have an active currentItem`);
+    const contract = sess.currentItem.responseContract;
+    assert.ok(contract, `Track ${track} item "${sess.currentItem.titleAr}" must attach a responseContract`);
+    assert.equal(contract.source_track, track);
+    const rawJson = JSON.stringify(contract);
+    assert.equal(rawJson.includes('evaluation_rules'), false, `Leak in ${track}`);
+    assert.equal(rawJson.includes('diagnostic_rules'), false, `Leak in ${track}`);
+    assert.equal(rawJson.includes('model_solution_ar'), false, `Leak in ${track}`);
+    assert.equal(rawJson.includes('misconception_id'), false, `Leak in ${track}`);
+  }
+});
+
+

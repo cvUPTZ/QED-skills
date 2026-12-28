@@ -1,11 +1,13 @@
 /**
  * Milestone 4: Contract-Driven ResponseRenderer
  *
- * Reads ANY question's `response_contract` dynamically, resolves each field to its registered
+ * Reads ANY question's `response_contract` dynamically (either a full QuestionResponseContract
+ * or a client-safe ClientSafeResponseContract), resolves each field to its registered
  * Priority 1 / Priority 2 component, auto-saves & restores structured JSON payloads, validates
  * against contract constraints, and emits structured submissions to the Evaluation & Diagnostic engines.
  *
- * Zero per-question hardcoded React pages.
+ * Supports both standalone mode (with built-in reset/submit buttons) and embedded controlled mode
+ * inside `StudentDiagnosticPortal.tsx` (`hideActions={true}`, wired to the portal's sticky bottom bar).
  */
 
 import React, { useEffect, useMemo, useState } from 'react';
@@ -18,11 +20,11 @@ import {
   serializeSubmission,
   validateSubmission,
   type ChoiceFieldValue,
+  type ContractCarrier,
   type FieldResponseValue,
   type FieldValidationIssue,
   type MathEditorFieldValue,
   type NumericFieldValue,
-  type QuestionResponseContract,
   type StepEditorFieldValue,
   type TableEditorFieldValue,
   type TextReasoningFieldValue,
@@ -37,11 +39,17 @@ import {
 } from './ResponseFields';
 
 export interface ResponseRendererProps {
-  question: QuestionResponseContract;
+  question: ContractCarrier;
   storageKeyPrefix?: string;
-  onSubmit: (fields: Record<string, FieldResponseValue>) => void;
+  onSubmit?: (fields: Record<string, FieldResponseValue>) => void;
   onReset?: () => void;
-  externalFields?: Record<string, FieldResponseValue> | null;
+  /** Controlled mode (used inside StudentDiagnosticPortal) */
+  controlledFields?: Record<string, FieldResponseValue>;
+  onFieldsChange?: (next: Record<string, FieldResponseValue>) => void;
+  showValidationExternal?: boolean;
+  hideActions?: boolean;
+  disabled?: boolean;
+  submitLabelAr?: string;
 }
 
 const ROLE_LABELS_AR: Record<string, string> = {
@@ -57,12 +65,18 @@ export const ResponseRenderer: React.FC<ResponseRendererProps> = ({
   storageKeyPrefix = 'qed_response_contract_draft_v1',
   onSubmit,
   onReset,
-  externalFields,
+  controlledFields,
+  onFieldsChange,
+  showValidationExternal,
+  hideActions = false,
+  disabled = false,
+  submitLabelAr = 'تقييم وتشخيص الإجابة',
 }) => {
   const storageKey = `${storageKeyPrefix}:${question.question_id}`;
+  const isControlled = controlledFields !== undefined;
 
-  const [fields, setFields] = useState<Record<string, FieldResponseValue>>(() => {
-    if (externalFields) return externalFields;
+  const [internalFields, setInternalFields] = useState<Record<string, FieldResponseValue>>(() => {
+    if (controlledFields) return controlledFields;
     if (typeof window !== 'undefined') {
       try {
         const saved = window.localStorage.getItem(storageKey);
@@ -74,28 +88,29 @@ export const ResponseRenderer: React.FC<ResponseRendererProps> = ({
     return createInitialSubmissionFields(question);
   });
 
-  const [showValidation, setShowValidation] = useState(false);
+  const [internalShowValidation, setInternalShowValidation] = useState(false);
 
-  // Rehydrate whenever the active question changes
+  const fields = isControlled ? controlledFields : internalFields;
+  const showValidation =
+    showValidationExternal !== undefined ? showValidationExternal : internalShowValidation;
+
+  // Rehydrate whenever the active question changes (uncontrolled mode)
   useEffect(() => {
-    setShowValidation(false);
-    if (externalFields) {
-      setFields(externalFields);
-      return;
-    }
+    if (isControlled) return;
+    setInternalShowValidation(false);
     if (typeof window !== 'undefined') {
       try {
         const saved = window.localStorage.getItem(storageKey);
         if (saved) {
-          setFields(restoreSubmission(question, saved));
+          setInternalFields(restoreSubmission(question, saved));
           return;
         }
       } catch {
         // ignore
       }
     }
-    setFields(createInitialSubmissionFields(question));
-  }, [question, storageKey, externalFields]);
+    setInternalFields(createInitialSubmissionFields(question));
+  }, [question, storageKey, isControlled]);
 
   // Persist structured draft automatically on change
   useEffect(() => {
@@ -126,13 +141,22 @@ export const ResponseRenderer: React.FC<ResponseRendererProps> = ({
   }, [showValidation, validation.issues]);
 
   const handleFieldChange = (fieldId: string, nextValue: FieldResponseValue) => {
-    setFields((prev) => ({ ...prev, [fieldId]: nextValue }));
+    const next = { ...fields, [fieldId]: nextValue };
+    if (isControlled) {
+      onFieldsChange?.(next);
+    } else {
+      setInternalFields(next);
+    }
   };
 
   const handleClear = () => {
     const fresh = createInitialSubmissionFields(question);
-    setFields(fresh);
-    setShowValidation(false);
+    if (isControlled) {
+      onFieldsChange?.(fresh);
+    } else {
+      setInternalFields(fresh);
+      setInternalShowValidation(false);
+    }
     if (typeof window !== 'undefined') {
       try {
         window.localStorage.removeItem(storageKey);
@@ -145,12 +169,12 @@ export const ResponseRenderer: React.FC<ResponseRendererProps> = ({
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setShowValidation(true);
-    onSubmit(fields);
+    if (!isControlled) setInternalShowValidation(true);
+    onSubmit?.(fields);
   };
 
-  return (
-    <form onSubmit={handleSubmit} className="space-y-6" noValidate>
+  const body = (
+    <div className="space-y-4">
       {resolvedFields.map(({ field, componentContract, implemented }, index) => {
         const val = fields[field.field_id];
         const fieldIssues = issuesByField.get(field.field_id) ?? [];
@@ -158,20 +182,20 @@ export const ResponseRenderer: React.FC<ResponseRendererProps> = ({
         return (
           <section
             key={field.field_id}
-            className="rounded-xl border border-[#DDD9D0] bg-white p-5 space-y-3"
+            className="rounded-xl border border-[#DDD9D0] bg-white p-4 sm:p-5 space-y-3"
           >
             <div className="space-y-1">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <h3 className="text-[16px] font-semibold text-[#14201A]">
+                <h3 className="text-[15.5px] font-semibold text-[#14201A]">
                   {index + 1}. {field.label_ar}
                 </h3>
-                <span className="text-[12.5px] text-[#5C655F]">
+                <span className="text-[12px] text-[#5C655F]">
                   {componentContract?.display_name_ar ?? field.component} ·{' '}
                   {ROLE_LABELS_AR[field.field_role] ?? field.field_role}
                 </span>
               </div>
               {field.helper_ar && (
-                <p className="text-[13.5px] text-[#5C655F]">{field.helper_ar}</p>
+                <p className="text-[13px] text-[#5C655F]">{field.helper_ar}</p>
               )}
             </div>
 
@@ -188,6 +212,7 @@ export const ResponseRenderer: React.FC<ResponseRendererProps> = ({
                     value={val as NumericFieldValue}
                     onChange={(next) => handleFieldChange(field.field_id, next)}
                     issues={fieldIssues}
+                    disabled={disabled}
                   />
                 )}
                 {field.component === 'choice_input' && val?.kind === 'choice_selection' && (
@@ -196,6 +221,7 @@ export const ResponseRenderer: React.FC<ResponseRendererProps> = ({
                     value={val as ChoiceFieldValue}
                     onChange={(next) => handleFieldChange(field.field_id, next)}
                     issues={fieldIssues}
+                    disabled={disabled}
                   />
                 )}
                 {field.component === 'math_editor' && val?.kind === 'structured_math_expression' && (
@@ -204,6 +230,7 @@ export const ResponseRenderer: React.FC<ResponseRendererProps> = ({
                     value={val as MathEditorFieldValue}
                     onChange={(next) => handleFieldChange(field.field_id, next)}
                     issues={fieldIssues}
+                    disabled={disabled}
                   />
                 )}
                 {field.component === 'step_editor' && val?.kind === 'ordered_solution_steps' && (
@@ -212,6 +239,7 @@ export const ResponseRenderer: React.FC<ResponseRendererProps> = ({
                     value={val as StepEditorFieldValue}
                     onChange={(next) => handleFieldChange(field.field_id, next)}
                     issues={fieldIssues}
+                    disabled={disabled}
                   />
                 )}
                 {field.component === 'table_editor' && val?.kind === 'structured_table_grid' && (
@@ -220,6 +248,7 @@ export const ResponseRenderer: React.FC<ResponseRendererProps> = ({
                     value={val as TableEditorFieldValue}
                     onChange={(next) => handleFieldChange(field.field_id, next)}
                     issues={fieldIssues}
+                    disabled={disabled}
                   />
                 )}
                 {field.component === 'text_reasoning' && val?.kind === 'structured_text_reasoning' && (
@@ -228,6 +257,7 @@ export const ResponseRenderer: React.FC<ResponseRendererProps> = ({
                     value={val as TextReasoningFieldValue}
                     onChange={(next) => handleFieldChange(field.field_id, next)}
                     issues={fieldIssues}
+                    disabled={disabled}
                   />
                 )}
               </>
@@ -236,23 +266,37 @@ export const ResponseRenderer: React.FC<ResponseRendererProps> = ({
         );
       })}
 
-      <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-        <button
-          type="button"
-          onClick={handleClear}
-          className="inline-flex min-h-[46px] items-center gap-2 rounded-lg border border-[#DDD9D0] bg-white px-4 text-[14px] font-medium text-[#5C655F] hover:border-[#14201A] hover:text-[#14201A] whitespace-nowrap shrink-0"
-        >
-          <RotateCcw className="h-4 w-4" />
-          إعادة تعيين الإجابة
-        </button>
+      {!hideActions && (
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <button
+            type="button"
+            disabled={disabled}
+            onClick={handleClear}
+            className="inline-flex min-h-[46px] items-center gap-2 rounded-lg border border-[#DDD9D0] bg-white px-4 text-[14px] font-medium text-[#5C655F] hover:border-[#14201A] hover:text-[#14201A] whitespace-nowrap shrink-0"
+          >
+            <RotateCcw className="h-4 w-4" />
+            إعادة تعيين الإجابة
+          </button>
 
-        <button
-          type="submit"
-          className="min-h-[48px] rounded-lg bg-[#1F6F80] px-6 text-[15px] font-semibold text-white transition-colors hover:bg-[#195a68] whitespace-nowrap shrink-0"
-        >
-          تقييم وتشخيص الإجابة
-        </button>
-      </div>
+          <button
+            type="submit"
+            disabled={disabled}
+            className="min-h-[48px] rounded-lg bg-[#1F6F80] px-6 text-[15px] font-semibold text-white transition-colors hover:bg-[#195a68] whitespace-nowrap shrink-0"
+          >
+            {submitLabelAr}
+          </button>
+        </div>
+      )}
+    </div>
+  );
+
+  if (hideActions) {
+    return body;
+  }
+
+  return (
+    <form onSubmit={handleSubmit} noValidate>
+      {body}
     </form>
   );
 };

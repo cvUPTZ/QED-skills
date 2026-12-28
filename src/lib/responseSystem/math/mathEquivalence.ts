@@ -308,7 +308,10 @@ class Parser {
         tok.value === 'abs' ||
         tok.value === 'sin' ||
         tok.value === 'cos' ||
-        tok.value === 'tan'
+        tok.value === 'tan' ||
+        tok.value === 'ln' ||
+        tok.value === 'exp' ||
+        tok.value === 'log'
       ) {
         if (this.peek().type !== 'lparen') {
           throw new Error(`يجب وضع قوسين بعد الدالة ${tok.value}(...)`);
@@ -507,6 +510,8 @@ export function evaluateAst(node: MathAstNode, env: Record<string, number>): num
       return Number(node.value);
     case 'variable': {
       const k = String(node.value);
+      if (k === 'pi') return Math.PI;
+      if (k === 'e') return Math.E;
       if (!(k in env)) return NaN;
       return env[k];
     }
@@ -526,6 +531,12 @@ export function evaluateAst(node: MathAstNode, env: Record<string, number>): num
           return Math.cos(v);
         case 'tan':
           return Math.tan(v);
+        case 'ln':
+          return v <= 0 ? NaN : Math.log(v);
+        case 'exp':
+          return Math.exp(v);
+        case 'log':
+          return v <= 0 ? NaN : Math.log10(v);
         default:
           return NaN;
       }

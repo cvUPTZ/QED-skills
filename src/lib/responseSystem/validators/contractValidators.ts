@@ -155,14 +155,21 @@ export function validateSkillReferences(
   return { valid: errors.length === 0, errors, warnings };
 }
 
+export const REQUIRED_ACTIVE_TRACKS = [
+  '1AP', '2AP', '3AP', '4AP', '5AP',
+  '1AM', '2AM', '3AM', '4AM',
+  '1AS-ST', '2AS-SCI',
+  '3AS-GE', '3AS-LP', '3AS-M', '3AS-SE', '3AS-TM',
+] as const;
+
 export function validateTestCoverageMatrix(
   catalog: QedResponseContractsCatalog
 ): ValidatorReport {
   const errors: string[] = [];
   const warnings: string[] = [];
 
-  if (catalog.questions.length !== 12) {
-    errors.push(`Expected 12 real pilot questions, found ${catalog.questions.length}.`);
+  if (catalog.questions.length < 12) {
+    errors.push(`Expected at least 12 real questions, found ${catalog.questions.length}.`);
   }
 
   const familyCounts: Record<QuestionFamily, number> = {
@@ -173,10 +180,12 @@ export function validateTestCoverageMatrix(
   };
 
   const componentsUsed = new Set<string>();
+  const tracksCovered = new Set<string>();
   const contractsPerSkill = new Map<string, Set<string>>();
 
   for (const q of catalog.questions) {
     familyCounts[q.family] += 1;
+    tracksCovered.add(q.source_track);
     const signature = q.response_contract.fields.map((f) => f.component).join('+');
     for (const f of q.response_contract.fields) {
       componentsUsed.add(f.component);
@@ -191,8 +200,14 @@ export function validateTestCoverageMatrix(
   }
 
   for (const [fam, count] of Object.entries(familyCounts)) {
-    if (count !== 3) {
-      errors.push(`Family "${fam}" must have 3 real questions, found ${count}.`);
+    if (count < 3) {
+      errors.push(`Family "${fam}" must have at least 3 real questions, found ${count}.`);
+    }
+  }
+
+  for (const tr of REQUIRED_ACTIVE_TRACKS) {
+    if (!tracksCovered.has(tr)) {
+      errors.push(`Active published track "${tr}" has 0 response contracts.`);
     }
   }
 
@@ -206,7 +221,7 @@ export function validateTestCoverageMatrix(
   ];
   for (const comp of requiredComponents) {
     if (!componentsUsed.has(comp)) {
-      errors.push(`Priority 1/2 component "${comp}" is not covered by any of the 12 questions.`);
+      errors.push(`Priority 1/2 component "${comp}" is not covered by any question contract.`);
     }
   }
 

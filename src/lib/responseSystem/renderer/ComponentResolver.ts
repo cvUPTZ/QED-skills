@@ -30,6 +30,11 @@ import type {
 } from '../contracts/response-contract.schema.js';
 import { buildMathEditorValue, parseNumericValue } from '../math/mathEquivalence.js';
 
+export type ContractCarrier = Pick<
+  QuestionResponseContract,
+  'question_id' | 'response_contract'
+>;
+
 export interface ResolvedFieldDescriptor {
   field: ResponseContractField;
   componentContract: QedComponentContract | null;
@@ -37,7 +42,7 @@ export interface ResolvedFieldDescriptor {
 }
 
 export function resolveContractFields(
-  question: QuestionResponseContract,
+  question: ContractCarrier,
   componentRegistry: QedComponentRegistry
 ): ResolvedFieldDescriptor[] {
   const byId = new Map<ComponentId, QedComponentContract>(
@@ -104,7 +109,7 @@ export function createInitialFieldValue(field: ResponseContractField): FieldResp
 }
 
 export function createInitialSubmissionFields(
-  question: QuestionResponseContract
+  question: ContractCarrier
 ): Record<string, FieldResponseValue> {
   const fields: Record<string, FieldResponseValue> = {};
   for (const field of question.response_contract.fields) {
@@ -360,7 +365,7 @@ export function validateFieldValue(
 }
 
 export function validateSubmission(
-  question: QuestionResponseContract,
+  question: ContractCarrier,
   fields: Record<string, FieldResponseValue>
 ): SubmissionValidationResult {
   const issues: FieldValidationIssue[] = [];
@@ -376,7 +381,7 @@ export function validateSubmission(
 }
 
 export function serializeSubmission(
-  question: QuestionResponseContract,
+  question: ContractCarrier,
   fields: Record<string, FieldResponseValue>,
   savedAt = new Date().toISOString()
 ): string {
@@ -391,7 +396,7 @@ export function serializeSubmission(
 }
 
 export function restoreSubmission(
-  question: QuestionResponseContract,
+  question: ContractCarrier,
   serializedJson: string
 ): Record<string, FieldResponseValue> {
   const base = createInitialSubmissionFields(question);

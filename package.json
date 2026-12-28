@@ -17,6 +17,7 @@
     "verify:diff:update": "tsx scripts/verify_paper_diff.ts --update",
     "test:adaptive4am": "node --import tsx --test scripts/test_adaptive4am_validation.ts scripts/test_adaptive4am_engine.ts scripts/test_adaptive4am_storage.ts scripts/test_adaptive4am_student_flow.ts scripts/test_adaptive4am_remediation.ts scripts/test_adaptive4am_teacher.ts",
     "test:response-system": "node --import tsx --test scripts/test_response_system.ts",
+    "build:response-contracts": "tsx scripts/build_qed_response_contracts.ts",
     "verify:all": "python3 scripts/validate_diagnostics.py --strict && tsx scripts/verify_charter_gate.ts --strict && npm run verify:paper && npm run verify:diff && npm run lint"
   },
   "dependencies": {

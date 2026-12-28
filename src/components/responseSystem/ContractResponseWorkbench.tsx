@@ -22,12 +22,19 @@ export interface ContractResponseWorkbenchProps {
 
 type WorkbenchTab = 'questions' | 'skills' | 'components';
 
-const FAMILY_LABELS_AR: Record<QuestionFamily | 'all', string> = {
-  all: 'الكل (12)',
-  arithmetic: 'الحساب (3)',
-  algebra: 'الجبر (3)',
-  geometry: 'الهندسة (3)',
-  graphs_statistics: 'الدوال والإحصاء (3)',
+const TRACK_ORDER = [
+  '1AP', '2AP', '3AP', '4AP', '5AP',
+  '1AM', '2AM', '3AM', '4AM',
+  '1AS-ST', '2AS-SCI',
+  '3AS-SE', '3AS-M', '3AS-TM', '3AS-GE', '3AS-LP',
+];
+
+const FAMILY_LABELS_BASE_AR: Record<QuestionFamily | 'all', string> = {
+  all: 'الكل',
+  arithmetic: 'الحساب',
+  algebra: 'الجبر',
+  geometry: 'الهندسة',
+  graphs_statistics: 'الدوال والإحصاء',
 };
 
 const STATUS_LABELS_AR: Record<SkillDocumentationStatus, string> = {
@@ -54,7 +61,9 @@ const DIAG_STATUS_AR: Record<string, string> = {
 
 export const ContractResponseWorkbench: React.FC<ContractResponseWorkbenchProps> = ({ onBack }) => {
   const [activeTab, setActiveTab] = useState<WorkbenchTab>('questions');
+  const [trackFilter, setTrackFilter] = useState<string>('all');
   const [familyFilter, setFamilyFilter] = useState<QuestionFamily | 'all'>('all');
+  const [questionQuery, setQuestionQuery] = useState<string>('');
   const [selectedQuestionId, setSelectedQuestionId] = useState<string>(
     QED_RESPONSE_CONTRACTS.questions[6]?.question_id ?? QED_RESPONSE_CONTRACTS.questions[0].question_id
   );
@@ -67,16 +76,61 @@ export const ContractResponseWorkbench: React.FC<ContractResponseWorkbenchProps>
   const [skillQuery, setSkillQuery] = useState('');
   const [skillStatusFilter, setSkillStatusFilter] = useState<SkillDocumentationStatus | 'all'>('all');
 
+  const trackStats = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const q of QED_RESPONSE_CONTRACTS.questions) {
+      counts.set(q.source_track, (counts.get(q.source_track) ?? 0) + 1);
+    }
+    return Array.from(counts.entries()).sort((a, b) => {
+      const ia = TRACK_ORDER.indexOf(a[0]);
+      const ib = TRACK_ORDER.indexOf(b[0]);
+      if (ia !== -1 && ib !== -1) return ia - ib;
+      if (ia !== -1) return -1;
+      if (ib !== -1) return 1;
+      return a[0].localeCompare(b[0]);
+    });
+  }, []);
+
+  const trackScopedQuestions = useMemo(() => {
+    if (trackFilter === 'all') return QED_RESPONSE_CONTRACTS.questions;
+    return QED_RESPONSE_CONTRACTS.questions.filter((q) => q.source_track === trackFilter);
+  }, [trackFilter]);
+
+  const familyCounts = useMemo(() => {
+    const counts: Record<QuestionFamily | 'all', number> = {
+      all: trackScopedQuestions.length,
+      arithmetic: 0,
+      algebra: 0,
+      geometry: 0,
+      graphs_statistics: 0,
+    };
+    for (const q of trackScopedQuestions) {
+      counts[q.family] += 1;
+    }
+    return counts;
+  }, [trackScopedQuestions]);
+
   const filteredQuestions = useMemo(() => {
-    if (familyFilter === 'all') return QED_RESPONSE_CONTRACTS.questions;
-    return QED_RESPONSE_CONTRACTS.questions.filter((q) => q.family === familyFilter);
-  }, [familyFilter]);
+    const query = questionQuery.trim().toLowerCase();
+    return trackScopedQuestions.filter((q) => {
+      if (familyFilter !== 'all' && q.family !== familyFilter) return false;
+      if (!query) return true;
+      return (
+        q.question_id.toLowerCase().includes(query) ||
+        q.source_step_id.toLowerCase().includes(query) ||
+        q.source_track.toLowerCase().includes(query) ||
+        q.title_ar.toLowerCase().includes(query) ||
+        q.measures.some((m) => m.skill_id.toLowerCase().includes(query))
+      );
+    });
+  }, [trackScopedQuestions, familyFilter, questionQuery]);
 
   const activeQuestion = useMemo(
     () =>
       QED_RESPONSE_CONTRACTS.questions.find((q) => q.question_id === selectedQuestionId) ??
+      filteredQuestions[0] ??
       QED_RESPONSE_CONTRACTS.questions[0],
-    [selectedQuestionId]
+    [selectedQuestionId, filteredQuestions]
   );
 
   const skillLookup = useMemo(
@@ -124,7 +178,7 @@ export const ContractResponseWorkbench: React.FC<ContractResponseWorkbenchProps>
           <nav className="flex items-center gap-6 overflow-x-auto text-[14px]">
             {(
               [
-                { id: 'questions', label: 'الأسئلة التطبيقية (12)' },
+                { id: 'questions', label: `عقود الأسئلة (${QED_RESPONSE_CONTRACTS.total_questions})` },
                 { id: 'skills', label: `سجل المهارات (${QED_SKILL_REGISTRY.stats.total_skills})` },
                 { id: 'components', label: `عقود المكونات (${QED_COMPONENT_REGISTRY.total_components})` },
               ] as const
@@ -176,37 +230,85 @@ export const ContractResponseWorkbench: React.FC<ContractResponseWorkbenchProps>
                 <span dir="ltr" className="font-mono text-[#14201A]">4AM-004</span> بعقدين مختلفين.
               </p>
 
-              {/* Family filter controls */}
-              <div className="flex flex-wrap gap-2 pt-2">
-                {(['all', 'arithmetic', 'algebra', 'geometry', 'graphs_statistics'] as const).map(
-                  (fam) => {
-                    const active = familyFilter === fam;
+              {/* Level / Track selector across all 16 active levels (1AP–3AS) */}
+              <div className="space-y-2.5 pt-2">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => setTrackFilter('all')}
+                    className={`min-h-[40px] rounded-lg px-3 text-[13px] font-medium transition-colors whitespace-nowrap shrink-0 ${
+                      trackFilter === 'all'
+                        ? 'bg-[#1F6F80] text-white'
+                        : 'border border-[#DDD9D0] bg-white text-[#14201A] hover:bg-[#EBE5DC]'
+                    }`}
+                  >
+                    كل المستويات ({QED_RESPONSE_CONTRACTS.total_questions})
+                  </button>
+                  {trackStats.map(([tr, count]) => {
+                    const active = trackFilter === tr;
                     return (
                       <button
-                        key={fam}
+                        key={tr}
                         type="button"
-                        onClick={() => setFamilyFilter(fam)}
-                        className={`min-h-[40px] rounded-lg px-3.5 text-[13.5px] font-medium transition-colors whitespace-nowrap shrink-0 ${
+                        onClick={() => {
+                          setTrackFilter(tr);
+                          const firstInTrack = QED_RESPONSE_CONTRACTS.questions.find(
+                            (q) => q.source_track === tr
+                          );
+                          if (firstInTrack) handleSelectQuestion(firstInTrack.question_id);
+                        }}
+                        dir="ltr"
+                        className={`min-h-[40px] rounded-lg px-2.5 text-[12.5px] font-medium tabular-nums transition-colors whitespace-nowrap shrink-0 ${
                           active
-                            ? 'bg-[#14201A] text-white'
+                            ? 'bg-[#1F6F80] text-white'
                             : 'border border-[#DDD9D0] bg-white text-[#14201A] hover:bg-[#EBE5DC]'
                         }`}
                       >
-                        {FAMILY_LABELS_AR[fam]}
+                        {tr} ({count})
                       </button>
                     );
-                  }
-                )}
+                  })}
+                </div>
+
+                {/* Family filter + search */}
+                <div className="flex flex-wrap items-center gap-2">
+                  {(['all', 'arithmetic', 'algebra', 'geometry', 'graphs_statistics'] as const).map(
+                    (fam) => {
+                      const active = familyFilter === fam;
+                      return (
+                        <button
+                          key={fam}
+                          type="button"
+                          onClick={() => setFamilyFilter(fam)}
+                          className={`min-h-[40px] rounded-lg px-3.5 text-[13.5px] font-medium tabular-nums transition-colors whitespace-nowrap shrink-0 ${
+                            active
+                              ? 'bg-[#14201A] text-white'
+                              : 'border border-[#DDD9D0] bg-white text-[#14201A] hover:bg-[#EBE5DC]'
+                          }`}
+                        >
+                          {FAMILY_LABELS_BASE_AR[fam]} ({familyCounts[fam]})
+                        </button>
+                      );
+                    }
+                  )}
+                  <input
+                    type="search"
+                    value={questionQuery}
+                    onChange={(e) => setQuestionQuery(e.target.value)}
+                    placeholder="ابحث بالمعرّف أو المهارة أو العنوان..."
+                    className="min-h-[40px] flex-1 min-w-[200px] rounded-lg border border-[#DDD9D0] bg-white px-3 text-[13.5px] text-[#14201A] placeholder:text-[#848C87] focus:border-[#1F6F80] focus:outline-none"
+                  />
+                </div>
               </div>
             </div>
 
-            <div className="grid gap-6 lg:grid-cols-[320px_minmax(0,1fr)] lg:items-start">
-              {/* Left rail: 12 real questions */}
+            <div className="grid gap-6 lg:grid-cols-[340px_minmax(0,1fr)] lg:items-start">
+              {/* Left rail: scrollable contract list */}
               <aside className="space-y-2 rounded-xl border border-[#DDD9D0] bg-white p-3">
-                <p className="px-2 py-1 text-[12.5px] font-semibold text-[#5C655F]">
-                  اختر سؤالاً حقيقياً من البنك ({filteredQuestions.length})
+                <p className="px-2 py-1 text-[12.5px] font-semibold text-[#5C655F] tabular-nums">
+                  الأسئلة المطابقة ({filteredQuestions.length})
                 </p>
-                <div className="space-y-1.5">
+                <div className="max-h-[68vh] space-y-1.5 overflow-y-auto pl-1">
                   {filteredQuestions.map((q) => {
                     const selected = q.question_id === activeQuestion.question_id;
                     const primarySkill = q.measures[0]?.skill_id ?? '';
@@ -224,11 +326,11 @@ export const ContractResponseWorkbench: React.FC<ContractResponseWorkbenchProps>
                       >
                         <div className="flex items-center justify-between gap-2 text-[12px] text-[#5C655F]">
                           <span dir="ltr" className="font-mono font-semibold text-[#1F6F80]">
-                            {q.question_id} · {primarySkill}
+                            {q.question_id} · {q.source_track} · {primarySkill}
                           </span>
                           <span>{q.action_verb_ar}</span>
                         </div>
-                        <p className="mt-1 text-[14px] font-semibold leading-snug text-[#14201A]">
+                        <p className="mt-1 text-[13.5px] font-semibold leading-snug text-[#14201A]">
                           {q.title_ar}
                         </p>
                         <p dir="ltr" className="mt-1 truncate font-mono text-[11.5px] text-[#5C655F]">
@@ -237,6 +339,11 @@ export const ContractResponseWorkbench: React.FC<ContractResponseWorkbenchProps>
                       </button>
                     );
                   })}
+                  {filteredQuestions.length === 0 && (
+                    <p className="px-3 py-6 text-center text-[13px] text-[#5C655F]">
+                      لا توجد أسئلة مطابقة للتصفية الحالية.
+                    </p>
+                  )}
                 </div>
               </aside>
 

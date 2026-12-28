@@ -45,8 +45,59 @@ import {
 import { PaperDiagnosticPacket, PaperDiagnosticSheet } from './PaperDiagnosticSheet';
 import { exportElementsToA4Pdf, isEmbeddedIframe } from '../lib/paperPdfExport';
 import { inferTextbook4amRefFromText } from '../lib/textbook4amMap';
+import { ResponseRenderer } from './responseSystem/ResponseRenderer';
+import {
+  createInitialSubmissionFields,
+  restoreSubmission,
+  serializeSubmission,
+  validateSubmission,
+  type ClientSafeResponseContract,
+  type FieldResponseValue,
+} from '../lib/responseSystem';
 
 export const STUDENT_DIAG_TOKEN_KEY = 'qed_student_diag_token_v2';
+
+function summarizeContractFieldsForAnswer(fields: Record<string, FieldResponseValue>): string {
+  const parts: string[] = [];
+  for (const val of Object.values(fields)) {
+    if (!val || typeof val !== 'object') continue;
+    switch (val.kind) {
+      case 'numeric_value':
+        if (val.dont_know) {
+          parts.push('لا أعرف');
+        } else if (val.raw_text.trim()) {
+          parts.push(val.unit ? `${val.raw_text.trim()} ${val.unit}` : val.raw_text.trim());
+        }
+        break;
+      case 'choice_selection':
+        if (val.dont_know) parts.push('لا أعرف');
+        else if (val.selected_choice_id) parts.push(val.selected_choice_id);
+        break;
+      case 'structured_math_expression':
+        if (val.raw_input.trim()) parts.push(val.raw_input.trim());
+        break;
+      case 'ordered_solution_steps': {
+        const joined = val.steps.map((s) => s.expression_raw.trim()).filter(Boolean).join(' ؛ ');
+        if (joined) parts.push(joined);
+        break;
+      }
+      case 'structured_table_grid': {
+        const vals: string[] = [];
+        for (const row of Object.values(val.cells)) {
+          for (const cell of Object.values(row)) {
+            if (cell.trim()) vals.push(cell.trim());
+          }
+        }
+        if (vals.length > 0) parts.push(vals.join(' | '));
+        break;
+      }
+      case 'structured_text_reasoning':
+        if (val.text_ar.trim()) parts.push(val.text_ar.trim());
+        break;
+    }
+  }
+  return parts.join(' — ').slice(0, 4000);
+}
 
 type CycleFilter = 'Primary' | 'Middle' | 'High';
 type ScopeMode = 'term' | 'quick' | 'unit' | 'full';
@@ -120,6 +171,16 @@ interface SessionCurrentItem {
   timingSignal?: TimingSignal | null;
   timingNoteAr?: string | null;
   feedback: { tone: 'good' | 'warn' | 'info'; message: string; timingSignal?: TimingSignal | null } | null;
+  responseContract?: ClientSafeResponseContract | null;
+  contractSummary?: {
+    questionId: string;
+    earnedPoints: number;
+    maxPoints: number;
+    overallStatus: 'correct' | 'partial_credit' | 'incorrect' | 'invalid_incomplete' | 'dont_know';
+    arithmeticSlipDetected: boolean;
+    diagnosticSummaryAr: string;
+    misconceptionLabelsAr: string[];
+  } | null;
   modelSolution: {
     expectedAnswerAr: string;
     acceptedAlternativesAr: string;
@@ -428,6 +489,10 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
   const [subDrawings, setSubDrawings] = useState<Record<string, GeoDrawingSnapshot>>({});
   const [subDrafts, setSubDrafts] = useState<Record<string, SilentDraftState>>({});
 
+  // Contract-driven Response System state (active whenever currentItem.responseContract is present)
+  const [contractFields, setContractFields] = useState<Record<string, FieldResponseValue>>({});
+  const [showContractValidation, setShowContractValidation] = useState<boolean>(false);
+
   // Secondary phase inputs
   const [probeInput, setProbeInput] = useState<string>('');
   const [backtrackInput, setBacktrackInput] = useState<string>('');
@@ -473,12 +538,63 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
     };
   }, [session?.screen, session?.currentIndex, activeSubIdx]);
 
+  const activeContractForEffect = session?.currentItem?.responseContract ?? null;
+  const activeContractPhase = session?.currentItem?.phase ?? null;
+
+  // Sync / restore contract-driven fields whenever the active contract question changes
+  useEffect(() => {
+    if (!activeContractForEffect) {
+      setContractFields({});
+      setShowContractValidation(false);
+      return;
+    }
+    const draftKey = `qed_diag_contract_draft_${activeContractForEffect.question_id}`;
+    if (activeContractPhase !== 'phase1') {
+      try {
+        window.localStorage.removeItem(draftKey);
+      } catch {
+        // Ignore storage errors
+      }
+      return;
+    }
+    let restored: Record<string, FieldResponseValue> | null = null;
+    try {
+      const savedRaw = window.localStorage.getItem(draftKey);
+      if (savedRaw) {
+        restored = restoreSubmission(activeContractForEffect, savedRaw);
+      }
+    } catch {
+      restored = null;
+    }
+    setContractFields(restored ?? createInitialSubmissionFields(activeContractForEffect));
+    setShowContractValidation(false);
+  }, [
+    activeContractForEffect?.question_id,
+    activeContractPhase,
+    session?.currentIndex,
+    session?.currentItem?.altIndex,
+  ]);
+
+  // Auto-save contract draft locally while solving Phase 1
+  useEffect(() => {
+    if (!activeContractForEffect || activeContractPhase !== 'phase1') return;
+    if (Object.keys(contractFields).length === 0) return;
+    try {
+      const draftKey = `qed_diag_contract_draft_${activeContractForEffect.question_id}`;
+      window.localStorage.setItem(draftKey, serializeSubmission(activeContractForEffect, contractFields));
+    } catch {
+      // Ignore storage quota errors
+    }
+  }, [activeContractForEffect, activeContractPhase, contractFields]);
+
   const resetLocalDrafts = useCallback(() => {
     itemStartMsRef.current = Date.now();
     setActiveSubIdx(0);
     setSubAnswers({});
     setSubDrawings({});
     setSubDrafts({});
+    setContractFields({});
+    setShowContractValidation(false);
     setProbeInput('');
     setBacktrackInput('');
     setTransferInput('');
@@ -1795,7 +1911,9 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
   }
 
   const isPhase1 = currentItem.phase === 'phase1';
-  const isDirectSvgMode = isPhase1 && effectivePrimitive === 'direct_svg';
+  const activeContract = currentItem.responseContract ?? null;
+  const useContractInput = Boolean(isPhase1 && activeContract);
+  const isDirectSvgMode = isPhase1 && !useContractInput && effectivePrimitive === 'direct_svg';
   const isHighCycle = /^[1-3]AS/i.test(session.track);
   const isEarlyPrimary = /^[12]AP$/i.test(session.track);
   const isMultiStepProblem =
@@ -1808,7 +1926,7 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
   const showMobilePeek = mobileFocused || mobileScrolledPast;
 
   const phaseNote = secondaryPhaseNote(currentItem.phase);
-  const hasNextSub = safeSubIdx < subQuestions.length - 1;
+  const hasNextSub = !useContractInput && safeSubIdx < subQuestions.length - 1;
   const activeMarkerClean = activeSub.marker ? activeSub.marker.replace(/\)$/, '') : String(safeSubIdx + 1);
   const nextSubMarker = hasNextSub
     ? subQuestions[safeSubIdx + 1]?.marker?.replace(/\)$/, '') || String(safeSubIdx + 2)
@@ -1821,6 +1939,22 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
 
   const handlePrimaryCta = () => {
     if (!isPhase1) return;
+    if (useContractInput && activeContract) {
+      const validation = validateSubmission(activeContract, contractFields);
+      if (!validation.valid) {
+        setShowContractValidation(true);
+        return;
+      }
+      setShowContractValidation(false);
+      void dispatchAction({
+        action: 'submit_phase1',
+        answer: summarizeContractFieldsForAnswer(contractFields),
+        contractFields,
+        hasDrawing: false,
+        elapsedMs: getElapsedMs(),
+      });
+      return;
+    }
     if (hasNextSub) {
       setActiveSubIdx(safeSubIdx + 1);
       setMobileFocused(false);
@@ -1835,6 +1969,16 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
   };
 
   const handleResetActiveSub = () => {
+    if (useContractInput && activeContract) {
+      setContractFields(createInitialSubmissionFields(activeContract));
+      setShowContractValidation(false);
+      try {
+        window.localStorage.removeItem(`qed_diag_contract_draft_${activeContract.question_id}`);
+      } catch {
+        // Ignore storage errors
+      }
+      return;
+    }
     setSubAnswers((prev) => ({ ...prev, [activeSubId]: '' }));
     setSubDrawings((prev) => {
       const copy = { ...prev };
@@ -2156,6 +2300,45 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
                   </div>
                 )}
 
+                {!isPhase1 && currentItem.contractSummary && (
+                  <div
+                    className="rounded-md border border-[#DDD9D0] bg-white px-4 py-3 text-sm text-[#14201A]"
+                    dir="rtl"
+                  >
+                    <div className="flex items-center justify-between gap-3 border-b border-[#EFECE6] pb-2">
+                      <span className="font-semibold text-[#14201A]">نتيجة التحليل الرياضي للإجابة</span>
+                      <span
+                        className="font-semibold tabular-nums"
+                        dir="ltr"
+                        style={{
+                          color:
+                            currentItem.contractSummary.overallStatus === 'correct'
+                              ? '#228055'
+                              : currentItem.contractSummary.overallStatus === 'partial_credit'
+                                ? '#1F6F80'
+                                : '#C8372D',
+                        }}
+                      >
+                        {currentItem.contractSummary.earnedPoints} / {currentItem.contractSummary.maxPoints}
+                      </span>
+                    </div>
+                    <p className="mt-2 leading-relaxed text-[#2D3832]">
+                      <MathText text={currentItem.contractSummary.diagnosticSummaryAr} />
+                    </p>
+                    {currentItem.contractSummary.arithmeticSlipDetected &&
+                      currentItem.contractSummary.misconceptionLabelsAr.length === 0 && (
+                        <p className="mt-1.5 text-xs font-medium text-[#1F6F80]">
+                          الطريقة المفاهيمية سليمة — الخطأ محصور في عملية حسابية عابرة.
+                        </p>
+                      )}
+                    {currentItem.contractSummary.misconceptionLabelsAr.length > 0 && (
+                      <p className="mt-1.5 text-xs font-medium text-[#C8372D]">
+                        مؤشّر خطأ مرصود: {currentItem.contractSummary.misconceptionLabelsAr.join('، ')}
+                      </p>
+                    )}
+                  </div>
+                )}
+
                 {(currentItem.timingSignal === 'impulsive_slip' ||
                   currentItem.feedback?.timingSignal === 'impulsive_slip') && (
                   <div
@@ -2179,8 +2362,29 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
                   </div>
                 )}
 
-                {/* ============ PHASE 1: CLEAN FLAT ANSWER DESK ============ */}
-                {isPhase1 && (
+                {/* ============ PHASE 1: CONTRACT-DRIVEN RESPONSE RENDERER ============ */}
+                {useContractInput && activeContract && (
+                  <div
+                    onFocusCapture={() => setMobileFocused(true)}
+                    className="space-y-4"
+                    dir="rtl"
+                  >
+                    <div className="qv2-desk-head">
+                      <h2>حقول الإجابة المطلوبة</h2>
+                    </div>
+                    <ResponseRenderer
+                      question={activeContract}
+                      controlledFields={contractFields}
+                      onFieldsChange={setContractFields}
+                      showValidationExternal={showContractValidation}
+                      hideActions
+                      disabled={busy}
+                    />
+                  </div>
+                )}
+
+                {/* ============ PHASE 1: LEGACY CLEAN FLAT ANSWER DESK ============ */}
+                {isPhase1 && !useContractInput && (
                   <>
                     {/* Cycle-Aware Placement: High School (1AS–3AS) & multi-step problems open Silent Draft ABOVE final answer */}
                     {draftAboveAnswer && (
