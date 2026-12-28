@@ -12,6 +12,7 @@
 
 import React, { useEffect, useMemo, useState } from 'react';
 import { RotateCcw } from 'lucide-react';
+import { MathText } from '../MathText';
 import {
   QED_COMPONENT_REGISTRY,
   createInitialSubmissionFields,
@@ -187,7 +188,7 @@ export const ResponseRenderer: React.FC<ResponseRendererProps> = ({
             <div className="space-y-1">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <h3 className="text-[15.5px] font-semibold text-[#14201A]">
-                  {index + 1}. {field.label_ar}
+                  {index + 1}. <MathText text={field.label_ar} inlineOnly />
                 </h3>
                 <span className="text-[12px] text-[#5C655F]">
                   {componentContract?.display_name_ar ?? field.component} ·{' '}
@@ -195,7 +196,9 @@ export const ResponseRenderer: React.FC<ResponseRendererProps> = ({
                 </span>
               </div>
               {field.helper_ar && (
-                <p className="text-[13px] text-[#5C655F]">{field.helper_ar}</p>
+                <p className="text-[13px] text-[#5C655F]">
+                  <MathText text={field.helper_ar} inlineOnly />
+                </p>
               )}
             </div>
 

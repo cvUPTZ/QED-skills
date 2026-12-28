@@ -331,7 +331,7 @@ export const ContractResponseWorkbench: React.FC<ContractResponseWorkbenchProps>
                           <span>{q.action_verb_ar}</span>
                         </div>
                         <p className="mt-1 text-[13.5px] font-semibold leading-snug text-[#14201A]">
-                          {q.title_ar}
+                          <MathText text={q.title_ar} inlineOnly />
                         </p>
                         <p dir="ltr" className="mt-1 truncate font-mono text-[11.5px] text-[#5C655F]">
                           {compNames}
@@ -368,7 +368,7 @@ export const ContractResponseWorkbench: React.FC<ContractResponseWorkbenchProps>
                   </div>
 
                   <h2 className="text-[20px] font-bold text-[#14201A]">
-                    {activeQuestion.title_ar}
+                    <MathText text={activeQuestion.title_ar} inlineOnly />
                   </h2>
 
                   <div className="text-[16px] leading-[1.9] text-[#14201A]">
@@ -385,7 +385,7 @@ export const ContractResponseWorkbench: React.FC<ContractResponseWorkbenchProps>
                           <span dir="ltr" className="font-mono font-semibold text-[#14201A]">
                             {m.skill_id}
                           </span>{' '}
-                          — {sk?.name_ar ?? m.note_ar}
+                          — <MathText text={sk?.name_ar ?? m.note_ar ?? ''} inlineOnly />
                         </p>
                       );
                     })}
@@ -440,7 +440,7 @@ export const ContractResponseWorkbench: React.FC<ContractResponseWorkbenchProps>
                                 <span dir="ltr" className="font-mono text-[13px] text-[#5C655F]">
                                   {out.field_id}
                                 </span>{' '}
-                                · {out.feedback_ar}
+                                · <MathText text={out.feedback_ar} inlineOnly />
                               </p>
                               {out.equivalence_used && (
                                 <p className="text-[12.5px] text-[#228055]">
@@ -462,7 +462,7 @@ export const ContractResponseWorkbench: React.FC<ContractResponseWorkbenchProps>
                         2. المخرجات التشخيصية وفصل المفهوم عن خطأ الحساب
                       </h4>
                       <p className="text-[14.5px] leading-relaxed text-[#14201A]">
-                        {lastDiagnosis.summary_ar}
+                        <MathText text={lastDiagnosis.summary_ar} />
                       </p>
 
                       <div className="space-y-2">
@@ -487,7 +487,9 @@ export const ContractResponseWorkbench: React.FC<ContractResponseWorkbenchProps>
                                 {DIAG_STATUS_AR[sa.status] ?? sa.status}
                               </span>
                             </div>
-                            <p className="text-[13.5px] text-[#5C655F]">{sa.note_ar}</p>
+                            <p className="text-[13.5px] text-[#5C655F]">
+                              <MathText text={sa.note_ar} inlineOnly />
+                            </p>
                           </div>
                         ))}
                       </div>
@@ -503,11 +505,13 @@ export const ContractResponseWorkbench: React.FC<ContractResponseWorkbenchProps>
                                 <span dir="ltr" className="font-mono text-[#C8372D]">
                                   {mc.misconception_id}
                                 </span>{' '}
-                                · {mc.label_ar}
+                                · <MathText text={mc.label_ar} inlineOnly />
                               </p>
-                              <p className="text-[#5C655F]">{mc.description_ar}</p>
+                              <p className="text-[#5C655F]">
+                                <MathText text={mc.description_ar} inlineOnly />
+                              </p>
                               <p className="text-[#14201A]">
-                                التوجيه العلاجي: {mc.remediation_hint_ar}
+                                التوجيه العلاجي: <MathText text={mc.remediation_hint_ar} inlineOnly />
                               </p>
                             </div>
                           ))}
@@ -602,7 +606,9 @@ export const ContractResponseWorkbench: React.FC<ContractResponseWorkbenchProps>
                         {sk.track} · و{sk.unit}
                       </td>
                       <td className="px-4 py-3">
-                        <p className="font-semibold text-[#14201A]">{sk.name_ar}</p>
+                        <p className="font-semibold text-[#14201A]">
+                          <MathText text={sk.name_ar} inlineOnly />
+                        </p>
                         <p className="mt-0.5 text-[12.5px] text-[#5C655F]">{sk.domain_ar}</p>
                       </td>
                       <td className="px-4 py-3 font-mono text-[12.5px] text-[#5C655F]" dir="ltr">

@@ -806,7 +806,11 @@ function compileContractForStep(
             schema_kind: 'ordered_solution_steps',
             min_steps: 1,
             max_steps: 6,
-            step_prompts_ar: criteria.map((c) => c.label_ar),
+            step_prompts_ar: [
+              'كتابة العلاقة أو تطبيق القاعدة المناسبة',
+              'التبسيط وتجميع الحدود المتشابهة',
+              'الوصول إلى العبارة المطلوبة',
+            ].slice(0, Math.max(1, criteria.length)),
           },
         },
         {
@@ -918,7 +922,11 @@ function compileContractForStep(
             schema_kind: 'ordered_solution_steps',
             min_steps: 1,
             max_steps: 6,
-            step_prompts_ar: criteria.map((c) => c.label_ar),
+            step_prompts_ar: [
+              'كتابة العلاقة أو العملية المستعملة',
+              'التعويض وإجراء الحسابات الوسيطية',
+              'التحقق من النتيجة قبل كتابتها',
+            ].slice(0, Math.max(1, criteria.length)),
           },
         },
         {
@@ -981,7 +989,11 @@ function compileContractForStep(
           schema_kind: 'ordered_solution_steps',
           min_steps: 1,
           max_steps: 6,
-          step_prompts_ar: criteria.map((c) => c.label_ar),
+          step_prompts_ar: [
+            'تحديد المعطيات أو المرحلة الأولى من الحل',
+            'تطبيق الخاصية أو إجراء الحسابات الوسيطية',
+            'الخطوة الحاسمة نحو الاستنتاج',
+          ].slice(0, Math.max(1, criteria.length)),
         },
       },
       {

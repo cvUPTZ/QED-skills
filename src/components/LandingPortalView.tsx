@@ -12,7 +12,6 @@ interface LandingPortalViewProps {
   onOpenTextbook1AS?: (pageId?: string) => void;
   onOpenTextbook2AS?: (pageId?: string) => void;
   onEnterTeacherPortal?: () => void;
-  onOpenResponseSystem?: () => void;
   darkMode: boolean;
   onToggleDark: () => void;
 }
@@ -321,7 +320,6 @@ export const LandingPortalView: React.FC<LandingPortalViewProps> = ({
   onOpenTextbook1AS,
   onOpenTextbook2AS,
   onEnterTeacherPortal,
-  onOpenResponseSystem,
   darkMode,
   onToggleDark,
 }) => {
@@ -548,17 +546,6 @@ export const LandingPortalView: React.FC<LandingPortalViewProps> = ({
                 }}
               >
                 كتاب <bdi dir="ltr">2AS</bdi> الرقمي
-              </a>
-            )}
-            {onOpenResponseSystem && (
-              <a
-                href="#response-system"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onOpenResponseSystem();
-                }}
-              >
-                عقود الإجابة
               </a>
             )}
           </nav>

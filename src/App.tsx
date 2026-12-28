@@ -229,14 +229,6 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const navigateToResponseSystem = () => {
-    setPortalMode('response-system');
-    if (window.location.hash !== '#response-system') {
-      window.history.pushState(null, '', '#response-system');
-    }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
   const navigateToStudio = (token: string) => {
     setEducatorToken(token);
     setPortalMode('studio');
@@ -286,7 +278,6 @@ export default function App() {
         onOpenTextbook1AS={(pageId) => navigateToTextbook1AS(pageId, 'landing')}
         onOpenTextbook2AS={(pageId) => navigateToTextbook2AS(pageId, 'landing')}
         onEnterTeacherPortal={navigateToTeacherPortal}
-        onOpenResponseSystem={navigateToResponseSystem}
         darkMode={darkMode}
         onToggleDark={() => {}}
       />
@@ -420,7 +411,6 @@ export default function App() {
         onOpenTextbook1AS={(pageId) => navigateToTextbook1AS(pageId, 'landing')}
         onOpenTextbook2AS={(pageId) => navigateToTextbook2AS(pageId, 'landing')}
         onEnterTeacherPortal={navigateToTeacherPortal}
-        onOpenResponseSystem={navigateToResponseSystem}
         darkMode={darkMode}
         onToggleDark={() => {}}
       />

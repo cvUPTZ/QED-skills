@@ -49,7 +49,7 @@ function FieldIssuesList({ issues }: { issues: FieldValidationIssue[] }) {
             iss.blocking ? 'text-[#C8372D]' : 'text-[#8C5B00]'
           }`}
         >
-          {iss.message_ar}
+          <MathText text={iss.message_ar} inlineOnly />
         </p>
       ))}
     </div>
@@ -109,7 +109,7 @@ export function NumericInputField({
 
         {schema.expected_unit && (
           <div className="flex min-h-[48px] items-center rounded-lg border border-[#DDD9D0] bg-[#FAF9F6] px-3.5 text-[14px] font-semibold text-[#14201A]">
-            <span dir="ltr">{schema.expected_unit}</span>
+            <MathText text={schema.expected_unit} inlineOnly />
           </div>
         )}
 
@@ -139,9 +139,11 @@ export function NumericInputField({
       {value.parsed_number !== null && !value.dont_know && (
         <p className="text-[12.5px] text-[#5C655F] tabular-nums">
           القيمة المقروءة لمحرك التقييم:{' '}
-          <span dir="ltr" className="font-mono font-semibold text-[#14201A]">
-            {value.parsed_number}
-            {value.unit ? ` ${value.unit}` : ''}
+          <span className="font-semibold text-[#14201A]">
+            <MathText
+              text={`${value.parsed_number}${value.unit ? ` ${value.unit}` : ''}`}
+              inlineOnly
+            />
           </span>
         </p>
       )}
@@ -205,10 +207,10 @@ export function ChoiceInputField({
                 {ARABIC_CHOICE_LETTERS[idx] ?? idx + 1}
               </span>
               <span className="flex-1 text-[15px] leading-relaxed">
-                <span>{choice.label_ar}</span>
+                <MathText text={choice.label_ar} inlineOnly />
                 {choice.math_latex && (
                   <span className="mr-2 inline-block">
-                    <MathText text={`$${choice.math_latex}$`} />
+                    <MathText text={`$${choice.math_latex}$`} inlineOnly />
                   </span>
                 )}
               </span>
@@ -309,7 +311,7 @@ export function MathEditorField({
     <div className="space-y-2.5">
       {field.response_schema.expected_form_hint_ar && (
         <p className="text-[13px] text-[#5C655F]">
-          الشكل المطلوب: {field.response_schema.expected_form_hint_ar}
+          الشكل المطلوب: <MathText text={field.response_schema.expected_form_hint_ar} inlineOnly />
         </p>
       )}
 
@@ -346,17 +348,22 @@ export function MathEditorField({
         ))}
       </div>
 
-      {/* Structured output preview: Live KaTeX + canonical AST form */}
-      {value.raw_input.trim().length > 0 && !value.parse_error && value.ast && (
+      {/* Structured output preview: Live KaTeX / MathText */}
+      {value.raw_input.trim().length > 0 && (
         <div className="rounded-lg border border-[#DDD9D0] bg-[#FAF9F6] px-4 py-3 space-y-1.5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="text-[12.5px] font-medium text-[#5C655F]">المعاينة الرياضية</span>
-            <span dir="ltr" className="font-mono text-[12px] text-[#5C655F]">
-              canonical: {value.canonical_expr}
-            </span>
+            {!value.parse_error && value.canonical_expr && (
+              <span dir="ltr" className="font-mono text-[12px] text-[#5C655F]">
+                canonical: {value.canonical_expr}
+              </span>
+            )}
           </div>
           <div className="py-1 text-[18px] text-[#14201A]" dir="ltr">
-            <MathText text={`$${value.display_latex}$`} />
+            <MathText
+              text={!value.parse_error && value.display_latex ? `$${value.display_latex}$` : value.raw_input}
+              inlineOnly
+            />
           </div>
         </div>
       )}
@@ -441,7 +448,12 @@ export function StepEditorField({
             <div className="flex items-center justify-between gap-2">
               <span className="text-[13px] font-semibold text-[#14201A] tabular-nums">
                 الخطوة {idx + 1}
-                {prompts[idx] ? ` · ${prompts[idx]}` : ''}
+                {prompts[idx] ? (
+                  <>
+                    {' · '}
+                    <MathText text={prompts[idx]} inlineOnly />
+                  </>
+                ) : null}
               </span>
               {value.steps.length > 1 && !disabled && (
                 <button
@@ -469,6 +481,14 @@ export function StepEditorField({
                   onChange={(e) => updateStep(idx, { expression_raw: e.target.value })}
                   className="w-full min-h-[44px] rounded-lg border border-[#DDD9D0] bg-white px-3 font-mono text-[14px] text-[#14201A] focus:border-[#1F6F80] focus:outline-none"
                 />
+                {st.expression_raw.trim().length > 0 && (
+                  <div
+                    dir="ltr"
+                    className="mt-1.5 rounded border border-[#EFECE6] bg-white px-2.5 py-1 text-[15px] text-[#14201A]"
+                  >
+                    <MathText text={st.expression_raw} inlineOnly />
+                  </div>
+                )}
               </div>
               <div>
                 <label className="mb-1 block text-[12px] text-[#5C655F]">
@@ -549,7 +569,7 @@ export function TableEditorField({
                   key={col.key}
                   className="px-3.5 py-3 text-[13px] font-semibold text-[#14201A]"
                 >
-                  {col.header_ar}
+                  <MathText text={col.header_ar} inlineOnly />
                 </th>
               ))}
             </tr>
@@ -565,7 +585,7 @@ export function TableEditorField({
                         key={col.key}
                         className="px-3.5 py-2.5 font-medium text-[#14201A] tabular-nums"
                       >
-                        {cellVal}
+                        <MathText text={cellVal} inlineOnly />
                       </td>
                     );
                   }
@@ -659,7 +679,7 @@ export function TextReasoningField({
                 onClick={() => updateText(value.text_ar ? `${value.text_ar} ${frame}` : frame)}
                 className="min-h-[44px] rounded-lg border border-[#DDD9D0] bg-[#FAF9F6] px-3 py-2 text-right text-[13px] text-[#14201A] hover:border-[#1F6F80]"
               >
-                {frame}
+                <MathText text={frame} inlineOnly />
               </button>
             ))}
           </div>

@@ -1992,7 +1992,9 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
     <>
       {/* Clean Lesson Header (No Floating Pill) */}
       <div className="qv2-lesson-head">
-        <h1 className="qv2-skill-title">{currentItem.lessonTitleAr}</h1>
+        <h1 className="qv2-skill-title">
+          <MathText text={currentItem.lessonTitleAr} inlineOnly />
+        </h1>
         {currentItem.qaGate &&
           currentItem.qaGate !== 'published' &&
           currentItem.qaGate !== 'approved' && (
@@ -2051,7 +2053,11 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
 
       {/* Active Sub-Question Printed Directly on White Exam Paper (Zero Nested Card) */}
       <div className="qv2-prompt-prose">
-        {activeSub.partHeading && <span className="qv2-prompt-part">{activeSub.partHeading}</span>}
+        {activeSub.partHeading && (
+          <span className="qv2-prompt-part">
+            <MathText text={activeSub.partHeading} inlineOnly />
+          </span>
+        )}
         <MathText text={activeSub.text} />
         {activeSub.items.length > 0 && (
           <ul
@@ -2333,7 +2339,11 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
                       )}
                     {currentItem.contractSummary.misconceptionLabelsAr.length > 0 && (
                       <p className="mt-1.5 text-xs font-medium text-[#C8372D]">
-                        مؤشّر خطأ مرصود: {currentItem.contractSummary.misconceptionLabelsAr.join('، ')}
+                        مؤشّر خطأ مرصود:{' '}
+                        <MathText
+                          text={currentItem.contractSummary.misconceptionLabelsAr.join('، ')}
+                          inlineOnly
+                        />
                       </p>
                     )}
                   </div>
