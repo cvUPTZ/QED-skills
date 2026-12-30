@@ -200,7 +200,10 @@ export const Textbook4AMViewer: React.FC<Textbook4AMViewerProps> = ({
           window.history.replaceState(null, '', cleanHash);
 
           if (!cancelled) {
-            if (unlockRes.ok && data.authorized) {
+            const has4amScope =
+              Boolean(data.authorized) &&
+              (data.role === 'admin' || Boolean(data.scopes?.includes('textbook_4am')));
+            if (unlockRes.ok && has4amScope) {
               clearTextbookChapterCache();
               setAccessState({
                 checked: true,
@@ -208,12 +211,17 @@ export const Textbook4AMViewer: React.FC<Textbook4AMViewerProps> = ({
                 role: data.role || 'teacher',
                 teacherName: data.teacherName,
                 allowedChapters: data.allowedChapters ?? null,
+                scopes: data.scopes ?? ['textbook_4am'],
                 expiresAt: data.expiresAt ?? null,
               });
               setUnlockError(null);
               return;
             }
-            setUnlockError(data.error || 'رابط الدعوة غير صالح أو منتهي الصلاحية.');
+            setUnlockError(
+              unlockRes.ok && data.authorized
+                ? 'هذا الرمز لا يشمل صلاحية كتاب السنة الرابعة متوسط (4AM).'
+                : data.error || 'رابط الدعوة غير صالح أو منتهي الصلاحية.'
+            );
           }
         } catch {
           if (!cancelled) {
@@ -228,14 +236,18 @@ export const Textbook4AMViewer: React.FC<Textbook4AMViewerProps> = ({
         });
         const data = (await res.json().catch(() => ({}))) as Partial<TextbookAccessState>;
         if (!cancelled) {
+          const has4amScope =
+            Boolean(data.authorized) &&
+            (data.role === 'admin' || Boolean(data.scopes?.includes('textbook_4am')));
           setAccessState({
             checked: true,
-            authorized: Boolean(data.authorized),
-            role: data.role || 'none',
+            authorized: has4amScope,
+            role: has4amScope ? data.role || 'teacher' : 'none',
             teacherName: data.teacherName,
             allowedChapters: data.allowedChapters ?? null,
+            scopes: data.scopes ?? [],
             expiresAt: data.expiresAt ?? null,
-            reason: data.reason,
+            reason: has4amScope ? undefined : data.authorized ? 'invalid' : data.reason,
           });
         }
       } catch {
@@ -278,8 +290,15 @@ export const Textbook4AMViewer: React.FC<Textbook4AMViewerProps> = ({
       const data = (await res.json().catch(() => ({}))) as Partial<TextbookAccessState> & {
         error?: string;
       };
-      if (!res.ok || !data.authorized) {
-        setUnlockError(data.error || 'رمز الدخول غير صحيح.');
+      const has4amScope =
+        Boolean(data.authorized) &&
+        (data.role === 'admin' || Boolean(data.scopes?.includes('textbook_4am')));
+      if (!res.ok || !has4amScope) {
+        setUnlockError(
+          res.ok && data.authorized
+            ? 'هذا الرمز لا يشمل صلاحية كتاب السنة الرابعة متوسط (4AM).'
+            : data.error || 'رمز الدخول غير صحيح.'
+        );
         return;
       }
       clearTextbookChapterCache();

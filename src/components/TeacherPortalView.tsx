@@ -25,6 +25,7 @@ interface TeacherAccessStatus {
   teacherName?: string;
   allowedChapters: number[] | null;
   bookChapters?: Partial<Record<TextbookScope, number[] | null>>;
+  allowedTracks?: string[] | null;
   scopes: TeacherAccessScope[];
   expiresAt?: string | null;
 }
@@ -90,6 +91,7 @@ interface TeacherPortalViewProps {
   onOpenTextbook1AS: () => void;
   onOpenTextbook2AS: () => void;
   onOpenDiagnostic: (track?: string) => void;
+  onLoggedOut?: () => void;
 }
 
 const ISSUE_TAGS = [
@@ -120,6 +122,7 @@ export const TeacherPortalView: React.FC<TeacherPortalViewProps> = ({
   onOpenTextbook1AS,
   onOpenTextbook2AS,
   onOpenDiagnostic,
+  onLoggedOut,
 }) => {
   const [status, setStatus] = useState<TeacherAccessStatus | null>(null);
   const [loadingStatus, setLoadingStatus] = useState(true);
@@ -220,10 +223,29 @@ export const TeacherPortalView: React.FC<TeacherPortalViewProps> = ({
 
   const canAudit = Boolean(
     status?.authorized &&
-      (status.role === 'admin' ||
-        status.scopes.includes('qa_review') ||
-        status.scopes.includes('diagnostic'))
+      (status.role === 'admin' || status.scopes.includes('qa_review'))
   );
+
+  const authorizedTracks = useMemo(() => {
+    if (!status?.authorized) return [];
+    if (status.role === 'admin' || !Array.isArray(status.allowedTracks)) {
+      return DIAGNOSTIC_TRACKS;
+    }
+    const allowedSet = new Set(status.allowedTracks);
+    return DIAGNOSTIC_TRACKS.filter((tr) => allowedSet.has(tr.id));
+  }, [status]);
+
+  useEffect(() => {
+    if (
+      status?.authorized &&
+      status.role === 'teacher' &&
+      Array.isArray(status.allowedTracks) &&
+      status.allowedTracks.length === 1 &&
+      trackFilter !== status.allowedTracks[0]
+    ) {
+      setTrackFilter(status.allowedTracks[0]);
+    }
+  }, [status, trackFilter]);
 
   const loadAuditItems = useCallback(async () => {
     if (!canAudit) return;
@@ -392,6 +414,7 @@ export const TeacherPortalView: React.FC<TeacherPortalViewProps> = ({
     } catch {
       // ignore
     }
+    onLoggedOut?.();
     onBackLanding();
   };
 
@@ -769,14 +792,14 @@ export const TeacherPortalView: React.FC<TeacherPortalViewProps> = ({
               )}
             </section>
 
-            {status.scopes.includes('diagnostic') && (
+            {status.scopes.includes('diagnostic') && authorizedTracks.length > 0 && (
               <section>
                 <h2 className="mb-3 flex items-center gap-2 text-xs font-extrabold text-[#5C655F]">
                   <FileText className="h-4 w-4 text-[#228055]" />
                   <span>التشخيص التفاعلي والورقة المطبوعة A4 (مع مفتاح التصحيح)</span>
                 </h2>
                 <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
-                  {DIAGNOSTIC_TRACKS.map((tr) => (
+                  {authorizedTracks.map((tr) => (
                     <button
                       key={tr.id}
                       type="button"
@@ -805,7 +828,9 @@ export const TeacherPortalView: React.FC<TeacherPortalViewProps> = ({
                 onChange={(e) => setTrackFilter(e.target.value)}
                 className="border border-[#DDD9D0] bg-[#FFFFFF] px-2.5 py-1.5 font-bold text-[#14201A] focus:border-[#1F6F80] focus:outline-none"
               >
-                <option value="ALL">كل المستويات</option>
+                {(status.role === 'admin' || !Array.isArray(status.allowedTracks) || status.allowedTracks.length > 1) && (
+                  <option value="ALL">كل المستويات</option>
+                )}
                 {tracksList.map((t) => (
                   <option key={t.track} value={t.track}>
                     {t.track} ({t.cycleAr})

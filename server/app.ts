@@ -68,6 +68,7 @@ import {
   evaluateTeacherToken,
   findGrantByCode,
   getAccessStorageMode,
+  getAllowedTracksForScopes,
   isGrantExpired,
   listTextbookGrants,
   normalizeBookChapters,
@@ -479,25 +480,45 @@ async function verifyTextbookRequestAccess(
   requestedChapter?: number,
   bookScope?: TextbookScope
 ): Promise<VerifiedTextbookAccess> {
-  const eduToken = extractBearerToken(req) || extractCookieValue(req, EDUCATOR_GATE_COOKIE);
-  if (isValidEducatorToken(eduToken)) {
+  // 1. Explicit Educator Studio Bearer header always identifies an active Admin API call.
+  const bearerEduToken = extractBearerToken(req);
+  if (isValidEducatorToken(bearerEduToken)) {
     return {
       authorized: true,
       role: 'admin',
       teacherName: 'المشرف (وضع الأستاذ)',
       allowedChapters: null,
-      scopes: ['textbook_4am', 'textbook_1as', 'textbook_2as', 'diagnostic'],
+      allowedTracks: null,
+      scopes: ['textbook_4am', 'textbook_1as', 'textbook_2as', 'diagnostic', 'qa_review'],
       expiresAt: null,
     };
   }
+
+  // 2. If a Teacher key/cookie is present, honor the scoped Teacher grant strictly
+  //    (NEVER silently elevate a scoped Teacher session to Admin via a leftover admin cookie).
   const headerKey =
     typeof req.headers['x-textbook-key'] === 'string' ? req.headers['x-textbook-key'].trim() : '';
   const tbToken = headerKey || extractCookieValue(req, TEXTBOOK_ACCESS_COOKIE);
-  if (!tbToken) {
-    return { authorized: false, role: 'none', allowedChapters: null, scopes: [], reason: 'missing' };
+  if (tbToken) {
+    const devId = extractCookieValue(req, TEXTBOOK_DEVICE_COOKIE) || null;
+    return evaluateTeacherToken(tbToken, requestedChapter, devId, bookScope);
   }
-  const devId = extractCookieValue(req, TEXTBOOK_DEVICE_COOKIE) || null;
-  return evaluateTeacherToken(tbToken, requestedChapter, devId, bookScope);
+
+  // 3. Only when no Teacher session is active, allow an authenticated Admin browser cookie.
+  const cookieEduToken = extractCookieValue(req, EDUCATOR_GATE_COOKIE);
+  if (isValidEducatorToken(cookieEduToken)) {
+    return {
+      authorized: true,
+      role: 'admin',
+      teacherName: 'المشرف (وضع الأستاذ)',
+      allowedChapters: null,
+      allowedTracks: null,
+      scopes: ['textbook_4am', 'textbook_1as', 'textbook_2as', 'diagnostic', 'qa_review'],
+      expiresAt: null,
+    };
+  }
+
+  return { authorized: false, role: 'none', allowedChapters: null, scopes: [], reason: 'missing' };
 }
 
 function extractCookieValue(req: Request, name: string): string {
@@ -532,7 +553,7 @@ function setEducatorGateCookie(req: Request, res: Response, token: string): void
   } else {
     attrs.push('SameSite=Lax');
   }
-  res.setHeader('Set-Cookie', attrs.join('; '));
+  res.append('Set-Cookie', attrs.join('; '));
 }
 
 function clearEducatorGateCookie(req: Request, res: Response): void {
@@ -542,7 +563,7 @@ function clearEducatorGateCookie(req: Request, res: Response): void {
   } else {
     attrs.push('SameSite=Lax');
   }
-  res.setHeader('Set-Cookie', attrs.join('; '));
+  res.append('Set-Cookie', attrs.join('; '));
 }
 
 function extractBearerToken(req: Request): string {
@@ -877,7 +898,12 @@ export function createApiApp(): Express {
       let isScopedDiagnosticTeacher = false;
       if (!isEducator) {
         const tbAccess = await verifyTextbookRequestAccess(req);
-        if (tbAccess.authorized && tbAccess.scopes.includes('diagnostic')) {
+        if (
+          tbAccess.authorized &&
+          (tbAccess.role === 'admin' ||
+            (tbAccess.scopes.includes('diagnostic') &&
+              (!Array.isArray(tbAccess.allowedTracks) || tbAccess.allowedTracks.includes(track))))
+        ) {
           isScopedDiagnosticTeacher = true;
         }
       }
@@ -1085,8 +1111,8 @@ export function createApiApp(): Express {
     const allowed =
       access.authorized &&
       (access.role === 'admin' ||
-        access.scopes.includes('diagnostic') ||
-        access.scopes.includes('qa_review'));
+        ((access.scopes.includes('diagnostic') || access.scopes.includes('qa_review')) &&
+          (!Array.isArray(access.allowedTracks) || access.allowedTracks.includes('4AM'))));
     if (!allowed) {
       res.status(403).json({
         error: 'عرض نتائج القسم وتصحيح الإجابات المفتوحة مخصّص للأساتذة المصرّح لهم فقط.',
@@ -1263,6 +1289,7 @@ export function createApiApp(): Express {
     const hashHex = crypto.scryptSync(passcode, salt, 64).toString('hex');
     claimedEducatorCredential = { salt, hashHex };
     const token = issueEducatorToken();
+    clearTextbookAccessCookie(req, res);
     setEducatorGateCookie(req, res, token);
     res.status(201).json({ token, source: 'claimed' });
   });
@@ -1280,6 +1307,7 @@ export function createApiApp(): Express {
       return;
     }
     const token = issueEducatorToken();
+    clearTextbookAccessCookie(req, res);
     setEducatorGateCookie(req, res, token);
     res.json({ token, source: status.source });
   });
@@ -1370,15 +1398,32 @@ export function createApiApp(): Express {
       const access = await verifyTextbookRequestAccess(req);
       const canAudit =
         access.authorized &&
-        (access.role === 'admin' ||
-          access.scopes.includes('qa_review') ||
-          access.scopes.includes('diagnostic'));
+        (access.role === 'admin' || access.scopes.includes('qa_review'));
       if (!canAudit) {
         res.status(403).json({ error: 'صلاحية مراجعة وتحكيم التمارين مخصّصة للأساتذة المصرّح لهم فقط.' });
         return;
       }
 
-      const track = sanitizePlainString(req.query.track, 24);
+      const requestedTrack = sanitizePlainString(req.query.track, 24);
+      const allowedTracks =
+        access.role === 'teacher' && Array.isArray(access.allowedTracks)
+          ? access.allowedTracks
+          : null;
+      if (
+        allowedTracks &&
+        requestedTrack &&
+        requestedTrack !== 'ALL' &&
+        !allowedTracks.includes(requestedTrack)
+      ) {
+        res.status(403).json({ error: 'هذا المستوى خارج نطاق صلاحيتك الحالية للتحكيم.' });
+        return;
+      }
+      const effectiveTrack =
+        requestedTrack && requestedTrack !== 'ALL'
+          ? requestedTrack
+          : allowedTracks && allowedTracks.length === 1
+            ? allowedTracks[0]
+            : undefined;
       const qaGate = sanitizePlainString(req.query.qaGate, 32);
       const recordTypeRaw = sanitizePlainString(req.query.recordType, 16);
       const recordType: 'step' | 'skill' | 'all' =
@@ -1387,17 +1432,26 @@ export function createApiApp(): Express {
       const limit = Number(req.query.limit ?? 50);
       const offset = Number(req.query.offset ?? 0);
 
-      const data = getEducatorQAOverview({
-        track: track && track !== 'ALL' ? track : undefined,
+      const rawData = getEducatorQAOverview({
+        track: effectiveTrack,
         qaGate: qaGate && qaGate !== 'all' ? qaGate : undefined,
         recordType,
         query: query || undefined,
-        limit: Number.isFinite(limit) ? limit : 50,
+        limit: allowedTracks && allowedTracks.length > 1 && !effectiveTrack ? 250 : Number.isFinite(limit) ? limit : 50,
         offset: Number.isFinite(offset) ? offset : 0,
       });
+      const data = allowedTracks
+        ? {
+            ...rawData,
+            items: rawData.items
+              .filter((it) => allowedTracks.includes(it.track))
+              .slice(0, Number.isFinite(limit) ? limit : 50),
+            tracks: rawData.tracks.filter((t) => allowedTracks.includes(t.track)),
+          }
+        : rawData;
 
       const reports = await listTeacherAuditReports({
-        track: track && track !== 'ALL' ? track : undefined,
+        track: effectiveTrack,
       });
       const reportsByRecord = new Map<string, number>();
       for (const r of reports) {
@@ -1460,9 +1514,7 @@ export function createApiApp(): Express {
       const access = await verifyTextbookRequestAccess(req);
       const canAudit =
         access.authorized &&
-        (access.role === 'admin' ||
-          access.scopes.includes('qa_review') ||
-          access.scopes.includes('diagnostic'));
+        (access.role === 'admin' || access.scopes.includes('qa_review'));
       if (!canAudit) {
         res.status(403).json({ error: 'غير مصرّح لك بإرسال تقارير التحكيم.' });
         return;
@@ -1474,6 +1526,15 @@ export function createApiApp(): Express {
       const recordId = sanitizePlainString(body.recordId, 80);
       const skillId = sanitizePlainString(body.skillId, 40);
       const track = sanitizePlainString(body.track, 24);
+      if (
+        access.role === 'teacher' &&
+        Array.isArray(access.allowedTracks) &&
+        track &&
+        !access.allowedTracks.includes(track)
+      ) {
+        res.status(403).json({ error: 'لا يمكنك تحكيم تمارين خارج المستويات المصرّح بها لك.' });
+        return;
+      }
       const verdictRaw = sanitizePlainString(body.verdict, 32);
       const verdict: TeacherAuditVerdict =
         verdictRaw === 'approve_for_admin' ||
@@ -2003,8 +2064,13 @@ export function createApiApp(): Express {
   app.post('/api/textbook-4am/unlock', textbookUnlockLimiter, async (req: Request, res: Response) => {
     try {
       const body = (req.body || {}) as Record<string, unknown>;
-      const rawCode = typeof body.code === 'string' ? body.code.trim() : '';
-      const rawInviteToken = typeof body.inviteToken === 'string' ? body.inviteToken.trim() : '';
+      const rawKey = typeof body.key === 'string' ? body.key.trim() : '';
+      const rawInviteToken =
+        (typeof body.inviteToken === 'string' ? body.inviteToken.trim() : '') ||
+        (rawKey.startsWith('tb4.') ? rawKey : '');
+      const rawCode =
+        (typeof body.code === 'string' ? body.code.trim() : '') ||
+        (!rawKey.startsWith('tb4.') ? rawKey : '');
 
       let signedToken = '';
       const deviceId = getOrCreateDeviceId(req, res);
@@ -2027,6 +2093,7 @@ export function createApiApp(): Express {
         if (evalRes.grantId) {
           void recordTextbookAccessHit(evalRes.grantId);
         }
+        clearEducatorGateCookie(req, res);
         setTextbookAccessCookie(req, res, signedToken);
         res.json(evalRes);
         return;
@@ -2059,8 +2126,10 @@ export function createApiApp(): Express {
         return;
       }
 
+      const scopes = normalizeGrantScopes(grant.scopes);
       signedToken = signTeacherAccessToken(grant);
       void recordTextbookAccessHit(grant.id);
+      clearEducatorGateCookie(req, res);
       setTextbookAccessCookie(req, res, signedToken);
       res.json({
         authorized: true,
@@ -2068,7 +2137,9 @@ export function createApiApp(): Express {
         grantId: grant.id,
         teacherName: grant.teacherName,
         allowedChapters: grant.allowedChapters,
-        scopes: normalizeGrantScopes(grant.scopes),
+        bookChapters: grant.bookChapters,
+        allowedTracks: getAllowedTracksForScopes(scopes),
+        scopes,
         expiresAt: grant.expiresAt,
       });
     } catch {
@@ -2077,7 +2148,14 @@ export function createApiApp(): Express {
   });
 
   app.post('/api/textbook-4am/lock', (req: Request, res: Response) => {
+    const eduCookie = extractCookieValue(req, EDUCATOR_GATE_COOKIE);
+    const parsedEdu = parseVerifiedEducatorToken(eduCookie);
+    if (parsedEdu) {
+      REVOKED_EDUCATOR_JTIS.add(parsedEdu.jti);
+      if (REVOKED_EDUCATOR_JTIS.size > 2000) REVOKED_EDUCATOR_JTIS.clear();
+    }
     clearTextbookAccessCookie(req, res);
+    clearEducatorGateCookie(req, res);
     res.json({ ok: true });
   });
 
@@ -2363,7 +2441,9 @@ export function createApiApp(): Express {
     const includeCss = req.query.css === '1' || req.query.css === 'true';
     try {
       const access = await verifyTextbookRequestAccess(req, chapterNum, 'textbook_4am');
-      if (!access.authorized) {
+      const has4amScope =
+        access.authorized && (access.role === 'admin' || access.scopes.includes('textbook_4am'));
+      if (!has4amScope) {
         const msg =
           access.reason === 'chapter_locked'
             ? `الباب ${chapterNum} غير مشمول ضمن صلاحية الدخول الحالية.`
@@ -2371,11 +2451,13 @@ export function createApiApp(): Express {
               ? 'تم إيقاف صلاحية الدخول إلى كتاب 4AM.'
               : access.reason === 'expired'
                 ? 'انتهت مدة صلاحية الدخول إلى كتاب 4AM.'
-                : 'الوصول إلى كتاب 4AM مخصّص للأساتذة المصرّح لهم فقط.';
+                : access.reason === 'device_limit'
+                  ? 'تم بلوغ الحد الأقصى للأجهزة المصرّح بها لهذا الرمز.'
+                  : 'الوصول إلى كتاب 4AM مخصّص للأساتذة المصرّح لهم فقط.';
         res.setHeader('Cache-Control', 'no-store');
         res.status(403).json({
           error: msg,
-          reason: access.reason,
+          reason: access.authorized ? 'scope_denied' : access.reason,
           allowedChapters: access.allowedChapters,
         });
         return;
@@ -2384,7 +2466,7 @@ export function createApiApp(): Express {
         void recordTextbookAccessHit(access.grantId, chapterNum);
       }
       const payload = getTextbook4amChapterPayload(chapterNum, includeCss);
-      res.setHeader('Cache-Control', 'private, max-age=300');
+      res.setHeader('Cache-Control', 'no-store');
       res.json(payload);
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : 'تعذّر تحميل صفحات هذا الباب.';
@@ -2395,9 +2477,14 @@ export function createApiApp(): Express {
   app.get('/api/textbook-4am/search', async (req: Request, res: Response) => {
     const q = typeof req.query.q === 'string' ? req.query.q : '';
     try {
-      const access = await verifyTextbookRequestAccess(req);
-      if (!access.authorized) {
-        res.status(403).json({ error: 'الوصول إلى البحث في الكتاب مخصّص للأساتذة المصرّح لهم فقط.', reason: access.reason });
+      const access = await verifyTextbookRequestAccess(req, undefined, 'textbook_4am');
+      const has4amScope =
+        access.authorized && (access.role === 'admin' || access.scopes.includes('textbook_4am'));
+      if (!has4amScope) {
+        res.status(403).json({
+          error: 'الوصول إلى البحث في الكتاب مخصّص للأساتذة المصرّح لهم فقط.',
+          reason: access.authorized ? 'scope_denied' : access.reason,
+        });
         return;
       }
       let results = searchTextbook4amServer(q);

@@ -83,6 +83,18 @@ export function normalizeGrantScopes(raw?: unknown): TeacherAccessScope[] {
   return Array.from(set);
 }
 
+export function getAllowedTracksForScopes(scopes: TeacherAccessScope[]): string[] | null {
+  const bookScopes = scopes.filter(
+    (s): s is TextbookScope => s === 'textbook_4am' || s === 'textbook_1as' || s === 'textbook_2as'
+  );
+  if (bookScopes.length === 0) return null;
+  const tracks = new Set<string>();
+  if (bookScopes.includes('textbook_4am')) tracks.add('4AM');
+  if (bookScopes.includes('textbook_1as')) tracks.add('1AS-ST');
+  if (bookScopes.includes('textbook_2as')) tracks.add('2AS-SCI');
+  return Array.from(tracks);
+}
+
 export type AccessStorageMode = 'redis' | 'firestore' | 'local_file' | 'memory';
 
 export interface VerifiedTextbookAccess {
@@ -92,6 +104,7 @@ export interface VerifiedTextbookAccess {
   teacherName?: string;
   allowedChapters: number[] | null;
   bookChapters?: BookChapterMap;
+  allowedTracks?: string[] | null;
   scopes: TeacherAccessScope[];
   expiresAt?: string | null;
   reason?: 'missing' | 'invalid' | 'revoked' | 'expired' | 'chapter_locked' | 'device_limit';
@@ -230,6 +243,7 @@ export function signTeacherAccessToken(grant: TextbookAccessGrant): string {
     code: grant.code,
     name: grant.teacherName,
     ch: grant.allowedChapters,
+    ...(grant.bookChapters ? { bc: grant.bookChapters } : {}),
     sc: normalizeGrantScopes(grant.scopes),
     exp: expMs && Number.isFinite(expMs) ? expMs : null,
     iat: Date.now(),
@@ -289,6 +303,25 @@ function toFirestoreDoc(grant: TextbookAccessGrant) {
             },
           }
         : { nullValue: null },
+    scopes: {
+      arrayValue: {
+        values: normalizeGrantScopes(grant.scopes).map((s) => ({ stringValue: s })),
+      },
+    },
+    bookChaptersJson: grant.bookChapters
+      ? { stringValue: JSON.stringify(grant.bookChapters) }
+      : { nullValue: null },
+    maxDevices:
+      typeof grant.maxDevices === 'number'
+        ? { integerValue: String(grant.maxDevices) }
+        : { nullValue: null },
+    boundDevices: {
+      arrayValue: {
+        values: (Array.isArray(grant.boundDevices) ? grant.boundDevices : []).map((d) => ({
+          stringValue: d,
+        })),
+      },
+    },
   };
   return { fields };
 }
@@ -305,6 +338,30 @@ function fromFirestoreDoc(doc: { fields?: Record<string, Record<string, unknown>
         .map((v) => Number(v.integerValue))
         .filter((n) => Number.isInteger(n) && n >= 0 && n <= 14)
     : null;
+  const scopeValues = (f.scopes?.arrayValue as { values?: Array<{ stringValue?: string }> } | undefined)
+    ?.values;
+  const scopes = Array.isArray(scopeValues)
+    ? normalizeGrantScopes(scopeValues.map((v) => v.stringValue))
+    : undefined;
+  let bookChapters: BookChapterMap | undefined;
+  if (typeof f.bookChaptersJson?.stringValue === 'string') {
+    try {
+      bookChapters = normalizeBookChapters(JSON.parse(f.bookChaptersJson.stringValue));
+    } catch {
+      bookChapters = undefined;
+    }
+  }
+  const maxDevices =
+    typeof f.maxDevices?.integerValue === 'string'
+      ? Number(f.maxDevices.integerValue)
+      : f.maxDevices && 'nullValue' in f.maxDevices
+        ? null
+        : undefined;
+  const devValues = (f.boundDevices?.arrayValue as { values?: Array<{ stringValue?: string }> } | undefined)
+    ?.values;
+  const boundDevices = Array.isArray(devValues)
+    ? devValues.map((v) => String(v.stringValue ?? '')).filter(Boolean)
+    : undefined;
   return {
     id: String(f.id.stringValue),
     code: String(f.code.stringValue),
@@ -313,6 +370,10 @@ function fromFirestoreDoc(doc: { fields?: Record<string, Record<string, unknown>
     active: Boolean(f.active?.booleanValue),
     expiresAt: typeof f.expiresAt?.stringValue === 'string' ? f.expiresAt.stringValue : null,
     allowedChapters,
+    ...(bookChapters ? { bookChapters } : {}),
+    ...(scopes ? { scopes } : {}),
+    ...(maxDevices !== undefined ? { maxDevices } : {}),
+    ...(boundDevices ? { boundDevices } : {}),
     createdAt: String(f.createdAt?.stringValue ?? new Date().toISOString()),
     lastAccessAt: typeof f.lastAccessAt?.stringValue === 'string' ? f.lastAccessAt.stringValue : null,
     lastChapter:
@@ -724,6 +785,8 @@ export async function evaluateTeacherToken(
         ? (liveGrant.bookChapters[bookScope] ?? null)
         : liveGrant.allowedChapters;
 
+    const allowedTracks = getAllowedTracksForScopes(scopes);
+
     if (
       typeof requestedChapter === 'number' &&
       requestedChapter > 0 &&
@@ -737,6 +800,7 @@ export async function evaluateTeacherToken(
         teacherName: liveGrant.teacherName,
         allowedChapters: effectiveChapters,
         bookChapters: liveGrant.bookChapters,
+        allowedTracks,
         scopes,
         expiresAt: liveGrant.expiresAt,
         reason: 'chapter_locked',
@@ -749,6 +813,7 @@ export async function evaluateTeacherToken(
       teacherName: liveGrant.teacherName,
       allowedChapters: effectiveChapters,
       bookChapters: liveGrant.bookChapters,
+      allowedTracks,
       scopes,
       expiresAt: liveGrant.expiresAt,
     };
@@ -756,6 +821,13 @@ export async function evaluateTeacherToken(
 
   // Stateless cryptographic fallback if store is empty on a cold Vercel instance without Redis
   const fallbackScopes = normalizeGrantScopes(parsed.sc);
+  const fallbackAllowedTracks = getAllowedTracksForScopes(fallbackScopes);
+  const fallbackChapters =
+    bookScope &&
+    parsed.bc &&
+    Object.prototype.hasOwnProperty.call(parsed.bc, bookScope)
+      ? (parsed.bc[bookScope] ?? null)
+      : parsed.ch;
   if (parsed.exp && Date.now() > parsed.exp) {
     return {
       authorized: false,
@@ -764,6 +836,7 @@ export async function evaluateTeacherToken(
       teacherName: parsed.name,
       allowedChapters: null,
       scopes: fallbackScopes,
+      allowedTracks: fallbackAllowedTracks,
       expiresAt: new Date(parsed.exp).toISOString(),
       reason: 'expired',
     };
@@ -771,15 +844,17 @@ export async function evaluateTeacherToken(
   if (
     typeof requestedChapter === 'number' &&
     requestedChapter > 0 &&
-    Array.isArray(parsed.ch) &&
-    !parsed.ch.includes(requestedChapter)
+    Array.isArray(fallbackChapters) &&
+    !fallbackChapters.includes(requestedChapter)
   ) {
     return {
       authorized: false,
       role: 'teacher',
       grantId: parsed.gid,
       teacherName: parsed.name,
-      allowedChapters: parsed.ch,
+      allowedChapters: fallbackChapters,
+      bookChapters: parsed.bc,
+      allowedTracks: fallbackAllowedTracks,
       scopes: fallbackScopes,
       expiresAt: parsed.exp ? new Date(parsed.exp).toISOString() : null,
       reason: 'chapter_locked',
@@ -790,7 +865,9 @@ export async function evaluateTeacherToken(
     role: 'teacher',
     grantId: parsed.gid,
     teacherName: parsed.name,
-    allowedChapters: parsed.ch,
+    allowedChapters: fallbackChapters,
+    bookChapters: parsed.bc,
+    allowedTracks: fallbackAllowedTracks,
     scopes: fallbackScopes,
     expiresAt: parsed.exp ? new Date(parsed.exp).toISOString() : null,
   };

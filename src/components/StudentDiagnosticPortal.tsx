@@ -450,17 +450,29 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
   const [busy, setBusy] = useState<boolean>(false);
   const [paperPacket, setPaperPacket] = useState<PaperDiagnosticPacket | null>(null);
   const [paperBusy, setPaperBusy] = useState<boolean>(false);
-  const [teacherDiagnosticAccess, setTeacherDiagnosticAccess] = useState<boolean>(false);
+  const [teacherDiagnosticTracks, setTeacherDiagnosticTracks] = useState<'ALL' | string[] | null>(null);
 
   useEffect(() => {
     let active = true;
     void fetch('/api/textbook-4am/access-status', { credentials: 'same-origin' })
       .then((r) => (r.ok ? r.json() : null))
-      .then((d: { authorized?: boolean; scopes?: string[] } | null) => {
-        if (active && d?.authorized && Array.isArray(d.scopes) && d.scopes.includes('diagnostic')) {
-          setTeacherDiagnosticAccess(true);
+      .then(
+        (
+          d: {
+            authorized?: boolean;
+            role?: 'admin' | 'teacher' | 'none';
+            scopes?: string[];
+            allowedTracks?: string[] | null;
+          } | null
+        ) => {
+          if (!active || !d?.authorized) return;
+          if (d.role === 'admin') {
+            setTeacherDiagnosticTracks('ALL');
+          } else if (Array.isArray(d.scopes) && d.scopes.includes('diagnostic')) {
+            setTeacherDiagnosticTracks(Array.isArray(d.allowedTracks) ? d.allowedTracks : 'ALL');
+          }
         }
-      })
+      )
       .catch(() => {});
     return () => {
       active = false;
@@ -1200,7 +1212,12 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
       <div className="qv2" data-book-theme={activeBookTheme}>
         <PaperDiagnosticSheet
           packet={paperPacket}
-          hasEducatorAuth={Boolean(localEducatorToken) || teacherDiagnosticAccess}
+          hasEducatorAuth={
+            Boolean(localEducatorToken) ||
+            teacherDiagnosticTracks === 'ALL' ||
+            (Array.isArray(teacherDiagnosticTracks) &&
+              teacherDiagnosticTracks.includes(paperPacket.track))
+          }
           regenerating={paperBusy}
           darkMode={darkMode}
           onToggleDark={onToggleDark}

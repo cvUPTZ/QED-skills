@@ -222,6 +222,7 @@ export default function App() {
   };
 
   const navigateToTeacherPortal = () => {
+    setEducatorToken('');
     setPortalMode('teacher');
     if (window.location.hash !== '#teacher') {
       window.history.pushState(null, '', '#teacher');
@@ -297,6 +298,7 @@ export default function App() {
         onOpenTextbook1AS={() => navigateToTextbook1AS(undefined, 'landing')}
         onOpenTextbook2AS={() => navigateToTextbook2AS(undefined, 'landing')}
         onOpenDiagnostic={(track) => navigateToStudentDiagnostic(track)}
+        onLoggedOut={() => setEducatorToken('')}
       />
     );
   }

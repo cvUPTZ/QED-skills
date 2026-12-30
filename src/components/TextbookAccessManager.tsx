@@ -193,7 +193,7 @@ export const TextbookAccessManager: React.FC<TextbookAccessManagerProps> = ({ ed
     setExpiryPreset('keep');
     setBooksState(nextBooks);
     setAllowDiagnostic(scopes.includes('diagnostic'));
-    setAllowQaReview(scopes.includes('qa_review') || scopes.includes('diagnostic'));
+    setAllowQaReview(scopes.includes('qa_review'));
     setMaxDevicesPreset(
       g.maxDevices === null
         ? 'unlimited'
