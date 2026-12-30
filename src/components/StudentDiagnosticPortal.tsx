@@ -469,7 +469,15 @@ export const StudentDiagnosticPortal: React.FC<StudentDiagnosticPortalProps> = (
           if (d.role === 'admin') {
             setTeacherDiagnosticTracks('ALL');
           } else if (Array.isArray(d.scopes) && d.scopes.includes('diagnostic')) {
-            setTeacherDiagnosticTracks(Array.isArray(d.allowedTracks) ? d.allowedTracks : 'ALL');
+            if (Array.isArray(d.allowedTracks)) {
+              setTeacherDiagnosticTracks(d.allowedTracks);
+            } else {
+              const derived: string[] = [];
+              if (d.scopes.includes('textbook_4am')) derived.push('4AM');
+              if (d.scopes.includes('textbook_1as')) derived.push('1AS-ST');
+              if (d.scopes.includes('textbook_2as')) derived.push('2AS-SCI');
+              setTeacherDiagnosticTracks(derived.length > 0 ? derived : 'ALL');
+            }
           }
         }
       )

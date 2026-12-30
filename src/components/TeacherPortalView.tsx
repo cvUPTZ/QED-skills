@@ -226,26 +226,36 @@ export const TeacherPortalView: React.FC<TeacherPortalViewProps> = ({
       (status.role === 'admin' || status.scopes.includes('qa_review'))
   );
 
+  const effectiveAllowedTracks = useMemo<string[] | null>(() => {
+    if (!status?.authorized || status.role === 'admin') return null;
+    if (Array.isArray(status.allowedTracks)) return status.allowedTracks;
+    const bookTracks: string[] = [];
+    if (status.scopes.includes('textbook_4am')) bookTracks.push('4AM');
+    if (status.scopes.includes('textbook_1as')) bookTracks.push('1AS-ST');
+    if (status.scopes.includes('textbook_2as')) bookTracks.push('2AS-SCI');
+    return bookTracks.length > 0 ? bookTracks : null;
+  }, [status]);
+
   const authorizedTracks = useMemo(() => {
     if (!status?.authorized) return [];
-    if (status.role === 'admin' || !Array.isArray(status.allowedTracks)) {
+    if (!effectiveAllowedTracks) {
       return DIAGNOSTIC_TRACKS;
     }
-    const allowedSet = new Set(status.allowedTracks);
+    const allowedSet = new Set(effectiveAllowedTracks);
     return DIAGNOSTIC_TRACKS.filter((tr) => allowedSet.has(tr.id));
-  }, [status]);
+  }, [status, effectiveAllowedTracks]);
 
   useEffect(() => {
     if (
       status?.authorized &&
       status.role === 'teacher' &&
-      Array.isArray(status.allowedTracks) &&
-      status.allowedTracks.length === 1 &&
-      trackFilter !== status.allowedTracks[0]
+      effectiveAllowedTracks &&
+      effectiveAllowedTracks.length === 1 &&
+      trackFilter !== effectiveAllowedTracks[0]
     ) {
-      setTrackFilter(status.allowedTracks[0]);
+      setTrackFilter(effectiveAllowedTracks[0]);
     }
-  }, [status, trackFilter]);
+  }, [status, effectiveAllowedTracks, trackFilter]);
 
   const loadAuditItems = useCallback(async () => {
     if (!canAudit) return;
@@ -828,10 +838,13 @@ export const TeacherPortalView: React.FC<TeacherPortalViewProps> = ({
                 onChange={(e) => setTrackFilter(e.target.value)}
                 className="border border-[#DDD9D0] bg-[#FFFFFF] px-2.5 py-1.5 font-bold text-[#14201A] focus:border-[#1F6F80] focus:outline-none"
               >
-                {(status.role === 'admin' || !Array.isArray(status.allowedTracks) || status.allowedTracks.length > 1) && (
+                {(!effectiveAllowedTracks || effectiveAllowedTracks.length > 1) && (
                   <option value="ALL">كل المستويات</option>
                 )}
-                {tracksList.map((t) => (
+                {(effectiveAllowedTracks
+                  ? tracksList.filter((t) => effectiveAllowedTracks.includes(t.track))
+                  : tracksList
+                ).map((t) => (
                   <option key={t.track} value={t.track}>
                     {t.track} ({t.cycleAr})
                   </option>
